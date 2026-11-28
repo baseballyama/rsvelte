@@ -174,21 +174,13 @@ fn lets(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, Diagn
     let tree = input.component.compiler_syntax_tree;
     let scoping = res.scoping();
     for (identifier, element) in tree.elements() {
-        let attributes = tree.attributes(element.attributes);
-        // Most elements take no `let:`, and the scan is cheaper than the scope lookup.
-        if !attributes
-            .iter()
-            .any(|a| matches!(a.value, AttributeValue::Let(_)))
-        {
-            continue;
-        }
         let Some(scope) = res.template_scope(TemplateScope::Let(identifier)) else {
             continue;
         };
         for (name, &symbol) in scoping.get_bindings(scope) {
             for again in scoping.symbol_redeclarations(symbol).iter().skip(1) {
                 let at = document_span(again.span);
-                let shorthand = attributes.iter().find(|a| {
+                let shorthand = tree.attributes(element.attributes).iter().find(|a| {
                     matches!(a.value, AttributeValue::Let(None))
                         && a.span.start_offset <= at.start_offset
                         && at.end_offset <= a.span.end_offset
