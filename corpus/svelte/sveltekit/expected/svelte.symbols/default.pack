@@ -993,6 +993,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":23}}}]
 === 219 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":15}}}]
+=== 109 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":4}}}]
 === 109 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	symbols.json
 [{"name":"h1","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":16}}}]
 === 108 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	symbols.json

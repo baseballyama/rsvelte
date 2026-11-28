@@ -1,12 +1,272 @@
 # rsvelte pack 1
 === 358 benchmarking/benchmarks/ssr/wrapper/App.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":24,"character":9}}},{"name":"div#wrapper","containerName":"","range":{"start":{"line":26,"character":0},"end":{"line":30,"character":6}}},{"name":"div.tile","containerName":"div#wrapper","range":{"start":{"line":28,"character":2},"end":{"line":28,"character":81}}}]
+=== 110 packages/svelte/tests/compiler-errors/samples/attribute-empty/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":19}}}]
+=== 332 packages/svelte/tests/compiler-errors/samples/attribute-sequence-expression-2/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"span","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":24}}},{"name":"span","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":22}}}]
+=== 334 packages/svelte/tests/compiler-errors/samples/attribute-sequence-expression/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"Child","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":25}}},{"name":"Child","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":23}}}]
+=== 113 packages/svelte/tests/compiler-errors/samples/attribute-unique-binding/main.svelte	symbols.json
+[{"name":"Widget","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":27}}}]
+=== 110 packages/svelte/tests/compiler-errors/samples/attribute-unique-class/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":47}}}]
+=== 110 packages/svelte/tests/compiler-errors/samples/attribute-unique-shorthand/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":31}}}]
+=== 110 packages/svelte/tests/compiler-errors/samples/attribute-unique-style/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":49}}}]
+=== 114 packages/svelte/tests/compiler-errors/samples/attribute-unique/main.svelte	symbols.json
+[{"name":"div.bar","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":35}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/catch-before-closing/main.svelte	symbols.json
+[]
+=== 2 packages/svelte/tests/compiler-errors/samples/catch-without-await/main.svelte	symbols.json
+[]
+=== 112 packages/svelte/tests/compiler-errors/samples/class-state-field-static/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/comment-unclosed/main.svelte	symbols.json
+[]
+=== 454 packages/svelte/tests/compiler-errors/samples/component-invalid-name/main.svelte	symbols.json
+[{"name":"Component","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":13}}},{"name":"Wundersch","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":15}}},{"name":"C","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":11}}},{"name":"Components","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":17}}}]
+=== 477 packages/svelte/tests/compiler-errors/samples/component-slot-duplicate-error-2/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":9}}},{"name":"svelte:fragment","containerName":"Nested","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":54}}},{"name":"svelte:fragment","containerName":"Nested","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":54}}}]
+=== 463 packages/svelte/tests/compiler-errors/samples/component-slot-duplicate-error-3/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":9}}},{"name":"svelte:fragment","containerName":"Nested","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":54}}},{"name":"p","containerName":"Nested","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":26}}}]
+=== 463 packages/svelte/tests/compiler-errors/samples/component-slot-duplicate-error-4/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":9}}},{"name":"svelte:fragment","containerName":"Nested","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":56}}},{"name":"p","containerName":"Nested","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":13}}}]
+=== 457 packages/svelte/tests/compiler-errors/samples/component-slot-duplicate-error-5/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":8,"character":9}}},{"name":"Inner","containerName":"Nested","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":34}}},{"name":"Inner","containerName":"Nested","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":34}}}]
+=== 453 packages/svelte/tests/compiler-errors/samples/component-slot-duplicate-error-6/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":8,"character":9}}},{"name":"p","containerName":"Nested","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":26}}},{"name":"Inner","containerName":"Nested","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":34}}}]
+=== 797 packages/svelte/tests/compiler-errors/samples/component-slot-duplicate-error/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"c-e","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":8,"character":6}}},{"name":"c-e-item","containerName":"c-e","range":{"start":{"line":6,"character":4},"end":{"line":6,"character":40}}},{"name":"c-e-item","containerName":"c-e","range":{"start":{"line":7,"character":4},"end":{"line":7,"character":40}}},{"name":"Nested","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":13,"character":9}}},{"name":"p","containerName":"Nested","range":{"start":{"line":11,"character":1},"end":{"line":11,"character":26}}},{"name":"p","containerName":"Nested","range":{"start":{"line":12,"character":1},"end":{"line":12,"character":26}}}]
+=== 562 packages/svelte/tests/compiler-errors/samples/component-slot-nested-error-2/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":10,"character":9}}},{"name":"div","containerName":"Nested","range":{"start":{"line":5,"character":2},"end":{"line":9,"character":8}}},{"name":"div","containerName":"div","range":{"start":{"line":6,"character":4},"end":{"line":8,"character":10}}},{"name":"div","containerName":"div","range":{"start":{"line":7,"character":6},"end":{"line":7,"character":30}}}]
+=== 562 packages/svelte/tests/compiler-errors/samples/component-slot-nested-error-3/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":10,"character":9}}},{"name":"div","containerName":"Nested","range":{"start":{"line":5,"character":2},"end":{"line":9,"character":8}}},{"name":"div","containerName":"div","range":{"start":{"line":6,"character":4},"end":{"line":8,"character":10}}},{"name":"div","containerName":"div","range":{"start":{"line":7,"character":6},"end":{"line":7,"character":30}}}]
+=== 449 packages/svelte/tests/compiler-errors/samples/component-slot-nested-error/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":8,"character":9}}},{"name":"div","containerName":"Nested","range":{"start":{"line":5,"character":1},"end":{"line":7,"character":7}}},{"name":"div","containerName":"div","range":{"start":{"line":6,"character":2},"end":{"line":6,"character":26}}}]
 === 109 packages/svelte/tests/compiler-errors/samples/const-tag-cyclical/main.svelte	symbols.json
 [{"name":"h1","containerName":"","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":19}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/const-tag-sequence/main.svelte	symbols.json
+[]
 === 504 packages/svelte/tests/compiler-errors/samples/const-tag-snippet-invalid-reference-1/main.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"svelte:boundary","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":22,"character":18}}},{"name":"svelte:boundary","containerName":"svelte:boundary","range":{"start":{"line":12,"character":1},"end":{"line":16,"character":19}}},{"name":"svelte:boundary","containerName":"","range":{"start":{"line":25,"character":0},"end":{"line":31,"character":18}}}]
 === 479 packages/svelte/tests/compiler-errors/samples/const-tag-snippet-invalid-reference-2/main.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"Component","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":17,"character":12}}},{"name":"Component","containerName":"Component","range":{"start":{"line":7,"character":1},"end":{"line":11,"character":13}}},{"name":"Component","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":26,"character":12}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/const-tag-whitespace/main.svelte	symbols.json
+[]
+=== 112 packages/svelte/tests/compiler-errors/samples/css-global-block-combinator-2/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":10,"character":8}}}]
+=== 111 packages/svelte/tests/compiler-errors/samples/css-global-block-combinator/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":8}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/css-global-block-declaration/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":14,"character":8}}}]
+=== 111 packages/svelte/tests/compiler-errors/samples/css-global-block-in-pseudoclass/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":8}}}]
+=== 111 packages/svelte/tests/compiler-errors/samples/css-global-block-multiple-1/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":8}}}]
+=== 111 packages/svelte/tests/compiler-errors/samples/css-global-block-multiple-2/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":8}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/css-global-modifier-start-1/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":10,"character":8}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/css-global-modifier-start-2/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":21,"character":8}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/css-global-modifier/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":10,"character":8}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/css-nesting-selector-root/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":15,"character":8}}}]
+=== 111 packages/svelte/tests/compiler-errors/samples/css/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":8}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/declaration-tag-trailing-slash/main.svelte	symbols.json
+[]
+=== 233 packages/svelte/tests/compiler-errors/samples/dollar-binding-declaration-legacy/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":32}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":10,"character":9}}}]
+=== 232 packages/svelte/tests/compiler-errors/samples/dollar-binding-declaration-runes-2/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":7,"character":9}}}]
+=== 232 packages/svelte/tests/compiler-errors/samples/dollar-binding-declaration-runes/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/dollar-binding-global/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/dollar-binding-import/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 232 packages/svelte/tests/compiler-errors/samples/dynamic-element-binding-invalid/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"svelte:element","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":55}}}]
+=== 219 packages/svelte/tests/compiler-errors/samples/each-key-without-as/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":21}}}]
+=== 109 packages/svelte/tests/compiler-errors/samples/element-invalid-name/main.svelte	symbols.json
+[{"name":"yes","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":1,"character":0}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/else-before-closing-2/main.svelte	symbols.json
+[]
+=== 108 packages/svelte/tests/compiler-errors/samples/else-before-closing-3/main.svelte	symbols.json
+[{"name":"li","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":1,"character":7}}}]
+=== 108 packages/svelte/tests/compiler-errors/samples/else-before-closing/main.svelte	symbols.json
+[{"name":"li","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":3,"character":5}}}]
+=== 107 packages/svelte/tests/compiler-errors/samples/else-if-before-closing-2/main.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":3,"character":5}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/else-if-before-closing/main.svelte	symbols.json
+[]
+=== 2 packages/svelte/tests/compiler-errors/samples/else-if-without-if/main.svelte	symbols.json
+[]
+=== 111 packages/svelte/tests/compiler-errors/samples/empty-attribute-shorthand/main.svelte	symbols.json
+[{"name":"span","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":16}}}]
+=== 109 packages/svelte/tests/compiler-errors/samples/empty-classname-binding/main.svelte	symbols.json
+[{"name":"h1","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":28}}}]
+=== 109 packages/svelte/tests/compiler-errors/samples/empty-directive-name/main.svelte	symbols.json
+[{"name":"h1","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":19}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/export-not-defined-module/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 113 packages/svelte/tests/compiler-errors/samples/export-state-module/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":14,"character":9}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/illegal-expression/main.svelte	symbols.json
+[]
+=== 112 packages/svelte/tests/compiler-errors/samples/invalid-arguments-usage/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/invalid-snippet-binding/main.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":27}}}]
+=== 113 packages/svelte/tests/compiler-errors/samples/invalid-snippet-mutation/main.svelte	symbols.json
+[{"name":"button","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":50}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/legacy-no-const-assignment/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/legacy-no-const-update/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	symbols.json
+[]
+=== 2 packages/svelte/tests/compiler-errors/samples/malformed-snippet/main.svelte	symbols.json
+[]
+=== 331 packages/svelte/tests/compiler-errors/samples/multiple-styles/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":14}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":6,"character":8}}},{"name":"style","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":12,"character":8}}}]
+=== 121 packages/svelte/tests/compiler-errors/samples/options-children/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":41}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/raw-mustaches-whitespace/main.svelte	symbols.json
+[]
+=== 2 packages/svelte/tests/compiler-errors/samples/render-tag-invalid-call/main.svelte	symbols.json
+[]
+=== 232 packages/svelte/tests/compiler-errors/samples/runes-before-after-update/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-bindable-not-called/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-duplicate-props/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-export-let-derived/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 223 packages/svelte/tests/compiler-errors/samples/runes-export-let/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":9}}}]
+=== 223 packages/svelte/tests/compiler-errors/samples/runes-invalid-each-binding-this/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":9,"character":1},"end":{"line":9,"character":30}}}]
+=== 223 packages/svelte/tests/compiler-errors/samples/runes-invalid-each-binding/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":19}}}]
+=== 224 packages/svelte/tests/compiler-errors/samples/runes-invalid-each-mutation/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":50}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-no-const-assignment/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-no-const-update/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-no-rune-each/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-props-illegal-name-1/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-props-illegal-name-2/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-props-not-called/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-bindable-args/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-bindable-placement/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-derived-args/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-derived-placement/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-effect-args/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-effect-placement/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-host-placement/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-props-args/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-props-placement-instance/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-state-args/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-state-placement/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-state-raw-args/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/runes-wrong-state-snapshot-args/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 220 packages/svelte/tests/compiler-errors/samples/script-unclosed-eof/main.svelte	symbols.json
+[{"name":"h1","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":22}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":8}}}]
+=== 113 packages/svelte/tests/compiler-errors/samples/script-unclosed/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":22}}}]
+=== 118 packages/svelte/tests/compiler-errors/samples/self-reference/main.svelte	symbols.json
+[{"name":"svelte:self","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":14}}}]
+=== 222 packages/svelte/tests/compiler-errors/samples/slot-conflicting-with-render-tag/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"slot","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":13}}}]
+=== 671 packages/svelte/tests/compiler-errors/samples/snippet-children-conflict/main.svelte	symbols.json
+[{"name":"Button","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":9}}},{"name":"Button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}},{"name":"Button","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":10,"character":9}}},{"name":"Button","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":14,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":18,"character":6}}},{"name":"Button","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":24,"character":9}}}]
+=== 223 packages/svelte/tests/compiler-errors/samples/snippet-invalid-export/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/snippet-rest-args/main.svelte	symbols.json
+[]
+=== 333 packages/svelte/tests/compiler-errors/samples/store-autosub-context-module/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":10,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":15}}}]
+=== 339 packages/svelte/tests/compiler-errors/samples/store-contextual/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"label","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":8,"character":9}}},{"name":"input","containerName":"label","range":{"start":{"line":6,"character":2},"end":{"line":6,"character":101}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/store-global-disallowed/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 224 packages/svelte/tests/compiler-errors/samples/store-prevent-user-declarations/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":75}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/store-shadow-scope-2/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/store-shadow-scope-3/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/store-shadow-scope/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}}]
+=== 223 packages/svelte/tests/compiler-errors/samples/store-template-expression-scope/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":8,"character":6}}}]
+=== 219 packages/svelte/tests/compiler-errors/samples/style-unclosed-eof/main.svelte	symbols.json
+[{"name":"h1","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":22}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":7}}}]
+=== 112 packages/svelte/tests/compiler-errors/samples/style-unclosed/main.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":22}}}]
+=== 232 packages/svelte/tests/compiler-errors/samples/svelte-internal-import/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":31}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":9}}}]
+=== 129 packages/svelte/tests/compiler-errors/samples/svelte-selfdestructive/main.svelte	symbols.json
+[{"name":"svelte:selfdestructive","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":38}}}]
+=== 108 packages/svelte/tests/compiler-errors/samples/then-before-closing/main.svelte	symbols.json
+[{"name":"li","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":3,"character":8}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/then-without-await/main.svelte	symbols.json
+[]
+=== 347 packages/svelte/tests/compiler-errors/samples/unbalanced-curly-component/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"script","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":29}}}]
+=== 232 packages/svelte/tests/compiler-errors/samples/unbalanced-curly-element/main.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"button","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":5,"character":9}}}]
+=== 116 packages/svelte/tests/compiler-errors/samples/unclosed-attribute-self-close-tag/main.svelte	symbols.json
+[{"name":"Component","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":20}}}]
+=== 107 packages/svelte/tests/compiler-errors/samples/unexpected-end-of-input-b/main.svelte	symbols.json
+[{"name":"d","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":2}}}]
+=== 107 packages/svelte/tests/compiler-errors/samples/unexpected-end-of-input-c/main.svelte	symbols.json
+[{"name":"?","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":1}}}]
+=== 108 packages/svelte/tests/compiler-errors/samples/unexpected-end-of-input-d/main.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":11}}}]
+=== 109 packages/svelte/tests/compiler-errors/samples/unexpected-end-of-input/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":5}}}]
+=== 328 packages/svelte/tests/compiler-errors/samples/unmatched-closing-tag-autoclose-2/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":6}}},{"name":"p","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":3,"character":0}}},{"name":"pre","containerName":"p","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":19}}}]
+=== 217 packages/svelte/tests/compiler-errors/samples/unmatched-closing-tag-autoclose/main.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":4}}},{"name":"pre","containerName":"p","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":19}}}]
+=== 2 packages/svelte/tests/compiler-errors/samples/unmatched-closing-tag/main.svelte	symbols.json
+[]
+=== 111 packages/svelte/tests/compiler-errors/samples/void-closing/main.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":7}}}]
+=== 120 packages/svelte/tests/compiler-errors/samples/window-children/main.svelte	symbols.json
+[{"name":"svelte:window","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":39}}}]
+=== 239 packages/svelte/tests/compiler-errors/samples/window-duplicate/main.svelte	symbols.json
+[{"name":"svelte:window","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":16}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":16}}}]
+=== 120 packages/svelte/tests/compiler-errors/samples/window-inside-block/main.svelte	symbols.json
+[{"name":"svelte:window","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":17}}}]
+=== 231 packages/svelte/tests/compiler-errors/samples/window-inside-element/main.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}},{"name":"svelte:window","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":17}}}]
 === 220 packages/svelte/tests/css/samples/animations/input.svelte	symbols.json
 [{"name":"h1","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":13}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":26,"character":8}}}]
 === 221 packages/svelte/tests/css/samples/at-layer/input.svelte	symbols.json
@@ -507,6 +767,10 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":11,"character":9}}}]
 === 348 packages/svelte/tests/migrate/samples/accessors/output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":20,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":22,"character":0},"end":{"line":24,"character":9}}},{"name":"svelte:options","containerName":"","range":{"start":{"line":26,"character":0},"end":{"line":26,"character":27}}}]
+=== 332 packages/svelte/tests/migrate/samples/css-ignore/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":17}}},{"name":"style","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":14,"character":8}}}]
+=== 332 packages/svelte/tests/migrate/samples/css-ignore/output.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":17}}},{"name":"style","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":14,"character":8}}}]
 === 113 packages/svelte/tests/migrate/samples/derivations/output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":9}}}]
 === 112 packages/svelte/tests/migrate/samples/each-block-const/input.svelte	symbols.json
@@ -555,6 +819,10 @@
 [{"name":"slot","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":32}}}]
 === 111 packages/svelte/tests/migrate/samples/impossible-migrate-slot-non-identifier/output.svelte	symbols.json
 [{"name":"slot","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":32}}}]
+=== 113 packages/svelte/tests/migrate/samples/impossible-migrate-with-errors/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":21}}}]
+=== 113 packages/svelte/tests/migrate/samples/impossible-migrate-with-errors/output.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":21}}}]
 === 225 packages/svelte/tests/migrate/samples/is-not-where-has/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":9}}},{"name":"style","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":59,"character":8}}}]
 === 225 packages/svelte/tests/migrate/samples/is-not-where-has/output.svelte	symbols.json
@@ -657,8 +925,12 @@
 [{"name":"button","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":25}}},{"name":"slot","containerName":"button","range":{"start":{"line":0,"character":8},"end":{"line":0,"character":16}}},{"name":"button","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":25}}},{"name":"slot","containerName":"button","range":{"start":{"line":1,"character":8},"end":{"line":1,"character":16}}}]
 === 340 packages/svelte/tests/migrate/samples/slots-multiple/output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":39}}},{"name":"button","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":39}}}]
+=== 227 packages/svelte/tests/migrate/samples/slots-with-$$props/output.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":10,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":45}}}]
 === 566 packages/svelte/tests/migrate/samples/slots/input.svelte	symbols.json
 [{"name":"button","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":25}}},{"name":"slot","containerName":"button","range":{"start":{"line":0,"character":8},"end":{"line":0,"character":16}}},{"name":"slot","containerName":"","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":31}}},{"name":"slot","containerName":"","range":{"start":{"line":8,"character":1},"end":{"line":8,"character":20}}},{"name":"slot#{id}","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":15,"character":49}}}]
+=== 227 packages/svelte/tests/migrate/samples/slots/output.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":10,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":39}}}]
 === 226 packages/svelte/tests/migrate/samples/state-and-derivations-sequence/output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":40}}}]
 === 224 packages/svelte/tests/migrate/samples/state-no-initial/output.svelte	symbols.json
@@ -787,8 +1059,20 @@
 [{"name":"p","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":24}}}]
 === 2 packages/svelte/tests/parser-legacy/samples/if-block/input.svelte	symbols.json
 []
+=== 435 packages/svelte/tests/parser-legacy/samples/implicitly-closed-li-block/input.svelte	symbols.json
+[{"name":"ul","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":5}}},{"name":"li","containerName":"ul","range":{"start":{"line":1,"character":1},"end":{"line":6,"character":0}}},{"name":"li","containerName":"li","range":{"start":{"line":3,"character":2},"end":{"line":6,"character":0}}},{"name":"li","containerName":"li","range":{"start":{"line":5,"character":1},"end":{"line":6,"character":0}}}]
 === 226 packages/svelte/tests/parser-legacy/samples/javascript-comments/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":30,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":32,"character":0},"end":{"line":41,"character":9}}}]
+=== 2 packages/svelte/tests/parser-legacy/samples/loose-invalid-block/input.svelte	symbols.json
+[]
+=== 663 packages/svelte/tests/parser-legacy/samples/loose-invalid-expression/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":14}}},{"name":"div","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":18}}},{"name":"div","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":20}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":24}}},{"name":"Component","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":32}}},{"name":"input","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":25}}}]
+=== 435 packages/svelte/tests/parser-legacy/samples/loose-unclosed-block/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}},{"name":"Comp","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":7}}},{"name":"div","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":12,"character":6}}},{"name":"p","containerName":"","range":{"start":{"line":19,"character":0},"end":{"line":19,"character":9}}}]
+=== 773 packages/svelte/tests/parser-legacy/samples/loose-unclosed-open-tag/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}},{"name":"Comp","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":2,"character":0}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":6}}},{"name":"span","containerName":"div","range":{"start":{"line":5,"character":1},"end":{"line":6,"character":0}}},{"name":"Comp","containerName":"","range":{"start":{"line":9,"character":1},"end":{"line":13,"character":1}}},{"name":"Comp","containerName":"","range":{"start":{"line":13,"character":1},"end":{"line":19,"character":0}}},{"name":"div","containerName":"","range":{"start":{"line":19,"character":0},"end":{"line":19,"character":14}}}]
+=== 1681 packages/svelte/tests/parser-legacy/samples/loose-unclosed-tag/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}},{"name":"Comp","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":2,"character":0}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":6}}},{"name":"Comp","containerName":"div","range":{"start":{"line":5,"character":1},"end":{"line":6,"character":0}}},{"name":"div","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":10,"character":6}}},{"name":"span","containerName":"div","range":{"start":{"line":9,"character":1},"end":{"line":10,"character":0}}},{"name":"div","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":14,"character":6}}},{"name":"Comp.","containerName":"div","range":{"start":{"line":13,"character":1},"end":{"line":14,"character":0}}},{"name":"div","containerName":"","range":{"start":{"line":16,"character":0},"end":{"line":18,"character":6}}},{"name":"comp.","containerName":"div","range":{"start":{"line":17,"character":1},"end":{"line":18,"character":0}}},{"name":"div","containerName":"","range":{"start":{"line":21,"character":1},"end":{"line":32,"character":0}}},{"name":"Comp","containerName":"div","range":{"start":{"line":25,"character":1},"end":{"line":28,"character":0}}},{"name":"div","containerName":"div","range":{"start":{"line":28,"character":0},"end":{"line":32,"character":0}}},{"name":"p","containerName":"div","range":{"start":{"line":29,"character":0},"end":{"line":29,"character":9}}},{"name":"open-ended","containerName":"div","range":{"start":{"line":31,"character":0},"end":{"line":32,"character":0}}}]
 === 111 packages/svelte/tests/parser-legacy/samples/nbsp/input.svelte	symbols.json
 [{"name":"span","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":19}}}]
 === 439 packages/svelte/tests/parser-legacy/samples/no-error-if-before-closing/input.svelte	symbols.json
@@ -843,6 +1127,8 @@
 []
 === 222 packages/svelte/tests/parser-modern/samples/css-nth-of-minified/input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":25,"character":8}}},{"name":"li","containerName":"","range":{"start":{"line":27,"character":0},"end":{"line":27,"character":12}}}]
+=== 222 packages/svelte/tests/parser-modern/samples/css-nth-syntax/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":43,"character":8}}},{"name":"h1","containerName":"","range":{"start":{"line":45,"character":0},"end":{"line":45,"character":12}}}]
 === 112 packages/svelte/tests/parser-modern/samples/css-pseudo-classes/input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":23,"character":8}}}]
 === 2 packages/svelte/tests/parser-modern/samples/each-block-object-pattern-special-characters/input.svelte	symbols.json
@@ -851,6 +1137,8 @@
 [{"name":"p","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":46}}},{"name":"p","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":46}}},{"name":"p","containerName":"","range":{"start":{"line":9,"character":1},"end":{"line":9,"character":46}}}]
 === 215 packages/svelte/tests/parser-modern/samples/if-block-elseif/input.svelte	symbols.json
 [{"name":"p","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":24}}}]
+=== 2 packages/svelte/tests/parser-modern/samples/loose-declaration-tag/input.svelte	symbols.json
+[]
 === 221 packages/svelte/tests/parser-modern/samples/loose-valid-each-as/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":26}}}]
 === 343 packages/svelte/tests/parser-modern/samples/options/input.svelte	symbols.json
@@ -869,12 +1157,18 @@
 [{"name":"template","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":11}}},{"name":"p","containerName":"template","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":21}}},{"name":"slot","containerName":"p","range":{"start":{"line":1,"character":4},"end":{"line":1,"character":17}}},{"name":"template","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":5,"character":11}}},{"name":"p","containerName":"template","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":21}}},{"name":"slot","containerName":"p","range":{"start":{"line":4,"character":4},"end":{"line":4,"character":17}}},{"name":"slot","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":13}}}]
 === 224 packages/svelte/tests/parser-modern/samples/typescript-in-event-handler/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":9,"character":25}}}]
+=== 112 packages/svelte/tests/preprocess/samples/attributes-with-closing-tag/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 113 packages/svelte/tests/preprocess/samples/attributes-with-closing-tag/output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":61}}}]
 === 111 packages/svelte/tests/preprocess/samples/attributes-with-equals/input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":8}}}]
 === 112 packages/svelte/tests/preprocess/samples/attributes-with-equals/output.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":29}}}]
+=== 447 packages/svelte/tests/preprocess/samples/comments/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":8}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}},{"name":"style","containerName":"","range":{"start":{"line":16,"character":0},"end":{"line":18,"character":8}}},{"name":"script","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":22,"character":9}}}]
+=== 447 packages/svelte/tests/preprocess/samples/comments/output.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":8}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}},{"name":"style","containerName":"","range":{"start":{"line":16,"character":0},"end":{"line":18,"character":8}}},{"name":"script","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":22,"character":9}}}]
 === 111 packages/svelte/tests/preprocess/samples/dependencies/input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":8}}}]
 === 111 packages/svelte/tests/preprocess/samples/dependencies/output.svelte	symbols.json
@@ -897,6 +1191,12 @@
 [{"name":"script-foo","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":13}}},{"name":"script","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":5,"character":9}}},{"name":"style-foo","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":8,"character":12}}},{"name":"style","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":11,"character":8}}}]
 === 455 packages/svelte/tests/preprocess/samples/partial-names/output.svelte	symbols.json
 [{"name":"script-foo","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":13}}},{"name":"script","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":17}}},{"name":"style-foo","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":12}}},{"name":"style","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":15}}}]
+=== 333 packages/svelte/tests/preprocess/samples/script-multiple/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"style","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":5,"character":8}}},{"name":"script","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":8,"character":9}}}]
+=== 333 packages/svelte/tests/preprocess/samples/script-multiple/output.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"style","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":5,"character":8}}},{"name":"script","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":8,"character":9}}}]
+=== 113 packages/svelte/tests/preprocess/samples/script-self-closing/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":25}}}]
 === 113 packages/svelte/tests/preprocess/samples/script-self-closing/output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":51}}}]
 === 112 packages/svelte/tests/preprocess/samples/script/input.svelte	symbols.json
@@ -907,14 +1207,32 @@
 [{"name":"div.brand-color","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":37}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":6,"character":8}}}]
 === 232 packages/svelte/tests/preprocess/samples/style-async/output.svelte	symbols.json
 [{"name":"div.brand-color","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":37}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":6,"character":8}}}]
+=== 112 packages/svelte/tests/preprocess/samples/style-attributes-modified-longer/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":33}}}]
+=== 112 packages/svelte/tests/preprocess/samples/style-attributes-modified-longer/output.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":59}}}]
+=== 112 packages/svelte/tests/preprocess/samples/style-attributes-modified/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":53}}}]
+=== 112 packages/svelte/tests/preprocess/samples/style-attributes-modified/output.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":35}}}]
+=== 112 packages/svelte/tests/preprocess/samples/style-attributes/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":58}}}]
+=== 112 packages/svelte/tests/preprocess/samples/style-attributes/output.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":61}}}]
+=== 233 packages/svelte/tests/preprocess/samples/style-self-closing/input.svelte	symbols.json
+[{"name":"div.brand-color","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":37}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":20}}}]
 === 233 packages/svelte/tests/preprocess/samples/style-self-closing/output.svelte	symbols.json
 [{"name":"div.brand-color","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":37}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":46}}}]
+=== 110 packages/svelte/tests/print/samples/animate-directive/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":30}}}]
 === 224 packages/svelte/tests/print/samples/attach-tag/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":10,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":37}}}]
 === 114 packages/svelte/tests/print/samples/attribute/input.svelte	symbols.json
 [{"name":"div.foo","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":38}}}]
 === 1194 packages/svelte/tests/print/samples/await-block/input.svelte	symbols.json
 [{"name":"p","containerName":"","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":45}}},{"name":"p","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":8,"character":1},"end":{"line":8,"character":45}}},{"name":"p","containerName":"","range":{"start":{"line":12,"character":1},"end":{"line":12,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":16,"character":1},"end":{"line":16,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":20,"character":1},"end":{"line":20,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":24,"character":1},"end":{"line":24,"character":45}}},{"name":"p","containerName":"","range":{"start":{"line":26,"character":1},"end":{"line":26,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":28,"character":1},"end":{"line":28,"character":28}}},{"name":"p","containerName":"","range":{"start":{"line":32,"character":1},"end":{"line":32,"character":45}}},{"name":"p","containerName":"","range":{"start":{"line":34,"character":1},"end":{"line":34,"character":28}}}]
+=== 112 packages/svelte/tests/print/samples/bind-directive/input.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":27}}}]
 === 3417 packages/svelte/tests/print/samples/block-element-separation/input.svelte	symbols.json
 [{"name":"svelte:head","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":52}}},{"name":"title","containerName":"svelte:head","range":{"start":{"line":0,"character":13},"end":{"line":0,"character":38}}},{"name":"div","containerName":"","range":{"start":{"line":0,"character":52},"end":{"line":0,"character":71}}},{"name":"Component","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":13}}},{"name":"Component","containerName":"","range":{"start":{"line":1,"character":13},"end":{"line":1,"character":26}}},{"name":"Component","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":41}}},{"name":"span","containerName":"Component","range":{"start":{"line":2,"character":11},"end":{"line":2,"character":29}}},{"name":"div","containerName":"","range":{"start":{"line":2,"character":41},"end":{"line":2,"character":67}}},{"name":"svelte:boundary","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":62}}},{"name":"div","containerName":"svelte:boundary","range":{"start":{"line":3,"character":17},"end":{"line":3,"character":44}}},{"name":"div","containerName":"","range":{"start":{"line":3,"character":62},"end":{"line":3,"character":87}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":14},"end":{"line":4,"character":38}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":25}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":21},"end":{"line":6,"character":38}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":45},"end":{"line":6,"character":66}}},{"name":"div","containerName":"","range":{"start":{"line":7,"character":20},"end":{"line":7,"character":43}}},{"name":"div","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":24}}},{"name":"Component","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":13}}},{"name":"div","containerName":"","range":{"start":{"line":10,"character":16},"end":{"line":10,"character":38}}},{"name":"Component","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":41}}},{"name":"span","containerName":"Component","range":{"start":{"line":11,"character":11},"end":{"line":11,"character":29}}},{"name":"div","containerName":"","range":{"start":{"line":11,"character":44},"end":{"line":11,"character":77}}},{"name":"div","containerName":"","range":{"start":{"line":12,"character":17},"end":{"line":12,"character":48}}},{"name":"div","containerName":"","range":{"start":{"line":13,"character":23},"end":{"line":13,"character":53}}},{"name":"Component","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":15,"character":13}}},{"name":"div","containerName":"","range":{"start":{"line":16,"character":0},"end":{"line":16,"character":26}}},{"name":"div","containerName":"","range":{"start":{"line":18,"character":0},"end":{"line":18,"character":32}}},{"name":"div","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":20,"character":17}}},{"name":"div","containerName":"","range":{"start":{"line":22,"character":0},"end":{"line":22,"character":29}}},{"name":"div","containerName":"","range":{"start":{"line":24,"character":0},"end":{"line":24,"character":23}}}]
 === 3415 packages/svelte/tests/print/samples/block-element-separation/output.svelte	symbols.json
@@ -2197,6 +2515,10 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":18,"character":9}}},{"name":"input.input","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":25,"character":2}}}]
 === 225 packages/svelte/tests/runtime-legacy/samples/store-auto-subscribe-in-reactive-declaration-2/main.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}},{"name":"Child","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":27}}}]
+=== 112 packages/svelte/tests/runtime-legacy/samples/store-auto-subscribe-missing-global-script/main.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 108 packages/svelte/tests/runtime-legacy/samples/store-auto-subscribe-missing-global-template/main.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":23}}}]
 === 332 packages/svelte/tests/runtime-legacy/samples/store-each-binding-deep/main.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":33}}},{"name":"p","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":39}}}]
 === 332 packages/svelte/tests/runtime-legacy/samples/store-each-binding-logical/main.svelte	symbols.json
@@ -4829,18 +5151,54 @@
 [{"name":"th","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":15}}},{"name":"svelte:element","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":59}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":17}}}]
 === 560 packages/svelte/tests/validator/samples/a11y-tabindex-no-positive/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":39}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":38}}},{"name":"button","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":38}}},{"name":"button","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":42}}}]
+=== 224 packages/svelte/tests/validator/samples/action-on-component/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"Widget","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":17}}}]
+=== 221 packages/svelte/tests/validator/samples/animation-duplicate/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":36}}}]
 === 332 packages/svelte/tests/validator/samples/animation-each-with-const/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":9,"character":6}}},{"name":"div","containerName":"div","range":{"start":{"line":7,"character":4},"end":{"line":7,"character":32}}}]
 === 332 packages/svelte/tests/validator/samples/animation-each-with-declaration-tag/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":9,"character":6}}},{"name":"div","containerName":"div","range":{"start":{"line":7,"character":4},"end":{"line":7,"character":32}}}]
 === 333 packages/svelte/tests/validator/samples/animation-each-with-whitespace/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":6}}},{"name":"div","containerName":"div","range":{"start":{"line":5,"character":21},"end":{"line":5,"character":45}}}]
+=== 221 packages/svelte/tests/validator/samples/animation-not-in-each/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":23}}}]
+=== 330 packages/svelte/tests/validator/samples/animation-not-in-keyed-each/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":24}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":24}}}]
+=== 224 packages/svelte/tests/validator/samples/animation-on-component/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"Widget","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":22}}}]
+=== 330 packages/svelte/tests/validator/samples/animation-siblings/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":24}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":24}}}]
 === 112 packages/svelte/tests/validator/samples/anonymous-declarations/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 450 packages/svelte/tests/validator/samples/assignment-to-const-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":57}}},{"name":"button","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":51}}},{"name":"button","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":51}}}]
+=== 341 packages/svelte/tests/validator/samples/assignment-to-const-3/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":16,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":18,"character":0},"end":{"line":18,"character":48}}},{"name":"button","containerName":"","range":{"start":{"line":19,"character":0},"end":{"line":19,"character":45}}}]
+=== 337 packages/svelte/tests/validator/samples/assignment-to-const-4/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":12,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":14,"character":0},"end":{"line":20,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/assignment-to-const-5/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
 === 112 packages/svelte/tests/validator/samples/assignment-to-const-6/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/assignment-to-const-7/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
 === 112 packages/svelte/tests/validator/samples/assignment-to-const-8/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 455 packages/svelte/tests/validator/samples/assignment-to-const/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":19,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":21,"character":48}}},{"name":"button","containerName":"","range":{"start":{"line":22,"character":0},"end":{"line":22,"character":49}}},{"name":"button","containerName":"","range":{"start":{"line":23,"character":0},"end":{"line":23,"character":45}}}]
+=== 220 packages/svelte/tests/validator/samples/attribute-expected-equals/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"h1","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":34}}}]
+=== 108 packages/svelte/tests/validator/samples/attribute-invalid-name-2/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":21}}}]
+=== 108 packages/svelte/tests/validator/samples/attribute-invalid-name-3/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":15}}}]
+=== 108 packages/svelte/tests/validator/samples/attribute-invalid-name-4/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":14}}}]
+=== 108 packages/svelte/tests/validator/samples/attribute-invalid-name-5/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":20}}}]
+=== 108 packages/svelte/tests/validator/samples/attribute-invalid-name/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":13}}}]
 === 866 packages/svelte/tests/validator/samples/attribute-quoted/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"p.{foo}","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":21}}},{"name":"svelte:element.{foo}","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":58}}},{"name":"Component.{foo}","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":27}}},{"name":"svelte:component.{foo}","containerName":"","range":{"start":{"line":14,"character":0},"end":{"line":14,"character":45}}},{"name":"svelte:self.{foo}","containerName":"","range":{"start":{"line":18,"character":1},"end":{"line":18,"character":30}}},{"name":"custom-element.{foo}","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":21,"character":47}}}]
 === 110 packages/svelte/tests/validator/samples/attribute-unique-allowed/input.svelte	symbols.json
@@ -4853,38 +5211,204 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":22}}}]
 === 220 packages/svelte/tests/validator/samples/bidirectional-control-characters/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"h1","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":23}}}]
+=== 112 packages/svelte/tests/validator/samples/bind-group-snippet-parameter/input.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":47}}}]
+=== 447 packages/svelte/tests/validator/samples/bind_group_invalid_expression/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"label","containerName":"","range":{"start":{"line":6,"character":1},"end":{"line":8,"character":9}}},{"name":"input","containerName":"label","range":{"start":{"line":7,"character":2},"end":{"line":7,"character":87}}},{"name":"p","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":22}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-await-catch/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":2},"end":{"line":5,"character":30}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-await-then-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":2},"end":{"line":5,"character":22}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-await-then/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":2},"end":{"line":4,"character":22}}}]
 === 223 packages/svelte/tests/validator/samples/binding-const-field/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":30}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-const/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":26}}}]
+=== 221 packages/svelte/tests/validator/samples/binding-dimensions-svg/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svg","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":28}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-import-component/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"Input","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":28}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-import-element/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":26}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-input-checked/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":26}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-input-type-boolean/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":29}}}]
+=== 221 packages/svelte/tests/validator/samples/binding-invalid-on-element-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":21}}}]
+=== 221 packages/svelte/tests/validator/samples/binding-invalid-on-element/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":22}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-invalid-value-global/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":24}}}]
+=== 224 packages/svelte/tests/validator/samples/binding-invalid-value/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":17}}},{"name":"input","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":24}}}]
+=== 221 packages/svelte/tests/validator/samples/binding-invalid/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":25}}}]
+=== 334 packages/svelte/tests/validator/samples/binding-let/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Foo","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":6}}},{"name":"input","containerName":"Foo","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":25}}}]
+=== 223 packages/svelte/tests/validator/samples/binding-radio-input-checked/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":39}}}]
+=== 1051 packages/svelte/tests/validator/samples/binding-select-multiple-dynamic/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"select","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":10,"character":9}}},{"name":"option","containerName":"select","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":19}}},{"name":"option","containerName":"select","range":{"start":{"line":8,"character":1},"end":{"line":8,"character":19}}},{"name":"option","containerName":"select","range":{"start":{"line":9,"character":1},"end":{"line":9,"character":19}}},{"name":"select","containerName":"","range":{"start":{"line":13,"character":0},"end":{"line":17,"character":9}}},{"name":"option","containerName":"select","range":{"start":{"line":14,"character":1},"end":{"line":14,"character":19}}},{"name":"option","containerName":"select","range":{"start":{"line":15,"character":1},"end":{"line":15,"character":19}}},{"name":"option","containerName":"select","range":{"start":{"line":16,"character":1},"end":{"line":16,"character":19}}}]
 === 223 packages/svelte/tests/validator/samples/binding-this-input-type-dynamic/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":40}}}]
 === 225 packages/svelte/tests/validator/samples/catch-declares-error-variable/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":10,"character":33}}}]
+=== 224 packages/svelte/tests/validator/samples/component-event-modifiers-invalid/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"Button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":50}}}]
+=== 223 packages/svelte/tests/validator/samples/component-invalid-style-directive/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"Child","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":39}}}]
 === 113 packages/svelte/tests/validator/samples/component-legacy-instantiation/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":12,"character":9}}}]
 === 450 packages/svelte/tests/validator/samples/component-name-lowercase/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}},{"name":"thisShouldWarnMe","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":37}}},{"name":"i","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":7}}},{"name":"form","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":13}}}]
 === 223 packages/svelte/tests/validator/samples/component-namespaced/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"NS.Foo","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":9}}}]
+=== 111 packages/svelte/tests/validator/samples/component-slot-default-reserved/input.svelte	symbols.json
+[{"name":"slot","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":28}}}]
+=== 341 packages/svelte/tests/validator/samples/component-slot-dynamic-attribute/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}},{"name":"button","containerName":"Nested","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":37}}}]
+=== 111 packages/svelte/tests/validator/samples/component-slot-dynamic/input.svelte	symbols.json
+[{"name":"slot","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":26}}}]
+=== 587 packages/svelte/tests/validator/samples/component-slotted-custom-element-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"custom-element","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":13,"character":17}}},{"name":"Nested","containerName":"custom-element","range":{"start":{"line":6,"character":1},"end":{"line":12,"character":10}}},{"name":"div","containerName":"Nested","range":{"start":{"line":8,"character":3},"end":{"line":10,"character":9}}},{"name":"div","containerName":"div","range":{"start":{"line":9,"character":4},"end":{"line":9,"character":26}}}]
 === 710 packages/svelte/tests/validator/samples/component-slotted-custom-element/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":14,"character":9}}},{"name":"custom-element","containerName":"Nested","range":{"start":{"line":6,"character":1},"end":{"line":13,"character":18}}},{"name":"div","containerName":"custom-element","range":{"start":{"line":7,"character":2},"end":{"line":9,"character":8}}},{"name":"div","containerName":"div","range":{"start":{"line":8,"character":3},"end":{"line":8,"character":25}}},{"name":"div","containerName":"custom-element","range":{"start":{"line":11,"character":3},"end":{"line":11,"character":25}}}]
+=== 338 packages/svelte/tests/validator/samples/component-slotted-each-block/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":8,"character":9}}},{"name":"div","containerName":"Nested","range":{"start":{"line":6,"character":2},"end":{"line":6,"character":31}}}]
+=== 338 packages/svelte/tests/validator/samples/component-slotted-if-block/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":8,"character":9}}},{"name":"div","containerName":"Nested","range":{"start":{"line":6,"character":2},"end":{"line":6,"character":31}}}]
+=== 112 packages/svelte/tests/validator/samples/const-tag-conflict-1/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/const-tag-conflict-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 2 packages/svelte/tests/validator/samples/const-tag-inside-key-block/input.svelte	symbols.json
 []
+=== 2 packages/svelte/tests/validator/samples/const-tag-invalid-rune-usage/input.svelte	symbols.json
+[]
+=== 112 packages/svelte/tests/validator/samples/const-tag-placement-1/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 220 packages/svelte/tests/validator/samples/const-tag-placement-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":2},"end":{"line":7,"character":8}}}]
 === 368 packages/svelte/tests/validator/samples/const-tag-placement-svelte-boundary/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:boundary","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":8,"character":18}}},{"name":"FlakyComponent","containerName":"svelte:boundary","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":19}}}]
+=== 224 packages/svelte/tests/validator/samples/const-tag-readonly-1/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":6,"character":2},"end":{"line":6,"character":41}}}]
+=== 223 packages/svelte/tests/validator/samples/const-tag-readonly-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":6,"character":2},"end":{"line":6,"character":26}}}]
+=== 562 packages/svelte/tests/validator/samples/contenteditable-dynamic/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"editor","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":62}}},{"name":"editor","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":58}}},{"name":"editor","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":55}}},{"name":"editor","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":64}}}]
+=== 224 packages/svelte/tests/validator/samples/contenteditable-missing/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"editor","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":41}}}]
+=== 330 packages/svelte/tests/validator/samples/css-invalid-combinator-selector-1/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":15}}},{"name":"span","containerName":"p","range":{"start":{"line":0,"character":3},"end":{"line":0,"character":11}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":12,"character":8}}}]
+=== 548 packages/svelte/tests/validator/samples/css-invalid-combinator-selector-2/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":15}}},{"name":"span","containerName":"p","range":{"start":{"line":0,"character":3},"end":{"line":0,"character":11}}},{"name":"p","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":15}}},{"name":"span","containerName":"p","range":{"start":{"line":1,"character":3},"end":{"line":1,"character":11}}},{"name":"style","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":10,"character":8}}}]
+=== 329 packages/svelte/tests/validator/samples/css-invalid-combinator-selector-3/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":15}}},{"name":"span","containerName":"p","range":{"start":{"line":0,"character":3},"end":{"line":0,"character":11}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":8,"character":8}}}]
+=== 329 packages/svelte/tests/validator/samples/css-invalid-combinator-selector-4/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":15}}},{"name":"span","containerName":"p","range":{"start":{"line":0,"character":3},"end":{"line":0,"character":11}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":6,"character":8}}}]
+=== 112 packages/svelte/tests/validator/samples/css-invalid-global-placement-2/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":10,"character":8}}}]
+=== 111 packages/svelte/tests/validator/samples/css-invalid-global-placement-3/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":8}}}]
+=== 111 packages/svelte/tests/validator/samples/css-invalid-global-placement-4/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":8}}}]
+=== 224 packages/svelte/tests/validator/samples/css-invalid-global-placement-5/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":8}}},{"name":"div.foo","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":23}}}]
+=== 111 packages/svelte/tests/validator/samples/css-invalid-global-placement-6/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":8}}}]
+=== 111 packages/svelte/tests/validator/samples/css-invalid-global-placement/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":8}}}]
+=== 335 packages/svelte/tests/validator/samples/css-invalid-global-selector-2/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":17,"character":6}}},{"name":"h1","containerName":"div","range":{"start":{"line":16,"character":1},"end":{"line":16,"character":21}}}]
+=== 333 packages/svelte/tests/validator/samples/css-invalid-global-selector-3/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":11,"character":6}}},{"name":"h1","containerName":"div","range":{"start":{"line":10,"character":1},"end":{"line":10,"character":21}}}]
+=== 330 packages/svelte/tests/validator/samples/css-invalid-global-selector-4/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":8,"character":6}}},{"name":"h1","containerName":"div","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":21}}}]
+=== 333 packages/svelte/tests/validator/samples/css-invalid-global-selector-5/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":11,"character":6}}},{"name":"h1","containerName":"div","range":{"start":{"line":10,"character":1},"end":{"line":10,"character":21}}}]
+=== 333 packages/svelte/tests/validator/samples/css-invalid-global-selector-6/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":11,"character":6}}},{"name":"h1","containerName":"div","range":{"start":{"line":10,"character":1},"end":{"line":10,"character":21}}}]
+=== 335 packages/svelte/tests/validator/samples/css-invalid-global-selector-list/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":22,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":24,"character":0},"end":{"line":26,"character":6}}},{"name":"h1","containerName":"div","range":{"start":{"line":25,"character":1},"end":{"line":25,"character":21}}}]
+=== 335 packages/svelte/tests/validator/samples/css-invalid-global-selector/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":17,"character":6}}},{"name":"h1","containerName":"div","range":{"start":{"line":16,"character":1},"end":{"line":16,"character":21}}}]
+=== 343 packages/svelte/tests/validator/samples/css-invalid-type-selector-placement/input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":19,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":23,"character":6}}},{"name":"h1#baz.bar","containerName":"div","range":{"start":{"line":22,"character":1},"end":{"line":22,"character":42}}}]
+=== 220 packages/svelte/tests/validator/samples/css-mismatched-quotes/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":11}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":6,"character":8}}}]
 === 231 packages/svelte/tests/validator/samples/custom-element-props-identifier-props-option/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":5}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}}]
 === 232 packages/svelte/tests/validator/samples/custom-element-props-identifier-rest/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":37}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":9}}}]
 === 232 packages/svelte/tests/validator/samples/custom-element-props-identifier/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":37}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":9}}}]
+=== 107 packages/svelte/tests/validator/samples/debug-invalid-args/input.svelte	symbols.json
+[{"name":"p","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":4}}}]
+=== 112 packages/svelte/tests/validator/samples/declaration-tag-already-declared/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 2 packages/svelte/tests/validator/samples/declaration-tag-invalid-function/input.svelte	symbols.json
 []
+=== 113 packages/svelte/tests/validator/samples/declaration-tag-invalid-type-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":27}}}]
+=== 2 packages/svelte/tests/validator/samples/declaration-tag-invalid-type/input.svelte	symbols.json
+[]
+=== 112 packages/svelte/tests/validator/samples/declaration-tag-legacy-mode/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 112 packages/svelte/tests/validator/samples/declaration-tag-maybe-runes/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 115 packages/svelte/tests/validator/samples/declaration-tag-state-referenced-locally/input.svelte	symbols.json
 [{"name":"button","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":12,"character":13}}}]
+=== 112 packages/svelte/tests/validator/samples/default-export-anonymous-class/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/default-export-anonymous-function/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/default-export-indirect/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/default-export-module/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/default-export/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 110 packages/svelte/tests/validator/samples/directive-non-expression/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":30}}}]
+=== 233 packages/svelte/tests/validator/samples/document-binding-invalid-dimensions/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:document","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":42}}}]
+=== 2 packages/svelte/tests/validator/samples/dollar-dollar-global-in-markup/input.svelte	symbols.json
+[]
+=== 112 packages/svelte/tests/validator/samples/dollar-dollar-global-in-script/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 2 packages/svelte/tests/validator/samples/dollar-global-in-markup/input.svelte	symbols.json
+[]
+=== 112 packages/svelte/tests/validator/samples/dollar-global-in-script/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 232 packages/svelte/tests/validator/samples/dynamic-element-invalid-tag/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}},{"name":"svelte:element","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":42}}}]
+=== 232 packages/svelte/tests/validator/samples/dynamic-element-missing-tag/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}},{"name":"svelte:element","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":37}}}]
+=== 232 packages/svelte/tests/validator/samples/dynamic-element-this/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}},{"name":"svelte:element","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":44}}}]
+=== 219 packages/svelte/tests/validator/samples/each-block-destructured-object-rest-comma-after/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":33}}}]
+=== 2 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured-object/input.svelte	symbols.json
+[]
+=== 2 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	symbols.json
+[]
+=== 2 packages/svelte/tests/validator/samples/each-block-invalid-context/input.svelte	symbols.json
+[]
 === 112 packages/svelte/tests/validator/samples/empty-block/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 334 packages/svelte/tests/validator/samples/error-mode-warn/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":26}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":31}}}]
+=== 337 packages/svelte/tests/validator/samples/event-attribute/input.svelte	symbols.json
+[{"name":"button","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":38}}},{"name":"Button","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":39}}},{"name":"button","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":37}}}]
+=== 109 packages/svelte/tests/validator/samples/event-modifiers-invalid-nonpassive/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}}]
+=== 109 packages/svelte/tests/validator/samples/event-modifiers-invalid-passive/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":6}}}]
+=== 113 packages/svelte/tests/validator/samples/event-modifiers-invalid/input.svelte	symbols.json
+[{"name":"button","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":44}}}]
 === 112 packages/svelte/tests/validator/samples/export-not-defined-module-with-source/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 780 packages/svelte/tests/validator/samples/general-siblings-combinator-in-custom-element-selects-slot-fallback/input.svelte	symbols.json
@@ -4893,8 +5417,14 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":40}}},{"name":"svelte:document","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":40}}},{"name":"svelte:body","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":25}}}]
 === 560 packages/svelte/tests/validator/samples/global-event-reference/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":35}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":43}}},{"name":"button","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":37}}},{"name":"button","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":47}}}]
+=== 110 packages/svelte/tests/validator/samples/html-block-in-attribute/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":32}}}]
+=== 115 packages/svelte/tests/validator/samples/html-block-in-textarea/input.svelte	symbols.json
+[{"name":"textarea","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":11}}}]
 === 339 packages/svelte/tests/validator/samples/if-block-whitespace-legacy/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":32}}},{"name":"div","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":7,"character":6}}},{"name":"p","containerName":"div","range":{"start":{"line":5,"character":2},"end":{"line":5,"character":11}}}]
+=== 342 packages/svelte/tests/validator/samples/if-block-whitespace-runes/input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":31}}},{"name":"div","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":12,"character":6}}},{"name":"p","containerName":"div","range":{"start":{"line":10,"character":2},"end":{"line":10,"character":11}}}]
 === 555 packages/svelte/tests/validator/samples/ignore-warning-compiler-option/input.svelte	symbols.json
 [{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":6}}},{"name":"img","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":31}}},{"name":"marquee","containerName":"div","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":49}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":17}}},{"name":"img","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":24}}}]
 === 782 packages/svelte/tests/validator/samples/ignore-warning-dash-backwards-compat/input.svelte	symbols.json
@@ -4911,6 +5441,12 @@
 [{"name":"div","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":4,"character":6}}},{"name":"img","containerName":"div","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":29}}},{"name":"marquee","containerName":"div","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":49}}},{"name":"img","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":22}}}]
 === 1215 packages/svelte/tests/validator/samples/illegal-attribute-character/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":34}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":35}}},{"name":"button","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":37}}},{"name":"button","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":37}}},{"name":"C","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":14}}},{"name":"C","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":15}}},{"name":"C","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":17}}},{"name":"C","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":17}}},{"name":"button","containerName":"","range":{"start":{"line":13,"character":0},"end":{"line":13,"character":33}}},{"name":"C","containerName":"","range":{"start":{"line":14,"character":0},"end":{"line":14,"character":13}}}]
+=== 224 packages/svelte/tests/validator/samples/illegal-variable-declaration/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":12,"character":9}}}]
+=== 233 packages/svelte/tests/validator/samples/illegal_spread_element-document/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:document","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":42}}}]
+=== 231 packages/svelte/tests/validator/samples/illegal_spread_element-window/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":38}}}]
 === 573 packages/svelte/tests/validator/samples/implicitly-closed-by-parent/input.svelte	symbols.json
 [{"name":"main","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":32}}},{"name":"div.hello","containerName":"main","range":{"start":{"line":0,"character":6},"end":{"line":0,"character":25}}},{"name":"main","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":5,"character":7}}},{"name":"div.hello","containerName":"main","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":0}}},{"name":"p","containerName":"div.hello","range":{"start":{"line":4,"character":2},"end":{"line":4,"character":14}}}]
 === 112 packages/svelte/tests/validator/samples/import-meta/input.svelte	symbols.json
@@ -4925,22 +5461,50 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
 === 112 packages/svelte/tests/validator/samples/inline-new-class/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 229 packages/svelte/tests/validator/samples/invalid-empty-css-declaration/input.svelte	symbols.json
+[{"name":"div.foo.bar","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":27}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":10,"character":8}}}]
+=== 441 packages/svelte/tests/validator/samples/invalid-node-placement-2/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":6}}},{"name":"p","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":5,"character":5}}},{"name":"span","containerName":"p","range":{"start":{"line":2,"character":2},"end":{"line":4,"character":9}}},{"name":"div","containerName":"span","range":{"start":{"line":3,"character":3},"end":{"line":3,"character":17}}}]
 === 813 packages/svelte/tests/validator/samples/invalid-node-placement-3/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":1,"character":9}}},{"name":"select","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":11,"character":9}}},{"name":"option","containerName":"select","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":31}}},{"name":"hr","containerName":"select","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":5}}},{"name":"script","containerName":"select","range":{"start":{"line":6,"character":1},"end":{"line":8,"character":10}}},{"name":"template","containerName":"select","range":{"start":{"line":9,"character":1},"end":{"line":9,"character":26}}},{"name":"option","containerName":"select","range":{"start":{"line":10,"character":1},"end":{"line":10,"character":31}}}]
+=== 561 packages/svelte/tests/validator/samples/invalid-node-placement-4/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":6}}},{"name":"form","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":7,"character":8}}},{"name":"div","containerName":"form","range":{"start":{"line":2,"character":2},"end":{"line":6,"character":8}}},{"name":"form","containerName":"div","range":{"start":{"line":3,"character":3},"end":{"line":5,"character":10}}},{"name":"input","containerName":"form","range":{"start":{"line":4,"character":4},"end":{"line":4,"character":13}}}]
 === 450 packages/svelte/tests/validator/samples/invalid-node-placement-5/input.svelte	symbols.json
 [{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":6}}},{"name":"form","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":7,"character":8}}},{"name":"form","containerName":"form","range":{"start":{"line":3,"character":3},"end":{"line":5,"character":10}}},{"name":"input","containerName":"form","range":{"start":{"line":4,"character":4},"end":{"line":4,"character":13}}}]
+=== 1233 packages/svelte/tests/validator/samples/invalid-node-placement-6/input.svelte	symbols.json
+[{"name":"dl","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":18,"character":5}}},{"name":"dt","containerName":"dl","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":15}}},{"name":"dd","containerName":"dl","range":{"start":{"line":2,"character":1},"end":{"line":17,"character":6}}},{"name":"dl","containerName":"dd","range":{"start":{"line":4,"character":2},"end":{"line":7,"character":7}}},{"name":"dt","containerName":"dl","range":{"start":{"line":5,"character":3},"end":{"line":5,"character":17}}},{"name":"dd","containerName":"dl","range":{"start":{"line":6,"character":3},"end":{"line":6,"character":17}}},{"name":"foo-bar","containerName":"dd","range":{"start":{"line":9,"character":2},"end":{"line":12,"character":12}}},{"name":"dt","containerName":"foo-bar","range":{"start":{"line":10,"character":3},"end":{"line":10,"character":17}}},{"name":"dd","containerName":"foo-bar","range":{"start":{"line":11,"character":3},"end":{"line":11,"character":17}}},{"name":"div","containerName":"dd","range":{"start":{"line":14,"character":2},"end":{"line":16,"character":8}}},{"name":"dt","containerName":"div","range":{"start":{"line":15,"character":3},"end":{"line":15,"character":19}}}]
+=== 460 packages/svelte/tests/validator/samples/invalid-node-placement-7/input.svelte	symbols.json
+[{"name":"some-table","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":13}}},{"name":"tbody","containerName":"some-table","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":16}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":8,"character":6}}},{"name":"tbody","containerName":"div","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":16}}}]
+=== 303 packages/svelte/tests/validator/samples/invalid-node-placement-8/input.svelte	symbols.json
+[{"name":"table.Im.not.{counted}.as.text.in.the.table","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":8}}},{"name":"tbody","containerName":"table.Im.not.{counted}.as.text.in.the.table","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":26}}}]
 === 450 packages/svelte/tests/validator/samples/invalid-node-placement-template/input.svelte	symbols.json
 [{"name":"template","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":11}}},{"name":"tr","containerName":"template","range":{"start":{"line":1,"character":1},"end":{"line":4,"character":6}}},{"name":"td","containerName":"tr","range":{"start":{"line":2,"character":2},"end":{"line":2,"character":11}}},{"name":"td","containerName":"tr","range":{"start":{"line":3,"character":2},"end":{"line":3,"character":11}}}]
+=== 545 packages/svelte/tests/validator/samples/invalid-node-placement/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":6}}},{"name":"a","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":5,"character":5}}},{"name":"div","containerName":"a","range":{"start":{"line":2,"character":2},"end":{"line":4,"character":8}}},{"name":"p","containerName":"div","range":{"start":{"line":3,"character":3},"end":{"line":3,"character":38}}},{"name":"a","containerName":"p","range":{"start":{"line":3,"character":6},"end":{"line":3,"character":34}}}]
 === 895 packages/svelte/tests/validator/samples/invalid-self-closing-tag/input.svelte	symbols.json
 [{"name":"link","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":8}}},{"name":"svg","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":16}}},{"name":"g","containerName":"svg","range":{"start":{"line":2,"character":5},"end":{"line":2,"character":10}}},{"name":"math","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":23}}},{"name":"mspace","containerName":"math","range":{"start":{"line":3,"character":6},"end":{"line":3,"character":16}}},{"name":"enhanced:img","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":16}}},{"name":"div","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":7}}},{"name":"my-thing","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":12}}}]
 === 113 packages/svelte/tests/validator/samples/js-scope-catch-clause/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":15,"character":9}}}]
+=== 461 packages/svelte/tests/validator/samples/let-directive/input.svelte	symbols.json
+[{"name":"svelte:self","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":34}}},{"name":"Component","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":29}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":17}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":37}}}]
+=== 110 packages/svelte/tests/validator/samples/logic-block-in-attribute/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":41}}}]
+=== 115 packages/svelte/tests/validator/samples/logic-block-in-textarea/input.svelte	symbols.json
+[{"name":"textarea","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":11}}}]
 === 112 packages/svelte/tests/validator/samples/module-script-reactive-declaration/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 223 packages/svelte/tests/validator/samples/multiple-script-default-context/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}}]
+=== 223 packages/svelte/tests/validator/samples/multiple-script-module-context/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}}]
 === 112 packages/svelte/tests/validator/samples/multiple-var-same-name/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
 === 112 packages/svelte/tests/validator/samples/mutate-derived-private-field/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}}]
+=== 121 packages/svelte/tests/validator/samples/namespace-invalid/input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":56}}}]
+=== 121 packages/svelte/tests/validator/samples/namespace-non-literal/input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":32}}}]
 === 335 packages/svelte/tests/validator/samples/no-missing-declarations-for-same-node-let-variable/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Bla","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":6}}},{"name":"button","containerName":"Bla","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":83}}}]
 === 112 packages/svelte/tests/validator/samples/no-runes-mode/input.svelte	symbols.json
@@ -4949,6 +5513,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 448 packages/svelte/tests/validator/samples/non-invalid-node-placement-if-snippet/input.svelte	symbols.json
 [{"name":"table","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":8}}},{"name":"tbody","containerName":"table","range":{"start":{"line":1,"character":1},"end":{"line":8,"character":9}}},{"name":"tr","containerName":"tbody","range":{"start":{"line":2,"character":2},"end":{"line":7,"character":7}}},{"name":"td","containerName":"tr","range":{"start":{"line":5,"character":4},"end":{"line":5,"character":30}}}]
+=== 112 packages/svelte/tests/validator/samples/reactive-declaration-cyclical/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}}]
 === 114 packages/svelte/tests/validator/samples/reassign-derived-private-public-field/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":12,"character":11}}}]
 === 330 packages/svelte/tests/validator/samples/rest-eachblock-binding-2/input.svelte	symbols.json
@@ -4957,6 +5523,16 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":73}}},{"name":"br","containerName":"","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":6}}}]
 === 330 packages/svelte/tests/validator/samples/rest-eachblock-binding/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":73}}},{"name":"br","containerName":"","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":6}}}]
+=== 112 packages/svelte/tests/validator/samples/rune-invalid-spread-derived-by/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/rune-invalid-spread-derived/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/rune-invalid-spread-state-raw/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/rune-invalid-spread-state/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 562 packages/svelte/tests/validator/samples/runes-legacy-syntax-warnings-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":39}}},{"name":"Button","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":40}}},{"name":"Button","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":40}}},{"name":"button","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":40}}}]
 === 672 packages/svelte/tests/validator/samples/runes-legacy-syntax-warnings/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":40}}},{"name":"Button","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":40}}},{"name":"slot","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":13}}},{"name":"slot","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":24}}},{"name":"button","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":40}}}]
 === 331 packages/svelte/tests/validator/samples/runes-referenced-nonstate-2/input.svelte	symbols.json
@@ -4969,6 +5545,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 232 packages/svelte/tests/validator/samples/script-context-module-runes-deprecated/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/script-invalid-context/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 113 packages/svelte/tests/validator/samples/script-invalid-spread-attribute/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":28}}}]
 === 113 packages/svelte/tests/validator/samples/script-unknown-attribute/input.svelte	symbols.json
@@ -4981,12 +5559,18 @@
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":49}}},{"name":"h1","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":13}}},{"name":"slot","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":5,"character":7}}},{"name":"span","containerName":"slot","range":{"start":{"line":4,"character":2},"end":{"line":4,"character":20}}},{"name":"style","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":17,"character":8}}}]
 === 551 packages/svelte/tests/validator/samples/slot-attribute-component/input.svelte	symbols.json
 [{"name":"Foo","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":27}}},{"name":"Foo","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":27}}},{"name":"Foo","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":7,"character":6}}},{"name":"Foo","containerName":"Foo","range":{"start":{"line":4,"character":8},"end":{"line":4,"character":35}}},{"name":"Foo","containerName":"Foo","range":{"start":{"line":5,"character":8},"end":{"line":5,"character":35}}}]
+=== 110 packages/svelte/tests/validator/samples/slot-attribute-invalid/input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":29}}}]
 === 345 packages/svelte/tests/validator/samples/slot-warning-ignore/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":8,"character":12}}},{"name":"div","containerName":"Component","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":35}}}]
 === 345 packages/svelte/tests/validator/samples/slot-warning/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":12}}},{"name":"div","containerName":"Component","range":{"start":{"line":6,"character":1},"end":{"line":6,"character":35}}}]
 === 345 packages/svelte/tests/validator/samples/slot-warning2/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":8,"character":12}}},{"name":"div","containerName":"Component","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":35}}}]
+=== 112 packages/svelte/tests/validator/samples/snippet-already-declared/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 227 packages/svelte/tests/validator/samples/snippet-shadowing-prop/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":8,"character":12}}}]
 === 2 packages/svelte/tests/validator/samples/snippet-whitespace-ok/input.svelte	symbols.json
 []
 === 112 packages/svelte/tests/validator/samples/state-referenced-locally-props-identifier/input.svelte	symbols.json
@@ -4999,8 +5583,16 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
 === 112 packages/svelte/tests/validator/samples/store-runes-conflict/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 113 packages/svelte/tests/validator/samples/style-directive-modifiers-invalid/input.svelte	symbols.json
+[{"name":"button","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":39}}}]
 === 354 packages/svelte/tests/validator/samples/svelte-component-deprecated/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":4,"character":9}}},{"name":"svelte:component","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":29}}}]
+=== 357 packages/svelte/tests/validator/samples/svelte-fragment-placement-2/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:fragment","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":18}}},{"name":"div","containerName":"svelte:fragment","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":16}}}]
+=== 586 packages/svelte/tests/validator/samples/svelte-fragment-placement/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Nested","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":10,"character":9}}},{"name":"div","containerName":"Nested","range":{"start":{"line":5,"character":1},"end":{"line":9,"character":7}}},{"name":"svelte:fragment","containerName":"div","range":{"start":{"line":6,"character":2},"end":{"line":8,"character":20}}},{"name":"div","containerName":"svelte:fragment","range":{"start":{"line":7,"character":3},"end":{"line":7,"character":18}}}]
+=== 118 packages/svelte/tests/validator/samples/svelte-head-attributes/input.svelte	symbols.json
+[{"name":"svelte:head","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":29}}}]
 === 232 packages/svelte/tests/validator/samples/svelte-ignore-non-reactive-update/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":24}}},{"name":"script","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":7,"character":9}}}]
 === 443 packages/svelte/tests/validator/samples/svelte-self-deprecated/input.svelte	symbols.json
@@ -5011,10 +5603,56 @@
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":45}}}]
 === 121 packages/svelte/tests/validator/samples/tag-hyphen/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":42}}}]
+=== 121 packages/svelte/tests/validator/samples/tag-invalid/input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":42}}}]
+=== 121 packages/svelte/tests/validator/samples/tag-non-string/input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":36}}}]
+=== 121 packages/svelte/tests/validator/samples/tag-reserved/input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":44}}}]
+=== 115 packages/svelte/tests/validator/samples/textarea-value-children/input.svelte	symbols.json
+[{"name":"textarea","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":11}}}]
+=== 240 packages/svelte/tests/validator/samples/title-no-attributes/input.svelte	symbols.json
+[{"name":"svelte:head","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":14}}},{"name":"title","containerName":"svelte:head","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":48}}}]
+=== 358 packages/svelte/tests/validator/samples/title-no-children/input.svelte	symbols.json
+[{"name":"svelte:head","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":14}}},{"name":"title","containerName":"svelte:head","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":49}}},{"name":"strong","containerName":"title","range":{"start":{"line":1,"character":11},"end":{"line":1,"character":35}}}]
+=== 221 packages/svelte/tests/validator/samples/transition-duplicate-in-transition/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":36}}}]
+=== 221 packages/svelte/tests/validator/samples/transition-duplicate-in/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":28}}}]
+=== 221 packages/svelte/tests/validator/samples/transition-duplicate-out-transition/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":37}}}]
+=== 221 packages/svelte/tests/validator/samples/transition-duplicate-out/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":30}}}]
+=== 221 packages/svelte/tests/validator/samples/transition-duplicate-transition-in/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":36}}}]
+=== 221 packages/svelte/tests/validator/samples/transition-duplicate-transition-out/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":37}}}]
+=== 221 packages/svelte/tests/validator/samples/transition-duplicate-transition/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":44}}}]
+=== 224 packages/svelte/tests/validator/samples/transition-on-component/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"Widget","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":16}}}]
+=== 112 packages/svelte/tests/validator/samples/ts-unsupported-accessor/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/ts-unsupported-decorator/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/ts-unsupported-enum/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/ts-unsupported-modifier-readonly/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/ts-unsupported-modifier/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 112 packages/svelte/tests/validator/samples/ts-unsupported-namespace/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
 === 895 packages/svelte/tests/validator/samples/unknown-code/input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":31}}},{"name":"div","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":5,"character":6}}},{"name":"img","containerName":"div","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":29}}},{"name":"div","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":10,"character":6}}},{"name":"img","containerName":"div","range":{"start":{"line":9,"character":1},"end":{"line":9,"character":29}}},{"name":"div","containerName":"","range":{"start":{"line":13,"character":0},"end":{"line":13,"character":17}}},{"name":"div","containerName":"","range":{"start":{"line":16,"character":0},"end":{"line":16,"character":17}}},{"name":"div","containerName":"","range":{"start":{"line":19,"character":0},"end":{"line":19,"character":17}}}]
 === 338 packages/svelte/tests/validator/samples/use-the-platform/input.svelte	symbols.json
 [{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":27}}},{"name":"label","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":36}}},{"name":"input","containerName":"label","range":{"start":{"line":1,"character":19},"end":{"line":1,"character":28}}}]
+=== 231 packages/svelte/tests/validator/samples/window-binding-invalid-dimensions/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":40}}}]
+=== 231 packages/svelte/tests/validator/samples/window-binding-invalid-innerwidth/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":36}}}]
+=== 231 packages/svelte/tests/validator/samples/window-binding-invalid/input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":34}}}]
 === 231 packages/svelte/tests/validator/samples/window-binding-online/input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":28}}}]
 === 347 playgrounds/sandbox/scripts/main.template.svelte	symbols.json
