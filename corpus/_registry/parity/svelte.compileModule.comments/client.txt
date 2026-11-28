@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/client: 5326 match
+# svelte.compileModule.comments/client: 5324 match
 svelte/bits-ui/packages/bits-ui/src/lib/bits/command/command.svelte.ts	mismatch
 svelte/bits-ui/packages/bits-ui/src/lib/bits/menu/menu.svelte.ts	unexpected
 svelte/kite-public/src/lib/hooks/usePageHelpers.svelte.ts	unexpected
@@ -518,6 +518,7 @@ svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor5.svelte.ts	
 svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor7.svelte.ts	official-rejected
 svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor8.svelte.ts	official-rejected
 svelte/typescript/decorators/class/constructableDecoratorOnClass01.svelte.ts	official-rejected
+svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	skipped
 svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor4.svelte.ts	official-rejected
 svelte/typescript/decorators/class/constructor/parameter/decoratorOnClassConstructorParameter1.svelte.ts	official-rejected
 svelte/typescript/decorators/class/constructor/parameter/decoratorOnClassConstructorParameter5.svelte.ts	official-rejected
@@ -568,6 +569,7 @@ svelte/typescript/enums/enumConstantMembers.svelte.ts	skipped
 svelte/typescript/es2017/useObjectValuesAndEntries1.svelte.ts	skipped
 svelte/typescript/es2019/globalThisAmbientModules.svelte.ts	skipped
 svelte/typescript/es2019/importMeta/importMetaNarrowing.svelte.ts	skipped
+svelte/typescript/es2022/arbitraryModuleNamespaceIdentifiers/arbitraryModuleNamespaceIdentifiers_module.svelte.ts	skipped
 svelte/typescript/es6/arrowFunction/disallowLineTerminatorBeforeArrow.svelte.ts	refused
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments02_ES6.svelte.ts	official-rejected
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments05.svelte.ts	official-rejected
