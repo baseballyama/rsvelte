@@ -391,12 +391,18 @@ fn a_special_element_or_directive_raises_svelte_s_error() {
             Some(("svelte_element_missing_this", (23, 27))),
         ),
         (
-            "{#if foo}\n\t<svelte:self let:x></svelte:self>\n{/if}\n<Component let:x></Component>\n<div \
-             let:x></div>\n<svelte:window let:x></svelte:window>\n",
+            concat!(
+                "{#if foo}\n\t<svelte:self let:x></svelte:self>\n{/if}\n",
+                "<Component let:x></Component>\n<div let:x></div>\n",
+                "<svelte:window let:x></svelte:window>\n",
+            ),
             Some(("let_directive_invalid_placement", (114, 119))),
         ),
         (
-            "{#snippet test(group)}\n\t<input type=\"radio\" bind:group={group.name} />\n{/snippet}\n",
+            concat!(
+                "{#snippet test(group)}\n",
+                "\t<input type=\"radio\" bind:group={group.name} />\n{/snippet}\n",
+            ),
             Some(("bind_group_invalid_snippet_parameter", (44, 67))),
         ),
     ]);
