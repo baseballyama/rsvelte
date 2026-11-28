@@ -94,7 +94,8 @@ fn walk<'a>(
                 let entered = entered.map_err(here)?;
                 let attributes = tree.attributes(el.attributes);
                 directives(input, el, attributes).map_err(|e| (e.span.start_offset, e))?;
-                // Upstream meets a `let:` as it visits the attribute, after the element's own checks.
+                // Upstream meets a `let:` as it visits the attribute, after the element's own
+                // checks.
                 lets::placement(el, attributes).map_err(|e| (e.span.start_offset, e))?;
                 lets::snippet_conflict(input, el, attributes).map_err(here)?;
                 entered
