@@ -105,7 +105,13 @@ impl Parser<'_, '_> {
                             let value_start = self.position + 1;
                             let Some(len) = self.source_text[value_start..].find(quote as char)
                             else {
-                                return self.unexpected_eof();
+                                // Upstream's `read_until` fails at the end of the input before
+                                // it reads, but for the loose parser, and then requires the quote.
+                                if value_start >= self.source_text.len() && !self.loose() {
+                                    return self.unexpected_eof();
+                                }
+                                self.position = self.source_text.len();
+                                return self.expected_token(if quote == b'"' { "\"" } else { "'" });
                             };
                             value = Some(Span::new(value_start as u32, (value_start + len) as u32));
                             let quote = super::attribute::quote_token(quote);
@@ -177,8 +183,9 @@ impl Parser<'_, '_> {
             "style" => "</style",
             _ => unreachable!("only script and style have raw top-level content"),
         };
-        // Upstream's `read_until` fails at the end of the input before it reads.
-        if self.rest().is_empty() {
+        // Upstream's `read_until` fails at the end of the input before it reads, but for the loose
+        // parser.
+        if self.rest().is_empty() && !self.loose() {
             return self.unexpected_eof();
         }
         let start_offset = self.position;

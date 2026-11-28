@@ -15,7 +15,7 @@ import { sourceMap } from './source-map.js';
  *   VERSION: string,
  *   compile(source: string, options: Options): Outcome,
  *   compileModule(source: string, options: Options): Outcome,
- *   parse(source: string): Parsed,
+ *   parse(source: string, loose: boolean): Parsed,
  * }} Compiler
  */
 
@@ -67,7 +67,7 @@ export function compiler(binding) {
 			return result(source, options, binding.compileModule(source, taken(options, MODULE)));
 		},
 		/**
-		 * The modern AST: the legacy one is not supported, and the loose parser not yet.
+		 * The modern AST, strict or loose: the legacy one is not supported.
 		 * @param {string} source
 		 * @param {{ modern?: boolean, loose?: boolean }} [options]
 		 */
@@ -75,8 +75,7 @@ export function compiler(binding) {
 			if (modern !== true) {
 				throw new Error('rsvelte/compiler parses to the modern AST only: pass `modern: true`');
 			}
-			if (loose) throw new Error('rsvelte/compiler does not take `loose: true` yet');
-			const { ast, error } = binding.parse(source);
+			const { ast, error } = binding.parse(source, Boolean(loose));
 			if (error) throw compileError(diagnostic(source, undefined, error));
 			return JSON.parse(/** @type {string} */ (ast), revive);
 		},

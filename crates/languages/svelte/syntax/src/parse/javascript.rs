@@ -5,6 +5,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{ExpressionIdentifier, SyntaxError};
 
 use super::identifier::identifier_len;
+use super::loose::find_matching_bracket;
 use super::{ParseResult, Parser, javascript_error, svelte_error};
 use crate::names::is_reserved;
 use crate::syntax_tree::TokenType;
@@ -26,6 +27,48 @@ impl<'a> Parser<'a, '_> {
 
     /// The expression here, for a caller that takes it apart.
     pub(super) fn read_expression(&mut self) -> ParseResult<Expression<'a>> {
+        self.read_expression_in(b'{')
+    }
+
+    /// The expression here, inside the bracket `open`. The loose parser reads one that does not
+    /// parse as an empty identifier, up to the bracket that closes `open`, as upstream does.
+    pub(super) fn read_expression_in(&mut self, open: u8) -> ParseResult<Expression<'a>> {
+        let (start, tokens, mark) = (
+            self.position,
+            self.component.tokens.len(),
+            self.builder.mark(),
+        );
+        self.read_strict_expression().or_else(|error| {
+            self.unread_expression(start, tokens, mark, open)
+                .ok_or(error)
+        })
+    }
+
+    /// The loose parser's expression for one at `start` that does not parse: an identifier
+    /// without a name, up to the bracket that closes `open`, as upstream's
+    /// `get_loose_identifier`. `tokens` and `mark` are what was read before it.
+    pub(super) fn unread_expression(
+        &mut self,
+        start: usize,
+        tokens: usize,
+        mark: usize,
+        open: u8,
+    ) -> Option<Expression<'a>> {
+        if !self.loose() {
+            return None;
+        }
+        let end = find_matching_bracket(self.source_text, start, open)?;
+        self.builder.rewind(mark);
+        self.component.tokens.truncate(tokens);
+        self.position = end;
+        // One token for the text no parser read.
+        self.token(TokenType::JavaScript(oxc_parser::Kind::Undetermined), start);
+        let span = oxc_span::Span::new(start as u32, end as u32);
+        Some(Expression::new_identifier(span, "", &self.builder.nodes()))
+    }
+
+    /// The expression here, which even the loose parser requires to parse.
+    pub(super) fn read_strict_expression(&mut self) -> ParseResult<Expression<'a>> {
         self.skip_ws();
         self.read_expression_before(self.source_text.len() as u32)
     }
