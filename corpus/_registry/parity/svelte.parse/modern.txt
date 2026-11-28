@@ -1,4 +1,4 @@
-# svelte.parse/modern: 34856 match
+# svelte.parse/modern: 34858 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -1083,9 +1083,7 @@ svelte/svelte-sonner/src/lib/Toaster.svelte	mismatch
 svelte/svelte-tiny-virtual-list/src/routes/+page.svelte	mismatch
 svelte/svelte-ux/packages/svelte-ux/src/routes/docs/components/Table/+page.svelte	mismatch
 svelte/svelte-virtuallists/src/lib/VirtualListNew.svelte	mismatch
-svelte/svelte/packages/svelte/tests/compiler-errors/samples/declaration-tag-trailing-slash/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/illegal-expression/main.svelte	js-equivalent
-svelte/svelte/packages/svelte/tests/compiler-errors/samples/unclosed-attribute-self-close-tag/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/css/samples/comment-with-apostrophe/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/css/samples/css-prune-edge-cases/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/css/samples/directive-special-character/input.svelte	mismatch

@@ -1,4 +1,4 @@
-# svelte.check/default: 35141 match
+# svelte.check/default: 35143 match
 svelte/appwrite-console/src/lib/commandCenter/panels/buckets.svelte	mismatch
 svelte/appwrite-console/src/lib/commandCenter/panels/databases.svelte	mismatch
 svelte/appwrite-console/src/lib/commandCenter/panels/files.svelte	mismatch
@@ -404,9 +404,7 @@ svelte/rsvelte/pattern/issues/3201-template-strict-param-clash.svelte	js-equival
 svelte/rsvelte/pattern/issues/3201-template-strict-proto.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3201-template-strict-with.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3220-assign-rvalue-member.svelte	js-equivalent
-svelte/svelte/packages/svelte/tests/compiler-errors/samples/declaration-tag-trailing-slash/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/illegal-expression/main.svelte	js-equivalent
-svelte/svelte/packages/svelte/tests/compiler-errors/samples/unclosed-attribute-self-close-tag/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/parser-modern/samples/loose-declaration-tag/input.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/preprocess/samples/comments/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/comments/output.svelte	mismatch

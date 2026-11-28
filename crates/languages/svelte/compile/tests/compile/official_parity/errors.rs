@@ -393,7 +393,7 @@ fn a_binding_upstream_rejects_on_its_element_is_refused_on_both_targets() {
         ("<div bind:nope={x}></div>", "bind_invalid_name"),
         (
             "{#snippet s(y)}<input type=\"radio\" bind:group={y} />{/snippet}",
-            "unsupported",
+            "bind_group_invalid_snippet_parameter",
         ),
     ] {
         let source = format!("<script>let x = $state(); let t = $state();</script>{element}");
