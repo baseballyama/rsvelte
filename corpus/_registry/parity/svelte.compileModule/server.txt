@@ -187,7 +187,6 @@ svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor5.svelte.ts	
 svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor7.svelte.ts	unexpected
 svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor8.svelte.ts	unexpected
 svelte/typescript/decorators/class/constructableDecoratorOnClass01.svelte.ts	unexpected
-svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	mismatch
 svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor4.svelte.ts	unexpected
 svelte/typescript/decorators/class/constructor/parameter/decoratorOnClassConstructorParameter1.svelte.ts	unexpected
 svelte/typescript/decorators/class/constructor/parameter/decoratorOnClassConstructorParameter5.svelte.ts	unexpected
@@ -228,7 +227,6 @@ svelte/typescript/decorators/invalid/decoratorOnVar.svelte.ts	refused
 svelte/typescript/decorators/legacyDecorators-contextualTypes.svelte.ts	unexpected
 svelte/typescript/dynamicImport/importCallExpressionGrammarError.svelte.ts	js-equivalent
 svelte/typescript/enums/awaitAndYield.svelte.ts	unexpected
-svelte/typescript/es2022/arbitraryModuleNamespaceIdentifiers/arbitraryModuleNamespaceIdentifiers_module.svelte.ts	mismatch
 svelte/typescript/es6/arrowFunction/disallowLineTerminatorBeforeArrow.svelte.ts	refused
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments05.svelte.ts	unexpected
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments07_ES6.svelte.ts	unexpected
