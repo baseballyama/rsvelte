@@ -61,7 +61,8 @@ fn an_element_is_named_by_its_tag_id_and_classes() {
 
 #[test]
 fn quotes_go_and_an_empty_value_still_counts() {
-    let text = "{#if a}\n\t<ul class=\"x {y ? \"p\" : \"q\"}\">\n\t\t<li {id}>x</li>\n\t</ul>\n{/if}\n\
+    let text = "{#if a}\n\t<ul class=\"x {y ? \"p\" : \"q\"}\">\n\t\t<li {id}>x</li>\n\
+                \t</ul>\n{/if}\n\
                 <Foo.Bar id=\"\" class=\" c\" />\n";
     assert_eq!(
         listed(text),
