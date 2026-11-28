@@ -1,4 +1,4 @@
-# svelte.lint/default: 40997 match
+# svelte.lint/default: 40999 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/rsvelte-mutants/animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	js-equivalent
@@ -571,7 +571,6 @@ svelte/svelte/packages/svelte/tests/preprocess/samples/comments/input.svelte	mis
 svelte/svelte/packages/svelte/tests/preprocess/samples/comments/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/output.svelte	mismatch
-svelte/svelte/packages/svelte/tests/validator/samples/bind-group-snippet-parameter/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/declaration-tag-already-declared/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/default-export-indirect/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/dollar-global-in-markup/input.svelte	mismatch
@@ -582,7 +581,6 @@ svelte/svelte/packages/svelte/tests/validator/samples/each-block-destructured-ob
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-invalid-context-destructured-object/input.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/validator/samples/html-block-in-attribute/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/html-block-in-textarea/input.svelte	mismatch
-svelte/svelte/packages/svelte/tests/validator/samples/let-directive/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/logic-block-in-attribute/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/logic-block-in-textarea/input.svelte	mismatch
 svelte/test262/expressions/assignmenttargettype/simple-basic-identifierreference-await.svelte.js	mismatch
