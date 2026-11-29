@@ -7,10 +7,9 @@ use oxc_ast::ast::{
     ClassElement, Declaration, ExportDeclaration, ExportDefaultDeclarationKind,
     ExportNamedDeclaration, ExportSpecifier, Expression, FormalParameter, FormalParameterRest,
     Function, FunctionBody, FunctionType, ImportDeclaration, ImportDeclarationSpecifier,
-    MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression,
+    MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression, Program,
     PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement,
-    TSModuleReference, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
-    TaggedTemplateExpression, VariableDeclarator,
+    TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
 };
 use oxc_ast::builder::AstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
@@ -18,6 +17,7 @@ use oxc_span::{GetSpan, Span};
 use oxc_syntax::scope::ScopeFlags;
 
 pub use crate::erased_comments::ErasedComments;
+use crate::instantiation::Instantiation;
 
 /// Erases the types of every node it visits.
 pub struct Strip<'a> {
@@ -146,12 +146,11 @@ pub fn is_erased_module_syntax(statement: &Statement<'_>) -> bool {
 /// Removes from a module what TypeScript's emit removes, so that nothing analyzes it.
 ///
 /// That is declarations and class members without a runtime meaning, `import A = require("a")` and
-/// `export =`. An expression keeps its types, and an enum, a namespace and a parameter property are
-/// left to be lowered.
+/// `export =`. An expression keeps its types, and an enum, a parameter property and a namespace
+/// TypeScript emits are left to be lowered.
 pub struct ModuleErasure<'a> {
     allocator: &'a Allocator,
-    /// How many namespaces that no `declare` makes ambient hold what it visits.
-    namespaces: u32,
+    instantiation: Instantiation,
     /// The spans of the statements and the class members it removed, when it records them.
     erased: Option<Vec<Span>>,
 }
@@ -164,20 +163,20 @@ impl std::fmt::Debug for ModuleErasure<'_> {
 
 impl<'a> ModuleErasure<'a> {
     #[must_use]
-    pub const fn new(allocator: &'a Allocator) -> Self {
+    pub fn new(allocator: &'a Allocator) -> Self {
         Self {
             allocator,
-            namespaces: 0,
+            instantiation: Instantiation::default(),
             erased: None,
         }
     }
 
     /// An erasure that records the spans of what it removes.
     #[must_use]
-    pub const fn recording(allocator: &'a Allocator) -> Self {
+    pub fn recording(allocator: &'a Allocator) -> Self {
         Self {
             allocator,
-            namespaces: 0,
+            instantiation: Instantiation::default(),
             erased: Some(Vec::new()),
         }
     }
@@ -190,25 +189,25 @@ impl<'a> ModuleErasure<'a> {
 }
 
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
-    /// A namespace's body is left whole to the lowering, whose binder reads its types to decide
-    /// whether the namespace is emitted; what the lowering erases there is still recorded.
-    fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
-        let in_namespace = self.namespaces > 0;
-        let erased = &mut self.erased;
-        it.retain(|s| {
-            let removable = is_erased_statement(s) && !is_namespace(s);
-            if let (true, Some(erased)) = (removable, erased.as_mut()) {
-                erased.push(s.span());
-            }
-            in_namespace || !removable
-        });
-        walk_mut::walk_statements(self, it);
+    /// Which namespaces are emitted is decided before anything goes, since an export list in one
+    /// is resolved against the declarations around it.
+    fn visit_program(&mut self, it: &mut Program<'a>) {
+        self.instantiation = Instantiation::new(it);
+        walk_mut::walk_program(self, it);
     }
 
-    fn visit_ts_namespace_declaration(&mut self, it: &mut TSNamespaceDeclaration<'a>) {
-        self.namespaces += 1;
-        walk_mut::walk_ts_namespace_declaration(self, it);
-        self.namespaces -= 1;
+    /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.
+    fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
+        let instantiation = &self.instantiation;
+        let erased = &mut self.erased;
+        it.retain(|s| {
+            let kept = !is_erased_statement(s) || instantiation.instantiates(s);
+            if let (false, Some(erased)) = (kept, erased.as_mut()) {
+                erased.push(s.span());
+            }
+            kept
+        });
+        walk_mut::walk_statements(self, it);
     }
 
     /// An import of types only is still an import.
@@ -259,15 +258,6 @@ fn is_bodiless_accessor(method: &MethodDefinition<'_>) -> bool {
         && !method.r#type.is_abstract()
 }
 
-/// Whether `statement` is a namespace that no `declare` makes ambient.
-fn is_namespace(statement: &Statement<'_>) -> bool {
-    let declaration = match statement {
-        Statement::ExportDeclaration(export) => Some(&export.declaration),
-        statement => statement.as_declaration(),
-    };
-    matches!(declaration, Some(Declaration::TSNamespaceDeclaration(it)) if !it.declare)
-}
-
 /// Whether TypeScript's emit for an ES module removes `statement`, an ambient enum among them,
 /// which upstream refuses in a component's script.
 pub(crate) fn is_erased_statement(statement: &Statement<'_>) -> bool {
@@ -283,47 +273,6 @@ fn is_ambient_enum(statement: &Statement<'_>) -> bool {
         statement => statement.as_declaration(),
     };
     matches!(declaration, Some(Declaration::TSEnumDeclaration(it)) if it.declare)
-}
-
-/// Whether `statement` makes TypeScript emit the namespace that holds it.
-///
-/// That is what its binder's `getModuleInstanceState` (and oxc's port of it) decides: `declare`
-/// does not change it, so an ambient value or enum does, and a nested namespace does when its own
-/// body does.
-#[must_use]
-pub fn instantiates_namespace(statement: &Statement<'_>) -> bool {
-    let declaration = match statement {
-        Statement::TSInterfaceDeclaration(_)
-        | Statement::TSTypeAliasDeclaration(_)
-        | Statement::TSImportEqualsDeclaration(_) => return false,
-        // oxc resolves what each name exports; a list of types only is the approximation here.
-        Statement::ExportNamedDeclaration(export) => {
-            return !export.specifiers.iter().all(is_type_export);
-        }
-        Statement::ExportDeclaration(export) => &export.declaration,
-        statement => match statement.as_declaration() {
-            Some(declaration) => declaration,
-            None => return true,
-        },
-    };
-    match declaration {
-        Declaration::TSNamespaceDeclaration(it) => namespace_instantiates(it),
-        Declaration::TSExternalModuleDeclaration(it) => {
-            (it.body.as_ref()).is_none_or(|block| block.body.iter().any(instantiates_namespace))
-        }
-        Declaration::TSInterfaceDeclaration(_) | Declaration::TSTypeAliasDeclaration(_) => false,
-        // An exported import equals is a value.
-        _ => true,
-    }
-}
-
-fn namespace_instantiates(namespace: &TSNamespaceDeclaration<'_>) -> bool {
-    match &namespace.body {
-        TSNamespaceDeclarationBody::TSModuleBlock(block) => {
-            block.body.iter().any(instantiates_namespace)
-        }
-        TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => namespace_instantiates(inner),
-    }
 }
 
 fn is_type_import(specifier: &ImportDeclarationSpecifier<'_>) -> bool {

@@ -10,12 +10,20 @@ fn a_typescript_module_drops_a_namespace_re_export() {
     let erased = "exportconstx=1;";
     let empty = "letN;(function(_N){})(N||(N={}));exportconstx=1;";
     let value = "letN;(function(_N){constv=1;})(N||(N={}));exportconstx=1;";
+    let outer = "constv=1;letN;(function(_N){})(N||(N={}));exportconstx=1;";
     for (source, want) in [
         ("namespace N { type T = 1; export { T }; }", erased),
         ("namespace N { interface I {} export { I }; }", erased),
         ("namespace N { type T = 1; export type { T }; }", erased),
         ("namespace N { type T = 1; export { T as U }; }", erased),
         ("type T = 1;\nnamespace N { export { T }; }", erased),
+        ("interface T {}\nnamespace N { export { T }; }", erased),
+        ("namespace N { export { T }; type T = 1; }", erased),
+        (
+            "namespace M { export type Q = 1; }\nnamespace N { export { M }; }",
+            erased,
+        ),
+        ("namespace N { export {}; }", erased),
         (
             "namespace N { namespace M { type T = 1; export { T }; } }",
             erased,
@@ -23,6 +31,19 @@ fn a_typescript_module_drops_a_namespace_re_export() {
         ("namespace N { const v = 1; export { v }; }", value),
         ("namespace N { const v = 1; export { v as w }; }", value),
         ("namespace N { export { Math }; }", empty),
+        (
+            "import type { T } from 'x';\nnamespace N { export { T }; }",
+            empty,
+        ),
+        ("namespace N { export { T } from 'x'; }", empty),
+        ("namespace N { export * from 'x'; }", empty),
+        ("const v = 1;\nnamespace N { export { v }; }", outer),
+        // TypeScript's binder does not read `type` on an export list.
+        ("const v = 1;\nnamespace N { export type { v }; }", outer),
+        (
+            "namespace N { type T = 1; const T = 2; export { T }; }",
+            "letN;(function(_N){constT=2;})(N||(N={}));exportconstx=1;",
+        ),
         (
             "namespace N { declare const v: number; export { v }; }",
             empty,

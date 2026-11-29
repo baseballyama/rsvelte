@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/server: 5070 match
+# svelte.compileModule.comments/server: 5072 match
 svelte/bits-ui/packages/bits-ui/src/lib/bits/menu/menu.svelte.ts	unexpected
 svelte/kite-public/src/lib/hooks/usePageHelpers.svelte.ts	unexpected
 svelte/kite-public/src/lib/stores/categories.svelte.ts	unexpected
@@ -708,7 +708,6 @@ svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction5_es6.svelte.ts
 svelte/typescript/async/es6/asyncAwait_es6.svelte.ts	skipped
 svelte/typescript/async/es6/asyncConstructor_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/asyncEnum_es6.svelte.ts	official-rejected
-svelte/typescript/async/es6/asyncModule_es6.svelte.ts	refused
 svelte/typescript/async/es6/asyncSetter_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/asyncWithVarShadowing_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration11_es6.svelte.ts	official-rejected
@@ -1147,7 +1146,6 @@ svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList1.svelte.
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/Protected/Protected1.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/Protected/Protected2.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected4.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected7.svelte.ts	refused

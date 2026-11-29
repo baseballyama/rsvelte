@@ -2,4 +2,4 @@
 '@rsvelte/cli': patch
 ---
 
-A `.svelte.ts` module drops an `export { … }` list inside a namespace, as TypeScript's emit does, instead of printing it into the namespace's function. A namespace whose body holds only types and such a list is no longer emitted.
+An `export { … }` list inside a namespace now resolves its names as TypeScript's emit does. `ts.compile` and a `.svelte.ts` module erase a namespace whose list names only types, where `ts.compile` refused it before. A `.svelte.ts` module also drops the list instead of printing it into the namespace's function.

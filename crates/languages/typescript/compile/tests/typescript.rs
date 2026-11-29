@@ -361,3 +361,49 @@ fn an_ambient_enum_is_erased_and_instantiates_its_namespace() {
         );
     }
 }
+
+#[test]
+fn a_namespace_whose_export_list_names_only_types_is_erased() {
+    // TypeScript 6.0.3's `transpileModule` looks each name up around the list.
+    for typescript in [
+        "namespace N { type T = 1; export { T }; }\nexport const x = 1;",
+        "type T = 1;\nnamespace N { export { T }; }\nexport const x = 1;",
+        "namespace O { type T = 1; namespace N { export { T }; } }\nexport const x = 1;",
+        "namespace M { export type Q = 1; }\nnamespace N { export { M }; }\nexport const x = 1;",
+        "namespace N { export { T }; type T = 1; }\nexport const x = 1;",
+        "function f() { type T = 1; namespace N { export { T }; } }\nexport const x = 1;",
+    ] {
+        assert_eq!(erasure_feature(typescript), None, "{typescript}");
+        let erased = if typescript.starts_with("function") {
+            "function f() {}\nexport const x = 1;"
+        } else {
+            "export const x = 1;"
+        };
+        assert_eq!(erase(typescript), javascript(erased), "{typescript}");
+    }
+    // It emits the namespace for a name that is a value or that no list declares.
+    for (typescript, namespace) in [
+        (
+            "namespace N { export { U }; }\nexport const x = 1;",
+            "namespace N { export { U }; }",
+        ),
+        (
+            "declare const v: number;\nnamespace N { export { v }; }",
+            "namespace N { export { v }; }",
+        ),
+        (
+            "namespace N { type T = 1; const T = 2; export { T }; }",
+            "namespace N { type T = 1; const T = 2; export { T }; }",
+        ),
+        (
+            "{ namespace N { export const a = 1; } }",
+            "namespace N { export const a = 1; }",
+        ),
+    ] {
+        assert_eq!(
+            erasure_feature(typescript),
+            Some((Feature::NamespaceWithValues, namespace.to_owned())),
+            "{typescript}"
+        );
+    }
+}
