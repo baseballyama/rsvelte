@@ -50,11 +50,17 @@ fn a_typescript_module_drops_a_namespace_re_export() {
         ),
         (
             "namespace A { export { B }; const v = 1; }\nnamespace B { export { A }; }",
-            "letA;(function(_A){constv=1;})(A||(A={}));letB;(function(_B){})(B||(B={}));exportconstx=1;",
+            concat!(
+                "letA;(function(_A){constv=1;})(A||(A={}));",
+                "letB;(function(_B){})(B||(B={}));exportconstx=1;"
+            ),
         ),
         (
             "namespace B { export { A }; }\nnamespace A { export { B }; const v = 1; }",
-            "letB;(function(_B){})(B||(B={}));letA;(function(_A){constv=1;})(A||(A={}));exportconstx=1;",
+            concat!(
+                "letB;(function(_B){})(B||(B={}));",
+                "letA;(function(_A){constv=1;})(A||(A={}));exportconstx=1;"
+            ),
         ),
         (
             "export as namespace T;\ntype T = 1;\nnamespace N { export { T }; }",
