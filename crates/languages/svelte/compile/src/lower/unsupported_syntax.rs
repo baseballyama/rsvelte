@@ -15,7 +15,7 @@ use super::attributes::is_directive;
 use super::bindings::property_of;
 use super::global_binding_table::GlobalBinding;
 use super::javascript::member_root;
-use super::unsupported;
+use super::{invalid, unsupported};
 use crate::input::{CompileInput, Target};
 
 pub(super) fn refuse(input: &CompileInput<'_>, res: &Resolution) -> Result<(), Diagnostic> {
@@ -317,8 +317,15 @@ fn check_element_binding(
         let snippet = member_root(source.get_inner_expression())
             .and_then(|root| res.symbol(root))
             .is_some_and(|symbol| res.binding(symbol).kind == BindingKind::Snippet);
-        // Upstream rejects a group of a getter and a setter, or of a snippet's parameter.
-        if is_accessors(input, target) || snippet {
+        if snippet {
+            return invalid(
+                "bind_group_invalid_snippet_parameter",
+                "Cannot `bind:group` to a snippet parameter",
+                a.span,
+            );
+        }
+        // Upstream rejects a group of a getter and a setter.
+        if is_accessors(input, target) {
             return unsupported("this `bind:group` target", a.span);
         }
     }
