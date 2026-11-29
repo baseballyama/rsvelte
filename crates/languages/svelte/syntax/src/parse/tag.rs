@@ -58,7 +58,14 @@ impl Parser<'_, '_> {
             Err(_) if keyword == "type" && self.expression_ends_tag(start_offset, mark) => {
                 return Ok(None);
             }
-            Err(error) => return Err(javascript_failure(error)),
+            Err(error) => {
+                let failure = javascript_failure(error);
+                // Upstream reads a statement that runs to the end of the input as unclosed.
+                if failure.span.start_offset as usize == self.source_text.len() {
+                    return self.unexpected_eof();
+                }
+                return Err(failure);
+            }
         };
         let declaration = match statement {
             Statement::VariableDeclaration(declaration) => declaration,

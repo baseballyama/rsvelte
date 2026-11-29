@@ -293,6 +293,12 @@ impl Parser<'_, '_> {
     #[cold]
     fn unclosed_before_tag_end(&self, error: Diagnostic, closing: u8) -> Diagnostic {
         let at = error.span.start_offset as usize;
+        // Oxc rejects an unterminated regular expression at its `/`, acorn just past it.
+        let at = if self.source_text.get(at..at + 2) == Some("/>") {
+            at + 1
+        } else {
+            at
+        };
         let before_tag_end = at > 0 && self.source_text.get(at - 1..=at) == Some("/>");
         if error.code != "js_parse_error" || !before_tag_end {
             return error;
@@ -316,3 +322,6 @@ pub(super) const fn quote_token(q: u8) -> TokenType {
         TokenType::SingleQuote
     }
 }
+
+#[cfg(test)]
+mod tests;
