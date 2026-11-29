@@ -1,4 +1,4 @@
-# svelte.lint/default: 41011 match
+# svelte.lint/default: 41012 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/rsvelte-mutants/animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	js-equivalent
@@ -558,7 +558,6 @@ svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-export-let/mai
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-wrong-derived-args/main.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/runes-wrong-derived-args/main.svelte.js	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/store-autosub-context-module/main.svelte	mismatch
-svelte/svelte/packages/svelte/tests/migrate/samples/css-ignore/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/comments/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/comments/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/input.svelte	mismatch

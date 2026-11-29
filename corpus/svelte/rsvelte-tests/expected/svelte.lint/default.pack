@@ -77,9 +77,6 @@
 
 === 0 js/scripts/compat-lsp/mechanism.test.mjs/fc77f34582ff0f3f.svelte	lint.txt
 
-=== 86 rsvelte/runtime_api/failures_do_not_expose_compiler_phase_errors/cae0c88bd9675a5a.svelte	lint.txt
-1:0 - - "Parsing error: `<div>` was left open\nhttps://svelte.dev/e/element_unclosed"
-
 === 100 rsvelte/runtime_api/fixed_css_scope_is_frozen_in_facts_and_runtime_output/0115c930074f2e71.svelte	lint.txt
 1:8 1:13 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
@@ -240,9 +237,6 @@
 
 === 89 rsvelte_check/svelte_check/overlay/tests/relative_tsconfig_path_still_resolves_paths_aliases_that_escape_cwd/413c0fb87e01698a.svelte	lint.txt
 1:1 1:68 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-
-=== 85 rsvelte_check/svelte_check/runner/tests/compiler_errors_keep_their_specific_code/4e810ce2e7d5e62e.svelte	lint.txt
-3:7 - - "Parsing error: Expected token </style\nhttps://svelte.dev/e/expected_token"
 
 === 82 rsvelte_check/svelte_check/runner/tests/compiler_errors_keep_their_specific_code/a2b0f77fff2325e8.svelte	lint.txt
 1:1 - - "Parsing error: Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error"
@@ -1103,12 +1097,6 @@
 
 === 86 rsvelte_language_server/folding/tests/no_input_panics/86b5bd8280a5edfd.svelte	lint.txt
 2:0 - - "Parsing error: `<div>` was left open\nhttps://svelte.dev/e/element_unclosed"
-
-=== 132 rsvelte_language_server/folding/tests/no_input_panics/94343e3237a4bce8.svelte	lint.txt
-1:0 - - "Parsing error: `</div>` attempted to close an element that was not open\nhttps://svelte.dev/e/element_invalid_closing_tag"
-
-=== 86 rsvelte_language_server/folding/tests/no_input_panics/975a1cfd04076805.svelte	lint.txt
-1:1 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
 === 86 rsvelte_language_server/folding/tests/no_input_panics/a2c04a7ff655c756.svelte	lint.txt
 2:8 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
