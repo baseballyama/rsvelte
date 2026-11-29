@@ -100,7 +100,9 @@ impl Offer<'_> {
             return self.references();
         };
         let tag = element.name.text(self.text);
-        if offset < element.start_tag_end {
+        let in_start_tag = offset < element.start_tag_end
+            || (element.start_tag_open && offset == element.start_tag_end);
+        if in_start_tag {
             // The server leaves a component's attributes to the TypeScript part.
             if is_component(tag) {
                 return Vec::new();
@@ -519,62 +521,74 @@ impl Task for Completions {
 /// writes them.
 fn listed(component: &Component, text: &str) -> String {
     let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
-    let at = |byte: u32| {
-        let at = lines.line_column(byte);
-        format!("{}:{}", at.line - 1, at.column)
-    };
     let markup = Markup::new(component, text);
     let mut out = String::new();
     for offset in crate::asked::asked(component, text) {
         let items = completions(&markup, text, offset, true);
-        let mut hash = Sha256::new();
-        for (index, item) in items.iter().enumerate() {
-            if index > 0 {
-                hash.update("\u{2}");
-            }
-            let (kind, value) = match &item.documentation {
-                Some(Contents::Markup {
-                    markdown: true,
-                    value,
-                }) => ("markdown:", value.as_str()),
-                Some(Contents::Markup {
-                    markdown: false,
-                    value,
-                }) => ("plaintext:", value.as_str()),
-                Some(Contents::Text(value)) => ("text:", value.as_str()),
-                None => ("", ""),
-            };
-            let range = format!(
-                "{}-{}",
-                at(item.span.start_offset),
-                at(item.span.end_offset)
-            );
-            let format = if item.snippet { "2" } else { "1" };
-            let command = if item.suggest_again {
-                "editor.action.triggerSuggest"
-            } else {
-                ""
-            };
-            let fields = [
-                item.label.as_str(),
-                &item.kind.number().to_string(),
-                item.sort_text.as_deref().unwrap_or_default(),
-                item.filter_text.as_deref().unwrap_or_default(),
-                "",
-                format,
-                &range,
-                &item.new_text,
-                &format!("{kind}{value}"),
-                command,
-            ];
-            hash.update(fields.join("\u{1}"));
-        }
         // Writing to a `String` cannot fail.
-        _ = write!(out, "{} {} 0 ", at(offset), items.len());
-        for byte in &hash.finalize()[..8] {
-            _ = write!(out, "{byte:02x}");
+        _ = writeln!(
+            out,
+            "{} {}",
+            position(&lines, offset),
+            described(&lines, &items)
+        );
+    }
+    out
+}
+
+/// The protocol's `line:character` of `offset`.
+fn position(lines: &LineIndex, offset: u32) -> String {
+    let at = lines.line_column(offset);
+    format!("{}:{}", at.line - 1, at.column)
+}
+
+/// How many `items` there are, that the list is complete, and the sha256 of the items' fields.
+fn described(lines: &LineIndex, items: &[Completion]) -> String {
+    let mut hash = Sha256::new();
+    for (index, item) in items.iter().enumerate() {
+        if index > 0 {
+            hash.update("\u{2}");
         }
-        out.push('\n');
+        let (kind, value) = match &item.documentation {
+            Some(Contents::Markup {
+                markdown: true,
+                value,
+            }) => ("markdown:", value.as_str()),
+            Some(Contents::Markup {
+                markdown: false,
+                value,
+            }) => ("plaintext:", value.as_str()),
+            Some(Contents::Text(value)) => ("text:", value.as_str()),
+            None => ("", ""),
+        };
+        let range = format!(
+            "{}-{}",
+            position(lines, item.span.start_offset),
+            position(lines, item.span.end_offset)
+        );
+        let format = if item.snippet { "2" } else { "1" };
+        let command = if item.suggest_again {
+            "editor.action.triggerSuggest"
+        } else {
+            ""
+        };
+        let fields = [
+            item.label.as_str(),
+            &item.kind.number().to_string(),
+            item.sort_text.as_deref().unwrap_or_default(),
+            item.filter_text.as_deref().unwrap_or_default(),
+            "",
+            format,
+            &range,
+            &item.new_text,
+            &format!("{kind}{value}"),
+            command,
+        ];
+        hash.update(fields.join("\u{1}"));
+    }
+    let mut out = format!("{} 0 ", items.len());
+    for byte in &hash.finalize()[..8] {
+        _ = write!(out, "{byte:02x}");
     }
     out
 }

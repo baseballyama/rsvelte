@@ -21,8 +21,10 @@ pub struct Markup {
 pub(crate) struct Element {
     pub(crate) name: Span,
     pub(crate) span: Span,
-    /// Where its start tag ends, after its `>`.
+    /// Where its start tag ends: after its `>`, or where the next tag starts when it has none yet.
     pub(crate) start_tag_end: u32,
+    /// Its start tag has no `>` yet, as while it is typed, so the place where it ends is in it.
+    pub(crate) start_tag_open: bool,
     /// Where its end tag starts, and the name in it.
     pub(crate) end_tag: Option<(u32, Span)>,
     /// Its end tag, a `/>` or being void closed it, rather than another element's tag.
@@ -139,6 +141,7 @@ fn element(component: &Component, text: &str, item: Item<'_>) -> Option<Element>
                 name,
                 span,
                 start_tag_end,
+                start_tag_open: false,
                 end_tag: end_tag(component, span),
                 closed: true,
                 attributes,
@@ -167,14 +170,30 @@ fn element(component: &Component, text: &str, item: Item<'_>) -> Option<Element>
                 })
                 .collect();
             let inner = outline::within(component, text, *children);
+            let start_tag_open = !(component.tokens.within(*start_tag).iter())
+                .any(|token| matches!(token.kind, TokenType::TagEnd | TokenType::SelfClose));
+            // The loose parser ends an open start tag at its last attribute; the server's scanner
+            // reads it up to the next tag.
+            let (start_tag_end, span) = if start_tag_open {
+                let next = (component.tokens.from_offset(start_tag.end_offset).iter())
+                    .find(|token| matches!(token.kind, TokenType::TagOpen | TokenType::EndTagOpen))
+                    .map_or(text.len() as u32, |token| token.span.start_offset);
+                (
+                    next,
+                    Span::new(span.start_offset, span.end_offset.max(next)),
+                )
+            } else {
+                (start_tag.end_offset, *span)
+            };
             Some(Element {
                 name: *name,
-                span: *span,
-                start_tag_end: start_tag.end_offset,
+                span,
+                start_tag_end,
+                start_tag_open,
                 end_tag: (*end == ElementEnd::EndTag)
-                    .then(|| end_tag(component, *span))
+                    .then(|| end_tag(component, span))
                     .flatten(),
-                closed: matches!(end, ElementEnd::EndTag | ElementEnd::StartTag),
+                closed: !start_tag_open && matches!(end, ElementEnd::EndTag | ElementEnd::StartTag),
                 attributes,
                 children: elements(component, text, &inner),
             })
