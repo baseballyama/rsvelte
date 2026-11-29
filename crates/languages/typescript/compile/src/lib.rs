@@ -14,6 +14,7 @@ pub use task::register;
 pub mod build;
 mod erased_comments;
 pub mod features;
+pub mod instantiation;
 pub mod original_text;
 pub mod parentheses;
 pub mod print;

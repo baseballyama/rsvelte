@@ -1,4 +1,4 @@
-# svelte.compileModule/client: 5651 match
+# svelte.compileModule/client: 5653 match
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	js-equivalent
@@ -158,7 +158,6 @@ svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction3_es6.svelte.ts
 svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction4_es6.svelte.ts	unexpected
 svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction5_es6.svelte.ts	js-equivalent
 svelte/typescript/async/es6/asyncEnum_es6.svelte.ts	js-equivalent
-svelte/typescript/async/es6/asyncModule_es6.svelte.ts	refused
 svelte/typescript/async/es6/asyncSetter_es6.svelte.ts	js-equivalent
 svelte/typescript/async/es6/asyncWithVarShadowing_es6.svelte.ts	js-equivalent
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration11_es6.svelte.ts	unexpected
@@ -418,7 +417,6 @@ svelte/typescript/parser/ecmascript5/ObjectTypes/parserObjectType6.svelte.ts	ref
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList1.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected1.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/Protected/Protected2.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected4.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected7.svelte.ts	refused
