@@ -181,6 +181,8 @@ svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_names
 svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_namespace_shape_as_a_js_parse_error/e2a752406ba26629.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_namespace_shape_as_a_js_parse_error/fb9aac17933af83e.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_svelte_js_module_is_rejected/bceff6930784d387.svelte.js	official-rejected
+svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte.js	official-rejected
+svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	official-rejected
 svelte/rsvelte/lint/no-svelte-internal/07-module.svelte.js	official-rejected
 svelte/rsvelte/lint/prefer-derived-over-derived-by/21-module-js.svelte.js	official-rejected
 svelte/rsvelte/lint/prefer-destructured-store-props/20-module-surface.svelte.js	official-rejected
