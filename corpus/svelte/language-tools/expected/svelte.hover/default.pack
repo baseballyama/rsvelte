@@ -144,6 +144,18 @@
 4:8 4:8-4:12 markdown c3c057cf2310ba0b
 9:2 9:2-9:8 markdown a8665280a436c6a6
 
+=== 405 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
+9:23 9:23-9:26 markdown 4a87e9ccd6f2c172
+12:1 12:1-12:2 markdown d23d57b2c55694f8
+12:18 12:18-12:19 markdown d23d57b2c55694f8
+14:1 14:1-14:2 markdown d23d57b2c55694f8
+14:16 14:16-14:17 markdown d23d57b2c55694f8
+15:1 15:1-15:6 markdown 01ba790ba8f17476
+
 === 241 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -196,6 +208,10 @@
 === 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 2:2 2:2-2:5 markdown 4a87e9ccd6f2c172
+
+=== 61 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	error.txt
+Unexpected character ' '
+https://svelte.dev/e/js_parse_error
 
 === 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	hover.txt
 0:1 0:1-0:2 markdown d23d57b2c55694f8
@@ -386,6 +402,10 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 7:2 7:2-7:8 markdown a8665280a436c6a6
 
+=== 95 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	error.txt
+A component can have a single top-level `<style>` element
+https://svelte.dev/e/style_duplicate
+
 === 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -408,6 +428,10 @@
 7:1 7:1-7:9 markdown 5844d3acba46bc1c
 7:10 7:10-7:14 markdown c3c057cf2310ba0b
 10:2 10:2-10:10 markdown 5844d3acba46bc1c
+
+=== 53 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -619,6 +643,10 @@
 
 === 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	hover.txt
 
+=== 53 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
 === 115 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -722,6 +750,14 @@
 
 === 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	hover.txt
 
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 4:2 4:2-4:8 markdown a8665280a436c6a6
@@ -730,6 +766,14 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 236 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+9:5 9:5-9:11 markdown 600c68a0ae85886c
+9:12 9:12-9:20 markdown b928462069533b30
+9:39 9:39-9:45 markdown 600c68a0ae85886c
 
 === 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -761,12 +805,21 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 5:2 5:2-5:8 markdown a8665280a436c6a6
 
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
 === 201 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 10:2 10:2-10:8 markdown a8665280a436c6a6
 13:1 13:1-13:7 markdown 600c68a0ae85886c
 13:8 13:8-13:16 markdown b928462069533b30
+
+=== 89 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	error.txt
+Cannot use keyword 'await' outside an async function
+https://svelte.dev/e/js_parse_error
 
 === 192 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -780,6 +833,10 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 6:2 6:2-6:8 markdown a8665280a436c6a6
 
+=== 60 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
 === 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 5:2 5:2-5:8 markdown a8665280a436c6a6
@@ -787,6 +844,18 @@
 === 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 407 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+10:1 10:1-10:2 markdown d23d57b2c55694f8
+10:17 10:17-10:18 markdown d23d57b2c55694f8
+11:1 11:1-11:2 markdown d23d57b2c55694f8
+11:18 11:18-11:19 markdown d23d57b2c55694f8
+12:1 12:1-12:2 markdown d23d57b2c55694f8
+12:18 12:18-12:19 markdown d23d57b2c55694f8
 
 === 230 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -832,6 +901,22 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
 
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 71 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
 === 76 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
@@ -861,6 +946,14 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 2:2 2:2-2:8 markdown a8665280a436c6a6
 
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 79 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	hover.txt
 0:1 0:1-0:7 markdown 600c68a0ae85886c
 0:17 0:17-0:23 markdown 600c68a0ae85886c
@@ -878,6 +971,10 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
 
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
 === 268 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -887,6 +984,10 @@
 7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
 7:7 7:7-7:10 markdown 4a87e9ccd6f2c172
 
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 76 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
@@ -894,6 +995,22 @@
 === 76 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 152 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -913,9 +1030,29 @@
 4:1 4:1-4:7 markdown a8665280a436c6a6
 6:2 6:2-6:8 markdown a8665280a436c6a6
 
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 76 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 
 === 115 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -980,6 +1117,10 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 115 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -1243,6 +1384,10 @@
 1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
 1:16 1:16-1:19 markdown 4a87e9ccd6f2c172
 
+=== 73 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	error.txt
+Unexpected block closing tag
+https://svelte.dev/e/block_unexpected_close
+
 === 0 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	hover.txt
 
 === 0 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	hover.txt
@@ -1289,6 +1434,10 @@
 1:8 1:8-1:12 markdown c3c057cf2310ba0b
 1:20 1:20-1:26 markdown a8665280a436c6a6
 
+=== 76 packages/svelte-vscode/test/grammar/samples/store/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
 === 237 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 0:33 0:33-0:36 markdown 4a87e9ccd6f2c172
@@ -1309,6 +1458,10 @@
 
 === 0 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	hover.txt
 
+=== 77 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
 === 115 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	hover.txt
 0:1 0:1-0:6 markdown d347c7749687dae8
 0:7 0:7-0:11 markdown c3c057cf2310ba0b
@@ -1317,6 +1470,10 @@
 === 79 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	hover.txt
 0:1 0:1-0:6 markdown d347c7749687dae8
 0:31 0:31-0:36 markdown d347c7749687dae8
+
+=== 77 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
 
 === 76 packages/svelte-vscode/test/grammar/samples/style/input.svelte	hover.txt
 0:1 0:1-0:6 markdown d347c7749687dae8
@@ -1344,6 +1501,10 @@
 9:5 9:5-9:8 markdown 4a87e9ccd6f2c172
 9:16 9:16-9:19 markdown 4a87e9ccd6f2c172
 
+=== 53 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 115 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -1354,6 +1515,10 @@
 0:5 0:5-0:13 markdown b928462069533b30
 1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
 2:2 2:2-2:5 markdown 4a87e9ccd6f2c172
+
+=== 53 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 194 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -1400,6 +1565,18 @@
 === 39 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	hover.txt
 0:1 0:1-0:12 markdown 20735bfc8b706d36
 
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:25 0:25-0:27 markdown b2007c53bd8a317c
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:50 0:50-0:52 markdown b2007c53bd8a317c
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:52 1:52-1:54 markdown b2007c53bd8a317c
+2:1 2:1-2:3 markdown b2007c53bd8a317c
+2:52 2:52-2:54 markdown b2007c53bd8a317c
+
 === 158 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 0:19 0:19-0:22 markdown 4a87e9ccd6f2c172
@@ -1424,6 +1601,10 @@
 2:41 2:41-2:44 markdown 4a87e9ccd6f2c172
 
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	hover.txt
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:27 1:27-1:30 markdown 4a87e9ccd6f2c172
 
 === 120 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	hover.txt
 8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
@@ -1528,6 +1709,11 @@
 1:5 1:5-1:7 markdown b2007c53bd8a317c
 1:26 1:26-1:28 markdown b2007c53bd8a317c
 
+=== 117 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+1:23 1:23-1:35 markdown 2c27fe382af8325c
+
 === 230 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	hover.txt
 0:1 0:1-0:6 markdown 01ba790ba8f17476
 1:1 1:1-1:6 markdown 01ba790ba8f17476
@@ -1535,6 +1721,31 @@
 3:5 3:5-3:21 markdown 87972ed9b7ba13bd
 4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
 4:5 4:5-4:21 markdown 81a21dc9aa2fe214
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:20 0:20-0:30 markdown 7c1221f46dad1900
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+1:34 1:34-1:44 markdown 7c1221f46dad1900
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:20 0:20-0:30 markdown 7c1221f46dad1900
+
+=== 522 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+1:4 1:4-1:20 markdown 87972ed9b7ba13bd
+2:4 2:4-2:21 markdown 87972ed9b7ba13bd
+3:4 3:4-3:20 markdown 87972ed9b7ba13bd
+4:4 4:4-4:21 markdown 87972ed9b7ba13bd
+7:1 7:1-7:6 markdown 0f798a26609f1f48
+9:4 9:4-9:17 markdown 71843b6eda982d8e
+10:4 10:4-10:17 markdown 2b7335af00f38445
+11:4 11:4-11:17 markdown 2b7335af00f38445
+12:4 12:4-12:16 markdown ca7113c82bff453e
+13:4 13:4-13:15 markdown 2b7335af00f38445
+14:4 14:4-14:14 markdown ca7113c82bff453e
+15:3 15:3-15:8 markdown 0f798a26609f1f48
 
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	hover.txt
 
@@ -1561,6 +1772,11 @@
 === 79 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	hover.txt
 0:1 0:1-0:6 markdown 01ba790ba8f17476
 0:20 0:20-0:29 markdown fa2b1504bc7351b0
+
+=== 114 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+2:1 2:1-2:6 markdown 01ba790ba8f17476
 
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	hover.txt
 
@@ -1647,6 +1863,16 @@
 
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	hover.txt
 
+=== 308 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:4 0:4-0:12 markdown b928462069533b30
+0:49 0:49-0:51 markdown b2007c53bd8a317c
+2:1 2:1-2:4 markdown 32412d12a26be5b5
+3:1 3:1-3:4 markdown 32412d12a26be5b5
+4:1 4:1-4:4 markdown 32412d12a26be5b5
+5:1 5:1-5:4 markdown 32412d12a26be5b5
+6:1 6:1-6:4 markdown 32412d12a26be5b5
+
 === 270 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	hover.txt
 1:1 1:1-1:5 markdown 139b643a8093cd92
 1:6 1:6-1:10 markdown c3c057cf2310ba0b
@@ -1687,6 +1913,90 @@
 1:17 1:17-1:20 markdown 4a87e9ccd6f2c172
 
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	hover.txt
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 106 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	error.txt
+`</div>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
 
 === 79 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	hover.txt
 0:1 0:1-0:3 markdown b2007c53bd8a317c
@@ -1833,6 +2143,14 @@
 16:17 16:17-16:21 markdown c3698922b32933d6
 18:14 18:14-18:17 markdown 4a87e9ccd6f2c172
 
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	hover.txt
+1:5 1:5-1:6 markdown d23d57b2c55694f8
+1:14 1:14-1:15 markdown d23d57b2c55694f8
+4:5 4:5-4:6 markdown d23d57b2c55694f8
+4:14 4:14-4:15 markdown d23d57b2c55694f8
+7:5 7:5-7:6 markdown d23d57b2c55694f8
+7:14 7:14-7:15 markdown d23d57b2c55694f8
+
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	hover.txt
 
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	hover.txt
@@ -1956,6 +2274,34 @@
 
 === 0 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	hover.txt
 
+=== 1057 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	hover.txt
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:27 1:27-1:29 markdown b2007c53bd8a317c
+2:1 2:1-2:3 markdown b2007c53bd8a317c
+2:27 2:27-2:29 markdown b2007c53bd8a317c
+3:1 3:1-3:3 markdown b2007c53bd8a317c
+3:26 3:26-3:28 markdown b2007c53bd8a317c
+4:1 4:1-4:3 markdown b2007c53bd8a317c
+4:28 4:28-4:30 markdown b2007c53bd8a317c
+5:1 5:1-5:3 markdown b2007c53bd8a317c
+5:28 5:28-5:30 markdown b2007c53bd8a317c
+6:1 6:1-6:3 markdown b2007c53bd8a317c
+6:27 6:27-6:29 markdown b2007c53bd8a317c
+8:1 8:1-8:3 markdown b2007c53bd8a317c
+8:19 8:19-8:21 markdown b2007c53bd8a317c
+9:1 9:1-9:3 markdown b2007c53bd8a317c
+9:20 9:20-9:22 markdown b2007c53bd8a317c
+11:1 11:1-11:3 markdown b2007c53bd8a317c
+11:24 11:24-11:26 markdown b2007c53bd8a317c
+13:1 13:1-13:3 markdown b2007c53bd8a317c
+13:26 13:26-13:28 markdown b2007c53bd8a317c
+14:1 14:1-14:3 markdown b2007c53bd8a317c
+14:18 14:18-14:20 markdown b2007c53bd8a317c
+15:1 15:1-15:3 markdown b2007c53bd8a317c
+15:19 15:19-15:21 markdown b2007c53bd8a317c
+16:1 16:1-16:3 markdown b2007c53bd8a317c
+16:23 16:23-16:25 markdown b2007c53bd8a317c
+
 === 237 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	hover.txt
 0:1 0:1-0:3 markdown b2007c53bd8a317c
 0:28 0:28-0:30 markdown b2007c53bd8a317c
@@ -1980,6 +2326,19 @@
 4:1 4:1-4:3 markdown b2007c53bd8a317c
 4:48 4:48-4:50 markdown b2007c53bd8a317c
 
+=== 454 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+54:1 54:1-54:7 markdown 600c68a0ae85886c
+54:8 54:8-54:15 markdown b928462069533b30
+54:50 54:50-54:56 markdown 600c68a0ae85886c
+56:1 56:1-56:6 markdown 911796bc0cf4c4e7
+56:7 56:7-56:9 markdown d7ab264a65702248
+56:18 56:18-56:23 markdown 911796bc0cf4c4e7
+58:1 58:1-58:4 markdown 4a87e9ccd6f2c172
+58:5 58:5-58:21 markdown 87972ed9b7ba13bd
+
 === 544 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	hover.txt
 0:1 0:1-0:5 markdown fdd0ccd673fbe79b
 1:1 1:1-1:5 markdown 9d78b827cfefe9c5
@@ -1995,6 +2354,12 @@
 11:1 11:1-11:7 markdown 29762da37e7113a8
 12:1 12:1-12:6 markdown 1c051b3a2dc3dc8d
 13:1 13:1-13:4 markdown 04567a1aef91a0b2
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	hover.txt
 
 === 749 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	hover.txt
 1:2 1:2-1:4 markdown 2e61b345764dc70b
@@ -2015,6 +2380,19 @@
 21:17 21:17-21:18 markdown d23d57b2c55694f8
 23:2 23:2-23:3 markdown d23d57b2c55694f8
 23:21 23:21-23:22 markdown d23d57b2c55694f8
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	hover.txt
+
+=== 118 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	hover.txt
+1:1 1:1-1:7 markdown 600c68a0ae85886c
+1:8 1:8-1:16 markdown b928462069533b30
+1:52 1:52-1:58 markdown 600c68a0ae85886c
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	hover.txt
+
+=== 53 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 79 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	hover.txt
 0:1 0:1-0:7 markdown 600c68a0ae85886c
@@ -2038,10 +2416,30 @@
 7:11 7:11-7:15 markdown 1bf8fce143f82713
 10:2 10:2-10:6 markdown 4f98cdfa25ef64fd
 
+=== 155 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+15:2 15:2-15:5 markdown 4a87e9ccd6f2c172
+
 === 118 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
 
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -2052,6 +2450,14 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 4:2 4:2-4:8 markdown a8665280a436c6a6
 
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:14 0:14-0:20 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:17 0:17-0:23 markdown a8665280a436c6a6
+
 === 0 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	hover.txt
 
 === 155 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	hover.txt
@@ -2059,6 +2465,23 @@
 3:2 3:2-3:8 markdown a8665280a436c6a6
 6:2 6:2-6:3 markdown d23d57b2c55694f8
 6:13 6:13-6:14 markdown d23d57b2c55694f8
+
+=== 384 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:22 markdown 87972ed9b7ba13bd
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:5 1:5-1:22 markdown 87972ed9b7ba13bd
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:5 2:5-2:14 markdown fa2b1504bc7351b0
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:14 markdown fa2b1504bc7351b0
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+
+=== 117 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:7 0:7-0:9 markdown d7ab264a65702248
+0:35 0:35-0:45 markdown 7c1221f46dad1900
 
 === 1065 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	hover.txt
 8:1 8:1-8:7 markdown a8665280a436c6a6
@@ -2089,6 +2512,14 @@
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 239 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+11:4 11:4-11:12 markdown b928462069533b30
+21:4 21:4-21:13 markdown fa2b1504bc7351b0
+25:3 25:3-25:6 markdown 4a87e9ccd6f2c172
 
 === 231 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -2229,6 +2660,10 @@
 4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
 4:28 4:28-4:31 markdown 4a87e9ccd6f2c172
 
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	hover.txt
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+1:122 1:122-1:126 markdown 4f98cdfa25ef64fd
+
 === 79 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	hover.txt
 1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
 1:27 1:27-1:31 markdown 4f98cdfa25ef64fd
@@ -2251,9 +2686,17 @@
 0:18 0:18-0:22 markdown 4f98cdfa25ef64fd
 0:27 0:27-0:33 markdown 600c68a0ae85886c
 
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	hover.txt
+
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 153 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -2369,6 +2812,15 @@
 4:1 4:1-4:7 markdown a8665280a436c6a6
 6:2 6:2-6:8 markdown a8665280a436c6a6
 
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:4 0:4-0:12 markdown b928462069533b30
+24:7 24:7-24:9 markdown b2007c53bd8a317c
+
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
@@ -2384,6 +2836,14 @@
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	error.txt
+Identifier 'count3' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
 
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	hover.txt
 2:1 2:1-2:7 markdown a8665280a436c6a6
@@ -2475,6 +2935,11 @@
 === 79 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	hover.txt
 0:1 0:1-0:3 markdown b2007c53bd8a317c
 0:11 0:11-0:13 markdown b2007c53bd8a317c
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	hover.txt
+0:1 0:1-0:5 markdown 4f98cdfa25ef64fd
+0:6 0:6-0:10 markdown 1bf8fce143f82713
+0:15 0:15-0:24 markdown fa2b1504bc7351b0
 
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -2590,6 +3055,8 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 7:2 7:2-7:8 markdown a8665280a436c6a6
 
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	hover.txt
+
 === 153 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	hover.txt
 0:1 0:1-0:7 markdown 8d23c5e705f025fa
 0:8 0:8-0:11 markdown 1336012eff19f50a
@@ -2648,6 +3115,10 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
 
+=== 80 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	error.txt
+Identifier 'form' has already been declared
+https://svelte.dev/e/js_parse_error
+
 === 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -2669,6 +3140,62 @@
 19:1 19:1-19:7 markdown 600c68a0ae85886c
 19:8 19:8-19:16 markdown b928462069533b30
 19:47 19:47-19:53 markdown 600c68a0ae85886c
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 72 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.txt
+The keyword 'interface' is reserved
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -2753,6 +3280,13 @@
 6:8 6:8-6:12 markdown c3c057cf2310ba0b
 12:2 12:2-12:8 markdown a8665280a436c6a6
 
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown a8665280a436c6a6
+5:8 5:8-5:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
 === 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 1:2 1:2-1:8 markdown a8665280a436c6a6
@@ -2824,6 +3358,10 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 4:2 4:2-4:8 markdown a8665280a436c6a6
 
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 76 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
@@ -2836,10 +3374,18 @@
 4:8 4:8-4:12 markdown c3c057cf2310ba0b
 6:2 6:2-6:8 markdown a8665280a436c6a6
 
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 115 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 60 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	error.txt
+`<div>` was left open
+https://svelte.dev/e/element_unclosed
 
 === 347 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -2937,6 +3483,13 @@
 12:8 12:8-12:16 markdown b928462069533b30
 12:38 12:38-12:44 markdown 600c68a0ae85886c
 
+=== 197 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:25 0:25-0:31 markdown a8665280a436c6a6
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:4 1:4-1:12 markdown b928462069533b30
+1:43 1:43-1:45 markdown b2007c53bd8a317c
+
 === 232 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	hover.txt
 1:1 1:1-1:12 markdown 0defe8c5257d76e6
 2:5 2:5-2:9 markdown 4f98cdfa25ef64fd
@@ -2944,4 +3497,22 @@
 5:1 5:1-5:17 markdown a6a3e003dcad035c
 6:5 6:5-6:9 markdown 4f98cdfa25ef64fd
 7:2 7:2-7:18 markdown a6a3e003dcad035c
+
+=== 644 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	hover.txt
+1:1 1:1-1:12 markdown 0defe8c5257d76e6
+3:1 3:1-3:17 markdown a6a3e003dcad035c
+4:5 4:5-4:7 markdown b2007c53bd8a317c
+4:17 4:17-4:19 markdown b2007c53bd8a317c
+5:2 5:2-5:18 markdown a6a3e003dcad035c
+6:1 6:1-6:14 markdown a71b7aa3e22d2b8e
+6:15 6:15-6:23 markdown b928462069533b30
+7:1 7:1-7:12 markdown 20735bfc8b706d36
+7:13 7:13-7:21 markdown b928462069533b30
+8:1 8:1-8:12 markdown 948730f17a93de49
+9:5 9:5-9:7 markdown b2007c53bd8a317c
+9:12 9:12-9:14 markdown b2007c53bd8a317c
+10:2 10:2-10:13 markdown 948730f17a93de49
+12:1 12:1-12:16 markdown e5a9c4c38d0b481d
+13:1 13:1-13:16 markdown 564e2474a050a810
+13:27 13:27-13:35 markdown b928462069533b30
 

@@ -6673,10 +6673,6 @@ https://svelte.dev/e/js_parse_error
 0:1 0:1-0:2 markdown d23d57b2c55694f8
 0:10 0:10-0:11 markdown d23d57b2c55694f8
 
-=== 53 rsvelte_language_server/tsgo_overlay/tests/an_unparseable_shadow_still_finds_the_render_return_type_slot/204de4961e65fda8.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
-
 === 79 rsvelte_language_server/tsgo_overlay/tests/build_is_diskless_and_discovers_project_components/0a99dcc3a96bfd76.svelte	hover.txt
 0:1 0:1-0:2 markdown d23d57b2c55694f8
 0:11 0:11-0:12 markdown d23d57b2c55694f8
@@ -14124,10 +14120,6 @@ https://svelte.dev/e/js_parse_error
 
 === 38 rsvelte_projection/svelte2tsx_slots_reflection_2161/nested_object_shorthand_resolves_values_only/42adfdcd4abf6d23.svelte	hover.txt
 1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
-
-=== 82 rsvelte_projection/svelte2tsx_slots_reflection_2161/object_key_is_never_substituted/5a210d59b14880c1.svelte	hover.txt
-1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
-1:122 1:122-1:126 markdown 4f98cdfa25ef64fd
 
 === 38 rsvelte_projection/svelte2tsx_slots_reflection_2161/string_literals_are_not_substituted/063b0c5c6a77f7e9.svelte	hover.txt
 1:5 1:5-1:9 markdown 4f98cdfa25ef64fd

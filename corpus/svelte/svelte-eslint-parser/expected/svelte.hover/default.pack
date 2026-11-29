@@ -147,6 +147,11 @@
 15:1 15:1-15:6 markdown 01ba790ba8f17476
 15:7 15:7-15:12 markdown 3916c08280b39fb7
 
+=== 118 tests/fixtures/integrations/type-info-tests/$derived2-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+
 === 194 tests/fixtures/integrations/type-info-tests/$props-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -405,6 +410,10 @@
 1:1 1:1-1:3 markdown b2007c53bd8a317c
 1:17 1:17-1:19 markdown b2007c53bd8a317c
 
+=== 79 tests/fixtures/parser/ast/docs/template-syntax/04-comments/02-input.svelte	hover.txt
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+1:25 1:25-1:34 markdown fb243e43213e84b0
+
 === 0 tests/fixtures/parser/ast/docs/template-syntax/05-hash-if/01-input.svelte	hover.txt
 
 === 79 tests/fixtures/parser/ast/docs/template-syntax/05-hash-if/02-input.svelte	hover.txt
@@ -498,6 +507,12 @@
 
 === 0 tests/fixtures/parser/ast/docs/template-syntax/10-at-debug/03-input.svelte	hover.txt
 
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/10.1-at-const/01-input.svelte	hover.txt
+
+=== 76 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/01-input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+
 === 194 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/02-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 6:2 6:2-6:8 markdown a8665280a436c6a6
@@ -526,6 +541,106 @@
 11:8 11:8-11:16 markdown b928462069533b30
 11:29 11:29-11:37 markdown b928462069533b30
 11:57 11:57-11:63 markdown 600c68a0ae85886c
+
+=== 38 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/01-input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+
+=== 196 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/02-input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:9 markdown e4deae833a4d2824
+1:30 1:30-1:38 markdown e4deae833a4d2824
+3:1 3:1-3:6 markdown 01ba790ba8f17476
+3:23 3:23-3:35 markdown 2c27fe382af8325c
+
+=== 76 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/03-input.svelte	hover.txt
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+2:1 2:1-2:6 markdown 01ba790ba8f17476
+
+=== 76 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/04-input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+
+=== 233 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/05-input.svelte	hover.txt
+0:1 0:1-0:6 markdown 911796bc0cf4c4e7
+0:7 0:7-0:10 markdown c549a0bb36848d58
+0:39 0:39-0:44 markdown 911796bc0cf4c4e7
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+3:1 3:1-3:11 markdown 0252a960c7905f41
+4:1 4:1-4:3 markdown d7ab264a65702248
+
+=== 430 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/06-input.svelte	hover.txt
+0:1 0:1-0:7 markdown 5432aa4707b8eb9b
+1:2 1:2-1:8 markdown 234f4d8860b3a900
+1:9 1:9-1:14 markdown dbabfdeb333d3873
+1:22 1:22-1:28 markdown 234f4d8860b3a900
+2:2 2:2-2:8 markdown 234f4d8860b3a900
+2:9 2:9-2:14 markdown dbabfdeb333d3873
+2:22 2:22-2:28 markdown 234f4d8860b3a900
+3:2 3:2-3:8 markdown 234f4d8860b3a900
+3:9 3:9-3:14 markdown dbabfdeb333d3873
+3:22 3:22-3:28 markdown 234f4d8860b3a900
+4:2 4:2-4:8 markdown 5432aa4707b8eb9b
+
+=== 587 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/07-input.svelte	hover.txt
+0:1 0:1-0:7 markdown 5432aa4707b8eb9b
+0:8 0:8-0:16 markdown ab8507a6c25b7f42
+1:2 1:2-1:8 markdown 234f4d8860b3a900
+1:9 1:9-1:14 markdown dbabfdeb333d3873
+1:28 1:28-1:34 markdown 234f4d8860b3a900
+2:2 2:2-2:8 markdown 234f4d8860b3a900
+2:9 2:9-2:14 markdown dbabfdeb333d3873
+2:30 2:30-2:36 markdown 234f4d8860b3a900
+3:2 3:2-3:8 markdown 234f4d8860b3a900
+3:9 3:9-3:14 markdown dbabfdeb333d3873
+3:32 3:32-3:38 markdown 234f4d8860b3a900
+4:2 4:2-4:8 markdown 234f4d8860b3a900
+4:9 4:9-4:14 markdown dbabfdeb333d3873
+4:44 4:44-4:50 markdown 234f4d8860b3a900
+5:2 5:2-5:8 markdown 5432aa4707b8eb9b
+
+=== 431 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/08-input.svelte	hover.txt
+0:1 0:1-0:7 markdown 5432aa4707b8eb9b
+0:8 0:8-0:16 markdown ab8507a6c25b7f42
+1:2 1:2-1:8 markdown 234f4d8860b3a900
+1:15 1:15-1:21 markdown 234f4d8860b3a900
+2:2 2:2-2:8 markdown 234f4d8860b3a900
+2:16 2:16-2:22 markdown 234f4d8860b3a900
+3:2 3:2-3:8 markdown 234f4d8860b3a900
+3:17 3:17-3:23 markdown 234f4d8860b3a900
+4:2 4:2-4:8 markdown 234f4d8860b3a900
+4:23 4:23-4:29 markdown 234f4d8860b3a900
+5:2 5:2-5:8 markdown 5432aa4707b8eb9b
+
+=== 159 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/09-input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:20 markdown ad21cac36e6b05e5
+0:28 0:28-0:42 markdown 4bdadd8616d3d2ed
+0:52 0:52-0:55 markdown 4a87e9ccd6f2c172
+
+=== 517 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/10-input.svelte	hover.txt
+0:1 0:1-0:6 markdown 0f798a26609f1f48
+2:1 2:1-2:14 markdown 71843b6eda982d8e
+3:1 3:1-3:14 markdown 2b7335af00f38445
+4:1 4:1-4:12 markdown 2b7335af00f38445
+5:1 5:1-5:14 markdown 2b7335af00f38445
+6:1 6:1-6:13 markdown ca7113c82bff453e
+7:1 7:1-7:11 markdown ca7113c82bff453e
+8:1 8:1-8:17 markdown 6ad17ddf563b9d64
+9:1 9:1-9:18 markdown c6763799dc4f6dcf
+11:1 11:1-11:12 markdown b45aa81390bd3386
+13:1 13:1-13:16 markdown 8171bacf32668a8f
+14:1 14:1-14:17 markdown 8171bacf32668a8f
+15:3 15:3-15:8 markdown 0f798a26609f1f48
+
+=== 154 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/11-input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:17 markdown 87972ed9b7ba13bd
+2:1 2:1-2:18 markdown 87972ed9b7ba13bd
+5:2 5:2-5:5 markdown 4a87e9ccd6f2c172
+
+=== 77 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/01-input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:7 0:7-0:17 markdown 7c1221f46dad1900
 
 === 653 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/02-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -648,6 +763,12 @@
 1:2 1:2-1:5 markdown 4a87e9ccd6f2c172
 3:3 3:3-3:6 markdown 4a87e9ccd6f2c172
 
+=== 155 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+
 === 79 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/02-input.svelte	hover.txt
 2:2 2:2-2:4 markdown 2e61b345764dc70b
 2:26 2:26-2:28 markdown 2e61b345764dc70b
@@ -674,9 +795,20 @@
 
 === 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/01-on-eventname/03-input.svelte	hover.txt
 
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/01-input.svelte	hover.txt
+
+=== 115 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/02-input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:10 markdown 7192e58e17b618a3
+6:2 6:2-6:5 markdown 4a87e9ccd6f2c172
+
 === 76 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/03-input.svelte	hover.txt
 1:1 1:1-1:6 markdown d347c7749687dae8
 5:2 5:2-5:7 markdown d347c7749687dae8
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/01-input.svelte	hover.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/02-input.svelte	hover.txt
 
 === 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/04-bind-this/01-input.svelte	hover.txt
 
@@ -795,11 +927,18 @@
 === 39 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/01-input.svelte	hover.txt
 0:1 0:1-0:14 markdown a71b7aa3e22d2b8e
 
+=== 39 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/02-input.svelte	hover.txt
+0:1 0:1-0:14 markdown a71b7aa3e22d2b8e
+
 === 156 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/03-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 4:2 4:2-4:8 markdown a8665280a436c6a6
 6:1 6:1-6:14 markdown a71b7aa3e22d2b8e
 6:15 6:15-6:25 markdown a8de200d484c211b
+
+=== 80 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/04-input.svelte	hover.txt
+0:1 0:1-0:14 markdown a71b7aa3e22d2b8e
+0:15 0:15-0:27 markdown e531f513f19bfc54
 
 === 39 tests/fixtures/parser/ast/docs/template-syntax/16_2-svelte-document/01-input.svelte	hover.txt
 0:1 0:1-0:16 markdown 564e2474a050a810
@@ -826,7 +965,15 @@
 1:24 1:24-1:28 markdown da236a1872b6cd2d
 2:2 2:2-2:13 markdown 948730f17a93de49
 
+=== 100 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/01-input.svelte	error.txt
+`<svelte:options>` unknown attribute 'option'
+https://svelte.dev/e/svelte_options_unknown_attribute
+
 === 0 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-input.svelte	hover.txt
+
+=== 110 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-old-input.svelte	error.txt
+"tag" option is deprecated — use "customElement" instead
+https://svelte.dev/e/svelte_options_deprecated_tag
 
 === 806 tests/fixtures/parser/ast/docs/template-syntax/20-svelte-fragment/01-input.svelte	hover.txt
 1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
@@ -930,6 +1077,11 @@
 
 === 0 tests/fixtures/parser/ast/if-block01-input.svelte	hover.txt
 
+=== 114 tests/fixtures/parser/ast/illegal/dot-in-bind01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+3:1 3:1-3:6 markdown 01ba790ba8f17476
+
 === 0 tests/fixtures/parser/ast/issue327-eslint-plugin-svelte-input.svelte	hover.txt
 
 === 1237 tests/fixtures/parser/ast/kit-demo-home-input.svelte	hover.txt
@@ -992,6 +1144,8 @@
 3:3 3:3-3:9 markdown a8665280a436c6a6
 4:2 4:2-4:5 markdown 4a87e9ccd6f2c172
 
+=== 0 tests/fixtures/parser/ast/newline-in-blocks-input.svelte	hover.txt
+
 === 115 tests/fixtures/parser/ast/postcss-input.svelte	hover.txt
 0:1 0:1-0:6 markdown d347c7749687dae8
 0:7 0:7-0:11 markdown c3c057cf2310ba0b
@@ -1005,10 +1159,18 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
 
+=== 53 tests/fixtures/parser/ast/pug/each/each01-input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 114 tests/fixtures/parser/ast/pug/each/self-closing-template-input.svelte	hover.txt
 0:1 0:1-0:9 markdown 5844d3acba46bc1c
 1:1 1:1-1:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 77 tests/fixtures/parser/ast/sass-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
 
 === 76 tests/fixtures/parser/ast/script-in-style-input.svelte	hover.txt
 0:1 0:1-0:6 markdown d347c7749687dae8
@@ -1027,6 +1189,20 @@
 3:5 3:5-3:11 markdown a8665280a436c6a6
 3:32 3:32-3:38 markdown a8665280a436c6a6
 4:2 4:2-4:6 markdown 66639b9fc92dbfb1
+
+=== 53 tests/fixtures/parser/ast/self-closing-style01-input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 328 tests/fixtures/parser/ast/space-in-blocks-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+16:1 16:1-16:4 markdown 4a87e9ccd6f2c172
+18:1 18:1-18:6 markdown 01ba790ba8f17476
+18:42 18:42-18:47 markdown 628a1473bdeda401
+19:1 19:1-19:6 markdown 01ba790ba8f17476
+20:1 20:1-20:6 markdown 01ba790ba8f17476
+45:2 45:2-45:5 markdown 4a87e9ccd6f2c172
 
 === 308 tests/fixtures/parser/ast/store-bindings-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -1079,12 +1255,25 @@
 4:2 4:2-4:7 markdown d347c7749687dae8
 5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
 
+=== 77 tests/fixtures/parser/ast/style02-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
 === 194 tests/fixtures/parser/ast/svelte5/$bindable-used-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 6:2 6:2-6:8 markdown a8665280a436c6a6
 8:1 8:1-8:7 markdown 600c68a0ae85886c
 8:8 8:8-8:15 markdown b928462069533b30
 8:37 8:37-8:43 markdown 600c68a0ae85886c
+
+=== 115 tests/fixtures/parser/ast/svelte5/$derived-in-template-with-ts01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 tests/fixtures/parser/ast/svelte5/$derived-in-template-without-ts01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
 
 === 155 tests/fixtures/parser/ast/svelte5/$props-without-destructuring-runes-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -1245,12 +1434,28 @@
 46:3 46:3-46:9 markdown 600c68a0ae85886c
 47:2 47:2-47:5 markdown 4a87e9ccd6f2c172
 
+=== 391 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-frozen-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown 600c68a0ae85886c
+4:8 4:8-4:15 markdown b928462069533b30
+6:2 6:2-6:8 markdown 600c68a0ae85886c
+8:1 8:1-8:7 markdown 600c68a0ae85886c
+8:8 8:8-8:15 markdown b928462069533b30
+8:66 8:66-8:72 markdown 600c68a0ae85886c
+10:1 10:1-10:2 markdown d23d57b2c55694f8
+14:2 14:2-14:3 markdown d23d57b2c55694f8
+
 === 191 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
 4:1 4:1-4:7 markdown 600c68a0ae85886c
 4:8 4:8-4:16 markdown b928462069533b30
 6:2 6:2-6:8 markdown 600c68a0ae85886c
+
+=== 76 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-is-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
 
 === 270 tests/fixtures/parser/ast/svelte5/docs/runes/02-$derived-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -1800,6 +2005,19 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 2:2 2:2-2:8 markdown a8665280a436c6a6
 
+=== 430 tests/fixtures/parser/ast/svelte5/ts-$state-flozen01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown 600c68a0ae85886c
+5:8 5:8-5:15 markdown b928462069533b30
+7:2 7:2-7:8 markdown 600c68a0ae85886c
+9:1 9:1-9:7 markdown 600c68a0ae85886c
+9:8 9:8-9:15 markdown b928462069533b30
+9:66 9:66-9:72 markdown 600c68a0ae85886c
+11:1 11:1-11:2 markdown d23d57b2c55694f8
+15:2 15:2-15:3 markdown d23d57b2c55694f8
+
 === 230 tests/fixtures/parser/ast/svelte5/ts-$state01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -2162,6 +2380,10 @@
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 2:2 2:2-2:8 markdown a8665280a436c6a6
 
+=== 53 tests/fixtures/parser/ast/ts-generics06-complex-type-output.svelte	error.txt
+Expected token =
+https://svelte.dev/e/expected_token
+
 === 491 tests/fixtures/parser/ast/ts-let/ts-let01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -2401,6 +2623,16 @@
 5:3 5:3-5:6 markdown 4a87e9ccd6f2c172
 5:33 5:33-5:36 markdown 4a87e9ccd6f2c172
 
+=== 115 tests/fixtures/parser/ast/ts-store01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 115 tests/fixtures/parser/ast/ts-store01-type-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
 === 232 tests/fixtures/parser/ast/ts-store02-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:25 0:25-0:29 markdown c3c057cf2310ba0b
@@ -2426,6 +2658,11 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 115 tests/fixtures/parser/ast/ts-tokens-bug-input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
 
 === 156 tests/fixtures/parser/ast/ts-use01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -3627,11 +3864,20 @@
 4:2 4:2-4:8 markdown a8665280a436c6a6
 6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
 
+=== 114 tests/fixtures/parser/error/dot-in-bind02-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+2:1 2:1-2:6 markdown 01ba790ba8f17476
+
 === 155 tests/fixtures/parser/error/name01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 4:2 4:2-4:8 markdown a8665280a436c6a6
 6:1 6:1-6:3 markdown b2007c53bd8a317c
 6:40 6:40-6:42 markdown b2007c53bd8a317c
+
+=== 76 tests/fixtures/parser/error/shorthand01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
 
 === 155 tests/fixtures/parser/error/shorthand02-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -3701,6 +3947,14 @@
 6:1 6:1-6:6 markdown d347c7749687dae8
 6:35 6:35-6:40 markdown d347c7749687dae8
 
+=== 77 tests/fixtures/parser/style-context/parse-error-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 53 tests/fixtures/parser/style-context/self-closing-style-element-input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
 === 349 tests/fixtures/parser/style-context/simple-css-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
@@ -3739,6 +3993,10 @@
 6:1 6:1-6:6 markdown d347c7749687dae8
 6:7 6:7-6:11 markdown c3c057cf2310ba0b
 17:2 17:2-17:7 markdown d347c7749687dae8
+
+=== 77 tests/fixtures/parser/style-context/unknown-lang-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
 
 === 349 tests/fixtures/parser/style-context/unrelated-style-attr-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6

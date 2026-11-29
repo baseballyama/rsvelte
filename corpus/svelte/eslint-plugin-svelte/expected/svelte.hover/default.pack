@@ -1562,6 +1562,50 @@
 14:3 14:3-14:4 markdown d23d57b2c55694f8
 14:34 14:34-14:35 markdown d23d57b2c55694f8
 
+=== 819 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:3 markdown b2007c53bd8a317c
+9:32 9:32-9:34 markdown b2007c53bd8a317c
+12:1 12:1-12:3 markdown 88c024ceb6d93417
+14:1 14:1-14:3 markdown 2e61b345764dc70b
+14:5 14:5-14:6 markdown ba0d23d7185bacf3
+14:7 14:7-14:13 markdown cdf1e0b1c3e19481
+14:23 14:23-14:27 markdown 28c0fbbad6ac323d
+16:2 16:2-16:3 markdown ba0d23d7185bacf3
+16:6 16:6-16:8 markdown 2e61b345764dc70b
+18:2 18:2-18:4 markdown 88c024ceb6d93417
+20:1 20:1-20:3 markdown 88c024ceb6d93417
+32:1 32:1-32:3 markdown 2e61b345764dc70b
+32:5 32:5-32:6 markdown ba0d23d7185bacf3
+32:7 32:7-32:13 markdown cdf1e0b1c3e19481
+32:23 32:23-32:27 markdown 28c0fbbad6ac323d
+34:2 34:2-34:3 markdown ba0d23d7185bacf3
+34:6 34:6-34:8 markdown 2e61b345764dc70b
+74:2 74:2-74:4 markdown 88c024ceb6d93417
+
+=== 831 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-output.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:3 markdown b2007c53bd8a317c
+9:32 9:32-9:34 markdown b2007c53bd8a317c
+12:1 12:1-12:3 markdown 88c024ceb6d93417
+14:5 14:5-14:7 markdown 2e61b345764dc70b
+14:9 14:9-14:10 markdown ba0d23d7185bacf3
+14:11 14:11-14:17 markdown cdf1e0b1c3e19481
+14:27 14:27-14:31 markdown 28c0fbbad6ac323d
+16:6 16:6-16:7 markdown ba0d23d7185bacf3
+16:10 16:10-16:12 markdown 2e61b345764dc70b
+18:2 18:2-18:4 markdown 88c024ceb6d93417
+20:1 20:1-20:3 markdown 88c024ceb6d93417
+32:5 32:5-32:7 markdown 2e61b345764dc70b
+32:9 32:9-32:10 markdown ba0d23d7185bacf3
+32:11 32:11-32:17 markdown cdf1e0b1c3e19481
+32:27 32:27-32:31 markdown 28c0fbbad6ac323d
+34:6 34:6-34:7 markdown ba0d23d7185bacf3
+34:10 34:10-34:12 markdown 2e61b345764dc70b
+74:2 74:2-74:4 markdown 88c024ceb6d93417
+
 === 114 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/html-text02-input.svelte	hover.txt
 1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
 3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
@@ -1667,6 +1711,14 @@
 === 79 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-do-while01-output.svelte	hover.txt
 1:1 1:1-1:7 markdown a8665280a436c6a6
 10:2 10:2-10:8 markdown a8665280a436c6a6
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+48:2 48:2-48:8 markdown a8665280a436c6a6
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-output.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+48:2 48:2-48:8 markdown a8665280a436c6a6
 
 === 76 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-input.svelte	hover.txt
 1:1 1:1-1:7 markdown a8665280a436c6a6
@@ -2122,6 +2174,24 @@
 1:8 1:8-1:12 markdown c3c057cf2310ba0b
 7:2 7:2-7:8 markdown a8665280a436c6a6
 
+=== 91 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	error.txt
+'protected' modifier must precede 'readonly' modifier.
+https://svelte.dev/e/js_parse_error
+
+=== 91 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-output.svelte	error.txt
+'protected' modifier must precede 'readonly' modifier.
+https://svelte.dev/e/js_parse_error
+
+=== 115 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 115 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-output.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
 === 115 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-input.svelte	hover.txt
 1:1 1:1-1:7 markdown a8665280a436c6a6
 1:8 1:8-1:12 markdown c3c057cf2310ba0b
@@ -2131,6 +2201,26 @@
 1:1 1:1-1:7 markdown a8665280a436c6a6
 1:8 1:8-1:12 markdown c3c057cf2310ba0b
 9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 124 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+1016:2 1016:2-1016:8 markdown a8665280a436c6a6
+
+=== 124 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-output.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+1016:2 1016:2-1016:8 markdown a8665280a436c6a6
+
+=== 118 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+
+=== 118 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-output.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
 
 === 118 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-input.svelte	hover.txt
 1:1 1:1-1:7 markdown a8665280a436c6a6
@@ -2474,6 +2564,8 @@
 19:1 19:1-19:6 markdown 01ba790ba8f17476
 20:1 20:1-20:6 markdown 01ba790ba8f17476
 
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/snippet-render01-output.svelte	hover.txt
+
 === 246 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 15:2 15:2-15:8 markdown a8665280a436c6a6
@@ -2482,9 +2574,27 @@
 19:1 19:1-19:6 markdown 01ba790ba8f17476
 20:1 20:1-20:6 markdown 01ba790ba8f17476
 
+=== 246 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+15:2 15:2-15:8 markdown a8665280a436c6a6
+18:1 18:1-18:6 markdown 01ba790ba8f17476
+18:42 18:42-18:47 markdown 628a1473bdeda401
+19:1 19:1-19:6 markdown 01ba790ba8f17476
+20:1 20:1-20:6 markdown 01ba790ba8f17476
+
 === 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-input.svelte	hover.txt
 
 === 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-output.svelte	hover.txt
+
+=== 328 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+15:2 15:2-15:8 markdown a8665280a436c6a6
+18:1 18:1-18:4 markdown 4a87e9ccd6f2c172
+20:1 20:1-20:6 markdown 01ba790ba8f17476
+20:42 20:42-20:47 markdown 628a1473bdeda401
+21:1 21:1-21:6 markdown 01ba790ba8f17476
+22:1 22:1-22:6 markdown 01ba790ba8f17476
+47:2 47:2-47:5 markdown 4a87e9ccd6f2c172
 
 === 328 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -2492,6 +2602,16 @@
 18:1 18:1-18:4 markdown 4a87e9ccd6f2c172
 20:1 20:1-20:6 markdown 01ba790ba8f17476
 20:38 20:38-20:43 markdown 628a1473bdeda401
+21:1 21:1-21:6 markdown 01ba790ba8f17476
+22:1 22:1-22:6 markdown 01ba790ba8f17476
+47:2 47:2-47:5 markdown 4a87e9ccd6f2c172
+
+=== 328 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/valid/always/test01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+15:2 15:2-15:8 markdown a8665280a436c6a6
+18:1 18:1-18:4 markdown 4a87e9ccd6f2c172
+20:1 20:1-20:6 markdown 01ba790ba8f17476
+20:42 20:42-20:47 markdown 628a1473bdeda401
 21:1 21:1-21:6 markdown 01ba790ba8f17476
 22:1 22:1-22:6 markdown 01ba790ba8f17476
 47:2 47:2-47:5 markdown 4a87e9ccd6f2c172
@@ -2994,9 +3114,27 @@
 8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
 9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
 
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/bool-slot01-input.svelte	hover.txt
+0:1 0:1-0:5 markdown 4f98cdfa25ef64fd
+0:6 0:6-0:10 markdown 1bf8fce143f82713
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-input.svelte	hover.txt
+0:1 0:1-0:5 markdown 4f98cdfa25ef64fd
+0:6 0:6-0:10 markdown 1bf8fce143f82713
+
 === 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-output.svelte	hover.txt
 0:1 0:1-0:5 markdown 4f98cdfa25ef64fd
 0:6 0:6-0:10 markdown 1bf8fce143f82713
+
+=== 307 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:5 markdown 4f98cdfa25ef64fd
+5:6 5:6-5:10 markdown 1bf8fce143f82713
+6:1 6:1-6:5 markdown 4f98cdfa25ef64fd
+6:6 6:6-6:10 markdown 1bf8fce143f82713
+7:1 7:1-7:5 markdown 4f98cdfa25ef64fd
+7:6 7:6-7:10 markdown 1bf8fce143f82713
 
 === 307 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-output.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -3007,6 +3145,18 @@
 6:6 6:6-6:10 markdown 1bf8fce143f82713
 7:1 7:1-7:5 markdown 4f98cdfa25ef64fd
 7:6 7:6-7:10 markdown 1bf8fce143f82713
+
+=== 153 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/recursive-loop01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:5 markdown 4f98cdfa25ef64fd
+5:6 5:6-5:10 markdown 1bf8fce143f82713
+
+=== 153 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:5 markdown 4f98cdfa25ef64fd
+4:6 4:6-4:10 markdown 1bf8fce143f82713
 
 === 153 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-output.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -3133,6 +3283,10 @@
 === 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inner-declarations/valid/test01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/invalid/test01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
 
 === 76 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/valid/test01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -4134,6 +4288,11 @@
 8:1 8:1-8:7 markdown 600c68a0ae85886c
 8:8 8:8-8:16 markdown b928462069533b30
 
+=== 114 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/bind01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+3:1 3:1-3:6 markdown 01ba790ba8f17476
+
 === 230 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/function01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
@@ -4267,6 +4426,49 @@
 20:26 20:26-20:28 markdown c62e0fa78ed1edf3
 21:2 21:2-21:5 markdown 4a87e9ccd6f2c172
 
+=== 1672 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/valid/array-input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:10 markdown 7192e58e17b618a3
+0:65 0:65-0:68 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:5 1:5-1:10 markdown 7192e58e17b618a3
+1:70 1:70-1:73 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:2 markdown d23d57b2c55694f8
+2:53 2:53-2:54 markdown d23d57b2c55694f8
+3:1 3:1-3:3 markdown 88c024ceb6d93417
+4:2 4:2-4:4 markdown 2e61b345764dc70b
+4:14 4:14-4:16 markdown 2e61b345764dc70b
+5:2 5:2-5:4 markdown 2e61b345764dc70b
+5:18 5:18-5:20 markdown 2e61b345764dc70b
+6:2 6:2-6:4 markdown 88c024ceb6d93417
+7:1 7:1-7:6 markdown fdc1be1c8ebeb0f5
+8:2 8:2-8:4 markdown 8e4b3861d209c897
+9:3 9:3-9:5 markdown 55520e6fa2080dcc
+9:20 9:20-9:22 markdown 55520e6fa2080dcc
+10:3 10:3-10:5 markdown 55520e6fa2080dcc
+10:20 10:20-10:22 markdown 55520e6fa2080dcc
+11:3 11:3-11:5 markdown 8e4b3861d209c897
+12:2 12:2-12:4 markdown 8e4b3861d209c897
+13:3 13:3-13:5 markdown 55520e6fa2080dcc
+13:20 13:20-13:22 markdown 55520e6fa2080dcc
+14:3 14:3-14:5 markdown 55520e6fa2080dcc
+14:20 14:20-14:22 markdown 55520e6fa2080dcc
+15:3 15:3-15:5 markdown 8e4b3861d209c897
+16:2 16:2-16:7 markdown fdc1be1c8ebeb0f5
+17:1 17:1-17:2 markdown ba0d23d7185bacf3
+17:3 17:3-17:7 markdown 28c0fbbad6ac323d
+17:66 17:66-17:67 markdown ba0d23d7185bacf3
+18:1 18:1-18:5 markdown 47f6142d53358bfb
+19:2 19:2-19:7 markdown 911796bc0cf4c4e7
+19:8 19:8-19:11 markdown c549a0bb36848d58
+19:33 19:33-19:38 markdown 911796bc0cf4c4e7
+19:40 19:40-19:42 markdown 95e8acb7033bd885
+20:2 20:2-20:7 markdown 01ba790ba8f17476
+20:20 20:20-20:22 markdown d7ab264a65702248
+20:47 20:47-20:49 markdown 95e8acb7033bd885
+21:2 21:2-21:7 markdown 01ba790ba8f17476
+22:2 22:2-22:6 markdown 47f6142d53358bfb
+
 === 193 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/invalid/ternary01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
@@ -4325,6 +4527,78 @@
 4:73 4:73-4:76 markdown 4a87e9ccd6f2c172
 5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
 5:73 5:73-5:76 markdown 4a87e9ccd6f2c172
+
+=== 1164 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-input.svelte	hover.txt
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+2:3 2:3-2:4 markdown d23d57b2c55694f8
+2:5 2:5-2:10 markdown 628a1473bdeda401
+2:19 2:19-2:20 markdown d23d57b2c55694f8
+3:3 3:3-3:4 markdown d23d57b2c55694f8
+3:5 3:5-3:10 markdown 628a1473bdeda401
+3:18 3:18-3:19 markdown d23d57b2c55694f8
+4:3 4:3-4:4 markdown d23d57b2c55694f8
+4:5 4:5-4:10 markdown 628a1473bdeda401
+4:20 4:20-4:21 markdown d23d57b2c55694f8
+5:3 5:3-5:4 markdown d23d57b2c55694f8
+5:5 5:5-5:10 markdown 628a1473bdeda401
+6:13 6:13-6:14 markdown d23d57b2c55694f8
+7:3 7:3-7:4 markdown d23d57b2c55694f8
+7:5 7:5-7:10 markdown 628a1473bdeda401
+8:15 8:15-8:16 markdown d23d57b2c55694f8
+9:3 9:3-9:4 markdown d23d57b2c55694f8
+9:5 9:5-9:10 markdown 628a1473bdeda401
+9:18 9:18-9:19 markdown d23d57b2c55694f8
+10:3 10:3-10:4 markdown d23d57b2c55694f8
+10:5 10:5-10:10 markdown 628a1473bdeda401
+10:16 10:16-10:17 markdown d23d57b2c55694f8
+11:3 11:3-11:4 markdown d23d57b2c55694f8
+11:5 11:5-11:10 markdown 628a1473bdeda401
+11:16 11:16-11:17 markdown d23d57b2c55694f8
+12:3 12:3-12:4 markdown d23d57b2c55694f8
+13:3 13:3-13:4 markdown d23d57b2c55694f8
+15:3 15:3-15:4 markdown d23d57b2c55694f8
+16:2 16:2-16:5 markdown 4a87e9ccd6f2c172
+
+=== 1146 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-output.svelte	hover.txt
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+2:3 2:3-2:4 markdown d23d57b2c55694f8
+2:5 2:5-2:10 markdown 628a1473bdeda401
+2:17 2:17-2:18 markdown d23d57b2c55694f8
+3:3 3:3-3:4 markdown d23d57b2c55694f8
+3:5 3:5-3:10 markdown 628a1473bdeda401
+3:17 3:17-3:18 markdown d23d57b2c55694f8
+4:3 4:3-4:4 markdown d23d57b2c55694f8
+4:5 4:5-4:10 markdown 628a1473bdeda401
+4:17 4:17-4:18 markdown d23d57b2c55694f8
+5:3 5:3-5:4 markdown d23d57b2c55694f8
+5:5 5:5-5:10 markdown 628a1473bdeda401
+5:17 5:17-5:18 markdown d23d57b2c55694f8
+6:3 6:3-6:4 markdown d23d57b2c55694f8
+6:5 6:5-6:10 markdown 628a1473bdeda401
+6:17 6:17-6:18 markdown d23d57b2c55694f8
+7:3 7:3-7:4 markdown d23d57b2c55694f8
+7:5 7:5-7:10 markdown 628a1473bdeda401
+7:17 7:17-7:18 markdown d23d57b2c55694f8
+8:3 8:3-8:4 markdown d23d57b2c55694f8
+8:5 8:5-8:10 markdown 628a1473bdeda401
+8:15 8:15-8:16 markdown d23d57b2c55694f8
+9:3 9:3-9:4 markdown d23d57b2c55694f8
+9:5 9:5-9:10 markdown 628a1473bdeda401
+9:15 9:15-9:16 markdown d23d57b2c55694f8
+10:3 10:3-10:4 markdown d23d57b2c55694f8
+11:3 11:3-11:4 markdown d23d57b2c55694f8
+13:3 13:3-13:4 markdown d23d57b2c55694f8
+14:2 14:2-14:5 markdown 4a87e9ccd6f2c172
+
+=== 310 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/valid/test-01-input.svelte	hover.txt
+0:1 0:1-0:2 markdown d23d57b2c55694f8
+0:3 0:3-0:8 markdown 628a1473bdeda401
+0:16 0:16-0:21 markdown 7192e58e17b618a3
+1:1 1:1-1:2 markdown d23d57b2c55694f8
+1:3 1:3-1:8 markdown 628a1473bdeda401
+1:17 1:17-1:22 markdown 7192e58e17b618a3
+3:1 3:1-3:2 markdown d23d57b2c55694f8
+3:3 3:3-3:8 markdown 628a1473bdeda401
 
 === 76 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal04-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -4868,6 +5142,10 @@
 4:1 4:1-4:6 markdown d347c7749687dae8
 8:2 8:2-8:7 markdown d347c7749687dae8
 
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/invalid-style01-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
 === 315 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/multiple-class-names01-input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 0:5 0:5-0:10 markdown 628a1473bdeda401
@@ -4931,6 +5209,10 @@
 4:1 4:1-4:6 markdown d347c7749687dae8
 9:2 9:2-9:7 markdown d347c7749687dae8
 
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/unknown-lang01-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
 === 315 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/used-class-name01-input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 0:5 0:5-0:10 markdown 628a1473bdeda401
@@ -4955,6 +5237,11 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 118 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/class-props-unused-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
 
 === 118 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/custom-config-combination-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -5455,6 +5742,10 @@
 5:7 5:7-5:11 markdown c3c057cf2310ba0b
 14:2 14:2-14:7 markdown d347c7749687dae8
 
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang04-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
 === 310 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang05-input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 0:5 0:5-0:10 markdown 628a1473bdeda401
@@ -5464,6 +5755,10 @@
 5:1 5:1-5:6 markdown d347c7749687dae8
 5:7 5:7-5:11 markdown c3c057cf2310ba0b
 14:2 14:2-14:7 markdown d347c7749687dae8
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang06-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
 
 === 641 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/transform-test-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -5517,6 +5812,14 @@
 2:25 2:25-2:29 markdown c1dc2f3cd5014b5c
 3:2 3:2-3:6 markdown c1dc2f3cd5014b5c
 
+=== 229 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/has-error-svelte4-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:5 markdown 4f98cdfa25ef64fd
+4:6 4:6-4:10 markdown 1bf8fce143f82713
+7:1 7:1-7:4 markdown 32412d12a26be5b5
+7:5 7:5-7:8 markdown 91fec07bf9c054e3
+
 === 117 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/html-comment-input.svelte	hover.txt
 1:1 1:1-1:4 markdown 32412d12a26be5b5
 1:5 1:5-1:8 markdown 91fec07bf9c054e3
@@ -5563,6 +5866,10 @@
 5:7 5:7-5:11 markdown c3c057cf2310ba0b
 14:2 14:2-14:7 markdown d347c7749687dae8
 
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang04-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
 === 310 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang05-input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 0:5 0:5-0:10 markdown 628a1473bdeda401
@@ -5572,6 +5879,14 @@
 5:1 5:1-5:6 markdown d347c7749687dae8
 5:7 5:7-5:11 markdown c3c057cf2310ba0b
 14:2 14:2-14:7 markdown d347c7749687dae8
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang06-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang07-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
 
 === 351 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore-comma-separated-input.svelte	hover.txt
 1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
@@ -6341,6 +6656,10 @@
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
 
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/module-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+
 === 313 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/runes-with-store01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 4:2 4:2-4:8 markdown a8665280a436c6a6
@@ -6351,6 +6670,12 @@
 9:1 9:1-9:2 markdown d23d57b2c55694f8
 9:30 9:30-9:31 markdown d23d57b2c55694f8
 
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test02-input.svelte	hover.txt
+
 === 268 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/builtin-vars01-input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 1:2 1:2-1:6 markdown 4f98cdfa25ef64fd
@@ -6359,6 +6684,8 @@
 4:3 4:3-4:7 markdown 4f98cdfa25ef64fd
 4:8 4:8-4:12 markdown 1bf8fce143f82713
 6:2 6:2-6:5 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/test01-input.svelte	hover.txt
 
 === 118 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/complex-test01-input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
@@ -7093,6 +7420,28 @@
 9:1 9:1-9:17 markdown a6a3e003dcad035c
 10:1 10:1-10:17 markdown a6a3e003dcad035c
 
+=== 366 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:15 markdown 3d8be0dade8bf0ff
+9:1 9:1-9:15 markdown 3d8be0dade8bf0ff
+10:1 10:1-10:15 markdown 3d8be0dade8bf0ff
+11:1 11:1-11:15 markdown 3d8be0dade8bf0ff
+12:1 12:1-12:15 markdown 3d8be0dade8bf0ff
+12:27 12:27-12:36 markdown fa2b1504bc7351b0
+13:1 13:1-13:15 markdown 3d8be0dade8bf0ff
+
+=== 366 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:15 markdown 3d8be0dade8bf0ff
+9:1 9:1-9:15 markdown 3d8be0dade8bf0ff
+10:1 10:1-10:15 markdown 3d8be0dade8bf0ff
+11:1 11:1-11:15 markdown 3d8be0dade8bf0ff
+12:1 12:1-12:15 markdown 3d8be0dade8bf0ff
+12:28 12:28-12:37 markdown fa2b1504bc7351b0
+13:1 13:1-13:15 markdown 3d8be0dade8bf0ff
+
 === 79 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/switch01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 18:2 18:2-18:8 markdown a8665280a436c6a6
@@ -7733,6 +8082,90 @@
 6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
 6:5 6:5-6:10 markdown 628a1473bdeda401
 
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+16:1 16:1-16:17 markdown a6a3e003dcad035c
+26:1 26:1-26:6 markdown 01ba790ba8f17476
+27:1 27:1-27:3 markdown d7ab264a65702248
+28:1 28:1-28:10 markdown fa2b1504bc7351b0
+30:1 30:1-30:6 markdown 7192e58e17b618a3
+31:1 31:1-31:6 markdown 628a1473bdeda401
+41:1 41:1-41:5 markdown 4f98cdfa25ef64fd
+41:6 41:6-41:10 markdown 1bf8fce143f82713
+
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+16:1 16:1-16:17 markdown a6a3e003dcad035c
+26:1 26:1-26:6 markdown 01ba790ba8f17476
+27:1 27:1-27:10 markdown fa2b1504bc7351b0
+28:1 28:1-28:3 markdown d7ab264a65702248
+30:1 30:1-30:6 markdown 7192e58e17b618a3
+31:1 31:1-31:6 markdown 628a1473bdeda401
+41:1 41:1-41:5 markdown 4f98cdfa25ef64fd
+41:6 41:6-41:10 markdown 1bf8fce143f82713
+
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+15:1 15:1-15:17 markdown a6a3e003dcad035c
+25:1 25:1-25:6 markdown 01ba790ba8f17476
+26:1 26:1-26:10 markdown fa2b1504bc7351b0
+27:1 27:1-27:3 markdown d7ab264a65702248
+29:1 29:1-29:6 markdown 7192e58e17b618a3
+30:1 30:1-30:6 markdown 628a1473bdeda401
+40:1 40:1-40:5 markdown 4f98cdfa25ef64fd
+40:6 40:6-40:10 markdown 1bf8fce143f82713
+
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+15:1 15:1-15:17 markdown a6a3e003dcad035c
+25:1 25:1-25:6 markdown 01ba790ba8f17476
+26:1 26:1-26:10 markdown fa2b1504bc7351b0
+27:1 27:1-27:3 markdown d7ab264a65702248
+29:1 29:1-29:6 markdown 7192e58e17b618a3
+30:1 30:1-30:6 markdown 628a1473bdeda401
+40:1 40:1-40:5 markdown 4f98cdfa25ef64fd
+40:6 40:6-40:10 markdown 1bf8fce143f82713
+
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix2-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+15:1 15:1-15:17 markdown a6a3e003dcad035c
+25:1 25:1-25:6 markdown 01ba790ba8f17476
+26:1 26:1-26:10 markdown fa2b1504bc7351b0
+27:1 27:1-27:3 markdown d7ab264a65702248
+29:1 29:1-29:6 markdown 7192e58e17b618a3
+30:1 30:1-30:6 markdown 628a1473bdeda401
+40:1 40:1-40:5 markdown 4f98cdfa25ef64fd
+40:6 40:6-40:10 markdown 1bf8fce143f82713
+
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix3-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+15:1 15:1-15:17 markdown a6a3e003dcad035c
+25:1 25:1-25:6 markdown 01ba790ba8f17476
+26:1 26:1-26:10 markdown fa2b1504bc7351b0
+27:1 27:1-27:3 markdown d7ab264a65702248
+29:1 29:1-29:6 markdown 7192e58e17b618a3
+30:1 30:1-30:6 markdown 628a1473bdeda401
+40:1 40:1-40:5 markdown 4f98cdfa25ef64fd
+40:6 40:6-40:10 markdown 1bf8fce143f82713
+
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix4-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+15:1 15:1-15:17 markdown a6a3e003dcad035c
+25:1 25:1-25:6 markdown 01ba790ba8f17476
+26:1 26:1-26:10 markdown fa2b1504bc7351b0
+27:1 27:1-27:3 markdown d7ab264a65702248
+29:1 29:1-29:6 markdown 7192e58e17b618a3
+30:1 30:1-30:6 markdown 628a1473bdeda401
+40:1 40:1-40:5 markdown 4f98cdfa25ef64fd
+40:6 40:6-40:10 markdown 1bf8fce143f82713
+
 === 114 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/in-out-test-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
@@ -7865,6 +8298,114 @@
 6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
 7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
 
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+13:1 13:1-13:6 markdown 628a1473bdeda401
+14:1 14:1-14:3 markdown d7ab264a65702248
+15:1 15:1-15:10 markdown fa2b1504bc7351b0
+18:1 18:1-18:6 markdown 7192e58e17b618a3
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:8 markdown b1a3da843748b154
+25:21 25:21-25:23 markdown d7ab264a65702248
+
+=== 411 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:6 markdown 628a1473bdeda401
+14:1 14:1-14:3 markdown d7ab264a65702248
+16:1 16:1-16:10 markdown fa2b1504bc7351b0
+18:1 18:1-18:6 markdown 7192e58e17b618a3
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:11 25:11-25:14 markdown b1a3da843748b154
+25:21 25:21-25:23 markdown d7ab264a65702248
+
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix1-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:3 markdown d7ab264a65702248
+13:1 13:1-13:6 markdown 628a1473bdeda401
+17:1 17:1-17:10 markdown fa2b1504bc7351b0
+18:1 18:1-18:6 markdown 7192e58e17b618a3
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:7 markdown d7ab264a65702248
+25:20 25:20-25:23 markdown b1a3da843748b154
+
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix2-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:3 markdown d7ab264a65702248
+13:1 13:1-13:6 markdown 628a1473bdeda401
+16:1 16:1-16:6 markdown 7192e58e17b618a3
+18:1 18:1-18:10 markdown fa2b1504bc7351b0
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:7 markdown d7ab264a65702248
+25:20 25:20-25:23 markdown b1a3da843748b154
+
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix3-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:3 markdown d7ab264a65702248
+13:1 13:1-13:6 markdown 628a1473bdeda401
+17:1 17:1-17:6 markdown 7192e58e17b618a3
+19:1 19:1-19:10 markdown fa2b1504bc7351b0
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:7 markdown d7ab264a65702248
+25:20 25:20-25:23 markdown b1a3da843748b154
+
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix4-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:3 markdown d7ab264a65702248
+13:1 13:1-13:6 markdown 628a1473bdeda401
+17:1 17:1-17:6 markdown 7192e58e17b618a3
+20:1 20:1-20:10 markdown fa2b1504bc7351b0
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:7 markdown d7ab264a65702248
+25:20 25:20-25:23 markdown b1a3da843748b154
+
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix5-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:3 markdown d7ab264a65702248
+13:1 13:1-13:6 markdown 628a1473bdeda401
+17:1 17:1-17:6 markdown 7192e58e17b618a3
+21:1 21:1-21:10 markdown fa2b1504bc7351b0
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:7 markdown d7ab264a65702248
+25:20 25:20-25:23 markdown b1a3da843748b154
+
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix6-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:3 markdown d7ab264a65702248
+13:1 13:1-13:6 markdown 628a1473bdeda401
+17:1 17:1-17:6 markdown 7192e58e17b618a3
+22:1 22:1-22:10 markdown fa2b1504bc7351b0
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:7 markdown d7ab264a65702248
+25:20 25:20-25:23 markdown b1a3da843748b154
+
+=== 408 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix7-output.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:3 markdown d7ab264a65702248
+13:1 13:1-13:6 markdown 628a1473bdeda401
+17:1 17:1-17:6 markdown 7192e58e17b618a3
+23:1 23:1-23:10 markdown fa2b1504bc7351b0
+25:1 25:1-25:4 markdown 32412d12a26be5b5
+25:5 25:5-25:7 markdown d7ab264a65702248
+25:20 25:20-25:23 markdown b1a3da843748b154
+
 === 152 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/alphabetical-test-input.svelte	hover.txt
 0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
 1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
@@ -7876,6 +8417,18 @@
 2:2 2:2-2:8 markdown a8665280a436c6a6
 4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
 4:5 4:5-4:10 markdown 628a1473bdeda401
+
+=== 410 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/default-test01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+15:1 15:1-15:17 markdown a6a3e003dcad035c
+25:1 25:1-25:6 markdown 01ba790ba8f17476
+26:1 26:1-26:10 markdown fa2b1504bc7351b0
+27:1 27:1-27:3 markdown d7ab264a65702248
+28:1 28:1-28:6 markdown 7192e58e17b618a3
+30:1 30:1-30:6 markdown 628a1473bdeda401
+40:1 40:1-40:5 markdown 4f98cdfa25ef64fd
+40:6 40:6-40:10 markdown 1bf8fce143f82713
 
 === 430 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/ignore-spread-test-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -7995,6 +8548,15 @@
 4:1 4:1-4:4 markdown 32412d12a26be5b5
 4:11 4:11-4:20 markdown fb243e43213e84b0
 
+=== 115 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/ts/enum01-input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 53 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 76 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/class01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
@@ -8037,6 +8599,10 @@
 13:2 13:2-13:7 markdown d347c7749687dae8
 
 === 0 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte-options-custom-element-input.svelte	hover.txt
+
+=== 110 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	error.txt
+"tag" option is deprecated — use "customElement" instead
+https://svelte.dev/e/svelte_options_deprecated_tag
 
 === 155 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/test01-input.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -8186,6 +8752,10 @@
 === 76 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test004-2/+page.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/invalid/invalid-scss01-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
 
 === 235 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/valid/no-style01-input.svelte	hover.txt
 0:1 0:1-0:2 markdown ba0d23d7185bacf3

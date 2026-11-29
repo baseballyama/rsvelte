@@ -9328,3 +9328,63 @@
 
 ["svelte/threlte/apps/docs/src/examples/shaders/useFboScope/Controls.svelte".skip]
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-output.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this component"
+
+["svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte".skip]
+"svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
