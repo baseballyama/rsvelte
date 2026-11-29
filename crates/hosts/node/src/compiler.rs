@@ -156,8 +156,8 @@ pub struct Parsed {
 }
 
 #[must_use]
-pub fn parse(source: &str) -> Parsed {
-    match rsvelte_svelte_compile::parse(source) {
+pub fn parse(source: &str, loose: bool) -> Parsed {
+    match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => Parsed {
             syntax_tree: Some(syntax_tree),
             error: None,

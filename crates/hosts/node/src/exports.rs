@@ -34,11 +34,11 @@ pub fn compile_module(
     compiler::compile_module(&source, options).map_err(napi::Error::from_reason)
 }
 
-/// Parses a component into its modern AST.
+/// Parses a component into its modern AST, with the loose parser for an editor when `loose`.
 #[napi]
 #[must_use]
-pub fn parse(source: String) -> compiler::Parsed {
-    compiler::parse(&source)
+pub fn parse(source: String, loose: bool) -> compiler::Parsed {
+    compiler::parse(&source, loose)
 }
 
 /// Runs the `rsvelte` command with `arguments`, its other programs in the directory `programs`,

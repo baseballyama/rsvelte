@@ -28,6 +28,7 @@ impl<'s, 'w> Serializer for &'s mut Writer<'w> {
             kind: "",
             fields: 0,
             tail: false,
+            unread: false,
             typed: false,
             index: None,
             parenthesized: None,
@@ -63,6 +64,9 @@ pub(in crate::parse) struct Node<'s, 'w> {
     fields: u32,
     /// A `TemplateElement`'s `tail`, which decides its span.
     tail: bool,
+    /// An identifier without a name: an expression the loose parser could not read, which
+    /// upstream gives no `loc`.
+    unread: bool,
     /// Type arguments were written, after which acorn-typescript leaves a call's `optional` out.
     typed: bool,
     /// Its order among the part's nodes; absent for an object that is not a node.
@@ -122,6 +126,14 @@ impl StructSerializer for Node<'_, '_> {
         if key == "tail" && self.kind == "TemplateElement" {
             let written = self.writer.apart(value);
             self.tail = written.as_str() == "true";
+            self.key(key);
+            self.writer.buffer.print_str(written.as_str());
+            self.writer.give_back(written);
+            return;
+        }
+        if key == "name" && self.kind == "Identifier" {
+            let written = self.writer.apart(value);
+            self.unread = written.as_str() == "\"\"";
             self.key(key);
             self.writer.buffer.print_str(written.as_str());
             self.writer.give_back(written);
@@ -202,7 +214,7 @@ impl StructSerializer for Node<'_, '_> {
             self.writer.program_position(program);
             return;
         }
-        self.writer.position(start, end);
+        self.writer.position(start, end, !self.unread);
     }
 
     fn end(self) {
@@ -227,7 +239,7 @@ impl StructSerializer for Node<'_, '_> {
             let pairs = std::mem::take(&mut self.writer.parentheses[at].1);
             for &[start, end] in &pairs {
                 self.writer.buffer.print_str("},");
-                self.writer.position(start, end);
+                self.writer.position(start, end, true);
             }
             self.writer.parentheses[at].1 = pairs;
         }

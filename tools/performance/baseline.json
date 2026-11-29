@@ -14,6 +14,7 @@
 			"svelte.compileModule/server",
 			"svelte.compile.warnings",
 			"svelte.parse/modern",
+			"svelte.parse/loose",
 			"svelte.format/default",
 			"svelte.lint/default",
 			"svelte.typescript_projection/default",
@@ -26,9 +27,9 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 38281144,
-	"alloc_bytes": 9235764582,
-	"peak_live_growth_bytes": 3489147,
+	"allocs": 40676324,
+	"alloc_bytes": 12203778174,
+	"peak_live_growth_bytes": 4863807,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
 			"calls": 14781,
@@ -77,13 +78,13 @@
 		},
 		"svelte.compileModule/client": {
 			"calls": 6364,
-			"allocs": 183834,
-			"alloc_bytes": 58141386
+			"allocs": 183712,
+			"alloc_bytes": 58099522
 		},
 		"svelte.compileModule/server": {
 			"calls": 6364,
-			"allocs": 183834,
-			"alloc_bytes": 58141386
+			"allocs": 183712,
+			"alloc_bytes": 58099522
 		},
 		"svelte.compiler_syntax_tree": {
 			"calls": 35374,
@@ -113,7 +114,7 @@
 		"svelte.lint.parse_as_svelte_eslint_parser": {
 			"calls": 13,
 			"allocs": 65,
-			"alloc_bytes": 16862
+			"alloc_bytes": 17174
 		},
 		"svelte.lint.resolve_as_svelte_eslint_parser": {
 			"calls": 157,
@@ -158,22 +159,27 @@
 		"svelte.parse": {
 			"calls": 37701,
 			"allocs": 435417,
-			"alloc_bytes": 100036413
+			"alloc_bytes": 100941237
 		},
 		"svelte.parse.checked": {
 			"calls": 2327,
 			"allocs": 20650,
-			"alloc_bytes": 4231167
+			"alloc_bytes": 4287015
 		},
 		"svelte.parse.typescript": {
 			"calls": 2466,
 			"allocs": 22329,
-			"alloc_bytes": 4592095
+			"alloc_bytes": 4651279
+		},
+		"svelte.parse/loose": {
+			"calls": 37701,
+			"allocs": 2394138,
+			"alloc_bytes": 2966914083
 		},
 		"svelte.parse/modern": {
 			"calls": 37701,
-			"allocs": 1981544,
-			"alloc_bytes": 2881670107
+			"allocs": 1982951,
+			"alloc_bytes": 2881872864
 		},
 		"svelte.render_plan": {
 			"calls": 35172,
@@ -357,8 +363,8 @@
 		},
 		"ts.compile/default": {
 			"calls": 15052,
-			"allocs": 138173,
-			"alloc_bytes": 462805846
+			"allocs": 138052,
+			"alloc_bytes": 462766142
 		},
 		"ts.format/default": {
 			"calls": 15052,
@@ -402,7 +408,7 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 3794494178
+		"arm64-linux": 4516451595
 	},
 	"load_instructions": {
 		"arm64-linux": 201058054
