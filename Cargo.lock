@@ -2517,6 +2517,7 @@ version = "0.7.6"
 dependencies = [
  "rsvelte_kernel",
  "rsvelte_svelte_syntax",
+ "sha2",
 ]
 
 [[package]]
