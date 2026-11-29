@@ -1783,8 +1783,7 @@ dependencies = [
 [[package]]
 name = "oxc_resolver"
 version = "11.24.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c7fd0839a5ecee17c0d2c88c8006e8ab4dff25d4a79e3a0bf7a9f0cce17f4e3"
+source = "git+https://github.com/oxc-project/oxc-resolver?rev=f5d7a5c119042553815ca161dee4cfe888eae0dd#f5d7a5c119042553815ca161dee4cfe888eae0dd"
 dependencies = [
  "compact_str",
  "dashmap",
@@ -2303,6 +2302,7 @@ dependencies = [
  "oxc_language_server",
  "oxc_linter",
  "oxc_parser",
+ "oxc_resolver",
  "oxc_span",
  "oxfmt",
  "oxlint",
@@ -3109,12 +3109,11 @@ dependencies = [
 
 [[package]]
 name = "simd-json"
-version = "0.18.1"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ebe141eb4a23ecc4d5de93fa5b139ac65dc07c38037a2fe9a8fb7c9d36bd832"
+checksum = "e8f2e4d523646f7da6dde3983bd18ede0babc21c258ab708b3dd93ea0259719d"
 dependencies = [
  "halfbrown",
- "ref-cast",
  "simdutf8",
  "value-trait",
 ]

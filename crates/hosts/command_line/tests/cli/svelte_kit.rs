@@ -373,3 +373,71 @@ fn rel_without_a_value_is_not_external() {
         ["svelte/no-navigation-without-resolve"]
     );
 }
+
+/// A link to `module`'s `name()`, which the rule accepts when the module declares it returns
+/// `ResolvedPathname`.
+fn link_to(module: &str, name: &str) -> String {
+    format!(
+        "<script lang=\"ts\">\n\timport {{ {name} }} from '{module}';\n</script>\n\n\
+         <a href={{{name}()}}>x</a>\n"
+    )
+}
+
+/// The rule reads the type a module the document imports declares, found as TypeScript finds it:
+/// through the `paths` that `SvelteKit`'s generated `tsconfig.json` gives, through the package's
+/// `imports`, and by a `.js` name of a `.ts` file.
+#[test]
+fn a_link_to_a_value_an_imported_module_declares_resolved_is_accepted() {
+    let module = concat!(
+        "import type { ResolvedPathname } from '$app/types';\n",
+        "import { resolve } from '$app/paths';\n",
+        "export function home(): ResolvedPathname { return resolve('/'); }\n",
+        "export const settings = (): ResolvedPathname => resolve('/settings');\n",
+        "export function plain(): string { return '/'; }\n",
+    );
+    let project = Project::new(&[
+        (
+            "package.json",
+            concat!(
+                r##"{"imports":{"#lib/*":"./src/lib/*"},"##,
+                r#""devDependencies":{"@sveltejs/kit":"^2.0.0"}}"#,
+            ),
+        ),
+        (
+            ".svelte-kit/tsconfig.json",
+            r#"{"compilerOptions":{"paths":{"$lib":["../src/lib"],"$lib/*":["../src/lib/*"]}},
+                "include":["../src/**/*.ts","../src/**/*.svelte"]}"#,
+        ),
+        (
+            "tsconfig.json",
+            r#"{"extends":"./.svelte-kit/tsconfig.json"}"#,
+        ),
+        ("src/lib/paths.ts", module),
+        ("src/routes/a/+page.svelte", &link_to("$lib/paths", "home")),
+        (
+            "src/routes/b/+page.svelte",
+            &link_to("#lib/paths.ts", "settings"),
+        ),
+        (
+            "src/routes/c/+page.svelte",
+            &link_to("../../lib/paths.js", "home"),
+        ),
+        ("src/routes/d/+page.svelte", &link_to("$lib/paths", "plain")),
+        (
+            "src/routes/e/+page.svelte",
+            &link_to("$lib/missing", "home"),
+        ),
+    ]);
+    let rules = project.rules_of_files(
+        &[
+            "src/routes/a/+page.svelte",
+            "src/routes/b/+page.svelte",
+            "src/routes/c/+page.svelte",
+            "src/routes/d/+page.svelte",
+            "src/routes/e/+page.svelte",
+        ],
+        RESOLVE[0],
+    );
+    let reported = vec!["svelte/no-navigation-without-resolve".to_owned()];
+    assert_eq!(rules, [vec![], vec![], vec![], reported.clone(), reported]);
+}

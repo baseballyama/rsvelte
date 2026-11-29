@@ -1,10 +1,12 @@
 //! What a rule implements, built in or from a plugin.
 
+use std::path::PathBuf;
 use std::sync::OnceLock;
 
 use oxc_ast::Comment;
 use oxc_semantic::AstNodes;
 use rsvelte_kernel::computation::database::DocumentContext;
+use rsvelte_kernel::computation::file_facts::FileFacts;
 use rsvelte_kernel::computation::registry::Contribution;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_lint_runner::catalog::Category;
@@ -20,7 +22,7 @@ use rsvelte_typescript_tree::{ProgramIdentifier, Script, Tree};
 use crate::computation::{
     CompiledForLint, ConditionTypes, Linted, NativeConditionTypes, module_semantic,
 };
-use crate::project::{SvelteConfiguration, SvelteKit, SvelteKitProject};
+use crate::project::{ImportResolver, SvelteConfiguration, SvelteKit, SvelteKitProject};
 use crate::types::TypeFacts;
 use crate::{LintSettings, SvelteConfig};
 
@@ -325,6 +327,22 @@ impl<'a> File<'a> {
     #[must_use]
     pub fn svelte_kit(&self) -> Option<&'a SvelteKitProject> {
         self.context.facet::<SvelteKit>()
+    }
+
+    /// The file `specifier` names, imported from this document; `None` when the host resolves
+    /// no imports or this one names no file.
+    #[must_use]
+    pub fn resolve_import(&self, specifier: &str) -> Option<PathBuf> {
+        let file = self.context.document.file.as_ref()?;
+        self.context
+            .facet::<ImportResolver>()?
+            .resolve(file, specifier)
+    }
+
+    /// The facts about files outside the document, shared with the run's other documents.
+    #[must_use]
+    pub const fn files(&self) -> &'a FileFacts {
+        self.context.files()
     }
 
     /// Every node of [`File::javascript`] the analysis visited, with its parent and scope, in
