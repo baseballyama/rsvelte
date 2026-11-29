@@ -1,5 +1,5 @@
-//! The editor features that read a component's markup, such as folding and symbols, on the editor's
-//! text of each open component.
+//! The editor features that read a component's markup, such as folding, symbols and hover, on the
+//! editor's text of each open component.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -7,23 +7,32 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use rsvelte_kernel::source::positions::LineIndex;
 use rsvelte_svelte_editor::folding::{self, FoldingKind};
+use rsvelte_svelte_editor::hover::{self, Contents};
 use rsvelte_svelte_editor::symbols::{self, Symbol};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use tower_lsp_server::LanguageServer;
 use tower_lsp_server::gen_lsp_types::{
-    BaseSymbolInformation, DidChangeTextDocumentParams, DidCloseTextDocumentParams,
-    DidOpenTextDocumentParams, DocumentSymbol, DocumentSymbolParams, DocumentSymbolResponse,
-    FoldingRange, FoldingRangeKind, FoldingRangeParams, InitializeParams, InitializeResult,
-    Location, ServerCapabilities, SymbolInformation, SymbolKind, TextDocumentContentChangeEvent,
-    Uri,
+    BaseSymbolInformation, Contents as HoverContents, DidChangeTextDocumentParams,
+    DidCloseTextDocumentParams, DidOpenTextDocumentParams, DocumentSymbol, DocumentSymbolParams,
+    DocumentSymbolResponse, FoldingRange, FoldingRangeKind, FoldingRangeParams, Hover, HoverParams,
+    InitializeParams, InitializeResult, Location, MarkupContent, MarkupKind, ServerCapabilities,
+    SymbolInformation, SymbolKind, TextDocumentContentChangeEvent, Uri,
 };
 use tower_lsp_server::jsonrpc::Result;
 
 /// The requests this server answers, on components alone.
-pub(super) const METHODS: &[&str] = &["textDocument/foldingRange", "textDocument/documentSymbol"];
+pub(super) const METHODS: &[&str] = &[
+    "textDocument/foldingRange",
+    "textDocument/documentSymbol",
+    "textDocument/hover",
+];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].
-pub(super) const CAPABILITIES: &[&str] = &["foldingRangeProvider", "documentSymbolProvider"];
+pub(super) const CAPABILITIES: &[&str] = &[
+    "foldingRangeProvider",
+    "documentSymbolProvider",
+    "hoverProvider",
+];
 
 #[derive(Default)]
 pub(super) struct Svelte {
@@ -31,6 +40,7 @@ pub(super) struct Svelte {
     open: Mutex<HashMap<Uri, Arc<str>>>,
     /// The editor shows symbols in the symbols they are in, rather than in a list.
     nested_symbols: AtomicBool,
+    markdown_hover: AtomicBool,
 }
 
 impl Svelte {
@@ -59,16 +69,20 @@ impl LanguageServer for Svelte {
         &self,
         InitializeParams { capabilities, .. }: InitializeParams,
     ) -> impl Future<Output = Result<InitializeResult>> + Send {
-        let nested = (capabilities
-            .text_document
-            .and_then(|text| text.document_symbol))
-        .and_then(|symbols| symbols.hierarchical_document_symbol_support);
+        let text = capabilities.text_document;
+        let nested = (text.as_ref().and_then(|text| text.document_symbol.as_ref()))
+            .and_then(|symbols| symbols.hierarchical_document_symbol_support);
         self.nested_symbols
             .store(nested == Some(true), Ordering::Relaxed);
+        let formats = (text.as_ref().and_then(|text| text.hover.as_ref()))
+            .and_then(|hover| hover.content_format.as_ref());
+        let markdown = formats.is_some_and(|formats| formats.contains(&MarkupKind::Markdown));
+        self.markdown_hover.store(markdown, Ordering::Relaxed);
         std::future::ready(Ok(InitializeResult {
             capabilities: ServerCapabilities {
                 folding_range_provider: Some(true.into()),
                 document_symbol_provider: Some(true.into()),
+                hover_provider: Some(true.into()),
                 ..ServerCapabilities::default()
             },
             ..InitializeResult::default()
@@ -142,6 +156,47 @@ impl LanguageServer for Svelte {
             }
         });
         std::future::ready(Ok(symbols))
+    }
+
+    fn hover(&self, params: HoverParams) -> impl Future<Output = Result<Option<Hover>>> + Send {
+        std::future::ready(Ok(self.hover_at(params)))
+    }
+}
+
+impl Svelte {
+    fn hover_at(
+        &self,
+        HoverParams {
+            text_document_position_params: at,
+            ..
+        }: HoverParams,
+    ) -> Option<Hover> {
+        let markdown = self.markdown_hover.load(Ordering::Relaxed);
+        let uri = &at.text_document.uri;
+        self.answer(uri, |component, text| {
+            let lines = super::convert::lines(text);
+            let offset = lines.offset(at.position.line + 1, at.position.character)?;
+            let found = hover::hover(component, text, offset, markdown)?;
+            let contents = match found.contents {
+                Contents::Markup { markdown, value } => {
+                    HoverContents::MarkupContent(MarkupContent {
+                        kind: if markdown {
+                            MarkupKind::Markdown
+                        } else {
+                            MarkupKind::PlainText
+                        },
+                        value,
+                    })
+                }
+                // The official server answers a character reference with a bare string.
+                Contents::Text(value) => HoverContents::MarkedString(value.into()),
+            };
+            Some(Hover {
+                contents,
+                range: Some(super::convert::range(&lines, found.span)),
+            })
+        })
+        .flatten()
     }
 }
 

@@ -317,3 +317,50 @@ async fn the_editor_gets_the_capabilities_a_feature_server_lends() {
         } }),
     );
 }
+
+#[tokio::test]
+async fn a_later_server_answers_what_the_first_feature_server_has_no_answer_to() {
+    let (mut editor, mut servers, _routing) = routed_with(vec![Answers::Rest, hovers(), hovers()]);
+    let hover = |id: u64| {
+        json!({ "jsonrpc": "2.0", "id": id, "method": "textDocument/hover",
+                "params": { "textDocument": { "uri": "file:///a/App.svelte" },
+                            "position": { "line": 0, "character": 0 } } })
+    };
+    editor.send(hover(1)).await;
+    let first = servers[1].receive().await;
+    servers[1]
+        .send(json!({ "jsonrpc": "2.0", "id": first["id"], "result": null }))
+        .await;
+    let second = servers[2].receive().await;
+    assert_eq!(second["method"], "textDocument/hover");
+    servers[2]
+        .send(json!({ "jsonrpc": "2.0", "id": second["id"], "result": { "contents": "t" } }))
+        .await;
+    assert_eq!(
+        editor.receive().await,
+        json!({ "jsonrpc": "2.0", "id": 1, "result": { "contents": "t" } }),
+    );
+    // An answer of the first server is the editor's, and the last server's null is too.
+    editor.send(hover(2)).await;
+    let first = servers[1].receive().await;
+    servers[1]
+        .send(json!({ "jsonrpc": "2.0", "id": first["id"], "result": { "contents": "s" } }))
+        .await;
+    assert_eq!(
+        editor.receive().await,
+        json!({ "jsonrpc": "2.0", "id": 2, "result": { "contents": "s" } }),
+    );
+    editor.send(hover(3)).await;
+    let first = servers[1].receive().await;
+    servers[1]
+        .send(json!({ "jsonrpc": "2.0", "id": first["id"], "result": null }))
+        .await;
+    let second = servers[2].receive().await;
+    servers[2]
+        .send(json!({ "jsonrpc": "2.0", "id": second["id"], "result": null }))
+        .await;
+    assert_eq!(
+        editor.receive().await,
+        json!({ "jsonrpc": "2.0", "id": 3, "result": null }),
+    );
+}

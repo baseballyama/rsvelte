@@ -50,7 +50,8 @@ fn hover_definition_and_completion_in_a_component_come_from_the_checker() {
     let root = project();
     let (mut client, initialized) = Client::start(&root, false);
     let capabilities = &initialized["capabilities"];
-    for capability in ["hoverProvider", "completionProvider", "definitionProvider"] {
+    // Hover stays, as the Svelte server shows it over the markup.
+    for capability in ["completionProvider", "definitionProvider"] {
         assert!(
             !capabilities[capability].is_null(),
             "{capability} in {capabilities}"
@@ -95,7 +96,8 @@ fn without_typescript_the_editor_is_offered_none_of_its_features() {
     let root = project();
     let (client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
     let capabilities = &initialized["capabilities"];
-    for capability in ["hoverProvider", "completionProvider", "definitionProvider"] {
+    // Hover stays, as the Svelte server shows it over the markup.
+    for capability in ["completionProvider", "definitionProvider"] {
         assert!(
             capabilities[capability].is_null(),
             "{capability} in {capabilities}"
