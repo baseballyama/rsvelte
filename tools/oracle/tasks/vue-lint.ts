@@ -1,7 +1,7 @@
 import { Linter } from 'eslint';
 import vuePlugin from 'eslint-plugin-vue';
 import * as tsParser from '@typescript-eslint/parser';
-import { CORE_RECOMMENDED, enabledRules, lintArtifacts } from './eslint.ts';
+import { CORE_RECOMMENDED, enabledRules, LINT_CWD, lintCwdProblem, lintUnit } from './eslint.ts';
 import type { Task } from '../types.ts';
 
 // eslint-plugin-vue has no `all` configuration, so this is the one its `recommended` would be if it
@@ -21,7 +21,7 @@ const CONFIG: Linter.Config[] = [
 ];
 
 const ENABLED = enabledRules(CONFIG);
-const linter = new Linter({ configType: 'flat' });
+const linter = new Linter({ configType: 'flat', cwd: LINT_CWD });
 
 const task: Task = {
 	id: 'vue.lint',
@@ -29,6 +29,7 @@ const task: Task = {
 	variants: [{ id: 'default', options: {} }],
 	appliesTo: (unit) => unit.lang === 'vue',
 	lock: { rules: ENABLED },
-	run: (unit, src) => lintArtifacts(linter.verify(src, CONFIG, { filename: unit.path })),
+	unreproducible: () => lintCwdProblem(),
+	run: (unit, src) => lintUnit(linter, CONFIG, unit, src),
 };
 export default task;

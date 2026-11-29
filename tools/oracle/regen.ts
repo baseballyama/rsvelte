@@ -10,7 +10,7 @@ import { parseArgs } from 'node:util';
 import { TASKS, taskById } from './tasks.ts';
 import { allUnits, unitKey, writes } from './manifest.ts';
 import path from 'node:path';
-import { ORACLES_FILE, UNPARSEABLE_FILE, expectedPack } from './paths.ts';
+import { ORACLES_FILE, ORACLE_DIR, UNPARSEABLE_FILE, expectedPack } from './paths.ts';
 import { readPack, writePack, type Entry } from './pack.ts';
 import { writeIfChanged, stableStringify } from './files.ts';
 import type { Job, JobResult, Unparseable } from './regen-worker.ts';
@@ -127,6 +127,12 @@ export async function regen({
 	jobs,
 }: RegenOptions): Promise<{ unparseable: string[] }> {
 	const tasks = taskIds ? taskIds.map(taskById) : TASKS;
+	// The workers share this cwd, which the linters load modules from.
+	process.chdir(ORACLE_DIR);
+	for (const task of tasks) {
+		const problem = task.unreproducible?.();
+		if (problem) throw new Error(`${task.id}: ${problem}`);
+	}
 	const every = allUnits(sourceIds);
 	const chosen = paths && select(paths, every.map(unitKey));
 	const units = chosen ? every.filter((u) => chosen.has(unitKey(u))) : every;
