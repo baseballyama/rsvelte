@@ -964,6 +964,38 @@
 	}
 ]
 
+=== 155 errors/js_parse_error_return_outside_function.svelte	json
+[
+	{
+		"code": 1005,
+		"message": "';' expected.",
+		"start": {
+			"line": 1,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"character": 11
+		}
+	}
+]
+
+=== 162 errors/js_parse_error_return_outside_function_typescript.svelte	json
+[
+	{
+		"code": 1109,
+		"message": "Expression expected.",
+		"start": {
+			"line": 1,
+			"character": 15
+		},
+		"end": {
+			"line": 1,
+			"character": 16
+		}
+	}
+]
+
 === 3 errors/props_invalid_identifier.svelte	json
 []
 

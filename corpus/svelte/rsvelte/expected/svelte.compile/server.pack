@@ -1058,6 +1058,38 @@ export default function A11y_incorrect_aria_attribute_type_idlist($$renderer) {
 	}
 }
 
+=== 233 errors/js_parse_error_return_outside_function.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "'return' outside of function\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 1,
+		"character": 10
+	},
+	"end": {
+		"line": 2,
+		"column": 1,
+		"character": 10
+	}
+}
+
+=== 233 errors/js_parse_error_return_outside_function_typescript.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "'return' outside of function\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 8,
+		"character": 27
+	},
+	"end": {
+		"line": 2,
+		"column": 8,
+		"character": 27
+	}
+}
+
 === 290 errors/props_invalid_identifier.svelte	error.json
 {
 	"code": "props_invalid_identifier",
