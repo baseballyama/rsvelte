@@ -65,15 +65,16 @@ impl Parser<'_, '_> {
         let body = self.fragment(End::Block {
             start: start_offset as u32,
         })?;
-        self.block_end("snippet")?;
-        let span = Span::new(start_offset as u32, self.position as u32);
-        Ok(self.push_node(TemplateNode::Snippet {
+        let close = self.block_end("snippet")?;
+        let span = Span::new(start_offset as u32, close.end);
+        let node = TemplateNode::Snippet {
             name,
             type_parameters,
             generics,
             parameters,
             body,
             span,
-        }))
+        };
+        Ok(self.push_closed(node, close))
     }
 }

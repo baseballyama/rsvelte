@@ -177,6 +177,102 @@ e8f439d693e1dfa98c6743cc7473fbdec330632d6c4feeb1cba665154274e9ea
 === 65 errors/inspect_trace_generator.svelte	ast.sha256
 4067b56585607b0a9df570dbd716315f38707ce0e704af1937783989d7365431
 
+=== 221 errors/js_parse_error_name_statement.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 6,
+		"character": 15
+	},
+	"end": {
+		"line": 2,
+		"column": 6,
+		"character": 15
+	}
+}
+
+=== 221 errors/js_parse_error_name_statement_typescript.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 3,
+		"character": 22
+	},
+	"end": {
+		"line": 2,
+		"column": 3,
+		"character": 22
+	}
+}
+
+=== 221 errors/js_parse_error_parenthesized_statement.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 5,
+		"character": 14
+	},
+	"end": {
+		"line": 2,
+		"column": 5,
+		"character": 14
+	}
+}
+
+=== 223 errors/js_parse_error_parenthesized_statement_typescript.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 15,
+		"character": 34
+	},
+	"end": {
+		"line": 2,
+		"column": 15,
+		"character": 34
+	}
+}
+
+=== 233 errors/js_parse_error_return_outside_function.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "'return' outside of function\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 1,
+		"character": 10
+	},
+	"end": {
+		"line": 2,
+		"column": 1,
+		"character": 10
+	}
+}
+
+=== 233 errors/js_parse_error_return_outside_function_typescript.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "'return' outside of function\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 8,
+		"character": 27
+	},
+	"end": {
+		"line": 2,
+		"column": 8,
+		"character": 27
+	}
+}
+
 === 65 errors/props_invalid_identifier.svelte	ast.sha256
 355604c35bd9587efb97662fc7f1bae794995995a7ce6a18d4db8292e6ef390b
 

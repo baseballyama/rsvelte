@@ -314,12 +314,15 @@ impl<'w> Writer<'w> {
     }
 
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
-    fn position(&mut self, start: u32, end: u32) {
+    fn position(&mut self, start: u32, end: u32, location: bool) {
         let (start, end) = (self.lines.line_column(start), self.lines.line_column(end));
         self.buffer.print_str("\"start\":");
         start.character.serialize(&mut *self);
         self.buffer.print_str(",\"end\":");
         end.character.serialize(&mut *self);
+        if !location {
+            return;
+        }
         self.buffer.print_str(",\"loc\":{\"start\":{\"line\":");
         start.line.serialize(&mut *self);
         self.buffer.print_str(",\"column\":");

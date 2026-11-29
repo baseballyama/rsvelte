@@ -107,6 +107,18 @@
 [{"startLine":0,"endLine":1}]
 === 29 errors/inspect_trace_generator.svelte	folding.json
 [{"startLine":0,"endLine":4}]
+=== 29 errors/js_parse_error_name_statement.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 errors/js_parse_error_name_statement_typescript.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 errors/js_parse_error_parenthesized_statement.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 errors/js_parse_error_parenthesized_statement_typescript.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 errors/js_parse_error_return_outside_function.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 errors/js_parse_error_return_outside_function_typescript.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 errors/props_invalid_identifier.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 errors/render_tag_invalid_spread_argument.svelte	folding.json

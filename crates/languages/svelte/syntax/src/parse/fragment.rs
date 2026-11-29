@@ -23,9 +23,10 @@ impl Parser<'_, '_> {
             let rest = self.rest();
             if rest.is_empty() {
                 // Upstream reports the innermost open node's first character, as an element only
-                // for a `RegularElement`.
+                // for a `RegularElement`. The loose parser leaves it open.
                 return match end {
                     End::Eof => Ok(self.finish_children(children_start)),
+                    _ if self.loose() => Ok(self.finish_children(children_start)),
                     End::Tag {
                         name,
                         regular: true,
@@ -44,7 +45,13 @@ impl Parser<'_, '_> {
             }
             let child = match rest.as_bytes()[0] {
                 b'<' if rest.starts_with("</") => {
-                    if let End::Tag { .. } = end {
+                    // The loose parser ends a block at an ancestor's end tag.
+                    let closes = match end {
+                        End::Tag { .. } => true,
+                        End::Block { .. } => self.loose(),
+                        End::Eof => false,
+                    };
+                    if closes {
                         return Ok(self.finish_children(children_start));
                     }
                     return self.stray_closing_tag();
@@ -77,9 +84,17 @@ impl Parser<'_, '_> {
                     }
                 }
                 b'{' if self.at_block_continuation() => {
-                    let End::Block { .. } = end else {
-                        return self.stray_block_continuation();
+                    // The loose parser ends a regular element at an ancestor block's closing tag.
+                    let closes = match end {
+                        End::Block { .. } => true,
+                        End::Tag { regular, .. } => {
+                            regular && self.loose() && self.at_block_close()
+                        }
+                        End::Eof => false,
                     };
+                    if !closes {
+                        return self.stray_block_continuation();
+                    }
                     return Ok(self.finish_children(children_start));
                 }
                 b'{' => self.tag()?,
@@ -93,8 +108,9 @@ impl Parser<'_, '_> {
     /// element upstream does not close implicitly.
     pub(super) fn stray_closing_tag<T>(&mut self) -> ParseResult<T> {
         let start = self.position as u32;
-        // Upstream's `read_until` stops at the trimmed end before it reads the name.
-        if self.position + 2 >= self.source_text.len() {
+        // Upstream's `read_until` stops at the trimmed end before it reads the name; the loose
+        // parser reads no name there.
+        if self.position + 2 >= self.source_text.len() && !self.loose() {
             return self.unexpected_eof();
         }
         let name = element::peek_tag_name(&self.rest()[2..]);
@@ -143,13 +159,21 @@ impl Parser<'_, '_> {
         }
     }
 
+    /// Whether a `{:…}` clause or a `{/…}` closing tag is here.
     fn at_block_continuation(&self) -> bool {
-        let Some(after) = self.rest().strip_prefix('{') else {
-            return false;
-        };
-        let after = super::whitespace::trim_whitespace_start(after);
-        after.starts_with(':')
-            || (after.starts_with('/') && !after.starts_with("/*") && !after.starts_with("//"))
+        self.block_sigil()
+            .is_some_and(|after| after.starts_with(':') || is_close(after))
+    }
+
+    /// Whether a `{/…}` closing tag is here.
+    pub(super) fn at_block_close(&self) -> bool {
+        self.block_sigil().is_some_and(is_close)
+    }
+
+    /// The text from the sigil of the tag here.
+    fn block_sigil(&self) -> Option<&str> {
+        let after = self.rest().strip_prefix('{')?;
+        Some(super::whitespace::trim_whitespace_start(after))
     }
 
     fn text(&mut self) -> TemplateNodeIdentifier {
@@ -185,6 +209,11 @@ impl Parser<'_, '_> {
             data,
         }))
     }
+}
+
+/// Whether `after`, the text from a tag's sigil, is the `/` of a closing tag, not a comment.
+fn is_close(after: &str) -> bool {
+    after.starts_with('/') && !after.starts_with("/*") && !after.starts_with("//")
 }
 
 #[cfg(test)]

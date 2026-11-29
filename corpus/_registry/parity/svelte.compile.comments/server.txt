@@ -3795,6 +3795,12 @@ svelte/rsvelte/errors/attribute_contenteditable_dynamic.svelte	official-rejected
 svelte/rsvelte/errors/attribute_contenteditable_missing.svelte	official-rejected
 svelte/rsvelte/errors/block_invalid_elseif.svelte	official-rejected
 svelte/rsvelte/errors/inspect_trace_generator.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_name_statement.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_name_statement_typescript.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	official-rejected
 svelte/rsvelte/errors/props_invalid_identifier.svelte	official-rejected
 svelte/rsvelte/errors/render_tag_invalid_spread_argument.svelte	official-rejected
 svelte/rsvelte/errors/script_invalid_attribute_value.svelte	official-rejected

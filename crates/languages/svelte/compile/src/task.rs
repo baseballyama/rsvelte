@@ -56,7 +56,8 @@ pub fn register(registry: &mut Registry) {
             target: Target::Server,
         })
         .task(crate::Warn)
-        .task(Parse);
+        .task(Parse { loose: false })
+        .task(Parse { loose: true });
 }
 
 pub fn register_with_configuration(registry: &mut Registry, configuration: crate::Configuration) {
@@ -69,13 +70,19 @@ pub fn register_with_configuration(registry: &mut Registry, configuration: crate
     );
 }
 
-/// The modern AST, as `parse` writes it.
+/// The modern AST, as `parse` writes it, strict or loose.
 #[derive(Debug)]
-pub(crate) struct Parse;
+pub(crate) struct Parse {
+    pub(crate) loose: bool,
+}
 
 impl Task for Parse {
     fn identifier(&self) -> &'static str {
-        "svelte.parse/modern"
+        if self.loose {
+            "svelte.parse/loose"
+        } else {
+            "svelte.parse/modern"
+        }
     }
 
     fn applies(&self, document: &Document) -> bool {
@@ -83,12 +90,16 @@ impl Task for Parse {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        match rsvelte_svelte_syntax::fully_parsed(context) {
-            Ok(component) => out.file(
-                "ast.json",
-                crate::parse::print(context.source_text(), component),
-            ),
-            Err(diagnostic) => out.diagnostics.push(diagnostic.clone()),
+        let parsed = if self.loose {
+            crate::parse::parse(context.source_text(), true)
+        } else {
+            rsvelte_svelte_syntax::fully_parsed(context)
+                .map(|component| crate::parse::print(context.source_text(), component))
+                .map_err(Clone::clone)
+        };
+        match parsed {
+            Ok(syntax_tree) => out.file("ast.json", syntax_tree),
+            Err(diagnostic) => out.diagnostics.push(diagnostic),
         }
     }
 }

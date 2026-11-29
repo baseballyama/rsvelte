@@ -16,8 +16,24 @@ impl Printer<'_> {
         self.out.end();
     }
 
+    /// The block `node`, written as [`Self::tag`] writes a tag.
+    pub(super) fn template_tag(
+        &mut self,
+        kind: &str,
+        node: u32,
+        span: Span,
+        fields: impl FnOnce(&mut Self),
+    ) {
+        self.out.object();
+        self.out.key("type").string(kind);
+        self.node_span(node, span);
+        fields(self);
+        self.out.end();
+    }
+
     pub(super) fn element(
         &mut self,
+        node: u32,
         name: Span,
         attributes: Range,
         children: Range,
@@ -36,7 +52,12 @@ impl Printer<'_> {
             "svelte:self" => "SvelteSelf",
             "svelte:fragment" => "SvelteFragment",
             "svelte:boundary" => "SvelteBoundary",
-            _ if rsvelte_svelte_syntax::names::is_component_name(name_text) => "Component",
+            // Only the loose parser reads a name that ends in `.`, which is being typed.
+            _ if rsvelte_svelte_syntax::names::is_component_name(name_text)
+                || name_text.ends_with('.') =>
+            {
+                "Component"
+            }
             "title" if place.in_head => "TitleElement",
             "slot" if !place.in_shadow_root => "SlotElement",
             _ => "RegularElement",
@@ -64,7 +85,7 @@ impl Printer<'_> {
             .flatten();
         self.out.object();
         self.out.key("type").string(kind);
-        self.span(span);
+        self.node_span(node, span);
         self.out.key("name").string(name_text);
         self.name_location(name);
         self.out.key("attributes");

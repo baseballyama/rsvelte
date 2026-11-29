@@ -389,6 +389,30 @@ https://svelte.dev/e/block_invalid_elseif
 0:1 0:1-0:7 markdown a8665280a436c6a6
 5:2 5:2-5:8 markdown a8665280a436c6a6
 
+=== 53 errors/js_parse_error_name_statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_name_statement_typescript.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_parenthesized_statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_parenthesized_statement_typescript.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 65 errors/js_parse_error_return_outside_function.svelte	error.txt
+'return' outside of function
+https://svelte.dev/e/js_parse_error
+
+=== 65 errors/js_parse_error_return_outside_function_typescript.svelte	error.txt
+'return' outside of function
+https://svelte.dev/e/js_parse_error
+
 === 76 errors/props_invalid_identifier.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6

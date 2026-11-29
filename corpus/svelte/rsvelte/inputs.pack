@@ -1403,6 +1403,42 @@ $effect(() => {
 	}
 </script>
 
+=== 27 errors/js_parse_error_name_statement.svelte	svelte	runes	rejected
+<script>
+	lett x
+</script>
+
+=== 34 errors/js_parse_error_name_statement_typescript.svelte	svelte	runes	rejected
+<script lang="ts">
+	a 1
+</script>
+
+=== 26 errors/js_parse_error_parenthesized_statement.svelte	svelte	runes	rejected
+<script>
+	(a) 1
+</script>
+
+=== 6 errors/js_parse_error_parenthesized_statement.svelte.js	svelte-module-js	runes	rejected
+(a) 1
+
+=== 46 errors/js_parse_error_parenthesized_statement_typescript.svelte	svelte	runes	rejected
+<script lang="ts">
+	((a)) /* c */ 1
+</script>
+
+=== 31 errors/js_parse_error_return_outside_function.svelte	svelte	runes	rejected
+<script>
+	return 1 2
+</script>
+
+=== 19 errors/js_parse_error_return_outside_function.svelte.js	svelte-module-js	runes	rejected
+return 1 /* c */ 2
+
+=== 46 errors/js_parse_error_return_outside_function_typescript.svelte	svelte	runes	rejected
+<script lang="ts">
+	if (a) return )
+</script>
+
 === 53 errors/props_invalid_identifier.svelte	svelte	runes	rejected
 <script>
 	let [value] = $props();

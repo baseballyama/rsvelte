@@ -74,11 +74,11 @@ pub struct Parsed {
     pub error: Option<String>,
 }
 
-/// Parses a component.
+/// Parses a component, with the loose parser for an editor when `loose`.
 #[wasm_bindgen]
 #[must_use]
-pub fn parse(source: &str) -> Parsed {
-    match rsvelte_svelte_compile::parse(source) {
+pub fn parse(source: &str, loose: bool) -> Parsed {
+    match rsvelte_svelte_compile::parse(source, loose) {
         Ok(syntax_tree) => Parsed {
             syntax_tree: Some(syntax_tree),
             error: None,

@@ -567,6 +567,30 @@
 4:1 4:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
+=== 76 errors/js_parse_error_name_statement.svelte	lint.txt
+2:1 - - "Parsing error: Unknown keyword or identifier. Did you mean 'let'?"
+
+=== 59 errors/js_parse_error_name_statement_typescript.svelte	lint.txt
+2:1 - - "Parsing error: Unexpected keyword or identifier."
+
+=== 39 errors/js_parse_error_parenthesized_statement.svelte	lint.txt
+2:5 - - "Parsing error: ';' expected."
+
+=== 39 errors/js_parse_error_parenthesized_statement.svelte.js	lint.txt
+1:4 - - "Parsing error: ';' expected."
+
+=== 40 errors/js_parse_error_parenthesized_statement_typescript.svelte	lint.txt
+2:15 - - "Parsing error: ';' expected."
+
+=== 40 errors/js_parse_error_return_outside_function.svelte	lint.txt
+2:10 - - "Parsing error: ';' expected."
+
+=== 40 errors/js_parse_error_return_outside_function.svelte.js	lint.txt
+1:17 - - "Parsing error: ';' expected."
+
+=== 47 errors/js_parse_error_return_outside_function_typescript.svelte	lint.txt
+2:15 - - "Parsing error: Expression expected."
+
 === 251 errors/props_invalid_identifier.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:24 svelte/valid-compile "`$props()` can only be used with an object destructuring pattern\nhttps://svelte.dev/e/props_invalid_identifier(props_invalid_identifier)"

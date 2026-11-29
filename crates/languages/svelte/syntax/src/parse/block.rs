@@ -8,7 +8,7 @@ use rsvelte_typescript_tree::{ExpressionIdentifier, PatternIdentifier};
 
 use super::identifier::is_identifier_continue;
 use super::javascript::javascript_failure;
-use super::{End, ParseResult, Parser};
+use super::{Close, End, ParseResult, Parser};
 use crate::syntax_tree::{Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
 impl<'a> Parser<'a, '_> {
@@ -70,20 +70,32 @@ impl<'a> Parser<'a, '_> {
 
     /// The sigil after the `{` here, where upstream reports a block tag's error.
     pub(super) fn sigil(&self) -> Span {
-        let after = &self.rest()[1..];
+        // The loose parser asks at the end of the component too.
+        let after = self.rest().get(1..).unwrap_or_default();
         let gap = after.len() - super::whitespace::trim_whitespace_start(after).len();
         let at = (self.position + 1 + gap) as u32;
         Span::new(at, at)
     }
 
-    /// `{/name}`, or upstream's error for the clause or closing tag here instead.
+    /// `{/name}`, or what the loose parser ends the block at instead, or upstream's error for the
+    /// clause or closing tag here.
     #[expect(
         clippy::literal_string_with_formatting_args,
         reason = "upstream's messages quote block tags"
     )]
-    pub(super) fn block_end(&mut self, name: &str) -> ParseResult<()> {
+    pub(super) fn block_end(&mut self, name: &str) -> ParseResult<Close> {
         if self.eat_marker('/', name) {
-            return self.close_mustache();
+            self.close_mustache()?;
+            let end = self.position as u32;
+            return Ok(Close {
+                end,
+                left_open: false,
+            });
+        }
+        if self.loose()
+            && let Some(close) = self.implicit_close()
+        {
+            return Ok(close);
         }
         let at = self.sigil();
         let inner = &self.source_text[at.start_offset as usize..];
@@ -153,12 +165,12 @@ impl<'a> Parser<'a, '_> {
             brace = clause;
             head = self.if_head(inner_start_offset, true, brace)?;
         };
-        self.block_end("if")?;
-        let mut node = self.if_node(head, alternate);
+        let close = self.block_end("if")?;
+        let mut node = self.if_node(head, alternate, close);
         while let Some(head) = outer.pop() {
             let start = self.component.children.len() as u32;
             self.component.children.push(node);
-            node = self.if_node(head, Some(Range { start, len: 1 }));
+            node = self.if_node(head, Some(Range { start, len: 1 }), close);
         }
         Ok(node)
     }
@@ -176,19 +188,25 @@ impl<'a> Parser<'a, '_> {
         })
     }
 
-    fn if_node(&mut self, head: IfHead, alternate: Option<Range>) -> TemplateNodeIdentifier {
-        let span = Span::new(head.start_offset as u32, self.position as u32);
-        self.push_node(TemplateNode::If {
+    fn if_node(
+        &mut self,
+        head: IfHead,
+        alternate: Option<Range>,
+        close: Close,
+    ) -> TemplateNodeIdentifier {
+        let span = Span::new(head.start_offset as u32, close.end);
+        let node = TemplateNode::If {
             test: head.test,
             consequent: head.consequent,
             alternate,
             elseif: head.elseif,
             span,
-        })
+        };
+        self.push_closed(node, close)
     }
 
     fn each_block(&mut self, start_offset: usize) -> ParseResult<TemplateNodeIdentifier> {
-        let expression = self.each_expression()?;
+        let mut expression = self.each_expression()?;
         self.skip_ws();
         let mut context = None;
         if self.eat_word(TokenType::BlockKeyword, "as") {
@@ -206,12 +224,27 @@ impl<'a> Parser<'a, '_> {
         let mut key = None;
         if self.peek() == Some(b'(') {
             self.eat_token(TokenType::JavaScript(Kind::LParen), 1);
-            key = Some(self.expression()?);
+            let expression = self.read_expression_in(b'(')?;
+            key = Some(self.builder.keep_expression(expression));
             self.skip_ws();
             if self.peek() != Some(b')') {
                 return self.expected_token(")");
             }
             self.eat_token(TokenType::JavaScript(Kind::RParen), 1);
+        }
+        // The expression took the `as`, as in `{#each items. as item}`: the loose parser reads
+        // the pattern after it, and the expression before it as unread.
+        if self.loose()
+            && context.is_none()
+            && self.peek() != Some(b'}')
+            && self.source_text[..self.position].ends_with(" as ")
+        {
+            let start = self.builder.get_expression(expression).span().start;
+            let span = oxc_span::Span::new(start, self.position as u32 - 4);
+            let unread = Expression::new_identifier(span, "", &self.builder.nodes());
+            expression = self.builder.keep_expression(unread);
+            context = Some(self.pattern()?);
+            self.skip_ws();
         }
         self.close_mustache()?;
         let body = self.fragment(End::Block {
@@ -227,9 +260,9 @@ impl<'a> Parser<'a, '_> {
         } else {
             false
         };
-        self.block_end("each")?;
-        let span = Span::new(start_offset as u32, self.position as u32);
-        Ok(self.push_node(TemplateNode::Each {
+        let close = self.block_end("each")?;
+        let span = Span::new(start_offset as u32, close.end);
+        let node = TemplateNode::Each {
             expression,
             context,
             index,
@@ -238,7 +271,8 @@ impl<'a> Parser<'a, '_> {
             fallback,
             has_fallback,
             span,
-        }))
+        };
+        Ok(self.push_closed(node, close))
     }
 
     /// An `{#each}` index: one name, which scope analysis declares.
@@ -263,7 +297,7 @@ impl<'a> Parser<'a, '_> {
             self.component.tokens.len(),
             self.builder.mark(),
         );
-        let expression = match self.read_expression() {
+        let expression = match self.read_strict_expression() {
             Ok(e) => e,
             // `{#each x as { y = z }}` reads `as { y = z }` as a type that does not parse, and
             // JavaScript has no `as` at all; read only up to the last `as` the error reaches, as
@@ -271,7 +305,8 @@ impl<'a> Parser<'a, '_> {
             Err(e) => {
                 let before = &self.source_text[position..e.span.end_offset as usize];
                 let Some(keyword) = last_as(before) else {
-                    return Err(e);
+                    let unread = self.unread_expression(position, tokens, mark, b'{');
+                    return unread.map(|e| self.builder.keep_expression(e)).ok_or(e);
                 };
                 return self.each_expression_before(position, tokens, mark, position + keyword);
             }
@@ -424,9 +459,9 @@ impl<'a> Parser<'a, '_> {
                 break;
             }
         }
-        self.block_end("await")?;
-        let span = Span::new(start_offset as u32, self.position as u32);
-        Ok(self.push_node(TemplateNode::Await {
+        let close = self.block_end("await")?;
+        let span = Span::new(start_offset as u32, close.end);
+        let node = TemplateNode::Await {
             expression,
             value,
             error,
@@ -434,7 +469,8 @@ impl<'a> Parser<'a, '_> {
             then,
             catch,
             span,
-        }))
+        };
+        Ok(self.push_closed(node, close))
     }
 
     /// `{:then …}` or `{:catch …}`: upstream takes no pattern only right before the `}`.
@@ -466,13 +502,14 @@ impl<'a> Parser<'a, '_> {
         let body = self.fragment(End::Block {
             start: start_offset as u32,
         })?;
-        self.block_end("key")?;
-        let span = Span::new(start_offset as u32, self.position as u32);
-        Ok(self.push_node(TemplateNode::Key {
+        let close = self.block_end("key")?;
+        let span = Span::new(start_offset as u32, close.end);
+        let node = TemplateNode::Key {
             expression,
             body,
             span,
-        }))
+        };
+        Ok(self.push_closed(node, close))
     }
 }
 
