@@ -909,8 +909,6 @@
 [{"startLine":0,"endLine":1}]
 === 2 rsvelte_language_server/tsgo_overlay/tests/a_svelte_module_specifier_maps_back_without_the_appended_tsx/91c2308d28b6a966.svelte	folding.json
 []
-=== 2 rsvelte_language_server/tsgo_overlay/tests/an_unparseable_shadow_still_finds_the_render_return_type_slot/204de4961e65fda8.svelte	folding.json
-[]
 === 2 rsvelte_language_server/tsgo_overlay/tests/build_is_diskless_and_discovers_project_components/0a99dcc3a96bfd76.svelte	folding.json
 []
 === 29 rsvelte_language_server/tsgo_overlay/tests/component_query_anchor_survives_overlay_import_rewriting/2af52250087f60f3.svelte	folding.json
@@ -3634,8 +3632,6 @@
 === 29 rsvelte_projection/svelte2tsx_slots_reflection_2161/let_renamed_key_destructure_binds_the_value/2892fc9b9e4c037b.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 2 rsvelte_projection/svelte2tsx_slots_reflection_2161/nested_object_shorthand_resolves_values_only/42adfdcd4abf6d23.svelte	folding.json
-[]
-=== 2 rsvelte_projection/svelte2tsx_slots_reflection_2161/object_key_is_never_substituted/5a210d59b14880c1.svelte	folding.json
 []
 === 2 rsvelte_projection/svelte2tsx_slots_reflection_2161/string_literals_are_not_substituted/063b0c5c6a77f7e9.svelte	folding.json
 []
