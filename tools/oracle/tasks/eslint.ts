@@ -48,7 +48,7 @@ export function declaredGlobals(config: Linter.Config[]): string[] {
  * UTF-16 column): `<line>:<column> <end line>:<end column> <rule> <message as a JSON string>`, with
  * `-` for no end and for no rule (a fatal parse error). The rules that ran go to oracles.json.
  */
-export function lintArtifacts(messages: Linter.LintMessage[]): Record<string, Artifact> {
+function lintArtifacts(messages: Linter.LintMessage[]): Record<string, Artifact> {
 	const text = messages
 		.map((m) => {
 			const end = m.endLine === undefined ? '-' : `${m.endLine}:${m.endColumn}`;
