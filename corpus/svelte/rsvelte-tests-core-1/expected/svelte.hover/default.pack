@@ -7152,6 +7152,14 @@ https://svelte.dev/e/expected_identifier
 4:8 4:8-4:15 markdown b928462069533b30
 4:41 4:41-4:47 markdown 600c68a0ae85886c
 
+=== 233 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown 600c68a0ae85886c
+5:8 5:8-5:15 markdown b928462069533b30
+5:37 5:37-5:43 markdown 600c68a0ae85886c
+
 === 194 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b

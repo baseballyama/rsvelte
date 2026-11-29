@@ -18326,6 +18326,14 @@ https://svelte.dev/e/expected_token
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 4:2 4:2-4:8 markdown a8665280a436c6a6
 
+=== 233 ts_assertion_assignment_targets/assertion_targets_are_erased_from_codegen/7556fcf6e120499a.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown 600c68a0ae85886c
+4:8 4:8-4:15 markdown b928462069533b30
+4:29 4:29-4:35 markdown 600c68a0ae85886c
+
 === 115 ts_assertion_assignment_targets/compound_assignment_lhs_preserves_wrapper/cf2aa1dbca1f2b33.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -18388,6 +18396,14 @@ https://svelte.dev/e/expected_token
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 233 ts_assertion_assignment_targets/state_writes_through_an_assertion_target_still_reach_the_runtime/2968f4e0362e206c.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown 600c68a0ae85886c
+4:8 4:8-4:15 markdown b928462069533b30
+4:29 4:29-4:35 markdown 600c68a0ae85886c
 
 === 239 ts_assertion_expressions/as_cast_inside_for_of_body_is_erased/3bc82466da4a8919.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6

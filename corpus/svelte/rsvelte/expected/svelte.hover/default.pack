@@ -389,6 +389,30 @@ https://svelte.dev/e/block_invalid_elseif
 0:1 0:1-0:7 markdown a8665280a436c6a6
 5:2 5:2-5:8 markdown a8665280a436c6a6
 
+=== 53 errors/js_parse_error_name_statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_name_statement_typescript.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_parenthesized_statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_parenthesized_statement_typescript.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 65 errors/js_parse_error_return_outside_function.svelte	error.txt
+'return' outside of function
+https://svelte.dev/e/js_parse_error
+
+=== 65 errors/js_parse_error_return_outside_function_typescript.svelte	error.txt
+'return' outside of function
+https://svelte.dev/e/js_parse_error
+
 === 76 errors/props_invalid_identifier.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
@@ -27644,4 +27668,12 @@ https://svelte.dev/e/block_unclosed
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 245 pattern/typescript-assertion-write-targets.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+15:1 15:1-15:7 markdown 600c68a0ae85886c
+15:8 15:8-15:15 markdown b928462069533b30
+15:55 15:55-15:61 markdown 600c68a0ae85886c
 
