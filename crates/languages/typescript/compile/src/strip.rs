@@ -173,18 +173,17 @@ impl<'a> ModuleErasure<'a> {
 }
 
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
-    /// What makes a namespace emitted stays in it for the lowering, which then emits the namespace.
+    /// A namespace's body is left whole to the lowering, whose binder reads its types to decide
+    /// whether the namespace is emitted; what the lowering erases there is still recorded.
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
         let in_namespace = self.namespaces > 0;
         let erased = &mut self.erased;
         it.retain(|s| {
-            let kept = !is_erased_statement(s)
-                || is_namespace(s)
-                || in_namespace && instantiates_namespace(s);
-            if let (false, Some(erased)) = (kept, erased.as_mut()) {
+            let removable = is_erased_statement(s) && !is_namespace(s);
+            if let (true, Some(erased)) = (removable, erased.as_mut()) {
                 erased.push(s.span());
             }
-            kept
+            in_namespace || !removable
         });
         walk_mut::walk_statements(self, it);
     }
