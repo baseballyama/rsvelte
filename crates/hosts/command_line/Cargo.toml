@@ -41,6 +41,7 @@ rsvelte_vue_compile.workspace = true
 rsvelte_vue_check.workspace = true
 rsvelte_svelte_lint.workspace = true
 rsvelte_svelte_format.workspace = true
+rsvelte_svelte_editor.workspace = true
 rsvelte_svelte_compile.workspace = true
 rsvelte_svelte_typescript_projection.workspace = true
 rsvelte_svelte_check.workspace = true
@@ -59,7 +60,7 @@ ignore.workspace = true
 oxfmt.workspace = true
 oxc_language_server.workspace = true
 tower-lsp-server.workspace = true
-tokio.workspace = true
+tokio = { workspace = true, features = ["io-std", "io-util", "macros", "process", "sync", "time"] }
 oxc_formatter.workspace = true
 bpaf.workspace = true
 
@@ -80,6 +81,7 @@ oxc_parser.workspace = true
 oxc_span.workspace = true
 rsvelte_test_harness.workspace = true
 serde.workspace = true
+tokio = { workspace = true, features = ["macros"] }
 
 [[test]]
 name = "fixtures"

@@ -1,5 +1,7 @@
 //! `rsvelte lsp`: a language server on standard input and output. It lints with oxlint's language
-//! server and the Svelte plugin `rsvelte lint` runs, and formats as `rsvelte format` writes.
+//! server and the Svelte plugin `rsvelte lint` runs, formats as `rsvelte format` writes, type
+//! checks as `rsvelte typecheck` does, and serves TypeScript's features in components from the
+//! type checker.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -19,13 +21,21 @@ use tower_lsp_server::gen_lsp_types::{
 use tower_lsp_server::jsonrpc::ErrorCode;
 
 mod convert;
+mod folders;
+mod router;
+mod rpc;
+mod svelte;
+mod typecheck;
+mod typescript;
 
 /// Serves the editor until it exits. `arguments` are the words after `lsp`.
 pub(super) fn language_server(arguments: &[String]) -> ExitCode {
+    let mut with_typescript = true;
     for argument in arguments {
         match argument.as_str() {
             // What language clients add to say the server talks on standard input and output.
             "--stdio" => {}
+            "--no-typescript" => with_typescript = false,
             "-h" | "--help" => {
                 print!("{}", super::help::LSP);
                 return ExitCode::SUCCESS;
@@ -50,11 +60,75 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
     let lint = ServerLinterBuilder::default()
         .with_hosts(vec![super::host_lint::svelte()])
         .with_host_config_loader(super::node_configuration::Node);
-    runtime.block_on(oxc_language_server::run_server(
-        "rsvelte".to_owned(),
-        env!("CARGO_PKG_VERSION").to_owned(),
-        WorkerManager::new(Arc::new(Builder { lint })),
-    ));
+    runtime.block_on(async {
+        // The lint and the format talk over a pipe in this process.
+        let (router_end, server_end) = tokio::io::duplex(1 << 20);
+        let (server_input, server_output) = tokio::io::split(server_end);
+        tokio::spawn(oxc_language_server::run_server_on(
+            server_input,
+            server_output,
+            "rsvelte".to_owned(),
+            env!("CARGO_PKG_VERSION").to_owned(),
+            WorkerManager::new(Arc::new(Builder { lint })),
+        ));
+        let (output, input) = tokio::io::split(router_end);
+        let lint = router::Server {
+            name: "lint",
+            answers: router::Answers::Rest,
+            input: Box::new(input),
+            output: Box::new(output),
+        };
+        let (router_end, server_end) = tokio::io::duplex(1 << 20);
+        let (server_input, server_output) = tokio::io::split(server_end);
+        let (service, socket) = tower_lsp_server::LspService::new(typecheck::TypeCheck::new);
+        tokio::spawn(
+            tower_lsp_server::Server::new(server_input, server_output, socket).serve(service),
+        );
+        let (output, input) = tokio::io::split(router_end);
+        let typecheck = router::Server {
+            name: "typecheck",
+            answers: router::Answers::Nothing,
+            input: Box::new(input),
+            output: Box::new(output),
+        };
+        let (router_end, server_end) = tokio::io::duplex(1 << 20);
+        let (server_input, server_output) = tokio::io::split(server_end);
+        let (service, socket) = tower_lsp_server::LspService::new(|_| svelte::Svelte::default());
+        tokio::spawn(
+            tower_lsp_server::Server::new(server_input, server_output, socket).serve(service),
+        );
+        let (output, input) = tokio::io::split(router_end);
+        let svelte = router::Server {
+            name: "Svelte",
+            answers: router::Answers::Features {
+                methods: svelte::METHODS,
+                capabilities: svelte::CAPABILITIES,
+                documents: typescript::components,
+            },
+            input: Box::new(input),
+            output: Box::new(output),
+        };
+        let mut servers = vec![lint, typecheck, svelte];
+        if with_typescript {
+            let (router_end, server_end) = tokio::io::duplex(1 << 20);
+            let (server_input, server_output) = tokio::io::split(server_end);
+            tokio::spawn(typescript::serve(server_input, server_output));
+            let (output, input) = tokio::io::split(router_end);
+            servers.push(router::Server {
+                name: "TypeScript",
+                answers: router::Answers::Features {
+                    methods: typescript::METHODS,
+                    capabilities: typescript::CAPABILITIES,
+                    documents: typescript::components,
+                },
+                input: Box::new(input),
+                output: Box::new(output),
+            });
+        }
+        router::serve(tokio::io::stdin(), tokio::io::stdout(), servers).await;
+    });
+    // The read of standard input that may still wait would hold a runtime that waits for it.
+    runtime.shutdown_background();
     ExitCode::SUCCESS
 }
 
