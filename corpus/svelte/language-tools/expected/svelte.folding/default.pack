@@ -37,6 +37,8 @@
 [{"startLine":0,"endLine":4}]
 === 57 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":8}]
+=== 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	folding.json
+[{"startLine":0,"endLine":6}]
 === 30 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	folding.json
 [{"startLine":0,"endLine":18}]
 === 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bind-union/input.svelte	folding.json
@@ -57,6 +59,8 @@
 [{"startLine":0,"endLine":6}]
 === 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 30 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	folding.json
+[{"startLine":0,"endLine":28}]
 === 2 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	folding.json
 []
 === 147 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	folding.json
@@ -117,6 +121,8 @@
 [{"startLine":0,"endLine":7}]
 === 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	folding.json
 [{"startLine":0,"endLine":6}]
+=== 2 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	folding.json
+[]
 === 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	folding.json
 [{"startLine":0,"endLine":6}]
 === 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/paths/input.svelte	folding.json
@@ -125,6 +131,8 @@
 [{"startLine":0,"endLine":1}]
 === 85 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	folding.json
 [{"startLine":0,"endLine":4},{"startLine":7,"endLine":9},{"startLine":8,"endLine":9}]
+=== 30 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	folding.json
+[{"startLine":0,"endLine":11}]
 === 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	folding.json
 [{"startLine":0,"endLine":7}]
 === 2 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/script-boolean-not-assignable-to-string/input.svelte	folding.json
@@ -141,6 +149,8 @@
 [{"startLine":0,"endLine":4}]
 === 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 2 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	folding.json
+[]
 === 30 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	folding.json
 [{"startLine":0,"endLine":12}]
 === 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-native/input.svelte	folding.json
@@ -187,6 +197,8 @@
 []
 === 2 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	folding.json
 []
+=== 29 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 29 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	folding.json
 [{"startLine":0,"endLine":6}]
 === 2 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	folding.json
@@ -223,10 +235,16 @@
 [{"startLine":0,"endLine":7}]
 === 2 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	folding.json
 []
+=== 2 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	folding.json
+[]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	folding.json
 [{"startLine":0,"endLine":3}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component2.svelte	folding.json
@@ -239,16 +257,24 @@
 [{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	folding.json
 [{"startLine":0,"endLine":4}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	folding.json
 [{"startLine":0,"endLine":9}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	folding.json
+[{"startLine":0,"endLine":7}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	folding.json
 [{"startLine":0,"endLine":5}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	folding.json
 [{"startLine":0,"endLine":4}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 57 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":4,"endLine":7}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	folding.json
 [{"startLine":3,"endLine":4}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged1.svelte	folding.json
@@ -267,6 +293,14 @@
 []
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	folding.json
+[{"startLine":0,"endLine":3}]
+=== 30 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	folding.json
+[{"startLine":0,"endLine":15}]
+=== 2 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	folding.json
+[]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	folding.json
+[{"startLine":1,"endLine":4}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	folding.json
@@ -279,6 +313,10 @@
 [{"startLine":0,"endLine":2}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	folding.json
+[]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 2 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	folding.json
 []
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/emptytext-importer.svelte	folding.json
@@ -287,20 +325,42 @@
 [{"startLine":0,"endLine":2}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	folding.json
+[]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 2 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	folding.json
+[]
+=== 2 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	folding.json
+[]
+=== 2 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	folding.json
+[]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 57 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":7}]
 === 57 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions8.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":5}]
 === 57 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":5}]
+=== 2 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	folding.json
+[]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	folding.json
 [{"startLine":0,"endLine":7}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	folding.json
+[{"startLine":0,"endLine":2}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	folding.json
 [{"startLine":0,"endLine":6}]
 === 30 packages/language-server/test/plugins/typescript/testfiles/completions/object-member.svelte	folding.json
@@ -327,6 +387,8 @@
 [{"startLine":0,"endLine":3}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 29 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 29 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport2.svelte	folding.json
@@ -433,6 +495,8 @@
 []
 === 2 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	folding.json
 []
+=== 2 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	folding.json
+[]
 === 2 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	folding.json
 []
 === 2 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	folding.json
@@ -447,6 +511,8 @@
 [{"startLine":0,"endLine":1}]
 === 2 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	folding.json
 []
+=== 29 packages/svelte-vscode/test/grammar/samples/store/input.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 2 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	folding.json
 []
 === 29 packages/svelte-vscode/test/grammar/samples/style-less/input.svelte	folding.json
@@ -455,10 +521,14 @@
 [{"startLine":0,"endLine":1}]
 === 2 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	folding.json
 []
+=== 29 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 2 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	folding.json
 []
+=== 29 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/svelte-vscode/test/grammar/samples/style/input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/svelte-vscode/test/grammar/samples/template-pug/input.svelte	folding.json
@@ -467,10 +537,14 @@
 []
 === 29 packages/svelte2tsx/repl/index.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	folding.json
+[{"startLine":0,"endLine":8}]
 === 29 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	folding.json
 [{"startLine":0,"endLine":3}]
 === 29 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	folding.json
+[{"startLine":0,"endLine":5}]
 === 29 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	folding.json
 [{"startLine":0,"endLine":3}]
 === 29 packages/svelte2tsx/test/emitDts/samples/typescript-runes-generics.v5/src/TestRunes.svelte	folding.json
@@ -487,6 +561,10 @@
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	folding.json
+[]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-bare/input.svelte	folding.json
@@ -496,6 +574,8 @@
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-element/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	folding.json
 []
 === 59 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	folding.json
 [{"startLine":4,"endLine":5},{"startLine":12,"endLine":13}]
@@ -539,8 +619,16 @@
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	folding.json
+[]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	folding.json
+[]
+=== 58 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	folding.json
+[{"startLine":0,"endLine":4},{"startLine":7,"endLine":14}]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-get-set.v5/input.svelte	folding.json
@@ -552,6 +640,8 @@
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-self/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	folding.json
 []
@@ -593,6 +683,8 @@
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	folding.json
+[]
 === 57 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	folding.json
 [{"startLine":2,"endLine":3},{"startLine":1,"endLine":4}]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic-sequence/input.svelte	folding.json
@@ -611,6 +703,48 @@
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	folding.json
+[]
+=== 86 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":4,"endLine":6},{"startLine":9,"endLine":10}]
+=== 74 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":3,"kind":"comment"},{"startLine":4,"endLine":5}]
+=== 74 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":3,"kind":"comment"},{"startLine":4,"endLine":5}]
+=== 57 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":4,"endLine":5}]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	folding.json
@@ -663,6 +797,8 @@
 [{"startLine":3,"endLine":6},{"startLine":8,"endLine":11},{"startLine":13,"endLine":16},{"startLine":18,"endLine":21},{"startLine":23,"endLine":26},{"startLine":29,"endLine":32},{"startLine":34,"endLine":38},{"startLine":1,"endLine":40},{"startLine":43,"endLine":44},{"startLine":48,"endLine":49},{"startLine":47,"endLine":50},{"startLine":54,"endLine":55},{"startLine":53,"endLine":56},{"startLine":69,"endLine":76},{"startLine":78,"endLine":85},{"startLine":87,"endLine":95},{"startLine":61,"endLine":96}]
 === 176 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	folding.json
 [{"startLine":1,"endLine":2},{"startLine":5,"endLine":6},{"startLine":10,"endLine":11},{"startLine":9,"endLine":12},{"startLine":16,"endLine":17},{"startLine":15,"endLine":18}]
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	folding.json
+[]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	folding.json
@@ -695,16 +831,34 @@
 []
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	folding.json
+[]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	folding.json
 []
 === 29 packages/svelte2tsx/test/htmlx2jsx/samples/transition-modifiers/input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	folding.json
+[]
 === 2 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	folding.json
 []
+=== 117 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	folding.json
+[{"startLine":2,"endLine":3},{"startLine":8,"endLine":9},{"startLine":12,"endLine":13},{"startLine":16,"endLine":20}]
+=== 2 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	folding.json
+[]
+=== 89 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	folding.json
+[{"startLine":6,"endLine":7},{"startLine":10,"endLine":11},{"startLine":14,"endLine":15}]
 === 2 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	folding.json
 []
+=== 177 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	folding.json
+[{"startLine":2,"endLine":3},{"startLine":6,"endLine":7},{"startLine":10,"endLine":11},{"startLine":14,"endLine":15},{"startLine":18,"endLine":19},{"startLine":22,"endLine":23}]
+=== 2 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	folding.json
+[]
+=== 29 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 2 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/sourcemaps/samples/simple-element/input.svelte	folding.json
@@ -713,20 +867,40 @@
 [{"startLine":0,"endLine":1}]
 === 29 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	folding.json
 [{"startLine":6,"endLine":9}]
+=== 58 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	folding.json
+[{"startLine":0,"endLine":5},{"startLine":8,"endLine":14}]
 === 30 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	folding.json
 [{"startLine":0,"endLine":20}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	folding.json
+[{"startLine":0,"endLine":7}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	folding.json
+[]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	folding.json
+[{"startLine":0,"endLine":24}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	folding.json
+[{"startLine":0,"endLine":5}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	folding.json
+[]
 === 2 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	folding.json
 []
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	folding.json
+[]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	folding.json
+[]
 === 233 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	folding.json
 [{"startLine":0,"endLine":6,"kind":"comment"},{"startLine":8,"endLine":64},{"startLine":67,"endLine":98},{"startLine":101,"endLine":103},{"startLine":108,"endLine":114},{"startLine":106,"endLine":116},{"startLine":120,"endLine":122}]
 === 74 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":5,"kind":"comment"}]
+=== 88 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":4,"endLine":24},{"startLine":27,"endLine":43}]
 === 57 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":3,"endLine":4}]
 === 30 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-constant/input.svelte	folding.json
@@ -765,6 +939,8 @@
 []
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	folding.json
+[]
 === 2 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	folding.json
 []
 === 2 packages/svelte2tsx/test/svelte2tsx/samples/component-with-documentation/input.svelte	folding.json
@@ -775,8 +951,14 @@
 [{"startLine":0,"endLine":7,"kind":"comment"}]
 === 2 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	folding.json
 []
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	folding.json
+[{"startLine":0,"endLine":3}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	folding.json
+[]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	folding.json
+[]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	folding.json
 [{"startLine":0,"endLine":4}]
 === 2 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	folding.json
@@ -823,6 +1005,10 @@
 [{"startLine":0,"endLine":3}]
 === 57 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":5}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	folding.json
+[{"startLine":0,"endLine":20}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	folding.json
+[{"startLine":0,"endLine":23}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-not-$props-init.v5/input.svelte	folding.json
@@ -831,6 +1017,10 @@
 [{"startLine":0,"endLine":2}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	folding.json
+[{"startLine":0,"endLine":13}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	folding.json
 [{"startLine":2,"endLine":5}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports/input.svelte	folding.json
@@ -865,6 +1055,8 @@
 [{"startLine":1,"endLine":3}]
 === 2 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	folding.json
 []
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	folding.json
+[]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 57 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	folding.json
@@ -881,6 +1073,8 @@
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":5}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 57 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	folding.json
 [{"startLine":0,"endLine":3},{"startLine":6,"endLine":8}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/store-import/input.svelte	folding.json
@@ -889,6 +1083,8 @@
 [{"startLine":0,"endLine":10}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	folding.json
 [{"startLine":0,"endLine":6}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	folding.json
+[]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	folding.json
 [{"startLine":1,"endLine":4}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute-bare/input.svelte	folding.json
@@ -909,12 +1105,42 @@
 [{"startLine":0,"endLine":4}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	folding.json
+[{"startLine":0,"endLine":7}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	folding.json
 [{"startLine":0,"endLine":8}]
 === 59 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":6},{"startLine":15,"endLine":17}]
 === 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	folding.json
 [{"startLine":0,"endLine":16}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	folding.json
+[{"startLine":0,"endLine":24}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	folding.json
+[{"startLine":0,"endLine":13}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	folding.json
+[{"startLine":0,"endLine":13}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	folding.json
+[{"startLine":0,"endLine":4}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	folding.json
+[{"startLine":0,"endLine":5}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	folding.json
+[{"startLine":0,"endLine":2}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	folding.json
+[{"startLine":0,"endLine":12}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	folding.json
+[{"startLine":0,"endLine":3}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	folding.json
+[{"startLine":1,"endLine":17}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	folding.json
+[{"startLine":1,"endLine":17}]
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	folding.json
+[{"startLine":0,"endLine":16}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	folding.json
+[{"startLine":0,"endLine":2}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-generics.v5/input.svelte	folding.json
@@ -943,6 +1169,8 @@
 [{"startLine":0,"endLine":11}]
 === 58 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":3},{"startLine":6,"endLine":11}]
+=== 58 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":2},{"startLine":5,"endLine":10}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	folding.json
 [{"startLine":3,"endLine":9}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-2.v5/input.svelte	folding.json
@@ -965,12 +1193,18 @@
 [{"startLine":0,"endLine":4}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 57 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":5}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 29 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 2 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	folding.json
@@ -983,5 +1217,9 @@
 [{"startLine":0,"endLine":4}]
 === 29 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	folding.json
 [{"startLine":0,"endLine":6}]
+=== 2 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	folding.json
+[]
 === 57 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	folding.json
 [{"startLine":1,"endLine":2},{"startLine":5,"endLine":6}]
+=== 57 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	folding.json
+[{"startLine":3,"endLine":4},{"startLine":8,"endLine":9}]

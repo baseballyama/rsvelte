@@ -21,6 +21,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":20}}}]
 === 226 tests/fixtures/integrations/type-info-tests/$derived-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":15,"character":32}}}]
+=== 113 tests/fixtures/integrations/type-info-tests/$derived2-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":12,"character":9}}}]
 === 221 tests/fixtures/integrations/type-info-tests/$props-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":14}}}]
 === 224 tests/fixtures/integrations/type-info-tests/await-input.svelte	symbols.json
@@ -109,6 +111,8 @@
 [{"name":"h1","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":22}}},{"name":"p","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":27}}}]
 === 109 tests/fixtures/parser/ast/docs/template-syntax/04-comments/01-input.svelte	symbols.json
 [{"name":"h1","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":20}}}]
+=== 112 tests/fixtures/parser/ast/docs/template-syntax/04-comments/02-input.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":35}}}]
 === 2 tests/fixtures/parser/ast/docs/template-syntax/05-hash-if/01-input.svelte	symbols.json
 []
 === 108 tests/fixtures/parser/ast/docs/template-syntax/05-hash-if/02-input.svelte	symbols.json
@@ -149,6 +153,10 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}},{"name":"h1","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":32}}}]
 === 2 tests/fixtures/parser/ast/docs/template-syntax/10-at-debug/03-input.svelte	symbols.json
 []
+=== 2 tests/fixtures/parser/ast/docs/template-syntax/10.1-at-const/01-input.svelte	symbols.json
+[]
+=== 219 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/01-input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":30}}},{"name":"div","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":40}}}]
 === 224 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/02-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":10,"character":9}}}]
 === 112 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/03-input.svelte	symbols.json
@@ -159,6 +167,30 @@
 [{"name":"button","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 226 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/06-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":64}}}]
+=== 110 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/01-input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":31}}}]
+=== 337 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/02-input.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":25}}},{"name":"textarea","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":39}}},{"name":"input","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":42}}}]
+=== 223 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/03-input.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":26}}},{"name":"input","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":18}}}]
+=== 223 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/04-input.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":38}}},{"name":"input","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":37}}}]
+=== 229 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/05-input.svelte	symbols.json
+[{"name":"label","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":45}}},{"name":"input#avatar","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":7,"character":2}}}]
+=== 466 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/06-input.svelte	symbols.json
+[{"name":"select","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"option","containerName":"select","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":29}}},{"name":"option","containerName":"select","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":29}}},{"name":"option","containerName":"select","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":29}}}]
+=== 584 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/07-input.svelte	symbols.json
+[{"name":"select","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}},{"name":"option","containerName":"select","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":35}}},{"name":"option","containerName":"select","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":37}}},{"name":"option","containerName":"select","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":39}}},{"name":"option","containerName":"select","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":51}}}]
+=== 584 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/08-input.svelte	symbols.json
+[{"name":"select","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}},{"name":"option","containerName":"select","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":22}}},{"name":"option","containerName":"select","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":23}}},{"name":"option","containerName":"select","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":24}}},{"name":"option","containerName":"select","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":30}}}]
+=== 110 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/09-input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":56}}}]
+=== 112 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/10-input.svelte	symbols.json
+[{"name":"video","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":15,"character":9}}}]
+=== 223 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/11-input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":6}}},{"name":"Chart","containerName":"div","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":26}}}]
+=== 112 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/01-input.svelte	symbols.json
+[{"name":"input","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":29}}}]
 === 897 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/02-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":56}}},{"name":"input","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":62}}},{"name":"input","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":58}}},{"name":"input","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":58}}},{"name":"input","containerName":"","range":{"start":{"line":12,"character":0},"end":{"line":12,"character":59}}},{"name":"input","containerName":"","range":{"start":{"line":13,"character":0},"end":{"line":13,"character":60}}},{"name":"input","containerName":"","range":{"start":{"line":14,"character":0},"end":{"line":14,"character":66}}}]
 === 110 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/04-bind-this/01-input.svelte	symbols.json
@@ -195,6 +227,8 @@
 [{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":12}}},{"name":"div","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":21}}},{"name":"div","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":18}}},{"name":"div","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":27}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":13}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":22}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":19}}},{"name":"div","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":28}}}]
 === 109 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/08-in-fn-out-fn/02-input.svelte	symbols.json
 [{"name":"div","containerName":"","range":{"start":{"line":1,"character":1},"end":{"line":3,"character":7}}}]
+=== 332 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":19}}},{"name":"div","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":10,"character":28}}}]
 === 109 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/02-input.svelte	symbols.json
 [{"name":"li","containerName":"","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":29}}}]
 === 109 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/03-input.svelte	symbols.json
@@ -209,8 +243,16 @@
 [{"name":"SomeComponent","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":38}}}]
 === 120 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/01-on-eventname/03-input.svelte	symbols.json
 [{"name":"SomeComponent","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":28}}}]
+=== 112 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/01-input.svelte	symbols.json
+[{"name":"Slider","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":2}}}]
+=== 223 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/02-input.svelte	symbols.json
+[{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":6}}},{"name":"Slider","containerName":"div","range":{"start":{"line":1,"character":2},"end":{"line":5,"character":4}}}]
 === 223 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/03-input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":5,"character":8}}},{"name":"Slider","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":34}}}]
+=== 113 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/01-input.svelte	symbols.json
+[{"name":"MyComp","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":34}}}]
+=== 113 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/02-input.svelte	symbols.json
+[{"name":"Keypad","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":26}}}]
 === 113 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/04-bind-this/01-input.svelte	symbols.json
 [{"name":"MyComp","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":40}}}]
 === 230 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/04-bind-this/02-input.svelte	symbols.json
@@ -237,8 +279,12 @@
 [{"name":"svelte:element","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":35}}}]
 === 120 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/01-input.svelte	symbols.json
 [{"name":"svelte:window","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":35}}}]
+=== 120 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/02-input.svelte	symbols.json
+[{"name":"svelte:window","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":34}}}]
 === 231 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/03-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"svelte:window","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":43}}}]
+=== 120 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/04-input.svelte	symbols.json
+[{"name":"svelte:window","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":33}}}]
 === 122 tests/fixtures/parser/ast/docs/template-syntax/16_2-svelte-document/01-input.svelte	symbols.json
 [{"name":"svelte:document","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":37}}}]
 === 121 tests/fixtures/parser/ast/docs/template-syntax/16_2-svelte-document/02-input.svelte	symbols.json
@@ -251,8 +297,12 @@
 [{"name":"svelte:head","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":30}}}]
 === 239 tests/fixtures/parser/ast/docs/template-syntax/18-svelte-head/02-input.svelte	symbols.json
 [{"name":"svelte:head","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":14}}},{"name":"link","containerName":"svelte:head","range":{"start":{"line":1,"character":1},"end":{"line":1,"character":55}}}]
+=== 121 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/01-input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":32}}}]
 === 121 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-input.svelte	symbols.json
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":51}}}]
+=== 121 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-old-input.svelte	symbols.json
+[{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":41}}}]
 === 1048 tests/fixtures/parser/ast/docs/template-syntax/20-svelte-fragment/01-input.svelte	symbols.json
 [{"name":"div","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":5,"character":6}}},{"name":"slot","containerName":"div","range":{"start":{"line":2,"character":1},"end":{"line":2,"character":50}}},{"name":"p","containerName":"div","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":46}}},{"name":"slot","containerName":"div","range":{"start":{"line":4,"character":1},"end":{"line":4,"character":28}}},{"name":"Widget","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":14,"character":9}}},{"name":"h1","containerName":"Widget","range":{"start":{"line":9,"character":1},"end":{"line":9,"character":29}}},{"name":"svelte:fragment","containerName":"Widget","range":{"start":{"line":10,"character":1},"end":{"line":13,"character":19}}},{"name":"p","containerName":"svelte:fragment","range":{"start":{"line":11,"character":2},"end":{"line":11,"character":29}}},{"name":"p","containerName":"svelte:fragment","range":{"start":{"line":12,"character":2},"end":{"line":12,"character":45}}}]
 === 221 tests/fixtures/parser/ast/each-with-comment-input.svelte	symbols.json
@@ -277,6 +327,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"main","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":7}}},{"name":"input","containerName":"main","range":{"start":{"line":5,"character":4},"end":{"line":5,"character":29}}}]
 === 2 tests/fixtures/parser/ast/if-block01-input.svelte	symbols.json
 []
+=== 223 tests/fixtures/parser/ast/illegal/dot-in-bind01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":3,"character":0},"end":{"line":3,"character":30}}}]
 === 111 tests/fixtures/parser/ast/issue327-eslint-plugin-svelte-input.svelte	symbols.json
 [{"name":"Csdf","containerName":"","range":{"start":{"line":2,"character":8},"end":{"line":2,"character":21}}}]
 === 1759 tests/fixtures/parser/ast/kit-demo-home-input.svelte	symbols.json
@@ -291,18 +343,28 @@
 []
 === 224 tests/fixtures/parser/ast/nesting-script-tag01-input.svelte	symbols.json
 [{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":6}}},{"name":"script","containerName":"div","range":{"start":{"line":1,"character":1},"end":{"line":3,"character":10}}}]
+=== 2 tests/fixtures/parser/ast/newline-in-blocks-input.svelte	symbols.json
+[]
 === 111 tests/fixtures/parser/ast/postcss-input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":8}}}]
 === 112 tests/fixtures/parser/ast/props03-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
 === 112 tests/fixtures/parser/ast/props04-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 226 tests/fixtures/parser/ast/pug/each/each01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"template","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":11}}}]
 === 226 tests/fixtures/parser/ast/pug/each/self-closing-template-input.svelte	symbols.json
 [{"name":"template","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":42}}},{"name":"script","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":9}}}]
+=== 111 tests/fixtures/parser/ast/sass-input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":8}}}]
 === 111 tests/fixtures/parser/ast/script-in-style-input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":8}}}]
 === 457 tests/fixtures/parser/ast/script-tag-input.svelte	symbols.json
 [{"name":"head","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":7}}},{"name":"script#","containerName":"head","range":{"start":{"line":1,"character":4},"end":{"line":1,"character":72}}},{"name":"link","containerName":"head","range":{"start":{"line":2,"character":4},"end":{"line":2,"character":45}}},{"name":"script","containerName":"head","range":{"start":{"line":3,"character":4},"end":{"line":3,"character":39}}}]
+=== 221 tests/fixtures/parser/ast/self-closing-style01-input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":36}}},{"name":"div","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":11}}}]
+=== 594 tests/fixtures/parser/ast/space-in-blocks-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":16,"character":0},"end":{"line":45,"character":6}}},{"name":"input.foo.{.myClass.}","containerName":"div","range":{"start":{"line":18,"character":0},"end":{"line":18,"character":68}}},{"name":"input#{ id }","containerName":"div","range":{"start":{"line":19,"character":0},"end":{"line":19,"character":27}}},{"name":"input","containerName":"div","range":{"start":{"line":20,"character":0},"end":{"line":20,"character":22}}}]
 === 442 tests/fixtures/parser/ast/store-bindings-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"h1","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":20}}},{"name":"input","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":26}}},{"name":"button","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":9,"character":9}}}]
 === 437 tests/fixtures/parser/ast/style-directive01-input.svelte	symbols.json
@@ -317,8 +379,14 @@
 [{"name":"div","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":19}}},{"name":"div","containerName":"div","range":{"start":{"line":0,"character":6},"end":{"line":0,"character":13}}},{"name":"style","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":8,"character":8}}}]
 === 219 tests/fixtures/parser/ast/style01-input.svelte	symbols.json
 [{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":7}}}]
+=== 219 tests/fixtures/parser/ast/style02-input.svelte	symbols.json
+[{"name":"style","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":8}}},{"name":"div","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":7}}}]
 === 224 tests/fixtures/parser/ast/svelte5/$bindable-used-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":6,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":44}}}]
+=== 229 tests/fixtures/parser/ast/svelte5/$derived-in-template-with-ts01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"MyComponent","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":40}}}]
+=== 229 tests/fixtures/parser/ast/svelte5/$derived-in-template-without-ts01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"MyComponent","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":40}}}]
 === 222 tests/fixtures/parser/ast/svelte5/$props-without-destructuring-runes-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"span","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":20}}}]
 === 222 tests/fixtures/parser/ast/svelte5/$props-without-destructuring-without-runes-input.svelte	symbols.json
@@ -363,8 +431,12 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"pre.{classname}","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":6}}}]
 === 681 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/06-autoscroll-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":33,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":35,"character":0},"end":{"line":47,"character":6}}},{"name":"div","containerName":"div","range":{"start":{"line":36,"character":1},"end":{"line":40,"character":7}}},{"name":"p","containerName":"div","range":{"start":{"line":38,"character":3},"end":{"line":38,"character":19}}},{"name":"input","containerName":"div","range":{"start":{"line":42,"character":1},"end":{"line":42,"character":37}}},{"name":"button","containerName":"div","range":{"start":{"line":44,"character":1},"end":{"line":46,"character":10}}}]
+=== 443 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-frozen-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":73}}},{"name":"p","containerName":"","range":{"start":{"line":10,"character":0},"end":{"line":14,"character":4}}}]
 === 223 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}}]
+=== 112 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-is-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}}]
 === 330 tests/fixtures/parser/ast/svelte5/docs/runes/02-$derived-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":7,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":34}}}]
 === 225 tests/fixtures/parser/ast/svelte5/docs/runes/02-2-$derived-by-input.svelte	symbols.json
@@ -511,6 +583,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 112 tests/fixtures/parser/ast/svelte5/ts-$props02-type-output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
+=== 443 tests/fixtures/parser/ast/svelte5/ts-$state-flozen01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":7,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":73}}},{"name":"p","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":15,"character":4}}}]
 === 223 tests/fixtures/parser/ast/svelte5/ts-$state01-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":7,"character":9}}}]
 === 223 tests/fixtures/parser/ast/svelte5/ts-$state01-type-output.svelte	symbols.json
@@ -613,6 +687,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":6}}}]
 === 226 tests/fixtures/parser/ast/ts-event06-type-output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":7,"character":6}}}]
+=== 569 tests/fixtures/parser/ast/ts-generics06-complex-type-output.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":18}}},{"name":"string","containerName":"","range":{"start":{"line":2,"character":18},"end":{"line":19,"character":0}}},{"name":"string","containerName":"string","range":{"start":{"line":2,"character":38},"end":{"line":19,"character":0}}},{"name":"K","containerName":"string","range":{"start":{"line":2,"character":74},"end":{"line":19,"character":0}}},{"name":"K","containerName":"K","range":{"start":{"line":2,"character":102},"end":{"line":19,"character":0}}}]
 === 827 tests/fixtures/parser/ast/ts-let/ts-let01-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":17,"character":9}}},{"name":"main","containerName":"","range":{"start":{"line":19,"character":0},"end":{"line":33,"character":7}}},{"name":"Component","containerName":"main","range":{"start":{"line":20,"character":2},"end":{"line":24,"character":14}}},{"name":"div","containerName":"Component","range":{"start":{"line":21,"character":4},"end":{"line":23,"character":10}}},{"name":"Component","containerName":"main","range":{"start":{"line":25,"character":2},"end":{"line":32,"character":14}}},{"name":"div","containerName":"Component","range":{"start":{"line":26,"character":4},"end":{"line":28,"character":10}}},{"name":"span","containerName":"Component","range":{"start":{"line":29,"character":4},"end":{"line":31,"character":11}}}]
 === 827 tests/fixtures/parser/ast/ts-let/ts-let01-sveltev4-type-output.svelte	symbols.json
@@ -641,6 +717,10 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":12}}},{"name":"div","containerName":"Component","range":{"start":{"line":5,"character":2},"end":{"line":5,"character":37}}}]
 === 345 tests/fixtures/parser/ast/ts-slot-binding01-type-output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":12}}},{"name":"div","containerName":"Component","range":{"start":{"line":5,"character":2},"end":{"line":5,"character":37}}}]
+=== 112 tests/fixtures/parser/ast/ts-store01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}}]
+=== 112 tests/fixtures/parser/ast/ts-store01-type-output.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}}]
 === 223 tests/fixtures/parser/ast/ts-store02-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"script","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":8,"character":9}}}]
 === 223 tests/fixtures/parser/ast/ts-store02-type-output.svelte	symbols.json
@@ -649,6 +729,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":11,"character":9}}}]
 === 113 tests/fixtures/parser/ast/ts-store03-type-output.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":11,"character":9}}}]
+=== 223 tests/fixtures/parser/ast/ts-tokens-bug-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":9}}},{"name":"Button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":6,"character":9}}}]
 === 222 tests/fixtures/parser/ast/ts-use01-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":17,"character":2}}}]
 === 222 tests/fixtures/parser/ast/ts-use01-type-output.svelte	symbols.json
@@ -865,8 +947,12 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":17}}}]
 === 221 tests/fixtures/parser/error/directive-use-with-expr02-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":19}}}]
+=== 223 tests/fixtures/parser/error/dot-in-bind02-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":1,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":2,"character":0},"end":{"line":2,"character":20}}}]
 === 220 tests/fixtures/parser/error/name01-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"h1","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":43}}}]
+=== 227 tests/fixtures/parser/error/shorthand01-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}},{"name":"Component","containerName":"","range":{"start":{"line":7,"character":0},"end":{"line":7,"character":51}}}]
 === 220 tests/fixtures/parser/error/shorthand02-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"h1","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":38}}}]
 === 448 tests/fixtures/parser/selector-parsing/simple-css-input.svelte	symbols.json
@@ -881,12 +967,18 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"b","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":10}}}]
 === 341 tests/fixtures/parser/style-context/one-line-css-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"span.myClass","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":35}}},{"name":"style","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":41}}}]
+=== 496 tests/fixtures/parser/style-context/parse-error-input.svelte	symbols.json
+[{"name":"div.container","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":6}}},{"name":"div.div-class","containerName":"div.container","range":{"start":{"line":1,"character":2},"end":{"line":1,"character":36}}},{"name":"span.span-class","containerName":"div.container","range":{"start":{"line":2,"character":2},"end":{"line":2,"character":40}}},{"name":"style","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":16,"character":8}}}]
+=== 329 tests/fixtures/parser/style-context/self-closing-style-element-input.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"b","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":10}}},{"name":"style","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":9}}}]
 === 448 tests/fixtures/parser/style-context/simple-css-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"span.myClass","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":35}}},{"name":"b","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":10}}},{"name":"style","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":16,"character":8}}}]
 === 496 tests/fixtures/parser/style-context/simple-postcss-input.svelte	symbols.json
 [{"name":"div.container","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":6}}},{"name":"div.div-class","containerName":"div.container","range":{"start":{"line":1,"character":2},"end":{"line":1,"character":36}}},{"name":"span.span-class","containerName":"div.container","range":{"start":{"line":2,"character":2},"end":{"line":2,"character":40}}},{"name":"style","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":10,"character":8}}}]
 === 496 tests/fixtures/parser/style-context/simple-scss-input.svelte	symbols.json
 [{"name":"div.container","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":6}}},{"name":"div.div-class","containerName":"div.container","range":{"start":{"line":1,"character":2},"end":{"line":1,"character":36}}},{"name":"span.span-class","containerName":"div.container","range":{"start":{"line":3,"character":2},"end":{"line":3,"character":40}}},{"name":"style","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":17,"character":8}}}]
+=== 496 tests/fixtures/parser/style-context/unknown-lang-input.svelte	symbols.json
+[{"name":"div.container","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":6}}},{"name":"div.div-class","containerName":"div.container","range":{"start":{"line":1,"character":2},"end":{"line":1,"character":36}}},{"name":"span.span-class","containerName":"div.container","range":{"start":{"line":2,"character":2},"end":{"line":2,"character":40}}},{"name":"style","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":16,"character":8}}}]
 === 448 tests/fixtures/parser/style-context/unrelated-style-attr-input.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"span.myClass","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":35}}},{"name":"b","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":10}}},{"name":"style","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":16,"character":8}}}]
 === 496 tests/fixtures/parser/style-location-converter/simple-postcss-input.svelte	symbols.json

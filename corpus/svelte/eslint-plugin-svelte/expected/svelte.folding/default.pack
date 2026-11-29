@@ -309,6 +309,10 @@
 []
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-output.svelte	folding.json
 []
+=== 149 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	folding.json
+[{"startLine":1,"endLine":6},{"startLine":14,"endLine":15},{"startLine":12,"endLine":17},{"startLine":32,"endLine":33},{"startLine":20,"endLine":73}]
+=== 149 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-output.svelte	folding.json
+[{"startLine":1,"endLine":6},{"startLine":14,"endLine":15},{"startLine":12,"endLine":17},{"startLine":32,"endLine":33},{"startLine":20,"endLine":73}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/html-text02-input.svelte	folding.json
 [{"startLine":1,"endLine":4}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/html-text02-output.svelte	folding.json
@@ -361,6 +365,10 @@
 [{"startLine":1,"endLine":9}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-do-while01-output.svelte	folding.json
 [{"startLine":1,"endLine":9}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-input.svelte	folding.json
+[{"startLine":1,"endLine":47}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-output.svelte	folding.json
+[{"startLine":1,"endLine":47}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-input.svelte	folding.json
 [{"startLine":1,"endLine":8}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-output.svelte	folding.json
@@ -453,6 +461,10 @@
 [{"startLine":1,"endLine":7}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property03-output.svelte	folding.json
 [{"startLine":1,"endLine":7}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte	folding.json
+[{"startLine":1,"endLine":8}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-output.svelte	folding.json
+[{"startLine":1,"endLine":8}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-input.svelte	folding.json
 [{"startLine":1,"endLine":10}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-output.svelte	folding.json
@@ -497,10 +509,38 @@
 [{"startLine":1,"endLine":6}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-satisfies-operators01-output.svelte	folding.json
 [{"startLine":1,"endLine":6}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	folding.json
+[{"startLine":1,"endLine":58}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	folding.json
+[{"startLine":1,"endLine":58}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	folding.json
+[{"startLine":1,"endLine":34}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-output.svelte	folding.json
+[{"startLine":1,"endLine":34}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-input.svelte	folding.json
+[{"startLine":1,"endLine":7}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-output.svelte	folding.json
+[{"startLine":1,"endLine":7}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-input.svelte	folding.json
 [{"startLine":1,"endLine":8}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-output.svelte	folding.json
 [{"startLine":1,"endLine":8}]
+=== 32 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-input.svelte	folding.json
+[{"startLine":1,"endLine":1015}]
+=== 32 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-output.svelte	folding.json
+[{"startLine":1,"endLine":1015}]
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	folding.json
+[{"startLine":1,"endLine":203}]
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte	folding.json
+[{"startLine":1,"endLine":203}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-input.svelte	folding.json
+[{"startLine":1,"endLine":12}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-output.svelte	folding.json
+[{"startLine":1,"endLine":12}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-input.svelte	folding.json
+[{"startLine":1,"endLine":23}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-output.svelte	folding.json
+[{"startLine":1,"endLine":23}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-input.svelte	folding.json
 [{"startLine":1,"endLine":13}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-output.svelte	folding.json
@@ -537,10 +577,18 @@
 [{"startLine":1,"endLine":29}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation01-output.svelte	folding.json
 [{"startLine":1,"endLine":29}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-input.svelte	folding.json
+[{"startLine":1,"endLine":39}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-output.svelte	folding.json
+[{"startLine":1,"endLine":39}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-input.svelte	folding.json
 [{"startLine":1,"endLine":46}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-output.svelte	folding.json
 [{"startLine":1,"endLine":46}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	folding.json
+[{"startLine":1,"endLine":16}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte	folding.json
+[{"startLine":1,"endLine":16}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export02-input.svelte	folding.json
 [{"startLine":1,"endLine":21}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export02-output.svelte	folding.json
@@ -565,6 +613,18 @@
 [{"startLine":1,"endLine":72}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types02-output.svelte	folding.json
 [{"startLine":1,"endLine":72}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte	folding.json
+[{"startLine":1,"endLine":37}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte	folding.json
+[{"startLine":1,"endLine":37}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte	folding.json
+[{"startLine":1,"endLine":52}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-output.svelte	folding.json
+[{"startLine":1,"endLine":52}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-input.svelte	folding.json
+[{"startLine":1,"endLine":52}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-output.svelte	folding.json
+[{"startLine":1,"endLine":52}]
 === 57 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/valid/inline-style-tag-input.svelte	folding.json
 [{"startLine":1,"endLine":5},{"startLine":0,"endLine":6}]
 === 85 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/valid/pug01-input.svelte	folding.json
@@ -611,13 +671,21 @@
 [{"startLine":0,"endLine":14}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-output.svelte	folding.json
 [{"startLine":0,"endLine":14}]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/snippet-render01-output.svelte	folding.json
+[]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	folding.json
+[{"startLine":0,"endLine":14}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-output.svelte	folding.json
 [{"startLine":0,"endLine":14}]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-input.svelte	folding.json
 []
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-output.svelte	folding.json
 []
+=== 60 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-input.svelte	folding.json
+[{"startLine":0,"endLine":14},{"startLine":18,"endLine":46}]
 === 60 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	folding.json
+[{"startLine":0,"endLine":14},{"startLine":18,"endLine":46}]
+=== 60 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/valid/always/test01-input.svelte	folding.json
 [{"startLine":0,"endLine":14},{"startLine":18,"endLine":46}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-add-event-listener/invalid/test01-input.svelte	folding.json
 [{"startLine":0,"endLine":33}]
@@ -739,10 +807,20 @@
 [{"startLine":0,"endLine":3}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/test01-input.svelte	folding.json
 [{"startLine":0,"endLine":4}]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/bool-slot01-input.svelte	folding.json
+[]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-input.svelte	folding.json
+[]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-output.svelte	folding.json
 []
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-input.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-output.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/recursive-loop01-input.svelte	folding.json
+[{"startLine":0,"endLine":2}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-output.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/invalid/svelte-config-from-parser-options/+page.svelte	folding.json
@@ -801,6 +879,8 @@
 [{"startLine":0,"endLine":17}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inner-declarations/valid/test01-input.svelte	folding.json
 [{"startLine":0,"endLine":22}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/invalid/test01-input.svelte	folding.json
+[{"startLine":0,"endLine":8}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/valid/test01-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/goto-namespace-import01-input.svelte	folding.json
@@ -1033,6 +1113,8 @@
 [{"startLine":0,"endLine":3}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/value01-input.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/bind01-input.svelte	folding.json
+[]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/function01-input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/null01-input.svelte	folding.json
@@ -1065,6 +1147,8 @@
 []
 === 91 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/invalid/object-input.svelte	folding.json
 [{"startLine":11,"endLine":12},{"startLine":15,"endLine":16},{"startLine":19,"endLine":20}]
+=== 147 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/valid/array-input.svelte	folding.json
+[{"startLine":3,"endLine":5},{"startLine":8,"endLine":10},{"startLine":12,"endLine":14},{"startLine":7,"endLine":15},{"startLine":18,"endLine":21}]
 === 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/invalid/ternary01-input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":10}]
 === 88 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/invalid/test01-input.svelte	folding.json
@@ -1075,6 +1159,12 @@
 [{"startLine":0,"endLine":1},{"startLine":7,"endLine":13}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/valid/test02-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-input.svelte	folding.json
+[{"startLine":1,"endLine":15}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-output.svelte	folding.json
+[{"startLine":1,"endLine":13}]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/valid/test-01-input.svelte	folding.json
+[]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal04-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal05-input.svelte	folding.json
@@ -1227,6 +1317,8 @@
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":7}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/general-sibling-combinator01-input.svelte	folding.json
 [{"startLine":4,"endLine":7}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/invalid-style01-input.svelte	folding.json
+[{"startLine":0,"endLine":3},{"startLine":6,"endLine":16}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/multiple-class-names01-input.svelte	folding.json
 [{"startLine":4,"endLine":19}]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/no-class-name01-input.svelte	folding.json
@@ -1239,6 +1331,8 @@
 [{"startLine":0,"endLine":3},{"startLine":6,"endLine":16}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/selector-list01-input.svelte	folding.json
 [{"startLine":4,"endLine":8}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/unknown-lang01-input.svelte	folding.json
+[{"startLine":0,"endLine":3},{"startLine":6,"endLine":16}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/used-class-name01-input.svelte	folding.json
 [{"startLine":4,"endLine":11}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/alias-input.svelte	folding.json
@@ -1247,6 +1341,8 @@
 [{"startLine":0,"endLine":5}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/builtin-types-unused-input.svelte	folding.json
 [{"startLine":0,"endLine":10}]
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/class-props-unused-input.svelte	folding.json
+[{"startLine":0,"endLine":16}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/custom-config-combination-input.svelte	folding.json
 [{"startLine":0,"endLine":10}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/extends-unused-input.svelte	folding.json
@@ -1405,8 +1501,12 @@
 [{"startLine":0,"endLine":1},{"startLine":5,"endLine":13}]
 === 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang03-input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":5,"endLine":13}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang04-input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":5,"endLine":11}]
 === 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang05-input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":5,"endLine":13}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang06-input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":5,"endLine":11}]
 === 61 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/transform-test-input.svelte	folding.json
 [{"startLine":11,"endLine":12},{"startLine":16,"endLine":24}]
 === 61 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/transform-test-svelte4-input.svelte	folding.json
@@ -1415,6 +1515,8 @@
 [{"startLine":1,"endLine":2}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/element-ignore01-svelte4-input.svelte	folding.json
 [{"startLine":1,"endLine":2}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/has-error-svelte4-input.svelte	folding.json
+[{"startLine":0,"endLine":1}]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/html-comment-input.svelte	folding.json
 []
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/html-comment-svelte4-input.svelte	folding.json
@@ -1429,8 +1531,14 @@
 [{"startLine":0,"endLine":1},{"startLine":5,"endLine":13}]
 === 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang03-input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":5,"endLine":13}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang04-input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":5,"endLine":11}]
 === 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang05-input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":5,"endLine":13}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang06-input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":5,"endLine":11}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang07-input.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":5,"endLine":11}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore-comma-separated-input.svelte	folding.json
 [{"startLine":1,"endLine":3}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore-note-input.svelte	folding.json
@@ -1597,10 +1705,18 @@
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/member01-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/module-input.svelte	folding.json
+[]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/runes-with-store01-input.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test01-input.svelte	folding.json
+[]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test02-input.svelte	folding.json
+[]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/builtin-vars01-input.svelte	folding.json
 [{"startLine":0,"endLine":5}]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/test01-input.svelte	folding.json
+[]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/complex-test01-input.svelte	folding.json
 []
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/complex-test01-output.svelte	folding.json
@@ -1909,6 +2025,10 @@
 [{"startLine":0,"endLine":4}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-component01-output.svelte	folding.json
 [{"startLine":0,"endLine":4}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-input.svelte	folding.json
+[{"startLine":0,"endLine":5}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-output.svelte	folding.json
+[{"startLine":0,"endLine":5}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/switch01-input.svelte	folding.json
 [{"startLine":0,"endLine":17}]
 === 30 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/switch01-output.svelte	folding.json
@@ -2013,6 +2133,20 @@
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-output.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-input.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":16,"endLine":24},{"startLine":26,"endLine":39}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-output.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":16,"endLine":24},{"startLine":26,"endLine":39}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-input.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":15,"endLine":23},{"startLine":25,"endLine":38}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-output.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":15,"endLine":23},{"startLine":25,"endLine":38}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix2-output.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":15,"endLine":23},{"startLine":25,"endLine":38}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix3-output.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":15,"endLine":23},{"startLine":25,"endLine":38}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix4-output.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":15,"endLine":23},{"startLine":25,"endLine":38}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/in-out-test-input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/in-out-test-output.svelte	folding.json
@@ -2053,12 +2187,32 @@
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/ignore-no-order-with-spread-test-output.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-input.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix1-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix2-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix3-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix4-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix5-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix6-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix7-output.svelte	folding.json
+[{"startLine":0,"endLine":7},{"startLine":11,"endLine":23}]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/alphabetical-test-input.svelte	folding.json
 []
 === 57 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/bind-on-test01-input.svelte	folding.json
 [{"startLine":0,"endLine":2},{"startLine":5,"endLine":8}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/class-test-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 90 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/default-test01-input.svelte	folding.json
+[{"startLine":0,"endLine":12},{"startLine":15,"endLine":23},{"startLine":25,"endLine":38}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/ignore-spread-test-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 57 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/let-test-input.svelte	folding.json
@@ -2095,6 +2249,10 @@
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/svelte-config-custom-warn/a11y-svelte4-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/ts/enum01-input.svelte	folding.json
+[{"startLine":0,"endLine":4}]
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/class01-input.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/global-style-input.svelte	folding.json
@@ -2108,6 +2266,8 @@
 === 58 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/style-lang03-input.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":12}]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte-options-custom-element-input.svelte	folding.json
+[]
+=== 2 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	folding.json
 []
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/test01-input.svelte	folding.json
 [{"startLine":0,"endLine":2}]
@@ -2171,5 +2331,7 @@
 [{"startLine":0,"endLine":1}]
 === 29 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test004-2/+page.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 58 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/invalid/invalid-scss01-input.svelte	folding.json
+[{"startLine":0,"endLine":3},{"startLine":6,"endLine":16}]
 === 2 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/valid/no-style01-input.svelte	folding.json
 []

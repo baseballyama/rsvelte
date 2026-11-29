@@ -56,6 +56,9 @@ e90d7122ab274b2d2996e0283eae6f08a3684f4f670a3ea29f91e4c42adb16d1
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	ast.sha256
 c261300060537904d251775c38bef7e967006311494679043781dc189a0d437b
 
+=== 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	ast.sha256
+311b431e93295aad92df37f1df941c39c8fc43616014e31ed9d4188af79e0c8d
+
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	ast.sha256
 0fbb49a8c58e18c332ca5925ae079fbfe58cfc56240a3d8f0d70c1949670209a
 
@@ -85,6 +88,22 @@ e8231163a49dddcc3c8c5a53ecce24d15a068ff42f71c55b1e35d6d7ffdfc269
 
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	ast.sha256
 712eb8b90ba5ed2824e30afe06c5a81409fb147ccec1c0290e215ff55c7444f9
+
+=== 229 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected character ' '\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 1,
+		"character": 24
+	},
+	"end": {
+		"line": 2,
+		"column": 1,
+		"character": 24
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	ast.sha256
 e878721b123b78f26fd747f57e074927fa2f0a10511515c49c13dbe3491e4aef
@@ -176,6 +195,22 @@ da7533f431273297b4d6b1139c76658a36185b7fd3ec6665fd7e4eacd094a3a6
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	ast.sha256
 adf6b4547fafb4214d859198e670d1f51917952877eec405eb03d9a47ccc467d
 
+=== 264 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	error.json
+{
+	"code": "style_duplicate",
+	"message": "A component can have a single top-level `<style>` element\nhttps://svelte.dev/e/style_duplicate",
+	"start": {
+		"line": 2,
+		"column": 0,
+		"character": 16
+	},
+	"end": {
+		"line": 2,
+		"column": 0,
+		"character": 16
+	}
+}
+
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	ast.sha256
 ac014053425746aec2f2531f91e7a6b5b56c77c5196cbdd19ac419d30b9fc0b6
 
@@ -187,6 +222,22 @@ f6d223199ccc87f47f1698f0b95a5b6e2a998a29b3d9013480ac22be46d5eb74
 
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	ast.sha256
 7e9a4b697e8ed6fb336316120ebc9ac0924480c2a7b0cdd7ea4a13de79f94db6
+
+=== 221 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 4,
+		"column": 8,
+		"character": 47
+	},
+	"end": {
+		"line": 4,
+		"column": 8,
+		"character": 47
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	ast.sha256
 1c6a484b658ca859389ec7250d67533cadf9091d90665698a843219bd235217a
@@ -211,6 +262,22 @@ c679fb4d29b1fc490e5e22f492457e30a982fb41012df873c406def92e31a03d
 
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	ast.sha256
 2abedf9c4e1523bb01f74b0ca022d895fd38747c1bd823e68bf6f8bf6e69bed2
+
+=== 291 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	error.json
+{
+	"code": "svelte_element_missing_this",
+	"message": "`<svelte:element>` must have a 'this' attribute with a value\nhttps://svelte.dev/e/svelte_element_missing_this",
+	"start": {
+		"line": 5,
+		"column": 0,
+		"character": 45
+	},
+	"end": {
+		"line": 5,
+		"column": 0,
+		"character": 45
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	ast.sha256
 8ed8bc993f7ae2aebd66855235db3bc539c5b09c9c25decc89ef2fae8dbb90ed
@@ -281,6 +348,22 @@ d694c7403f19a0714619ed7d9f77be09387fb388744e25bd59ef71bd8d6c3b2b
 === 65 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	ast.sha256
 688dcc4dde736da725d7f99b497220bf65992272276d1f35624f839bd468503b
 
+=== 225 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 11,
+		"column": 4,
+		"character": 112
+	},
+	"end": {
+		"line": 11,
+		"column": 4,
+		"character": 112
+	}
+}
+
 === 65 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	ast.sha256
 81bfcb1bd785380e6388a615632e4c8109f82281a4862c2ed20e5a5ea62aae74
 
@@ -335,11 +418,46 @@ d72ead32adac3aafb4754491d0a6dd064a9427276c89bb99040d6c4b2723d2a1
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	ast.sha256
 eeda84c4f0b5b6073133c4fc366ddf82afe0960141ff6c185527566da6664bbb
 
+=== 223 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 19,
+		"character": 19
+	},
+	"end": {
+		"line": 1,
+		"column": 19,
+		"character": 19
+	}
+}
+
+=== 223 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 16,
+		"character": 25
+	},
+	"end": {
+		"line": 2,
+		"column": 16,
+		"character": 25
+	}
+}
+
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	ast.sha256
 9a62ad756803cd7ae5ee0c45cf8435ffdbb32e8f2a6c049c656d38aca8bcefb0
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	ast.sha256
 9082df965aeaf434ce91ef6eb1fab82ca7d92a7330a22ca27f30dbfd8f328e03
+
+=== 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	ast.sha256
+2158fd671e0b9fb89cb5bf856e60005bea42d01c742ddeed32f5e735a6bee97c
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	ast.sha256
 3a135c1cea1e14d0e1b37b19f90e99d57fcf80c256d7342ab6e2171f11c9e98a
@@ -359,8 +477,27 @@ d0fe550e93f3273783d30f25e15a62d2d7c547b79f50590d25b5e0ffd09ea2ec
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	ast.sha256
 9ed8ebea24539915186dcd94a99104c67e3765513258ad22d164ffece172e882
 
+=== 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	ast.sha256
+6cfab3c8449778200690a739f9998d856921804e5dd2f9127e06cfd0a23df4ff
+
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	ast.sha256
 15b3371b518437b6ba572d60725d676da31d0d6e5d1895fd7d1aba2819786dbd
+
+=== 257 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Cannot use keyword 'await' outside an async function\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 7,
+		"column": 8,
+		"character": 84
+	},
+	"end": {
+		"line": 7,
+		"column": 8,
+		"character": 84
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	ast.sha256
 9704fd218d04d9e9bea487d14d3b98c30a10891ce34cec9f38b5af1755c63c27
@@ -368,11 +505,30 @@ d0fe550e93f3273783d30f25e15a62d2d7c547b79f50590d25b5e0ffd09ea2ec
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	ast.sha256
 a5fa637168ddd7eb470e76ceb899e81021c54477fded1df0f4daa65c7dcc6280
 
+=== 228 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	error.json
+{
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"start": {
+		"line": 7,
+		"column": 1,
+		"character": 68
+	},
+	"end": {
+		"line": 7,
+		"column": 1,
+		"character": 68
+	}
+}
+
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	ast.sha256
 ff7702147aa6197cabce80332447d65347489b5bd27593edba3a27abf9447921
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	ast.sha256
 7311d599f2d1b30e6dba58961e1a6aa7eefb78cd56f05628808cb23b84faa2ee
+
+=== 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	ast.sha256
+b614885c17abe4a11f56578e00f0932cf470bc00173263ba607619a118a6a1f4
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	ast.sha256
 a89dc4b401666d79d400d8effc65f225291e0ece72259a5cc21c31d05b98515e
@@ -401,6 +557,70 @@ a399604d2c98468c74833a3f7e7ed0a391bbe18ee9c59867b2941acda8e73dd9
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	ast.sha256
 f591cb8704f9c92138f705d091928c7e40e2f30c086789a5612e3ecfa150b450
 
+=== 221 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 5,
+		"column": 0,
+		"character": 58
+	},
+	"end": {
+		"line": 5,
+		"column": 0,
+		"character": 58
+	}
+}
+
+=== 227 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 10,
+		"column": 13,
+		"character": 209
+	},
+	"end": {
+		"line": 10,
+		"column": 13,
+		"character": 209
+	}
+}
+
+=== 223 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 49,
+		"character": 49
+	},
+	"end": {
+		"line": 1,
+		"column": 49,
+		"character": 49
+	}
+}
+
+=== 246 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	error.json
+{
+	"code": "css_empty_declaration",
+	"message": "Declaration cannot be empty\nhttps://svelte.dev/e/css_empty_declaration",
+	"start": {
+		"line": 4,
+		"column": 0,
+		"character": 65
+	},
+	"end": {
+		"line": 5,
+		"column": 0,
+		"character": 67
+	}
+}
+
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	ast.sha256
 d731e82ec078bd1c2a1bea0a29b9ece4177696f3e5b8120fcb4c6dd633643024
 
@@ -419,6 +639,38 @@ e6b954a914265e764aa006fcef491a0c434d59b0c777f2b74dd449561a6224ca
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	ast.sha256
 a705e22f1edbb437a38a11c099eb28b6e1694db24c4061cc564a510841763aa9
 
+=== 226 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	error.json
+{
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"start": {
+		"line": 1,
+		"column": 2,
+		"character": 2
+	},
+	"end": {
+		"line": 1,
+		"column": 2,
+		"character": 2
+	}
+}
+
+=== 221 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 5,
+		"column": 3,
+		"character": 45
+	},
+	"end": {
+		"line": 5,
+		"column": 3,
+		"character": 45
+	}
+}
+
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	ast.sha256
 da392cc338859fec2a50ca1e57aefbaf69e952b02e873ab65a43016ae982971e
 
@@ -431,14 +683,97 @@ d52e51992584df8e13e64c42beadb1c330838d030d2cc4f4d68ee383195b3d25
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	ast.sha256
 160760e947c19bfa3fcf37785776731c4d79661455dc2c5dfcc4e304237c2569
 
+=== 65 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	ast.sha256
+a57baad8003457bbd4b391fec32518c9628b5c8b96dcd70953ce87db4fe59370
+
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	ast.sha256
 3a27810666bc5ed10bac417fb739a7c3639640451b877e2a64cb52e876152b1c
+
+=== 223 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 41,
+		"character": 41
+	},
+	"end": {
+		"line": 1,
+		"column": 41,
+		"character": 41
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	ast.sha256
 c7bd127c829d37584eaa5fac050e1dae9bb3b9fa78f7f439bbed505bdf9c6c0a
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	ast.sha256
 fbc5c2bedb182a9829a4dad55dcd31a68f4029822c1c12a757cbaf6363f8d853
+
+=== 223 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 42,
+		"character": 42
+	},
+	"end": {
+		"line": 1,
+		"column": 42,
+		"character": 42
+	}
+}
+
+=== 228 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	error.json
+{
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"start": {
+		"line": 3,
+		"column": 7,
+		"character": 26
+	},
+	"end": {
+		"line": 3,
+		"column": 7,
+		"character": 26
+	}
+}
+
+=== 226 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	error.json
+{
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"start": {
+		"line": 1,
+		"column": 7,
+		"character": 7
+	},
+	"end": {
+		"line": 1,
+		"column": 7,
+		"character": 7
+	}
+}
+
+=== 228 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	error.json
+{
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"start": {
+		"line": 4,
+		"column": 7,
+		"character": 78
+	},
+	"end": {
+		"line": 4,
+		"column": 7,
+		"character": 78
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	ast.sha256
 1f1377f0aebc2a0bd8314d2f1447999d9ea87443fd9319bc2629837c76236d85
@@ -449,8 +784,88 @@ fbc5c2bedb182a9829a4dad55dcd31a68f4029822c1c12a757cbaf6363f8d853
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	ast.sha256
 93a99a4ec21e3164a11ae6f3dd52520ae1c289701de082d4bbaa0b6f33243968
 
+=== 228 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	error.json
+{
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"start": {
+		"line": 2,
+		"column": 2,
+		"character": 10
+	},
+	"end": {
+		"line": 2,
+		"column": 2,
+		"character": 10
+	}
+}
+
+=== 221 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 0,
+		"character": 34
+	},
+	"end": {
+		"line": 3,
+		"column": 0,
+		"character": 34
+	}
+}
+
+=== 221 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 0,
+		"character": 36
+	},
+	"end": {
+		"line": 3,
+		"column": 0,
+		"character": 36
+	}
+}
+
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	ast.sha256
 f8f1aba83b8030516dd698dfcb45b6bcaadc760935b7598d9a02b88d5a4f8b12
+
+=== 221 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 5,
+		"column": 4,
+		"character": 60
+	},
+	"end": {
+		"line": 5,
+		"column": 4,
+		"character": 60
+	}
+}
+
+=== 230 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	error.json
+{
+	"code": "unexpected_eof",
+	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
+	"start": {
+		"line": 5,
+		"column": 12,
+		"character": 91
+	},
+	"end": {
+		"line": 5,
+		"column": 12,
+		"character": 91
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	ast.sha256
 d5bc251a7723a2399c984536eb0017f31148001e1051ba8f7cb644a6fa6d8447
@@ -490,6 +905,22 @@ cf00e7bbe30998a14ee535640d3a7491856aa529884852dcfa902a23dcb4c6c5
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	ast.sha256
 f9d18f50dfb142d6460ccde289cf349119ee7018eee8af5a1e088c952e22b392
+
+=== 223 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 19,
+		"character": 45
+	},
+	"end": {
+		"line": 2,
+		"column": 19,
+		"character": 45
+	}
+}
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	ast.sha256
 cb5f6415e11c561a84ac4234156a831f7bc5e7462356ba394c85b1055c1cb711
@@ -650,6 +1081,22 @@ fe0740cdb636b99a9ce40736d5563c02e6e303f4badf56a9f1e08b5f8655f658
 === 65 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	ast.sha256
 8ac36f6c69598ba248fda084f06b7fc096bfcde31abc44443ff982f8dd34b0a4
 
+=== 253 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 10,
+		"column": 1,
+		"character": 222
+	},
+	"end": {
+		"line": 10,
+		"column": 1,
+		"character": 222
+	}
+}
+
 === 65 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	ast.sha256
 df798bbfcbd35071f25eafc41e837b9b6c640659c3cf233475fbfa5444901f71
 
@@ -671,6 +1118,9 @@ e1af080a2e74e54f75a969e29625ddbc70d71571189bb5a90cb2644be7498e33
 === 65 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	ast.sha256
 ef299f99733cad9c43e246605e7e17f6a36387a003dbd7f0cd86afe3c83f982a
 
+=== 65 packages/svelte-vscode/test/grammar/samples/store/input.svelte	ast.sha256
+46dc76ff8a8cf92898f428cfa9e18e56642c3869e4d25647e8dc839c139f0de7
+
 === 65 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	ast.sha256
 5aee0cb5df393750f3bad330234b09ec343d63066e80d484974ee4d103fe55f8
 
@@ -683,11 +1133,43 @@ d194c143654a06dc6e17fb3da62f2701dbe7eb97dac143baaa9d1d29d826e3ca
 === 65 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	ast.sha256
 451c72999dc7fd114d06fbdda59f047d83ae96eef294fdb83272a7688aa765cd
 
+=== 254 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 3,
+		"column": 0,
+		"character": 29
+	},
+	"end": {
+		"line": 3,
+		"column": 0,
+		"character": 29
+	}
+}
+
 === 65 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	ast.sha256
 43a03ac2ee3d2dd194f09414a894a90451f0f7bb94ed91665efb859d11883d7d
 
 === 65 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	ast.sha256
 bdffc2f3be946d43dea3d00e992941ebbe6dacb42acb1ba8444ff44c0bf93aa3
+
+=== 254 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 3,
+		"column": 0,
+		"character": 31
+	},
+	"end": {
+		"line": 3,
+		"column": 0,
+		"character": 31
+	}
+}
 
 === 65 packages/svelte-vscode/test/grammar/samples/style/input.svelte	ast.sha256
 401647caa0596ab98e143261c59649a1203f6ed7bb68b34d672fa1615352c60c
@@ -701,11 +1183,43 @@ e30524fa256bd598dab787ba03647284cc093b53fc4db518d0e8487e29cc6d84
 === 65 packages/svelte2tsx/repl/index.svelte	ast.sha256
 dd9fbb24ad25127e88fa7126dace22a9bacc49f0b29e177b18f354b2506e5cda
 
+=== 225 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 6,
+		"column": 24,
+		"character": 123
+	},
+	"end": {
+		"line": 6,
+		"column": 24,
+		"character": 123
+	}
+}
+
 === 65 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	ast.sha256
 19bde596be4dc6484975c30b1684392e8ccb4ad318df6117429b486ef16da4b7
 
 === 65 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	ast.sha256
 b176e4ffe332085675522d76aedda63e9557a0b153c5f2cce3a4bbf47db491fd
+
+=== 225 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 32,
+		"character": 103
+	},
+	"end": {
+		"line": 3,
+		"column": 32,
+		"character": 103
+	}
+}
 
 === 65 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	ast.sha256
 9071753a7199acfa1a1cc9aff0d26c7b2ff08667c0bd7a6ff2990302a35427cd
@@ -731,6 +1245,12 @@ c50b13102a5b49f3c44376f40d8c4c18174770152731dcfba229758edb129f1b
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	ast.sha256
 d2f46293dc591d05b7b6c4adff3a609e26d2243a7816f1624709d1b9c0aaa965
 
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	ast.sha256
+8fc186074bf504242f7abadad6a45ee96ccf9f12b6de30e3917fffd3a8530d34
+
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	ast.sha256
+70efc731ca761e8e883a55730627afb21c3d3a425cbd2de9c7e2055ea5d64ec5
+
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	ast.sha256
 bed7a70cab7336522339c9c3bc545b663ecbbac5885cf9d30a113384611a7e92
 
@@ -745,6 +1265,9 @@ b5a98d35cc494a18079d99619b4406427d4de5b99b3a0027a5824267960230e8
 
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	ast.sha256
 a328891fee560c23f0685674a40ad46082f387c567371583595e8418f2908b7f
+
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	ast.sha256
+596ca04e3fb0de8930ae7cef3cd6e2f8fae62862ccceb0becd11cb4265f2030a
 
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	ast.sha256
 66e2cce6f5bef58089f082c555540156b1ca83fed24b8d6a5931dc48fad26272
@@ -812,8 +1335,20 @@ a9a660587a67a096d636f5cced3a227c4943f82627d5861fa6fe4eb0f0ba5cad
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	ast.sha256
 1b2606043be0853cbc6947bf2c38d1e8c2f09c6c4b05e0599f99961f8f277b1b
 
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	ast.sha256
+cb03718ae90ce21a31ba07585ff9b2d5fb04b4c7a6b84954d4b19003f46335a0
+
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	ast.sha256
 4641509ba4099806a529ee6f9cb2308c39e1317e3145638a52f905d1d15fae9f
+
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	ast.sha256
+c420e1467cb77564709cd88e3bb1407e3d4186d86b2ad7000fdc1ab22160a9d5
+
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	ast.sha256
+f63f89207c8f80a9ae8356eff1cf5980bc09ef874f08c7cb8c4be669609949c4
+
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	ast.sha256
+00a24e3ebf9920760258756f220f96ad7e43a0762223310f7dadd3cf0b3dbc9b
 
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	ast.sha256
 d8c35d04103ca503262e723bba2e1d1d1540228ddfd0c6ad282f227fa7573750
@@ -832,6 +1367,9 @@ fdf48ab586ed5cf5995663603b2ace65d5db64bd12688ab092bd8863ac7c9847
 
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	ast.sha256
 46ed881dca6bd4d47e964dfa111b7a570d2d653fc0e26dc12878a668dae033b0
+
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	ast.sha256
+0c51351d11daa12907e55aa8ae4fc6e67685ad2eaf8a03df299144afc67a7d31
 
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	ast.sha256
 d74f384966f8b5664e18ff27739bc326de0e13cba0093bf535927e4bdea1734f
@@ -893,6 +1431,9 @@ b983966d0e8bacd378f531695a4f626109074dae8a63926d1b00b8f0ec211955
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	ast.sha256
 36b35a656e2f69ba0b156968093126a6d937131f6f7bd507fc582789516b3c8e
 
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	ast.sha256
+1c69c826d4b6055ae8b18ceb64f13259a4409232af1e6ccc27e87c0594c5bfed
+
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	ast.sha256
 6bd66c7c457bca2681e6635900c59e127c4e4c47f5eea202257d984a76728342
 
@@ -919,6 +1460,342 @@ c52c939b7a12dfa807b2091c78328e99dbd756d2cda30b5695aa406f9595ff3c
 
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	ast.sha256
 ff881cc0973613799c71ca1b1a0d0de2b3f336662914f6a9b4429f60e6387bbb
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 21,
+		"character": 21
+	},
+	"end": {
+		"line": 1,
+		"column": 21,
+		"character": 21
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 24,
+		"character": 52
+	},
+	"end": {
+		"line": 2,
+		"column": 24,
+		"character": 52
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	},
+	"end": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	},
+	"end": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 20,
+		"character": 20
+	},
+	"end": {
+		"line": 1,
+		"column": 20,
+		"character": 20
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 24,
+		"character": 44
+	},
+	"end": {
+		"line": 2,
+		"column": 24,
+		"character": 44
+	}
+}
+
+=== 219 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 6,
+		"character": 6
+	},
+	"end": {
+		"line": 1,
+		"column": 6,
+		"character": 6
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	},
+	"end": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	}
+}
+
+=== 219 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 9,
+		"character": 9
+	},
+	"end": {
+		"line": 1,
+		"column": 9,
+		"character": 9
+	}
+}
+
+=== 219 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 9,
+		"character": 9
+	},
+	"end": {
+		"line": 1,
+		"column": 9,
+		"character": 9
+	}
+}
+
+=== 219 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	},
+	"end": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	},
+	"end": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 27,
+		"character": 27
+	},
+	"end": {
+		"line": 1,
+		"column": 27,
+		"character": 27
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	},
+	"end": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	}
+}
+
+=== 287 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	error.json
+{
+	"code": "element_invalid_closing_tag",
+	"message": "`</div>` attempted to close an element that was not open\nhttps://svelte.dev/e/element_invalid_closing_tag",
+	"start": {
+		"line": 3,
+		"column": 0,
+		"character": 20
+	},
+	"end": {
+		"line": 3,
+		"column": 0,
+		"character": 20
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token >\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 7,
+		"column": 2,
+		"character": 138
+	},
+	"end": {
+		"line": 7,
+		"column": 2,
+		"character": 138
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token >\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 7,
+		"column": 2,
+		"character": 138
+	},
+	"end": {
+		"line": 7,
+		"column": 2,
+		"character": 138
+	}
+}
+
+=== 221 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token >\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 3,
+		"column": 2,
+		"character": 24
+	},
+	"end": {
+		"line": 3,
+		"column": 2,
+		"character": 24
+	}
+}
 
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	ast.sha256
 bbb5f7e749ae3ad32ac79928661b690dd86c0f46b22010daeff81e399e1ed44a
@@ -998,6 +1875,9 @@ a5e491911dea72f2b1e81821d797cd4385b279049a65a634885d7eb02a4e4b9b
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	ast.sha256
 5a24b284c49236feb0e0ba97e475645390055887e2e540709bee23c9360e0377
 
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	ast.sha256
+acc56b248169e88f4037eba8b1f43b4c4016999b0f760177029172cb4ff4d1d9
+
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	ast.sha256
 4bbd9655ae441d5d4ee4de538125f793b49958b1536832b247445377f502ad0e
 
@@ -1046,6 +1926,9 @@ ea60de4863b0d10fc3f0654feb0280b5d4a53e4afd604380af4b1684d3f20099
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	ast.sha256
 8f195be55b23def7192d7a9b63e42f758b024cd621020416b1f54bbebd86ba9b
 
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	ast.sha256
+fdbef60121202ad4c0caf2adbdecf4a0aca60677ed8eb2943e758e767899e006
+
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	ast.sha256
 2ee85a21e0639d5a45f67c3ce947691d1aec510f0ca10e91f46bdbc8a3fc117c
 
@@ -1055,11 +1938,48 @@ ea60de4863b0d10fc3f0654feb0280b5d4a53e4afd604380af4b1684d3f20099
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	ast.sha256
 0a8e374690acad90052be8df49858c7374ac6bbcbae7bb3c06a37b161aa27d02
 
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	ast.sha256
+e4037498ce37612864095617cf4fe5c6f9ad56d69b61524c115cd94bfff116bb
+
 === 65 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	ast.sha256
 cef91db7fd51d71db4716b8019c351026f8030bf6258bf5687a860b476ed2c6f
 
+=== 65 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	ast.sha256
+a23e71fd98f0fa043d50ff51050ca01319bb6423fc4ba9f0d30e391e705540d7
+
+=== 65 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	ast.sha256
+1da9e26d84e4a0806ac9030c9c9b64c48530fc6624707e75572beba0e50936d6
+
+=== 65 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	ast.sha256
+f1f63ccc2c6c5f172128aa13c4aef707f59acaf07fbc48a1cced2281747cbf1d
+
 === 65 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	ast.sha256
 1da5ea8f2c9363289c0d842c586756afd8bc8b881104bc930fc2ade6cbc99dae
+
+=== 65 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	ast.sha256
+862d17201d60feff847885e23e9f08719a631f680fc568366bf99517614b26cc
+
+=== 65 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	ast.sha256
+0da1b224d745a4384f78e89d1626f2c33fe0980ef69e2d3004e57e6640b673e8
+
+=== 65 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	ast.sha256
+a47ee5fe6cb6e0c6256c02576181c9deda26535614b9798999a3d015de7ac432
+
+=== 221 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 4,
+		"character": 26
+	},
+	"end": {
+		"line": 3,
+		"column": 4,
+		"character": 26
+	}
+}
 
 === 65 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	ast.sha256
 0a99a84cb8437f31e50177247cb2e7679e764afef1bc6223dd804c8371af883a
@@ -1073,8 +1993,36 @@ a80371be871df07bbe75f1aac04af427f293075ab69b8caaef5d3745385a41dd
 === 65 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	ast.sha256
 2e95630c50d92b813b3034ca1b23e94ca4afef50f9c5ec8f94d2ad21bebbb28a
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	ast.sha256
+dd6472c7790a16fec35bdfc0794e17a4edf7e40bef2b549a30f8e5087966148b
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	ast.sha256
 31831b3d8a4fdb15ebee489cf81aaa506b29819276ce202af23be3c6126f21e8
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 16,
+		"character": 25
+	},
+	"end": {
+		"line": 2,
+		"column": 16,
+		"character": 25
+	}
+}
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	ast.sha256
+1c46f28f83b7910832c23daf0d5e166093e36e550beaa195ea2e34373b74b768
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	ast.sha256
+34f8f5141ecf24dce9436da8db4480b5e339a01e4a53d2e619e8f8a9317d32b6
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	ast.sha256
+1538032b3740e6d150affcf03bc44393c3a9d86292bc3339d99322c22ad121d1
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	ast.sha256
 c9b48e2d9622b8d5b02d2ce37d9eafe1b221f1cf0a24efb0b1edf1af2d968391
@@ -1082,17 +2030,32 @@ c9b48e2d9622b8d5b02d2ce37d9eafe1b221f1cf0a24efb0b1edf1af2d968391
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	ast.sha256
 5171770087ca398431ff7ec73b422dea1072802f69f43aefc48ad29f30a892f6
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	ast.sha256
+d564e7dc2409e92995f24707ea81ca5536a66afd9ee4440c7b85fd463ce52dfa
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	ast.sha256
+4879e785273c508d23798acf7aa5bb1a2913d6a7bc261b908c20e01a9bbb197e
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	ast.sha256
 937c646951223a55e0ac8fd64f60ac0b9a4ef9cd93498cfd63cb18c373bb7041
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	ast.sha256
 f9139bd54d9114c496ac204c724278db967d2e693b42c0fd447243068b3ed66f
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	ast.sha256
+3853d844d74f7d81a15f81c6e37ed7b2004bd4e263ea5c06b5c7057c93878b56
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	ast.sha256
+e6149f5fa04771fce0ded87d5be85b91ab5679507878753121164dd166abe033
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	ast.sha256
 068b41d83fa7522a6204db57e2f9e2221692284d26f82ae5b6950edb4892306d
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	ast.sha256
 a87251cc94c0111ab008186af69156a4915741b077ab409406c24f2be8d34cbb
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	ast.sha256
+35066103d8eed6af3d36f3e204a6f3fde19ed989d04ae0ec224032d3641bd9f1
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	ast.sha256
 ff9444efff2ae9e313b71395e1d55236ba2393500cae224c5379a9c5bca0b25b
@@ -1151,6 +2114,9 @@ cfcc6a0e1f198781e2ce1e0de9f13fedeb8f3ea5fd204b442cab0adec04a16bf
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	ast.sha256
 ff54a85258a448863abe93e313fdd4ee8a94154e0e56ed0fe3c4e9f8b5d1755b
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	ast.sha256
+139d2de3ff522ba0c65d1011d71778e8b924095a0f21c385df3367ab46d7e4ff
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	ast.sha256
 6917aedc7592724a479f2052f346942fd8fa2a189d1e4bca0fffc1a33056c7ab
 
@@ -1166,8 +2132,30 @@ b17ea35aa792efff00b8e7a28e62592b58742b2a233d2cf8a25ffdd66b234267
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	ast.sha256
 fd45c64698b20f2086c64c4d07040762d5a24878efdf21fe115fbe3e8840efed
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	ast.sha256
+528679c4943d6bd954c420ff3c6613549b650f266238bf008a0639f9018a9475
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	ast.sha256
+59fd623b89c007551f62623916d614b63351bb08a0a30843e432d75136e80fb1
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	ast.sha256
 083d09f26d45ae62f15390e1289c40882c09cfd9e72cc9b589a4991d03c62228
+
+=== 219 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 4,
+		"character": 4
+	},
+	"end": {
+		"line": 1,
+		"column": 4,
+		"character": 4
+	}
+}
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	ast.sha256
 9aefcc51ce2b29770af30171741af90d2509795c29b30dafb9d30f6e3577adc5
@@ -1238,6 +2226,12 @@ b13a0a46a6e4820d00b4423be0d2de9a8db7dcc1b0df016abbdceef1eaf4058a
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	ast.sha256
 f6d1c9803c831abf46c589525d04cff64fc412980056379ebc113eb5f9367e9c
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	ast.sha256
+ba23db83b9f27fd44d89cb19e49ccf52621074c7a7fd0918a8955f06571c67e1
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	ast.sha256
+b799b2e023ad5249366a4e85e48a325559c438fc7cec544aa209e443ce17411b
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	ast.sha256
 48bfe021c9c06572c653a737235a43201e3baa79dd307d65694d19d17944de0e
 
@@ -1249,6 +2243,25 @@ f6d1c9803c831abf46c589525d04cff64fc412980056379ebc113eb5f9367e9c
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	ast.sha256
 2c6911a4a95e40f56834e45fa23c93da283401a3f68f8f3bddeba112741f2c25
+
+=== 254 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'count3' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 11,
+		"column": 6,
+		"character": 202
+	},
+	"end": {
+		"line": 11,
+		"column": 6,
+		"character": 202
+	}
+}
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	ast.sha256
+9288714bcf9973a722cc3aa0ff9322750c4ad814dcc44af2044212356c62375f
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	ast.sha256
 4a650e695589561ae1bc9ab576daf25c5371e92b67ea433bbe8ea762707b0175
@@ -1301,6 +2314,9 @@ f5301ab3613181cfe4aafcbc552c9f03ff4ca9a7bd7e4ec2cee77b539de3c34f
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	ast.sha256
 058657b38fa53cc690c9780f17a5269e5250682ed137728e30816b29e85d36b1
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	ast.sha256
+d2ffc7110d72c60ae6040d40a535ab97d3ef7773fffbd036427c3c047a95e9c8
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	ast.sha256
 b21a286ae26ae7215ad3680fbe1204a5293310dd14562d4de9f9b72382378f26
 
@@ -1325,6 +2341,22 @@ e586384f7d9965cdd800c29539f4a895db835810d030207e5d0d7820a42e0d92
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	ast.sha256
 684a26f414bf0f35c96e7e3c48ba186605afe0157a3a1f5c8e78df285f297e5f
 
+=== 255 packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'noStore' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 4,
+		"column": 28,
+		"character": 129
+	},
+	"end": {
+		"line": 4,
+		"column": 28,
+		"character": 129
+	}
+}
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	ast.sha256
 9ea0099e94c4e65fcd17bdc503dd20222fb382f323150d9119bebc286be1d37b
 
@@ -1336,6 +2368,9 @@ e586384f7d9965cdd800c29539f4a895db835810d030207e5d0d7820a42e0d92
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	ast.sha256
 889db3e92d047f7cbe684da85ff5b27cb52a1bb65aac2a76e2153e7a1ce97e38
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	ast.sha256
+6e6a83b39e7034de35ef93f8fb61697bdab67a6958ece6193d2b674d01411ef4
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	ast.sha256
 2c5a3f19396ddd0bdc26e21625620a025ffc86f1f9204233bf094333e00dddcc
@@ -1367,6 +2402,22 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	ast.sha256
 87130ecb1f861b793022c4ad71dee0958b7d2633bb1c23e614e9380e8a0310dc
 
+=== 252 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'form' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 7,
+		"column": 15,
+		"character": 120
+	},
+	"end": {
+		"line": 7,
+		"column": 15,
+		"character": 120
+	}
+}
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	ast.sha256
 0b303cdb2d28fad2459d70c99882971d20588187b477fe1ecfcbbf054b6fb608
 
@@ -1375,6 +2426,230 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	ast.sha256
 690b104c32dd7ce09e0b5e441d3b73208374f93417034cf850b45fb553b5eece
+
+=== 227 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 10,
+		"column": 15,
+		"character": 210
+	},
+	"end": {
+		"line": 10,
+		"column": 15,
+		"character": 210
+	}
+}
+
+=== 225 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 9,
+		"column": 15,
+		"character": 188
+	},
+	"end": {
+		"line": 9,
+		"column": 15,
+		"character": 188
+	}
+}
+
+=== 225 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 9,
+		"column": 15,
+		"character": 188
+	},
+	"end": {
+		"line": 9,
+		"column": 15,
+		"character": 188
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 21,
+		"character": 30
+	},
+	"end": {
+		"line": 2,
+		"column": 21,
+		"character": 30
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 4,
+		"column": 19,
+		"character": 85
+	},
+	"end": {
+		"line": 4,
+		"column": 19,
+		"character": 85
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 21,
+		"character": 30
+	},
+	"end": {
+		"line": 2,
+		"column": 21,
+		"character": 30
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 5,
+		"column": 16,
+		"character": 54
+	},
+	"end": {
+		"line": 5,
+		"column": 16,
+		"character": 54
+	}
+}
+
+=== 240 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 11,
+		"character": 37
+	},
+	"end": {
+		"line": 2,
+		"column": 11,
+		"character": 37
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 13,
+		"character": 55
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 55
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 13,
+		"character": 47
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 47
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 13,
+		"character": 22
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 22
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 22,
+		"character": 31
+	},
+	"end": {
+		"line": 2,
+		"column": 22,
+		"character": 31
+	}
+}
+
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 74,
+		"character": 83
+	},
+	"end": {
+		"line": 2,
+		"column": 74,
+		"character": 83
+	}
+}
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	ast.sha256
 3e270149e08eabdb45e585cf2558048ac433d4335b9f7009b454a8bd8d948f1c
@@ -1418,6 +2693,9 @@ dede09bab3660cd1d43a052e946da5aab2bc0233a07daf1d332fc1ca1d33bc04
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	ast.sha256
 c557b0ef6003c1311be2523fde6f56250ee9c7160819a925afca37ca0e0a2b6e
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	ast.sha256
+a35177d3ad3bf1dc20f6b1594059e4944be34e3acdce38132e93f0b51da952fc
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	ast.sha256
 c03d4b4a24c5a134dc3beedc09950d9205790f252c8c59c6c32bb593981e8268
 
@@ -1451,14 +2729,62 @@ b9d7cf14d104cabb34da412623cd224ba82ab1c548f709df19f9497970e430a9
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	ast.sha256
 2d77c26c087b5e697598b05a3f8970a5836238e4604c8c8a84e87096f17d7d6e
 
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 25,
+		"character": 34
+	},
+	"end": {
+		"line": 2,
+		"column": 25,
+		"character": 34
+	}
+}
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	ast.sha256
 0dd4acddcc2cf6361fbf3e601981429fd1292ab51bb61904088117dd2fe682e0
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	ast.sha256
 59d88910790520bde2f791d6c7f2eacfc27deff93ecd977b7d84910274e9480f
 
+=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 19,
+		"character": 28
+	},
+	"end": {
+		"line": 2,
+		"column": 19,
+		"character": 28
+	}
+}
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	ast.sha256
 1976bd32fedbf329334ab084ad9bfb0fe6cb7282d205eaba410e958f76ef1e4e
+
+=== 228 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	error.json
+{
+	"code": "element_unclosed",
+	"message": "`<div>` was left open\nhttps://svelte.dev/e/element_unclosed",
+	"start": {
+		"line": 1,
+		"column": 0,
+		"character": 0
+	},
+	"end": {
+		"line": 1,
+		"column": 1,
+		"character": 1
+	}
+}
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	ast.sha256
 9b9118b574942d8152e171e6abd44fa09af5e70f2c9a9bf6100ffedce09a03d4
@@ -1478,6 +2804,12 @@ a8f4315b1c9b694b22325556f77f313a59e73c99bd5cfc2bd2281f30d89d42c0
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	ast.sha256
 7b1f646c292800cdc97c6f7bc2a8df015e651f9fb8287732e3889e6752dd0897
 
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	ast.sha256
+108fda7e0bfeae80227521f486a51ced12ca115f2ab25256b71fa2d4953d6eba
+
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	ast.sha256
 87e546074916583cfabf10cc62619ee10adcce4110ec7e9049dd933b5f9ad4c4
+
+=== 65 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	ast.sha256
+09d37f44e3648076c1322cbc12d88092f14c350db4cd5613eb0342ffd3c81fc7
 
