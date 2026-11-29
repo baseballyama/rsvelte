@@ -3,7 +3,9 @@
 use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
 use rsvelte_kernel::computation::registry::Registry;
 
+mod elements;
 pub mod folding;
+pub mod hover;
 mod outline;
 pub mod symbols;
 
@@ -20,5 +22,6 @@ pub fn register(registry: &mut Registry) {
     registry.plugin(&PLUGIN);
     rsvelte_svelte_syntax::register(registry);
     registry.task(folding::Folding);
+    registry.task(hover::Hovers);
     registry.task(symbols::Symbols);
 }

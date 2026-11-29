@@ -64,3 +64,36 @@ fn a_component_lists_its_elements_as_the_official_language_server_does() {
     );
     client.exit();
 }
+
+#[test]
+fn an_element_shows_the_documentation_the_official_language_server_shows() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(initialized["capabilities"]["hoverProvider"], true);
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let hover = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/hover",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    let shown = hover(&mut client, 7, 1);
+    // A client that does not say it shows markdown gets plain text.
+    assert_eq!(shown["contents"]["kind"], "plaintext");
+    let value = shown["contents"]["value"].as_str().expect("a text");
+    assert!(
+        value.ends_with(
+            "MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/p"
+        ),
+        "{value}"
+    );
+    assert_eq!(
+        shown["range"],
+        json!({ "start": { "line": 7, "character": 1 }, "end": { "line": 7, "character": 2 } }),
+    );
+    // In an expression, the markup has nothing to show, and the checker is off.
+    assert_eq!(hover(&mut client, 8, 2), json!(null));
+    client.exit();
+}

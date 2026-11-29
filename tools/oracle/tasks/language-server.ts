@@ -13,6 +13,7 @@ const load = createRequire(import.meta.url);
 /** A document of the server, which reads its HTML when it is opened. */
 export interface ServerDocument {
 	readonly brand: unique symbol;
+	positionAt(offset: number): Position;
 }
 
 interface FoldingRange {
@@ -21,7 +22,7 @@ interface FoldingRange {
 	kind?: string;
 }
 
-interface Position {
+export interface Position {
 	line: number;
 	character: number;
 }
@@ -32,9 +33,15 @@ interface HtmlSymbol {
 	location: { range: { start: Position; end: Position } };
 }
 
+interface Hover {
+	contents: string | { kind: string; value: string };
+	range: { start: Position; end: Position };
+}
+
 interface HtmlPlugin {
 	getFoldingRanges(document: ServerDocument): FoldingRange[];
 	getDocumentSymbols(document: ServerDocument): HtmlSymbol[];
+	doHover(document: ServerDocument, position: Position): Hover | null;
 }
 
 interface Documents {
@@ -49,7 +56,10 @@ interface Modules {
 
 let modules: Modules | undefined;
 
-/** The server's plugins, set up as Visual Studio Code sets them up: it folds whole lines. */
+/**
+ * The server's plugins, set up as Visual Studio Code sets them up: it folds whole lines and shows
+ * markdown.
+ */
 function server(): Modules {
 	if (modules) return modules;
 	const { Document, DocumentManager } = load(path.join(SOURCE, 'lib/documents/index.js')) as {
@@ -70,7 +80,12 @@ function server(): Modules {
 		) => HtmlPlugin;
 	};
 	const config = new LSConfigManager();
-	config.updateClientCapabilities({ textDocument: { foldingRange: { lineFoldingOnly: true } } });
+	config.updateClientCapabilities({
+		textDocument: {
+			foldingRange: { lineFoldingOnly: true },
+			hover: { contentFormat: ['markdown', 'plaintext'] },
+		},
+	});
 	// Without a Svelte configuration, which the server would look for beside the file.
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
 	modules = { documents, html: new HTMLPlugin(documents, config, undefined, []) };

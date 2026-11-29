@@ -30,6 +30,9 @@ cannot set it.
 - Folding in Svelte components: elements, comments and `<!-- #region -->` blocks, as the
   Svelte extension folds them.
 - Symbols in Svelte components: each element in the outline, named by its tag, `id` and classes.
+- Hover in the markup of Svelte components: the documentation of HTML elements, attributes and
+  their values, and the character a reference such as `&amp;` stands for, as the Svelte
+  extension shows them.
 - Fixes: oxlint's quick fixes and its fix of all problems. To fix on save:
 
   ```json
