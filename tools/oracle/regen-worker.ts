@@ -5,6 +5,7 @@ import { allUnits, applies, unitKey, writes } from './manifest.ts';
 import type { Entry } from './pack.ts';
 import { parseJs } from './canonical.ts';
 import { machineFailure } from './machine-failures.ts';
+import { resetSvelteState } from './svelte-state.ts';
 import type { Artifact } from './types.ts';
 
 export interface Job {
@@ -55,6 +56,7 @@ async function run(job: Job): Promise<JobResult> {
 	} else {
 		results = new Map();
 		for (const unit of units) {
+			resetSvelteState();
 			try {
 				// oxlint-disable-next-line no-await-in-loop -- behaviour traces share the one DOM in behaviour/client.ts
 				results.set(unit.path, await task.run(unit, unit.src, variant));
