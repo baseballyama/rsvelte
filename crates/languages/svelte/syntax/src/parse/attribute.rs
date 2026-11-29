@@ -1,9 +1,10 @@
+use oxc_ast::ast::Expression;
 use oxc_parser::Kind;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 
-use super::{ParseResult, Parser, svelte_error};
+use super::{ParseResult, Parser, StartTagEnd, svelte_error};
 use crate::syntax_tree::{Attribute, AttributeKind, AttributeValue, Part, Range, TokenType};
 
 /// Upstream `get_directive_type`.
@@ -72,41 +73,74 @@ impl Parser<'_, '_> {
         name
     }
 
-    pub(super) fn attributes(&mut self) -> ParseResult<(Range, bool)> {
+    pub(super) fn attributes(&mut self) -> ParseResult<(Range, StartTagEnd)> {
         let start = self.component.attributes.len();
         self.unique_names.clear();
         loop {
             self.skip_ws();
-            match self.peek() {
-                None => return self.unexpected_eof(),
+            let attribute = match self.peek() {
                 Some(b'>') => {
                     self.eat_token(TokenType::TagEnd, 1);
-                    return Ok((self.attributes_since(start), false));
+                    return Ok((self.attributes_since(start), StartTagEnd::Close));
                 }
                 Some(b'/') if self.rest().starts_with("/>") => {
                     self.eat_token(TokenType::SelfClose, 2);
-                    return Ok((self.attributes_since(start), true));
+                    return Ok((self.attributes_since(start), StartTagEnd::SelfClose));
                 }
-                Some(b'/') if self.rest().starts_with("//") || self.rest().starts_with("/*") => {
+                Some(b'/') if self.at_tag_comment() => {
                     self.tag_comment();
+                    continue;
                 }
                 // Upstream ends the attributes at a `/` and then requires the `>` right after it.
-                Some(b'/') => {
-                    self.position += 1;
-                    return self.expected_token(">");
+                None | Some(b'/') => None,
+                Some(b'{') => self.brace_attribute()?,
+                Some(_) => self.attribute()?,
+            };
+            let Some(attribute) = attribute else {
+                if self.loose() {
+                    return Ok(self.open_start_tag(start));
                 }
-                Some(b'{') => {
-                    let a = self.brace_attribute()?;
-                    self.unique_attribute(&a)?;
-                    self.component.attributes.push(a);
+                if self.position >= self.source_text.len() {
+                    return self.unexpected_eof();
                 }
-                Some(_) => {
-                    let a = self.attribute()?;
-                    self.unique_attribute(&a)?;
-                    self.component.attributes.push(a);
-                }
-            }
+                self.position += usize::from(self.peek() == Some(b'/'));
+                return self.expected_token(">");
+            };
+            self.unique_attribute(&attribute)?;
+            self.component.attributes.push(attribute);
         }
+    }
+
+    /// The attributes since `start` of a start tag that does not close, ended as upstream's loose
+    /// parser ends it: before what of the next tag or block it read as an attribute, or after the
+    /// whitespace here.
+    fn open_start_tag(&mut self, start: usize) -> (Range, StartTagEnd) {
+        // Upstream takes a `/` here as the start tag's.
+        if self.peek() == Some(b'/') {
+            self.position += 1;
+        }
+        let source = self.source_text.as_bytes();
+        let at = self.position;
+        let last = self.component.attributes[start..].last();
+        if let Some(last) = last
+            .filter(|a| a.kind == AttributeKind::Attribute && a.name.text(self.source_text) == "<")
+        {
+            self.position = last.span.start_offset as usize;
+            self.component.attributes.pop();
+        } else if source[..at].ends_with(b"{/") {
+            self.position -= 2;
+        } else if source[..at].ends_with(b"{") && matches!(source.get(at), Some(b'#' | b'@' | b':'))
+        {
+            self.position -= 1;
+        } else {
+            self.skip_ws();
+        }
+        self.rewind_tokens(self.position as u32);
+        (self.attributes_since(start), StartTagEnd::Open)
+    }
+
+    fn at_tag_comment(&self) -> bool {
+        self.rest().starts_with("//") || self.rest().starts_with("/*")
     }
 
     fn tag_comment(&mut self) {
@@ -134,7 +168,8 @@ impl Parser<'_, '_> {
         Range::since(&self.component.parts, start)
     }
 
-    fn brace_attribute(&mut self) -> ParseResult<Attribute> {
+    /// The attribute in braces here, or none where the loose parser reads the tag of a block.
+    fn brace_attribute(&mut self) -> ParseResult<Option<Attribute>> {
         let start_offset = self.position;
         self.eat_token(TokenType::MustacheOpen, 1);
         self.skip_ws();
@@ -150,14 +185,26 @@ impl Parser<'_, '_> {
         let name_end = name_start + super::identifier::identifier_len(self.rest()) as u32;
         let expression = if kind == AttributeKind::Attribute {
             if self.binding_name_len()? == 0 {
-                let at = Span::new(start_offset as u32, start_offset as u32);
-                return Self::err_at(
-                    at,
-                    "attribute_empty_shorthand",
-                    "Attribute shorthand cannot be empty",
-                );
+                match self.peek() {
+                    // The start tag is left open, and the tag is a block's.
+                    Some(b'#' | b'/' | b'@' | b':') if self.loose() => return Ok(None),
+                    // `{}`, being typed: a shorthand without a name.
+                    Some(b'}') if self.loose() => {}
+                    _ => {
+                        let at = Span::new(start_offset as u32, start_offset as u32);
+                        return Self::err_at(
+                            at,
+                            "attribute_empty_shorthand",
+                            "Attribute shorthand cannot be empty",
+                        );
+                    }
+                }
+                let at = oxc_span::Span::new(name_start, name_start);
+                let unnamed = Expression::new_identifier(at, "", &self.builder.nodes());
+                self.builder.keep_expression(unnamed)
+            } else {
+                self.identifier()?
             }
-            self.identifier()?
         } else {
             self.expression()?
         };
@@ -172,7 +219,7 @@ impl Parser<'_, '_> {
         } else {
             Span::new(start_offset as u32, start_offset as u32)
         };
-        Ok(Attribute {
+        Ok(Some(Attribute {
             kind,
             name,
             modifiers: Range::default(),
@@ -181,15 +228,16 @@ impl Parser<'_, '_> {
             span,
             quoted: false,
             shorthand: kind == AttributeKind::Attribute,
-        })
+        }))
     }
 
-    fn attribute(&mut self) -> ParseResult<Attribute> {
+    /// The attribute here, or none where no name starts.
+    fn attribute(&mut self) -> ParseResult<Option<Attribute>> {
         let start_offset = self.position;
         self.position += attribute_name_len(self.rest());
         let name = Span::new(start_offset as u32, self.position as u32);
         if name.is_empty() {
-            return self.expected_token(">");
+            return Ok(None);
         }
         self.token(TokenType::AttributeName, start_offset);
         let name_text = name.text(self.source_text);
@@ -248,7 +296,7 @@ impl Parser<'_, '_> {
         if let Some(directive) = directive {
             self.directive(&mut attribute, directive)?;
         }
-        Ok(attribute)
+        Ok(Some(attribute))
     }
 
     fn attribute_value(&mut self, attribute: &mut Attribute) -> ParseResult<()> {

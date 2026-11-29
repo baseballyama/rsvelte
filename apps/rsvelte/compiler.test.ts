@@ -210,5 +210,13 @@ test('parse throws the official error, and refuses what it does not support', ()
 			String(error.position) === String(official_error?.position),
 	);
 	assert.throws(() => rsvelte.parse('<p></p>'), /modern AST only/);
-	assert.throws(() => rsvelte.parse('<p></p>', { modern: true, loose: true }), /loose/);
+});
+
+test('the loose parser reads a component being typed as the official one does', () => {
+	const source = '<p>{a.}</p>';
+	assert.throws(() => rsvelte.parse(source, { modern: true }));
+	assert.deepEqual(
+		structuredClone(rsvelte.parse(source, { modern: true, loose: true })),
+		structuredClone(official.parse(source, { modern: true, loose: true })),
+	);
 });

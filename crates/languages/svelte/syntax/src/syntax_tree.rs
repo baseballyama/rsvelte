@@ -20,14 +20,17 @@ pub type TemplateNodeIdentifier = u32;
 /// What ended an element, as the parser read it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ElementEnd {
-    /// Its start tag: written `<name … />`, or a void element.
+    /// Its start tag: written `<name … />`, a void element, or, for the loose parser, a start
+    /// tag that does not close.
     StartTag,
     /// Its own `</name>`, the last tokens of the element.
     EndTag,
     /// The start tag of the next sibling, an element it cannot hold.
     NextStartTag,
-    /// The end tag of an ancestor.
+    /// The end tag of an ancestor: an element's, or, for the loose parser, a block's `{/…}`.
     AncestorEndTag,
+    /// Nothing: the component ends inside it, which only the loose parser reads.
+    LeftOpen,
 }
 
 /// An element closed by another element's tag, which upstream's parser warns about as
@@ -391,6 +394,9 @@ pub struct Component {
     pub tag_comments: Vec<Span>,
     /// In the order the parser closed them, inner elements first.
     pub implicitly_closed: Vec<ImplicitlyClosed>,
+    /// The elements and blocks the component ends inside, innermost first, which only the loose
+    /// parser reads.
+    pub left_open: Vec<TemplateNodeIdentifier>,
     pub root: Range,
     /// `<script module>`, whose program is in the same [`Tree`].
     pub module: Option<Script>,
