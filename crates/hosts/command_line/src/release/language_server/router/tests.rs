@@ -3,7 +3,7 @@ use std::time::Duration;
 use serde_json::{Value, json};
 use tokio::io::{BufReader, DuplexStream, ReadHalf, WriteHalf};
 
-use super::{Answers, Server, serve};
+use super::{Answers, COMPLETE, Server, serve};
 use crate::release::language_server::rpc;
 
 /// One side of a transport, as a test drives it.
@@ -362,5 +362,84 @@ async fn a_later_server_answers_what_the_first_feature_server_has_no_answer_to()
     assert_eq!(
         editor.receive().await,
         json!({ "jsonrpc": "2.0", "id": 3, "result": null }),
+    );
+}
+
+fn completions() -> Answers {
+    Answers::Features {
+        methods: &["textDocument/completion"],
+        capabilities: &["completionProvider"],
+        documents: |uri| uri.ends_with(".svelte"),
+    }
+}
+
+#[tokio::test]
+async fn the_editor_gets_the_completions_of_every_feature_server_in_one_list() {
+    let (mut editor, mut servers, _routing) =
+        routed_with(vec![Answers::Rest, completions(), completions()]);
+    editor
+        .send(
+            json!({ "jsonrpc": "2.0", "id": 1, "method": "textDocument/completion",
+                      "params": { "textDocument": { "uri": "file:///a/App.svelte" },
+                                  "position": { "line": 0, "character": 1 } } }),
+        )
+        .await;
+    let first = servers[1].receive().await;
+    let second = servers[2].receive().await;
+    // The later server answers first; the list keeps the servers' order.
+    servers[2]
+        .send(json!({ "jsonrpc": "2.0", "id": second["id"],
+                      "result": { "isIncomplete": true, "items": [{ "label": "b" }] } }))
+        .await;
+    servers[1]
+        .send(json!({ "jsonrpc": "2.0", "id": first["id"], "result": [{ "label": "a" }] }))
+        .await;
+    assert_eq!(
+        editor.receive().await,
+        json!({ "jsonrpc": "2.0", "id": 1,
+                "result": { "isIncomplete": true,
+                            "items": [{ "label": "a" }, { "label": "b" }] } }),
+    );
+}
+
+#[tokio::test]
+async fn two_servers_that_complete_lend_the_editor_both_sets_of_trigger_characters() {
+    let (mut editor, mut servers, _routing) =
+        routed_with(vec![Answers::Rest, completions(), completions()]);
+    editor
+        .send(json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {} }))
+        .await;
+    let answers = [
+        json!({ "capabilities": {} }),
+        json!({ "capabilities": { "completionProvider": {
+            "triggerCharacters": ["<", ":"], "resolveProvider": false } } }),
+        json!({ "capabilities": { "completionProvider": {
+            "triggerCharacters": [".", "<"], "resolveProvider": true } } }),
+    ];
+    for (server, answer) in servers.iter_mut().zip(answers) {
+        let request = server.receive().await;
+        server
+            .send(json!({ "jsonrpc": "2.0", "id": request["id"], "result": answer }))
+            .await;
+    }
+    assert_eq!(
+        editor.receive().await["result"]["capabilities"]["completionProvider"],
+        json!({ "triggerCharacters": ["<", ":", "."], "resolveProvider": true }),
+    );
+}
+
+#[tokio::test]
+async fn the_router_resolves_an_item_that_needs_no_resolve() {
+    let (mut editor, _servers, _routing) = routed_with(vec![Answers::Rest, completions()]);
+    let item = json!({ "label": "div", "data": COMPLETE });
+    editor
+        .send(
+            json!({ "jsonrpc": "2.0", "id": 1, "method": "completionItem/resolve",
+                      "params": item }),
+        )
+        .await;
+    assert_eq!(
+        editor.receive().await,
+        json!({ "jsonrpc": "2.0", "id": 1, "result": item })
     );
 }
