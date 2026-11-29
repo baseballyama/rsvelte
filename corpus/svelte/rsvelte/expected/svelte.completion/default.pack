@@ -489,6 +489,30 @@ https://svelte.dev/e/block_invalid_elseif
 0:1 132 0 5d736634c4cbd6eb
 5:2 127 0 0916492d8e24cee2
 
+=== 53 errors/js_parse_error_name_statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_name_statement_typescript.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_parenthesized_statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 errors/js_parse_error_parenthesized_statement_typescript.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 65 errors/js_parse_error_return_outside_function.svelte	error.txt
+'return' outside of function
+https://svelte.dev/e/js_parse_error
+
+=== 65 errors/js_parse_error_return_outside_function_typescript.svelte	error.txt
+'return' outside of function
+https://svelte.dev/e/js_parse_error
+
 === 54 errors/props_invalid_identifier.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 2:2 127 0 74e7c4816e86ba72
