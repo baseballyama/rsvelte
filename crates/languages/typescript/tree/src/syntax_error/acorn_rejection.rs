@@ -111,6 +111,8 @@ pub(crate) fn acorn_stop(
         return stops_after_number(error, text, start, read());
     }
     let keyword = match error.code.number.as_deref()? {
+        // tsc labels a statement's lone name that a token follows; acorn stops at the token.
+        "1434" | "1435" => return read().find(|token| token.start() >= end).map(|t| t.start()),
         "8016" => Kind::As,
         "8037" => Kind::Satisfies,
         _ => return None,
