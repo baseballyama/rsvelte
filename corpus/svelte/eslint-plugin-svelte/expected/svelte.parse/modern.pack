@@ -464,6 +464,12 @@ af5ca7288051bd9e4dd747c658126d430ab8509ce9865993ff7721c3b3400125
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-output.svelte	ast.sha256
 0d31d137d5708bae4ec2987dacf498d04c37485878ce6567817e36cd8b147159
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	ast.sha256
+5b7224a70aa77bdd7e0262861e6540c3a4e99605a764850c2eaa04f0439d6fbe
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-output.svelte	ast.sha256
+0d7828d9655bcfb1d0da9cdeb588a674b637619e0a740184dbed21987fbc124c
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/html-text02-input.svelte	ast.sha256
 7443b0e8b22519b01b67220f346774e5bf98ff169ce14693d68b0141c2da3f4d
 
@@ -541,6 +547,12 @@ a0c49263408ff1e720bac997ef5c7eb6c126aef18f04329a6623f8cdb965a5e8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-do-while01-output.svelte	ast.sha256
 57c4373a600715bbd0f86ee5d7b218f7b2e5506f2f6a7cc1badeb7fa09524fbe
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-input.svelte	ast.sha256
+8b9f3a0c64487fdfe9394d7e2949a2d9c6621cd7c071f9c10a09cd90835eb96f
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-output.svelte	ast.sha256
+1c2c8ca11295181b669649a57c629f987eeb773ad1e80b5256c79bf29f938d87
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-input.svelte	ast.sha256
 bb55ebd6d59608ff7f7395dc7b0943883883dc93fa59978906fb07b0bc7d0b95
@@ -680,6 +692,38 @@ fc9528d5ec0f718357ad7845b36d45e1482580f3b551776ef7bab6e3dce6a0f7
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property03-output.svelte	ast.sha256
 ca24b1026005423b6d003987250e2c471369a8c5b4264c97273f7931335db561
 
+=== 311 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "This member cannot have an 'override' modifier because its containing class does not extend another class.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 4,
+		"column": 0,
+		"character": 56
+	},
+	"end": {
+		"line": 4,
+		"column": 0,
+		"character": 56
+	}
+}
+
+=== 311 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "This member cannot have an 'override' modifier because its containing class does not extend another class.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 4,
+		"column": 4,
+		"character": 62
+	},
+	"end": {
+		"line": 4,
+		"column": 4,
+		"character": 62
+	}
+}
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-input.svelte	ast.sha256
 ca295041dc075c7a440485ca8838a8e35cdbe4f41e29ba843f8aa77d3ca788fa
 
@@ -746,11 +790,157 @@ d74c200bd540477e6283cd6a9beb7078a765861bc227ef26196a3fd20a8478d8
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-satisfies-operators01-output.svelte	ast.sha256
 c2d92d0350d9f393c460d9065c30f0166ae88f2b7af04622146c800b63be0258
 
+=== 263 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Abstract methods can only appear within an abstract class.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 7,
+		"column": 0,
+		"character": 63
+	},
+	"end": {
+		"line": 7,
+		"column": 0,
+		"character": 63
+	}
+}
+
+=== 263 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Abstract methods can only appear within an abstract class.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 7,
+		"column": 4,
+		"character": 77
+	},
+	"end": {
+		"line": 7,
+		"column": 4,
+		"character": 77
+	}
+}
+
+=== 257 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "'protected' modifier must precede 'readonly' modifier.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 9,
+		"character": 9
+	},
+	"end": {
+		"line": 1,
+		"column": 9,
+		"character": 9
+	}
+}
+
+=== 261 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "'protected' modifier must precede 'readonly' modifier.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 13,
+		"character": 13
+	},
+	"end": {
+		"line": 1,
+		"column": 13,
+		"character": 13
+	}
+}
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-input.svelte	ast.sha256
+0acf49c8784e0704e93b86231d92869e523187af62a39cf8eb4b727fbb6a707c
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-output.svelte	ast.sha256
+09d37bfad357ddff48d3b9799a15582f2c161c1aa6bc923fc4dd5d29d1db9d75
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-input.svelte	ast.sha256
 978c8693c7a0034ea3723fbf898eee1679d2dac49096ea87ff2f7edb592f1c0d
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-output.svelte	ast.sha256
 90e7aebed365a5adfedf3dbafadc339c085e670c084b63bff5c2037340c141a8
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-input.svelte	ast.sha256
+7d03a0cc5772577a864c19c23988b69b84fd03b649ad6857a2e0e6678a66bbd9
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-output.svelte	ast.sha256
+a9aa5be13da9ccd6e3afcca601b4eff765d7a6ef4c5a1bdf15492740116dd690
+
+=== 257 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'Greeter' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 123,
+		"column": 6,
+		"character": 639
+	},
+	"end": {
+		"line": 123,
+		"column": 6,
+		"character": 639
+	}
+}
+
+=== 259 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'Greeter' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 123,
+		"column": 8,
+		"character": 1237
+	},
+	"end": {
+		"line": 123,
+		"column": 8,
+		"character": 1237
+	}
+}
+
+=== 266 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Leading decorators must be attached to a class declaration.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 11,
+		"column": 0,
+		"character": 60
+	},
+	"end": {
+		"line": 11,
+		"column": 0,
+		"character": 60
+	}
+}
+
+=== 266 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Leading decorators must be attached to a class declaration.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 11,
+		"column": 4,
+		"character": 84
+	},
+	"end": {
+		"line": 11,
+		"column": 4,
+		"character": 84
+	}
+}
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-input.svelte	ast.sha256
+cc35e5815919df04e6922cb1a00604476d87bcaccb24e3b22df1fc8a9799c3fc
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-output.svelte	ast.sha256
+d8143230558aa55b1954e4fcd3f14b9c7ab0aa863f1ff814960ec6e5562dafcc
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-input.svelte	ast.sha256
 2ea8e5551b83797062e6f9c6840f4ba112e7ae32641f5edc85e83928d6093a52
@@ -806,11 +996,75 @@ a821815646b156fae56f0d1da638512999d770c484225610a869c0d9619a1c9a
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation01-output.svelte	ast.sha256
 ef8cfd634d95b5342e8714689a75a9c0c448d961fb4fc5d93ef1a4a64e46d784
 
+=== 249 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'x' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 34,
+		"column": 0,
+		"character": 149
+	},
+	"end": {
+		"line": 34,
+		"column": 0,
+		"character": 149
+	}
+}
+
+=== 249 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'x' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 34,
+		"column": 4,
+		"character": 293
+	},
+	"end": {
+		"line": 34,
+		"column": 4,
+		"character": 293
+	}
+}
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-input.svelte	ast.sha256
 79c1a2e07832dda9b42cac0014c69407a965f379d0f11b629a3ad2a65b8b290a
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-output.svelte	ast.sha256
 2a1054eb454127babe4f7c375cc5d55be33f44d1f5434cbb3d12c9e7ae62d0d6
+
+=== 249 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'Foo' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 11,
+		"column": 0,
+		"character": 85
+	},
+	"end": {
+		"line": 11,
+		"column": 0,
+		"character": 85
+	}
+}
+
+=== 251 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Identifier 'Foo' has already been declared\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 11,
+		"column": 6,
+		"character": 117
+	},
+	"end": {
+		"line": 11,
+		"column": 6,
+		"character": 117
+	}
+}
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export02-input.svelte	ast.sha256
 8cb98e843d0c84ab56c4447df78a7cfc27af1130636e809dbd2066838b2d206b
@@ -847,6 +1101,102 @@ e5f1b0abaddfd99a755aa279490e9a89f2952851c91560dcc2e762eee2c37e28
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types02-output.svelte	ast.sha256
 96da363e83a8c0bce8f1b16eecde4d2d01b8ab47dcbbfc56a0033ede4e894d62
+
+=== 223 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 10,
+		"column": 1,
+		"character": 73
+	},
+	"end": {
+		"line": 10,
+		"column": 1,
+		"character": 73
+	}
+}
+
+=== 223 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 10,
+		"column": 5,
+		"character": 97
+	},
+	"end": {
+		"line": 10,
+		"column": 5,
+		"character": 97
+	}
+}
+
+=== 244 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 36,
+		"column": 5,
+		"character": 162
+	},
+	"end": {
+		"line": 36,
+		"column": 5,
+		"character": 162
+	}
+}
+
+=== 244 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 36,
+		"column": 7,
+		"character": 278
+	},
+	"end": {
+		"line": 36,
+		"column": 7,
+		"character": 278
+	}
+}
+
+=== 244 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 36,
+		"column": 5,
+		"character": 179
+	},
+	"end": {
+		"line": 36,
+		"column": 5,
+		"character": 179
+	}
+}
+
+=== 244 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-output.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 36,
+		"column": 7,
+		"character": 295
+	},
+	"end": {
+		"line": 36,
+		"column": 7,
+		"character": 295
+	}
+}
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/valid/inline-style-tag-input.svelte	ast.sha256
 af9d8468d006be9f5b26ce565562c1fdb0130fbf1a0c744aa0ce1f522f9e740a
@@ -917,8 +1267,14 @@ ce6066c4f724f04277ee59e39bf2e162c716977f4930f7418f60f08851bbec47
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-output.svelte	ast.sha256
 e1f80a170f2a12769dcde910f9d8d8a6aa20405f2c30890f87e8d67440b3cd67
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/snippet-render01-output.svelte	ast.sha256
+cb1860db071d0fd977fdb1ec9473bd49a946c0c69d5911257d4f6445ad9188ba
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	ast.sha256
 776d6cddcc42991e81d2ad5ca333c6c71d209d0bf2d427a2d44d9d8dd9291754
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-output.svelte	ast.sha256
+2f115979549bef38d9c5ee4d6b3f426764840dab7e54baaa94c531b5bfa3919b
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-input.svelte	ast.sha256
 46769d1a744ca1c64a2dcb3a8de93da51ef6df7d58d290c2881b8a42a1981d4e
@@ -926,8 +1282,14 @@ e1f80a170f2a12769dcde910f9d8d8a6aa20405f2c30890f87e8d67440b3cd67
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-output.svelte	ast.sha256
 a7356fcfbe8b71a5c18a9d00d8ce3e0d1594f1f7e15c3c0d706d096332351b95
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-input.svelte	ast.sha256
+5143fba37858cf01df104e218cde32f25e235174248e073d97b0a55746f211f7
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	ast.sha256
 88d04d86008fabfd5ed962c5aef1f6feca7d50353f9782821fd11725af09febb
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/valid/always/test01-input.svelte	ast.sha256
+7d4a34f0d52780785e59c78b5b2d2ce5dca8e575d27a5ec4636e614835814002
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-add-event-listener/invalid/test01-input.svelte	ast.sha256
 2e6d0d6f3bd1d7845c722373ba95493888442b709d0166235998ad2a4efde7d6
@@ -1109,11 +1471,26 @@ b5d21918ef68a7c650e5403f5155b9798254963d400ce3fb0a96d67bf60f3a7d
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/test01-input.svelte	ast.sha256
 3e036c7ba57a8df796562ef665057ab6458d2ed12eb17276f103c286a5c25600
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/bool-slot01-input.svelte	ast.sha256
+2ddd11f0b61b57e4f7628b2cf3ff77f31798db810c330ad8ea78c65bdd733ca6
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-input.svelte	ast.sha256
+e74daf201148fa0e87ae11b23b61bd43933d3a3f782e11f94c900f32ae32814e
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-output.svelte	ast.sha256
 ac80997b5abd4c5198360a527eb875fed41ec9dddbb20d41b4006e0e0a57d6b1
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-input.svelte	ast.sha256
+a8775c69feca1f424809138c6fcb436376a0cbe70a56f3bbecb6715887c4229f
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-output.svelte	ast.sha256
 11f0c4f973579d8c6cdd7ac445dbbbe45e96fa9f01dbd8e559c49cd9d0fb3962
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/recursive-loop01-input.svelte	ast.sha256
+8958bd997aea5730feca0ec738fea30d49477ed55882ef74360c6fc9f36e542e
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-input.svelte	ast.sha256
+c7dd2ff3bb952afa96192a05582f4dd13fa07d39dbc0c21a49a302a8d1949376
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-output.svelte	ast.sha256
 3b8f262218a92eab5d08a8d21a4df56cb2ad83edd126debf2d1af7c8cdf336d0
@@ -1201,6 +1578,9 @@ c249acf3dbc362a2f5944fef88555bbfdf38f5611954a822dd94ab794b985041
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inner-declarations/valid/test01-input.svelte	ast.sha256
 8b1bceb1a6d54b8d29913bd63b8d604c2457da8fd1d113de33b2d907b33c6116
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/invalid/test01-input.svelte	ast.sha256
+4cc120496a3e9856c8c0fe46e3ef6d5c188be6a0992917924fcbe8030686ad68
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/valid/test01-input.svelte	ast.sha256
 67743b72cc84ff900ab2543ba6fbb0b48629272947f33db08f2d5545cad3fefb
@@ -1550,6 +1930,9 @@ a67e1254820d2a6b80eab1840f12fc631dea5f8730966be26d91ab5d9c763e90
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/value01-input.svelte	ast.sha256
 99e4a452071139ab5ef5a79f47725706d521944e9ea26e2853acf185017a3c8f
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/bind01-input.svelte	ast.sha256
+db21e4a8f8163c6089cc8f3d1cd07363f9889664ab6bc6ac6776405cb3734ce0
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/function01-input.svelte	ast.sha256
 a99e48a5a99b458281f78e683f428bf093b2bcc4bcbb1cdfb3d5c160d65955a7
 
@@ -1598,6 +1981,9 @@ e062a62fd408e374fde2b06bbf72f0c1ac4563f1ab6879dcccd513884ad7dd22
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/invalid/object-input.svelte	ast.sha256
 271e1c90b9275eb7d0aa3c086b89f121917004f9c1a1d113858ae5390f84fb46
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/valid/array-input.svelte	ast.sha256
+5505bb49c48724ba134e2cbc3e834ca4d77e5540e5d17fe6de29e50e56a711f3
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/invalid/ternary01-input.svelte	ast.sha256
 93ddc7de143e7014079d4a51b7bc84dc2ac16a688c2a99266c31576e2969e27f
 
@@ -1612,6 +1998,15 @@ ac1a25ec9bc3ada53243ca39d209f1ca1401d2d0c2afd3350c51cb5d532f798f
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/valid/test02-input.svelte	ast.sha256
 620e01ad2313cb393cf86c4d1669a2f990f3428e18357db548d7e2cf050064f7
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-input.svelte	ast.sha256
+b49a3bd1539bbf36ad2db969ad31c4b93f5379680d14432fb6bb4992d76b1b84
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-output.svelte	ast.sha256
+41ea41ebe7b1d3e2fe90ce0f9868613b974b3739a17ad152b76e33e2d2615030
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/valid/test-01-input.svelte	ast.sha256
+805de7d326ec929f8a68667ef5beb8fc4043f0b21879d68732d4600896916438
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal04-input.svelte	ast.sha256
 02f6e07189d075aa360a4c6340f369f4351ef6f37a5f47cb8c0f0d36074d8fc1
@@ -1841,6 +2236,22 @@ b55d09da779a6b9357fed2ff87cf2e9325ac1d1d33e5f479630c45e81096fd28
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/general-sibling-combinator01-input.svelte	ast.sha256
 8e5a7bc872c9a81ca8a2f3c1c51b457506565adb6f80c38d3bb7b07f369267bc
 
+=== 256 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/invalid-style01-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 2,
+		"character": 121
+	},
+	"end": {
+		"line": 8,
+		"column": 2,
+		"character": 121
+	}
+}
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/multiple-class-names01-input.svelte	ast.sha256
 b9f7834f48aa8b2c4f7cfd65aff5afff7069217accb1effad04d9fdb04ac39ee
 
@@ -1859,6 +2270,22 @@ a9c9dc6d3e93c85ad776e802fa2539bf9fa1b13d3a45690ecf9238a561800142
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/selector-list01-input.svelte	ast.sha256
 76080319d77ea2754514891e1b0b216cbfc2bdab52f775d93efe8a3dba9dfd71
 
+=== 256 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/unknown-lang01-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 2,
+		"character": 141
+	},
+	"end": {
+		"line": 8,
+		"column": 2,
+		"character": 141
+	}
+}
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/used-class-name01-input.svelte	ast.sha256
 4f3737bba2b340bb5d5e5db5249040c4a2b1d74230a2a6b1de615a1ef4e5cb51
 
@@ -1870,6 +2297,9 @@ a9c9dc6d3e93c85ad776e802fa2539bf9fa1b13d3a45690ecf9238a561800142
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/builtin-types-unused-input.svelte	ast.sha256
 d81f63ac4db6a2d273d8504457237bd0cc40ef693d58dc4478f88116498cc627
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/class-props-unused-input.svelte	ast.sha256
+8f1add15ae0bec668bba437d8c43900eeb2237db34b60ae82ad925706cea3c8c
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/custom-config-combination-input.svelte	ast.sha256
 e5ca0b2021b0b339943e5c74b551ea6391deb7922641a01602e65d8501f98d38
@@ -2108,8 +2538,40 @@ a9403ae87286462d581134c97f8a1ee243f3f441f057c244ad7cbb04e37517a1
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang03-input.svelte	ast.sha256
 535127bd8f5e9a430adda38215daa1f51105feb0de799a9018719eaf71856b2f
 
+=== 258 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang04-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 11,
+		"character": 128
+	},
+	"end": {
+		"line": 8,
+		"column": 11,
+		"character": 128
+	}
+}
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang05-input.svelte	ast.sha256
 6a4764f543b358933cf57bdb86c8ed7756c573c6b84c14efb3b7be332ce2df54
+
+=== 258 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang06-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 11,
+		"character": 130
+	},
+	"end": {
+		"line": 8,
+		"column": 11,
+		"character": 130
+	}
+}
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/transform-test-input.svelte	ast.sha256
 bbb8404c9e0ba9635e2fe36c8156d09b91c81c751fa837982f3519e8c9855735
@@ -2122,6 +2584,9 @@ fdfc0ae535bb783dde521817d5aacacff218290a7cae768fb5d350df37159660
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/element-ignore01-svelte4-input.svelte	ast.sha256
 ed58c767c76cd60e40847d56dc7942d4128a2843d9f34d3179589595211986d5
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/has-error-svelte4-input.svelte	ast.sha256
+66a89a541b13867493bfa718ee9ed8f19c6bcd163ab41a150bac7655e255f063
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/html-comment-input.svelte	ast.sha256
 31edc8c763282ac88193fcd1caeba30775b7c36c098d24e0719f0914301a83f8
@@ -2144,8 +2609,56 @@ dea83316ca851f135ea2ec9696cf06af705011fbae43b582cf303094e440bab2
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang03-input.svelte	ast.sha256
 964fd655c3114c5d08cd5de3056fbe0cb9159147528f382fc1b929ea0ab8738a
 
+=== 258 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang04-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 11,
+		"character": 128
+	},
+	"end": {
+		"line": 8,
+		"column": 11,
+		"character": 128
+	}
+}
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang05-input.svelte	ast.sha256
 b5fd13295116211083f87f16c0c451a2259e27aff0f879666cbd79a6c848b22d
+
+=== 258 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang06-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 11,
+		"character": 130
+	},
+	"end": {
+		"line": 8,
+		"column": 11,
+		"character": 130
+	}
+}
+
+=== 258 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang07-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 11,
+		"character": 131
+	},
+	"end": {
+		"line": 8,
+		"column": 11,
+		"character": 131
+	}
+}
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore-comma-separated-input.svelte	ast.sha256
 79c49a05bca408970b62f1b8199d1f9c3533bd9e477ddbac813ff0f0db40f316
@@ -2396,11 +2909,23 @@ a030c5705b276d4c0a57fdc9b143ac9fc305b20f94815a1d4522036f7bc54840
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/member01-input.svelte	ast.sha256
 e65a7ce2b3ce6b79f25ea4e3b7780c5fa40426582407f9b116ca06611a89e982
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/module-input.svelte	ast.sha256
+d0ab2bb2bef83131ef35abaaf61a1249ee017e611be55a30e20eeb42637c7d62
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/runes-with-store01-input.svelte	ast.sha256
 bd535230655045ad56b4fde9e9495a27cbac9f16b45911517c37871a3fb81b60
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test01-input.svelte	ast.sha256
+8b5142c7fc1369cfb9170203e65919882187b9dd875828ea34d3f80ae88b66dd
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test02-input.svelte	ast.sha256
+b0b20859ca8420a1367660e0b03c16828961fdea68e57ef9447d8c528a8f5182
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/builtin-vars01-input.svelte	ast.sha256
 d5dde0480d685307534b327b5d4fbb57306aa91a110959ae2234ce423f2573f2
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/test01-input.svelte	ast.sha256
+354c65651106ab22fdf1ec078ea5d536036cc3b9666e5e53caaaf135c2989beb
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/complex-test01-input.svelte	ast.sha256
 5ddccf54f4b1a5dbd1949c8a017daaeb802d4f13c1a8a3df6dae61173100e82c
@@ -2864,6 +3389,12 @@ c465a18e551bc2f21c0282fb6b3aca608908c4be2f3d9cb301e1d19354946983
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-component01-output.svelte	ast.sha256
 3dd41af371fed1ff1ccbce3d3ab8e09d1e5690954b68c647f6877579699ff714
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-input.svelte	ast.sha256
+14dfc14abccf782c2aae021468183dafb075e66eab5442bb7e373e88ec2e2c8d
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-output.svelte	ast.sha256
+9b005a95a75f5f44dcef59d419008bd1e8d14697c635807afe5584f66d88da5d
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/switch01-input.svelte	ast.sha256
 d642cce397fe628576fbac973393c853629d6d31628d6d4b856f0ee9d0fd09b5
 
@@ -3020,6 +3551,27 @@ bfceab1b8e889d26f57fa3915a9cc63f468785a87670ec45b4bbd66eb23d1ca9
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-output.svelte	ast.sha256
 419efff3fa68a70f99b2fcba22610279f8d79cb09b511902d4dbe918b8707ece
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-input.svelte	ast.sha256
+1f0ca11d4bce123242139c727173ec0cf30e862ae121cd1ac8531d109c242edc
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-output.svelte	ast.sha256
+ee4728acce601acfc51b4c7735f7b29ea242d03a3687e6272e4f46095a25a64a
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-input.svelte	ast.sha256
+b286e133d9d20b3ff24010507887d9f90eee200ff460009965c225c7700e55fc
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-output.svelte	ast.sha256
+1f31844ccd9ba92dfb32c3442d1b0b47f61b4522711d86945da6193492e4abd4
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix2-output.svelte	ast.sha256
+e6d4a90cf07051074bde5b8ed0ac26b8e7169eeecec3d59f6d24c60af3758e1b
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix3-output.svelte	ast.sha256
+f0f5feb6a1aa5df154b1af2d9cd7da1cbdfcafb5ebcc81437d2b116d16454a6d
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix4-output.svelte	ast.sha256
+734a382bf1a864293c25143860dfb5625211490e2abaa53b8bdceeda21bf8bf3
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/in-out-test-input.svelte	ast.sha256
 fda17fdd3c1c7872619f615d5ca554ca00a02c764c2a12c036f203ef0d9db70a
 
@@ -3080,6 +3632,33 @@ b251a9f0e1a66a51a5d661b68896810f5f05d40658ea993c870f40489e1cac9d
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/ignore-no-order-with-spread-test-output.svelte	ast.sha256
 6f897111d9397822d6c9c34b2a34df187a5cf9c854b8143c1238f10c592d1942
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-input.svelte	ast.sha256
+c41ea63c8993b116d4edb16a04004e3a512a71d86f487ea397e25646ab661da4
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-output.svelte	ast.sha256
+dc5bf688e8aa2fb01dae665fbdcf30ae1f6cc753fe317c4198c620ecc85b5075
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix1-output.svelte	ast.sha256
+9c1984759309dff329db62ae49dde30ddb05f2ed685a2ca075815d88e048d3e3
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix2-output.svelte	ast.sha256
+5c6d90182f5f9beabca608947291a2571de03ec3381bd5b29f0d2e3cfedb548c
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix3-output.svelte	ast.sha256
+bdf6519d365b5b4da7722f079b084a2a1b78959009b08171344ed5d440b51207
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix4-output.svelte	ast.sha256
+3e276354542d5b205d4ebfb171a8fac2b4b4e0de0cfbbc70962ae45be259c2ca
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix5-output.svelte	ast.sha256
+f188b0b17b7dd69f0970b96c080bc33bfb5d3ea6a893157994bba84114f5a043
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix6-output.svelte	ast.sha256
+183d71db0149df5cbf129698e28d9b2830e30a070db65b53c839e63829847446
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix7-output.svelte	ast.sha256
+6edd92a685de0eea0840d92684d0edde83309433adc4aecf1e3cf5dc096b9381
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/alphabetical-test-input.svelte	ast.sha256
 e860143d6c1d79fe06919b1cb8214f7d611c1455024a678c3b567e318bbe5ce8
 
@@ -3088,6 +3667,9 @@ e860143d6c1d79fe06919b1cb8214f7d611c1455024a678c3b567e318bbe5ce8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/class-test-input.svelte	ast.sha256
 7aae78d6c3fba5eec27df0c01033c6e0b7f4d2ca6d6fe3e3da8aef2cc85cc9e8
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/default-test01-input.svelte	ast.sha256
+3817fc985ea6dbeff50f7b333d7e9f81c1dc5714e22c8b0d238d343348b2d780
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/ignore-spread-test-input.svelte	ast.sha256
 0bb01bdb6961ff3fb1bea386bdb7f799ee2b3f7579a5927c9f840610fa3492a5
@@ -3143,6 +3725,25 @@ cf3ee610e9e93b197b6491db373039a8214a07bdf10713c15e5b5d7c9926b0e0
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/svelte-config-custom-warn/a11y-svelte4-input.svelte	ast.sha256
 0c33c7ce7eac1ec9dbac5f7e1edf4e9e7864fea7ae619615474b17d4149fafe0
 
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/ts/enum01-input.svelte	ast.sha256
+cdf7709d1ce202f72f36704a8a5f0c75e42754ae59500e59aa6f6794f94da0d5
+
+=== 223 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 4,
+		"column": 17,
+		"character": 64
+	},
+	"end": {
+		"line": 4,
+		"column": 17,
+		"character": 64
+	}
+}
+
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/class01-input.svelte	ast.sha256
 8584944ffa6413e52ea3a2e98ced20d1d769fed8cd98bf7c8e3b25550cefd5c1
 
@@ -3163,6 +3764,22 @@ cf3ee610e9e93b197b6491db373039a8214a07bdf10713c15e5b5d7c9926b0e0
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte-options-custom-element-input.svelte	ast.sha256
 15693ebd7ff0f925bca87bb63cd15d829a9b0a609154c3ebe3435230f5a69a37
+
+=== 299 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	error.json
+{
+	"code": "svelte_options_deprecated_tag",
+	"message": "\"tag\" option is deprecated — use \"customElement\" instead\nhttps://svelte.dev/e/svelte_options_deprecated_tag",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 34,
+		"character": 34
+	}
+}
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/test01-input.svelte	ast.sha256
 803fa258c635eb0e69a62f3b1570397f0a2c5ddd427a30f8d08b2b5470e0d36d
@@ -3256,6 +3873,22 @@ baa43d85fe9eb96bcfe9bd9dc4368a3033f86013ea6f5d56841e0b065a67842e
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test004-2/+page.svelte	ast.sha256
 9a03537ef7e2052e9d2f0add1ab186b296c139dabccdd6e85bc40ad0a54fbbff
+
+=== 256 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/invalid/invalid-scss01-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 8,
+		"column": 2,
+		"character": 133
+	},
+	"end": {
+		"line": 8,
+		"column": 2,
+		"character": 133
+	}
+}
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/valid/no-style01-input.svelte	ast.sha256
 cd65df3cbfc92d42609d9db0e0607bc738e5aacca5520b502c210b2a0f2353e0

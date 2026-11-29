@@ -3223,22 +3223,6 @@ adda041f065ecd0467bbc75df1cdb4109f7d2201eb16fc38b85431565f1b1924
 === 65 rsvelte_language_server/tsgo_overlay/tests/a_svelte_module_specifier_maps_back_without_the_appended_tsx/91c2308d28b6a966.svelte	ast.sha256
 23f5408401dcb4a493ba3d0294d7de2a0172a1eb5bbd1e7b2a6b3eeb9146951f
 
-=== 223 rsvelte_language_server/tsgo_overlay/tests/an_unparseable_shadow_still_finds_the_render_return_type_slot/204de4961e65fda8.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 1,
-		"column": 49,
-		"character": 49
-	},
-	"end": {
-		"line": 1,
-		"column": 49,
-		"character": 49
-	}
-}
-
 === 65 rsvelte_language_server/tsgo_overlay/tests/build_is_diskless_and_discovers_project_components/0a99dcc3a96bfd76.svelte	ast.sha256
 798f00654d0e6b351b7ec05d6a1de2f495599fddac8319395e6363903aaf0173
 
@@ -7831,9 +7815,6 @@ a9362dbca1327c15779c4c15d96fe4c3a60aa3ae934bdc89ba75ab96b4f5143f
 
 === 65 rsvelte_projection/svelte2tsx_slots_reflection_2161/nested_object_shorthand_resolves_values_only/42adfdcd4abf6d23.svelte	ast.sha256
 9545659b6cbdcc04e03225dec3b6809191c3966f482f0963ed03153ee6372bd0
-
-=== 65 rsvelte_projection/svelte2tsx_slots_reflection_2161/object_key_is_never_substituted/5a210d59b14880c1.svelte	ast.sha256
-139d2de3ff522ba0c65d1011d71778e8b924095a0f21c385df3367ab46d7e4ff
 
 === 65 rsvelte_projection/svelte2tsx_slots_reflection_2161/string_literals_are_not_substituted/063b0c5c6a77f7e9.svelte	ast.sha256
 4caae7ae0bf6cd41a63393ff1f0616b431bfa741a631ccc1c88f22b749571428

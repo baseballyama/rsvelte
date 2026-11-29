@@ -32,6 +32,9 @@ abe996ea4ecab3cb99d4b044ebddffc4f7029f373d6ddfe9841f1d53ff29401b
 === 65 tests/fixtures/integrations/type-info-tests/$derived-input.svelte	ast.sha256
 8cdc06a409566c99fae34612923f2925384cd50f0d0a9cdc44925803f85ad9bd
 
+=== 65 tests/fixtures/integrations/type-info-tests/$derived2-input.svelte	ast.sha256
+69ae0de6fea382a1ebed1ea55d4aa8bc34ee89a74917b18635180bc8d74acbf5
+
 === 65 tests/fixtures/integrations/type-info-tests/$props-input.svelte	ast.sha256
 ec096bd7698bbbeacdc8f1ee90066229cfe5a7504a34463cb1c39aaede0edfd8
 
@@ -164,6 +167,9 @@ b0ef0ed89de5cb63c630685ef46058129264411efd5883656a038bf68b14a60d
 === 65 tests/fixtures/parser/ast/docs/template-syntax/04-comments/01-input.svelte	ast.sha256
 c49e191646aeb2e1108d187ab766f64f41ebcaa9afe35f4d06147cdea8fe285d
 
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/04-comments/02-input.svelte	ast.sha256
+561bd8b61baecd2ccabe462a5293b2110251975002521463b5946e8893df3773
+
 === 65 tests/fixtures/parser/ast/docs/template-syntax/05-hash-if/01-input.svelte	ast.sha256
 537755803b62db2404238bb6971b3020779b2075b5f6a085747c6ad8809ce0cd
 
@@ -224,6 +230,12 @@ a7c398dbe520167d4d63d95233ac82fd05eae175b6f912fe4f660804722cad78
 === 65 tests/fixtures/parser/ast/docs/template-syntax/10-at-debug/03-input.svelte	ast.sha256
 39295d55b116f9412096d425506e4ebf6473ff9f6ba5939381cd24ae614b714c
 
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/10.1-at-const/01-input.svelte	ast.sha256
+e8122084bd705b298ba7622585da006c6fbde5a3ea1d24c317362bee983601ea
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/01-input.svelte	ast.sha256
+634fa39a7e3689d4bcd44dd8b84d40f02056745bdf59c35c036895941fe1fb96
+
 === 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/02-input.svelte	ast.sha256
 e4258d82a45e7702fe7e85fa2488e775465d2c3902b1c133eb3e9049d01d1429
 
@@ -238,6 +250,42 @@ f34ff391990ac132941089cbad450ea1be68e755a17d0f926c4ac0a3bfc1824c
 
 === 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/06-input.svelte	ast.sha256
 a7d4a68045c017a390280a12cfd91c349f484d5f1c5b0d5bf7d1995a05af94e4
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/01-input.svelte	ast.sha256
+5dfdb6caaeb9a41ae25de9feae9a88497bc2c7728e0545427688e280eeb26562
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/02-input.svelte	ast.sha256
+7d59dce7da08fb39668fcbceee35afb8e492039726346a2e79772daab783f2ab
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/03-input.svelte	ast.sha256
+fb53d4afabfaa3f69d4d8c5af6705234fc681ab7a2759be46bd41f3797f80b1b
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/04-input.svelte	ast.sha256
+e39e67430e9f5b521b4935642fedbb2ab3e824e63e9a8d45b166f1c9aae4b23a
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/05-input.svelte	ast.sha256
+46193378290447625ff0b659ecfc08122ee9515e90fb8c33b0458d021a633f1e
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/06-input.svelte	ast.sha256
+299940136ec2115324b3a06c381f922dab7ac8c626b37dac9137cf2564fd9e62
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/07-input.svelte	ast.sha256
+ef6e07fd54de6a6164d13aeb99421ae22adf1a00c18c12be18d8fca2d50f0f46
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/08-input.svelte	ast.sha256
+85872a9c354acb6da33b808f4ae6211d1f4d1e4581c9b9affa96595f12db8d2f
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/09-input.svelte	ast.sha256
+e0279dec751ac25742dd4f3d31ceb48fb1bd1c4a82c165dc0fc52e759c4da9b4
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/10-input.svelte	ast.sha256
+e53ee83f557d3ca33ccffb276a3c3ac54a34a920274aebb431cd01a833f4c25d
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/11-input.svelte	ast.sha256
+0a47b480a02e0cdbf2e2f4791dfd1cc555de761bd06cfe24198eca0984602059
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/01-input.svelte	ast.sha256
+2e8fbcd90f17d869ac964a6098dc9648fff6857742d5a00e2b9585c96ee5bd9a
 
 === 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/02-input.svelte	ast.sha256
 a3adc76aa6a2eac1437db3a2bfff9a09f53d3fbfe43e5b68ab560273da0d3a29
@@ -293,6 +341,9 @@ c88719bb99cd9538cb91b15ee7ad01b93eac4fe99ab846dadbcf971d1c5edf09
 === 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/08-in-fn-out-fn/02-input.svelte	ast.sha256
 5232622cf5e9e94d72e3a8041ed25290f708f9b69ebd04ef89da29c1c83896ac
 
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/01-input.svelte	ast.sha256
+41fd9780e1bf521db5dc7e9e9cd35d4ab2b11a2adfb18e3bc6a97106d8ad8cca
+
 === 65 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/02-input.svelte	ast.sha256
 e83562f4204ad6910fdf00a35e8661bd8c7fddfa936bcc50f26e2066bc8518ab
 
@@ -314,8 +365,20 @@ ab62bc74bc25fcadabbc4cd729bc9a64236958a1976eeb3cfcf9ba718a5a8a28
 === 65 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/01-on-eventname/03-input.svelte	ast.sha256
 b207c5cfbdd27c0f3f098a2e48da56b36f60713027df52bd2c859650993af788
 
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/01-input.svelte	ast.sha256
+cf730084f084703addd1380b9200d22577e1dff9a879e3eeade8d7670bfd3f03
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/02-input.svelte	ast.sha256
+ad8f74ad438a1c77d60994b0e7e7d8aa1d1c978b77d838dc6b069581ff9e813e
+
 === 65 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/03-input.svelte	ast.sha256
 c54c511956c5a3b2ea2ad3bef2ed999076caa3a7fe64b3ae13ca685ffd00ed0c
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/01-input.svelte	ast.sha256
+af82965458bd01a96fef71699271196218134c1216ebc690df8f2cbda388cdca
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/02-input.svelte	ast.sha256
+7094f557004a43d904c27bdb512404a850b903cc702c3a4442cfdb8ad209b402
 
 === 65 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/04-bind-this/01-input.svelte	ast.sha256
 f92ec3c725aa2ed8f8b19fe3d584aa1af936364549bab6c41ebada7230afcd14
@@ -356,8 +419,14 @@ c263abdfb865074b30bbff938f98f44c1f6133e0338d98775c3df62ef93b1fc6
 === 65 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/01-input.svelte	ast.sha256
 30af02003d094a7de1de0dc8de0e8a35f95e9f13e1483f26a52be98a37d598f6
 
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/02-input.svelte	ast.sha256
+9e1781b5ade8b8c365f8b579bea045a9a7f1b08d1d41965eac69e75e8124e631
+
 === 65 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/03-input.svelte	ast.sha256
 3f7071a1fb106867177edf1c737b028679f467673db45ed78f56a2b6a97f4f82
+
+=== 65 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/04-input.svelte	ast.sha256
+1200821528b04c1b94f873b80bba467d291ef20fc81225707e6d83db990b64e0
 
 === 65 tests/fixtures/parser/ast/docs/template-syntax/16_2-svelte-document/01-input.svelte	ast.sha256
 e2f13300d6840a18ab9ecd9b4839a11fe4f5771851f48a9653d4ac01a9bf4835
@@ -377,8 +446,40 @@ b9f4d974bab86acdcbec1731c6239d9ec45ad53b377fa915a1f42fe1dc2b60d7
 === 65 tests/fixtures/parser/ast/docs/template-syntax/18-svelte-head/02-input.svelte	ast.sha256
 60f8e8654fe5170401c438dd72a2eb5be05f44e01d84c5126744ca99d95fe1f8
 
+=== 288 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/01-input.svelte	error.json
+{
+	"code": "svelte_options_unknown_attribute",
+	"message": "`<svelte:options>` unknown attribute 'option'\nhttps://svelte.dev/e/svelte_options_unknown_attribute",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 30,
+		"character": 30
+	}
+}
+
 === 65 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-input.svelte	ast.sha256
 4ce68938250e83da77e3958f32e5e5a9809a7a3aceb2552971f7bbdcd7ff08ba
+
+=== 299 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-old-input.svelte	error.json
+{
+	"code": "svelte_options_deprecated_tag",
+	"message": "\"tag\" option is deprecated — use \"customElement\" instead\nhttps://svelte.dev/e/svelte_options_deprecated_tag",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 39,
+		"character": 39
+	}
+}
 
 === 65 tests/fixtures/parser/ast/docs/template-syntax/20-svelte-fragment/01-input.svelte	ast.sha256
 c25082676028753860dffa87af19a17ed2bdd8f5e1ebd0f54793d0d498255291
@@ -416,6 +517,9 @@ c366d54b97561f57da729ed967c295ae39593bec5765e04a452c1f73366b06f5
 === 65 tests/fixtures/parser/ast/if-block01-input.svelte	ast.sha256
 0c79d3028486d0906241d040d8329c4207655fcb5e726e67d2b3e6b8970efb76
 
+=== 65 tests/fixtures/parser/ast/illegal/dot-in-bind01-input.svelte	ast.sha256
+88ef560ea77115372692a816739beeb36103ca72e7f62e253d1b801d2382a02b
+
 === 65 tests/fixtures/parser/ast/issue327-eslint-plugin-svelte-input.svelte	ast.sha256
 433f820409dd372d0fe8866aefcb9204aea0c4570fdf110862cd6c897a12be93
 
@@ -437,6 +541,9 @@ e6bb521cc70f11a15860125d7df02cc8971ffa7de898ac7564aebfed5fd022e4
 === 65 tests/fixtures/parser/ast/nesting-script-tag01-input.svelte	ast.sha256
 cd7566e9d5bc6ff5fff77a16f5eeac6c95cc6825d51e7167a5723569cba8a525
 
+=== 65 tests/fixtures/parser/ast/newline-in-blocks-input.svelte	ast.sha256
+8a992205f7c7a0a5c3146dd0026ec69bc5ce4ef5bbaecdee70bbd16f30bad389
+
 === 65 tests/fixtures/parser/ast/postcss-input.svelte	ast.sha256
 f13fb8e95db0f093aaa35f22956dd806c55b06f544d8f7a162b7ad43174a43ae
 
@@ -446,14 +553,65 @@ d5c0a435ebad5eff4afa9757b5ec905ceb4ce17da2b560f00129178664fc52e8
 === 65 tests/fixtures/parser/ast/props04-input.svelte	ast.sha256
 dd3425806063127de509ba12c71efd63d90babc4a81af5a1770abe01abe04a15
 
+=== 223 tests/fixtures/parser/ast/pug/each/each01-input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 7,
+		"column": 8,
+		"character": 111
+	},
+	"end": {
+		"line": 7,
+		"column": 8,
+		"character": 111
+	}
+}
+
 === 65 tests/fixtures/parser/ast/pug/each/self-closing-template-input.svelte	ast.sha256
 92b36b2efc4e55e477991b66a99215bdad5fc1102217c587bd1237e98793d46e
+
+=== 254 tests/fixtures/parser/ast/sass-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 2,
+		"column": 0,
+		"character": 20
+	},
+	"end": {
+		"line": 2,
+		"column": 0,
+		"character": 20
+	}
+}
 
 === 65 tests/fixtures/parser/ast/script-in-style-input.svelte	ast.sha256
 306a24bb5fefec9f56fa2fce20b8575f18e9c6a325bfa521b79bfdc3f3ab21db
 
 === 65 tests/fixtures/parser/ast/script-tag-input.svelte	ast.sha256
 3c9dc3fe7341ecd43402af8b66ce81b391082ce48d5c2d660feb6bec846e6d42
+
+=== 223 tests/fixtures/parser/ast/self-closing-style01-input.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token >\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 34,
+		"character": 34
+	},
+	"end": {
+		"line": 1,
+		"column": 34,
+		"character": 34
+	}
+}
+
+=== 65 tests/fixtures/parser/ast/space-in-blocks-input.svelte	ast.sha256
+e4ec60c4eefd6429a05423a5bf6b799eee3fe31c33cd349703afa7240b543c5e
 
 === 65 tests/fixtures/parser/ast/store-bindings-input.svelte	ast.sha256
 56ffe5a325f123842294b774df5b774a7fe88411d1dcd33e0d99c7793dfe510f
@@ -476,8 +634,30 @@ d9385e0a36b79ee333b05967a9728c1e2708faa1efaef3b966e160f1989e9fb9
 === 65 tests/fixtures/parser/ast/style01-input.svelte	ast.sha256
 ddc66ad70cfe56bfb2fd58b10673027ca2aeba1022b9e71281f80e5e4210603f
 
+=== 254 tests/fixtures/parser/ast/style02-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 3,
+		"column": 8,
+		"character": 34
+	},
+	"end": {
+		"line": 3,
+		"column": 8,
+		"character": 34
+	}
+}
+
 === 65 tests/fixtures/parser/ast/svelte5/$bindable-used-input.svelte	ast.sha256
 4dc443efd1387f6be26c883534fc0e354a33fa3cfb01c72ee8d4e321f370808b
+
+=== 65 tests/fixtures/parser/ast/svelte5/$derived-in-template-with-ts01-input.svelte	ast.sha256
+a05bd5a3f9ece32b5b1035d0a7b91f96860f5528fbfbf62e5837aa66f628cc79
+
+=== 65 tests/fixtures/parser/ast/svelte5/$derived-in-template-without-ts01-input.svelte	ast.sha256
+bd10cc2d1ed33a8e36062be92541d43c52842347e78a16927c98608f2ce7ceca
 
 === 65 tests/fixtures/parser/ast/svelte5/$props-without-destructuring-runes-input.svelte	ast.sha256
 bea2b026f09a4572701eb1860bb1f808e9bb850decaa1daa94a6b32c0c8be9e1
@@ -545,8 +725,14 @@ b0394dea7c08863baa477b7b590eca3faa3c1c43a9eba462ef57b5115841fe9f
 === 65 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/06-autoscroll-input.svelte	ast.sha256
 8ddfd2755625d228e48f3919ddcb90651aca6dffc4026a0e8dc491c114790b4d
 
+=== 65 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-frozen-input.svelte	ast.sha256
+3ca75b2bed5ddbd378c36baf77ee406bacb2b214da3e7aff0c57905808418686
+
 === 65 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-input.svelte	ast.sha256
 b101d06d9c745edf9f548f53dbec502f8c54bd90b02baf79d66c07810e244a59
+
+=== 65 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-is-input.svelte	ast.sha256
+ef0428be95b95f81659833e6be70523797b078e72de32b1ebed9ed05ad87e85e
 
 === 65 tests/fixtures/parser/ast/svelte5/docs/runes/02-$derived-input.svelte	ast.sha256
 267800713501f828ce06535fbcc08ee0c5956bafa7f513e09ee5d4535699357b
@@ -767,6 +953,9 @@ dca4a56affb8e6f34b876b60bd8d487773b9dea0254465354460527bdaf2f190
 === 65 tests/fixtures/parser/ast/svelte5/ts-$props02-type-output.svelte	ast.sha256
 8135855f4ac09fa4a802de7dc0510a57a71e41e4c3c55b0d09253afb467ef7ec
 
+=== 65 tests/fixtures/parser/ast/svelte5/ts-$state-flozen01-input.svelte	ast.sha256
+9b4bdba4bf00611291553c10e6f03aebbb1141a4cfdfa187b85b096ed56e7e5d
+
 === 65 tests/fixtures/parser/ast/svelte5/ts-$state01-input.svelte	ast.sha256
 f8439bd3e81400918165fbf1405a5be89ce1fb933f476e864ba60ec765832d62
 
@@ -920,6 +1109,22 @@ cda2f6b6de5fee6f6d245c31600e06c2052bef817a000ff815b75b6d90646c71
 === 65 tests/fixtures/parser/ast/ts-event06-type-output.svelte	ast.sha256
 4fc4c72dc6a28f7d8830322868860baf0ee4ee272dadd766477d4f0a36122f33
 
+=== 227 tests/fixtures/parser/ast/ts-generics06-complex-type-output.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token =\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 2,
+		"column": 111,
+		"character": 140
+	},
+	"end": {
+		"line": 2,
+		"column": 111,
+		"character": 140
+	}
+}
+
 === 65 tests/fixtures/parser/ast/ts-let/ts-let01-input.svelte	ast.sha256
 ca43d155f0aac044fa3e19d51cbb5de0080f0678b69fba006c50a402ef91ba91
 
@@ -962,6 +1167,12 @@ ce6c1492b2f68d66b1052c68a3e00d4373544d6e4c8eb6a171f4da90bcd16579
 === 65 tests/fixtures/parser/ast/ts-slot-binding01-type-output.svelte	ast.sha256
 13575e1d8cc4603049fcf0bc08fa37902b47f676e4e0a6bfd188a265ffdf9279
 
+=== 65 tests/fixtures/parser/ast/ts-store01-input.svelte	ast.sha256
+7f0b3d0432f527f8cd2c825ebda4a878c483a6f089f432b016923849ff450753
+
+=== 65 tests/fixtures/parser/ast/ts-store01-type-output.svelte	ast.sha256
+e88a22e99751988974b905321492fa0bfcdc74bfa7092317145d630607937391
+
 === 65 tests/fixtures/parser/ast/ts-store02-input.svelte	ast.sha256
 34d974fd98366d497b98db0ccad9cd216870041792ab3b595c9979f684db2a45
 
@@ -973,6 +1184,9 @@ ce6c1492b2f68d66b1052c68a3e00d4373544d6e4c8eb6a171f4da90bcd16579
 
 === 65 tests/fixtures/parser/ast/ts-store03-type-output.svelte	ast.sha256
 61ad554281fbdbc8157e3abe18dcb16d53307bcf2d6a5280b526f62527b73c4f
+
+=== 65 tests/fixtures/parser/ast/ts-tokens-bug-input.svelte	ast.sha256
+04304022864bfe985fb4f041b5d25bf94a0457ea886c029392c12ee49d7a02cb
 
 === 65 tests/fixtures/parser/ast/ts-use01-input.svelte	ast.sha256
 bce7b10879ca8fd8eab5761a44b862cf14912c3ef3c9728d4ac35a4d9ce5ad2d
@@ -1298,8 +1512,14 @@ fe2571e4fbc9d0c063d67f833e9f7ef75b45bce137d574b5f4f6a858be7478b6
 === 65 tests/fixtures/parser/error/directive-use-with-expr02-input.svelte	ast.sha256
 f317f94edcbb31c88c20de98638dfc36c4d39bf7375e8e783da611e52b94f225
 
+=== 65 tests/fixtures/parser/error/dot-in-bind02-input.svelte	ast.sha256
+ea1276db7591dc31462899c3e1671536a65a0cb672feb30ec3b5d2b6b0b06eb2
+
 === 65 tests/fixtures/parser/error/name01-input.svelte	ast.sha256
 b35ad7c3150961f7330776da479a29dea2de23af17639f266337829a0ff9373a
+
+=== 65 tests/fixtures/parser/error/shorthand01-input.svelte	ast.sha256
+02ce256b16a1c69d8a1e35cf45fc29eb15001e1892d18692f7323dc702c311e5
 
 === 65 tests/fixtures/parser/error/shorthand02-input.svelte	ast.sha256
 4093cb7d810633e3261777d6de8379da659504e53467cb10739f59c9edb0684d
@@ -1322,6 +1542,38 @@ cf2d525c81d06df5b78dfd9874349088ae4e57087f750be19f417dde30aa1102
 === 65 tests/fixtures/parser/style-context/one-line-css-input.svelte	ast.sha256
 57c3ce5000765035d53e545a89c592184b0a31da44868a44e431c2dbc5996e75
 
+=== 256 tests/fixtures/parser/style-context/parse-error-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 7,
+		"column": 2,
+		"character": 120
+	},
+	"end": {
+		"line": 7,
+		"column": 2,
+		"character": 120
+	}
+}
+
+=== 221 tests/fixtures/parser/style-context/self-closing-style-element-input.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token >\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 7,
+		"column": 7,
+		"character": 52
+	},
+	"end": {
+		"line": 7,
+		"column": 7,
+		"character": 52
+	}
+}
+
 === 65 tests/fixtures/parser/style-context/simple-css-input.svelte	ast.sha256
 734354936f49b94088a9fa0dff133a928ecd0a0c279866aacbcb7d0f25ee62da
 
@@ -1330,6 +1582,22 @@ cf2d525c81d06df5b78dfd9874349088ae4e57087f750be19f417dde30aa1102
 
 === 65 tests/fixtures/parser/style-context/simple-scss-input.svelte	ast.sha256
 e3f5eff506cb2c6a564bd83fee22412fa1dc234a0e4ccb2fc154adeb689675af
+
+=== 256 tests/fixtures/parser/style-context/unknown-lang-input.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 7,
+		"column": 2,
+		"character": 140
+	},
+	"end": {
+		"line": 7,
+		"column": 2,
+		"character": 140
+	}
+}
 
 === 65 tests/fixtures/parser/style-context/unrelated-style-attr-input.svelte	ast.sha256
 19559a7f1805bcf3ee5602f6c5d5e99b47a7b3d7d565d17f1136f6688a90e478
