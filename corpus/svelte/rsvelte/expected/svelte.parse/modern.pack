@@ -9728,3 +9728,6 @@ a4382fbf84bf0e6c63a400accdd3ae9d011499a623b230ff20c1456900a7512a
 === 65 pattern/ts-class-generator-method-signature.svelte	ast.sha256
 3b06a8cfba4202a4156f9183e7d89266252ef5dba2807048de558c0cd10b1c46
 
+=== 65 pattern/typescript-assertion-write-targets.svelte	ast.sha256
+3429cd1d39120b5ddc946e248ded95f7bce8920ecc54958433adff740e7e83b1
+
