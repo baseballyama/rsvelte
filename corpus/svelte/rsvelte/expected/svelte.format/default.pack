@@ -635,6 +635,26 @@ https://svelte.dev/e/block_invalid_elseif
   }
 </script>
 
+=== 27 errors/js_parse_error_name_statement.svelte	svelte
+<script>
+	lett x
+</script>
+
+=== 34 errors/js_parse_error_name_statement_typescript.svelte	svelte
+<script lang="ts">
+	a 1
+</script>
+
+=== 26 errors/js_parse_error_parenthesized_statement.svelte	svelte
+<script>
+	(a) 1
+</script>
+
+=== 46 errors/js_parse_error_parenthesized_statement_typescript.svelte	svelte
+<script lang="ts">
+	((a)) /* c */ 1
+</script>
+
 === 54 errors/props_invalid_identifier.svelte	svelte
 <script>
   let [value] = $props();
