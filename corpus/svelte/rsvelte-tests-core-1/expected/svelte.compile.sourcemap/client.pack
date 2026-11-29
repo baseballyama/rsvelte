@@ -3026,6 +3026,9 @@ Cannot convert a BigInt value to a number
 === 180 compiler/phases/phase3_transform/client/tests/projected_replacement_crossing_removed_typescript_falls_back/9070ccecab26f416.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;CACD,GAAG,CAAC,KAAK,GAAG,OAAM,CAAS,CAAC,EAAE;KAG7B,MAAM;yBAAN,MAAM;;gDAA0B,KAAK;sBAArC,MAAM,EAAU,eAAM,KAAK,CAAE;oBAA7B,MAAM;AAFC,CAAC;;"}
 
+=== 228 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;CACD,GAAG,CAAC,KAAa,GAAG,OAAM,CAAC,CAAC,EAAE;;CAC9B,SAAS,SAAS,GAAG,CAAC;EAAC,SAAA,KAAK,EAAI;CAAC,CAAC;;KAGjC,MAAM;yBAAN,MAAM;;gDAAsB,KAAK;sBAAjC,MAAM,EAAU,SAAS;oBAAzB,MAAM;AAFC,CAAC;;"}
+
 === 212 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;CACD,GAAG,CAAC,IAAY,GAAG,CAAC,CAAC;CACrB,GAAG,CAAC,KAAa,GAAG,OAAM,CAAC,CAAC,EAAE;;CAC9B,MAAA,KAAK,EAAG,IAAI,EAAC;;KAGZ,CAAC;yBAAD,CAAC;;gDAAE,KAAK;oBAAR,CAAC;AAFM,CAAC"}
 

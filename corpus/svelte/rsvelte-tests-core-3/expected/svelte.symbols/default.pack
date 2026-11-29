@@ -6983,6 +6983,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
 === 112 ts_assertion_assignment_targets/as_cast_update_argument_preserves_wrapper/ecfb15b1a6c7599a.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 224 ts_assertion_assignment_targets/assertion_targets_are_erased_from_codegen/7556fcf6e120499a.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":36}}}]
 === 112 ts_assertion_assignment_targets/compound_assignment_lhs_preserves_wrapper/cf2aa1dbca1f2b33.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
 === 112 ts_assertion_assignment_targets/logical_assignment_lhs_preserves_wrapper/bdbbffbd6559508d.svelte	symbols.json
@@ -7007,6 +7009,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
 === 112 ts_assertion_assignment_targets/simple_assignment_lhs_wraps_the_member_expression/9805ee718480eb55.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 224 ts_assertion_assignment_targets/state_writes_through_an_assertion_target_still_reach_the_runtime/2968f4e0362e206c.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":36}}}]
 === 226 ts_assertion_expressions/as_cast_inside_for_of_body_is_erased/3bc82466da4a8919.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":27}}},{"name":"button","containerName":"","range":{"start":{"line":0,"character":27},"end":{"line":7,"character":13}}}]
 === 225 ts_assertion_expressions/as_const_in_attribute_value_preserves_wrapper/3626944d7a97175e.svelte	symbols.json

@@ -1,4 +1,4 @@
-# svelte.folding/default: 33893 match
+# svelte.folding/default: 33889 match
 svelte/rsvelte-mutants/animotion/drop-close/block_unclosed/257243e1793b9e85.svelte	refused
 svelte/rsvelte-mutants/animotion/drop-close/block_unclosed/3b318146e67b6801.svelte	refused
 svelte/rsvelte-mutants/animotion/drop-close/block_unclosed/66eeea51011c5566.svelte	refused

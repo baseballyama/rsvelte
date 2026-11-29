@@ -2633,6 +2633,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}},{"name":"div.{base({.class:.classname.})}","containerName":"","range":{"start":{"line":11,"character":0},"end":{"line":11,"character":58}}}]
 === 224 compiler/phases/phase3_transform/client/tests/projected_replacement_crossing_removed_typescript_falls_back/9070ccecab26f416.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":48}}}]
+=== 224 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":44}}}]
 === 219 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":14}}}]
 === 219 compiler/phases/phase3_transform/client/tests/projected_typescript_wrapped_rune_initializer_falls_back/cf035a9e44bfa458.svelte	symbols.json

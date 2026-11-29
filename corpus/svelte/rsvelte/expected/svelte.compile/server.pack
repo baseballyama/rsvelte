@@ -70684,3 +70684,40 @@ export default function String_statements_outside_a_prologue($$renderer) {
 	}
 }
 
+=== 753 pattern/typescript-assertion-write-targets.svelte	js
+import * as $ from 'svelte/internal/server';
+import { writable } from 'svelte/store';
+
+export default function Typescript_assertion_write_targets($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		let count = 0;
+		let obj = { a: 1 };
+		let { p = 0 } = $$props;
+		const s = writable(0);
+
+		function f() {
+			count++;
+			--count;
+			count += 1;
+			count = 3;
+			count = 4;
+			count++;
+			count = 5;
+			[count] = [1];
+			({ a: count } = { a: 2 });
+			obj.a = 2;
+			obj.a++;
+			p = 1;
+			p++;
+			$.store_set(s, 1);
+			$.update_store($$store_subs ??= {}, '$s', s);
+		}
+
+		$$renderer.push(`<button>${$.escape(count)}</button>`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+
+		$.bind_props($$props, { p });
+	});
+}
