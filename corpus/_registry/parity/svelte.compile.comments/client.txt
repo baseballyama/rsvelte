@@ -1,4 +1,4 @@
-# svelte.compile.comments/client: 31640 match
+# svelte.compile.comments/client: 31644 match
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/create/+page.svelte	missing
@@ -833,18 +833,12 @@ svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/server/ast/tests/as
 svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/f864cc9d8fba5124.svelte	skipped
 svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/server/ast/tests/server_ast_keeps_interior_script_comments/3e5bbdcb774e282f.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_locates_default_slot_content_conflict/4b834b21886cb0b9.svelte	official-rejected
-svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_locates_invalid_svelte_self/ddd277fa500214de.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_locates_renamed_runes/00f783c761548924.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_message_carries_the_documentation_url_like_official/eec8b7da89d95794.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_reports_code_message_and_span/42ecaa4fc1b14ee4.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/diagnostic_span_is_a_utf16_position_not_a_byte_offset/600ba409dcdc125e.svelte	official-rejected
-svelte/rsvelte-tests-core-1/compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	official-rejected
-svelte/rsvelte-tests-core-1/compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	official-rejected
-svelte/rsvelte-tests-core-1/compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	official-rejected
-svelte/rsvelte-tests-core-1/compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	official-rejected
-svelte/rsvelte-tests-core-1/compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/dollar_import_diagnostic_uses_the_imported_identifier/22cf7bd0b1ec7220.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/frame_caret_stops_at_the_end_of_the_quoted_line/cbc1d8dbc2146d30.svelte	official-rejected
 svelte/rsvelte-tests-core-1/compiler/tests/props_placement_diagnostic_uses_call_message_and_span/27ab0fe4bb6866c3.svelte	official-rejected
@@ -938,7 +932,6 @@ svelte/rsvelte-tests-core-1/css_sass_error_position/a_pseudo_class_colon_is_not_
 svelte/rsvelte-tests-core-1/css_sass_error_position/a_pseudo_element_and_a_vendor_prefix_read_as_names_too/5056a8be5e1aceaa.svelte	official-rejected
 svelte/rsvelte-tests-core-1/css_sass_error_position/a_pseudo_element_and_a_vendor_prefix_read_as_names_too/67513afa36cffae8.svelte	official-rejected
 svelte/rsvelte-tests-core-1/css_sass_error_position/a_pseudo_element_and_a_vendor_prefix_read_as_names_too/86105588f2241e84.svelte	official-rejected
-svelte/rsvelte-tests-core-1/css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	official-rejected
 svelte/rsvelte-tests-core-1/css_sass_error_position/unprocessed_indented_sass_errors_after_the_first_property_colon/b00e59ebc1ef01f6.svelte	official-rejected
 svelte/rsvelte-tests-core-1/css_sass_error_position/with_no_stopping_colon_the_point_is_the_end_of_the_block/06a14209988c8089.svelte	official-rejected
 svelte/rsvelte-tests-core-1/css_sass_error_position/with_no_stopping_colon_the_point_is_the_end_of_the_block/91d35b8cbc71d155.svelte	official-rejected
@@ -2223,7 +2216,6 @@ svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_g
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/fdd16e119fb54dfe.svelte	official-rejected
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/svelte_options_grid_matches_official/ff7997149cffbe64.svelte	official-rejected
 svelte/rsvelte-tests-core-3/svelte_options_validation_3324_3325/tag_name_char_class_rejects_the_byte_after_middle_dot/02e30a516174b2ce.svelte	official-rejected
-svelte/rsvelte-tests-core-3/svelte_self_invalid_placement_message_2111/message_matches_official_wording/778ba59aae549673.svelte	official-rejected
 svelte/rsvelte-tests-core-3/tag_and_snippet_names_3279/a_snippet_name_that_is_not_an_identifier_start_is_expected_identifier/68214e0413913421.svelte	official-rejected
 svelte/rsvelte-tests-core-3/tag_and_snippet_names_3279/namespaced_name_needs_two_characters_after_the_colon/cb4eaa66a45ff6c2.svelte	official-rejected
 svelte/rsvelte-tests-core-3/tag_and_snippet_names_3279/non_pcen_names_are_still_rejected/28ca911e6d0665e6.svelte	official-rejected
@@ -3880,6 +3872,12 @@ svelte/rsvelte/errors/attribute_contenteditable_dynamic.svelte	official-rejected
 svelte/rsvelte/errors/attribute_contenteditable_missing.svelte	official-rejected
 svelte/rsvelte/errors/block_invalid_elseif.svelte	official-rejected
 svelte/rsvelte/errors/inspect_trace_generator.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_name_statement.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_name_statement_typescript.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte	official-rejected
+svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	official-rejected
 svelte/rsvelte/errors/props_invalid_identifier.svelte	official-rejected
 svelte/rsvelte/errors/render_tag_invalid_spread_argument.svelte	official-rejected
 svelte/rsvelte/errors/script_invalid_attribute_value.svelte	official-rejected

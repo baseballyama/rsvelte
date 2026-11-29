@@ -11273,6 +11273,16 @@ class C extends B { f = () => { super(); }; }
 
 <button onclick={() => count++}>{count}</button>
 
+=== 151 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	svelte
+<script lang="ts">
+  let count: number = $state(0);
+  function increment() {
+    count!++;
+  }
+</script>
+
+<button onclick={increment}>{count}</button>
+
 === 118 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	svelte
 <script lang="ts">
   let next: number = 1;

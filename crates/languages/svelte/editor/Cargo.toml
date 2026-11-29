@@ -1,6 +1,6 @@
 [package]
 name = "rsvelte_svelte_editor"
-description = "What an editor shows of a Svelte component, such as where it folds and its symbols"
+description = "What an editor shows of a Svelte component, such as where it folds, its symbols and its hovers"
 edition.workspace = true
 version.workspace = true
 license.workspace = true
@@ -12,6 +12,7 @@ doctest = false
 [dependencies]
 rsvelte_kernel.workspace = true
 rsvelte_svelte_syntax.workspace = true
+sha2.workspace = true
 
 [lints]
 workspace = true

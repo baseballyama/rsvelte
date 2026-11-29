@@ -29,7 +29,8 @@ pub(super) enum Answers {
     Nothing,
     /// The requests of `methods`, on a document whose URI `documents` accepts or on none. The
     /// router answers one on another document with no result, and lends the editor the
-    /// `capabilities` of the server's answer to `initialize`.
+    /// `capabilities` of the server's answer to `initialize`. Where the server has no answer, a
+    /// later server that answers the method does.
     Features {
         methods: &'static [&'static str],
         capabilities: &'static [&'static str],
@@ -133,8 +134,9 @@ struct Router {
 
 /// What a server's answer is for.
 enum Asked {
-    /// The editor's request of this id, which this server alone answers.
-    Alone(Id),
+    /// The editor's request of this id, which this server alone answers; with the request where a
+    /// later server answers it too.
+    Alone(Id, Option<Message>),
     /// The editor's request that every server answers, by its key in `shared`.
     Shared(i64),
 }
@@ -169,15 +171,11 @@ impl Router {
                 self.ask_every_server(editor_id, &message);
                 return;
             }
-            let Some(server) = self.server_of(&message) else {
+            let Some(server) = self.server_of(&message, 0) else {
                 self.to_editor(Message::empty(editor_id));
                 return;
             };
-            let id = Id::Number(self.fresh());
-            (self.requests).insert((server, id.clone()), Asked::Alone(editor_id.clone()));
-            self.by_editor.insert(editor_id, (server, id.clone()));
-            message.id = Some(id);
-            self.send(server, message);
+            self.ask(server, editor_id, message);
             return;
         }
         if message.method.as_deref() == Some("$/cancelRequest") {
@@ -195,10 +193,24 @@ impl Router {
         }
     }
 
-    /// The server that answers `request`; `None` where none answers it on its document.
-    fn server_of(&self, request: &Message) -> Option<usize> {
+    /// Sends the editor's request `editor_id` to `server`.
+    fn ask(&mut self, server: usize, editor_id: Id, mut message: Message) {
+        let id = Id::Number(self.fresh());
+        let then = self
+            .server_of(&message, server + 1)
+            .is_some()
+            .then(|| message.clone());
+        (self.requests).insert((server, id.clone()), Asked::Alone(editor_id.clone(), then));
+        self.by_editor.insert(editor_id, (server, id.clone()));
+        message.id = Some(id);
+        self.send(server, message);
+    }
+
+    /// The server from `first` on that answers `request`; `None` where none answers it on its
+    /// document.
+    fn server_of(&self, request: &Message, first: usize) -> Option<usize> {
         let method = request.method.as_deref().unwrap_or_default();
-        for (server, answers) in self.answers.iter().enumerate() {
+        for (server, answers) in self.answers.iter().enumerate().skip(first) {
             if let Answers::Features {
                 methods, documents, ..
             } = answers
@@ -209,7 +221,7 @@ impl Router {
                     .then_some(server);
             }
         }
-        Some(0)
+        (first == 0).then_some(0)
     }
 
     fn ask_every_server(&mut self, editor_id: Id, message: &Message) {
@@ -277,7 +289,18 @@ impl Router {
                 .take()
                 .and_then(|id| self.requests.remove(&(server, id)))
             {
-                Some(Asked::Alone(editor_id)) => {
+                Some(Asked::Alone(editor_id, then)) => {
+                    let unanswered = message.error.is_none()
+                        && message
+                            .result
+                            .as_deref()
+                            .is_none_or(|result| result.get() == "null");
+                    let next = (then.filter(|_| unanswered))
+                        .and_then(|request| Some((self.server_of(&request, server + 1)?, request)));
+                    if let Some((next, request)) = next {
+                        self.ask(next, editor_id, request);
+                        return;
+                    }
                     self.by_editor.remove(&editor_id);
                     message.id = Some(editor_id);
                     self.to_editor(message);
@@ -354,7 +377,7 @@ impl Router {
         let stopped = format!("rsvelte's {} server stopped", self.names[server]);
         for key in unanswered {
             match self.requests.remove(&key) {
-                Some(Asked::Alone(editor_id)) => {
+                Some(Asked::Alone(editor_id, _)) => {
                     self.by_editor.remove(&editor_id);
                     // The protocol's InternalError.
                     self.to_editor(Message::error(editor_id, -32603, &stopped));

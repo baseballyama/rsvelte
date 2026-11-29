@@ -9450,6 +9450,12 @@
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 5:1 5:33 svelte/button-has-type "Missing an explicit type attribute for button."
 
+=== 324 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	lint.txt
+1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+6:1 6:29 svelte/button-has-type "Missing an explicit type attribute for button."
+
 === 501 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."

@@ -900,6 +900,102 @@
 === 3 errors/inspect_trace_generator.svelte	json
 []
 
+=== 190 errors/js_parse_error_name_statement.svelte	json
+[
+	{
+		"code": 1435,
+		"message": "Unknown keyword or identifier. Did you mean 'let'?",
+		"start": {
+			"line": 1,
+			"character": 1
+		},
+		"end": {
+			"line": 1,
+			"character": 5
+		}
+	}
+]
+
+=== 173 errors/js_parse_error_name_statement_typescript.svelte	json
+[
+	{
+		"code": 1434,
+		"message": "Unexpected keyword or identifier.",
+		"start": {
+			"line": 1,
+			"character": 1
+		},
+		"end": {
+			"line": 1,
+			"character": 2
+		}
+	}
+]
+
+=== 153 errors/js_parse_error_parenthesized_statement.svelte	json
+[
+	{
+		"code": 1005,
+		"message": "';' expected.",
+		"start": {
+			"line": 1,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"character": 6
+		}
+	}
+]
+
+=== 155 errors/js_parse_error_parenthesized_statement_typescript.svelte	json
+[
+	{
+		"code": 1005,
+		"message": "';' expected.",
+		"start": {
+			"line": 1,
+			"character": 15
+		},
+		"end": {
+			"line": 1,
+			"character": 16
+		}
+	}
+]
+
+=== 155 errors/js_parse_error_return_outside_function.svelte	json
+[
+	{
+		"code": 1005,
+		"message": "';' expected.",
+		"start": {
+			"line": 1,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"character": 11
+		}
+	}
+]
+
+=== 162 errors/js_parse_error_return_outside_function_typescript.svelte	json
+[
+	{
+		"code": 1109,
+		"message": "Expression expected.",
+		"start": {
+			"line": 1,
+			"character": 15
+		},
+		"end": {
+			"line": 1,
+			"character": 16
+		}
+	}
+]
+
 === 3 errors/props_invalid_identifier.svelte	json
 []
 
@@ -11395,4 +11491,7 @@
 		}
 	}
 ]
+
+=== 3 pattern/typescript-assertion-write-targets.svelte	json
+[]
 
