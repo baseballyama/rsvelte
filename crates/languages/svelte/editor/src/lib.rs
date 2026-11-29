@@ -3,9 +3,12 @@
 use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
 use rsvelte_kernel::computation::registry::Registry;
 
+mod asked;
+pub mod completion;
 mod elements;
 pub mod folding;
 pub mod hover;
+pub mod markup;
 mod outline;
 pub mod symbols;
 
@@ -21,7 +24,13 @@ static PLUGIN: Plugin = Plugin {
 pub fn register(registry: &mut Registry) {
     registry.plugin(&PLUGIN);
     rsvelte_svelte_syntax::register(registry);
+    registry.task(completion::Completions);
     registry.task(folding::Folding);
     registry.task(hover::Hovers);
     registry.task(symbols::Symbols);
+}
+
+/// Whether JavaScript's `\s` matches `c`.
+const fn is_javascript_space(c: char) -> bool {
+    (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}'
 }

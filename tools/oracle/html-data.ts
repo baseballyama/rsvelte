@@ -110,7 +110,7 @@ export async function main(): Promise<void> {
 	const { _globalAttributes: globalAttributes, _valueSetMap: valueSetMap } = provider;
 	const sets = Object.keys(valueSetMap);
 	const attribute = (a: Attribute): string =>
-		`Attribute { entry: ${entry(a)}, values: &[${(a.values ?? []).map(entry).join(', ')}], value_set: ${a.valueSet && sets.includes(a.valueSet) ? `Some(${sets.indexOf(a.valueSet)})` : 'None'} }`;
+		`Attribute { entry: ${entry(a)}, values: &[${(a.values ?? []).map(entry).join(', ')}], value_set: ${a.valueSet ? `Some(${string(a.valueSet)})` : 'None'} }`;
 	const tags = provider
 		.provideTags()
 		.map(

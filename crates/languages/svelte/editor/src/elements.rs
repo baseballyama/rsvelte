@@ -21,8 +21,9 @@ pub(crate) struct Entry {
 pub(crate) struct Attribute {
     pub(crate) entry: Entry,
     values: &'static [Entry],
-    /// One of [`data::VALUE_SETS`], whose values the attribute takes too.
-    value_set: Option<u8>,
+    /// The name of the set of values the attribute takes, such as `handler`; the values of one in
+    /// [`data::VALUE_SETS`] are offered too.
+    pub(crate) value_set: Option<&'static str>,
 }
 
 impl Entry {
@@ -67,6 +68,11 @@ impl Entry {
     }
 }
 
+/// Every element the server knows, in its order.
+pub(crate) fn elements() -> impl Iterator<Item = &'static Entry> {
+    data::TAGS.iter().map(|(entry, _)| entry)
+}
+
 /// The element named `name`, ignoring case; of two of one name, the last, as the server reads them.
 pub(crate) fn element(name: &str) -> Option<&'static Entry> {
     (data::TAGS.iter().rev())
@@ -97,11 +103,16 @@ pub(crate) fn values(tag: &str, attribute: &str) -> impl Iterator<Item = &'stati
     (own.iter().chain(data::GLOBAL_ATTRIBUTES))
         .filter(move |a| a.entry.name.to_ascii_lowercase() == attribute)
         .flat_map(|a| {
-            let set = a
-                .value_set
-                .map_or(&[][..], |set| data::VALUE_SETS[usize::from(set)].1);
+            let set = (a.value_set)
+                .and_then(|set| data::VALUE_SETS.iter().find(|(name, _)| *name == set))
+                .map_or(&[][..], |(_, values)| values);
             a.values.iter().chain(set)
         })
+}
+
+/// Every character reference the server knows and the text it stands for, in its order.
+pub(crate) const fn entities() -> &'static [(&'static str, &'static str)] {
+    data::ENTITIES
 }
 
 /// The character reference `name`, its `;` included, and the text it stands for.
