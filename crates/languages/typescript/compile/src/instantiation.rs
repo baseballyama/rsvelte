@@ -95,8 +95,13 @@ impl<'a> Resolver<'a> {
         let scopes = std::mem::take(&mut self.scopes);
         for statement in list {
             let namespace = namespace(statement);
-            if (members || namespace.is_some_and(|n| !n.declare)) && self.state(statement, &scopes)
-            {
+            if !(members || namespace.is_some_and(|n| !n.declare)) {
+                continue;
+            }
+            // Each decision starts from an empty map, so a state settled inside another
+            // statement's unfinished cycle is not reused.
+            self.states.clear();
+            if self.state(statement, &scopes) {
                 self.recorded.insert(statement.span());
                 let mut inner = namespace;
                 while let Some(n) = inner {
@@ -226,6 +231,7 @@ fn body<'s, 'a>(namespace: &'s TSNamespaceDeclaration<'a>) -> &'s [Statement<'a>
 /// variable is not.
 fn declares(statement: &Statement<'_>, name: &str) -> bool {
     let declaration = match statement {
+        Statement::TSNamespaceExportDeclaration(export) => return export.id.name == name,
         Statement::ExportDeclaration(export) => &export.declaration,
         Statement::ExportDefaultDeclaration(export) => {
             let id = match &export.declaration {
