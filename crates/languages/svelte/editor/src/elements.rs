@@ -3,6 +3,8 @@
 
 use std::fmt::Write as _;
 
+use vendor::data;
+
 /// An element, attribute or value, as the server's HTML data describes it.
 #[derive(Debug)]
 pub(crate) struct Entry {
@@ -107,9 +109,11 @@ pub(crate) fn entity(name: &str) -> Option<&'static (&'static str, &'static str)
     data::ENTITIES.iter().find(|(entity, _)| *entity == name)
 }
 
-// Printed by `oracle.ts html-data`, one row a line.
-#[rustfmt::skip]
-mod data;
+mod vendor {
+    // Printed by `oracle.ts html-data`, one row a line.
+    #[rustfmt::skip]
+    pub(super) mod data;
+}
 
 #[cfg(test)]
 mod tests;

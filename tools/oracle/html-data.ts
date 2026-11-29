@@ -124,17 +124,17 @@ export async function main(): Promise<void> {
 		.join('');
 	const header = `// svelte-language-server ${version(server)}, vscode-html-languageservice ${version(service)}\n`;
 	const body = [
-		'use super::{Attribute, Entry};\n',
-		`pub(super) static TAGS: &[(Entry, &[Attribute])] = &[\n${tags}];\n`,
-		`pub(super) static GLOBAL_ATTRIBUTES: &[Attribute] = &[\n${globals}];\n`,
-		`pub(super) static VALUE_SETS: &[(&str, &[Entry])] = &[\n${valueSets}];\n`,
-		`pub(super) static TEXTS: &[&str] = &[\n${texts.map((t) => `    ${string(t)},\n`).join('')}];\n`,
-		`pub(super) static ENTITIES: &[(&str, &str)] = &[\n${Object.entries(entities)
+		'use crate::elements::{Attribute, Entry};\n',
+		`pub(in crate::elements) static TAGS: &[(Entry, &[Attribute])] = &[\n${tags}];\n`,
+		`pub(in crate::elements) static GLOBAL_ATTRIBUTES: &[Attribute] = &[\n${globals}];\n`,
+		`pub(in crate::elements) static VALUE_SETS: &[(&str, &[Entry])] = &[\n${valueSets}];\n`,
+		`pub(in crate::elements) static TEXTS: &[&str] = &[\n${texts.map((t) => `    ${string(t)},\n`).join('')}];\n`,
+		`pub(in crate::elements) static ENTITIES: &[(&str, &str)] = &[\n${Object.entries(entities)
 			.map(([name, value]) => `    (${string(name)}, ${string(value)}),\n`)
 			.join('')}];\n`,
-		`pub(super) static BASELINE_IMAGES: &[&str] = &[\n${images.map((t) => `    ${string(t)},\n`).join('')}];\n`,
+		`pub(in crate::elements) static BASELINE_IMAGES: &[&str] = &[\n${images.map((t) => `    ${string(t)},\n`).join('')}];\n`,
 	].join('\n');
-	const directory = path.join(root, 'crates/languages/svelte/editor/src/elements');
+	const directory = path.join(root, 'crates/languages/svelte/editor/src/elements/vendor');
 	mkdirSync(directory, { recursive: true });
 	writeFileSync(path.join(directory, 'data.rs'), header + '\n' + body);
 }

@@ -11,7 +11,10 @@ fn the_data_comes_from_the_server_the_oracle_installs() {
         .nth(1)
         .and_then(|rest| rest.split('"').next())
         .expect("the oracle pins svelte-language-server");
-    let header = include_str!("data.rs").lines().next().expect("a header");
+    let header = include_str!("vendor/data.rs")
+        .lines()
+        .next()
+        .expect("a header");
     assert_eq!(
         header
             .strip_prefix("// svelte-language-server ")
@@ -26,8 +29,8 @@ fn the_data_comes_from_the_server_the_oracle_installs() {
 /// references, apart by blank lines, with the support's words alone where markdown is not shown.
 #[test]
 fn documents_an_element_as_the_language_service_does() {
-    let html = element("HTML").expect("html is described");
-    let plain = html.documentation(false).expect("documented");
+    let root = element("HTML").expect("html is described");
+    let plain = root.documentation(false).expect("documented");
     let mut parts = plain.split("\n\n");
     assert!(
         parts
@@ -39,7 +42,7 @@ fn documents_an_element_as_the_language_service_does() {
         parts.next(),
         Some("MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/html")
     );
-    let markdown = html.documentation(true).expect("documented");
+    let markdown = root.documentation(true).expect("documented");
     assert!(markdown.ends_with(
         "[MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/html)"
     ));

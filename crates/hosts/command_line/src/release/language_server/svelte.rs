@@ -16,7 +16,7 @@ use tower_lsp_server::gen_lsp_types::{
     DidCloseTextDocumentParams, DidOpenTextDocumentParams, DocumentSymbol, DocumentSymbolParams,
     DocumentSymbolResponse, FoldingRange, FoldingRangeKind, FoldingRangeParams, Hover, HoverParams,
     InitializeParams, InitializeResult, Location, MarkupContent, MarkupKind, ServerCapabilities,
-    SymbolInformation, SymbolKind, TextDocumentContentChangeEvent, Uri,
+    SymbolInformation, SymbolKind, TextDocumentContentChangeEvent, TextDocumentPositionParams, Uri,
 };
 use tower_lsp_server::jsonrpc::Result;
 
@@ -158,19 +158,19 @@ impl LanguageServer for Svelte {
         std::future::ready(Ok(symbols))
     }
 
-    fn hover(&self, params: HoverParams) -> impl Future<Output = Result<Option<Hover>>> + Send {
-        std::future::ready(Ok(self.hover_at(params)))
-    }
-}
-
-impl Svelte {
-    fn hover_at(
+    fn hover(
         &self,
         HoverParams {
             text_document_position_params: at,
             ..
         }: HoverParams,
-    ) -> Option<Hover> {
+    ) -> impl Future<Output = Result<Option<Hover>>> + Send {
+        std::future::ready(Ok(self.hover_at(&at)))
+    }
+}
+
+impl Svelte {
+    fn hover_at(&self, at: &TextDocumentPositionParams) -> Option<Hover> {
         let markdown = self.markdown_hover.load(Ordering::Relaxed);
         let uri = &at.text_document.uri;
         self.answer(uri, |component, text| {

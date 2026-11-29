@@ -1,8 +1,8 @@
 // svelte-language-server 0.18.6, vscode-html-languageservice 5.4.0
 
-use super::{Attribute, Entry};
+use crate::elements::{Attribute, Entry};
 
-pub(super) static TAGS: &[(Entry, &[Attribute])] = &[
+pub(in crate::elements) static TAGS: &[(Entry, &[Attribute])] = &[
     (Entry { name: "html", described: true, description: Some(1), baseline: Some((2, 0)), references: &[("MDN Reference", "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/html")] }, &[
         Attribute { entry: Entry { name: "manifest", described: true, description: Some(2), baseline: None, references: &[] }, values: &[], value_set: None },
         Attribute { entry: Entry { name: "version", described: true, description: Some(4), baseline: Some((0, 3)), references: &[] }, values: &[], value_set: None },
@@ -656,7 +656,7 @@ pub(super) static TAGS: &[(Entry, &[Attribute])] = &[
     ]),
 ];
 
-pub(super) static GLOBAL_ATTRIBUTES: &[Attribute] = &[
+pub(in crate::elements) static GLOBAL_ATTRIBUTES: &[Attribute] = &[
     Attribute { entry: Entry { name: "accesskey", described: true, description: Some(442), baseline: Some((2, 0)), references: &[("MDN Reference", "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/accesskey")] }, values: &[], value_set: None },
     Attribute { entry: Entry { name: "autocapitalize", described: true, description: Some(444), baseline: Some((0, 443)), references: &[("MDN Reference", "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocapitalize")] }, values: &[], value_set: None },
     Attribute { entry: Entry { name: "autocorrect", described: true, description: Some(445), baseline: Some((0, 398)), references: &[("MDN Reference", "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocorrect")] }, values: &[], value_set: Some(2) },
@@ -917,7 +917,7 @@ pub(super) static GLOBAL_ATTRIBUTES: &[Attribute] = &[
     Attribute { entry: Entry { name: "data-sveltekit-replacestate", described: true, description: Some(605), baseline: None, references: &[] }, values: &[], value_set: None },
 ];
 
-pub(super) static VALUE_SETS: &[(&str, &[Entry])] = &[
+pub(in crate::elements) static VALUE_SETS: &[(&str, &[Entry])] = &[
     ("b", &[Entry { name: "true", described: false, description: None, baseline: None, references: &[] }, Entry { name: "false", described: false, description: None, baseline: None, references: &[] }]),
     ("u", &[Entry { name: "true", described: false, description: None, baseline: None, references: &[] }, Entry { name: "false", described: false, description: None, baseline: None, references: &[] }, Entry { name: "undefined", described: false, description: None, baseline: None, references: &[] }]),
     ("o", &[Entry { name: "on", described: false, description: None, baseline: None, references: &[] }, Entry { name: "off", described: false, description: None, baseline: None, references: &[] }]),
@@ -961,7 +961,7 @@ pub(super) static VALUE_SETS: &[(&str, &[Entry])] = &[
     ("fetchpriority", &[Entry { name: "high", described: false, description: None, baseline: None, references: &[] }, Entry { name: "low", described: false, description: None, baseline: None, references: &[] }, Entry { name: "auto", described: false, description: None, baseline: None, references: &[] }]),
 ];
 
-pub(super) static TEXTS: &[&str] = &[
+pub(in crate::elements) static TEXTS: &[&str] = &[
     "Widely available across major browsers (Baseline since 2015)",
     "The html element represents the root of an HTML document.",
     "Specifies the URI of a resource manifest indicating resources that should be cached locally. See [Using the application cache](https://developer.mozilla.org/en-US/docs/Web/HTML/Using_the_application_cache) for details.",
@@ -1581,7 +1581,7 @@ pub(super) static TEXTS: &[&str] = &[
     "Defers loading the image until it reaches a calculated distance from the viewport, as defined by the browser. The intent is to avoid the network and storage bandwidth needed to handle the image until it's reasonably certain that it will be needed. This generally improves the performance of the content in most typical use cases.",
 ];
 
-pub(super) static ENTITIES: &[(&str, &str)] = &[
+pub(in crate::elements) static ENTITIES: &[(&str, &str)] = &[
     ("Aacute;", "Á"),
     ("Aacute", "Á"),
     ("aacute;", "á"),
@@ -3815,7 +3815,7 @@ pub(super) static ENTITIES: &[(&str, &str)] = &[
     ("zwnj;", "\u{200c}"),
 ];
 
-pub(super) static BASELINE_IMAGES: &[&str] = &[
+pub(in crate::elements) static BASELINE_IMAGES: &[&str] = &[
     "![Baseline icon](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTAiIHZpZXdCb3g9IjAgMCA1NDAgMzAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxzdHlsZT4KICAgIC5ncmF5LXNoYXBlIHsKICAgICAgZmlsbDogI0M2QzZDNjsgLyogTGlnaHQgbW9kZSAqLwogICAgfQoKICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmdyYXktc2hhcGUgewogICAgICAgIGZpbGw6ICM1NjU2NTY7IC8qIERhcmsgbW9kZSAqLwogICAgICB9CiAgICB9CiAgPC9zdHlsZT4KICA8cGF0aCBkPSJNMTUwIDBMMjQwIDkwTDIxMCAxMjBMMTIwIDMwTDE1MCAwWiIgZmlsbD0iI0YwOTQwOSIvPgogIDxwYXRoIGQ9Ik00MjAgMzBMNTQwIDE1MEw0MjAgMjcwTDM5MCAyNDBMNDgwIDE1MEwzOTAgNjBMNDIwIDMwWiIgY2xhc3M9ImdyYXktc2hhcGUiLz4KICA8cGF0aCBkPSJNMzMwIDE4MEwzMDAgMjEwTDM5MCAzMDBMNDIwIDI3MEwzMzAgMTgwWiIgZmlsbD0iI0YwOTQwOSIvPgogIDxwYXRoIGQ9Ik0xMjAgMzBMMTUwIDYwTDYwIDE1MEwxNTAgMjQwTDEyMCAyNzBMMCAxNTBMMTIwIDMwWiIgY2xhc3M9ImdyYXktc2hhcGUiLz4KICA8cGF0aCBkPSJNMzkwIDBMNDIwIDMwTDE1MCAzMDBMMTIwIDI3MEwzOTAgMFoiIGZpbGw9IiNGMDk0MDkiLz4KPC9zdmc+)",
     "![Baseline icon](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTAiIHZpZXdCb3g9IjAgMCA1NDAgMzAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxzdHlsZT4KICAgIC5ibHVlLXNoYXBlIHsKICAgICAgZmlsbDogI0E4QzdGQTsgLyogTGlnaHQgbW9kZSAqLwogICAgfQoKICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmJsdWUtc2hhcGUgewogICAgICAgIGZpbGw6ICMyRDUwOUU7IC8qIERhcmsgbW9kZSAqLwogICAgICB9CiAgICB9CgogICAgLmRhcmtlci1ibHVlLXNoYXBlIHsKICAgICAgICBmaWxsOiAjMUI2RUYzOwogICAgfQoKICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgICAuZGFya2VyLWJsdWUtc2hhcGUgewogICAgICAgICAgICBmaWxsOiAjNDE4NUZGOwogICAgICAgIH0KICAgIH0KCiAgPC9zdHlsZT4KICA8cGF0aCBkPSJNMTUwIDBMMTgwIDMwTDE1MCA2MEwxMjAgMzBMMTUwIDBaIiBjbGFzcz0iYmx1ZS1zaGFwZSIvPgogIDxwYXRoIGQ9Ik0yMTAgNjBMMjQwIDkwTDIxMCAxMjBMMTgwIDkwTDIxMCA2MFoiIGNsYXNzPSJibHVlLXNoYXBlIi8+CiAgPHBhdGggZD0iTTQ1MCA2MEw0ODAgOTBMNDUwIDEyMEw0MjAgOTBMNDUwIDYwWiIgY2xhc3M9ImJsdWUtc2hhcGUiLz4KICA8cGF0aCBkPSJNNTEwIDEyMEw1NDAgMTUwTDUxMCAxODBMNDgwIDE1MEw1MTAgMTIwWiIgY2xhc3M9ImJsdWUtc2hhcGUiLz4KICA8cGF0aCBkPSJNNDUwIDE4MEw0ODAgMjEwTDQ1MCAyNDBMNDIwIDIxMEw0NTAgMTgwWiIgY2xhc3M9ImJsdWUtc2hhcGUiLz4KICA8cGF0aCBkPSJNMzkwIDI0MEw0MjAgMjcwTDM5MCAzMDBMMzYwIDI3MEwzOTAgMjQwWiIgY2xhc3M9ImJsdWUtc2hhcGUiLz4KICA8cGF0aCBkPSJNMzMwIDE4MEwzNjAgMjEwTDMzMCAyNDBMMzAwIDIxMEwzMzAgMTgwWiIgY2xhc3M9ImJsdWUtc2hhcGUiLz4KICA8cGF0aCBkPSJNOTAgNjBMMTIwIDkwTDkwIDEyMEw2MCA5MEw5MCA2MFoiIGNsYXNzPSJibHVlLXNoYXBlIi8+CiAgPHBhdGggZD0iTTM5MCAwTDQyMCAzMEwxNTAgMzAwTDAgMTUwTDMwIDEyMEwxNTAgMjQwTDM5MCAwWiIgY2xhc3M9ImRhcmtlci1ibHVlLXNoYXBlIi8+Cjwvc3ZnPg==)",
     "![Baseline icon](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTAiIHZpZXdCb3g9IjAgMCA1NDAgMzAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxzdHlsZT4KICAgIC5ncmVlbi1zaGFwZSB7CiAgICAgIGZpbGw6ICNDNEVFRDA7IC8qIExpZ2h0IG1vZGUgKi8KICAgIH0KCiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICAgIC5ncmVlbi1zaGFwZSB7CiAgICAgICAgZmlsbDogIzEyNTIyNTsgLyogRGFyayBtb2RlICovCiAgICAgIH0KICAgIH0KICA8L3N0eWxlPgogIDxwYXRoIGQ9Ik00MjAgMzBMMzkwIDYwTDQ4MCAxNTBMMzkwIDI0MEwzMzAgMTgwTDMwMCAyMTBMMzkwIDMwMEw1NDAgMTUwTDQyMCAzMFoiIGNsYXNzPSJncmVlbi1zaGFwZSIvPgogIDxwYXRoIGQ9Ik0xNTAgMEwzMCAxMjBMNjAgMTUwTDE1MCA2MEwyMTAgMTIwTDI0MCA5MEwxNTAgMFoiIGNsYXNzPSJncmVlbi1zaGFwZSIvPgogIDxwYXRoIGQ9Ik0zOTAgMEw0MjAgMzBMMTUwIDMwMEwwIDE1MEwzMCAxMjBMMTUwIDI0MEwzOTAgMFoiIGZpbGw9IiMxRUE0NDYiLz4KPC9zdmc+)",

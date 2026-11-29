@@ -17,7 +17,7 @@ use sha2::{Digest, Sha256};
 use crate::elements::{self, Entry};
 use crate::outline::{self, Item};
 
-/// The identifier of the task that writes the hovers at the places [`asked`] picks.
+/// The identifier of the task that writes the hovers at the places the oracle asks at.
 pub const TASK: &str = "svelte.hover/default";
 
 #[derive(Debug, PartialEq, Eq)]
