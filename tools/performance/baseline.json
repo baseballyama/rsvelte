@@ -13,6 +13,7 @@
 			"svelte.compileModule/client",
 			"svelte.compileModule/server",
 			"svelte.compile.warnings",
+			"svelte.parse/modern",
 			"svelte.format/default",
 			"svelte.lint/default",
 			"svelte.typescript_projection/default",
@@ -25,9 +26,9 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 36261826,
-	"alloc_bytes": 6370761896,
-	"peak_live_growth_bytes": 3405367,
+	"allocs": 38242227,
+	"alloc_bytes": 9190008733,
+	"peak_live_growth_bytes": 3489147,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
 			"calls": 14781,
@@ -37,7 +38,7 @@
 		"js.print": {
 			"calls": 140348,
 			"allocs": 1293210,
-			"alloc_bytes": 960103279
+			"alloc_bytes": 960076607
 		},
 		"no-unused-vars": {
 			"calls": 35487,
@@ -141,13 +142,13 @@
 		},
 		"svelte.lower.client": {
 			"calls": 74032,
-			"allocs": 9747564,
-			"alloc_bytes": 807197700
+			"allocs": 9747052,
+			"alloc_bytes": 807171772
 		},
 		"svelte.lower.server": {
 			"calls": 74032,
-			"allocs": 5687709,
-			"alloc_bytes": 400869595
+			"allocs": 5687197,
+			"alloc_bytes": 400843667
 		},
 		"svelte.output_identity": {
 			"calls": 35179,
@@ -168,6 +169,11 @@
 			"calls": 2457,
 			"allocs": 22187,
 			"alloc_bytes": 4562526
+		},
+		"svelte.parse/modern": {
+			"calls": 37456,
+			"allocs": 1969403,
+			"alloc_bytes": 2865231726
 		},
 		"svelte.render_plan": {
 			"calls": 35179,
@@ -351,8 +357,8 @@
 		},
 		"ts.compile/default": {
 			"calls": 15050,
-			"allocs": 108640,
-			"alloc_bytes": 507470780
+			"allocs": 120763,
+			"alloc_bytes": 461589179
 		},
 		"ts.format/default": {
 			"calls": 15050,
@@ -386,20 +392,20 @@
 		},
 		"vuelte.translate": {
 			"calls": 52590,
-			"allocs": 4115972,
-			"alloc_bytes": 517061801
+			"allocs": 4115965,
+			"alloc_bytes": 517061089
 		},
 		"vuelte.vapor": {
 			"calls": 50148,
-			"allocs": 4049897,
-			"alloc_bytes": 870944462
+			"allocs": 4049803,
+			"alloc_bytes": 870920398
 		}
 	},
 	"instructions": {
-		"arm64-linux": 3183893104
+		"arm64-linux": 3777412842
 	},
 	"load_instructions": {
-		"arm64-linux": 201314031
+		"arm64-linux": 201058054
 	},
 	"instruction_sample": {
 		"every": 20,
