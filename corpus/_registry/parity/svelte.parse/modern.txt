@@ -1,4 +1,4 @@
-# svelte.parse/modern: 35040 match
+# svelte.parse/modern: 35031 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -241,6 +241,8 @@ svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_wher
 svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/e61974d651eb7479.svelte	unexpected
 svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/effeed03b205cd04.svelte	unexpected
 svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/f91c07a7d1ceda77.svelte	unexpected
+svelte/rsvelte-tests-core-2/import_assert_newline_3198/javascript_rejects_at_the_brace/404dfd40b20e4bfc.svelte	js-equivalent
+svelte/rsvelte-tests-core-2/import_assert_newline_3198/javascript_rejects_at_the_brace/f4319458422084af.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/same_line_assert_is_unchanged/5b4535faac199c0d.svelte	unexpected
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/typescript_newline_assert_compiles_and_keeps_the_clause/76ce4ca3fb098a26.svelte	refused
 svelte/rsvelte-tests-core-2/import_assert_newline_3198/typescript_newline_assert_compiles_and_keeps_the_clause/f05849b6cba14213.svelte	refused
@@ -991,10 +993,6 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_asy
 svelte/rsvelte/check/sibling-paths-alias/project/pkg-libs/components/survey-options/survey-options.svelte	mismatch
 svelte/rsvelte/check/sibling-symlink/project/pkg-libs/src/components/survey-options.svelte	mismatch
 svelte/rsvelte/check/tsx-ambiguous-angle-brackets/project/src/Arrows.svelte	mismatch
-svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte	js-equivalent
-svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	js-equivalent
-svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte	js-equivalent
-svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	js-equivalent
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/max-lines-per-block/06-style.svelte	mismatch
 svelte/rsvelte/lint/mustache-spacing/18-exotic-ws-controls.svelte	mismatch
@@ -1157,6 +1155,7 @@ svelte/svelte/packages/svelte/tests/css/samples/directive-special-character/inpu
 svelte/svelte/packages/svelte/tests/parser-modern/samples/css-nth-of-minified/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/parser-modern/samples/css-nth-syntax/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/parser-modern/samples/loose-declaration-tag/input.svelte	js-equivalent
+svelte/svelte/packages/svelte/tests/preprocess/samples/attributes-with-closing-tag/input.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/print/samples/css-escape-sequences/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/print/samples/css-escape-sequences/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/print/samples/style-comments/input.svelte	mismatch

@@ -71614,6 +71614,32 @@ export default function Ecfb15b1a6c7599a($$anchor) {
 		count++;
 	}
 }
+=== 585 ts_assertion_assignment_targets/assertion_targets_are_erased_from_codegen/7556fcf6e120499a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button> </button>`);
+
+export default function _556fcf6e120499a($$anchor) {
+	let count = $.state(0);
+
+	function f() {
+		$.update(count);
+		$.update_pre(count, -1);
+		$.set(count, $.get(count) + 1);
+		$.set(count, 3);
+	}
+
+	var button = root();
+	var text = $.only_child(button, true);
+
+	$.template_effect(() => $.set_text(text, $.get(count)));
+	$.delegated('click', button, f);
+	$.append($$anchor, button);
+}
+
+$.delegate(['click']);
 === 250 ts_assertion_assignment_targets/compound_assignment_lhs_preserves_wrapper/cf2aa1dbca1f2b33.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -71773,6 +71799,29 @@ export default function _805ee718480eb55($$anchor) {
 		obj.p = 1;
 	}
 }
+=== 505 ts_assertion_assignment_targets/state_writes_through_an_assertion_target_still_reach_the_runtime/2968f4e0362e206c.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button> </button>`);
+
+export default function _968f4e0362e206c($$anchor) {
+	let count = $.state(0);
+
+	function f() {
+		$.update(count);
+	}
+
+	var button = root();
+	var text = $.only_child(button, true);
+
+	$.template_effect(() => $.set_text(text, $.get(count)));
+	$.delegated('click', button, f);
+	$.append($$anchor, button);
+}
+
+$.delegate(['click']);
 === 484 ts_assertion_expressions/as_cast_inside_for_of_body_is_erased/3bc82466da4a8919.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

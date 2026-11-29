@@ -22124,6 +22124,18 @@ export default function _070ccecab26f416($$renderer) {
 
 	$$renderer.push(`<button>${$.escape(count)}</button>`);
 }
+=== 215 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function E81a4ba003b5c5ce($$renderer) {
+	let count = 0;
+
+	function increment() {
+		count++;
+	}
+
+	$$renderer.push(`<button>${$.escape(count)}</button>`);
+}
 === 196 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	js
 import * as $ from 'svelte/internal/server';
 

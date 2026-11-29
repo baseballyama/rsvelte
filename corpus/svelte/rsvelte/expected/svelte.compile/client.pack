@@ -105589,3 +105589,64 @@ export default function Ts_class_generator_method_signature($$anchor) {
 
 	console.log(C);
 }
+=== 1265 pattern/typescript-assertion-write-targets.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import { writable } from 'svelte/store';
+
+var root = $.from_html(`<button> </button>`);
+
+export default function Typescript_assertion_write_targets($$anchor, $$props) {
+	$.push($$props, true);
+
+	const $s = () => $.store_get(s, '$s', $$stores);
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let count = $.state(0);
+	let obj = $.proxy({ a: 1 });
+	let p = $.prop($$props, 'p', 15, 0);
+	const s = writable(0);
+
+	function f() {
+		$.update(count);
+		$.update_pre(count, -1);
+		$.set(count, $.get(count) + 1);
+		$.set(count, 3);
+		$.set(count, 4);
+		$.update(count);
+		$.set(count, 5);
+
+		(($$value) => {
+			var $$array = $.to_array($$value, 1);
+
+			$.set(count, $$array[0], true);
+		})([1]);
+
+		(($$value) => {
+			$.set(count, $$value.a, true);
+		})({ a: 2 });
+
+		obj.a = 2;
+		obj.a++;
+		p(1);
+		$.update_prop(p);
+		$.store_set(s, 1);
+		$.update_store(s, $s());
+	}
+
+	var button = root();
+	var text = $.only_child(button, true);
+
+	$.template_effect(() => $.set_text(text, $.get(count)));
+
+	$.delegated('click', button, () => {
+		$.update(count);
+		p(2);
+	});
+
+	$.append($$anchor, button);
+	$.pop();
+	$$cleanup();
+}
+
+$.delegate(['click']);

@@ -11548,8 +11548,6 @@ count = count + 1;
 	<svelte:self n={n - 1} />
 {/if}
 
-=== 14 svelte_self_invalid_placement_message_2111/message_matches_official_wording/778ba59aae549673.svelte	svelte	runes	rejected
-<svelte:self/>
 === 62 svelte_self_meta_position_2039/a_plain_component_keeps_its_position/2a45ea1259bb2f73.svelte	svelte	runes	neutral
 <script>import Input from './Input.svelte';</script>
 <Input />
@@ -23100,6 +23098,12 @@ then v}
 	let obj: any = {};
 	function f() { (count as number)++; }
 </script>
+=== 152 ts_assertion_assignment_targets/assertion_targets_are_erased_from_codegen/7556fcf6e120499a.svelte	svelte	runes	runes
+<script lang="ts">
+	let count = $state(0);
+	function f() { count!++; --count!; count! += 1; count! = 3; }
+</script>
+<button onclick={f}>{count}</button>
 === 95 ts_assertion_assignment_targets/compound_assignment_lhs_preserves_wrapper/cf2aa1dbca1f2b33.svelte	svelte	runes	neutral
 <script lang="ts">
 	let count = 0;
@@ -23171,6 +23175,12 @@ then v}
 	let obj: any = {};
 	function f() { obj!.p! = 1; }
 </script>
+=== 117 ts_assertion_assignment_targets/state_writes_through_an_assertion_target_still_reach_the_runtime/2968f4e0362e206c.svelte	svelte	runes	runes
+<script lang="ts">
+	let count = $state(0);
+	function f() { count!++; }
+</script>
+<button onclick={f}>{count}</button>
 === 226 ts_assertion_expressions/as_cast_inside_for_of_body_is_erased/3bc82466da4a8919.svelte	svelte	runes	neutral
 <script lang="ts"></script><button onclick={(e) => {
 	for (const el of document.querySelectorAll('x')) {
