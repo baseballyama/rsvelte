@@ -8,6 +8,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use rsvelte_kernel::source::positions::LineIndex;
 use rsvelte_svelte_editor::folding::{self, FoldingKind};
 use rsvelte_svelte_editor::hover::{self, Contents};
+use rsvelte_svelte_editor::markup::Markup;
 use rsvelte_svelte_editor::symbols::{self, Symbol};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use tower_lsp_server::LanguageServer;
@@ -176,7 +177,7 @@ impl Svelte {
         self.answer(uri, |component, text| {
             let lines = super::convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            let found = hover::hover(component, text, offset, markdown)?;
+            let found = hover::hover(&Markup::new(component, text), text, offset, markdown)?;
             let contents = match found.contents {
                 Contents::Markup { markdown, value } => {
                     HoverContents::MarkupContent(MarkupContent {

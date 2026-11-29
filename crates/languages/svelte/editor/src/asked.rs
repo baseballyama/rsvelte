@@ -1,4 +1,5 @@
-//! Where the corpus asks for a hover, as the oracle picks the places from Svelte's tree.
+//! Where the corpus asks an editor feature, such as hover, as the oracle picks the places from
+//! Svelte's tree.
 
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{
@@ -8,7 +9,7 @@ use rsvelte_svelte_syntax::syntax_tree::{
 
 /// In each element's name and end tag, at each attribute and in its quoted text value, and after
 /// the `&` of each character reference, in order.
-pub(super) fn asked(component: &Component, text: &str) -> Vec<u32> {
+pub(crate) fn asked(component: &Component, text: &str) -> Vec<u32> {
     let mut offsets = Vec::new();
     for node in &component.nodes {
         match node {
