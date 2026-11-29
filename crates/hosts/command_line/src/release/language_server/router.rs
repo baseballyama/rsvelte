@@ -2,9 +2,10 @@
 //! theirs to the editor, with each request under an id of the side it reaches, so the editor
 //! sees one server.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 use std::fmt::Write as _;
 
+use messages::{cancellation, cancelled, document_of, is_complete, joined, lend};
 use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
@@ -111,6 +112,13 @@ pub(super) async fn serve(
 /// server's answer is the editor's.
 const EVERY_SERVER: &[&str] = &["initialize", "shutdown"];
 
+/// The requests every feature server that answers them on the document answers, the editor
+/// getting all their items in one list, as the official Svelte server lists each plugin's.
+const JOINED: &[&str] = &["textDocument/completion"];
+
+/// The `data` of a completion item that needs no resolve, which the router answers itself.
+pub(super) const COMPLETE: &str = "rsvelte:complete";
+
 struct Router {
     editor: mpsc::UnboundedSender<Message>,
     /// `None` for a server that stopped.
@@ -137,12 +145,21 @@ enum Asked {
     /// The editor's request of this id, which this server alone answers; with the request where a
     /// later server answers it too.
     Alone(Id, Option<Message>),
-    /// The editor's request that every server answers, by its key in `shared`.
+    /// The editor's request that several servers answer, by its key in `shared`.
     Shared(i64),
+}
+
+/// How the answers of several servers make the editor's.
+enum Combined {
+    /// The first server's, with the capabilities the feature servers lend.
+    Lent,
+    /// Every answer's items in one list.
+    Joined,
 }
 
 struct Shared {
     editor_id: Id,
+    combined: Combined,
     /// How many servers have yet to answer.
     waiting: usize,
     /// Each server's answer, by the server.
@@ -167,9 +184,23 @@ impl Router {
             return;
         }
         if let Some(editor_id) = message.id.take() {
-            if EVERY_SERVER.contains(&message.method.as_deref().unwrap_or_default()) {
-                self.ask_every_server(editor_id, &message);
+            let method = message.method.as_deref().unwrap_or_default();
+            if EVERY_SERVER.contains(&method) {
+                self.ask_every_server(&editor_id, &message);
                 return;
+            }
+            if method == "completionItem/resolve" && is_complete(&message) {
+                let mut answer = Message::empty(editor_id);
+                answer.result = message.parameters;
+                self.to_editor(answer);
+                return;
+            }
+            if JOINED.contains(&method) {
+                let servers = self.servers_of(&message);
+                if servers.len() > 1 {
+                    self.ask_servers(&editor_id, &message, &servers, Combined::Joined);
+                    return;
+                }
             }
             let Some(server) = self.server_of(&message, 0) else {
                 self.to_editor(Message::empty(editor_id));
@@ -224,23 +255,55 @@ impl Router {
         (first == 0).then_some(0)
     }
 
-    fn ask_every_server(&mut self, editor_id: Id, message: &Message) {
-        let key = self.fresh();
+    /// Every running feature server that answers `request` on its document.
+    fn servers_of(&self, request: &Message) -> Vec<usize> {
+        let method = request.method.as_deref().unwrap_or_default();
+        let document = document_of(request);
+        (self.answers.iter().enumerate())
+            .filter(|(server, answers)| {
+                self.servers[*server].is_some()
+                    && matches!(answers, Answers::Features { methods, documents, .. }
+                        if methods.contains(&method)
+                            && document.as_deref().is_none_or(documents))
+            })
+            .map(|(server, _)| server)
+            .collect()
+    }
+
+    fn ask_every_server(&mut self, editor_id: &Id, message: &Message) {
         let running: Vec<usize> = (0..self.servers.len())
             .filter(|&server| self.servers[server].is_some())
             .collect();
+        self.ask_servers(editor_id, message, &running, Combined::Lent);
+    }
+
+    /// Sends the editor's request `editor_id` to each of `servers`, to answer it once they all
+    /// have.
+    fn ask_servers(
+        &mut self,
+        editor_id: &Id,
+        message: &Message,
+        servers: &[usize],
+        combined: Combined,
+    ) {
+        let key = self.fresh();
         self.shared.insert(
             key,
             Shared {
-                editor_id,
-                waiting: running.len(),
+                editor_id: editor_id.clone(),
+                combined,
+                waiting: servers.len(),
                 answers: (0..self.servers.len()).map(|_| None).collect(),
             },
         );
-        for server in running {
+        for &server in servers {
             let id = Id::Number(self.fresh());
             self.requests
                 .insert((server, id.clone()), Asked::Shared(key));
+            // The editor's cancellation reaches the first; the others' answers still count.
+            self.by_editor
+                .entry(editor_id.clone())
+                .or_insert_with(|| (server, id.clone()));
             let mut request = message.clone();
             request.id = Some(id);
             self.send(server, request);
@@ -264,6 +327,13 @@ impl Router {
         let Some(shared) = self.shared.remove(&key) else {
             return;
         };
+        self.by_editor.remove(&shared.editor_id);
+        if matches!(shared.combined, Combined::Joined) {
+            let mut answer = Message::empty(shared.editor_id);
+            answer.result = joined(shared.answers.into_iter().flatten());
+            self.to_editor(answer);
+            return;
+        }
         let stopped = format!("rsvelte's {} server stopped", self.names[0]);
         let mut answers = shared.answers.into_iter();
         let mut answer = (answers.next().flatten())
@@ -407,62 +477,6 @@ impl Router {
     }
 }
 
-/// The URI of the document a request is on, if it names one.
-fn document_of(request: &Message) -> Option<String> {
-    #[derive(Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct On {
-        text_document: Document,
-    }
-    #[derive(Deserialize)]
-    struct Document {
-        uri: String,
-    }
-    let parameters = request.parameters.as_ref()?;
-    let on: On = serde_json::from_str(parameters.get()).ok()?;
-    Some(on.text_document.uri)
-}
-
-/// The answer to `initialize` of `answer` with the `capabilities` of `lent`; `None` where one of
-/// them does not read as an answer.
-fn lend(
-    answer: Option<&RawValue>,
-    lent: Option<&RawValue>,
-    capabilities: &[&str],
-) -> Option<Box<RawValue>> {
-    type Object = BTreeMap<String, Box<RawValue>>;
-    let mut answer: Object = serde_json::from_str(answer?.get()).ok()?;
-    let lent: Object = serde_json::from_str(lent?.get()).ok()?;
-    let mut own: Object = serde_json::from_str(answer.get("capabilities")?.get()).ok()?;
-    let mut lent: Object = serde_json::from_str(lent.get("capabilities")?.get()).ok()?;
-    for capability in capabilities {
-        if let Some(value) = lent.remove(*capability) {
-            own.insert((*capability).to_owned(), value);
-        }
-    }
-    let own = serde_json::value::to_raw_value(&own).ok()?;
-    answer.insert("capabilities".to_owned(), own);
-    serde_json::value::to_raw_value(&answer).ok()
-}
-
-/// The id that a `$/cancelRequest` names.
-fn cancelled(message: &Message) -> Option<Id> {
-    #[derive(Deserialize)]
-    struct Cancel {
-        id: Id,
-    }
-    let parameters = message.parameters.as_ref()?;
-    serde_json::from_str::<Cancel>(parameters.get())
-        .ok()
-        .map(|cancel| cancel.id)
-}
-
-/// The parameters of a `$/cancelRequest` of `id`.
-fn cancellation(id: &Id) -> Option<Box<RawValue>> {
-    let id = serde_json::to_string(id).ok()?;
-    RawValue::from_string(format!(r#"{{"id":{id}}}"#)).ok()
-}
-
 /// Sends each message of `input` as `event`, then `end`. A message that does not decode is
 /// dropped, so the next one is still read.
 async fn read_all(
@@ -484,6 +498,8 @@ async fn read_all(
     }
     drop(events.send(end));
 }
+
+mod messages;
 
 #[cfg(test)]
 mod tests;

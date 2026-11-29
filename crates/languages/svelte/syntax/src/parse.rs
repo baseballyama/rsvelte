@@ -132,6 +132,20 @@ pub fn parse_loose(source_text: &str) -> Result<Component, ParseError> {
     parse_with(source_text, Scripts::Read, Markup::Loose)
 }
 
+/// The component as [`parse_loose`] reads its markup and [`parse_reading_scripts_as_typescript`]
+/// its scripts, for an editor that reads the markup while it is typed.
+///
+/// # Errors
+///
+/// As [`parse_loose`], outside the scripts.
+pub fn parse_loose_reading_scripts_as_typescript(source_text: &str) -> ParseResult<Component> {
+    Ok(parse_with(
+        source_text,
+        Scripts::ReadAsTypeScript,
+        Markup::Loose,
+    )?)
+}
+
 /// The component as svelte2tsx parses it: with each script's content left out, so a script's
 /// syntax is TypeScript's to report. Each script's program is empty.
 ///

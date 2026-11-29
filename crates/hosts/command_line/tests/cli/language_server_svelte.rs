@@ -97,3 +97,50 @@ fn an_element_shows_the_documentation_the_official_language_server_shows() {
     assert_eq!(hover(&mut client, 8, 2), json!(null));
     client.exit();
 }
+
+#[test]
+fn an_element_completes_as_the_official_language_server_completes_it() {
+    const TYPED: &str = "<div>\n\t<d\n</div>\n";
+    let root = Scratch::new(&[("src/App.svelte", APP), ("src/Typed.svelte", TYPED)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    let provider = &initialized["capabilities"]["completionProvider"];
+    assert_eq!(
+        provider["triggerCharacters"],
+        json!([".", ":", "<", "\"", "=", "/"])
+    );
+    let app = root.join("src/App.svelte");
+    let typed = root.join("src/Typed.svelte");
+    client.open(&app, APP);
+    client.open(&typed, TYPED);
+    let complete = |client: &mut Client, path: &std::path::Path, line: u32, character: u32| {
+        client.request(
+            "textDocument/completion",
+            &json!({ "textDocument": { "uri": uri(path) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    // After the `<` of `<p>`: every element and four with a language, as the official server.
+    let offered = complete(&mut client, &app, 7, 1);
+    assert_eq!(offered["isIncomplete"], false);
+    let items = offered["items"].as_array().expect("items");
+    assert_eq!(items.len(), 131);
+    assert_eq!(items[0]["label"], "html");
+    assert_eq!(
+        items[0]["textEdit"],
+        json!({ "range": { "start": { "line": 7, "character": 1 },
+                           "end": { "line": 7, "character": 2 } },
+                "newText": "html" }),
+    );
+    // A component being typed, which only the loose parser reads, completes too.
+    let offered = complete(&mut client, &typed, 1, 3);
+    let items = offered["items"].as_array().expect("items");
+    assert_eq!(items.len(), 131);
+    assert_eq!(
+        items[0]["textEdit"]["range"],
+        json!({ "start": { "line": 1, "character": 2 }, "end": { "line": 1, "character": 3 } }),
+    );
+    // Each item comes whole, so its resolve is itself.
+    let item = items[0].clone();
+    assert_eq!(client.request("completionItem/resolve", &item), item);
+    client.exit();
+}

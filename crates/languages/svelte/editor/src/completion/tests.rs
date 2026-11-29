@@ -68,3 +68,28 @@ fn matches_the_official_server() {
     expected.push('\n');
     assert_eq!(listed_of(&text), expected);
 }
+
+/// The official server's completions while a component is typed, where only the loose parser
+/// reads it: how many items there are and their hash.
+#[test]
+fn matches_the_official_server_while_a_component_is_typed() {
+    let cases = [
+        ("<div>\n\t<d\n</div>\n", 9, "131 0 c012d13c6a41f21b"),
+        ("<div class=\"a\" \n", 15, "248 0 010dee798dcbad20"),
+        ("<div cl\n", 7, "249 0 e2dab0d642de72fa"),
+        ("<p>a &am\n", 8, "2125 0 b9e0dd2358560416"),
+        (
+            "<ul>\n\t<li class=\"x\" \n</ul>\n",
+            20,
+            "250 0 ffdf520fe9584507",
+        ),
+    ];
+    for (text, offset, expected) in cases {
+        let component =
+            rsvelte_svelte_syntax::parse::parse_loose_reading_scripts_as_typescript(text)
+                .expect("parses loosely");
+        let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
+        let items = completions(&Markup::new(&component, text), text, offset, true);
+        assert_eq!(described(&lines, &items), expected, "{text:?}");
+    }
+}
