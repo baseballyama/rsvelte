@@ -6,6 +6,8 @@ import svelteCheck from './tasks/svelte-check.ts';
 import svelteCompile from './tasks/svelte-compile.ts';
 import svelteCompileModule from './tasks/svelte-compile-module.ts';
 import svelteCompileSourcemap from './tasks/svelte-compile-sourcemap.ts';
+import svelteFolding from './tasks/svelte-folding.ts';
+import svelteSymbols from './tasks/svelte-symbols.ts';
 import svelteFormat from './tasks/svelte-format.ts';
 import svelteLint from './tasks/svelte-lint.ts';
 import svelteParse from './tasks/svelte-parse.ts';
@@ -23,6 +25,8 @@ export const TASKS: Task[] = [
 	svelteCompile,
 	svelteCompileModule,
 	svelteCompileSourcemap,
+	svelteFolding,
+	svelteSymbols,
 	svelteFormat,
 	svelteLint,
 	svelteParse,
