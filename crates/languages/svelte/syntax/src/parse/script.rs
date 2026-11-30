@@ -85,6 +85,9 @@ impl Parser<'_, '_> {
         loop {
             self.skip_ws();
             match self.peek() {
+                // Upstream reads no name at the end of the input, but for the loose parser, and
+                // then requires the `>`.
+                None if self.loose() => return self.expected_token(">"),
                 None => return self.unexpected_eof(),
                 Some(b'>') => {
                     self.eat_token(TokenType::TagEnd, 1);

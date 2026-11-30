@@ -25,6 +25,14 @@ impl Parser<'_, '_> {
                 self.words(TokenType::AttributeText, start_offset);
             }
             match self.peek() {
+                // Upstream keeps no text that runs to the end of the input; the loose parser
+                // returns what it read before, without a closing quote to step over.
+                None if self.loose() && quote.is_none() => {
+                    if len > 0 {
+                        self.component.parts.pop();
+                    }
+                    return Ok(());
+                }
                 None => return self.unexpected_eof(),
                 Some(b'{') => self.attribute_expression()?,
                 Some(_) => return Ok(()),

@@ -29,6 +29,31 @@ fn the_loose_parser_reads_a_component_being_typed() {
 }
 
 #[test]
+fn the_loose_parser_reads_what_upstream_reads_of_an_unfinished_tag() {
+    let loose = |source: &str| parse(source, true).expect("parses loosely");
+    // A textarea keeps no text that runs to the end.
+    assert!(
+        loose("<textarea>a{b}c").contains(
+            r#""fragment":{"type":"Fragment","nodes":[{"type":"Text","start":10,"end":11,"#
+        )
+    );
+    // A snippet without its name or its parameters.
+    assert!(loose("{#snippet s}x{/snippet}").contains(r#""parameters":[]"#));
+    assert!(
+        loose("{#snippet }x{/snippet}")
+            .contains(r#""expression":{"type":"Identifier","name":"","start":10,"end":10,"loc""#)
+    );
+    // `let` as a name is a declaration upstream cannot read.
+    assert!(loose("{let}").contains(r#""type":"DeclarationTag""#));
+    // An await expression that took the `then`.
+    assert!(
+        loose("{#await a. then b}{/await}").contains(r#""value":{"type":"Identifier","name":"b""#)
+    );
+    // A value cut off by the end of the input.
+    assert!(loose("<div a={b}").contains(r#""type":"ExpressionTag","start":7,"end":10,"#));
+}
+
+#[test]
 fn a_script_attribute_value_without_its_closing_quote_drops_its_last_character() {
     // Upstream's `regex_attribute_value` reads `"ts` as the unquoted text and drops both ends.
     let json = syntax_tree("<script lang=\"ts>x</script>");
