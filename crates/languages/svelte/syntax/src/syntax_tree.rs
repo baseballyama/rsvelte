@@ -328,8 +328,8 @@ pub enum Part {
     },
 }
 
-/// An attribute of a `<script>` or `<style>` start tag: name and quoted value.
-pub type TagAttributes = (Span, Option<Span>);
+mod tag_attribute;
+pub use tag_attribute::{TagAttributes, tag_attribute_end};
 
 #[derive(Debug)]
 pub struct Script {

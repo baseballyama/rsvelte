@@ -27,3 +27,11 @@ fn the_loose_parser_reads_a_component_being_typed() {
     assert!(json.contains(r#""type":"RegularElement","start":0,"end":-1,"#));
     assert!(json.contains(r#""type":"RegularElement","start":9,"end":15,"#));
 }
+
+#[test]
+fn a_script_attribute_value_without_its_closing_quote_drops_its_last_character() {
+    // Upstream's `regex_attribute_value` reads `"ts` as the unquoted text and drops both ends.
+    let json = syntax_tree("<script lang=\"ts>x</script>");
+    assert!(json.contains(r#""value":[{"start":14,"end":15,"type":"Text","raw":"t","data":"t"}]"#));
+    parse("<script lang= \"ts\"></script>", false).expect("whitespace may follow the `=`");
+}
