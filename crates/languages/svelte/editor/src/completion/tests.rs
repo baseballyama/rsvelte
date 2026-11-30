@@ -83,11 +83,16 @@ fn matches_the_official_server_while_a_component_is_typed() {
             20,
             "250 0 ffdf520fe9584507",
         ),
+        ("<div>\n\t<\n</div>\n", 8, "132 0 1e4b5533b2e1dee9"),
+        ("<div>\n\t</\n", 9, "1 0 773b51e7a591a225"),
+        ("<div>\n\t<p>a</\n</div>\n", 13, "1 0 973ee401b0aa2f6b"),
+        ("<\n", 1, "132 0 260ea5d1d32b1a66"),
+        ("<div>\n</di\n", 10, "1 0 8128577948523b22"),
+        ("<ul>\n\t<li>\n\t<\n</ul>\n", 13, "132 0 3cd35af1516dcd71"),
     ];
     for (text, offset, expected) in cases {
         let component =
-            rsvelte_svelte_syntax::parse::parse_loose_reading_scripts_as_typescript(text)
-                .expect("parses loosely");
+            rsvelte_svelte_syntax::parse::parse_for_editor(text).expect("parses loosely");
         let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
         let items = completions(&Markup::new(&component, text), text, offset, true);
         assert_eq!(described(&lines, &items), expected, "{text:?}");

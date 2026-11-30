@@ -15,6 +15,8 @@ pub struct Markup {
     roots: Vec<Element>,
     /// Each `data-` attribute name, the first time it is written, in document order.
     data_attributes: Vec<Span>,
+    /// Where each end tag starts and its name, empty while it is typed, in document order.
+    end_tags: Vec<(u32, Span)>,
 }
 
 #[derive(Debug)]
@@ -49,6 +51,7 @@ impl Markup {
         let mut markup = Self {
             roots: elements(component, text, &roots),
             data_attributes: Vec::new(),
+            end_tags: end_tags(component, text),
         };
         let mut seen = std::collections::HashSet::new();
         let data_attributes = (markup.walk())
@@ -58,6 +61,13 @@ impl Markup {
             .collect();
         markup.data_attributes = data_attributes;
         markup
+    }
+
+    /// The end tag whose `</` starts before `offset` and whose name ends at or after it.
+    pub(crate) fn end_tag_at(&self, offset: u32) -> Option<(u32, Span)> {
+        let before = self.end_tags.partition_point(|(start, _)| *start < offset);
+        let &(start, name) = self.end_tags.get(before.checked_sub(1)?)?;
+        (offset <= name.end_offset).then_some((start, name))
     }
 
     pub(crate) fn data_attributes(&self) -> &[Span] {
@@ -116,6 +126,20 @@ impl Markup {
 fn elements(component: &Component, text: &str, items: &[Item<'_>]) -> Vec<Element> {
     (items.iter())
         .filter_map(|&item| element(component, text, item))
+        .collect()
+}
+
+fn end_tags(component: &Component, text: &str) -> Vec<(u32, Span)> {
+    let tokens = component.tokens.within(Span::new(0, text.len() as u32));
+    (tokens.iter().enumerate())
+        .filter(|(_, token)| token.kind == TokenType::EndTagOpen)
+        .map(|(index, open)| {
+            let after = open.span.end_offset;
+            let name = (tokens.get(index + 1))
+                .filter(|name| name.kind == TokenType::TagName && name.span.start_offset == after)
+                .map_or_else(|| Span::new(after, after), |name| name.span);
+            (open.span.start_offset, name)
+        })
         .collect()
 }
 

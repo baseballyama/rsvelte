@@ -22,6 +22,7 @@ javascript-globals = "2.0.0"
 serde_json = { version = "1.0.154", features = ["raw_value"] }
 serde-saphyr = "2.1.0"
 regress = "0.12.0"
+oxc_resolver = "11.24.3"
 toml = "1.1.5"
 rsvelte_lint_runner = { path = "crates/language_independent/lint_runner" }
 rsvelte_kernel = { path = "crates/language_independent/kernel" }
@@ -215,6 +216,8 @@ unescaped_backticks = "deny"
 # the one the rest of oxc uses.
 [patch.crates-io]
 oxc_allocator = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
+# Unreleased: an `include` inherited through `extends` is anchored where it is written.
+oxc_resolver = { git = "https://github.com/oxc-project/oxc-resolver", rev = "f5d7a5c119042553815ca161dee4cfe888eae0dd" }
 
 [profile.release]
 debug = "line-tables-only"

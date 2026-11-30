@@ -54,6 +54,10 @@ impl Parser<'_, '_> {
                     if closes {
                         return Ok(self.finish_children(children_start));
                     }
+                    if self.editor() {
+                        self.stray_end_tag();
+                        continue;
+                    }
                     return self.stray_closing_tag();
                 }
                 b'<' if rest.starts_with("<!--") => self.comment()?,
@@ -101,6 +105,16 @@ impl Parser<'_, '_> {
                 _ => self.text(),
             };
             self.pending_children.push(child);
+        }
+    }
+
+    /// An end tag that closes no open element, which an editor's parse reads past.
+    fn stray_end_tag(&mut self) {
+        self.eat_token(TokenType::EndTagOpen, 2);
+        self.tag_name();
+        self.skip_ws();
+        if self.peek() == Some(b'>') {
+            self.eat_token(TokenType::TagEnd, 1);
         }
     }
 

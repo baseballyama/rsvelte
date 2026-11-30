@@ -105,6 +105,7 @@ impl Svelte {
         let mut registry = Registry::new();
         rsvelte_svelte_lint::register_artifacts(&mut registry);
         rsvelte_svelte_lint::project::register_file_system(&mut registry);
+        crate::imports::register(&mut registry);
         Self { registry }
     }
 }

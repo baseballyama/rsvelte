@@ -31,6 +31,7 @@
 
 mod commands;
 mod configuration;
+mod imports;
 mod release;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -244,6 +245,7 @@ fn install(
     let mut registry = Registry::new();
     rsvelte_plugin_interface::install(&mut registry, installation.extensions, &mut settings)
         .map_err(|error| error.to_string())?;
+    imports::register(&mut registry);
     registry
         .validate_plugins()
         .map_err(|error| error.to_string())?;
