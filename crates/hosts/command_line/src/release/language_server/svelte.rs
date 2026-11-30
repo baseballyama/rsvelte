@@ -70,9 +70,7 @@ impl Svelte {
             .cloned()?;
         // The loose tree only where the compiler's fails, as while a tag is typed.
         let component = rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(&text)
-            .or_else(|_| {
-                rsvelte_svelte_syntax::parse::parse_loose_reading_scripts_as_typescript(&text)
-            })
+            .or_else(|_| rsvelte_svelte_syntax::parse::parse_for_editor(&text))
             .ok()?;
         Some(read(&component, &text))
     }
