@@ -1395,12 +1395,32 @@ $effect(() => {
 	B
 {/if}
 
+=== 9 errors/expected_token_radix_number_cut_short.svelte	svelte	runes	rejected
+{1 0b12}
+
 === 74 errors/inspect_trace_generator.svelte	svelte	runes	rejected
 <script>
 	function* items() {
 		$inspect.trace();
 		yield 1;
 	}
+</script>
+
+=== 62 errors/js_parse_error_arguments_in_static_block.svelte	svelte	runes	rejected
+<script>
+	class A {
+		static {
+			arguments;
+		}
+	}
+</script>
+
+=== 22 errors/js_parse_error_bad_unicode_escape.svelte	svelte	runes	rejected
+<script>\u00</script>
+
+=== 34 errors/js_parse_error_combining_mark_at_name_start.svelte	svelte	runes	rejected
+<script>
+	let ೳa = 1;
 </script>
 
 === 27 errors/js_parse_error_name_statement.svelte	svelte	runes	rejected
@@ -1426,6 +1446,9 @@ $effect(() => {
 	((a)) /* c */ 1
 </script>
 
+=== 33 errors/js_parse_error_radix_number_cut_short.svelte	svelte	runes	rejected
+<script>let a = 1 0b12;</script>
+
 === 31 errors/js_parse_error_return_outside_function.svelte	svelte	runes	rejected
 <script>
 	return 1 2
@@ -1437,6 +1460,14 @@ return 1 /* c */ 2
 === 46 errors/js_parse_error_return_outside_function_typescript.svelte	svelte	runes	rejected
 <script lang="ts">
 	if (a) return )
+</script>
+
+=== 75 errors/js_parse_error_unassignable_target_with_inner_error.svelte	svelte	runes	rejected
+<script>
+	(() => yield) = 1;
+	(class {
+		x = arguments;
+	}) = 1;
 </script>
 
 === 53 errors/props_invalid_identifier.svelte	svelte	runes	rejected
