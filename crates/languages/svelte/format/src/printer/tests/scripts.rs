@@ -298,3 +298,30 @@ fn whitespace_ecmascript_does_not_allow_keeps_a_script_babel_reads() {
         }
     }
 }
+
+#[test]
+fn a_script_s_lang_or_type_picks_the_plugin_s_parser() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: `lang`, or else
+    // `type`, without `text/`, is `typescript` or `ts` for the `typescript` parser, which formats
+    // the script; `babel-ts` throws on U+0085 between tokens and keeps it.
+    for (attributes, typescript) in [
+        ("lang=\"typescript\"", true),
+        ("type=\"text/typescript\"", true),
+        ("type=\"ts\"", true),
+        ("lang=\"text/ts\"", true),
+        ("lang=\"\" type=\"ts\"", true),
+        ("lang=\"tsx\"", false),
+        ("type=\"text/javascript\"", false),
+        ("lang=\"js\"", false),
+    ] {
+        let open = format!("<script {attributes}>");
+        let source_text =
+            format!("{open}\n\tlet a\u{85}= 1;\n\tlet   x =  1\n</script>\n<p>{{x}}</p>\n");
+        let expected = if typescript {
+            format!("{open}\n  let a = 1;\n  let x = 1;\n</script>\n\n<p>{{x}}</p>\n")
+        } else {
+            source_text.replace("</script>\n", "</script>\n\n")
+        };
+        assert_eq!(formatted(&source_text), expected, "{attributes}");
+    }
+}

@@ -224,16 +224,30 @@ fn javascript_options(options: &Options, core: CoreFormatOptions) -> JsFormatOpt
 /// The plugin's `langTsRegex` (`/\slang=["']?ts["']?/`) on a `<script>` tag: its value starts
 /// with `ts`.
 fn is_typescript(c: &Component, source_text: &str) -> bool {
-    c.scripts().any(|script| in_typescript(script, source_text))
+    c.scripts().any(|script| {
+        script.attributes.iter().any(|&(name, value)| {
+            name.text(source_text) == "lang"
+                && value.is_some_and(|v| v.text(source_text).starts_with("ts"))
+        })
+    })
 }
 
-/// Whether the plugin reads `script` with Prettier's TypeScript parser: its `lang` starts with
-/// `ts`. Any other script goes to `babel-ts`.
+/// The plugin's `isTypeScript`: whether it reads `script` with Prettier's TypeScript parser, as
+/// its `lang`, or else its `type`, without a leading `text/`, is `typescript` or `ts`. Any other
+/// script goes to `babel-ts`.
 fn in_typescript(script: &Script, source_text: &str) -> bool {
-    script.attributes.iter().any(|&(name, value)| {
-        name.text(source_text) == "lang"
-            && value.is_some_and(|v| v.text(source_text).starts_with("ts"))
-    })
+    let value = |attribute: &str| {
+        (script.attributes.iter())
+            .find(|(name, _)| name.text(source_text) == attribute)
+            .and_then(|(_, value)| value.as_ref())
+            .map(|value| value.text(source_text))
+            .filter(|value| !value.is_empty())
+    };
+    let lang = value("lang").or_else(|| value("type")).unwrap_or_default();
+    matches!(
+        lang.strip_prefix("text/").unwrap_or(lang),
+        "typescript" | "ts"
+    )
 }
 
 /// The plugin's `hasPragma`: `/^\s*<!--\s*@(format|prettier)\W/`.
