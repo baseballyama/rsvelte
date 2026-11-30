@@ -236,6 +236,49 @@ fn lint_checks_the_svelte_configuration_once() {
     assert_eq!(output.matches("takes no options").count(), 1, "{output}");
 }
 
+/// The Svelte linter reads the type a module the component imports declares.
+#[test]
+fn lint_reads_the_types_an_imported_module_declares() {
+    let component = |name: &str| {
+        format!(
+            "<script lang=\"ts\">\n\timport {{ {name} }} from '$lib/paths';\n</script>\n\n\
+             <a href={{{name}()}}>x</a>\n"
+        )
+    };
+    let project = Project::new(&[
+        (
+            ".oxlintrc.json",
+            r#"{ "rules": { "svelte/no-navigation-without-resolve": "error" } }"#,
+        ),
+        (
+            "package.json",
+            r#"{"devDependencies":{"@sveltejs/kit":"^2.0.0"}}"#,
+        ),
+        (
+            "tsconfig.json",
+            concat!(
+                r#"{"compilerOptions":{"paths":{"$lib/*":["./src/lib/*"]}},"#,
+                r#""include":["src/**/*.ts","src/**/*.svelte"]}"#,
+            ),
+        ),
+        (
+            "src/lib/paths.ts",
+            concat!(
+                "import type { ResolvedPathname } from '$app/types';\n",
+                "export declare function home(): ResolvedPathname;\n",
+                "export declare function plain(): string;\n",
+            ),
+        ),
+        ("src/routes/A.svelte", &component("home")),
+        ("src/routes/B.svelte", &component("plain")),
+    ]);
+    let lint = project.rsvelte(&["lint", "-f", "unix", "src"]);
+    let report = text(&lint.stdout);
+    assert_eq!(lint.status.code(), Some(1), "{report}");
+    assert!(!report.contains("A.svelte"), "{report}");
+    assert!(report.contains("B.svelte:5:4:"), "{report}");
+}
+
 #[test]
 fn version_names_the_oracles_of_the_corpus_and_the_type_checker() {
     #[derive(serde::Deserialize)]
