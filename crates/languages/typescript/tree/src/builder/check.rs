@@ -6,7 +6,9 @@ use oxc_span::SourceType;
 
 use super::number::{Reading, at_shorter_number};
 use super::{Part, TreeBuilder};
-use crate::acorn_grammar::{Unsupported, lexed, read, read_before_stopping, rejection};
+use crate::acorn_grammar::{
+    Unsupported, lexed, non_ecmascript_whitespace, read, read_before_stopping, rejection,
+};
 use crate::syntax_error::{
     Locator, SyntaxError, acorn_stop, reported, syntax_error, typescript_eslint_at,
 };
@@ -22,6 +24,11 @@ impl<'a> TreeBuilder<'a> {
         (part, source_type): (Part<'_, 'a>, SourceType),
     ) -> Result<(), SyntaxError> {
         let visit = |locator: &mut Locator| part.walk(locator);
+        (self.non_ecmascript_whitespace).extend(
+            irregular.iter().filter_map(|&span| {
+                non_ecmascript_whitespace(text, span).map(|_| span.start + shift)
+            }),
+        );
         let as_acorn = self.as_acorn.is_some();
         let first =
             (diagnostics.iter()).position(|error| reported(error, self.unchecked, as_acorn, visit));

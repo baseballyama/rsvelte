@@ -65,6 +65,8 @@ struct Rare {
     /// How many pairs of parentheses wrapped each node that had any where upstream's parser keeps
     /// them, sorted by span.
     parentheses: Vec<(oxc_span::Span, u8)>,
+    /// Where the parts hold whitespace between tokens that ECMAScript does not allow, in order.
+    non_ecmascript_whitespace: Vec<u32>,
 }
 
 struct Trees<'a> {
@@ -209,6 +211,14 @@ impl Tree {
         (self.0.borrow_dependent().rare.as_ref())
             .and_then(|rare| rare.acorn_rejection)
             .map(acorn_grammar::rejection)
+    }
+
+    /// Where the parts hold whitespace between tokens that oxc reads, as tsc does, and ECMAScript
+    /// does not allow: U+0085 and U+200B, which Babel throws on.
+    #[must_use]
+    pub fn non_ecmascript_whitespace(&self) -> &[u32] {
+        (self.0.borrow_dependent().rare.as_ref())
+            .map_or(&[], |rare| rare.non_ecmascript_whitespace.as_slice())
     }
 
     /// The syntax errors oxc reported in the parts that the host the builder read for lets pass,

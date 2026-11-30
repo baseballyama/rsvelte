@@ -46,16 +46,23 @@ pub(super) fn unparsed_scripts(
     Ok(unparsed_scripts)
 }
 
-/// The bodies of the scripts whose TypeScript errors the plugin's parser for them throws on.
+/// The bodies of the scripts whose TypeScript errors or whitespace the plugin's parser for them
+/// throws on.
 fn thrown_scripts(c: &Component, source_text: &str) -> R<Vec<Span>> {
     let mut thrown = Vec::new();
     for script in c.scripts() {
         let body = script.content;
+        let reader = reader(script, source_text);
+        let whitespace = (c.javascript.non_ecmascript_whitespace().iter())
+            .any(|&at| body.start_offset <= at && at < body.end_offset);
+        if whitespace && reader.throws_on_non_ecmascript_whitespace() {
+            thrown.push(body);
+            continue;
+        }
         let errors: Vec<&SyntaxError> = script_errors(c, body).collect();
         let Some(first) = errors.first() else {
             continue;
         };
-        let reader = reader(script, source_text);
         // oxc recovered no program from an error that stopped it, and neither parser reads on.
         let recovered = !c.javascript.get_program(script.program).span.is_empty();
         let tokens: Vec<Recorded> = (c.tokens.iter())
