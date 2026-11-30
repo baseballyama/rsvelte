@@ -974,8 +974,8 @@
 12:47 12:78 svelte/max-attributes-per-line "'untyped' should be on a new line."
 13:47 13:78 svelte/max-attributes-per-line "'untyped' should be on a new line."
 
-=== 260 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	lint.txt
-2:3 3:1 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
+=== 198 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	lint.txt
+4:9 4:9 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 6:6 6:8 no-useless-assignment "The value assigned to 'x2' is not used in subsequent statements."
 
 === 105 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	lint.txt
@@ -1413,12 +1413,12 @@
 === 80 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	lint.txt
 1:19 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
 
-=== 467 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	lint.txt
+=== 392 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:14 2:15 no-unused-vars "'a' is defined but never used."
+2:17 2:17 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:9 svelte/indent "Expected indentation of 4 spaces but found 8 spaces."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-7:9 7:25 svelte/valid-compile "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated(script_context_deprecated)"
 
 === 474 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	lint.txt
 1:9 1:25 svelte/valid-compile "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated(script_context_deprecated)"
@@ -1522,7 +1522,7 @@
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:14 6:18 no-unused-vars "'test' is defined but never used."
 7:1 7:9 svelte/indent "Expected indentation of 4 spaces but found 8 spaces."
-7:9 7:8 svelte/valid-compile "Cannot use keyword 'await' outside an async function\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+7:9 7:9 svelte/valid-compile "Cannot use keyword 'await' outside an async function\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 8:1 8:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
 === 973 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	lint.txt
@@ -2522,7 +2522,7 @@
 1:1 7:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-3:33 3:25 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+3:33 3:33 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 9:17 9:19 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -4539,11 +4539,11 @@
 20:1 20:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 21:1 21:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 679 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	lint.txt
+=== 618 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:17 2:17 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/no-trailing-spaces "Trailing spaces not allowed."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-4:5 4:56 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
 5:1 5:5 svelte/no-trailing-spaces "Trailing spaces not allowed."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 7:1 7:9 svelte/indent "Expected indentation of 4 spaces but found 8 spaces."
@@ -5814,12 +5814,13 @@
 20:1 20:55 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
 20:9 20:45 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 1353 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	lint.txt
+=== 1020 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:11 4:22 no-unused-vars "'notDispatch' is assigned a value but never used."
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+10:16 10:16 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 10:17 10:18 svelte/no-trailing-spaces "Trailing spaces not allowed."
 21:1 21:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 23:1 23:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
@@ -5827,103 +5828,79 @@
 24:1 24:9 svelte/indent "Expected indentation of 4 spaces but found 8 spaces."
 25:1 25:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 28:1 28:46 svelte/button-has-type "Missing an explicit type attribute for button."
-28:1 28:55 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
-28:9 28:45 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 1297 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	lint.txt
+=== 962 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:11 4:22 no-unused-vars "'notDispatch' is assigned a value but never used."
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 5:11 5:20 no-unused-vars "'dispatch1' is assigned a value but never used."
+9:16 9:16 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 10:1 10:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 11:1 11:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 11:11 11:20 no-unused-vars "'dispatch2' is assigned a value but never used."
 12:1 12:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 14:1 14:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 17:1 17:18 svelte/button-has-type "Missing an explicit type attribute for button."
-17:1 17:27 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
-17:9 17:17 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 1297 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	lint.txt
+=== 962 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:11 4:22 no-unused-vars "'notDispatch' is assigned a value but never used."
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 5:11 5:20 no-unused-vars "'dispatch1' is assigned a value but never used."
+9:16 9:16 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 10:1 10:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 11:1 11:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 11:11 11:20 no-unused-vars "'dispatch2' is assigned a value but never used."
 12:1 12:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 14:1 14:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 17:1 17:18 svelte/button-has-type "Missing an explicit type attribute for button."
-17:1 17:27 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
-17:9 17:17 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 549 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	lint.txt
+=== 489 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-2:5 6:1 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
+2:22 2:22 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:7 svelte/indent "Expected indentation of 4 spaces but found 6 spaces."
 3:11 3:12 svelte/prefer-const "'c' is never reassigned. Use 'const' instead."
 4:1 4:7 svelte/indent "Expected indentation of 4 spaces but found 6 spaces."
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 549 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	lint.txt
+=== 488 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-2:5 2:28 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+4:20 4:20 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 154 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	lint.txt
+=== 257 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:22 2:22 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 709 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	lint.txt
+=== 648 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-5:5 5:26 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
+5:17 5:17 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 9:1 9:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 10:1 10:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 12:1 12:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 13:1 13:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 395 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	lint.txt
+=== 351 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:5 2:5 svelte/valid-compile "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-3:5 3:21 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 255 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	lint.txt
-1:9 1:25 svelte/valid-compile "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated(script_context_deprecated)"
+=== 180 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:12 2:12 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 2701 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	lint.txt
+=== 1041 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	lint.txt
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-3:9 3:14 svelte/valid-compile "Component has unused export property 'name1'. If it is for external reference only, please consider using `export const name1`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-4:9 4:14 svelte/valid-compile "Component has unused export property 'name2'. If it is for external reference only, please consider using `export const name2`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-5:9 5:14 svelte/valid-compile "Component has unused export property 'name3'. If it is for external reference only, please consider using `export const name3`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-5:29 5:34 svelte/valid-compile "Component has unused export property 'name4'. If it is for external reference only, please consider using `export const name4`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-7:1 7:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-7:9 7:16 svelte/valid-compile "Component has unused export property 'rename1'. If it is for external reference only, please consider using `export const rename1`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-8:1 8:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-8:9 8:16 svelte/valid-compile "Component has unused export property 'rename2'. If it is for external reference only, please consider using `export const rename2`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-10:1 10:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-10:11 10:14 svelte/valid-compile "Component has unused export property 'Foo'. If it is for external reference only, please consider using `export const Foo`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-11:1 11:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-12:1 12:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-14:1 14:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-14:11 14:20 svelte/valid-compile "Component has unused export property 'RenameFoo'. If it is for external reference only, please consider using `export const RenameFoo`\nhttps://svelte.dev/e/export_let_unused(export_let_unused)"
-15:1 15:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-16:1 16:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-18:1 18:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-
-=== 938 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	lint.txt
-3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+3:14 3:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 7:1 7:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
@@ -5936,8 +5913,24 @@
 16:1 16:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 18:1 18:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 936 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	lint.txt
+=== 1041 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	lint.txt
+3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+3:14 3:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+5:1 5:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+7:1 7:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+8:1 8:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+10:1 10:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+11:1 11:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+12:1 12:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+14:1 14:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+15:1 15:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+16:1 16:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+18:1 18:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+
+=== 1039 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
@@ -5950,12 +5943,12 @@
 15:1 15:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 17:1 17:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 317 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	lint.txt
+=== 257 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-2:5 3:1 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
+2:23 2:23 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 
-=== 1087 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	lint.txt
+=== 1190 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:11 2:12 no-unused-vars "'a' is assigned a value but never used."
 2:14 2:15 no-unused-vars "'b' is assigned a value but never used."
@@ -5966,6 +5959,7 @@
 2:57 2:58 no-unused-vars "'g' is assigned a value but never used."
 2:61 2:64 no-undef "'foo' is not defined."
 2:66 2:67 no-unused-vars "'h' is assigned a value but never used."
+2:75 2:75 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:78 2:81 no-undef "'Bar' is not defined."
 2:83 2:84 no-unused-vars "'i' is assigned a value but never used."
 2:102 2:105 no-undef "'Baz' is not defined."
@@ -6127,8 +6121,9 @@
 12:1 12:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 12:6 12:9 no-unused-vars "'Abc' is assigned a value but never used."
 
-=== 546 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	lint.txt
+=== 1097 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:5 3:6 svelte/valid-compile "TypeScript language features like enums are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 7:1 7:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -6237,8 +6232,9 @@
 4:1 4:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 4:9 4:10 no-unused-vars "'y' is assigned a value but never used."
 
-=== 294 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	lint.txt
+=== 397 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
+2:26 2:26 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 3:1 3:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 3:11 3:15 no-unused-vars "'form' is assigned a value but never used."
 3:17 3:21 no-unused-vars "'data' is assigned a value but never used."
@@ -6249,9 +6245,9 @@
 3:11 3:15 no-unused-vars "'form' is assigned a value but never used."
 3:17 3:21 no-unused-vars "'data' is assigned a value but never used."
 
-=== 240 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	lint.txt
+=== 180 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
-2:5 3:1 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
+2:20 2:20 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
 === 391 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."

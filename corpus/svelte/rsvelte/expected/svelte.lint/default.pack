@@ -24460,9 +24460,6 @@ Rule: "svelte/valid-compile"
 === 82 pattern/issues/3220-assign-rvalue-member.svelte	lint.txt
 5:1 - - "Parsing error: Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error"
 
-=== 82 pattern/issues/3220-assign-rvalue-target.svelte	lint.txt
-1:1 - - "Parsing error: Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error"
-
 === 217 pattern/issues/3228-derived-by-literal.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:11 2:31 svelte/prefer-derived-over-derived-by "Unnecessary use of `$derived.by()`. Use `$derived()` directly for simple expressions."

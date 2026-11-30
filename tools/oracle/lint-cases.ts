@@ -12,6 +12,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Linter as LinterType } from 'eslint';
+import { ORACLE_DIR } from './paths.ts';
+import { LINT_CWD, lintCwdProblem } from './tasks/eslint.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../../crates/languages/svelte/lint/tests/cases');
 const DEVIATIONS = path.resolve(ROOT, '../cases_deviations.json');
@@ -86,11 +88,11 @@ function rules(directory: string): string[] {
 		.flatMap((entry) => rules(path.join(directory, entry.name)));
 }
 
-// Whether a `package.json` sits between `input` and the rule's directory.
-function inProject(input: string, rule: string): boolean {
+// The directory between `input` and the rule's directory that holds a `package.json`, if one does.
+function projectOf(input: string, rule: string): string | undefined {
 	for (let directory = path.dirname(input); directory !== rule; directory = path.dirname(directory))
-		if (fs.existsSync(path.join(directory, 'package.json'))) return true;
-	return false;
+		if (fs.existsSync(path.join(directory, 'package.json'))) return directory;
+	return undefined;
 }
 
 // A type-aware rule reads a TypeScript project.
@@ -115,13 +117,25 @@ function reports(messages: LinterType.LintMessage[], text: string) {
 
 export async function main(args: string[]): Promise<void> {
 	const { values } = parseArgs({ args, options: { update: { type: 'boolean', default: false } } });
+	// The parsers load their dependencies from the process's cwd.
+	process.chdir(ORACLE_DIR);
 	const require = createRequire(path.join(import.meta.dirname, 'package.json'));
 	const { Linter } = require('eslint') as typeof import('eslint');
 	const plugin = require('eslint-plugin-svelte').default;
 	const typescriptParser = require('@typescript-eslint/parser');
 	const globals = require('globals');
 	const yaml = require('yaml');
-	const linter = new Linter();
+	// A case with a project of its own is linted from that project, as ESLint runs in it.
+	const linters = new Map<string, LinterType>();
+	const linterIn = (cwd: string) => {
+		let linter = linters.get(cwd);
+		if (!linter) {
+			const problem = lintCwdProblem([cwd]);
+			if (problem) throw new Error(`lint-cases: ${problem}`);
+			linters.set(cwd, (linter = new Linter({ cwd })));
+		}
+		return linter;
+	};
 	const deviations = new Map<string, string>(
 		Object.entries(JSON.parse(fs.readFileSync(DEVIATIONS, 'utf8'))),
 	);
@@ -177,8 +191,11 @@ export async function main(args: string[]): Promise<void> {
 						{ filename: projectInput },
 					);
 				} else {
-					// upstream's writeFixtures, without a TypeScript project.
-					messages = linter.verify(
+					// upstream's writeFixtures, without a TypeScript project. A case with a project of its own
+					// is read where it is, as the crate's test reads it; another takes the path that
+					// upstream's runner gives its fixtures, in the linter's cwd as `lintUnit` explains.
+					const own = projectOf(input, path.join(ROOT, rule));
+					messages = linterIn(own ?? LINT_CWD).verify(
 						text,
 						{
 							files: ['**'],
@@ -194,11 +211,7 @@ export async function main(args: string[]): Promise<void> {
 										...(/\.[cm]?ts$/u.test(input) ? { parser: typescriptParser } : {}),
 									},
 						},
-						// A case with a project of its own is read where it is, as the crate's test reads
-						// it; another takes the path that upstream's runner gives its fixtures.
-						inProject(input, path.join(ROOT, rule))
-							? input
-							: path.join('tests/fixtures/rules', path.relative(ROOT, input)),
+						own ? input : path.join(LINT_CWD, 'tests/fixtures/rules', path.relative(ROOT, input)),
 					);
 				}
 				const fatal = messages.find((m) => m.fatal);
