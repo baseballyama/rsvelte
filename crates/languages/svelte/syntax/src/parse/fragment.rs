@@ -208,8 +208,8 @@ impl Parser<'_, '_> {
         let after_opener = &self.source_text.as_bytes()[data_start..];
         let Some(len) = memchr::memmem::find(after_opener, b"-->") else {
             // Upstream reads to the end before it requires the `-->`, and cannot start to read
-            // at the end.
-            if data_start == self.source_text.len() {
+            // at the end, but for the loose parser.
+            if data_start == self.source_text.len() && !self.loose() {
                 return self.unexpected_eof();
             }
             self.position = self.source_text.len();

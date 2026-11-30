@@ -135,8 +135,8 @@ impl<'a> Parser<'a, '_> {
                     self.close_here(),
                 )
             } else if name_text == "textarea" {
-                let children = self.textarea_children()?;
-                (children, ElementEnd::EndTag, None, self.close_here())
+                let (children, end) = self.textarea_children()?;
+                (children, end, None, self.close_here())
             } else if matches!(name_text, "script" | "style") {
                 let children = self.raw_children(name_text)?;
                 (children, ElementEnd::EndTag, None, self.close_here())
@@ -362,11 +362,14 @@ impl<'a> Parser<'a, '_> {
         }
     }
 
-    fn textarea_children(&mut self) -> ParseResult<Range> {
+    fn textarea_children(&mut self) -> ParseResult<(Range, ElementEnd)> {
         let children_start = self.pending_children.len();
         loop {
             let rest = self.rest();
             if rest.is_empty() {
+                if self.loose() {
+                    return Ok((self.finish_children(children_start), ElementEnd::LeftOpen));
+                }
                 return self.unexpected_eof();
             }
             if textarea_end(rest).is_some() {
@@ -390,6 +393,10 @@ impl<'a> Parser<'a, '_> {
                 }
                 self.position += end;
                 self.words(TokenType::Text, start_offset);
+                // Upstream keeps no text that runs to the end of the input.
+                if self.rest().is_empty() {
+                    continue;
+                }
                 self.push_node(TemplateNode::Text {
                     span: Span::new(start_offset as u32, self.position as u32),
                 })
@@ -406,7 +413,7 @@ impl<'a> Parser<'a, '_> {
         self.position = end - 1;
         self.words(TokenType::Text, ignored);
         self.eat_token(TokenType::TagEnd, 1);
-        Ok(children)
+        Ok((children, ElementEnd::EndTag))
     }
 
     fn raw_children(&mut self, name: &str) -> ParseResult<Range> {
