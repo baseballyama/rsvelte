@@ -111,8 +111,8 @@ pub fn format(source_text: &str, options: &Options) -> Result<String, Diagnostic
     })
 }
 
-/// The errors a module rejects in the scripts, which the plugin's parser of a script may throw on;
-/// or the error Svelte's parser raises outside them, which the plugin throws.
+/// The errors a module rejects, which the plugin's parser of a script may throw on; or the error
+/// Svelte's parser raises outside the scripts, which the plugin throws.
 fn rejected(
     resolution: &rsvelte_svelte_semantic::resolve::Resolution,
 ) -> Result<&[rsvelte_typescript_tree::SyntaxError], Diagnostic> {

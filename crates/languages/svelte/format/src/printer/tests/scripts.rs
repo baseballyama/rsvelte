@@ -336,15 +336,19 @@ fn a_javascript_error_svelte_s_parser_raises_in_the_template_fails_the_format() 
         ("010", "Invalid number"),
         ("\"\\01\"", "Octal literal in strict mode"),
     ] {
-        let source_text = format!("<script>\n\tlet   x =  1\n</script>\n<p>{{{expression}}}</p>\n");
-        let error = crate::task::format(&source_text, &Options::default()).expect_err(&source_text);
-        assert_eq!(
-            (
-                &*error.code,
-                error.message.lines().next().unwrap_or_default()
-            ),
-            ("js_parse_error", message),
-            "{source_text:?}"
-        );
+        // acorn also rejecting the script first, which the plugin takes out, changes nothing.
+        for script in ["let   x =  1", "let a\u{85}= 1;"] {
+            let source_text = format!("<script>\n\t{script}\n</script>\n<p>{{{expression}}}</p>\n");
+            let error =
+                crate::task::format(&source_text, &Options::default()).expect_err(&source_text);
+            assert_eq!(
+                (
+                    &*error.code,
+                    error.message.lines().next().unwrap_or_default()
+                ),
+                ("js_parse_error", message),
+                "{source_text:?}"
+            );
+        }
     }
 }

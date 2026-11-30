@@ -125,14 +125,14 @@ fn first_of<'s>(
         let redeclared = (semantic.acorn_redeclaration()).map(|error| (error, Some(semantic)));
         checked.chain(redeclared)
     });
-    (tree
-        .acorn_rejection()
+    // The first rejection outside the programs is kept apart, as one in a program can hide it.
+    (tree.acorn_rejection().into_iter())
+        .chain(tree.acorn_rejection_outside_programs())
         .map(|error| (error, None))
-        .into_iter())
-    .chain(analyzed)
-    .filter(|(error, redeclared_by)| keep(error, *redeclared_by))
-    .min_by_key(|(error, _)| error.reported_at())
-    .map(|(error, _)| error)
+        .chain(analyzed)
+        .filter(|(error, redeclared_by)| keep(error, *redeclared_by))
+        .min_by_key(|(error, _)| error.reported_at())
+        .map(|(error, _)| error)
 }
 
 /// Whether `at` is in a parameter list the template declares, a snippet's: acorn rejects two
