@@ -238,6 +238,13 @@ fn arguments_in_class(program: &Program<'_>, at: u32) -> bool {
 }
 
 impl Reader {
+    /// Whether it throws on whitespace between tokens that ECMAScript does not allow, as Babel
+    /// does; typescript-estree reads it as tsc does.
+    #[must_use]
+    pub const fn throws_on_non_ecmascript_whitespace(self) -> bool {
+        matches!(self, Self::BabelTypescript)
+    }
+
     /// Whether it throws on `error`, which oxc reports in `program` without tsc's code; `None`
     /// where that is not known. Babel throws on an async function as a statement's body and on
     /// `arguments` in a class; typescript-estree throws on neither.

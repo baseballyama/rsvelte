@@ -264,3 +264,64 @@ fn every_error_in_a_script_decides_whether_the_plugin_keeps_it() {
         );
     }
 }
+
+#[test]
+fn whitespace_ecmascript_does_not_allow_keeps_a_script_babel_reads() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: `babel-ts` throws on
+    // U+0085 and U+200B between tokens, and the `typescript` parser reads them as whitespace.
+    for space in ['\u{85}', '\u{200B}'] {
+        for code in [format!("let a{space}= 1;"), format!("{space}let a = 1;")] {
+            for open in ["<script>", "<script module>"] {
+                let script = format!("{open}\n\t{code}\n\tlet   x =  1\n</script>\n");
+                assert_eq!(
+                    formatted(&format!("{script}<p>{{x}}</p>\n")),
+                    format!("{script}\n<p>{{x}}</p>\n"),
+                    "{script:?}"
+                );
+            }
+        }
+        assert_eq!(
+            formatted(&format!(
+                "<script lang=\"ts\">\n\tlet a{space}= 1;\n\tlet   x =  1\n</script>\n{}",
+                "<p>{x}</p>\n"
+            )),
+            "<script lang=\"ts\">\n  let a = 1;\n  let x = 1;\n</script>\n\n<p>{x}</p>\n"
+        );
+        for code in [format!("let a = \"x{space}y\";"), format!("// x{space}y")] {
+            let source_text =
+                format!("<script>\n\t{code}\n\tlet   x =  1\n</script>\n<p>{{x}}</p>\n");
+            assert_eq!(
+                formatted(&source_text),
+                format!("<script>\n  {code}\n  let x = 1;\n</script>\n\n<p>{{x}}</p>\n"),
+                "{source_text:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn a_script_s_lang_or_type_picks_the_plugin_s_parser() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: `lang`, or else
+    // `type`, without `text/`, is `typescript` or `ts` for the `typescript` parser, which formats
+    // the script; `babel-ts` throws on U+0085 between tokens and keeps it.
+    for (attributes, typescript) in [
+        ("lang=\"typescript\"", true),
+        ("type=\"text/typescript\"", true),
+        ("type=\"ts\"", true),
+        ("lang=\"text/ts\"", true),
+        ("lang=\"\" type=\"ts\"", true),
+        ("lang=\"tsx\"", false),
+        ("type=\"text/javascript\"", false),
+        ("lang=\"js\"", false),
+    ] {
+        let open = format!("<script {attributes}>");
+        let source_text =
+            format!("{open}\n\tlet a\u{85}= 1;\n\tlet   x =  1\n</script>\n<p>{{x}}</p>\n");
+        let expected = if typescript {
+            format!("{open}\n  let a = 1;\n  let x = 1;\n</script>\n\n<p>{{x}}</p>\n")
+        } else {
+            source_text.replace("</script>\n", "</script>\n\n")
+        };
+        assert_eq!(formatted(&source_text), expected, "{attributes}");
+    }
+}

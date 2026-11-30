@@ -352,13 +352,19 @@ impl Unsupported<'_> {
 /// ECMAScript does not allow; `shift` moves them into the document.
 fn whitespace(text: &str, irregular: &[oxc_span::Span], shift: u32) -> Option<Stop> {
     irregular.iter().find_map(|span| {
-        let rejection = match text.get(span.start as usize..)?.chars().next()? {
-            '\u{85}' => Rejection::NextLine,
-            '\u{200B}' => Rejection::ZeroWidthSpace,
-            _ => return None,
-        };
+        let rejection = non_ecmascript_whitespace(text, *span)?;
         Some(Stop::at(span.start + shift, rejection))
     })
+}
+
+/// Why ECMAScript does not allow the whitespace at `span`, one oxc lists in `text`, as tsc reads
+/// it: U+0085 and U+200B, which Babel and acorn reject.
+pub(crate) fn non_ecmascript_whitespace(text: &str, span: oxc_span::Span) -> Option<Rejection> {
+    match text.get(span.start as usize..)?.chars().next()? {
+        '\u{85}' => Some(Rejection::NextLine),
+        '\u{200B}' => Some(Rejection::ZeroWidthSpace),
+        _ => None,
+    }
 }
 
 /// Whether acorn's lexer can reject `token` where oxc read it: a number, a string with an escape,

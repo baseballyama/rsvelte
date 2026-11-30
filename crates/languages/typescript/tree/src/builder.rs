@@ -58,6 +58,7 @@ pub struct TreeBuilder<'a> {
     as_acorn: Option<TypeScriptReader>,
     acorn_rejection: Option<Stop>,
     parentheses: Vec<(oxc_span::Span, u8)>,
+    non_ecmascript_whitespace: Vec<u32>,
 }
 
 /// The tree of a part the builder just read.
@@ -109,6 +110,7 @@ impl<'a> TreeBuilder<'a> {
             as_acorn: None,
             acorn_rejection: None,
             parentheses: Vec::new(),
+            non_ecmascript_whitespace: Vec::new(),
         }
     }
 
@@ -140,12 +142,18 @@ impl<'a> TreeBuilder<'a> {
             declarations: self.declarations,
             type_parameters: self.type_parameters,
             comments: self.comments,
-            rare: (self.acorn_rejection.is_some() || !self.parentheses.is_empty()).then(|| {
+            rare: (self.acorn_rejection.is_some()
+                || !self.parentheses.is_empty()
+                || !self.non_ecmascript_whitespace.is_empty())
+            .then(|| {
                 let mut parentheses = self.parentheses;
                 parentheses.sort_unstable_by_key(|&(span, _)| (span.start, span.end));
+                let mut non_ecmascript_whitespace = self.non_ecmascript_whitespace;
+                non_ecmascript_whitespace.sort_unstable();
                 Box::new(crate::Rare {
                     acorn_rejection: self.acorn_rejection,
                     parentheses,
+                    non_ecmascript_whitespace,
                 })
             }),
             unchecked: self.unchecked,
