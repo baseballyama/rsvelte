@@ -1,0 +1,181 @@
+# rsvelte pack 1
+=== 2 src/lib/AttributionControl.svelte	folding.json
+[]
+=== 2 src/lib/BackgroundLayer.svelte	folding.json
+[]
+=== 2 src/lib/CircleLayer.svelte	folding.json
+[]
+=== 2 src/lib/Control.svelte	folding.json
+[]
+=== 31 src/lib/ControlButton.svelte	folding.json
+[{"startLine":33,"endLine":37}]
+=== 2 src/lib/ControlGroup.svelte	folding.json
+[]
+=== 2 src/lib/DeckGlLayer.svelte	folding.json
+[]
+=== 2 src/lib/DefaultMarker.svelte	folding.json
+[]
+=== 2 src/lib/FillExtrusionLayer.svelte	folding.json
+[]
+=== 2 src/lib/FillLayer.svelte	folding.json
+[]
+=== 2 src/lib/FullscreenControl.svelte	folding.json
+[]
+=== 2 src/lib/GeoJSON.svelte	folding.json
+[]
+=== 2 src/lib/GeolocateControl.svelte	folding.json
+[]
+=== 2 src/lib/HeatmapLayer.svelte	folding.json
+[]
+=== 2 src/lib/HillshadeLayer.svelte	folding.json
+[]
+=== 2 src/lib/ImageSource.svelte	folding.json
+[]
+=== 2 src/lib/JoinedData.svelte	folding.json
+[]
+=== 2 src/lib/Layer.svelte	folding.json
+[]
+=== 2 src/lib/LineLayer.svelte	folding.json
+[]
+=== 2 src/lib/MapEvents.svelte	folding.json
+[]
+=== 33 src/lib/MapLibre.svelte	folding.json
+[{"startLine":554,"endLine":559}]
+=== 2 src/lib/Marker.svelte	folding.json
+[]
+=== 2 src/lib/MarkerLayer.svelte	folding.json
+[]
+=== 2 src/lib/NavigationControl.svelte	folding.json
+[]
+=== 33 src/lib/Popup.svelte	folding.json
+[{"startLine":432,"endLine":433}]
+=== 2 src/lib/RasterDEMTileSource.svelte	folding.json
+[]
+=== 2 src/lib/RasterLayer.svelte	folding.json
+[]
+=== 2 src/lib/RasterTileSource.svelte	folding.json
+[]
+=== 2 src/lib/ScaleControl.svelte	folding.json
+[]
+=== 2 src/lib/SymbolLayer.svelte	folding.json
+[]
+=== 2 src/lib/Terrain.svelte	folding.json
+[]
+=== 2 src/lib/TerrainControl.svelte	folding.json
+[]
+=== 2 src/lib/TopoJSON.svelte	folding.json
+[]
+=== 2 src/lib/VectorTileSource.svelte	folding.json
+[]
+=== 2 src/lib/ZoomRange.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 2 src/routes/+page.svelte	folding.json
+[]
+=== 2 src/routes/LogoAndMenu.svelte	folding.json
+[]
+=== 2 src/routes/NavBar.svelte	folding.json
+[]
+=== 2 src/routes/examples/+layout.svelte	folding.json
+[]
+=== 2 src/routes/examples/3d_buildings/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/3d_terrain/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/ClusterPopup.svelte	folding.json
+[]
+=== 2 src/routes/examples/background/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/basic/+page.svelte	folding.json
+[]
+=== 65 src/routes/examples/changing_basemap_style/+page.svelte	folding.json
+[{"startLine":127,"endLine":131},{"startLine":134,"endLine":136}]
+=== 2 src/routes/examples/clusters/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/controls/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/cooperative_gestures/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/custom_marker/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/custom_marker_clusters/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/data_join/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/deckgl-arcs/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/draggable_custom_marker/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/draw/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/geojson_extrusion/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/geojson_line_layer/+page.svelte	folding.json
+[]
+=== 31 src/routes/examples/geojson_polygon/+page.svelte	folding.json
+[{"startLine":89,"endLine":90}]
+=== 2 src/routes/examples/globe/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/heatmap/+page.svelte	folding.json
+[]
+=== 31 src/routes/examples/image_source/+page.svelte	folding.json
+[{"startLine":58,"endLine":63}]
+=== 2 src/routes/examples/image_symbols/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/marker/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/marker_layer/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/marker_on_click/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/overlapping_layer_events/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/pmtile_source/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/popup_remote/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/raster_source/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/vector_source/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/zoom_transition/+page.svelte	folding.json
+[]
+=== 2 src/routes/tests/change_center_zoom/+page.svelte	folding.json
+[]
+=== 2 src/routes/tests/map-style-update/+page.svelte	folding.json
+[]
+=== 2 src/routes/tests/marker-class-update/+page.svelte	folding.json
+[]
+=== 2 src/routes/tests/marker-z-index/+page.svelte	folding.json
+[]
+=== 2 src/routes/tests/replace_source/+page.svelte	folding.json
+[]
+=== 2 src/routes/tests/standalone-popup/+page.svelte	folding.json
+[]
+=== 2 src/site/CodeSample.svelte	folding.json
+[]
+=== 2 src/site/components/CodeBlock.svelte	folding.json
+[]
+=== 2 src/site/components/ui/button/button.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-close.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-content.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-description.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-footer.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-header.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-overlay.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-portal.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-title.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet-trigger.svelte	folding.json
+[]
+=== 2 src/site/components/ui/sheet/sheet.svelte	folding.json
+[]

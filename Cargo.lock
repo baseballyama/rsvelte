@@ -2516,6 +2516,7 @@ name = "rsvelte_svelte_editor"
 version = "0.7.6"
 dependencies = [
  "rsvelte_kernel",
+ "rsvelte_stylesheet_syntax",
  "rsvelte_svelte_syntax",
  "sha2",
 ]

@@ -1,0 +1,371 @@
+# rsvelte pack 1
+=== 2 apps/docs/src/components/Inspect.svelte	folding.json
+[]
+=== 188 apps/docs/src/components/editor/CodeEditor.svelte	folding.json
+[{"startLine":82,"endLine":92},{"startLine":95,"endLine":100},{"startLine":98,"endLine":99},{"startLine":103,"endLine":112},{"startLine":110,"endLine":111},{"startLine":115,"endLine":120}]
+=== 705 apps/docs/src/components/global-opts/GlobalOptionsList.svelte	folding.json
+[{"startLine":220,"endLine":269},{"startLine":247,"endLine":248},{"startLine":251,"endLine":254},{"startLine":259,"endLine":268},{"startLine":266,"endLine":267},{"startLine":272,"endLine":281},{"startLine":273,"endLine":280},{"startLine":278,"endLine":279},{"startLine":284,"endLine":293},{"startLine":297,"endLine":305},{"startLine":308,"endLine":325},{"startLine":322,"endLine":324},{"startLine":328,"endLine":330},{"startLine":333,"endLine":340},{"startLine":343,"endLine":344},{"startLine":347,"endLine":369},{"startLine":362,"endLine":364},{"startLine":367,"endLine":368},{"startLine":372,"endLine":383},{"startLine":373,"endLine":376},{"startLine":379,"endLine":382},{"startLine":380,"endLine":381}]
+=== 168 apps/docs/src/components/global-opts/OptionToggleCheck.svelte	folding.json
+[{"startLine":27,"endLine":31},{"startLine":34,"endLine":36},{"startLine":39,"endLine":41},{"startLine":44,"endLine":46,"kind":"comment"},{"startLine":48,"endLine":50}]
+=== 121 apps/docs/src/components/global-opts/ScrollToButton.svelte	folding.json
+[{"startLine":11,"endLine":33},{"startLine":30,"endLine":32},{"startLine":36,"endLine":39},{"startLine":37,"endLine":38}]
+=== 628 apps/docs/src/components/theming/DefineTheme.svelte	folding.json
+[{"startLine":276,"endLine":278},{"startLine":281,"endLine":324},{"startLine":294,"endLine":295},{"startLine":298,"endLine":301},{"startLine":304,"endLine":316},{"startLine":313,"endLine":315},{"startLine":319,"endLine":323},{"startLine":327,"endLine":333},{"startLine":336,"endLine":343},{"startLine":346,"endLine":354},{"startLine":357,"endLine":374,"kind":"comment"},{"startLine":376,"endLine":383,"kind":"comment"},{"startLine":385,"endLine":393,"kind":"comment"},{"startLine":395,"endLine":414},{"startLine":403,"endLine":405},{"startLine":408,"endLine":409},{"startLine":412,"endLine":413},{"startLine":417,"endLine":424}]
+=== 61 apps/docs/src/components/theming/HexString.svelte	folding.json
+[{"startLine":28,"endLine":42},{"startLine":39,"endLine":41}]
+=== 33 apps/docs/src/components/theming/Theming.svelte	folding.json
+[{"startLine":174,"endLine":187}]
+=== 61 apps/docs/src/examples/BasicEditable.svelte	folding.json
+[{"startLine":64,"endLine":65},{"startLine":68,"endLine":73}]
+=== 2 apps/docs/src/examples/BuiltIns.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/Classes.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/EmbedMedia.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/Functions.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/Generic.svelte	folding.json
+[{"startLine":68,"endLine":75}]
+=== 2 apps/docs/src/examples/GettersAndSetters.svelte	folding.json
+[]
+=== 91 apps/docs/src/examples/GettingStarted.svelte	folding.json
+[{"startLine":35,"endLine":41},{"startLine":44,"endLine":49},{"startLine":52,"endLine":58}]
+=== 313 apps/docs/src/examples/HTMLElements.svelte	folding.json
+[{"startLine":67,"endLine":77},{"startLine":73,"endLine":76},{"startLine":80,"endLine":116},{"startLine":94,"endLine":95},{"startLine":99,"endLine":100},{"startLine":103,"endLine":105},{"startLine":108,"endLine":110},{"startLine":113,"endLine":115},{"startLine":119,"endLine":124},{"startLine":120,"endLine":123}]
+=== 2 apps/docs/src/examples/Iterators.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/KeyboardNavDemo.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/PackageInfo.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/Promises.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/Stores.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/Themes.svelte	folding.json
+[{"startLine":45,"endLine":50}]
+=== 2 apps/docs/src/examples/config/Animation.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/config/ExpandLevel.svelte	folding.json
+[{"startLine":72,"endLine":73}]
+=== 31 apps/docs/src/examples/config/PreviewSettings.svelte	folding.json
+[{"startLine":34,"endLine":35}]
+=== 31 apps/docs/src/examples/config/RenderIf.svelte	folding.json
+[{"startLine":30,"endLine":33}]
+=== 2 apps/docs/src/examples/config/VisibilityToggles.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/custom/AdvancedExample.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/custom/CustomNumber.svelte	folding.json
+[{"startLine":12,"endLine":13}]
+=== 2 apps/docs/src/examples/custom/ErrorHandling.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/custom/ErrorOnHover.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/custom/ExpandableNumber.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/custom/HexString.svelte	folding.json
+[{"startLine":22,"endLine":36},{"startLine":33,"endLine":35}]
+=== 2 apps/docs/src/examples/custom/MinimalExample.svelte	folding.json
+[]
+=== 353 apps/docs/src/examples/panel/PanelExample.svelte	folding.json
+[{"startLine":155,"endLine":170},{"startLine":173,"endLine":176},{"startLine":179,"endLine":181},{"startLine":185,"endLine":202},{"startLine":191,"endLine":201},{"startLine":205,"endLine":208},{"startLine":211,"endLine":222},{"startLine":225,"endLine":226},{"startLine":229,"endLine":230},{"startLine":233,"endLine":234},{"startLine":237,"endLine":238}]
+=== 353 apps/docs/src/examples/panel/Todo.svelte	folding.json
+[{"startLine":140,"endLine":153},{"startLine":156,"endLine":159},{"startLine":162,"endLine":165},{"startLine":169,"endLine":186},{"startLine":175,"endLine":185},{"startLine":189,"endLine":192},{"startLine":195,"endLine":206},{"startLine":209,"endLine":210},{"startLine":213,"endLine":214},{"startLine":217,"endLine":218},{"startLine":221,"endLine":222}]
+=== 61 apps/docs/src/examples/search/Narrowing.svelte	folding.json
+[{"startLine":74,"endLine":77},{"startLine":80,"endLine":87}]
+=== 31 apps/docs/src/examples/values/ConfiguredExample.svelte	folding.json
+[{"startLine":39,"endLine":45}]
+=== 61 apps/docs/src/examples/values/MinimalExampleValues.svelte	folding.json
+[{"startLine":20,"endLine":24},{"startLine":27,"endLine":28}]
+=== 153 packages/svelte/src/doclib/Ace.svelte	folding.json
+[{"startLine":78,"endLine":85},{"startLine":88,"endLine":93},{"startLine":91,"endLine":92},{"startLine":96,"endLine":98},{"startLine":101,"endLine":106}]
+=== 248 packages/svelte/src/doclib/Code.svelte	folding.json
+[{"startLine":67,"endLine":78},{"startLine":76,"endLine":77},{"startLine":81,"endLine":87},{"startLine":84,"endLine":86},{"startLine":90,"endLine":124},{"startLine":110,"endLine":123},{"startLine":117,"endLine":118},{"startLine":121,"endLine":122}]
+=== 61 packages/svelte/src/doclib/DocSearch.svelte	folding.json
+[{"startLine":21,"endLine":51},{"startLine":54,"endLine":55}]
+=== 2 packages/svelte/src/doclib/Editor.svelte	folding.json
+[]
+=== 90 packages/svelte/src/doclib/Stack.svelte	folding.json
+[{"startLine":9,"endLine":15},{"startLine":18,"endLine":24},{"startLine":19,"endLine":23}]
+=== 33 packages/svelte/src/doclib/examples/AllTypes.svelte	folding.json
+[{"startLine":493,"endLine":500}]
+=== 31 packages/svelte/src/doclib/examples/BasicEditable.svelte	folding.json
+[{"startLine":85,"endLine":86}]
+=== 2 packages/svelte/src/doclib/examples/Classes.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/ConfiguredExample.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/EmbedMedia.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/Functions.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/GettersAndSetters.svelte	folding.json
+[]
+=== 215 packages/svelte/src/doclib/examples/HTMLElements.svelte	folding.json
+[{"startLine":68,"endLine":76},{"startLine":72,"endLine":75},{"startLine":79,"endLine":105},{"startLine":89,"endLine":90},{"startLine":93,"endLine":95},{"startLine":98,"endLine":100},{"startLine":103,"endLine":104}]
+=== 2 packages/svelte/src/doclib/examples/Iterators.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/MapAndSet.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/MinimalExample.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/MinimalExampleValues.svelte	folding.json
+[]
+=== 91 packages/svelte/src/doclib/examples/MultiCode.svelte	folding.json
+[{"startLine":31,"endLine":36},{"startLine":39,"endLine":41},{"startLine":44,"endLine":46}]
+=== 2 packages/svelte/src/doclib/examples/MultiLineStrings.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/Other.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/Promises.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/Stores.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/SymbolKeys.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/examples/Urls.svelte	folding.json
+[]
+=== 2 packages/svelte/src/doclib/icons/Copy.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/CollapseStateProvider.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/CustomExpandable.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/CustomLine.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/Inspect.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/InspectOptionsProvider.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/InspectValues.svelte	folding.json
+[]
+=== 2401 packages/svelte/src/lib/Panel.svelte	folding.json
+[{"startLine":397,"endLine":403},{"startLine":400,"endLine":402},{"startLine":406,"endLine":407},{"startLine":410,"endLine":411},{"startLine":414,"endLine":427},{"startLine":416,"endLine":417},{"startLine":419,"endLine":420},{"startLine":422,"endLine":423},{"startLine":425,"endLine":426},{"startLine":430,"endLine":431},{"startLine":434,"endLine":435},{"startLine":438,"endLine":848},{"startLine":475,"endLine":500},{"startLine":489,"endLine":494},{"startLine":497,"endLine":499},{"startLine":503,"endLine":504},{"startLine":507,"endLine":514},{"startLine":511,"endLine":513},{"startLine":517,"endLine":551},{"startLine":524,"endLine":537},{"startLine":535,"endLine":536},{"startLine":540,"endLine":542},{"startLine":545,"endLine":550},{"startLine":554,"endLine":592},{"startLine":559,"endLine":576},{"startLine":562,"endLine":564},{"startLine":567,"endLine":575},{"startLine":569,"endLine":574},{"startLine":579,"endLine":591},{"startLine":589,"endLine":590},{"startLine":595,"endLine":611},{"startLine":599,"endLine":610},{"startLine":608,"endLine":609},{"startLine":614,"endLine":640},{"startLine":619,"endLine":620},{"startLine":623,"endLine":639},{"startLine":631,"endLine":633},{"startLine":637,"endLine":638},{"startLine":643,"endLine":657},{"startLine":655,"endLine":656},{"startLine":660,"endLine":664},{"startLine":667,"endLine":668},{"startLine":672,"endLine":673},{"startLine":676,"endLine":705},{"startLine":682,"endLine":683},{"startLine":687,"endLine":690},{"startLine":693,"endLine":695},{"startLine":699,"endLine":700},{"startLine":703,"endLine":704},{"startLine":708,"endLine":720},{"startLine":713,"endLine":715},{"startLine":718,"endLine":719},{"startLine":723,"endLine":754},{"startLine":730,"endLine":731},{"startLine":735,"endLine":738},{"startLine":741,"endLine":743},{"startLine":747,"endLine":748},{"startLine":752,"endLine":753},{"startLine":757,"endLine":780},{"startLine":763,"endLine":765},{"startLine":768,"endLine":769},{"startLine":773,"endLine":774},{"startLine":778,"endLine":779},{"startLine":783,"endLine":809},{"startLine":788,"endLine":790},{"startLine":793,"endLine":794},{"startLine":798,"endLine":799},{"startLine":803,"endLine":804},{"startLine":807,"endLine":808},{"startLine":812,"endLine":815},{"startLine":818,"endLine":819},{"startLine":822,"endLine":838},{"startLine":831,"endLine":832},{"startLine":835,"endLine":837},{"startLine":841,"endLine":847}]
+=== 129 packages/svelte/src/lib/PanelToolbar.svelte	folding.json
+[{"startLine":102,"endLine":134},{"startLine":119,"endLine":123},{"startLine":126,"endLine":133},{"startLine":129,"endLine":132}]
+=== 2 packages/svelte/src/lib/PanelValue.svelte	folding.json
+[]
+=== 225 packages/svelte/src/lib/Resize.svelte	folding.json
+[{"startLine":101,"endLine":114},{"startLine":111,"endLine":113},{"startLine":117,"endLine":122},{"startLine":125,"endLine":130},{"startLine":133,"endLine":139},{"startLine":142,"endLine":148},{"startLine":151,"endLine":152}]
+=== 2721 packages/svelte/src/lib/Wrapper.svelte	folding.json
+[{"startLine":271,"endLine":277},{"startLine":272,"endLine":273},{"startLine":275,"endLine":276},{"startLine":280,"endLine":288},{"startLine":281,"endLine":283},{"startLine":285,"endLine":287},{"startLine":291,"endLine":293},{"startLine":296,"endLine":298},{"startLine":301,"endLine":304},{"startLine":307,"endLine":313},{"startLine":310,"endLine":312},{"startLine":316,"endLine":318},{"startLine":321,"endLine":468},{"startLine":344,"endLine":391},{"startLine":361,"endLine":377},{"startLine":371,"endLine":372},{"startLine":375,"endLine":376},{"startLine":380,"endLine":386},{"startLine":389,"endLine":390},{"startLine":394,"endLine":408},{"startLine":399,"endLine":402},{"startLine":405,"endLine":407},{"startLine":411,"endLine":430},{"startLine":415,"endLine":417},{"startLine":420,"endLine":422},{"startLine":425,"endLine":429},{"startLine":427,"endLine":428},{"startLine":433,"endLine":463},{"startLine":456,"endLine":462},{"startLine":466,"endLine":467},{"startLine":471,"endLine":473},{"startLine":476,"endLine":481},{"startLine":479,"endLine":480},{"startLine":484,"endLine":501},{"startLine":496,"endLine":500},{"startLine":504,"endLine":520},{"startLine":505,"endLine":507},{"startLine":513,"endLine":515},{"startLine":518,"endLine":519},{"startLine":523,"endLine":606},{"startLine":531,"endLine":537},{"startLine":540,"endLine":541},{"startLine":544,"endLine":545},{"startLine":548,"endLine":549},{"startLine":552,"endLine":553},{"startLine":556,"endLine":557},{"startLine":560,"endLine":561},{"startLine":565,"endLine":566},{"startLine":569,"endLine":570},{"startLine":573,"endLine":574},{"startLine":580,"endLine":581},{"startLine":584,"endLine":585},{"startLine":588,"endLine":589},{"startLine":592,"endLine":593},{"startLine":596,"endLine":597},{"startLine":600,"endLine":601},{"startLine":604,"endLine":605},{"startLine":609,"endLine":687},{"startLine":615,"endLine":616},{"startLine":619,"endLine":626},{"startLine":629,"endLine":630},{"startLine":633,"endLine":634},{"startLine":637,"endLine":638},{"startLine":641,"endLine":642},{"startLine":645,"endLine":646},{"startLine":649,"endLine":650},{"startLine":653,"endLine":654},{"startLine":657,"endLine":658},{"startLine":661,"endLine":662},{"startLine":665,"endLine":666},{"startLine":669,"endLine":670},{"startLine":673,"endLine":674},{"startLine":677,"endLine":678},{"startLine":681,"endLine":682},{"startLine":685,"endLine":686},{"startLine":690,"endLine":696},{"startLine":694,"endLine":695},{"startLine":699,"endLine":701},{"startLine":704,"endLine":719},{"startLine":722,"endLine":766},{"startLine":742,"endLine":744},{"startLine":747,"endLine":748},{"startLine":751,"endLine":753},{"startLine":756,"endLine":757},{"startLine":760,"endLine":765}]
+=== 2 packages/svelte/src/lib/components/ArrayView.svelte	folding.json
+[]
+=== 121 packages/svelte/src/lib/components/Bullet.svelte	folding.json
+[{"startLine":30,"endLine":69},{"startLine":42,"endLine":68},{"startLine":52,"endLine":58},{"startLine":61,"endLine":67}]
+=== 2 packages/svelte/src/lib/components/ClassView.svelte	folding.json
+[]
+=== 186 packages/svelte/src/lib/components/CollapseButton.svelte	folding.json
+[{"startLine":70,"endLine":113},{"startLine":86,"endLine":88},{"startLine":91,"endLine":92},{"startLine":95,"endLine":99},{"startLine":102,"endLine":104},{"startLine":107,"endLine":112}]
+=== 61 packages/svelte/src/lib/components/Count.svelte	folding.json
+[{"startLine":66,"endLine":74},{"startLine":77,"endLine":78}]
+=== 2 packages/svelte/src/lib/components/DateView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/Default.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/DevOnly.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/Entry.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/ErrorView.svelte	folding.json
+[]
+=== 97 packages/svelte/src/lib/components/Expandable.svelte	folding.json
+[{"startLine":177,"endLine":189},{"startLine":187,"endLine":188},{"startLine":192,"endLine":193}]
+=== 456 packages/svelte/src/lib/components/FunctionBody.svelte	folding.json
+[{"startLine":42,"endLine":47},{"startLine":50,"endLine":107},{"startLine":56,"endLine":57},{"startLine":60,"endLine":61},{"startLine":64,"endLine":65},{"startLine":68,"endLine":69},{"startLine":72,"endLine":73},{"startLine":76,"endLine":77},{"startLine":80,"endLine":81},{"startLine":84,"endLine":85},{"startLine":88,"endLine":89},{"startLine":92,"endLine":94},{"startLine":97,"endLine":98},{"startLine":101,"endLine":102},{"startLine":105,"endLine":106}]
+=== 31 packages/svelte/src/lib/components/FunctionView.svelte	folding.json
+[{"startLine":48,"endLine":49}]
+=== 2 packages/svelte/src/lib/components/GetterSetter.svelte	folding.json
+[]
+=== 61 packages/svelte/src/lib/components/HTMLImageElementView.svelte	folding.json
+[{"startLine":21,"endLine":25},{"startLine":28,"endLine":29}]
+=== 151 packages/svelte/src/lib/components/HTMLValue.svelte	folding.json
+[{"startLine":60,"endLine":79},{"startLine":65,"endLine":66},{"startLine":69,"endLine":70},{"startLine":73,"endLine":74},{"startLine":77,"endLine":78}]
+=== 2 packages/svelte/src/lib/components/HTMLView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/HTMLViewFull.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/HTMLViewSimple.svelte	folding.json
+[]
+=== 158 packages/svelte/src/lib/components/Highlight.svelte	folding.json
+[{"startLine":89,"endLine":114},{"startLine":90,"endLine":98},{"startLine":101,"endLine":102},{"startLine":105,"endLine":113},{"startLine":117,"endLine":125}]
+=== 314 packages/svelte/src/lib/components/Input.svelte	folding.json
+[{"startLine":57,"endLine":58},{"startLine":61,"endLine":138},{"startLine":73,"endLine":93},{"startLine":96,"endLine":98},{"startLine":101,"endLine":106},{"startLine":109,"endLine":112},{"startLine":115,"endLine":119},{"startLine":123,"endLine":127},{"startLine":130,"endLine":132},{"startLine":135,"endLine":137}]
+=== 2 packages/svelte/src/lib/components/InspectErrorView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/IteratorView.svelte	folding.json
+[]
+=== 385 packages/svelte/src/lib/components/Key.svelte	folding.json
+[{"startLine":103,"endLine":104},{"startLine":107,"endLine":121},{"startLine":116,"endLine":120},{"startLine":117,"endLine":119},{"startLine":124,"endLine":127},{"startLine":130,"endLine":159},{"startLine":142,"endLine":143},{"startLine":146,"endLine":147},{"startLine":150,"endLine":151},{"startLine":154,"endLine":158},{"startLine":162,"endLine":164},{"startLine":167,"endLine":169}]
+=== 2 packages/svelte/src/lib/components/MapEntryView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/MapView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/Node.svelte	folding.json
+[]
+=== 121 packages/svelte/src/lib/components/NodeActionButton.svelte	folding.json
+[{"startLine":29,"endLine":68},{"startLine":51,"endLine":54},{"startLine":57,"endLine":61},{"startLine":65,"endLine":67}]
+=== 181 packages/svelte/src/lib/components/NodeIconButton.svelte	folding.json
+[{"startLine":41,"endLine":43},{"startLine":46,"endLine":82},{"startLine":63,"endLine":64},{"startLine":67,"endLine":69},{"startLine":72,"endLine":75},{"startLine":79,"endLine":81}]
+=== 31 packages/svelte/src/lib/components/NodeNote.svelte	folding.json
+[{"startLine":16,"endLine":29}]
+=== 2 packages/svelte/src/lib/components/ObjectView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/OneLineView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/Options.svelte	folding.json
+[]
+=== 897 packages/svelte/src/lib/components/Preview.svelte	folding.json
+[{"startLine":182,"endLine":185},{"startLine":188,"endLine":189},{"startLine":192,"endLine":203},{"startLine":206,"endLine":214},{"startLine":217,"endLine":221},{"startLine":224,"endLine":225},{"startLine":228,"endLine":229},{"startLine":233,"endLine":295},{"startLine":236,"endLine":237},{"startLine":239,"endLine":240},{"startLine":242,"endLine":243},{"startLine":245,"endLine":246},{"startLine":248,"endLine":249},{"startLine":251,"endLine":252},{"startLine":254,"endLine":255},{"startLine":257,"endLine":258},{"startLine":260,"endLine":261},{"startLine":263,"endLine":264},{"startLine":266,"endLine":267},{"startLine":269,"endLine":270},{"startLine":272,"endLine":273},{"startLine":275,"endLine":276},{"startLine":278,"endLine":279},{"startLine":281,"endLine":282},{"startLine":284,"endLine":285},{"startLine":287,"endLine":288},{"startLine":290,"endLine":291},{"startLine":293,"endLine":294}]
+=== 161 packages/svelte/src/lib/components/PromiseView.svelte	folding.json
+[{"startLine":106,"endLine":120},{"startLine":112,"endLine":113},{"startLine":115,"endLine":116},{"startLine":118,"endLine":119},{"startLine":123,"endLine":125}]
+=== 2 packages/svelte/src/lib/components/PropertyList.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/RegexpView.svelte	folding.json
+[]
+=== 289 packages/svelte/src/lib/components/Row.svelte	folding.json
+[{"startLine":138,"endLine":154},{"startLine":152,"endLine":153},{"startLine":157,"endLine":158},{"startLine":161,"endLine":171},{"startLine":162,"endLine":164},{"startLine":167,"endLine":170},{"startLine":174,"endLine":183},{"startLine":175,"endLine":176},{"startLine":179,"endLine":182}]
+=== 2 packages/svelte/src/lib/components/Search.svelte	folding.json
+[]
+=== 273 packages/svelte/src/lib/components/Select.svelte	folding.json
+[{"startLine":42,"endLine":44},{"startLine":47,"endLine":48},{"startLine":51,"endLine":52},{"startLine":55,"endLine":112},{"startLine":71,"endLine":73},{"startLine":76,"endLine":79},{"startLine":82,"endLine":86},{"startLine":91,"endLine":93},{"startLine":96,"endLine":111}]
+=== 2 packages/svelte/src/lib/components/SetView.svelte	folding.json
+[]
+=== 61 packages/svelte/src/lib/components/StringValue.svelte	folding.json
+[{"startLine":50,"endLine":57},{"startLine":60,"endLine":61}]
+=== 95 packages/svelte/src/lib/components/StringView.svelte	folding.json
+[{"startLine":96,"endLine":97},{"startLine":100,"endLine":104},{"startLine":107,"endLine":109}]
+=== 2 packages/svelte/src/lib/components/SvelteStoreView.svelte	folding.json
+[]
+=== 65 packages/svelte/src/lib/components/Tools.svelte	folding.json
+[{"startLine":249,"endLine":268},{"startLine":272,"endLine":275}]
+=== 2 packages/svelte/src/lib/components/Type.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/TypedArrayView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/URLSearchParamsView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/URLView.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/AndOrIcon.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/Caret.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/CircleSolid.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/ClipBoardIcon.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/CloseIcon.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/Console.svelte	folding.json
+[]
+=== 181 packages/svelte/src/lib/components/icons/ExpandCollapseIcon.svelte	folding.json
+[{"startLine":72,"endLine":78},{"startLine":73,"endLine":74},{"startLine":76,"endLine":77},{"startLine":81,"endLine":84},{"startLine":87,"endLine":90},{"startLine":93,"endLine":97}]
+=== 2 packages/svelte/src/lib/components/icons/Fullscreen.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/FullscreenExit.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/LinkIcon.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/OpacityIcon.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/ResetResizeIcon.svelte	folding.json
+[]
+=== 2 packages/svelte/src/lib/components/icons/SearchIcon.svelte	folding.json
+[]
+=== 1394 packages/svelte/src/routes/(app)/+layout.svelte	folding.json
+[{"startLine":370,"endLine":378},{"startLine":381,"endLine":385},{"startLine":388,"endLine":392},{"startLine":395,"endLine":404},{"startLine":407,"endLine":410},{"startLine":413,"endLine":425},{"startLine":414,"endLine":424},{"startLine":421,"endLine":423},{"startLine":428,"endLine":454},{"startLine":435,"endLine":453},{"startLine":438,"endLine":452},{"startLine":444,"endLine":446},{"startLine":449,"endLine":451},{"startLine":458,"endLine":461},{"startLine":464,"endLine":480},{"startLine":465,"endLine":469},{"startLine":472,"endLine":475},{"startLine":478,"endLine":479},{"startLine":483,"endLine":492},{"startLine":484,"endLine":487},{"startLine":490,"endLine":491},{"startLine":496,"endLine":499},{"startLine":497,"endLine":498},{"startLine":502,"endLine":505},{"startLine":503,"endLine":504},{"startLine":508,"endLine":511},{"startLine":509,"endLine":510},{"startLine":514,"endLine":517},{"startLine":515,"endLine":516},{"startLine":520,"endLine":523},{"startLine":526,"endLine":529},{"startLine":532,"endLine":536},{"startLine":539,"endLine":589},{"startLine":544,"endLine":565},{"startLine":552,"endLine":564},{"startLine":557,"endLine":563},{"startLine":561,"endLine":563,"kind":"comment"},{"startLine":569,"endLine":575},{"startLine":573,"endLine":574},{"startLine":578,"endLine":579},{"startLine":583,"endLine":584},{"startLine":587,"endLine":588},{"startLine":592,"endLine":596}]
+=== 65 packages/svelte/src/routes/(app)/+page.svelte	folding.json
+[{"startLine":150,"endLine":154},{"startLine":157,"endLine":165}]
+=== 61 packages/svelte/src/routes/(app)/Expandroute.svelte	folding.json
+[{"startLine":27,"endLine":32},{"startLine":35,"endLine":36}]
+=== 289 packages/svelte/src/routes/(app)/GlobalOptions.svelte	folding.json
+[{"startLine":136,"endLine":162},{"startLine":159,"endLine":161},{"startLine":165,"endLine":173},{"startLine":176,"endLine":186},{"startLine":189,"endLine":190},{"startLine":193,"endLine":195},{"startLine":199,"endLine":200},{"startLine":204,"endLine":208},{"startLine":211,"endLine":215}]
+=== 121 packages/svelte/src/routes/(app)/ToggleButton.svelte	folding.json
+[{"startLine":25,"endLine":39},{"startLine":42,"endLine":44},{"startLine":47,"endLine":49},{"startLine":52,"endLine":54}]
+=== 151 packages/svelte/src/routes/(app)/docs/+layout.svelte	folding.json
+[{"startLine":68,"endLine":83},{"startLine":74,"endLine":75},{"startLine":78,"endLine":79},{"startLine":81,"endLine":82},{"startLine":86,"endLine":87}]
+=== 2 packages/svelte/src/routes/(app)/docs/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/docs/[...file]/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/docs/functions/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/docs/functions/[slug]/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/docs/types/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/docs/types/[slug]/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/docs/variables/[slug]/+page.svelte	folding.json
+[]
+=== 97 packages/svelte/src/routes/(app)/playground/[...example]/+page.svelte	folding.json
+[{"startLine":103,"endLine":104},{"startLine":107,"endLine":116},{"startLine":114,"endLine":115}]
+=== 2 packages/svelte/src/routes/(app)/reference/+layout.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/reference/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/reference/custom/+page.svelte	folding.json
+[]
+=== 31 packages/svelte/src/routes/(app)/reference/custom/CustomNumber.svelte	folding.json
+[{"startLine":11,"endLine":12}]
+=== 2 packages/svelte/src/routes/(app)/reference/custom/ErrorOnHover.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/reference/custom/ExpandableNumber.svelte	folding.json
+[]
+=== 61 packages/svelte/src/routes/(app)/reference/custom/HexString.svelte	folding.json
+[{"startLine":28,"endLine":42},{"startLine":39,"endLine":41}]
+=== 2 packages/svelte/src/routes/(app)/reference/examples/+page.svelte	folding.json
+[]
+=== 33 packages/svelte/src/routes/(app)/reference/getting-started/+page.svelte	folding.json
+[{"startLine":105,"endLine":107}]
+=== 2 packages/svelte/src/routes/(app)/reference/panel/+page.svelte	folding.json
+[]
+=== 31 packages/svelte/src/routes/(app)/reference/panel/PanelExample.svelte	folding.json
+[{"startLine":11,"endLine":24}]
+=== 321 packages/svelte/src/routes/(app)/reference/panel/Todo.svelte	folding.json
+[{"startLine":125,"endLine":128},{"startLine":131,"endLine":133},{"startLine":137,"endLine":141},{"startLine":144,"endLine":147},{"startLine":150,"endLine":161},{"startLine":164,"endLine":165},{"startLine":168,"endLine":169},{"startLine":172,"endLine":182},{"startLine":185,"endLine":186},{"startLine":189,"endLine":190}]
+=== 2 packages/svelte/src/routes/(app)/reference/values/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/releases/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/alltypes/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/expand/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/global/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/plain/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/screenshot/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/search/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/testing/with-options/+page.svelte	folding.json
+[]
+=== 513 packages/svelte/src/routes/(app)/theming/define/+page.svelte	folding.json
+[{"startLine":302,"endLine":305},{"startLine":308,"endLine":309},{"startLine":312,"endLine":314},{"startLine":317,"endLine":321},{"startLine":324,"endLine":326},{"startLine":329,"endLine":331},{"startLine":334,"endLine":350},{"startLine":335,"endLine":339},{"startLine":342,"endLine":344},{"startLine":347,"endLine":349},{"startLine":353,"endLine":359},{"startLine":362,"endLine":373},{"startLine":376,"endLine":394},{"startLine":384,"endLine":385},{"startLine":388,"endLine":389},{"startLine":392,"endLine":393}]
+=== 2 packages/svelte/src/routes/(app)/theming/define/HueRotate.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/theming/define/Theming.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/(app)/theming/themes/+page.svelte	folding.json
+[]
+=== 91 packages/svelte/src/routes/(app)/theming/vars/+page.svelte	folding.json
+[{"startLine":29,"endLine":34},{"startLine":38,"endLine":40},{"startLine":43,"endLine":44}]
+=== 97 packages/svelte/src/routes/(app)/usage/hotkeys/+page.svelte	folding.json
+[{"startLine":145,"endLine":147},{"startLine":150,"endLine":154},{"startLine":157,"endLine":158}]
+=== 2 packages/svelte/src/routes/(app)/usage/search/+page.svelte	folding.json
+[]
+=== 29 packages/svelte/src/routes/(nostyles)/nostyles/+layout.svelte	folding.json
+[{"startLine":7,"endLine":8}]
+=== 2 packages/svelte/src/routes/(nostyles)/nostyles/+page.svelte	folding.json
+[]
+=== 2 packages/svelte/src/routes/+layout.svelte	folding.json
+[]

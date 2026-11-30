@@ -1,0 +1,53 @@
+# rsvelte pack 1
+=== 2 src/components/Counter.svelte	folding.json
+[]
+=== 272 src/components/Features.svelte	folding.json
+[{"startLine":58,"endLine":59},{"startLine":62,"endLine":65},{"startLine":68,"endLine":69},{"startLine":72,"endLine":73},{"startLine":76,"endLine":77},{"startLine":80,"endLine":81},{"startLine":84,"endLine":86},{"startLine":89,"endLine":91},{"startLine":94,"endLine":103}]
+=== 1281 src/components/Hero.svelte	folding.json
+[{"startLine":123,"endLine":131},{"startLine":134,"endLine":143},{"startLine":146,"endLine":150},{"startLine":153,"endLine":154},{"startLine":157,"endLine":161},{"startLine":164,"endLine":169},{"startLine":172,"endLine":177},{"startLine":180,"endLine":182},{"startLine":185,"endLine":190},{"startLine":193,"endLine":197},{"startLine":200,"endLine":204},{"startLine":207,"endLine":208},{"startLine":211,"endLine":215},{"startLine":218,"endLine":220},{"startLine":223,"endLine":226},{"startLine":230,"endLine":234},{"startLine":237,"endLine":245},{"startLine":248,"endLine":254},{"startLine":257,"endLine":259},{"startLine":262,"endLine":265},{"startLine":272,"endLine":274},{"startLine":277,"endLine":278},{"startLine":281,"endLine":287},{"startLine":290,"endLine":291},{"startLine":294,"endLine":295},{"startLine":298,"endLine":304},{"startLine":307,"endLine":308},{"startLine":311,"endLine":319},{"startLine":322,"endLine":323},{"startLine":326,"endLine":329},{"startLine":332,"endLine":334},{"startLine":337,"endLine":339},{"startLine":342,"endLine":370},{"startLine":343,"endLine":344},{"startLine":347,"endLine":348},{"startLine":351,"endLine":352},{"startLine":355,"endLine":357},{"startLine":360,"endLine":361},{"startLine":364,"endLine":365},{"startLine":368,"endLine":369}]
+=== 2 src/components/KeyboardShortcut.svelte	folding.json
+[]
+=== 565 src/components/Navbar.svelte	folding.json
+[{"startLine":55,"endLine":63},{"startLine":66,"endLine":67},{"startLine":70,"endLine":76},{"startLine":79,"endLine":86},{"startLine":89,"endLine":90},{"startLine":93,"endLine":99},{"startLine":102,"endLine":105},{"startLine":108,"endLine":112},{"startLine":116,"endLine":117},{"startLine":120,"endLine":131},{"startLine":134,"endLine":136},{"startLine":139,"endLine":141},{"startLine":144,"endLine":176},{"startLine":145,"endLine":146},{"startLine":149,"endLine":161},{"startLine":164,"endLine":165},{"startLine":168,"endLine":170},{"startLine":173,"endLine":175}]
+=== 577 src/components/Sidebar.svelte	folding.json
+[{"startLine":103,"endLine":119},{"startLine":122,"endLine":132},{"startLine":135,"endLine":141},{"startLine":144,"endLine":148},{"startLine":151,"endLine":161},{"startLine":164,"endLine":167},{"startLine":170,"endLine":176},{"startLine":179,"endLine":185},{"startLine":188,"endLine":195},{"startLine":198,"endLine":200},{"startLine":203,"endLine":206},{"startLine":209,"endLine":210},{"startLine":213,"endLine":243},{"startLine":214,"endLine":215},{"startLine":218,"endLine":224},{"startLine":227,"endLine":228},{"startLine":231,"endLine":232},{"startLine":235,"endLine":242}]
+=== 993 src/lib/components/CommandPalette.svelte	folding.json
+[{"startLine":396,"endLine":405},{"startLine":408,"endLine":418},{"startLine":421,"endLine":427},{"startLine":422,"endLine":423},{"startLine":425,"endLine":426},{"startLine":430,"endLine":438},{"startLine":431,"endLine":433},{"startLine":435,"endLine":437},{"startLine":441,"endLine":444},{"startLine":447,"endLine":448},{"startLine":452,"endLine":462},{"startLine":465,"endLine":467},{"startLine":470,"endLine":474},{"startLine":477,"endLine":479},{"startLine":482,"endLine":488},{"startLine":491,"endLine":492},{"startLine":495,"endLine":508},{"startLine":496,"endLine":498},{"startLine":501,"endLine":502},{"startLine":505,"endLine":507},{"startLine":514,"endLine":518},{"startLine":523,"endLine":524},{"startLine":529,"endLine":530},{"startLine":535,"endLine":536},{"startLine":541,"endLine":542},{"startLine":546,"endLine":568},{"startLine":547,"endLine":551},{"startLine":554,"endLine":555},{"startLine":558,"endLine":559},{"startLine":562,"endLine":563},{"startLine":566,"endLine":567}]
+=== 121 src/lib/components/KeyboardButton.svelte	folding.json
+[{"startLine":39,"endLine":53},{"startLine":59,"endLine":63},{"startLine":67,"endLine":73},{"startLine":68,"endLine":72}]
+=== 2 src/lib/components/Portal.svelte	folding.json
+[]
+=== 673 src/lib/components/Result.svelte	folding.json
+[{"startLine":143,"endLine":150},{"startLine":155,"endLine":156},{"startLine":159,"endLine":167},{"startLine":170,"endLine":171},{"startLine":174,"endLine":175},{"startLine":178,"endLine":180},{"startLine":183,"endLine":188},{"startLine":191,"endLine":197},{"startLine":200,"endLine":203},{"startLine":206,"endLine":209},{"startLine":218,"endLine":219},{"startLine":224,"endLine":225},{"startLine":230,"endLine":231},{"startLine":236,"endLine":237},{"startLine":242,"endLine":243},{"startLine":247,"endLine":267},{"startLine":249,"endLine":250},{"startLine":253,"endLine":254},{"startLine":257,"endLine":258},{"startLine":261,"endLine":262},{"startLine":265,"endLine":266}]
+=== 507 src/lib/components/ResultPanel.svelte	folding.json
+[{"startLine":79,"endLine":83},{"startLine":87,"endLine":94},{"startLine":97,"endLine":98},{"startLine":101,"endLine":105},{"startLine":108,"endLine":114},{"startLine":117,"endLine":120},{"startLine":123,"endLine":124},{"startLine":127,"endLine":130},{"startLine":128,"endLine":129},{"startLine":136,"endLine":137},{"startLine":142,"endLine":143},{"startLine":148,"endLine":149},{"startLine":153,"endLine":164},{"startLine":154,"endLine":155},{"startLine":158,"endLine":159},{"startLine":162,"endLine":163}]
+=== 31 src/routes/+layout.svelte	folding.json
+[{"startLine":38,"endLine":39}]
+=== 513 src/routes/+page.svelte	folding.json
+[{"startLine":150,"endLine":151},{"startLine":154,"endLine":156},{"startLine":159,"endLine":160},{"startLine":163,"endLine":166},{"startLine":169,"endLine":171},{"startLine":174,"endLine":175},{"startLine":178,"endLine":180},{"startLine":183,"endLine":187},{"startLine":190,"endLine":193},{"startLine":196,"endLine":197},{"startLine":200,"endLine":204},{"startLine":207,"endLine":208},{"startLine":211,"endLine":223},{"startLine":212,"endLine":213},{"startLine":216,"endLine":217},{"startLine":220,"endLine":222}]
+=== 545 src/routes/docs/+layout.svelte	folding.json
+[{"startLine":171,"endLine":174},{"startLine":177,"endLine":180},{"startLine":183,"endLine":185},{"startLine":189,"endLine":191},{"startLine":194,"endLine":199},{"startLine":202,"endLine":205},{"startLine":208,"endLine":210},{"startLine":214,"endLine":216},{"startLine":219,"endLine":221},{"startLine":224,"endLine":225},{"startLine":228,"endLine":232},{"startLine":236,"endLine":239},{"startLine":242,"endLine":245},{"startLine":248,"endLine":249},{"startLine":252,"endLine":253},{"startLine":256,"endLine":260},{"startLine":257,"endLine":259}]
+=== 121 src/routes/docs/+page.svelte	folding.json
+[{"startLine":15,"endLine":21},{"startLine":24,"endLine":30},{"startLine":33,"endLine":34},{"startLine":37,"endLine":38}]
+=== 193 src/routes/docs/command-palette-api/+page.svelte	folding.json
+[{"startLine":254,"endLine":257},{"startLine":260,"endLine":262},{"startLine":265,"endLine":269},{"startLine":272,"endLine":279},{"startLine":282,"endLine":284},{"startLine":287,"endLine":289}]
+=== 609 src/routes/docs/custom-components/+page.svelte	folding.json
+[{"startLine":287,"endLine":290},{"startLine":293,"endLine":297},{"startLine":300,"endLine":303},{"startLine":301,"endLine":302},{"startLine":306,"endLine":311},{"startLine":314,"endLine":324},{"startLine":327,"endLine":329},{"startLine":332,"endLine":334},{"startLine":337,"endLine":341},{"startLine":344,"endLine":351},{"startLine":354,"endLine":362},{"startLine":365,"endLine":367},{"startLine":370,"endLine":377},{"startLine":380,"endLine":382},{"startLine":385,"endLine":386},{"startLine":389,"endLine":390},{"startLine":393,"endLine":394},{"startLine":397,"endLine":398},{"startLine":401,"endLine":405}]
+=== 65 src/routes/docs/define-actions-api/+page.svelte	folding.json
+[{"startLine":223,"endLine":226},{"startLine":229,"endLine":231}]
+=== 449 src/routes/docs/define-actions/+page.svelte	folding.json
+[{"startLine":244,"endLine":247},{"startLine":250,"endLine":252},{"startLine":255,"endLine":259},{"startLine":262,"endLine":266},{"startLine":269,"endLine":271},{"startLine":274,"endLine":276},{"startLine":279,"endLine":286},{"startLine":289,"endLine":290},{"startLine":293,"endLine":294},{"startLine":297,"endLine":298},{"startLine":301,"endLine":305},{"startLine":308,"endLine":315},{"startLine":318,"endLine":320},{"startLine":323,"endLine":325}]
+=== 64 src/routes/docs/installation/+page.svelte	folding.json
+[{"startLine":97,"endLine":100},{"startLine":103,"endLine":105}]
+=== 321 src/routes/docs/palette-store/+page.svelte	folding.json
+[{"startLine":237,"endLine":240},{"startLine":243,"endLine":245},{"startLine":248,"endLine":252},{"startLine":255,"endLine":259},{"startLine":262,"endLine":264},{"startLine":267,"endLine":269},{"startLine":272,"endLine":279},{"startLine":282,"endLine":283},{"startLine":286,"endLine":287},{"startLine":290,"endLine":291}]
+=== 257 src/routes/docs/quick-start/+page.svelte	folding.json
+[{"startLine":116,"endLine":119},{"startLine":122,"endLine":123},{"startLine":126,"endLine":130},{"startLine":133,"endLine":141},{"startLine":144,"endLine":146},{"startLine":149,"endLine":151},{"startLine":154,"endLine":157},{"startLine":160,"endLine":163}]
+=== 193 src/routes/docs/shortcuts/+page.svelte	folding.json
+[{"startLine":168,"endLine":171},{"startLine":174,"endLine":176},{"startLine":179,"endLine":183},{"startLine":186,"endLine":193},{"startLine":196,"endLine":198},{"startLine":201,"endLine":203}]
+=== 225 src/routes/docs/store-methods-api/+page.svelte	folding.json
+[{"startLine":189,"endLine":192},{"startLine":195,"endLine":199},{"startLine":202,"endLine":206},{"startLine":209,"endLine":211},{"startLine":214,"endLine":216},{"startLine":219,"endLine":221},{"startLine":224,"endLine":226}]
+=== 385 src/routes/docs/styling/+page.svelte	folding.json
+[{"startLine":221,"endLine":224},{"startLine":227,"endLine":231},{"startLine":234,"endLine":239},{"startLine":242,"endLine":244},{"startLine":247,"endLine":249},{"startLine":252,"endLine":254},{"startLine":257,"endLine":259},{"startLine":262,"endLine":267},{"startLine":270,"endLine":272},{"startLine":275,"endLine":276},{"startLine":279,"endLine":280},{"startLine":283,"endLine":284}]
+=== 33 src/routes/docs/theming/+page.svelte	folding.json
+[{"startLine":217,"endLine":220}]

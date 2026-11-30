@@ -17,8 +17,20 @@ pub const TASK: &str = "svelte.symbols/default";
 #[derive(Debug, PartialEq, Eq)]
 pub struct Symbol {
     pub name: String,
+    pub kind: SymbolKind,
     pub span: Span,
     pub children: Vec<Self>,
+}
+
+/// The kinds the official server gives symbols, as the protocol names them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SymbolKind {
+    /// An element.
+    Field,
+    /// A rule's selector, `@keyframes` or `@font-face`.
+    Class,
+    /// `@media` or `@scope`.
+    Module,
 }
 
 #[derive(Debug)]
@@ -37,7 +49,7 @@ impl Task for Symbols {
         match rsvelte_svelte_syntax::parsed_reading_scripts_as_typescript(context) {
             Ok(component) => {
                 let text = context.source_text();
-                out.file("symbols.json", json(&symbols(component, text), text));
+                out.file("symbols.json", json(&symbols(component, text), text, ""));
             }
             Err(error) => out.diagnostics.push(error.clone()),
         }
@@ -63,6 +75,7 @@ fn of(component: &Component, text: &str, items: Vec<Item<'_>>) -> Vec<Symbol> {
                 let value = |wanted: &str| tag_attribute(attributes, text, wanted);
                 symbols.push(Symbol {
                     name: name(tag, value("id"), value("class")),
+                    kind: SymbolKind::Field,
                     span,
                     children: Vec::new(),
                 });
@@ -94,6 +107,7 @@ fn of(component: &Component, text: &str, items: Vec<Item<'_>>) -> Vec<Symbol> {
                 };
                 symbols.push(Symbol {
                     name: name(tag.text(text), value("id"), value("class")),
+                    kind: SymbolKind::Field,
                     span: *span,
                     children: of(component, text, outline::within(component, text, *children)),
                 });
@@ -140,11 +154,12 @@ fn name(tag: &str, id: Option<&str>, class: Option<&str>) -> String {
 }
 
 /// `symbols` as the official server lists them, each after the one it is in.
-fn json(symbols: &[Symbol], text: &str) -> String {
+/// `symbols` as JSON, those at the top in `container`.
+pub(crate) fn json(symbols: &[Symbol], text: &str, container: &str) -> String {
     let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
     let mut out = StructuredDataWriter::new(false);
     out.begin_array();
-    write(&mut out, &lines, symbols, "");
+    write(&mut out, &lines, symbols, container);
     out.end_array();
     out.finish()
 }

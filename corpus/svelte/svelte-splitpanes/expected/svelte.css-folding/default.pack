@@ -1,0 +1,77 @@
+# rsvelte pack 1
+=== 2 example/src/routes/+page.svelte	folding.json
+[]
+=== 596 src/lib/Splitpanes.svelte	folding.json
+[{"startLine":1151,"endLine":1152},{"startLine":1154,"endLine":1155},{"startLine":1158,"endLine":1211},{"startLine":1162,"endLine":1163},{"startLine":1165,"endLine":1166},{"startLine":1168,"endLine":1169},{"startLine":1171,"endLine":1200},{"startLine":1175,"endLine":1176},{"startLine":1178,"endLine":1179},{"startLine":1182,"endLine":1185,"kind":"comment"},{"startLine":1186,"endLine":1187},{"startLine":1189,"endLine":1190},{"startLine":1193,"endLine":1195},{"startLine":1198,"endLine":1199},{"startLine":1203,"endLine":1204},{"startLine":1206,"endLine":1207},{"startLine":1209,"endLine":1210}]
+=== 2 src/lib/internal/GatheringRound.svelte	folding.json
+[]
+=== 571 src/routes/+layout.svelte	folding.json
+[{"startLine":82,"endLine":87},{"startLine":90,"endLine":91},{"startLine":94,"endLine":99},{"startLine":102,"endLine":108},{"startLine":111,"endLine":120},{"startLine":124,"endLine":125},{"startLine":128,"endLine":131},{"startLine":134,"endLine":139},{"startLine":142,"endLine":143},{"startLine":146,"endLine":147},{"startLine":150,"endLine":154},{"startLine":157,"endLine":161},{"startLine":164,"endLine":197},{"startLine":165,"endLine":167},{"startLine":170,"endLine":175},{"startLine":178,"endLine":179},{"startLine":182,"endLine":188},{"startLine":191,"endLine":196}]
+=== 2 src/routes/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/add-remove-panes/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/change-orientation/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/change-orientation/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/default-size/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/default-size/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/disable-dbl-click/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/disable-dbl-click/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/listen-to-events/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/listen-to-events/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/lock-layout/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/lock-layout/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/min-max/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/min-max/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/prog-resize/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/prog-resize/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/push-other-panes/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/push-other-panes/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/reordering-panes/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/reordering-panes/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/snap/middle/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/snap/middle/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/snap/min-max/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/snap/min-max/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/snap/simple/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/snap/simple/code.svelte	folding.json
+[]
+=== 2 src/routes/examples/styling/app-layout/+page.svelte	folding.json
+[]
+=== 451 src/routes/examples/styling/app-layout/code.svelte	folding.json
+[{"startLine":38,"endLine":62},{"startLine":39,"endLine":40},{"startLine":42,"endLine":61},{"startLine":46,"endLine":54},{"startLine":56,"endLine":57},{"startLine":59,"endLine":60},{"startLine":64,"endLine":76},{"startLine":65,"endLine":69},{"startLine":71,"endLine":75},{"startLine":79,"endLine":86},{"startLine":80,"endLine":81},{"startLine":83,"endLine":85},{"startLine":88,"endLine":98},{"startLine":89,"endLine":92},{"startLine":94,"endLine":97}]
+=== 2 src/routes/examples/styling/splitters/+page.svelte	folding.json
+[]
+=== 271 src/routes/examples/styling/splitters/code.svelte	folding.json
+[{"startLine":29,"endLine":52},{"startLine":30,"endLine":31},{"startLine":33,"endLine":51},{"startLine":36,"endLine":44},{"startLine":46,"endLine":47},{"startLine":49,"endLine":50},{"startLine":54,"endLine":66},{"startLine":55,"endLine":59},{"startLine":61,"endLine":65}]
+=== 2 src/routes/examples/toggle-panes/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/toggle-panes/code.svelte	folding.json
+[]
+=== 2 src/routes/minified-size/+page.svelte	folding.json
+[]
+=== 2 src/routes/test/+page.svelte	folding.json
+[]

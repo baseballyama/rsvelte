@@ -1801,6 +1801,7 @@
 "svelte.compile" = "upstream bug: svelte 5.57.3 renames the reads of a `$$props` an `{#each}` or a snippet declares but not the declaration, so each read throws a ReferenceError"
 
 ["svelte/rsvelte/pattern/css/value-ends-outside-strings-and-urls.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser ends a rule at an unbalanced bracket in a declaration value"
 "svelte.format" = "upstream bug: oxc-css-parser 0.0.21 records no parse error for a value whose `(` or `[` an unbalanced `}` ends, so oxc formats a style block its error semantics reject."
 
 ["svelte/rsvelte/pattern/issues/3192-dollar-props-binding.svelte".skip]
@@ -1840,24 +1841,28 @@
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_double_quoted_value_is_content/16a88fbeb58ec9c8.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_leading_comment_is_content/f9a9ddcdcef60879.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_quoted_url_is_content/b386532cbe9926f3.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_a_single_quoted_value_is_content/2ffafb2f266c9dd0.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
@@ -1870,18 +1875,21 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_attribute_selector_value_is_content/e1d926c94d7529d3.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_unquoted_url_is_content/e40e97f4d6a6be6c.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_escaped_quote_does_not_reopen_the_string/dd4791d121b63c3e.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
@@ -1892,6 +1900,7 @@
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_comment_is_a_comment/4af889e4d7e202d4.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -1899,6 +1908,7 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_nested_at_rule_is_still_a_value/2fc806a64ddbf495.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -1913,6 +1923,7 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_string_is_a_declaration_value/4a4f09bc123bb7cb.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -1920,6 +1931,7 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_string_is_a_declaration_value/5012ab13505d74b5.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -1927,6 +1939,7 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_string_is_a_declaration_value/7881f7b8d8d61218.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -1934,6 +1947,7 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_string_is_a_declaration_value/8a2c6ab63566f277.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -1941,6 +1955,7 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_a_string_is_a_declaration_value/fe62b93807b9d785.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -1948,6 +1963,7 @@
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/a_terminator_inside_an_unquoted_url_is_a_declaration_value/88036cc31fc233f5.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -2145,12 +2161,14 @@
 "svelte.check" = "upstream bug: svelte2tsx throws on `export * from` in the instance script (\"Cannot read properties of undefined (reading 'kind')\"), so svelte-check reports that instead of type findings"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_inside_an_html_comment_is_content/37e835c52cab486b.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
 "svelte.lint" = "upstream bug: svelte-eslint-parser ends a style element at the first `</style>` in any case, even inside a string or a comment, so ESLint reports the parse error of the rest of the sheet read as markup"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte/pattern/css/html-comment-in-a-sheet.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no HTML comment in a style sheet"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.check" = "upstream bug: svelte2tsx blanks script/style bodies with regexes, so svelte-check reports the parse error of altered text"
@@ -3627,6 +3645,7 @@
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/tag_scanning_3393_3395_3450/text_after_a_style_closer_survives/0088599d9714f97a.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner does not end the style element at `</style x>`, so it reads what follows as CSS"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `</style` that other text follows before its `>` differently from Svelte"
 "svelte.check" = "upstream bug: svelte2tsx blanks a style sheet with a regular expression that needs `</style>`, so at another closer it leaves the CSS in its TSX and TypeScript reports it as JSX"
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 snips a style sheet only before `</style\\s*>`, so at `</style x>` it keeps none of the sheet and prints the element empty"
@@ -3634,6 +3653,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `</style` that other text follows before its `>` differently from Svelte"
 
 ["svelte/rsvelte-tests-core-3/tag_scanning_3393_3395_3450/text_after_a_style_closer_survives/1bb2b4aed0a9a6d2.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner does not end the style element at `</style x>`, so it reads what follows as CSS"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `</style` that other text follows before its `>` differently from Svelte"
 "svelte.check" = "upstream bug: svelte2tsx blanks a style sheet with a regular expression that needs `</style>`, so at another closer it leaves the CSS in its TSX and TypeScript reports it as JSX"
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 snips a style sheet only before `</style\\s*>`, so at `</style x>` it keeps none of the sheet and prints the element empty"
@@ -3641,6 +3661,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `</style` that other text follows before its `>` differently from Svelte"
 
 ["svelte/rsvelte-tests-core-3/tag_scanning_3393_3395_3450/text_after_a_style_closer_survives/70dafcc981faebbf.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner does not end the style element at `</style x>`, so it reads what follows as CSS"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `</style` that other text follows before its `>` differently from Svelte"
 "svelte.check" = "upstream bug: svelte2tsx blanks a style sheet with a regular expression that needs `</style>`, so at another closer it leaves the CSS in its TSX and TypeScript reports it as JSX"
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 snips a style sheet only before `</style\\s*>`, so at `</style x>` it keeps none of the sheet and prints the element empty"
@@ -3648,6 +3669,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `</style` that other text follows before its `>` differently from Svelte"
 
 ["svelte/rsvelte-tests-core-3/tag_scanning_3393_3395_3450/text_after_a_style_closer_survives/cfe410676d33493a.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner does not end the style element at `</style x>`, so it reads what follows as CSS"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `</style` that other text follows before its `>` differently from Svelte"
 "svelte.check" = "upstream bug: svelte2tsx blanks a style sheet with a regular expression that needs `</style>`, so at another closer it leaves the CSS in its TSX and TypeScript reports it as JSX"
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 snips a style sheet only before `</style\\s*>`, so at `</style x>` it keeps none of the sheet and prints the element empty"
@@ -4847,11 +4869,13 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a component named like `script` or `style` as that element"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_uppercase_closing_tag_is_content_too/51a8d7c4f585bd3a.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.lint" = "upstream bug: svelte-eslint-parser finds the end of a `<style>` block ignoring case, so a `</STYLE>` in the style sheet ends it, which Svelte does not"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
 ["svelte/rsvelte-tests-core-3/style_terminator_3593/near_misses_are_not_terminators/024c029169d7ee6b.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.lint" = "upstream bug: svelte-eslint-parser finds the end of a `<style>` block ignoring case, so a `</STYLE>` in the style sheet ends it, which Svelte does not"
@@ -6238,12 +6262,15 @@
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/a_combinator_run_survives_into_the_output/77402219e32d2788.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/a_combinator_run_survives_into_the_output/ad0722d656344ac1.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/a_combinator_run_survives_into_the_output/e324137bddc91e3d.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/an_empty_selector_list_entry_is_rejected/381ba85d95b7646f.svelte".skip]
@@ -6259,6 +6286,7 @@
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/the_column_combinator_is_read_and_a_lone_bar_is_not/137461be352be229.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/the_column_combinator_is_read_and_a_lone_bar_is_not/9b5baa38cc0628f7.svelte".skip]
@@ -6271,6 +6299,7 @@
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_trailing_combinator_parse/a_combinator_with_a_compound_after_it_is_still_accepted/7f98164e863b4c2b.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_trailing_combinator_parse/a_pseudo_class_argument_is_reported_at_its_closing_paren/653255fa642793c7.svelte".skip]
@@ -6280,39 +6309,51 @@
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#invalid-selector-prelude-verbatim"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/a_handled_combinator_to_the_left_is_still_out_of_reach/495b4bfd88da5fff.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/a_handled_combinator_to_the_left_is_still_out_of_reach/e4f91189297b4f5d.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/a_trailing_global_does_not_become_the_subject/3f98f53e0aae2abd.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/a_trailing_global_does_not_become_the_subject/dc18ea8e2edf2c93.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/only_the_subject_side_of_an_unhandled_combinator_is_scoped/0c2830ba8ab771c3.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/only_the_subject_side_of_an_unhandled_combinator_is_scoped/5782d4090d48f276.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/the_reachable_side_alone_can_still_prune_the_rule/0aae59114920fe82.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/the_reachable_side_alone_can_still_prune_the_rule/55f373405d401ca1.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/the_unreachable_side_does_not_decide_whether_the_rule_is_used/0c438ac898670688.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/the_unreachable_side_does_not_decide_whether_the_rule_is_used/8ee1e54d974ee0c2.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/the_walk_resumes_on_handled_combinators_to_the_right/040cf6cdeaf5a855.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-1/css_unhandled_combinator_scope_3404/the_walk_resumes_on_handled_combinators_to_the_right/8bd4e3ace705207b.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte-tests-core-2/import_span_comment_hoist/a_comment_after_the_from_keyword_survives/c8d5e10ffc3d371e.svelte".skip]
@@ -6442,9 +6483,11 @@
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 
 ["svelte/rsvelte-tests-formatter/style_block/a_tab_indented_body_never_mixes_tabs_into_the_block_indent/1df5e59116f7f0aa.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte-tests-formatter/style_block/tab_and_space_indented_bodies_format_identically/43b565c81ef722ff.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte-tests-formatter/typescript/reflow_does_not_touch_block_comment_with_sibling_as_union/34f277beb33d1857.svelte".skip]
@@ -6528,12 +6571,15 @@
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 
 ["svelte/rsvelte/pattern/css/consecutive-and-column-combinators.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte/pattern/issues/3404-repeated-combinators.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
 ["svelte/rsvelte/pattern/issues/3404-unhandled-combinator-scope.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `||` or `>>` combinator, so it names and spans the selector differently"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#combinator-spacing"
 
 ["svelte/rsvelte/pattern/issues/3498-class-rune-linebreak-separators.svelte".skip]
@@ -6952,6 +6998,7 @@
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#error-semantics (a declaration with no property name is invalid CSS)"
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/well_formed_attribute_selectors_are_unchanged/0592fabc0b394bfa.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser leaves the `]` of an attribute selector with a flag out of the selector's name"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#error-semantics (the Selectors grammar allows a case flag only after a matcher, so `[x i]` is invalid)"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary01-input.svelte".skip]
@@ -7098,6 +7145,8 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a regular expression or a comment in an expression as markup, so it offers other completions or none after it"
 
 ["svelte/svelte-spa-router/test/app/src/App.svelte".skip]
+"svelte.css-folding" = "upstream bug: svelte-language-server 0.18.6 finds no style element in this component, after an attribute expression that holds the regular expression `/\\/*\\/hi/`"
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6 finds no style element in this component, after an attribute expression that holds the regular expression `/\\/*\\/hi/`"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a regular expression or a comment in an expression as markup, so it folds the markup after it differently"
 "svelte.folding" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a regular expression or a comment in an expression as markup, so it folds the markup after it differently"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a regular expression or a comment in an expression as markup, so it shows no hover or another element's after it"
@@ -7139,6 +7188,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a regular expression or a comment in an expression as markup, so it offers other completions or none after it"
 
 ["svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_closing_tag_with_a_space_before_the_bracket_is_content/5c2c2e9d9a7148a8.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends the style element at a `</style` the style sheet holds in a string, a comment or a URL"
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a `<style>` at a `</style>` inside CSS, where Svelte reads it as CSS"
 
@@ -10414,6 +10464,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
 ["svelte/rsvelte-tests-core-1/css_value_scan_4046/url_is_the_one_bracket_the_value_scan_tracks/5bd6abcfaa820401.svelte".skip]
+"svelte.css-folding" = "upstream bug: svelte-language-server 0.18.6's CSS scanner counts the `{` in an unquoted `url(…)` as a brace, so the rule's braces do not pair"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6 decides a place is inside `{...}` or a script by its own scan of braces, which counts a brace in a string, a comment or a style sheet, so it offers no completions there"
 
 ["svelte/rsvelte-tests-core-3/svelte_component_validation/h053_special_element_event_capture_excludes_pointercapture/dffa2cd8b5b04051.svelte".skip]
@@ -10697,3 +10748,39 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx/template/utils/source/tests/skips_comments_before_the_last_attribute_and_scans_trailing_comments/bff680a188b58c77.svelte".skip]
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside a `//` comment, which Svelte reads as part of the tag"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/no-nested-style-tag/invalid/nested-in-snippet-input.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6 reads a `<style>` inside a block as the component's style sheet, where Svelte reads the top-level one"
+
+["svelte/rsvelte/lint/no-nested-style-tag/03-nested-in-blocks.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6 reads a `<style>` inside a block as the component's style sheet, where Svelte reads the top-level one"
+
+["svelte/rsvelte/lint/no-nested-style-tag/09-snippet-body.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6 reads a `<style>` inside a block as the component's style sheet, where Svelte reads the top-level one"
+
+["svelte/rsvelte/lint/no-nested-style-tag/12-key-and-each-else.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6 reads a `<style>` inside a block as the component's style sheet, where Svelte reads the top-level one"
+
+["svelte/rsvelte/pattern/css/declaration-without-property-or-colon.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads a declaration without a property or a colon as rules"
+
+["svelte/svelte/packages/svelte/tests/css/samples/container-query/input.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `@container style(…)` query, so it lists no rule in it"
+
+["svelte/svelte/packages/svelte/tests/css/samples/media-query/input.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser reads no `calc()` range in a media query, so it cuts the query's name"
+
+["svelte/svelte/packages/svelte/tests/preprocess/samples/filename/output.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser ends a rule at the value `file.svelte`"
+
+["svelte/svelte/packages/svelte/tests/preprocess/samples/style-async/input.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser ends a rule at the value `$brand`"
+
+["svelte/svelte/packages/svelte/tests/validator/samples/css-invalid-combinator-selector-1/input.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser leaves a leading combinator out of a selector, which Svelte rejects at the top level"
+
+["svelte/svelte/packages/svelte/tests/validator/samples/css-invalid-combinator-selector-2/input.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser leaves a leading combinator out of a selector, which Svelte rejects at the top level"
+
+["svelte/svelte/packages/svelte/tests/validator/samples/css-invalid-combinator-selector-3/input.svelte".skip]
+"svelte.css-symbols" = "upstream bug: svelte-language-server 0.18.6's CSS parser leaves a leading combinator out of a selector, which Svelte rejects at the top level"

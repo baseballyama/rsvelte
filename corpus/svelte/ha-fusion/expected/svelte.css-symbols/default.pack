@@ -1,0 +1,35 @@
+# rsvelte pack 1
+=== 2 src/lib/Components/CustomJs.svelte	symbols.json
+[]
+=== 605 src/lib/Components/Loader.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":21,"character":1},"end":{"line":27,"character":2}}},{"name":"svg","containerName":"style","range":{"start":{"line":29,"character":1},"end":{"line":37,"character":2}}},{"name":"circle","containerName":"style","range":{"start":{"line":39,"character":1},"end":{"line":44,"character":2}}},{"name":"@keyframes rotate","containerName":"style","range":{"start":{"line":46,"character":1},"end":{"line":50,"character":2}}},{"name":"@keyframes dash","containerName":"style","range":{"start":{"line":52,"character":1},"end":{"line":65,"character":2}}}]
+=== 2 src/lib/Drawer/AppearanceButton.svelte	symbols.json
+[]
+=== 117 src/lib/Drawer/CodeButton.svelte	symbols.json
+[{"name":"span","containerName":"style","range":{"start":{"line":38,"character":1},"end":{"line":40,"character":2}}}]
+=== 124 src/lib/Drawer/SayButton.svelte	symbols.json
+[{"name":".response","containerName":"style","range":{"start":{"line":133,"character":1},"end":{"line":136,"character":2}}}]
+=== 372 src/lib/Drawer/Separator.svelte	symbols.json
+[{"name":"hr","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":9,"character":2}}},{"name":"@media all and (max-width: 768px)","containerName":"style","range":{"start":{"line":12,"character":1},"end":{"line":16,"character":2}}},{"name":"hr","containerName":"style","range":{"start":{"line":13,"character":2},"end":{"line":15,"character":3}}}]
+=== 119 src/lib/Drawer/SidebarButton.svelte	symbols.json
+[{"name":"figure","containerName":"style","range":{"start":{"line":36,"character":1},"end":{"line":39,"character":2}}}]
+=== 2 src/lib/Drawer/ViewButton.svelte	symbols.json
+[]
+=== 115 src/lib/Main/Camera/Broken.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":15,"character":2}}}]
+=== 233 src/lib/Main/DragIndicator.svelte	symbols.json
+[{"name":".icon","containerName":"style","range":{"start":{"line":13,"character":1},"end":{"line":17,"character":2}}},{"name":"div","containerName":"style","range":{"start":{"line":19,"character":1},"end":{"line":27,"character":2}}}]
+=== 2 src/lib/Modal/LightModal.svelte	symbols.json
+[]
+=== 1908 src/lib/Modal/PictureElements/HelpOverlay.svelte	symbols.json
+[{"name":"button","containerName":"style","range":{"start":{"line":125,"character":1},"end":{"line":134,"character":2}}},{"name":".container","containerName":"style","range":{"start":{"line":136,"character":1},"end":{"line":143,"character":2}}},{"name":".section","containerName":"style","range":{"start":{"line":145,"character":1},"end":{"line":149,"character":2}}},{"name":"h2","containerName":"style","range":{"start":{"line":151,"character":1},"end":{"line":156,"character":2}}},{"name":"ul","containerName":"style","range":{"start":{"line":158,"character":1},"end":{"line":162,"character":2}}},{"name":"li","containerName":"style","range":{"start":{"line":164,"character":1},"end":{"line":169,"character":2}}},{"name":"kbd","containerName":"style","range":{"start":{"line":171,"character":1},"end":{"line":179,"character":2}}},{"name":".close-overlay","containerName":"style","range":{"start":{"line":181,"character":1},"end":{"line":194,"character":2}}},{"name":".close-overlay:hover","containerName":"style","range":{"start":{"line":196,"character":1},"end":{"line":198,"character":2}}},{"name":"@media (min-width: 1024px)","containerName":"style","range":{"start":{"line":200,"character":1},"end":{"line":204,"character":2}}},{"name":".container","containerName":"style","range":{"start":{"line":201,"character":2},"end":{"line":203,"character":3}}},{"name":"@media (max-width: 1023px) and (min-width: 768px)","containerName":"style","range":{"start":{"line":206,"character":1},"end":{"line":210,"character":2}}},{"name":".container","containerName":"style","range":{"start":{"line":207,"character":2},"end":{"line":209,"character":3}}},{"name":"@media (max-width: 767px)","containerName":"style","range":{"start":{"line":212,"character":1},"end":{"line":216,"character":2}}},{"name":".container","containerName":"style","range":{"start":{"line":213,"character":2},"end":{"line":215,"character":3}}}]
+=== 471 src/lib/Settings/CustomJs.svelte	symbols.json
+[{"name":".container","containerName":"style","range":{"start":{"line":19,"character":1},"end":{"line":23,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":25,"character":1},"end":{"line":29,"character":2}}},{"name":"p:hover","containerName":"style","range":{"start":{"line":31,"character":1},"end":{"line":33,"character":2}}},{"name":"code","containerName":"style","range":{"start":{"line":35,"character":1},"end":{"line":40,"character":2}}}]
+=== 466 src/lib/Settings/Logout.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":39,"character":1},"end":{"line":44,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":46,"character":1},"end":{"line":50,"character":2}}},{"name":"p:hover","containerName":"style","range":{"start":{"line":52,"character":1},"end":{"line":54,"character":2}}},{"name":"button","containerName":"style","range":{"start":{"line":56,"character":1},"end":{"line":59,"character":2}}}]
+=== 346 src/lib/Settings/Token.svelte	symbols.json
+[{"name":"a","containerName":"style","range":{"start":{"line":31,"character":1},"end":{"line":33,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":35,"character":1},"end":{"line":39,"character":2}}},{"name":"p:hover","containerName":"style","range":{"start":{"line":41,"character":1},"end":{"line":43,"character":2}}}]
+=== 468 src/lib/Settings/Version.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":145,"character":1},"end":{"line":150,"character":2}}},{"name":"button","containerName":"style","range":{"start":{"line":152,"character":1},"end":{"line":158,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":160,"character":1},"end":{"line":164,"character":2}}},{"name":"a","containerName":"style","range":{"start":{"line":166,"character":1},"end":{"line":168,"character":2}}}]
+=== 655 src/routes/+layout.svelte	symbols.json
+[{"name":":global(body, html)","containerName":"style","range":{"start":{"line":40,"character":1},"end":{"line":45,"character":2}}},{"name":":global(html)","containerName":"style","range":{"start":{"line":47,"character":1},"end":{"line":51,"character":2}}},{"name":":global(body)","containerName":"style","range":{"start":{"line":53,"character":1},"end":{"line":62,"character":2}}},{"name":":global(*, *::before, *::after, *:focus)","containerName":"style","range":{"start":{"line":64,"character":1},"end":{"line":66,"character":2}}},{"name":".backdrop","containerName":"style","range":{"start":{"line":68,"character":1},"end":{"line":79,"character":2}}}]

@@ -10,6 +10,7 @@ pub mod folding;
 pub mod hover;
 pub mod markup;
 mod outline;
+pub mod stylesheet;
 pub mod symbols;
 
 static PLUGIN: Plugin = Plugin {
@@ -25,6 +26,8 @@ pub fn register(registry: &mut Registry) {
     registry.plugin(&PLUGIN);
     rsvelte_svelte_syntax::register(registry);
     registry.task(completion::Completions);
+    registry.task(stylesheet::folding::StylesheetFolding);
+    registry.task(stylesheet::symbols::StylesheetSymbols);
     registry.task(folding::Folding);
     registry.task(hover::Hovers);
     registry.task(symbols::Symbols);

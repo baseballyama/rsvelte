@@ -1,0 +1,63 @@
+# rsvelte pack 1
+=== 2 src/lib/components/Canvas.svelte	folding.json
+[]
+=== 2 src/lib/components/Layer.svelte	folding.json
+[]
+=== 406 src/routes/_components/Code.svelte	folding.json
+[{"startLine":61,"endLine":67},{"startLine":70,"endLine":74},{"startLine":77,"endLine":78},{"startLine":81,"endLine":88},{"startLine":91,"endLine":92},{"startLine":95,"endLine":109},{"startLine":112,"endLine":113},{"startLine":116,"endLine":118},{"startLine":121,"endLine":123},{"startLine":126,"endLine":132},{"startLine":135,"endLine":136},{"startLine":139,"endLine":140},{"startLine":143,"endLine":151}]
+=== 2 src/routes/_components/Demo/Blob.svelte	folding.json
+[]
+=== 2 src/routes/_components/Demo/Circle.svelte	folding.json
+[]
+=== 31 src/routes/_components/Demo/Demo.svelte	folding.json
+[{"startLine":41,"endLine":45}]
+=== 2 src/routes/_components/Demo/DemoLayer.svelte	folding.json
+[]
+=== 2 src/routes/_components/Demo/Rect.svelte	folding.json
+[]
+=== 2 src/routes/_components/Demo/Text.svelte	folding.json
+[]
+=== 2 src/routes/_components/Demo/Tooltip.svelte	folding.json
+[]
+=== 31 src/routes/_components/Example.svelte	folding.json
+[{"startLine":24,"endLine":29}]
+=== 732 src/routes/_components/Layout.svelte	folding.json
+[{"startLine":87,"endLine":88},{"startLine":91,"endLine":94},{"startLine":97,"endLine":101},{"startLine":104,"endLine":111},{"startLine":115,"endLine":116},{"startLine":119,"endLine":121},{"startLine":124,"endLine":126},{"startLine":129,"endLine":131},{"startLine":134,"endLine":135},{"startLine":138,"endLine":149},{"startLine":152,"endLine":153},{"startLine":156,"endLine":202},{"startLine":157,"endLine":160},{"startLine":163,"endLine":170},{"startLine":173,"endLine":174},{"startLine":178,"endLine":179},{"startLine":182,"endLine":195},{"startLine":198,"endLine":201},{"startLine":205,"endLine":231},{"startLine":206,"endLine":212},{"startLine":215,"endLine":219},{"startLine":222,"endLine":226},{"startLine":229,"endLine":230}]
+=== 91 src/routes/_components/NavMenu.svelte	folding.json
+[{"startLine":26,"endLine":28},{"startLine":31,"endLine":33},{"startLine":36,"endLine":40}]
+=== 91 src/routes/examples/canvas-svg/App.svelte	folding.json
+[{"startLine":39,"endLine":41},{"startLine":44,"endLine":47},{"startLine":50,"endLine":52}]
+=== 2 src/routes/examples/canvas-svg/Bubble.svelte	folding.json
+[]
+=== 2 src/routes/examples/dvd-bounce/App.svelte	folding.json
+[]
+=== 2 src/routes/examples/dvd-bounce/Background.svelte	folding.json
+[]
+=== 2 src/routes/examples/dvd-bounce/Logo.svelte	folding.json
+[]
+=== 2 src/routes/examples/globe/App.svelte	folding.json
+[]
+=== 2 src/routes/examples/hello-world/App.svelte	folding.json
+[]
+=== 2 src/routes/examples/layer-events/App.svelte	folding.json
+[]
+=== 2 src/routes/examples/layer-events/Ball.svelte	folding.json
+[]
+=== 31 src/routes/examples/pixel-ratio/App.svelte	folding.json
+[{"startLine":68,"endLine":74}]
+=== 2 src/routes/examples/reactive-render/App.svelte	folding.json
+[]
+=== 2 src/routes/examples/resize/App.svelte	folding.json
+[]
+=== 2 src/routes/examples/resize/ResizableLayer.svelte	folding.json
+[]
+=== 2 src/routes/examples/resize/ResizableLayerHandle.svelte	folding.json
+[]
+=== 2 src/routes/examples/resize/ResizableLayerSurface.svelte	folding.json
+[]
+=== 2 src/routes/examples/scatterplot/App.svelte	folding.json
+[]
+=== 2 src/routes/examples/scatterplot/Axis.svelte	folding.json
+[]
+=== 2 src/routes/examples/scatterplot/Point.svelte	folding.json
+[]

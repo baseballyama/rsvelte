@@ -1,0 +1,29 @@
+# rsvelte pack 1
+=== 289 src/lib/DateInput.svelte	folding.json
+[{"startLine":260,"endLine":261},{"startLine":262,"endLine":278},{"startLine":274,"endLine":276},{"startLine":277,"endLine":278},{"startLine":279,"endLine":284},{"startLine":282,"endLine":283},{"startLine":285,"endLine":294},{"startLine":289,"endLine":290},{"startLine":293,"endLine":294}]
+=== 801 src/lib/DatePicker.svelte	folding.json
+[{"startLine":361,"endLine":377},{"startLine":375,"endLine":376},{"startLine":378,"endLine":379},{"startLine":380,"endLine":384},{"startLine":385,"endLine":398},{"startLine":390,"endLine":391},{"startLine":399,"endLine":400},{"startLine":401,"endLine":402},{"startLine":403,"endLine":407},{"startLine":408,"endLine":424},{"startLine":419,"endLine":421},{"startLine":422,"endLine":423},{"startLine":425,"endLine":442},{"startLine":443,"endLine":446},{"startLine":447,"endLine":450},{"startLine":451,"endLine":455},{"startLine":456,"endLine":457},{"startLine":458,"endLine":485},{"startLine":468,"endLine":469},{"startLine":470,"endLine":472},{"startLine":473,"endLine":474},{"startLine":475,"endLine":476},{"startLine":477,"endLine":479},{"startLine":480,"endLine":481},{"startLine":482,"endLine":485}]
+=== 161 src/lib/TimePicker.svelte	folding.json
+[{"startLine":205,"endLine":214},{"startLine":215,"endLine":226},{"startLine":221,"endLine":222},{"startLine":223,"endLine":224},{"startLine":225,"endLine":226}]
+=== 1024 src/routes/+layout.svelte	folding.json
+[{"startLine":98,"endLine":114},{"startLine":115,"endLine":126},{"startLine":127,"endLine":134},{"startLine":135,"endLine":136},{"startLine":137,"endLine":139},{"startLine":140,"endLine":142},{"startLine":143,"endLine":146},{"startLine":147,"endLine":168},{"startLine":155,"endLine":156},{"startLine":157,"endLine":161},{"startLine":160,"endLine":231},{"startLine":162,"endLine":164},{"startLine":165,"endLine":166},{"startLine":169,"endLine":175},{"startLine":174,"endLine":175},{"startLine":176,"endLine":181},{"startLine":182,"endLine":183},{"startLine":184,"endLine":186},{"startLine":187,"endLine":189},{"startLine":190,"endLine":192},{"startLine":193,"endLine":197},{"startLine":196,"endLine":197},{"startLine":198,"endLine":201},{"startLine":202,"endLine":216},{"startLine":209,"endLine":211},{"startLine":212,"endLine":213},{"startLine":214,"endLine":215},{"startLine":217,"endLine":221},{"startLine":219,"endLine":231},{"startLine":222,"endLine":227},{"startLine":228,"endLine":229},{"startLine":230,"endLine":231}]
+=== 65 src/routes/+page.svelte	folding.json
+[{"startLine":119,"endLine":125},{"startLine":123,"endLine":124}]
+=== 2 src/routes/404/+page.svelte	folding.json
+[]
+=== 2 src/routes/DemoDateInput.svelte	folding.json
+[]
+=== 2 src/routes/DemoDatePicker.svelte	folding.json
+[]
+=== 2 src/routes/bug/+page.svelte	folding.json
+[]
+=== 2 src/routes/bug/isdisableddate/+page.svelte	folding.json
+[]
+=== 2 src/routes/bug/timeprecision/+page.svelte	folding.json
+[]
+=== 2 src/routes/demo/+page.svelte	folding.json
+[]
+=== 245 src/routes/prop.svelte	folding.json
+[{"startLine":74,"endLine":79},{"startLine":78,"endLine":79},{"startLine":80,"endLine":85},{"startLine":83,"endLine":84},{"startLine":86,"endLine":98},{"startLine":96,"endLine":102},{"startLine":99,"endLine":100},{"startLine":101,"endLine":102}]
+=== 181 src/routes/split.svelte	folding.json
+[{"startLine":14,"endLine":28},{"startLine":24,"endLine":25},{"startLine":26,"endLine":27},{"startLine":29,"endLine":36},{"startLine":30,"endLine":34},{"startLine":35,"endLine":36}]

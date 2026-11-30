@@ -1,0 +1,1343 @@
+# rsvelte pack 1
+=== 2 packages/skeleton-svelte/src/components/accordion/anatomy/item-content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/accordion/anatomy/item-indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/accordion/anatomy/item-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/accordion/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/accordion/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/accordion/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/accordion/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/app-bar/anatomy/headline.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/app-bar/anatomy/lead.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/app-bar/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/app-bar/anatomy/toolbar.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/app-bar/anatomy/trail.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/avatar/anatomy/fallback.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/avatar/anatomy/image.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/avatar/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/avatar/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/avatar/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/autoplay-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/indicator-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/item-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/next-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/prev-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/progress-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/carousel/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/collapsible/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/collapsible/anatomy/indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/collapsible/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/collapsible/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/collapsible/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/collapsible/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/clear-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/item-group-label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/item-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/item-indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/item-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/positioner.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/combobox/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/month-select.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/next-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/positioner.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/preset-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/prev-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/range-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/table-body.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/table-head.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/table-header.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/table-row.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/table.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/view-control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/view-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/view.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/date-picker/anatomy/year-select.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/backdrop.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/close-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/description.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/positioner.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/title.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/dialog/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/clear-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/dropzone.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/hidden-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/item-delete-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/item-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/item-name.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/item-size-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/file-upload/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/body.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/close-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/drag-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/header.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/positioner.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/resize-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/stage-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/title.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/floating-panel/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/item-group-label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/item-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/item-indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/item-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/listbox/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/locale-provider/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/locale-provider/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/marquee/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/marquee/anatomy/edge.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/marquee/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/marquee/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/marquee/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/marquee/anatomy/viewport.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/arrow-tip.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/arrow.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/context-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/item-group-label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/item-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/item-indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/item-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/option-item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/positioner.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/separator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/trigger-item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/menu/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/footer.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/header.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/menu.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-anchor.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/navigation/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/ellipsis.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/first-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/last-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/next-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/prev-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/pagination/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/anchor.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/arrow-tip.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/arrow.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/close-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/description.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/positioner.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/title.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/popover/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/portal/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/circle-range.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/circle-track.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/circle.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/range.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/track.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/progress/anatomy/value-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/qr-code/anatomy/download-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/qr-code/anatomy/frame.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/qr-code/anatomy/overlay.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/qr-code/anatomy/pattern.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/qr-code/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/qr-code/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/qr-code/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/rating-group/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/rating-group/anatomy/hidden-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/rating-group/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/rating-group/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/rating-group/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/rating-group/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/rating-group/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-hidden-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/segmented-control/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/hidden-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/marker-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/marker.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/range.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/thumb.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/track.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/slider/anatomy/value-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/list.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/next-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/prev-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/separator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/steps/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/switch/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/switch/anatomy/hidden-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/switch/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/switch/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/switch/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/switch/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/switch/anatomy/thumb.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tabs/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tabs/anatomy/indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tabs/anatomy/list.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tabs/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tabs/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tabs/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tabs/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/clear-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/hidden-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/item-delete-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/item-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/item-preview.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/item-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tags-input/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/action-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/close-trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/description.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/message.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toast/anatomy/title.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toggle-group/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/toggle-group/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow-tip.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/positioner.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tooltip/anatomy/trigger.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-content.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indent-guide.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indicator.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-text.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/branch.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/item.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/label.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/node-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/node-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/root-context.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/root-provider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/root.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/components/tree-view/anatomy/tree.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/calendar.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/check.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/chevron-down.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/chevron-left.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/chevron-right.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/star-empty.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/star-full.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/star-half.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/src/internal/components/x.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/accordion.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/app-bar.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/avatar.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/carousel.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/collapsible.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/combobox.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/date-picker.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/dialog.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/file-upload.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/floating-panel.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/listbox.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/menu.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/navigation.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/pagination.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/popover.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/portal.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/progress.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/qr-code.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/rating-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/segmented-control.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/slider.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/steps.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/switch.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/tabs.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/tags-input.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/toast.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/toggle-group.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/tooltip.svelte	folding.json
+[]
+=== 2 packages/skeleton-svelte/test/components/tree-view.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/+layout.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/accordion/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/app-bar/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/avatar/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/carousel/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/collapsible/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/combobox/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/date-picker/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/dialog/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/file-upload/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/floating-panel/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/listbox/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/marquee/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/menu/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/pagination/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/popover/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/progress-circular/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/progress-linear/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/qr-code/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/rating-group/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/segmented-control/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/slider/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/steps/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/switch/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/tabs/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/tags-input/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/toast/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/toggle-group/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/tooltip/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/components/tree-view/+page.svelte	folding.json
+[]
+=== 2 playgrounds/skeleton-svelte/src/routes/light-switch.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/auth/auth-carousel.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/auth/link-account-button.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/auth/sign-in-button.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/auth/sign-out-button.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/auth/unlink-account-button.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/branding/skeleton.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/layout/decor-corners.svelte	folding.json
+[]
+=== 61 sites/plus.skeleton.dev/src/lib/components/layout/decor-stripes.svelte	folding.json
+[{"startLine":17,"endLine":19},{"startLine":21,"endLine":28}]
+=== 2 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/layout/page-header.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/a.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/blockquote.svelte	folding.json
+[]
+=== 121 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/code.svelte	folding.json
+[{"startLine":15,"endLine":19},{"startLine":21,"endLine":28},{"startLine":22,"endLine":24},{"startLine":26,"endLine":27}]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h1.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h2.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h3.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h4.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h5.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h6.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/hr.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/li.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/mark.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ol.svelte	folding.json
+[]
+=== 31 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte	folding.json
+[{"startLine":52,"endLine":56}]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/table.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ul.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/marquee/themes-marquee.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/lib/components/utlity/preview.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/+layout.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/account/api/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/account/billing/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/account/notifications/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/account/team/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/content/design/mesh/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/content/design/presets/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/content/design/themes/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/content/themes/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/content/ui-kit/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/legal/license/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/legal/privacy/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/legal/terms/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/overview/about/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/(app)/overview/pricing/+page.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/+error.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/+layout.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/auth/+layout.svelte	folding.json
+[]
+=== 2 sites/plus.skeleton.dev/src/routes/auth/sign-in/+page.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/design/iconography/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/design/spacing/default.svelte	folding.json
+[]
+=== 847 sites/skeleton.dev/src/components/examples/design/typography/semantic.svelte	folding.json
+[{"startLine":81,"endLine":87,"kind":"comment"},{"startLine":99,"endLine":105},{"startLine":103,"endLine":104},{"startLine":113,"endLine":117},{"startLine":115,"endLine":116},{"startLine":121,"endLine":125},{"startLine":123,"endLine":124},{"startLine":127,"endLine":131},{"startLine":129,"endLine":130},{"startLine":133,"endLine":137},{"startLine":135,"endLine":136},{"startLine":139,"endLine":143},{"startLine":141,"endLine":142},{"startLine":145,"endLine":149},{"startLine":147,"endLine":148},{"startLine":151,"endLine":155},{"startLine":153,"endLine":154},{"startLine":157,"endLine":163},{"startLine":161,"endLine":162},{"startLine":165,"endLine":169},{"startLine":167,"endLine":168},{"startLine":171,"endLine":175},{"startLine":173,"endLine":174},{"startLine":177,"endLine":179},{"startLine":181,"endLine":182},{"startLine":184,"endLine":185}]
+=== 2 sites/skeleton.dev/src/components/examples/design/typography/typescale.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/collapsible.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/controlled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/indicator.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/multiple.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/orientation.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/centered.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/extended.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/responsive.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/fallback.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/filter.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/orientation.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/overlap.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/text.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/alignment.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/controlled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/indicator.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/auto-highlight.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/custom-filter.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/disabled-item.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/group.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/multiple.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/controlled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/inline.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/min-max.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/presets.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/range.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/with-selects.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/alert-dialog.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/drawer.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/interaction.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/z-index.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/button.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/anchor-position.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/controlled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-dragging.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-resizing.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/resize-triggers.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/size-constraints.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled-item.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/group.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/multiple.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/search.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/marquee/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/context.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/group.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/nested.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/option.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dynamic-page-size.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/anchor.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/arrow.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/provider-pattern.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/z-index.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/portal/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/centered-content.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/color.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/custom-value-text.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/format.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/indeterminate.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/size.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/color.svelte	folding.json
+[]
+=== 181 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/custom-animation.svelte	folding.json
+[{"startLine":11,"endLine":28},{"startLine":12,"endLine":14},{"startLine":16,"endLine":17},{"startLine":19,"endLine":20},{"startLine":22,"endLine":23},{"startLine":25,"endLine":27}]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/height.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/indeterminate.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/native.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/orientation.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/clickable-download.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/frame-colors.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/overlay.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/custom-icons.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/half.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/label.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled-item.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/icons.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/orientation.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/read-only.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/color.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/disabled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/multiple-thumbs.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/readonly.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/controlled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/vertical.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/colors.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/list.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/thumb-icons.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/controlled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/fluid.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/navigation.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/vertical.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/color.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/custom-icon.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/provider.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/action.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/closable.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/meta.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/overlap.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/placement.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/promise.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/type.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/controlled.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/orientation.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/arrow.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/dir.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/provider-pattern.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/z-index.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/collapse-expand.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/lazy-loading.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/multiple-selection.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/colors.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/icons.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/bubbles.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/columns.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/feed.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/rows.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/input.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/popover.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/tooltip.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/featured.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/grid.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/masonry.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/quad.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-one.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-three.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-two.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/sticky-header.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/rows.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/carousel.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/multi-column.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/component.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/step-one.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/svg-filters/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/guides/cookbook/table-of-contents/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/page.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/buttons/svelte/group.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/assist.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/filter.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/input.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/suggestion.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/alertdialog.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/animation.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/fullscreen.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/lightdismiss.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/nonmodal.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/result.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/examples/tailwind-utilities/masks/default.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/landing-page/component-grid.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/landing-page/design-system.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/landing-page/tailwind-and-framework-components.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/header/drawer.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/header/framework.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/header/plus.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/header/search.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/header/sponsor.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/header/theme.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/header/version.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/large-language-models.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/open-in-stackblitz.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/preview.svelte	folding.json
+[]
+=== 2 sites/skeleton.dev/src/components/ui/table-of-contents.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/common/AppFooter/AppFooter.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/common/AppHeader/AppHeader.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/common/CodeBlock/CodeBlock.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/common/LightSwitch/LightSwitch.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/common/Logo/Logo.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/Controls.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBackgrounds.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBrand.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColors.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsCore.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsEdges.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsSpacing.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Edges/EdgeOption.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Edges/Edges.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/ExampleChart/ExampleChart.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Preview/Preview.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewComponents.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewPalette.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewTypography.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/routes/(app)/+layout.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/routes/(app)/+page.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/routes/(app)/themes/import/+page.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+layout.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+page.svelte	folding.json
+[]
+=== 2 sites/themes.skeleton.dev/src/routes/+layout.svelte	folding.json
+[]
