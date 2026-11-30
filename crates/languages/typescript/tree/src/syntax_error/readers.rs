@@ -208,8 +208,9 @@ impl Codeless {
     }
 }
 
-/// Whether the `arguments` that starts at `at` in `program` is one acorn rejects in a class, as
-/// Babel does: in a field's initializer or a static block, outside every non-arrow function.
+/// Whether the `arguments` that starts at `at` in `program` is one acorn rejects in a class: in a
+/// field's initializer outside every non-arrow function, or in a static block outside every
+/// function. Babel throws on each, and also on one in an arrow function in a static block.
 fn arguments_in_class(program: &Program<'_>, at: u32) -> bool {
     struct Find {
         words: UnreservedWords,

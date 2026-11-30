@@ -14,24 +14,34 @@ use super::javascript::script_errors;
 use super::{R, Span, Unsupported, in_typescript};
 
 /// The bodies of the scripts the plugin keeps as they are, as its parser throws on them;
-/// `rejected` is the first error a module rejects.
+/// `rejected` are the errors a module rejects, in source order.
 pub(super) fn unparsed_scripts(
     c: &Component,
     source_text: &str,
-    rejected: Option<&SyntaxError>,
+    rejected: &[SyntaxError],
 ) -> R<Vec<Span>> {
     let mut unparsed_scripts = thrown_scripts(c, source_text)?;
-    let rejected = rejected.filter(|rejected| !read_in_template(c, rejected));
-    let unparsed = |span: Span| {
-        (unparsed_scripts.iter()).any(|body| {
+    let unparsed = |scripts: &[Span], span: Span| {
+        scripts.iter().any(|body| {
             body.start_offset <= span.start_offset && span.end_offset <= body.end_offset
         })
     };
-    match rejected {
-        Some(rejected) if unparsed(rejected.diagnostic.span) => {}
-        Some(rejected) => unparsed_scripts.extend(unparsed_script(c, source_text, rejected)?),
-        None => unparsed_scripts
-            .extend(overriding_script(c, source_text).or_else(|| assertion_script(c, source_text))),
+    // The parser reads each script whole, so an error it reads on leaves the next one to decide.
+    for rejected in rejected
+        .iter()
+        .filter(|rejected| !read_in_template(c, rejected))
+    {
+        if !unparsed(&unparsed_scripts, rejected.diagnostic.span) {
+            unparsed_scripts.extend(unparsed_script(c, source_text, rejected)?);
+        }
+    }
+    for body in [
+        overriding_script(c, source_text),
+        assertion_script(c, source_text),
+    ] {
+        if let Some(body) = body.filter(|&body| !unparsed(&unparsed_scripts, body)) {
+            unparsed_scripts.push(body);
+        }
     }
     Ok(unparsed_scripts)
 }
