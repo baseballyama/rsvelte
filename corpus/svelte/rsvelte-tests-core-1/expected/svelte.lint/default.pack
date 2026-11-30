@@ -12268,25 +12268,6 @@
 1:32 1:34 svelte/html-self-closing "Disallow self-closing on HTML elements."
 1:34 1:49 svelte/valid-compile "Found default slot content alongside an explicit slot=\"default\"\nhttps://svelte.dev/e/slot_default_duplicate(slot_default_duplicate)"
 
-=== 951 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	lint.txt
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:11 4:13 no-unused-vars "'ok' is defined but never used."
-4:14 4:15 no-unused-vars "'$' is defined but never used."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:11 5:14 no-unused-vars "'ok2' is defined but never used."
-6:1 6:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-6:7 6:8 no-unused-vars "'$' is defined but never used."
-7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-10:6 10:7 no-unused-vars "'$' is defined but never used."
-10:6 10:7 svelte/valid-compile "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid(dollar_binding_invalid)"
-
-=== 310 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	lint.txt
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:11 2:12 no-unused-vars "'$' is defined but never used."
-2:11 2:12 svelte/valid-compile "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid(dollar_binding_invalid)"
-
 === 353 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	lint.txt
 1:2 1:11 no-undef "'Component' is not defined."
 1:32 1:34 svelte/html-self-closing "Disallow self-closing on HTML elements."
@@ -12305,29 +12286,6 @@
 
 === 97 compiler/tests/diagnostic_span_is_a_utf16_position_not_a_byte_offset/600ba409dcdc125e.svelte	lint.txt
 1:25 - - "Parsing error: Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate"
-
-=== 177 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	lint.txt
-3:6 3:13 svelte/valid-compile "A `:global` selector cannot be inside a pseudoclass\nhttps://svelte.dev/e/css_global_block_invalid_placement(css_global_block_invalid_placement)"
-
-=== 419 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	lint.txt
-3:13 3:15 svelte/consistent-selector-style "Selector should select by element type instead of class"
-8:9 8:11 svelte/consistent-selector-style "Selector should select by element type instead of class"
-8:9 8:11 svelte/valid-compile "A `:global` selector can only be modified if it is a descendant of other selectors\nhttps://svelte.dev/e/css_global_block_invalid_modifier_start(css_global_block_invalid_modifier_start)"
-
-=== 379 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	lint.txt
-3:13 3:15 svelte/consistent-selector-style "Selector should select by element type instead of class"
-8:2 8:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
-8:4 8:11 svelte/valid-compile "A `:global` selector cannot modify an existing selector\nhttps://svelte.dev/e/css_global_block_invalid_modifier(css_global_block_invalid_modifier)"
-
-=== 406 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	lint.txt
-3:2 3:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
-7:10 7:12 svelte/consistent-selector-style "Selector should select by element type instead of class"
-13:3 13:13 svelte/valid-compile "A top-level `:global {...}` block can only contain rules, not declarations\nhttps://svelte.dev/e/css_global_block_invalid_declaration(css_global_block_invalid_declaration)"
-
-=== 377 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	lint.txt
-3:2 3:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
-7:2 7:4 svelte/consistent-selector-style "Selector should select by element type instead of class"
-7:5 7:14 svelte/valid-compile "A `:global` selector cannot follow a `>` combinator\nhttps://svelte.dev/e/css_global_block_invalid_combinator(css_global_block_invalid_combinator)"
 
 === 310 compiler/tests/dollar_import_diagnostic_uses_the_imported_identifier/22cf7bd0b1ec7220.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -15637,10 +15595,6 @@
 === 343 css_sass_error_position/a_pseudo_element_and_a_vendor_prefix_read_as_names_too/86105588f2241e84.svelte	lint.txt
 1:1 4:9 svelte/valid-style-parse "Error parsing style element. Error message: \"css_sass_error_position/a_pseudo_element_and_a_vendor_prefix_read_as_names_too/86105588f2241e84.svelte:2:10: Missed semicolon\""
 3:9 3:9 svelte/valid-compile "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier(css_expected_identifier)"
-
-=== 353 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	lint.txt
-1:1 3:9 svelte/valid-style-parse "Error parsing style element. Error message: \"css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte:2:2: Unknown word this\""
-3:1 3:1 svelte/valid-compile "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier(css_expected_identifier)"
 
 === 172 css_sass_error_position/unprocessed_indented_sass_errors_after_the_first_property_colon/b00e59ebc1ef01f6.svelte	lint.txt
 1:1 4:9 svelte/valid-style-parse "Found unsupported style element language \"sass\""

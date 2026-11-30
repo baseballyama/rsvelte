@@ -627,12 +627,38 @@ https://svelte.dev/e/block_invalid_elseif
   7 | {:elseif b}
   8 | 	B
 
+=== 84 errors/expected_token_radix_number_cut_short.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+> 1 | {1 0b12}
+    |   ^
+  2 |
+
 === 80 errors/inspect_trace_generator.svelte	svelte
 <script>
   function* items() {
     $inspect.trace();
     yield 1;
   }
+</script>
+
+=== 62 errors/js_parse_error_arguments_in_static_block.svelte	svelte
+<script>
+	class A {
+		static {
+			arguments;
+		}
+	}
+</script>
+
+=== 24 errors/js_parse_error_bad_unicode_escape.svelte	svelte
+<script>
+\u00
+</script>
+
+=== 34 errors/js_parse_error_combining_mark_at_name_start.svelte	svelte
+<script>
+	let ೳa = 1;
 </script>
 
 === 27 errors/js_parse_error_name_statement.svelte	svelte
@@ -655,6 +681,11 @@ https://svelte.dev/e/block_invalid_elseif
 	((a)) /* c */ 1
 </script>
 
+=== 35 errors/js_parse_error_radix_number_cut_short.svelte	svelte
+<script>
+let a = 1 0b12;
+</script>
+
 === 31 errors/js_parse_error_return_outside_function.svelte	svelte
 <script>
 	return 1 2
@@ -663,6 +694,14 @@ https://svelte.dev/e/block_invalid_elseif
 === 46 errors/js_parse_error_return_outside_function_typescript.svelte	svelte
 <script lang="ts">
 	if (a) return )
+</script>
+
+=== 75 errors/js_parse_error_unassignable_target_with_inner_error.svelte	svelte
+<script>
+	(() => yield) = 1;
+	(class {
+		x = arguments;
+	}) = 1;
 </script>
 
 === 54 errors/props_invalid_identifier.svelte	svelte

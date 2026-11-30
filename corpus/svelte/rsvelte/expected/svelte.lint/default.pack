@@ -558,6 +558,9 @@
 === 97 errors/block_invalid_elseif.svelte	lint.txt
 7:1 - - "Parsing error: 'elseif' should be 'else if'\nhttps://svelte.dev/e/block_invalid_elseif"
 
+=== 79 errors/expected_token_radix_number_cut_short.svelte	lint.txt
+1:3 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
+
 === 615 errors/inspect_trace_generator.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:12 2:17 no-unused-vars "'items' is defined but never used."
@@ -566,6 +569,22 @@
 3:3 3:19 svelte/valid-compile "`$inspect.trace(...)` cannot be used inside a generator function\nhttps://svelte.dev/e/inspect_trace_generator(inspect_trace_generator)"
 4:1 4:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 654 errors/js_parse_error_arguments_in_static_block.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:8 2:9 no-unused-vars "'A' is defined but never used."
+3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+4:1 4:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+4:4 4:13 no-undef "'arguments' is not defined."
+4:4 4:4 svelte/valid-compile "Cannot use arguments in class static initialization block\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 44 errors/js_parse_error_bad_unicode_escape.svelte	lint.txt
+1:8 - - "Parsing error: Invalid character."
+
+=== 44 errors/js_parse_error_combining_mark_at_name_start.svelte	lint.txt
+2:5 - - "Parsing error: Invalid character."
 
 === 76 errors/js_parse_error_name_statement.svelte	lint.txt
 2:1 - - "Parsing error: Unknown keyword or identifier. Did you mean 'let'?"
@@ -582,6 +601,9 @@
 === 40 errors/js_parse_error_parenthesized_statement_typescript.svelte	lint.txt
 2:15 - - "Parsing error: ';' expected."
 
+=== 40 errors/js_parse_error_radix_number_cut_short.svelte	lint.txt
+1:18 - - "Parsing error: ',' expected."
+
 === 40 errors/js_parse_error_return_outside_function.svelte	lint.txt
 2:10 - - "Parsing error: ';' expected."
 
@@ -590,6 +612,15 @@
 
 === 47 errors/js_parse_error_return_outside_function_typescript.svelte	lint.txt
 2:15 - - "Parsing error: Expression expected."
+
+=== 533 errors/js_parse_error_unassignable_target_with_inner_error.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:9 2:14 no-undef "'yield' is not defined."
+2:9 2:9 svelte/valid-compile "The keyword 'yield' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:1 4:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+4:7 4:16 no-undef "'arguments' is not defined."
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 251 errors/props_invalid_identifier.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -24459,9 +24490,6 @@ Rule: "svelte/valid-compile"
 
 === 82 pattern/issues/3220-assign-rvalue-member.svelte	lint.txt
 5:1 - - "Parsing error: Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error"
-
-=== 82 pattern/issues/3220-assign-rvalue-target.svelte	lint.txt
-1:1 - - "Parsing error: Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error"
 
 === 217 pattern/issues/3228-derived-by-literal.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

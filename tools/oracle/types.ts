@@ -80,6 +80,9 @@ export interface Task {
 	runSource?(units: Unit[], variant: Variant): Promise<Map<string, Record<string, Artifact>>>;
 	/** What else the comparison needs from the oracle, recorded in oracles.json (the lint rules). */
 	lock?: Record<string, unknown>;
+	/** Why the output on this machine would depend on more than the oracle's package, if it would;
+	 * regen then refuses to run. */
+	unreproducible?(): string | undefined;
 	/**
 	 * For a task whose actual output is not the artifact itself: derives the artifact `ext` from the
 	 * implementation's `actual/<task>/<variant>.js`, given as a path (a behaviour trace of emitted code).

@@ -1,4 +1,4 @@
-# svelte.parse/modern: 35036 match
+# svelte.parse/modern: 35038 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -991,10 +991,14 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_asy
 svelte/rsvelte/check/sibling-paths-alias/project/pkg-libs/components/survey-options/survey-options.svelte	mismatch
 svelte/rsvelte/check/sibling-symlink/project/pkg-libs/src/components/survey-options.svelte	mismatch
 svelte/rsvelte/check/tsx-ambiguous-angle-brackets/project/src/Arrows.svelte	mismatch
+svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	unexpected
+svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_combining_mark_at_name_start.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte	js-equivalent
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/max-lines-per-block/06-style.svelte	mismatch
 svelte/rsvelte/lint/mustache-spacing/18-exotic-ws-controls.svelte	mismatch

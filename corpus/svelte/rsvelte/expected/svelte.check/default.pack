@@ -897,8 +897,83 @@
 	}
 ]
 
+=== 191 errors/expected_token_radix_number_cut_short.svelte	json
+[
+	{
+		"code": -1,
+		"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+		"start": {
+			"line": 0,
+			"character": 3
+		},
+		"end": {
+			"line": 0,
+			"character": 3
+		}
+	}
+]
+
 === 3 errors/inspect_trace_generator.svelte	json
 []
+
+=== 3 errors/js_parse_error_arguments_in_static_block.svelte	json
+[]
+
+=== 158 errors/js_parse_error_bad_unicode_escape.svelte	json
+[
+	{
+		"code": 1127,
+		"message": "Invalid character.",
+		"start": {
+			"line": 0,
+			"character": 8
+		},
+		"end": {
+			"line": 0,
+			"character": 8
+		}
+	}
+]
+
+=== 516 errors/js_parse_error_combining_mark_at_name_start.svelte	json
+[
+	{
+		"code": 1440,
+		"message": "Variable declaration not allowed at this location.",
+		"start": {
+			"line": 1,
+			"character": 1
+		},
+		"end": {
+			"line": 1,
+			"character": 4
+		}
+	},
+	{
+		"code": 1127,
+		"message": "Invalid character.",
+		"start": {
+			"line": 1,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"character": 6
+		}
+	},
+	{
+		"code": 1128,
+		"message": "Declaration or statement expected.",
+		"start": {
+			"line": 1,
+			"character": 5
+		},
+		"end": {
+			"line": 1,
+			"character": 6
+		}
+	}
+]
 
 === 190 errors/js_parse_error_name_statement.svelte	json
 [
@@ -964,6 +1039,34 @@
 	}
 ]
 
+=== 307 errors/js_parse_error_radix_number_cut_short.svelte	json
+[
+	{
+		"code": 1005,
+		"message": "',' expected.",
+		"start": {
+			"line": 0,
+			"character": 18
+		},
+		"end": {
+			"line": 0,
+			"character": 21
+		}
+	},
+	{
+		"code": 1005,
+		"message": "';' expected.",
+		"start": {
+			"line": 0,
+			"character": 21
+		},
+		"end": {
+			"line": 0,
+			"character": 22
+		}
+	}
+]
+
 === 155 errors/js_parse_error_return_outside_function.svelte	json
 [
 	{
@@ -992,6 +1095,22 @@
 		"end": {
 			"line": 1,
 			"character": 16
+		}
+	}
+]
+
+=== 246 errors/js_parse_error_unassignable_target_with_inner_error.svelte	json
+[
+	{
+		"code": 1214,
+		"message": "Identifier expected. 'yield' is a reserved word in strict mode. Modules are automatically in strict mode.",
+		"start": {
+			"line": 1,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"character": 13
 		}
 	}
 ]

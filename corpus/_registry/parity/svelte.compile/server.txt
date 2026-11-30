@@ -1,4 +1,4 @@
-# svelte.compile/server: 35273 match
+# svelte.compile/server: 35276 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	js-equivalent
@@ -620,10 +620,13 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_asy
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/e059fc71ff7da8cf.svelte	js-equivalent
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/e2f4f0b57b3dd8f1.svelte	js-equivalent
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/fe4798f5a87b6972.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_combining_mark_at_name_start.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte	js-equivalent
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent

@@ -3001,10 +3001,9 @@ undefined:undefined - - "Parsing error: Cannot read properties of undefined (rea
 2:2 2:18 svelte/valid-compile "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid(legacy_export_invalid)"
 7:1 15:9 svelte/block-lang "The lang attribute of the <style> block should be omitted."
 
-=== 294 packages/svelte/tests/migrate/samples/css-ignore/output.svelte	lint.txt
+=== 169 packages/svelte/tests/migrate/samples/css-ignore/output.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:1 15:9 svelte/block-lang "The lang attribute of the <style> block should be omitted."
-11:2 11:6 svelte/valid-compile "Unused CSS selector \"body\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
 
 === 1105 packages/svelte/tests/migrate/samples/derivations/output.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
