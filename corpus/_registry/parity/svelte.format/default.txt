@@ -1,4 +1,4 @@
-# svelte.format/default: 35516 match
+# svelte.format/default: 35517 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte	mismatch
@@ -21,7 +21,6 @@ svelte/networking-toolbox/src/routes/diagnostics/email/greylist-tester/+page.sve
 svelte/networking-toolbox/src/routes/diagnostics/http/cors-check/+page.svelte	mismatch
 svelte/networking-toolbox/src/routes/diagnostics/http/security/+page.svelte	mismatch
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_error_message_3135/a_template_error_is_the_bare_sentence_official_throws/a039318f158dc9bc.svelte	unexpected
-svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	refused
 svelte/rsvelte/errors/js_parse_error_radix_number_cut_short.svelte	refused
 svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte	refused
 svelte/svelte-put/sites/docs/src/packages/dragscroll/docs.md.svelte	mismatch

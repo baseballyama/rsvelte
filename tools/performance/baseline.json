@@ -27,8 +27,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 40677601,
-	"alloc_bytes": 12204009248,
+	"allocs": 40677641,
+	"alloc_bytes": 12204011068,
 	"peak_live_growth_bytes": 4863807,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -98,8 +98,8 @@
 		},
 		"svelte.format/default": {
 			"calls": 37707,
-			"allocs": 3785019,
-			"alloc_bytes": 261251318
+			"allocs": 3785059,
+			"alloc_bytes": 261253138
 		},
 		"svelte.lint.legacy_reactivity": {
 			"calls": 595,

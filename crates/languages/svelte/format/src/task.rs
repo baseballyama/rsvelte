@@ -64,13 +64,13 @@ impl Task for Format {
         let own;
         let rejected = if context.get::<rsvelte_svelte_syntax::Parsed>().is_ok() {
             (context.get::<rsvelte_svelte_semantic::Resolved>().as_ref())
-                .and_then(|resolution| resolution.javascript_syntax_error())
+                .map_or(&[][..], |resolution| {
+                    resolution.semantic().javascript_syntax_errors()
+                })
         } else {
-            // A component only the TypeScript read gives has no resolution of its own. Its first
-            // error refuses even where Babel recovers, which is conservative: a later one Babel
-            // throws on is not known.
-            own = crate::printer::first_module_syntax_error(c, context.source_text());
-            own.as_ref()
+            // A component only the TypeScript read gives has no resolution of its own.
+            own = crate::printer::module_syntax_errors(c, context.source_text());
+            &own
         };
         match formatted(c, context.source_text(), &self.options, rejected) {
             Ok(text) => out.file("svelte", text),
@@ -99,8 +99,8 @@ pub fn format(source_text: &str, options: &Options) -> Result<String, Diagnostic
         }
         None => source_text,
     };
-    let rejected = crate::printer::first_module_syntax_error(&component, source_text);
-    let formatted = formatted(&component, source_text, options, rejected.as_ref())?;
+    let rejected = crate::printer::module_syntax_errors(&component, source_text);
+    let formatted = formatted(&component, source_text, options, &rejected)?;
     (options.tailwind.as_ref().and_then(Tailwind::take_failure)).map_or(Ok(formatted), |error| {
         Err(Diagnostic::error("format_tailwind", error, Span::new(0, 0)))
     })
@@ -110,7 +110,7 @@ fn formatted(
     component: &Component,
     source_text: &str,
     options: &Options,
-    rejected: Option<&rsvelte_typescript_tree::SyntaxError>,
+    rejected: &[rsvelte_typescript_tree::SyntaxError],
 ) -> Result<String, Diagnostic> {
     crate::printer::print_component(component, source_text, options, rejected)
         .map_err(|u| u.diagnostic("format_unsupported", Some("the formatter")))

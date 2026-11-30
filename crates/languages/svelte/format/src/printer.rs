@@ -37,13 +37,13 @@ type R<T> = Result<T, Unsupported>;
 ///
 /// [`Unsupported`] if the component holds a construct this formatter does not print, or a
 /// flat-only layout that does not fit.
-/// `rejected` is the first error a module rejects that the parsers do not report, which the
-/// plugin's parse fails on.
+/// `rejected` are the errors a module rejects that the parsers do not report, in source order,
+/// which the plugin's parse of a script may fail on.
 pub(crate) fn print_component(
     c: &Component,
     source_text: &str,
     options: &Options,
-    rejected: Option<&SyntaxError>,
+    rejected: &[SyntaxError],
 ) -> R<String> {
     if let Some(name) = unported(options) {
         return Err(Unsupported::nowhere(name));
@@ -76,7 +76,7 @@ pub(crate) fn print_component(
                 Span::new(at, at + 1),
             )
         })?;
-        let rejected = first_module_syntax_error(&reparsed, &normalized.text);
+        let rejected = module_syntax_errors(&reparsed, &normalized.text);
         let options = Options {
             end_of_line: match options.end_of_line {
                 EndOfLine::Auto => guess_end_of_line(text),
@@ -84,7 +84,7 @@ pub(crate) fn print_component(
             },
             ..options.clone()
         };
-        return print_component(&reparsed, &normalized.text, &options, rejected.as_ref()).map_err(
+        return print_component(&reparsed, &normalized.text, &options, &rejected).map_err(
             |u| match u.source_location.span() {
                 Some(span) => Unsupported::at(u.what, normalized.original(span)),
                 None => u,
@@ -377,9 +377,9 @@ mod whitespace;
 #[cfg(test)]
 mod tests;
 
-/// The first error a module rejects in `c`, outside the artifact database.
-pub(crate) fn first_module_syntax_error(c: &Component, source_text: &str) -> Option<SyntaxError> {
-    rsvelte_svelte_semantic::resolve_alone(c, source_text)
-        .javascript_syntax_error()
-        .cloned()
+/// The errors a module rejects in `c`, in source order, outside the artifact database.
+pub(crate) fn module_syntax_errors(c: &Component, source_text: &str) -> Vec<SyntaxError> {
+    (rsvelte_svelte_semantic::resolve_alone(c, source_text).semantic())
+        .javascript_syntax_errors()
+        .to_vec()
 }

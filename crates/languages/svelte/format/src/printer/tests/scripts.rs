@@ -190,3 +190,77 @@ fn a_script_is_formatted_as_typescript_reads_it() {
         );
     }
 }
+
+#[test]
+fn arguments_in_a_class_keeps_a_script_babel_reads_and_formats_one_typescript_reads() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0.
+    for (member, typescript) in [
+        ("x = arguments", "x = arguments;"),
+        ("x = () => arguments", "x = () => arguments;"),
+        ("static { arguments; }", "static {\n      arguments;\n    }"),
+    ] {
+        for open in ["<script>", "<script module>"] {
+            let script = format!("{open}\n\tclass A {{ {member} }}\n\tlet   x =  1\n</script>\n");
+            assert_eq!(
+                formatted(&format!("{script}<p>{{x}}</p>\n")),
+                format!("{script}\n<p>{{x}}</p>\n"),
+                "{open} {member:?}"
+            );
+        }
+        assert_eq!(
+            formatted(&format!(
+                concat!(
+                    "<script lang=\"ts\">\n\tclass A {{ {} }}\n\tlet   x =  1\n</script>\n",
+                    "<p>{{x}}</p>\n"
+                ),
+                member
+            )),
+            format!(
+                concat!(
+                    "<script lang=\"ts\">\n  class A {{\n    {}\n  }}\n  let x = 1;\n</script>\n\n",
+                    "<p>{{x}}</p>\n"
+                ),
+                typescript
+            ),
+            "{member:?}"
+        );
+    }
+}
+
+#[test]
+fn every_error_in_a_script_decides_whether_the_plugin_keeps_it() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: an error the parser
+    // reads on does not hide a later one it throws on.
+    let script = |open: &str, body: &str| format!("<script{open}>\n\t{body}\n</script>\n");
+    let module = "\tclass A { x = arguments }\n\tlet   m =  1";
+    let instance = "\tclass B { x = arguments }\n\tlet   x =  1";
+    assert_eq!(
+        formatted(&format!(
+            "{}{}<p>{{x}}</p>\n",
+            script(" module lang=\"ts\"", module.trim_start()),
+            script("", instance.trim_start())
+        )),
+        format!(
+            "<script module lang=\"ts\">\n  class A {{\n    x = arguments;\n  }}\n  let m = 1;\n\
+            </script>\n\n{}\n<p>{{x}}</p>\n",
+            script("", instance.trim_start())
+        )
+    );
+    let instance = script("", "class A { static { arguments } }\n\tlet   x =  1");
+    let module = script(" module", "class A { y = () => arguments }\n\tlet   m =  1");
+    assert_eq!(
+        formatted(&format!("{instance}{module}<p>{{x}}</p>\n")),
+        format!("{module}\n{instance}\n<p>{{x}}</p>\n")
+    );
+    for head in ["if (1) function g() {}", "label: function g() {}"] {
+        let kept = script(
+            "",
+            &format!("{head}\n\tclass A {{ y = arguments }}\n\tlet   x =  1"),
+        );
+        assert_eq!(
+            formatted(&format!("{kept}<p>{{x}}</p>\n")),
+            format!("{kept}\n<p>{{x}}</p>\n"),
+            "{head:?}"
+        );
+    }
+}

@@ -1,5 +1,5 @@
 use crate::options::Options;
-use crate::printer::{first_module_syntax_error, print_component};
+use crate::printer::{module_syntax_errors, print_component};
 
 fn formatted(source_text: &str) -> String {
     let c = rsvelte_svelte_syntax::parse::parse(source_text).expect("parses");
@@ -7,7 +7,7 @@ fn formatted(source_text: &str) -> String {
         &c,
         source_text,
         &Options::default(),
-        first_module_syntax_error(&c, source_text).as_ref(),
+        &module_syntax_errors(&c, source_text),
     )
     .expect("prints")
 }
