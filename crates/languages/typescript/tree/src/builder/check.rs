@@ -35,7 +35,7 @@ impl<'a> TreeBuilder<'a> {
             || (outside_programs && self.acorn_rejection_outside_programs.is_none());
         let first =
             (diagnostics.iter()).position(|error| reported(error, self.unchecked, as_acorn, visit));
-        let stop = if as_acorn && (first.is_some() || unrecorded) {
+        let stop = if as_acorn && !self.unread_by_acorn && (first.is_some() || unrecorded) {
             let mut unsupported = Unsupported::new(self.typescript_reader(source_type), tokens);
             part.walk(&mut unsupported);
             let unsupported = unsupported.first.map(|stop| stop.shifted(shift));

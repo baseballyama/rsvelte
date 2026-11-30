@@ -27,9 +27,15 @@ pub(super) fn unparsed_scripts(
         })
     };
     // The parser reads each script whole, so an error it reads on leaves the next one to decide.
+    // The plugin keeps a script's tag, `generics` included, as text.
+    let in_tag = |rejected: &SyntaxError| {
+        let at = rejected.diagnostic.span.start_offset;
+        (c.scripts())
+            .any(|script| script.span.start_offset <= at && at < script.content.start_offset)
+    };
     for rejected in rejected
         .iter()
-        .filter(|rejected| !read_in_template(c, rejected))
+        .filter(|rejected| !in_tag(rejected) && !read_in_template(c, rejected))
     {
         if !unparsed(&unparsed_scripts, rejected.diagnostic.span) {
             unparsed_scripts.extend(unparsed_script(c, source_text, rejected)?);

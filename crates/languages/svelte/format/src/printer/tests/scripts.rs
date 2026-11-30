@@ -336,9 +336,14 @@ fn a_javascript_error_svelte_s_parser_raises_in_the_template_fails_the_format() 
         ("010", "Invalid number"),
         ("\"\\01\"", "Octal literal in strict mode"),
     ] {
-        // acorn also rejecting the script first, which the plugin takes out, changes nothing.
-        for script in ["let   x =  1", "let a\u{85}= 1;"] {
-            let source_text = format!("<script>\n\t{script}\n</script>\n<p>{{{expression}}}</p>\n");
+        // acorn also rejecting the script or its `generics` first, which the plugin takes out or
+        // keeps as text, changes nothing.
+        for script in [
+            "<script>\n\tlet   x =  1",
+            "<script>\n\tlet a\u{85}= 1;",
+            "<script lang=\"ts\" generics=\"T extends\u{85}string\">\n\tlet x: T;",
+        ] {
+            let source_text = format!("{script}\n</script>\n<p>{{{expression}}}</p>\n");
             let error =
                 crate::task::format(&source_text, &Options::default()).expect_err(&source_text);
             assert_eq!(
@@ -350,5 +355,26 @@ fn a_javascript_error_svelte_s_parser_raises_in_the_template_fails_the_format() 
                 "{source_text:?}"
             );
         }
+    }
+}
+
+#[test]
+fn acorn_does_not_read_a_script_s_generics() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: Svelte only strips
+    // `generics`, so what acorn would reject there does not fail the format.
+    for generics in [
+        "T extends\u{85}string",
+        "T extends\u{200B}string",
+        "T extends '\\01'",
+        "T extends 08",
+    ] {
+        let open = format!("<script lang=\"ts\" generics=\"{generics}\">");
+        assert_eq!(
+            formatted(&format!(
+                "{open}\n\tlet   x: T =  1\n</script>\n<p>{{x}}</p>\n"
+            )),
+            format!("{open}\n  let x: T = 1;\n</script>\n\n<p>{{x}}</p>\n"),
+            "{generics:?}"
+        );
     }
 }

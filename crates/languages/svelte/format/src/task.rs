@@ -69,7 +69,7 @@ impl Task for Format {
             own = rsvelte_svelte_semantic::resolve_alone(c, context.source_text());
             Some(&own)
         };
-        let rejected = match resolution.map(rejected) {
+        let rejected = match resolution.map(|resolution| rejected(c, resolution)) {
             Some(Err(error)) => {
                 out.diagnostics.push(error);
                 return;
@@ -105,7 +105,12 @@ pub fn format(source_text: &str, options: &Options) -> Result<String, Diagnostic
         None => source_text,
     };
     let resolution = rsvelte_svelte_semantic::resolve_alone(&component, source_text);
-    let formatted = formatted(&component, source_text, options, rejected(&resolution)?)?;
+    let formatted = formatted(
+        &component,
+        source_text,
+        options,
+        rejected(&component, &resolution)?,
+    )?;
     (options.tailwind.as_ref().and_then(Tailwind::take_failure)).map_or(Ok(formatted), |error| {
         Err(Diagnostic::error("format_tailwind", error, Span::new(0, 0)))
     })
@@ -113,10 +118,11 @@ pub fn format(source_text: &str, options: &Options) -> Result<String, Diagnostic
 
 /// The errors a module rejects, which the plugin's parser of a script may throw on; or the error
 /// Svelte's parser raises outside the scripts, which the plugin throws.
-fn rejected(
-    resolution: &rsvelte_svelte_semantic::resolve::Resolution,
-) -> Result<&[rsvelte_typescript_tree::SyntaxError], Diagnostic> {
-    rsvelte_svelte_semantic::javascript_error::parse_error_outside_scripts(resolution)
+fn rejected<'r>(
+    c: &Component,
+    resolution: &'r rsvelte_svelte_semantic::resolve::Resolution,
+) -> Result<&'r [rsvelte_typescript_tree::SyntaxError], Diagnostic> {
+    rsvelte_svelte_semantic::javascript_error::parse_error_outside_scripts(c, resolution)
         .map_or_else(|| Ok(resolution.semantic().javascript_syntax_errors()), Err)
 }
 
