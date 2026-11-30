@@ -9554,10 +9554,6 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 338 svelte_self_invalid_placement_message_2111/message_matches_official_wording/778ba59aae549673.svelte	lint.txt
-1:1 1:15 svelte/valid-compile "`<svelte:self>` components can only exist inside `{#if}` blocks, `{#each}` blocks, `{#snippet}` blocks or slots passed to components\nhttps://svelte.dev/e/svelte_self_invalid_placement(svelte_self_invalid_placement)"
-1:13 1:15 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
-
 === 0 svelte_self_meta_position_2039/a_plain_component_keeps_its_position/2a45ea1259bb2f73.svelte	lint.txt
 
 === 382 svelte_self_meta_position_2039/position_follows_the_element_on_a_shared_line/e7db08871e4e25ba.svelte	lint.txt
