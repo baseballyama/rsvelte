@@ -190,3 +190,39 @@ fn a_script_is_formatted_as_typescript_reads_it() {
         );
     }
 }
+
+#[test]
+fn arguments_in_a_class_keeps_a_script_babel_reads_and_formats_one_typescript_reads() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0.
+    for (member, typescript) in [
+        ("x = arguments", "x = arguments;"),
+        ("x = () => arguments", "x = () => arguments;"),
+        ("static { arguments; }", "static {\n      arguments;\n    }"),
+    ] {
+        for open in ["<script>", "<script module>"] {
+            let script = format!("{open}\n\tclass A {{ {member} }}\n\tlet   x =  1\n</script>\n");
+            assert_eq!(
+                formatted(&format!("{script}<p>{{x}}</p>\n")),
+                format!("{script}\n<p>{{x}}</p>\n"),
+                "{open} {member:?}"
+            );
+        }
+        assert_eq!(
+            formatted(&format!(
+                concat!(
+                    "<script lang=\"ts\">\n\tclass A {{ {} }}\n\tlet   x =  1\n</script>\n",
+                    "<p>{{x}}</p>\n"
+                ),
+                member
+            )),
+            format!(
+                concat!(
+                    "<script lang=\"ts\">\n  class A {{\n    {}\n  }}\n  let x = 1;\n</script>\n\n",
+                    "<p>{{x}}</p>\n"
+                ),
+                typescript
+            ),
+            "{member:?}"
+        );
+    }
+}

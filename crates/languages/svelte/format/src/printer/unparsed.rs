@@ -7,7 +7,7 @@ use oxc_ast::ast::{
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::GetSpan;
 use oxc_syntax::scope::ScopeFlags;
-use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
+use rsvelte_svelte_syntax::syntax_tree::{Component, Script, TokenType};
 use rsvelte_typescript_tree::{Reader, Recorded, SyntaxError};
 
 use super::javascript::script_errors;
@@ -45,11 +45,7 @@ fn thrown_scripts(c: &Component, source_text: &str) -> R<Vec<Span>> {
         let Some(first) = errors.first() else {
             continue;
         };
-        let reader = if in_typescript(script, source_text) {
-            Reader::TypescriptEstree
-        } else {
-            Reader::BabelTypescript
-        };
+        let reader = reader(script, source_text);
         // oxc recovered no program from an error that stopped it, and neither parser reads on.
         let recovered = !c.javascript.get_program(script.program).span.is_empty();
         let tokens: Vec<Recorded> = (c.tokens.iter())
@@ -79,6 +75,15 @@ fn thrown_scripts(c: &Component, source_text: &str) -> R<Vec<Span>> {
         }
     }
     Ok(thrown)
+}
+
+/// The parser the plugin reads `script` with: Prettier's `typescript` or `babel-ts`.
+fn reader(script: &Script, source_text: &str) -> Reader {
+    if in_typescript(script, source_text) {
+        Reader::TypescriptEstree
+    } else {
+        Reader::BabelTypescript
+    }
 }
 
 /// tsc's code for a name declared twice.
@@ -181,17 +186,12 @@ fn unparsed_script(c: &Component, source_text: &str, rejected: &SyntaxError) -> 
         })
         .ok_or_else(unknown)?;
     let program = c.javascript.get_program(script.program);
-    // tsc reports no error for a function declared as a statement's body, which a module does
-    // not allow; Babel throws only on an async one.
-    if let Some(is_async) = (rejected.typescript_code.is_none())
-        .then(|| rsvelte_typescript_tree::function_as_body(program, span.start_offset))
-        .flatten()
-    {
-        let throws = is_async && !in_typescript(script, source_text);
+    let reader = reader(script, source_text);
+    if let Some(throws) = reader.throws_without_code(program, rejected) {
         return Ok(throws.then_some(script.content));
     }
     let code = rejected.typescript_code.ok_or_else(unknown)?;
-    let throws = if in_typescript(script, source_text) {
+    let throws = if reader == Reader::TypescriptEstree {
         rsvelte_typescript_tree::typescript_estree_throws(code)
     } else if code == DUPLICATE_IDENTIFIER {
         // Babel throws only on a private name declared twice.

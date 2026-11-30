@@ -7,7 +7,9 @@ use oxc_ast_visit::Visit;
 use oxc_parser::Kind;
 
 use super::typescript_eslint::{checks, thrown};
-use super::{SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, typescript_eslint_check};
+use super::{
+    SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, Unreserved, UnreservedWords, typescript_eslint_check,
+};
 use crate::acorn_grammar::bodies;
 use crate::{ProgramIdentifier, Recorded, Tree};
 
@@ -185,7 +187,68 @@ pub fn function_as_body(program: &Program<'_>, at: u32) -> Option<bool> {
     find.found
 }
 
+/// An error oxc reports without tsc's code, as tsc reports none there or one that depends on how
+/// a name resolves.
+enum Codeless {
+    /// A function declared as a statement's body, which a module does not allow.
+    FunctionAsBody { is_async: bool },
+    /// `arguments` in a class field's initializer or a class static block.
+    ArgumentsInClass,
+}
+
+impl Codeless {
+    fn of(program: &Program<'_>, error: &SyntaxError) -> Option<Self> {
+        if error.typescript_code.is_some() {
+            return None;
+        }
+        let at = error.diagnostic.span.start_offset;
+        function_as_body(program, at)
+            .map(|is_async| Self::FunctionAsBody { is_async })
+            .or_else(|| arguments_in_class(program, at).then_some(Self::ArgumentsInClass))
+    }
+}
+
+/// Whether the `arguments` that starts at `at` in `program` is one acorn rejects in a class, as
+/// Babel does: in a field's initializer or a static block, outside every non-arrow function.
+fn arguments_in_class(program: &Program<'_>, at: u32) -> bool {
+    struct Find {
+        words: UnreservedWords,
+        at: u32,
+        found: bool,
+    }
+    impl<'a> Visit<'a> for Find {
+        fn enter_node(&mut self, kind: AstKind<'a>) {
+            self.found |= self.words.enter(kind).is_some_and(|(start, why)| {
+                start == self.at
+                    && matches!(
+                        why,
+                        Unreserved::ArgumentsInInitializer | Unreserved::ArgumentsInStaticBlock
+                    )
+            });
+        }
+    }
+    let mut find = Find {
+        words: UnreservedWords::new(),
+        at,
+        found: false,
+    };
+    find.visit_program(program);
+    find.found
+}
+
 impl Reader {
+    /// Whether it throws on `error`, which oxc reports in `program` without tsc's code; `None`
+    /// where that is not known. Babel throws on an async function as a statement's body and on
+    /// `arguments` in a class; typescript-estree throws on neither.
+    #[must_use]
+    pub fn throws_without_code(self, program: &Program<'_>, error: &SyntaxError) -> Option<bool> {
+        Some(match (self, Codeless::of(program, error)?) {
+            (Self::TypescriptEstree, _) => false,
+            (Self::BabelTypescript, Codeless::FunctionAsBody { is_async }) => is_async,
+            (Self::BabelTypescript, Codeless::ArgumentsInClass) => true,
+        })
+    }
+
     /// Whether it throws on `errors`, oxc's errors in `program` of `tree`, which oxc recovered
     /// and read as `tokens`; `None` where that is not known.
     #[must_use]
@@ -196,30 +259,15 @@ impl Reader {
         errors: &[&SyntaxError],
         tokens: &[Recorded],
     ) -> Option<bool> {
-        // A function declared as a statement's body, which oxc reports without tsc's code, as
-        // tsc reports nothing there: Babel throws only on an async one.
-        let body = |error: &SyntaxError| {
-            (error.typescript_code.is_none())
-                .then(|| {
-                    function_as_body(
-                        tree.get_program(program),
-                        error.diagnostic.span.start_offset,
-                    )
-                })
-                .flatten()
-        };
-        let mut bodies = Vec::new();
         let mut others = Vec::new();
         for &error in errors {
-            match body(error) {
-                Some(is_async) => bodies.push(is_async),
+            match self.throws_without_code(tree.get_program(program), error) {
+                Some(true) => return Some(true),
+                Some(false) => {}
                 None => others.push(error),
             }
         }
         let errors = others.as_slice();
-        if self == Self::BabelTypescript && bodies.contains(&true) {
-            return Some(true);
-        }
         let codes = (errors.iter())
             .map(|error| error.typescript_code)
             .collect::<Option<Vec<u32>>>()?;
