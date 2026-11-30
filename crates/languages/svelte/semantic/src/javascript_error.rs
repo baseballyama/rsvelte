@@ -26,6 +26,16 @@ pub fn parse_error(res: &Resolution) -> Option<Diagnostic> {
     raised_first(res.tree(), [res.semantic()], |_| true)
 }
 
+/// The [`parse_error`] upstream raises outside the scripts, which a host that takes the scripts
+/// out before Svelte parses, as prettier-plugin-svelte does, still meets.
+#[must_use]
+pub fn parse_error_outside_scripts(res: &Resolution) -> Option<Diagnostic> {
+    let tree = res.tree();
+    raised_first(tree, [res.semantic()], |error| {
+        outside_programs(tree, &error.diagnostic)
+    })
+}
+
 /// The first JavaScript syntax error upstream's parser raises in the component, of those `keep`
 /// keeps.
 ///

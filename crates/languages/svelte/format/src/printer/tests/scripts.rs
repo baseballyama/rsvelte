@@ -325,3 +325,26 @@ fn a_script_s_lang_or_type_picks_the_plugin_s_parser() {
         assert_eq!(formatted(&source_text), expected, "{attributes}");
     }
 }
+
+#[test]
+fn a_javascript_error_svelte_s_parser_raises_in_the_template_fails_the_format() {
+    // prettier-plugin-svelte 4.2.0 throws Svelte's error with these first lines: it takes the
+    // scripts out, and Svelte's parser reads the template's expressions.
+    for (expression, message) in [
+        ("x\u{85}+ 1", "Unexpected character '\u{85}'"),
+        ("x\u{200B}+ 1", "Unexpected character '\u{200B}'"),
+        ("010", "Invalid number"),
+        ("\"\\01\"", "Octal literal in strict mode"),
+    ] {
+        let source_text = format!("<script>\n\tlet   x =  1\n</script>\n<p>{{{expression}}}</p>\n");
+        let error = crate::task::format(&source_text, &Options::default()).expect_err(&source_text);
+        assert_eq!(
+            (
+                &*error.code,
+                error.message.lines().next().unwrap_or_default()
+            ),
+            ("js_parse_error", message),
+            "{source_text:?}"
+        );
+    }
+}
