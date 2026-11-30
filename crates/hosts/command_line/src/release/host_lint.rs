@@ -271,7 +271,7 @@ fn configuration(file: &HostFile<'_>) -> Configuration {
             .collect();
         // A rule that needs options and has none does nothing, as in oxlint, which has checked
         // the options it was given.
-        let _needs_options = configuration.rule(&name, severity(rule.severity), &options, &[]);
+        let _needs_options = configuration.oxlint_rule(&name, severity(rule.severity), &options);
     }
     configuration
 }
