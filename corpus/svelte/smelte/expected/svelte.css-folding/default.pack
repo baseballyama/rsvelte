@@ -1,0 +1,51 @@
+# rsvelte pack 1
+=== 2 src/components/Util/Spacer.svelte	folding.json
+[]
+=== 2 src/routes/breakpoints.svelte	folding.json
+[]
+=== 2 src/routes/color.svelte	folding.json
+[]
+=== 2 src/routes/components/buttons.svelte	folding.json
+[]
+=== 2 src/routes/components/cards.svelte	folding.json
+[]
+=== 2 src/routes/components/chips.svelte	folding.json
+[]
+=== 2 src/routes/components/data-tables.svelte	folding.json
+[]
+=== 2 src/routes/components/date-pickers.svelte	folding.json
+[]
+=== 2 src/routes/components/dialogs.svelte	folding.json
+[]
+=== 2 src/routes/components/images.svelte	folding.json
+[]
+=== 2 src/routes/components/index.svelte	folding.json
+[]
+=== 2 src/routes/components/lists.svelte	folding.json
+[]
+=== 2 src/routes/components/menus.svelte	folding.json
+[]
+=== 2 src/routes/components/navigation-drawers.svelte	folding.json
+[]
+=== 2 src/routes/components/progress-indicators.svelte	folding.json
+[]
+=== 2 src/routes/components/selection-controls.svelte	folding.json
+[]
+=== 2 src/routes/components/sliders.svelte	folding.json
+[]
+=== 2 src/routes/components/snackbars.svelte	folding.json
+[]
+=== 2 src/routes/components/tabs.svelte	folding.json
+[]
+=== 2 src/routes/components/text-fields.svelte	folding.json
+[]
+=== 2 src/routes/components/tooltips.svelte	folding.json
+[]
+=== 2 src/routes/components/treeviews.svelte	folding.json
+[]
+=== 2 src/routes/dark-mode.svelte	folding.json
+[]
+=== 2 src/routes/index.svelte	folding.json
+[]
+=== 2 src/routes/typography.svelte	folding.json
+[]

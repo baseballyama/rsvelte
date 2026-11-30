@@ -1,0 +1,87 @@
+# rsvelte pack 1
+=== 2 docs/src/components/motion.svelte	folding.json
+[]
+=== 65 docs/src/components/preview.svelte	folding.json
+[{"startLine":147,"endLine":154},{"startLine":157,"endLine":161}]
+=== 2 docs/src/components/transition.svelte	folding.json
+[]
+=== 33 docs/src/previews/SpatialMenu.svelte	folding.json
+[{"startLine":142,"endLine":157}]
+=== 63 docs/src/previews/accordion.svelte	folding.json
+[{"startLine":96,"endLine":97},{"startLine":100,"endLine":101}]
+=== 124 docs/src/previews/avatar.svelte	folding.json
+[{"startLine":91,"endLine":92},{"startLine":95,"endLine":105},{"startLine":96,"endLine":99},{"startLine":101,"endLine":104}]
+=== 2 docs/src/previews/collapsible.svelte	folding.json
+[]
+=== 65 docs/src/previews/combobox.svelte	folding.json
+[{"startLine":139,"endLine":148},{"startLine":151,"endLine":155}]
+=== 289 docs/src/previews/dialog.svelte	folding.json
+[{"startLine":290,"endLine":295},{"startLine":298,"endLine":299},{"startLine":302,"endLine":304},{"startLine":307,"endLine":315},{"startLine":318,"endLine":319},{"startLine":322,"endLine":323},{"startLine":326,"endLine":336},{"startLine":327,"endLine":330},{"startLine":332,"endLine":335}]
+=== 2 docs/src/previews/file-upload.svelte	folding.json
+[]
+=== 2 docs/src/previews/pin-input.svelte	folding.json
+[]
+=== 65 docs/src/previews/popover-multiple-triggers.svelte	folding.json
+[{"startLine":111,"endLine":119},{"startLine":122,"endLine":126}]
+=== 61 docs/src/previews/popover.svelte	folding.json
+[{"startLine":62,"endLine":70},{"startLine":73,"endLine":77}]
+=== 2 docs/src/previews/progress.svelte	folding.json
+[]
+=== 2 docs/src/previews/radio-group.svelte	folding.json
+[]
+=== 61 docs/src/previews/select.svelte	folding.json
+[{"startLine":80,"endLine":89},{"startLine":92,"endLine":96}]
+=== 2 docs/src/previews/slider.svelte	folding.json
+[]
+=== 769 docs/src/previews/tabs.svelte	folding.json
+[{"startLine":172,"endLine":173},{"startLine":176,"endLine":179},{"startLine":182,"endLine":184},{"startLine":187,"endLine":192},{"startLine":196,"endLine":197},{"startLine":200,"endLine":201},{"startLine":204,"endLine":205},{"startLine":208,"endLine":209},{"startLine":212,"endLine":213},{"startLine":217,"endLine":218},{"startLine":221,"endLine":222},{"startLine":225,"endLine":226},{"startLine":229,"endLine":230},{"startLine":233,"endLine":234},{"startLine":238,"endLine":239},{"startLine":242,"endLine":243},{"startLine":246,"endLine":247},{"startLine":250,"endLine":251},{"startLine":254,"endLine":255},{"startLine":259,"endLine":260},{"startLine":263,"endLine":264},{"startLine":267,"endLine":268},{"startLine":271,"endLine":272},{"startLine":275,"endLine":276}]
+=== 321 docs/src/previews/toaster.svelte	folding.json
+[{"startLine":128,"endLine":129},{"startLine":132,"endLine":146},{"startLine":149,"endLine":153},{"startLine":156,"endLine":164},{"startLine":167,"endLine":168},{"startLine":171,"endLine":175},{"startLine":178,"endLine":181},{"startLine":184,"endLine":187},{"startLine":190,"endLine":193},{"startLine":196,"endLine":201}]
+=== 2 docs/src/previews/toggle.svelte	folding.json
+[]
+=== 61 docs/src/previews/tooltip.svelte	folding.json
+[{"startLine":65,"endLine":75},{"startLine":78,"endLine":82}]
+=== 2 docs/src/previews/tree.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/builders/tests/ComboboxTest.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/builders/tests/SelectTest.svelte	folding.json
+[]
+=== 512 packages/melt/src/lib/builders/tests/SpatialMenuDisabledTest.svelte	folding.json
+[{"startLine":99,"endLine":105},{"startLine":108,"endLine":110},{"startLine":113,"endLine":115},{"startLine":118,"endLine":124},{"startLine":127,"endLine":130},{"startLine":133,"endLine":137},{"startLine":140,"endLine":152},{"startLine":155,"endLine":157},{"startLine":160,"endLine":163},{"startLine":166,"endLine":169},{"startLine":172,"endLine":174},{"startLine":177,"endLine":178},{"startLine":181,"endLine":183},{"startLine":186,"endLine":193},{"startLine":198,"endLine":204},{"startLine":207,"endLine":210}]
+=== 121 packages/melt/src/lib/builders/tests/SpatialMenuNavTest.svelte	folding.json
+[{"startLine":61,"endLine":65},{"startLine":68,"endLine":70},{"startLine":73,"endLine":74},{"startLine":77,"endLine":78}]
+=== 417 packages/melt/src/lib/builders/tests/SpatialMenuTest.svelte	folding.json
+[{"startLine":112,"endLine":118},{"startLine":121,"endLine":123},{"startLine":126,"endLine":128},{"startLine":131,"endLine":137},{"startLine":140,"endLine":143},{"startLine":146,"endLine":150},{"startLine":153,"endLine":164},{"startLine":167,"endLine":169},{"startLine":172,"endLine":175},{"startLine":178,"endLine":179},{"startLine":182,"endLine":184},{"startLine":189,"endLine":195},{"startLine":198,"endLine":201}]
+=== 2 packages/melt/src/lib/builders/tests/ToastTest.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Accordion.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Avatar.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Collapsible.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Combobox.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/FileUpload.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/PinInput.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Popover.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Progress.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/RadioGroup.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Select.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Slider.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/SpatialMenu.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Tabs.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Toggle.svelte	folding.json
+[]
+=== 2 packages/melt/src/lib/components/Tooltip.svelte	folding.json
+[]

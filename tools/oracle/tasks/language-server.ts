@@ -61,6 +61,12 @@ interface HtmlPlugin {
 	doHover(document: ServerDocument, position: Position): Hover | null;
 }
 
+/** The plugin that reads a component's style sheet. */
+export interface CssPlugin {
+	getFoldingRanges(document: ServerDocument): FoldingRange[];
+	getDocumentSymbols(document: ServerDocument): HtmlSymbol[];
+}
+
 interface Documents {
 	openClientDocument(item: { uri: string; text: string }): ServerDocument;
 	closeDocument(uri: string): void;
@@ -69,6 +75,7 @@ interface Documents {
 interface Modules {
 	documents: Documents;
 	html: HtmlPlugin;
+	css: CssPlugin;
 }
 
 let modules: Modules | undefined;
@@ -99,19 +106,36 @@ function server(): Modules {
 			folders: unknown[],
 		) => HtmlPlugin;
 	};
-	const config = new LSConfigManager();
-	config.updateClientCapabilities({
+	const { CSSPlugin } = load(path.join(SOURCE, 'plugins/css/CSSPlugin.js')) as {
+		CSSPlugin: new (
+			documents: Documents,
+			config: unknown,
+			folders: unknown[],
+			services: unknown,
+		) => CssPlugin;
+	};
+	const { createLanguageServices } = load(path.join(SOURCE, 'plugins/css/service.js')) as {
+		createLanguageServices: (options: { clientCapabilities: unknown }) => unknown;
+	};
+	const capabilities = {
 		textDocument: {
 			foldingRange: { lineFoldingOnly: true },
 			hover: { contentFormat: ['markdown', 'plaintext'] },
 			completion: { completionItem: { documentationFormat: ['markdown', 'plaintext'] } },
 		},
-	});
+	};
+	const config = new LSConfigManager();
+	config.updateClientCapabilities(capabilities);
 	// rsvelte does not expand Emmet abbreviations.
 	config.update({ html: { completions: { emmet: false } } });
 	// Without a Svelte configuration, which the server would look for beside the file.
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
-	modules = { documents, html: new HTMLPlugin(documents, config, undefined, []) };
+	const services = createLanguageServices({ clientCapabilities: capabilities });
+	modules = {
+		documents,
+		html: new HTMLPlugin(documents, config, undefined, []),
+		css: new CSSPlugin(documents, config, [], services),
+	};
 	return modules;
 }
 
@@ -119,13 +143,13 @@ function server(): Modules {
 export function withDocument<T>(
 	filename: string,
 	text: string,
-	read: (html: HtmlPlugin, opened: ServerDocument) => T,
+	read: (html: HtmlPlugin, opened: ServerDocument, css: CssPlugin) => T,
 ): T {
-	const { documents, html } = server();
+	const { documents, html, css } = server();
 	const uri = `file:///${filename}`;
 	const opened = documents.openClientDocument({ uri, text });
 	try {
-		return read(html, opened);
+		return read(html, opened, css);
 	} finally {
 		documents.closeDocument(uri);
 	}

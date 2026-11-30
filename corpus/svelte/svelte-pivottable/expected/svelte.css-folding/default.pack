@@ -1,0 +1,31 @@
+# rsvelte pack 1
+=== 2 src/lib/PivotTable.svelte	folding.json
+[]
+=== 2 src/lib/PivotTableUI.svelte	folding.json
+[]
+=== 2 src/lib/PlotlyRenderer.svelte	folding.json
+[]
+=== 2 src/lib/ScatterRenderer.svelte	folding.json
+[]
+=== 2 src/lib/TSVExportRenderer.svelte	folding.json
+[]
+=== 2 src/lib/TableRenderer.svelte	folding.json
+[]
+=== 2 src/lib/UI/Aggregators.svelte	folding.json
+[]
+=== 2 src/lib/UI/DnDCell.svelte	folding.json
+[]
+=== 31 src/lib/UI/Draggable.svelte	folding.json
+[{"startLine":49,"endLine":52}]
+=== 2 src/lib/UI/DraggableAttribute.svelte	folding.json
+[]
+=== 2 src/lib/UI/Dropdown.svelte	folding.json
+[]
+=== 2 src/lib/UI/FilterBox.svelte	folding.json
+[]
+=== 2 src/lib/UI/MainTable.svelte	folding.json
+[]
+=== 2 src/lib/UI/Plotly.svelte	folding.json
+[]
+=== 355 src/routes/+page.svelte	folding.json
+[{"startLine":130,"endLine":132},{"startLine":134,"endLine":135},{"startLine":138,"endLine":141},{"startLine":144,"endLine":145},{"startLine":147,"endLine":150},{"startLine":153,"endLine":156},{"startLine":159,"endLine":161},{"startLine":164,"endLine":168,"kind":"comment"},{"startLine":170,"endLine":172},{"startLine":174,"endLine":202,"kind":"comment"}]

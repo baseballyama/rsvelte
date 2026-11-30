@@ -1,0 +1,11 @@
+# rsvelte pack 1
+=== 2 src/lib/components/Logo.svelte	folding.json
+[]
+=== 181 src/lib/components/RenderScan.svelte	folding.json
+[{"startLine":61,"endLine":79},{"startLine":82,"endLine":83},{"startLine":86,"endLine":87},{"startLine":90,"endLine":91},{"startLine":94,"endLine":95},{"startLine":98,"endLine":99}]
+=== 2 src/lib/components/RenderScanObserver.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 321 src/routes/+page.svelte	folding.json
+[{"startLine":314,"endLine":315},{"startLine":318,"endLine":319},{"startLine":322,"endLine":324},{"startLine":327,"endLine":328},{"startLine":331,"endLine":332},{"startLine":335,"endLine":336},{"startLine":339,"endLine":340},{"startLine":343,"endLine":349},{"startLine":344,"endLine":345},{"startLine":347,"endLine":348}]

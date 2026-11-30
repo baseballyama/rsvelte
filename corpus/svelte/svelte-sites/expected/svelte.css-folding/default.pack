@@ -1,0 +1,27 @@
+# rsvelte pack 1
+=== 363 sites/hn.svelte.dev/src/lib/Nav.svelte	folding.json
+[{"startLine":30,"endLine":35},{"startLine":38,"endLine":47},{"startLine":50,"endLine":52},{"startLine":55,"endLine":58},{"startLine":61,"endLine":63},{"startLine":66,"endLine":67},{"startLine":70,"endLine":73},{"startLine":76,"endLine":83},{"startLine":86,"endLine":91},{"startLine":94,"endLine":101},{"startLine":95,"endLine":96},{"startLine":99,"endLine":100}]
+=== 211 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	folding.json
+[{"startLine":28,"endLine":34},{"startLine":37,"endLine":43},{"startLine":46,"endLine":53},{"startLine":56,"endLine":57},{"startLine":60,"endLine":66},{"startLine":61,"endLine":62},{"startLine":64,"endLine":65}]
+=== 2 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	folding.json
+[]
+=== 181 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	folding.json
+[{"startLine":54,"endLine":63},{"startLine":66,"endLine":67},{"startLine":70,"endLine":75},{"startLine":78,"endLine":80},{"startLine":83,"endLine":84},{"startLine":87,"endLine":88}]
+=== 121 sites/hn.svelte.dev/src/routes/+error.svelte	folding.json
+[{"startLine":18,"endLine":19},{"startLine":22,"endLine":25},{"startLine":28,"endLine":31},{"startLine":29,"endLine":30}]
+=== 31 sites/hn.svelte.dev/src/routes/+layout.svelte	folding.json
+[{"startLine":25,"endLine":30}]
+=== 2 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte	folding.json
+[]
+=== 181 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	folding.json
+[{"startLine":46,"endLine":49},{"startLine":52,"endLine":56},{"startLine":59,"endLine":60},{"startLine":63,"endLine":67},{"startLine":70,"endLine":72},{"startLine":75,"endLine":84}]
+=== 121 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	folding.json
+[{"startLine":15,"endLine":20},{"startLine":23,"endLine":27},{"startLine":30,"endLine":34},{"startLine":37,"endLine":46}]
+=== 2 sites/hn.svelte.dev/src/routes/about/+page.svelte	folding.json
+[]
+=== 211 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	folding.json
+[{"startLine":51,"endLine":52},{"startLine":55,"endLine":58},{"startLine":61,"endLine":62},{"startLine":65,"endLine":67},{"startLine":70,"endLine":72},{"startLine":75,"endLine":78},{"startLine":81,"endLine":82}]
+=== 421 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	folding.json
+[{"startLine":40,"endLine":41},{"startLine":44,"endLine":45},{"startLine":48,"endLine":52},{"startLine":55,"endLine":56},{"startLine":59,"endLine":60},{"startLine":64,"endLine":65},{"startLine":68,"endLine":70},{"startLine":73,"endLine":76},{"startLine":74,"endLine":75},{"startLine":79,"endLine":80},{"startLine":83,"endLine":86},{"startLine":89,"endLine":90},{"startLine":94,"endLine":95},{"startLine":98,"endLine":99}]
+=== 2 sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte	folding.json
+[]

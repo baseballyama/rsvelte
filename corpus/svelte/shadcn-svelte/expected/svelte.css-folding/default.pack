@@ -1,0 +1,3293 @@
+# rsvelte pack 1
+=== 2 docs/src/lib/components/announcement.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-code.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-copy-code-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-file-tree.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-iframe.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-toolbar.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-tree.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-view-mobile.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer-view.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/block-viewer.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/blocks-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/callout.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/activity-goal.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/appearance-settings.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/calendar.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/cards-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/chat.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/cookie-settings.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/create-account.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/exercise-minutes.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/field-checkbox.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/field-hear.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/forms.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/input-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/input-group-button-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/nested.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/notion-prompt-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/payments-actions-cell.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/payments-email-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/payments.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/report-issue.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/root-components.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/share.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/stats.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cards/team-members.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/chart-code-viewer.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/chart-copy-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/chart-display.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/chart-toolbar.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/chart-tooltip-demo-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/charts-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/code-collapsible-wrapper.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/code-tabs.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/color-format-selector.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/color-indicator.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/color-palette.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/color.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/colors-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/colors/color-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/command-menu/command-menu-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/command-menu/command-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-code-viewer/component-code-viewer-code-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-code-viewer/component-code-viewer-code.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-code-viewer/component-code-viewer-copy-code-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-code-viewer/component-code-viewer-file-tree.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-code-viewer/component-code-viewer-tree.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-code-viewer/component-code-viewer.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-preview-tabs.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-preview.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/component-source.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/components-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/copy-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cta-mobile.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/cta.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/customizer.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/doc-tabs/doc-tabs-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/doc-tabs/doc-tabs-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/doc-tabs/doc-tabs-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/doc-tabs/doc-tabs.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/docs-copy-page.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/docs-figure.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/docs-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/docs-toc.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/ethical.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/examples-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/github-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/github.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icon-placeholder/hugeicons-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icon-placeholder/icon-placeholder.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icon-placeholder/lucide-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icon-placeholder/phosphor-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icon-placeholder/remixicon-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icon-placeholder/tabler-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icons/bash.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icons/css.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icons/json.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icons/svelte.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/icons/ts.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/install-cards.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/install-tabs.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/layout-toggle.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/linked-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/logo.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/main-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/a.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/blockquote.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/blueprint.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/figcaption.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/h1.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/h2.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/h3.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/h4.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/h5.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/h6.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/heading-anchor.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/hr.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/img.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/li.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/ol.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/p.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/pre.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/strong.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/table.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/td.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/th.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/tr.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mdsx/ul.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/metadata.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mobile-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/mode-switcher.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/og.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/page-header/page-actions.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/page-header/page-header-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/page-header/page-header-heading.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/page-header/page-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/page-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-add-comp.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-block.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-create.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-execute.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-install.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-remove.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-run.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/pm-upgrade.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/site-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/site-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/spinner.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/step.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/steps.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/svelte-white.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/tab.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/tailwind-indicator.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/theme-customizer-code.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/theme-customizer.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/theme-selector.svelte	folding.json
+[]
+=== 2 docs/src/lib/features/design-system/components/design-system-provider.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-01.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-02.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-03.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-04.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-05.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-06.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-07.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-08.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-09.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-10.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-11.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-12.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-13.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-14.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-15.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-16.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-17.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-18.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-19.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-20.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-21.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-22.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-23.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-24.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-25.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-26.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-27.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-28.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-29.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-30.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-31.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/calendar-32.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-axes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-default.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-gradient.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-interactive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-legend.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-linear.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-stacked-expand.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-stacked.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-area-step.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-active.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-default.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-interactive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-label-custom.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-mixed.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-negative.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-bar-stacked.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-default.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-dots-colors.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-dots-custom.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-dots.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-interactive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-label-custom.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-linear.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-line-step.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-donut-active.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-donut-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-donut.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-interactive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-label-custom.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-label-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-legend.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-separator-none.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-simple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-pie-stacked.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-default.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-dots.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-grid-circle-fill.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-grid-circle-no-lines.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-grid-circle.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-grid-custom.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-grid-fill.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-grid-none.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-label-custom.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-legend.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-lines-only.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radar-radius.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radial-grid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radial-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radial-shape.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radial-simple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radial-stacked.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-radial-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-advanced.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-default.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-formatter.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-indicator-line.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-indicator-none.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-label-custom.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-label-formatter.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/chart-tooltip-label-none.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/chart-area-interactive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-actions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-cell-viewer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-checkbox.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-drag-handle.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-header-limit.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-header-target.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-limit.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-reviewer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-status.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-target.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table-type.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/data-table.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/nav-documents.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/nav-secondary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/section-cards.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/dashboard-01/components/site-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-controlled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-group-action.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-group-collapsible.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-menu-action.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-menu-badge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-menu-collapsible.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-menu-sub.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/demo-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-01/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-01/components/login-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-02/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-02/components/login-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-03/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-03/components/login-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-04/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-04/components/login-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-05/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/login-05/components/login-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/appearance-settings.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/button-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/button-group-input-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/button-group-nested.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/button-group-popover.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/empty-avatar-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/empty-input-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/field-choice-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/field-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/field-slider.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/input-group-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/input-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/input-group-textarea.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/item-avatar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/spinner-badge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/new-components-01/components/spinner-empty.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-01/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-01/components/otp-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-02/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-03/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-03/components/otp-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-04/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-04/components/otp-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-05/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/otp-05/components/otp-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-01/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-01/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-01/components/search-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-01/components/version-switcher.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-02/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-02/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-02/components/version-switcher.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-03/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-03/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-04/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-04/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-05/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-05/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-06/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-06/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-06/components/sidebar-opt-in-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-07/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-07/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-07/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-07/components/nav-projects.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-07/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-07/components/team-switcher.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-08/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-08/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-08/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-08/components/nav-projects.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-08/components/nav-secondary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-08/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-09/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-09/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-09/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/components/nav-actions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/components/nav-favorites.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/components/nav-secondary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/components/nav-workspaces.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-10/components/team-switcher.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-11/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-11/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-12/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-12/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-12/components/calendars.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-12/components/date-picker.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-12/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-13/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-13/components/settings-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-14/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-14/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/calendars.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/nav-favorites.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/nav-secondary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/nav-workspaces.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/sidebar-left.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/sidebar-right.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-15/components/team-switcher.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/components/nav-projects.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/components/nav-secondary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/components/search-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/sidebar-16/components/site-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-01/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-01/components/signup-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-02/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-02/components/signup-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-03/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-03/components/signup-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-04/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-04/components/signup-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-05/+page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/blocks/signup-05/components/signup-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/accordion-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/alert-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/alert-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/alert-dialog-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/aspect-ratio-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/avatar-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/badge-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/badge-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/badge-outline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/badge-secondary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/breadcrumb-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/breadcrumb-dropdown.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/breadcrumb-ellipsis.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/breadcrumb-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/breadcrumb-responsive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/breadcrumb-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-default.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-ghost.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-dropdown-menu-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-input-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-input-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-orientation-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-popover-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-select-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-separator-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-size-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-group-split-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-loading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-outline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-rounded.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-secondary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-size.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/button-with-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/calendar-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/calendar-with-selects.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/card-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/card-edge-to-edge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/card-image.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/card-spacing.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/card-with-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/carousel-api.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/carousel-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/carousel-orientation.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/carousel-plugin.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/carousel-size.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/carousel-spacing.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/chart-bar-axis-tick-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/chart-bar-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/chart-bar-legend-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/chart-bar-tooltip-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/chart-tooltip-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/checkbox-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/checkbox-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/checkbox-form-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/checkbox-form-single.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/checkbox-with-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/collapsible-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/combobox-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/combobox-dropdown-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/combobox-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/combobox-popover.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/combobox-responsive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/command-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/command-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/context-menu-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/accordion/accordion-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/accordion/accordion-in-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/accordion/accordion-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/accordion/accordion-with-borders.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/accordion/accordion-with-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/accordion/accordion.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-small-with-media.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-with-media.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert/alert-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert/alert-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert/alert-with-actions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert/alert-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/alert/alert.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-16x9.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-1x1.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-21x9.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-9x16.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar-group-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar-group-with-count.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar-group-with-icon-count.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar-in-empty.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar-sizes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar-with-badge-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar-with-badge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/avatar/avatar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge-as-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge-custom-colors.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge-long-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge-variants.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge-with-icon-left.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge-with-icon-right.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge-with-spinner.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/badge/badge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-with-dropdown.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-with-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-navigation.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-nested.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-pagination-split.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-pagination.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-text-alignment.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-vertical-nested.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-dropdown.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-input-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-like.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-select-and-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group-with-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button-group/button-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button/button-examples.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button/button-icon-left.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button/button-icon-only.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button/button-icon-right.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button/button-invalid-states.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button/button-variants-and-sizes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/button/button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-booked-dates.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-custom-days.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-in-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-in-popover.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-range-multiple-months.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-range.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-single.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-week-numbers.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-with-presets.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar-with-time.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/calendar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/date-picker-simple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/date-picker-with-dropdowns.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/calendar/date-picker-with-range.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-default.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-footer-with-border-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-footer-with-border.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-header-with-border-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-header-with-border.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-login.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-meeting-notes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-with-image-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card-with-image.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/card/card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/carousel/carousel-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/carousel/carousel-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/carousel/carousel-with-gap.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/carousel/carousel.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chart/chart-area-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chart/chart-bar-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chart/chart-line-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chart/chart-radar-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chart/chart-radial-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chart/chart.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chatgpt/chatgpt.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chatgpt/create-project-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chatgpt/group-chat-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chatgpt/model-selector.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/chatgpt/prompt-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox-in-table.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox-with-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox-with-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/checkbox/checkbox.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/collapsible/collapsible-file-tree.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/collapsible/collapsible-settings.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/collapsible/collapsible.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-disabled-items.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-in-popup.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-large-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-multiple-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-with-custom-items.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-with-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-with-groups-and-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox-with-groups.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/combobox/combobox.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/command/command-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/command/command-inline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/command/command-many-items.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/command/command-with-groups.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/command/command-with-shortcuts.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/command/command.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-checkboxes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-groups.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-inset.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-radio.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-shortcuts.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-sides.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu-with-submenu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/context-menu/context-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/demo/demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dialog/dialog-chat-settings.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dialog/dialog-no-close-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dialog/dialog-scrollable-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dialog/dialog-with-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dialog/dialog-with-sticky-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dialog/dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/drawer/drawer-scrollable-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/drawer/drawer-with-sides.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/drawer/drawer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-complex.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-avatar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-checkboxes-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-checkboxes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-radio-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-radio.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-shortcuts.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-submenu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/elevenlabs/bar-visualizer-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/elevenlabs/bar-visualizer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/elevenlabs/elevenlabs.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/elevenlabs/live-waveform.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/elevenlabs/waveform-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/empty/empty-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/empty/empty-in-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/empty/empty-with-border.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/empty/empty-with-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/empty/empty-with-muted-background-alt.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/empty/empty-with-muted-background.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/empty/empty.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-checkbox-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-horizontal-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-input-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-input-otp-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-native-select-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-radio-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-select-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-slider-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-switch-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field-textarea-fields.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/field/field.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/assign-issue.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/codespaces-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/contributions-activity.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/contributors.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/github.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/navbar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/profile.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/github/repository-toolbar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/badge-examples.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/button-group-examples.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/empty-avatar-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/field-examples.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/form-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/home.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/input-group-examples.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/item-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/observability-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/sheet-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/home/small-form-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/hover-card/hover-card-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/hover-card/hover-card-sides.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/hover-card/hover-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group-in-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group-textarea-examples.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group-with-addons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group-with-buttons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group-with-kbd.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group-with-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-group/input-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-alphanumeric.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-four-digits.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-pattern.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-simple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp-with-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input-otp/input-otp.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-types.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-with-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-with-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-with-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-with-native-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input-with-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/input/input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-as-child.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-header-and-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-muted-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-muted-image.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-muted-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-outline-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-outline-image-extra-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-outline-image-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-outline-image.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-outline-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-variants.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item-with-image.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/item/item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-arrow-keys.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-group-example.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-in-input-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-in-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-modifier-keys.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-with-icons-and-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd-with-samp.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/kbd/kbd.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/label/label-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/label/label-with-checkbox.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/label/label-with-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/label/label-with-textarea.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/label/label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-destructive.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-format.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-insert.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-with-checkboxes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-with-inset.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-with-radio.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-with-shortcuts.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar-with-submenu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/menubar/menubar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/native-select/native-select-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/native-select/native-select-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/native-select/native-select-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/native-select/native-select-sizes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/native-select/native-select-with-field.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/native-select/native-select-with-groups.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/native-select/native-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu-with-viewport.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu-without-viewport.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/pagination/pagination-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/pagination/pagination-simple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/pagination/pagination-with-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/pagination/pagination.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/popover/popover-alignments.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/popover/popover-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/popover/popover-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/popover/popover-with-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/popover/popover.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/account-access.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/card-overview.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/claimable-balance.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/contribution-history.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/cover-art.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/dividend-income.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/empty-connect-bank.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/empty-distribute-track.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/empty-explore-catalog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/faq.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/front-door.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/index-investing.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/kitchen-island.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/loading-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/new-milestone.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/notification-settings.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/payments.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/payout-threshold.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/power-usage.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/preferences.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/qr-connect.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/receiving-method.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/recent-transactions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/release-catalog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/roller-shades.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/savings-progress.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/savings-targets.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/sidebar-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/social-links.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/stock-performance.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/syncing-state.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/transfer-funds.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/cards/upcoming-payments.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview-02/preview-02.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/activate-agent-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/analytics-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/anomaly-alert.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/assign-issue.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/bar-chart-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/bar-visualizer-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/book-appointment.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/codespaces-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/contributions-activity.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/contributors.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/environment-variables.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/feedback-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/file-upload.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/github-profile.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/icon-preview-grid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/invite-team.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/invoice.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/live-waveform.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/no-team-members.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/not-found.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/observability-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/pie-chart-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/report-bug.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/shipping-address.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/shortcuts.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/skeleton-loading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/sleep-report.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/style-overview.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/typography-specimen.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/ui-elements.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/usage-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/visitors.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/cards/weekly-fitness-summary.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/preview/preview.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/progress/progress-bar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/progress/progress-controlled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/progress/progress-file-upload-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/progress/progress-with-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/progress/progress.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/radio-group/radio-group-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/radio-group/radio-group-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/radio-group/radio-group-grid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/radio-group/radio-group-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/radio-group/radio-group-with-descriptions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/radio-group/radio-group-with-field-set.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/radio-group/radio-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/resizable/resizable-controlled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/resizable/resizable-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/resizable/resizable-nested.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/resizable/resizable-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/resizable/resizable-with-handle.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/resizable/resizable.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/scroll-area/scroll-area-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/scroll-area/scroll-area-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/scroll-area/scroll-area.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-in-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-inline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-item-aligned.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-large-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-plan.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-sizes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-with-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-with-field.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-with-groups.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/select/select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/separator/separator-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/separator/separator-in-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/separator/separator-vertical-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/separator/separator-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/separator/separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sheet/sheet-no-close-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sheet/sheet-with-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sheet/sheet-with-sides.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sheet/sheet.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sidebar-floating/sidebar-floating.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sidebar-icon/sidebar-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sidebar-inset/sidebar-inset.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sidebar/sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/skeleton/skeleton-avatar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/skeleton/skeleton-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/skeleton/skeleton-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/skeleton/skeleton-table.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/skeleton/skeleton-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/skeleton/skeleton.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/slider/slider-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/slider/slider-controlled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/slider/slider-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/slider/slider-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/slider/slider-range.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/slider/slider-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/slider/slider.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sonner/sonner-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sonner/sonner-with-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/sonner/sonner.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/spinner/spinner-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/spinner/spinner-in-badges.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/spinner/spinner-in-buttons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/spinner/spinner-in-empty.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/spinner/spinner-in-input-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/spinner/spinner.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/switch/switch-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/switch/switch-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/switch/switch-sizes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/switch/switch-with-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/switch/switch.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table-simple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table-with-actions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table-with-badges.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table-with-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table-with-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table-with-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/table/table.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-icon-only.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-line-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-line-with-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-line.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-variants-comparison.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-with-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-with-dropdown.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs-with-input-and-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tabs/tabs.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/textarea/textarea-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/textarea/textarea-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/textarea/textarea-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/textarea/textarea-with-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/textarea/textarea-with-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/textarea/textarea.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-date-range.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-filter.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-font-weight-selector.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-outline-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-outline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-sizes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-sort.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-spacing.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-outline-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-outline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-with-spacing.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-with-icons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group-with-input-and-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle-group/toggle-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-outline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-sizes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-with-button-icon-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-with-button-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-with-button-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle-with-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/toggle/toggle.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-basic.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-formatted.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-long-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-on-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-sides.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-with-icon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip-with-keyboard.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/tooltip/tooltip.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/activate-agent-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/analytics-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/anomaly-alert.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/billing-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/circular-gauge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/deployment-filter.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/feedback-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/observability-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/usage-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/create/vercel/vercel.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dark-mode-dropdown-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dark-mode-light-switch.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/data-table-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/data-table/data-table-actions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/data-table/data-table-checkbox.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/data-table/data-table-email-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/date-picker-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/date-picker-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/date-picker-with-presets.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/date-picker-with-range.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dialog-close-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dialog-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/drawer-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/drawer-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/drawer-direction.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dropdown-menu-checkboxes.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dropdown-menu-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dropdown-menu-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/dropdown-menu-radio-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/empty-avatar-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/empty-avatar-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/empty-background-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/empty-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/empty-outline-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-checkbox-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-field-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-field-set-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-input-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-radio-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-responsive-layout-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-select-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-switch-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/field-textarea-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/form-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/hover-card-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-file.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-button-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-button-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-custom-input-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-dropdown-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-icon-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-label-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-spinner-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-text-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-textarea-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-group-tooltip-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-otp-controlled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-otp-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-otp-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-otp-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-otp-pattern.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-otp-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-with-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-with-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/input-with-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-dropdown-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-header-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-icon-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-image-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-link-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/item-variants-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/kbd-button-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/kbd-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/kbd-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/kbd-input-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/kbd-tooltip-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/label-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/menubar-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/native-select-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/native-select-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/native-select-groups.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/native-select-invalid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/navigation-menu-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/pagination-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/popover-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/progress-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/radio-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/radio-group-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/range-calendar-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/resizable-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/resizable-handle.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/resizable-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/scroll-area-both.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/scroll-area-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/scroll-area-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/select-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/select-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/select-scrollable.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/separator-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/sheet-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/sheet-side.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/skeleton-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/skeleton-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/slider-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/slider-multiple.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/slider-vertical.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/sonner-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/sonner-types.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-badge-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-button-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-color-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-custom-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-empty-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-input-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-item-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/spinner-size-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/switch-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/switch-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/table-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/tabs-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/textarea-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/textarea-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/textarea-form.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/textarea-with-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/textarea-with-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/textarea-with-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-group-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-group-disabled.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-group-lg.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-group-outline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-group-single.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-group-sm.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-group-spacing.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-lg.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-outline.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-sm.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/toggle-with-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/tooltip-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-blockquote.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-demo.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-h1.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-h2.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-h3.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-h4.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-inline-code.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-large.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-lead.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-muted.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-p.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-small.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/examples/typography-table.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/icons/logos/hugeicons.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/icons/logos/lucide.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/icons/logos/phosphor.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/icons/logos/remixicon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/icons/logos/tabler.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/luma.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/lyra.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/maia.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/mira.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/nova.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/rhea.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/sera.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/styles/icons/vega.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/accordion/accordion-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/accordion/accordion-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/accordion/accordion-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/accordion/accordion.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-action.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-cancel.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-overlay.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert-dialog/alert-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert/alert-action.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert/alert-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert/alert-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/alert/alert.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/aspect-ratio/aspect-ratio.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/avatar/avatar-badge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/avatar/avatar-fallback.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/avatar/avatar-group-count.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/avatar/avatar-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/avatar/avatar-image.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/avatar/avatar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/badge/badge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/breadcrumb/breadcrumb-ellipsis.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/breadcrumb/breadcrumb-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/breadcrumb/breadcrumb-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/breadcrumb/breadcrumb-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/breadcrumb/breadcrumb-page.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/breadcrumb/breadcrumb-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/breadcrumb/breadcrumb.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/button-group/button-group-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/button-group/button-group-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/button-group/button-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/button/button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-caption.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-cell.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-day.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-grid-body.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-grid-head.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-grid-row.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-grid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-head-cell.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-heading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-month-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-month.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-months.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-nav.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-next-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-prev-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar-year-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/calendar/calendar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/card/card-action.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/card/card-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/card/card-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/card/card-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/card/card-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/card/card-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/card/card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/carousel/carousel-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/carousel/carousel-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/carousel/carousel-next.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/carousel/carousel-previous.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/carousel/carousel.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/chart/chart-container.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/chart/chart-style.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/chart/chart-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/checkbox/checkbox.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/collapsible/collapsible-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/collapsible/collapsible-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/collapsible/collapsible.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-empty.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-link-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-loading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command-shortcut.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/command/command.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-checkbox-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-group-heading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-radio-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-radio-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-shortcut.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-sub-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-sub-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-sub.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/context-menu/context-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-close.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-overlay.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dialog/dialog.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-close.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-nested.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-overlay.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/drawer/drawer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-group-heading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-shortcut.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/empty/empty-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/empty/empty-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/empty/empty-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/empty/empty-media.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/empty/empty-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/empty/empty.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-error.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-legend.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-set.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/field/field.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-element-field.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-field-errors.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-field.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-fieldset.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/form/form-legend.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/hover-card/hover-card-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/hover-card/hover-card-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/hover-card/hover-card-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/hover-card/hover-card.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-group/input-group-addon.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-group/input-group-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-group/input-group-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-group/input-group-text.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-group/input-group-textarea.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-group/input-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-otp/input-otp-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-otp/input-otp-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-otp/input-otp-slot.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input-otp/input-otp.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/input/input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-actions.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-media.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/item/item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/kbd/kbd-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/kbd/kbd.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/label/label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-checkbox-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-group-heading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-radio-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-radio-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-shortcut.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-sub-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-sub-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-sub.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/menubar/menubar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/native-select/native-select-opt-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/native-select/native-select-option.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/native-select/native-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu-indicator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu-viewport.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/navigation-menu/navigation-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-ellipsis.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-link.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-next-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-next.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-prev-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination-previous.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/pagination/pagination.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover-close.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/popover/popover.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/progress/progress.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/radio-group/radio-group-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/radio-group/radio-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-caption.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-cell.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-day.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-body.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-head.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-row.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-grid.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-head-cell.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-heading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-month-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-month.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-next-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-prev-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar-year-select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/range-calendar/range-calendar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/resizable/resizable-handle.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/resizable/resizable-pane-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/scroll-area/scroll-area-scrollbar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/scroll-area/scroll-area.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-group-heading.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-scroll-down-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-scroll-up-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/select/select.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/separator/separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-close.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-description.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-overlay.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-title.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sheet/sheet.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-group-action.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-group-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-group-label.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-input.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-inset.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-action.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-badge.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-skeleton.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub-button.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-menu.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-provider.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-rail.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-separator.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sidebar/sidebar.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/skeleton/skeleton.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/slider/slider.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/sonner/sonner.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/spinner/spinner.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/switch/switch.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table-body.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table-caption.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table-cell.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table-footer.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table-head.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table-header.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table-row.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/table/table.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tabs/tabs-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tabs/tabs-list.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tabs/tabs-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tabs/tabs.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/textarea/textarea.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/toggle-group/toggle-group-item.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/toggle-group/toggle-group.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/toggle/toggle.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tooltip/tooltip-content.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tooltip/tooltip-portal.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tooltip/tooltip-provider.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tooltip/tooltip-trigger.svelte	folding.json
+[]
+=== 2 docs/src/lib/registry/ui/tooltip/tooltip.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/+layout@(app).svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/action-menu.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/base-color-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/chart-color-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/copy-preset.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/customizer-controls.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/customizer.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/example-wrapper.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/example.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/font-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/icon-library-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/initialize-dialog.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/item-explorer.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/lock-button.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/main-menu.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/menu-accent-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/menu-color-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/menu-icon-default.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/menu-icon-inverted.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/open-preset.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-checkbox-item.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-content.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-group.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-item.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-label.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-radio-group.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-radio-item.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-separator.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-shortcut.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-trigger.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/picker/picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/preset-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/preview-switcher.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/preview.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/radius-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/random-button.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/reset-button.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/share.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/style-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/theme-picker.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/components/welcome-dialog.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/create/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(create)/create/[item]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/account-access.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/analytics-card.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/cards-demo.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/claimable-balance.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/contribution-history.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/dividend-income.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/empty-distribute-track.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/new-milestone.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/notification-settings.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/payments.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/payout-threshold.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/power-usage.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/qr-connect.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/savings-targets.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/sidebar-nav.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/sidebar-section.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/account-access.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/analytics-card.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/claimable-balance.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/contribution-history.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/dividend-income.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/empty-distribute-track.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/new-milestone.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/notification-settings.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/payments.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/payout-threshold.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/power-usage.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/qr-connect.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/savings-targets.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/transfer-funds.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/ui-elements.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/transfer-funds.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/(root)/cards/ui-elements.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/blocks/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/blocks/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/blocks/[category]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/charts/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/charts/[t]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/colors/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/colors/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/docs/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/docs/[...slug]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/docs/changelog/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/authentication/(components)/user-auth-form.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/authentication/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/app-sidebar.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/chart-area-interactive.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-documents.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-main.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-secondary.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-user.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/section-cards.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/dashboard/components/site-header.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/code-viewer.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/max-length-selector.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/model-item.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/model-selector.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-actions.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-save.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-selector.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-share.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/temperature-selector.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/(components)/top-p-selector.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/playground/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-cell.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-column-header.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-faceted-filter.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-priority-cell.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-row-actions.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-status-cell.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-title-cell.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-toolbar.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-view-options.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/examples/tasks/components/user-nav.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/themes/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/(layout)/themes/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(app)/preview/[item]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/(view)/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/(view)/view/[view=view]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/+error.svelte	folding.json
+[]
+=== 2 docs/src/routes/+layout.svelte	folding.json
+[]
+=== 2 repro/src/lib/components/ui/light-switch/light-switch.svelte	folding.json
+[]
+=== 2 repro/src/routes/+layout.svelte	folding.json
+[]
+=== 2 repro/src/routes/+page.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/blocks/checkout-steps/checkout-steps.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/blocks/complex-component/+page.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/blocks/complex-component/components/pokemon-card.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/blocks/complex-component/components/pokemon-image.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/blocks/example-form/example-form.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/blocks/example-with-css/example-card.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/blocks/hello-world/hello-world.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/button/button.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/card/card-action.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/card/card-content.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/card/card-description.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/card/card-footer.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/card/card-header.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/card/card-title.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/card/card.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/input/input.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/label/label.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper-item.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/lib/registry/ui/textarea/input.svelte	folding.json
+[]
+=== 2 sv-addons/registry/template/src/routes/+page.svelte	folding.json
+[]
