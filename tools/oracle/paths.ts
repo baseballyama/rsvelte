@@ -1,6 +1,8 @@
 import path from 'node:path';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
+/** The oracle's package. The linters load modules from the cwd, so regen runs from here. */
+export const ORACLE_DIR = import.meta.dirname;
 export const CORPUS = path.join(ROOT, 'corpus');
 /** Where cargo writes the builds the tools run, so a build under `CARGO_TARGET_DIR` is the one they spawn. */
 export const CARGO_TARGET = path.resolve(ROOT, process.env.CARGO_TARGET_DIR || 'target');

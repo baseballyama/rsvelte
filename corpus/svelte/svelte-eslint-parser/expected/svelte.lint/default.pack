@@ -1716,10 +1716,9 @@
 3:1 3:8 no-undef "'console' is not defined."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 295 tests/fixtures/parser/ast/sass-input.svelte	lint.txt
+=== 172 tests/fixtures/parser/ast/sass-input.svelte	lint.txt
 1:1 8:9 svelte/valid-style-parse "Found unsupported style element language \"sass\""
 1:1 8:9 svelte/block-lang "The lang attribute of the <style> block should be omitted."
-5:1 5:5 svelte/valid-compile "Unused CSS selector \"body\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
 
 === 120 tests/fixtures/parser/ast/script-in-style-input.svelte	lint.txt
 2:1 2:2 svelte/valid-compile "Unused CSS selector \"a\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"

@@ -2192,7 +2192,7 @@
 11:1 11:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 12:1 12:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 13:1 13:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-13:1 16:1 svelte/valid-compile "A component cannot have a default export\nhttps://svelte.dev/e/module_illegal_default_export(module_illegal_default_export)"
+13:1 15:2 svelte/valid-compile "A component cannot have a default export\nhttps://svelte.dev/e/module_illegal_default_export(module_illegal_default_export)"
 14:1 14:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 15:1 15:2 no-undef "'A' is not defined."
 15:1 15:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -2235,7 +2235,7 @@
 51:1 51:72 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
 === 546 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-output.svelte	lint.txt
-13:3 16:1 svelte/valid-compile "A component cannot have a default export\nhttps://svelte.dev/e/module_illegal_default_export(module_illegal_default_export)"
+13:3 15:6 svelte/valid-compile "A component cannot have a default export\nhttps://svelte.dev/e/module_illegal_default_export(module_illegal_default_export)"
 15:5 15:6 no-undef "'A' is not defined."
 22:7 22:8 no-unassigned-vars "'a' is always 'undefined' because it's never assigned."
 22:10 22:11 no-unassigned-vars "'b' is always 'undefined' because it's never assigned."
@@ -3781,20 +3781,22 @@
 2:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:9 3:12 no-unused-vars "'Foo' is defined but never used."
 
-=== 688 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte	lint.txt
+=== 879 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte	lint.txt
 2:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:7 3:10 no-unused-vars "'Foo' is defined but never used."
 4:1 4:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
+4:1 4:1 svelte/valid-compile "This member cannot have an 'override' modifier because its containing class does not extend another class.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 5:1 5:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 6:1 6:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
 7:1 7:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
 8:1 8:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 9:1 9:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 149 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-output.svelte	lint.txt
+=== 340 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-output.svelte	lint.txt
 2:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:9 3:12 no-unused-vars "'Foo' is defined but never used."
+4:5 4:5 svelte/valid-compile "This member cannot have an 'override' modifier because its containing class does not extend another class.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
 === 846 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-input.svelte	lint.txt
 2:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -4005,7 +4007,7 @@
 6:7 6:8 no-unused-vars "'b' is assigned a value but never used."
 7:18 7:21 no-undef "'Bar' is not defined."
 
-=== 5546 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	lint.txt
+=== 5560 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	lint.txt
 2:1 60:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:9 no-undef "'abstract' is not defined."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -4014,6 +4016,7 @@
 5:1 5:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 6:1 6:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 7:1 7:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
+7:1 7:1 svelte/valid-compile "Abstract methods can only appear within an abstract class.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 8:1 8:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
 9:1 9:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
 10:1 10:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -4061,7 +4064,6 @@
 42:1 42:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 43:1 43:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 45:1 45:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-45:7 45:7 svelte/valid-compile "Identifier 'Foo' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 46:1 46:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 47:1 47:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
 48:1 48:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
@@ -4079,10 +4081,11 @@
 62:1 62:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 62:1 62:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 1217 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	lint.txt
+=== 1231 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	lint.txt
 2:1 60:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:3 3:11 no-undef "'abstract' is not defined."
 5:5 5:6 no-unused-vars "'C' is defined but never used."
+7:5 7:5 svelte/valid-compile "Abstract methods can only appear within an abstract class.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 12:9 12:10 no-unused-vars "'a' is defined but never used."
 18:9 18:12 no-unused-vars "'Foo' is defined but never used."
 21:19 23:17 no-unused-vars "'a' is defined but never used."
@@ -4094,11 +4097,11 @@
 37:18 37:19 svelte/no-trailing-spaces "Trailing spaces not allowed."
 38:12 38:13 svelte/no-trailing-spaces "Trailing spaces not allowed."
 40:8 40:9 svelte/no-trailing-spaces "Trailing spaces not allowed."
-45:9 45:9 svelte/valid-compile "Identifier 'Foo' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 62:1 62:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 62:1 62:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 3147 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	lint.txt
+=== 3288 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	lint.txt
+1:10 1:10 svelte/valid-compile "'protected' modifier must precede 'readonly' modifier.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:1 36:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:7 3:8 no-unused-vars "'A' is defined but never used."
@@ -4142,7 +4145,8 @@
 38:1 38:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 38:1 38:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 553 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-output.svelte	lint.txt
+=== 694 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-output.svelte	lint.txt
+1:14 1:14 svelte/valid-compile "'protected' modifier must precede 'readonly' modifier.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:1 36:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:9 3:10 no-unused-vars "'A' is defined but never used."
 10:7 10:17 no-undef "'CustomType' is not defined."
@@ -4211,7 +4215,7 @@
 12:1 12:81 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 12:1 12:81 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 70069 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-input.svelte	lint.txt
+=== 70493 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-input.svelte	lint.txt
 2:1 1017:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 16:1 16:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -5043,7 +5047,7 @@
 912:1 912:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 914:1 914:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 915:1 915:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
-916:5 943:6 svelte/valid-compile "Avoid declaring classes below the top level scope\nhttps://svelte.dev/e/perf_avoid_nested_class(perf_avoid_nested_class)"
+915:8 961:2 svelte/valid-compile "TypeScript language features like namespaces with non-type nodes are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 916:11 916:18 no-unused-vars "'Options' is defined but never used."
 917:1 917:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
 918:1 918:9 svelte/indent "Expected indentation of 6 spaces but found 8 spaces."
@@ -5123,7 +5127,7 @@
 1019:1 1019:74 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 1019:1 1019:74 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 19939 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-output.svelte	lint.txt
+=== 20364 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-output.svelte	lint.txt
 2:1 1017:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 46:15 46:22 no-unused-vars "'Program' is defined but never used."
 55:15 55:27 no-unused-vars "'ScopeManager' is defined but never used."
@@ -5407,7 +5411,7 @@
 907:28 907:59 no-unused-vars "'results' is defined but never used."
 909:25 909:40 no-unused-vars "'format' is defined but never used."
 911:24 911:52 no-unused-vars "'report' is defined but never used."
-916:5 943:6 svelte/valid-compile "Avoid declaring classes below the top level scope\nhttps://svelte.dev/e/perf_avoid_nested_class(perf_avoid_nested_class)"
+915:10 961:4 svelte/valid-compile "TypeScript language features like namespaces with non-type nodes are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 916:11 916:18 no-unused-vars "'Options' is defined but never used."
 949:15 949:25 no-unused-vars "'LintReport' is defined but never used."
 960:10 960:19 no-unused-vars "'Formatter' is defined but never used."
@@ -5692,9 +5696,10 @@
 16:1 16:74 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 16:1 16:74 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 2251 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-input.svelte	lint.txt
+=== 2802 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-input.svelte	lint.txt
 2:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+3:1 9:2 svelte/valid-compile "TypeScript language features like enums are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 4:1 4:2 no-unused-vars "'A' is defined but never used."
 4:1 4:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 5:1 5:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -5724,8 +5729,9 @@
 27:1 27:69 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 27:1 27:69 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 606 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-output.svelte	lint.txt
+=== 1157 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-output.svelte	lint.txt
 2:1 25:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+3:3 9:4 svelte/valid-compile "TypeScript language features like enums are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 4:5 4:6 no-unused-vars "'A' is defined but never used."
 6:5 6:6 no-unused-vars "'a' is defined but never used."
 8:5 8:6 no-unused-vars "'b' is defined but never used."
@@ -6141,7 +6147,7 @@
 22:9 22:10 no-unused-vars "'v' is assigned a value but never used."
 24:5 24:6 no-undef "'b' is not defined."
 34:5 34:6 no-unused-vars "'x' is assigned a value but never used."
-34:5 34:1 svelte/valid-compile "Identifier 'x' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+34:5 34:5 svelte/valid-compile "Identifier 'x' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 43:1 43:80 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 43:1 43:80 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
@@ -6208,7 +6214,7 @@
 50:1 50:80 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 50:1 50:80 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 1414 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	lint.txt
+=== 1543 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	lint.txt
 2:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -6220,6 +6226,7 @@
 9:1 9:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 10:1 10:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 11:1 11:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
+11:1 11:1 svelte/valid-compile "Identifier 'Foo' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 12:1 12:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 13:1 13:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 14:1 14:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -6228,9 +6235,10 @@
 20:1 20:88 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 20:1 20:88 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 322 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte	lint.txt
+=== 451 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte	lint.txt
 2:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:5 5:8 no-unused-vars "'Foo' is defined but never used."
+11:7 11:7 svelte/valid-compile "Identifier 'Foo' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 20:1 20:88 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 20:1 20:88 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
@@ -6560,7 +6568,7 @@
 76:1 76:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 76:1 76:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 3199 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte	lint.txt
+=== 3302 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte	lint.txt
 2:1 39:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 4:1 4:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -6571,6 +6579,7 @@
 9:1 9:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 9:6 9:7 no-unused-vars "'V' is defined but never used."
 10:1 10:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
+10:2 10:2 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 12:1 12:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 12:6 12:7 no-unused-vars "'A' is defined but never used."
 13:1 13:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -6604,10 +6613,11 @@
 41:1 41:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 41:1 41:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 683 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte	lint.txt
+=== 786 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte	lint.txt
 2:1 39:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 5:5 5:6 no-undef "'U' is not defined."
 9:8 9:9 no-unused-vars "'V' is defined but never used."
+10:6 10:6 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 12:8 12:9 no-unused-vars "'A' is defined but never used."
 22:3 22:11 no-undef "'importFn' is not defined."
 23:5 23:6 no-unexpected-multiline "Unexpected newline between function and ( of function call."
@@ -6616,7 +6626,7 @@
 41:1 41:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 41:1 41:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 5368 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte	lint.txt
+=== 5490 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte	lint.txt
 2:1 54:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:6 3:7 no-unused-vars "'A' is defined but never used."
@@ -6669,6 +6679,7 @@
 33:1 33:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
 34:1 34:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 36:1 36:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+36:6 36:6 svelte/valid-compile "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 37:1 37:2 no-undef "'a' is not defined."
 37:1 37:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 38:1 38:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -6699,7 +6710,7 @@
 56:1 56:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 56:1 56:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 1587 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-output.svelte	lint.txt
+=== 1709 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-output.svelte	lint.txt
 2:1 54:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:8 3:9 no-unused-vars "'A' is defined but never used."
 4:7 4:8 no-undef "'a' is not defined."
@@ -6721,6 +6732,7 @@
 28:8 28:9 no-unused-vars "'X' is defined but never used."
 31:7 31:8 no-undef "'a' is not defined."
 33:7 33:8 no-undef "'b' is not defined."
+36:8 36:8 svelte/valid-compile "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 37:5 37:6 no-undef "'a' is not defined."
 38:7 38:8 no-undef "'b' is not defined."
 40:7 40:8 no-undef "'a' is not defined."
@@ -6734,7 +6746,7 @@
 56:1 56:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 56:1 56:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 5795 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-input.svelte	lint.txt
+=== 5917 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-input.svelte	lint.txt
 2:1 54:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:6 3:7 no-unused-vars "'A' is defined but never used."
@@ -6792,6 +6804,7 @@
 33:1 33:1 svelte/indent "Expected indentation of 6 spaces but found 0 spaces."
 34:1 34:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
 36:1 36:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+36:6 36:6 svelte/valid-compile "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 36:10 36:11 no-undef "'c' is not defined."
 37:1 37:2 no-undef "'a' is not defined."
 37:1 37:1 svelte/indent "Expected indentation of 4 spaces but found 0 spaces."
@@ -6827,7 +6840,7 @@
 56:1 56:70 svelte/spaced-html-comment "Expected space or tab after '<!--' in comment."
 56:1 56:70 svelte/spaced-html-comment "Expected space or tab before '-->' in comment."
 
-=== 2015 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-output.svelte	lint.txt
+=== 2137 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-output.svelte	lint.txt
 2:1 54:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 3:8 3:9 no-unused-vars "'A' is defined but never used."
 3:14 3:15 no-undef "'a' is not defined."
@@ -6854,6 +6867,7 @@
 28:12 28:13 no-undef "'c' is not defined."
 31:7 31:8 no-undef "'a' is not defined."
 33:7 33:8 no-undef "'b' is not defined."
+36:8 36:8 svelte/valid-compile "type 'T' has already been declared.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 36:12 36:13 no-undef "'c' is not defined."
 37:5 37:6 no-undef "'a' is not defined."
 38:7 38:8 no-undef "'b' is not defined."
@@ -11436,11 +11450,12 @@
 11:2 11:9 no-undef "'console' is not defined."
 11:14 11:19 svelte/valid-compile "This reference only captures the initial value of `props`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 1636 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/class-props-unused-input.svelte	lint.txt
+=== 2010 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/class-props-unused-input.svelte	lint.txt
 1:1 18:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 4:1 4:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+4:4 4:23 svelte/valid-compile "TypeScript language features like accessibility modifiers on constructor parameters are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 4:11 4:23 no-unused-vars "'name' is defined but never used."
 5:1 5:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 5:11 5:22 no-unused-vars "'age' is defined but never used."
@@ -11455,7 +11470,6 @@
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:2 17:9 no-undef "'console' is not defined."
-17:14 17:19 svelte/valid-compile "This reference only captures the initial value of `props`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 1179 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/custom-config-combination-input.svelte	lint.txt
 1:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -17101,10 +17115,10 @@
 5:12 5:21 svelte/sort-attributes "Attribute 'autofocus' should go before 'src'."
 5:12 5:21 svelte/valid-compile "Avoid using autofocus\nhttps://svelte.dev/e/a11y_autofocus(a11y_autofocus)"
 
-=== 429 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/ts/enum01-input.svelte	lint.txt
+=== 810 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/ts/enum01-input.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:3 5:4 svelte/valid-compile "TypeScript language features like enums are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature(typescript_invalid_feature)"
 2:8 2:10 no-unused-vars "'$E' is defined but never used."
-2:8 2:10 svelte/valid-compile "The $ prefix is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_prefix_invalid(dollar_prefix_invalid)"
 3:5 3:6 no-unused-vars "'a' is defined but never used."
 4:5 4:6 no-unused-vars "'b' is defined but never used."
 

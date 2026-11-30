@@ -57219,22 +57219,6 @@ export default function _216_state_destructure_default_split($$renderer) {
 	}
 }
 
-=== 222 pattern/issues/3220-assign-rvalue-target.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 1,
-		"column": 1,
-		"character": 1
-	},
-	"end": {
-		"line": 1,
-		"column": 1,
-		"character": 1
-	}
-}
-
 === 175 pattern/issues/3228-derived-by-literal.svelte	js
 import * as $ from 'svelte/internal/server';
 

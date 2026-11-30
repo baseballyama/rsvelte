@@ -132,17 +132,19 @@ pub fn parse_loose(source_text: &str) -> Result<Component, ParseError> {
     parse_with(source_text, Scripts::Read, Markup::Loose)
 }
 
-/// The component as [`parse_loose`] reads its markup and [`parse_reading_scripts_as_typescript`]
-/// its scripts, for an editor that reads the markup while it is typed.
+/// The component as an editor reads it while a tag is typed.
+///
+/// Its markup reads as [`parse_loose`] reads it and past a `<` with no name or a stray end tag;
+/// its scripts read as [`parse_reading_scripts_as_typescript`] reads them.
 ///
 /// # Errors
 ///
 /// As [`parse_loose`], outside the scripts.
-pub fn parse_loose_reading_scripts_as_typescript(source_text: &str) -> ParseResult<Component> {
+pub fn parse_for_editor(source_text: &str) -> ParseResult<Component> {
     Ok(parse_with(
         source_text,
         Scripts::ReadAsTypeScript,
-        Markup::Loose,
+        Markup::Editor,
     )?)
 }
 
@@ -229,6 +231,8 @@ enum Markup {
     SelfClosingBlocks,
     /// What upstream's loose parser accepts.
     Loose,
+    /// The loose parser's markup, and past what it refuses while a tag is typed.
+    Editor,
 }
 
 /// How the parser reads each script's content.
@@ -468,9 +472,14 @@ impl<'a> Parser<'a, '_> {
         }
     }
 
-    /// Whether this is upstream's loose parser.
-    fn loose(&self) -> bool {
-        self.markup == Markup::Loose
+    /// Whether this reads as upstream's loose parser does.
+    const fn loose(&self) -> bool {
+        matches!(self.markup, Markup::Loose | Markup::Editor)
+    }
+
+    /// Whether this reads past what even the loose parser refuses, for an editor.
+    fn editor(&self) -> bool {
+        self.markup == Markup::Editor
     }
 
     /// Upstream's error `code` at the current position.

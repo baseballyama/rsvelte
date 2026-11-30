@@ -66,7 +66,8 @@ impl<'a> Parser<'a, '_> {
         }
         let name = self.tag_name();
         let name_text = name.text(self.source_text);
-        if name.is_empty() {
+        // An editor's `<` before its name is typed starts an element with no name.
+        if name.is_empty() && !self.editor() {
             return self.err("tag_invalid_name", TAG_INVALID_NAME);
         }
         if at_root
@@ -88,7 +89,7 @@ impl<'a> Parser<'a, '_> {
         // `<div.`, being typed, is a component to the loose parser.
         let component_name =
             is_component_name(name_text) || (self.loose() && name_text.ends_with('.'));
-        if !is_valid_element_name(name_text) && !component_name {
+        if !is_valid_element_name(name_text) && !component_name && !name.is_empty() {
             return Self::err_at(name, "tag_invalid_name", TAG_INVALID_NAME);
         }
         if let Some(index) = ROOT_ONLY_META_TAGS.iter().position(|t| *t == name_text) {
@@ -295,6 +296,10 @@ impl<'a> Parser<'a, '_> {
         self.eat_token(TokenType::TagName, closing.len());
         self.skip_ws();
         if self.peek() != Some(b'>') {
+            // An editor's end tag closes before its `>` is typed.
+            if self.editor() {
+                return Ok((ElementEnd::EndTag, None));
+            }
             return self.expected_token(">");
         }
         self.eat_token(TokenType::TagEnd, 1);
