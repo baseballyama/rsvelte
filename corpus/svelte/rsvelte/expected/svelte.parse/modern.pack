@@ -174,8 +174,72 @@ e8f439d693e1dfa98c6743cc7473fbdec330632d6c4feeb1cba665154274e9ea
 	}
 }
 
+=== 219 errors/expected_token_radix_number_cut_short.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 3,
+		"character": 3
+	},
+	"end": {
+		"line": 1,
+		"column": 3,
+		"character": 3
+	}
+}
+
 === 65 errors/inspect_trace_generator.svelte	ast.sha256
 4067b56585607b0a9df570dbd716315f38707ce0e704af1937783989d7365431
+
+=== 262 errors/js_parse_error_arguments_in_static_block.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Cannot use arguments in class static initialization block\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 4,
+		"column": 3,
+		"character": 34
+	},
+	"end": {
+		"line": 4,
+		"column": 3,
+		"character": 34
+	}
+}
+
+=== 236 errors/js_parse_error_bad_unicode_escape.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Bad character escape sequence\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	}
+}
+
+=== 231 errors/js_parse_error_combining_mark_at_name_start.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected character 'ೳ'\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 5,
+		"character": 14
+	},
+	"end": {
+		"line": 2,
+		"column": 5,
+		"character": 14
+	}
+}
 
 === 221 errors/js_parse_error_name_statement.svelte	error.json
 {
@@ -241,6 +305,22 @@ e8f439d693e1dfa98c6743cc7473fbdec330632d6c4feeb1cba665154274e9ea
 	}
 }
 
+=== 223 errors/js_parse_error_radix_number_cut_short.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 18,
+		"character": 18
+	},
+	"end": {
+		"line": 1,
+		"column": 18,
+		"character": 18
+	}
+}
+
 === 233 errors/js_parse_error_return_outside_function.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -270,6 +350,22 @@ e8f439d693e1dfa98c6743cc7473fbdec330632d6c4feeb1cba665154274e9ea
 		"line": 2,
 		"column": 8,
 		"character": 27
+	}
+}
+
+=== 236 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "The keyword 'yield' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 8,
+		"character": 17
+	},
+	"end": {
+		"line": 2,
+		"column": 8,
+		"character": 17
 	}
 }
 

@@ -13,6 +13,14 @@ in their own ways.
 - rsvelte still follows acorn where that decides the outcome: what acorn accepts or rejects, and
   where acorn's expression ends in the template, which decides the next Svelte error. The rest of
   acorn's wording, position and order is not copied.
+- The lexer of oxc decides where an error inside a token goes. A bad `\u` escape in a name is
+  "Invalid Unicode escape sequence" at the backslash. A combining mark at the start of a name
+  makes the `let` before it reserved. See
+  [#5353](https://github.com/baseballyama/rsvelte/issues/5353) and
+  [#5399](https://github.com/baseballyama/rsvelte/issues/5399).
+- A `yield` or a class field's `arguments` can sit inside a target that no one can assign to.
+  rsvelte then reports the target, and acorn the inner error. See
+  [#5345](https://github.com/baseballyama/rsvelte/issues/5345).
 - The corpus records such a unit as `js-equivalent` rather than `match`
   ([the verdicts](../../../language_independent/corpus/README.md#verdicts)).
 - Tests: `tests/compile/official_parity/outcomes.rs` keeps only the code of a `js_parse_error`.

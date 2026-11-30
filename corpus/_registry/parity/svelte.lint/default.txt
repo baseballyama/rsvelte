@@ -1,4 +1,4 @@
-# svelte.lint/default: 41180 match
+# svelte.lint/default: 41184 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-input.svelte	mismatch
@@ -601,6 +601,8 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_asy
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/8371c625b986c189.svelte	js-equivalent
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/b791981ddba05886.svelte	js-equivalent
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/e059fc71ff7da8cf.svelte	js-equivalent
+svelte/rsvelte/errors/js_parse_error_radix_number_cut_short.svelte	refused
+svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte	js-equivalent
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-dupe-on-directives/16-cr-only-lineno.svelte	unexpected
 svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte	js-equivalent

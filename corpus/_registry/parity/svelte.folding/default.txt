@@ -1,4 +1,4 @@
-# svelte.folding/default: 34094 match
+# svelte.folding/default: 34099 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	refused
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	refused
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	refused
@@ -1950,6 +1950,7 @@ svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_validation_walk_gates/the_fir
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_validation_walk_gates/the_first_error_in_source_order_wins/c7722a9b0f95986a.svelte	refused
 svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_validation_walk_gates/validation_markers_preserve_debug_and_meta_errors/cee97ceb0e83c148.svelte	refused
 svelte/rsvelte/errors/block_invalid_elseif.svelte	refused
+svelte/rsvelte/errors/expected_token_radix_number_cut_short.svelte	refused
 svelte/rsvelte/errors/script_invalid_attribute_value.svelte	refused
 svelte/rsvelte/errors/script_reserved_attribute.svelte	refused
 svelte/rsvelte/lint/no-nested-style-tag/06-self-closing-top.svelte	refused

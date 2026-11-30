@@ -385,9 +385,25 @@
 'elseif' should be 'else if'
 https://svelte.dev/e/block_invalid_elseif
 
+=== 53 errors/expected_token_radix_number_cut_short.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
 === 76 errors/inspect_trace_generator.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 94 errors/js_parse_error_arguments_in_static_block.svelte	error.txt
+Cannot use arguments in class static initialization block
+https://svelte.dev/e/js_parse_error
+
+=== 66 errors/js_parse_error_bad_unicode_escape.svelte	error.txt
+Bad character escape sequence
+https://svelte.dev/e/js_parse_error
+
+=== 63 errors/js_parse_error_combining_mark_at_name_start.svelte	error.txt
+Unexpected character 'ೳ'
+https://svelte.dev/e/js_parse_error
 
 === 53 errors/js_parse_error_name_statement.svelte	error.txt
 Unexpected token
@@ -405,12 +421,20 @@ https://svelte.dev/e/js_parse_error
 Unexpected token
 https://svelte.dev/e/js_parse_error
 
+=== 53 errors/js_parse_error_radix_number_cut_short.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
 === 65 errors/js_parse_error_return_outside_function.svelte	error.txt
 'return' outside of function
 https://svelte.dev/e/js_parse_error
 
 === 65 errors/js_parse_error_return_outside_function_typescript.svelte	error.txt
 'return' outside of function
+https://svelte.dev/e/js_parse_error
+
+=== 68 errors/js_parse_error_unassignable_target_with_inner_error.svelte	error.txt
+The keyword 'yield' is reserved
 https://svelte.dev/e/js_parse_error
 
 === 76 errors/props_invalid_identifier.svelte	hover.txt
