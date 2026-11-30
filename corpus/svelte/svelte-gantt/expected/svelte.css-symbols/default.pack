@@ -1,0 +1,55 @@
+# rsvelte pack 1
+=== 123 examples/example-svelte/src/App.svelte	symbols.json
+[{"name":".container","containerName":"style","range":{"start":{"line":32,"character":4},"end":{"line":36,"character":5}}}]
+=== 253 examples/example-svelte/src/routes/Dependencies.svelte	symbols.json
+[{"name":"#example-gantt","containerName":"style","range":{"start":{"line":146,"character":4},"end":{"line":149,"character":5}}},{"name":".container","containerName":"style","range":{"start":{"line":151,"character":4},"end":{"line":155,"character":5}}}]
+=== 588 examples/example-svelte/src/routes/Events.svelte	symbols.json
+[{"name":"#example-gantt-events","containerName":"style","range":{"start":{"line":177,"character":4},"end":{"line":180,"character":5}}},{"name":".container","containerName":"style","range":{"start":{"line":182,"character":4},"end":{"line":186,"character":5}}},{"name":"#example-gantt-events :global(.sg-hover)","containerName":"style","range":{"start":{"line":188,"character":4},"end":{"line":190,"character":5}}},{"name":"#example-gantt-events :global(.sg-hover .sg-table-body-cell)","containerName":"style","range":{"start":{"line":192,"character":4},"end":{"line":194,"character":5}}}]
+=== 376 examples/example-svelte/src/routes/External.svelte	symbols.json
+[{"name":"#example-gantt","containerName":"style","range":{"start":{"line":146,"character":4},"end":{"line":149,"character":5}}},{"name":".container","containerName":"style","range":{"start":{"line":151,"character":4},"end":{"line":155,"character":5}}},{"name":"#new-task","containerName":"style","range":{"start":{"line":157,"character":4},"end":{"line":167,"character":5}}}]
+=== 253 examples/example-svelte/src/routes/LargeDataset.svelte	symbols.json
+[{"name":"#example-gantt","containerName":"style","range":{"start":{"line":116,"character":4},"end":{"line":119,"character":5}}},{"name":".container","containerName":"style","range":{"start":{"line":121,"character":4},"end":{"line":125,"character":5}}}]
+=== 253 examples/example-svelte/src/routes/Tree.svelte	symbols.json
+[{"name":"#example-gantt","containerName":"style","range":{"start":{"line":184,"character":4},"end":{"line":187,"character":5}}},{"name":".container","containerName":"style","range":{"start":{"line":189,"character":4},"end":{"line":193,"character":5}}}]
+=== 2063 examples/example-sveltekit/src/routes/+layout.svelte	symbols.json
+[{"name":"button","containerName":"style","range":{"start":{"line":25,"character":4},"end":{"line":35,"character":5}}},{"name":"input[type=button]","containerName":"style","range":{"start":{"line":25,"character":12},"end":{"line":35,"character":5}}},{"name":"button:hover","containerName":"style","range":{"start":{"line":37,"character":4},"end":{"line":39,"character":5}}},{"name":"input[type=button]:hover","containerName":"style","range":{"start":{"line":37,"character":18},"end":{"line":39,"character":5}}},{"name":"button:active","containerName":"style","range":{"start":{"line":41,"character":4},"end":{"line":43,"character":5}}},{"name":"input[type=button]:active","containerName":"style","range":{"start":{"line":41,"character":19},"end":{"line":43,"character":5}}},{"name":".header","containerName":"style","range":{"start":{"line":45,"character":4},"end":{"line":49,"character":5}}},{"name":"@media only screen and (max-width: 900px)","containerName":"style","range":{"start":{"line":51,"character":4},"end":{"line":64,"character":5}}},{"name":".header","containerName":"style","range":{"start":{"line":52,"character":8},"end":{"line":54,"character":9}}},{"name":".header-title","containerName":"style","range":{"start":{"line":56,"character":8},"end":{"line":59,"character":9}}},{"name":".header-controls","containerName":"style","range":{"start":{"line":61,"character":8},"end":{"line":63,"character":9}}},{"name":".header-title","containerName":"style","range":{"start":{"line":66,"character":4},"end":{"line":72,"character":5}}},{"name":".header-title a","containerName":"style","range":{"start":{"line":74,"character":4},"end":{"line":77,"character":5}}},{"name":".header-controls","containerName":"style","range":{"start":{"line":79,"character":4},"end":{"line":82,"character":5}}},{"name":".header button","containerName":"style","range":{"start":{"line":84,"character":4},"end":{"line":86,"character":5}}},{"name":".header input[type=button]","containerName":"style","range":{"start":{"line":84,"character":20},"end":{"line":86,"character":5}}}]
+=== 1406 packages/demo/src/routes/+layout.svelte	symbols.json
+[{"name":".app","containerName":"style","range":{"start":{"line":45,"character":4},"end":{"line":50,"character":5}}},{"name":".header","containerName":"style","range":{"start":{"line":52,"character":4},"end":{"line":56,"character":5}}},{"name":"@media only screen and (max-width: 900px)","containerName":"style","range":{"start":{"line":58,"character":4},"end":{"line":71,"character":5}}},{"name":".header","containerName":"style","range":{"start":{"line":59,"character":8},"end":{"line":61,"character":9}}},{"name":".header-title","containerName":"style","range":{"start":{"line":63,"character":8},"end":{"line":66,"character":9}}},{"name":".header-controls","containerName":"style","range":{"start":{"line":68,"character":8},"end":{"line":70,"character":9}}},{"name":".header-title","containerName":"style","range":{"start":{"line":73,"character":4},"end":{"line":79,"character":5}}},{"name":".header-title a","containerName":"style","range":{"start":{"line":81,"character":4},"end":{"line":84,"character":5}}},{"name":".header-controls","containerName":"style","range":{"start":{"line":86,"character":4},"end":{"line":90,"character":5}}},{"name":".header button","containerName":"style","range":{"start":{"line":92,"character":4},"end":{"line":94,"character":5}}},{"name":".header input[type=button]","containerName":"style","range":{"start":{"line":92,"character":20},"end":{"line":94,"character":5}}}]
+=== 239 packages/demo/src/routes/+page.svelte	symbols.json
+[{"name":".container","containerName":"style","range":{"start":{"line":16,"character":4},"end":{"line":17,"character":5}}},{"name":"main","containerName":"style","range":{"start":{"line":19,"character":4},"end":{"line":23,"character":5}}}]
+=== 2 packages/docs-mdsvex/src/lib/icons/CloseIcon.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/GithubIcon.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/MenuIcon.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/MoonIcon.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/SunIcon.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/FeatureCard.svelte	symbols.json
+[]
+=== 144 packages/docs-mdsvex/src/routes/docs/data/rows/RowsExample.svelte	symbols.json
+[{"name":".example :global(.row-gradient)","containerName":"style","range":{"start":{"line":18,"character":4},"end":{"line":20,"character":5}}}]
+=== 342 packages/docs-mdsvex/src/routes/docs/data/rows/TreeExample.svelte	symbols.json
+[{"name":".example :global(.sg-tree-expander .fa-angle-right::before)","containerName":"style","range":{"start":{"line":38,"character":1},"end":{"line":43,"character":2}}},{"name":".example :global(.sg-tree-expander .fa-angle-down::before)","containerName":"style","range":{"start":{"line":44,"character":1},"end":{"line":49,"character":2}}}]
+=== 2 packages/docs-mdsvex/src/routes/docs/data/tasks/TaskComponentExample.svelte	symbols.json
+[]
+=== 285 packages/docs-mdsvex/src/routes/docs/data/tasks/TasksExample.svelte	symbols.json
+[{"name":".example :global(.gradient)","containerName":"style","range":{"start":{"line":29,"character":4},"end":{"line":31,"character":5}}},{"name":".example :global(.gradient:hover)","containerName":"style","range":{"start":{"line":32,"character":4},"end":{"line":34,"character":5}}}]
+=== 285 packages/docs-mdsvex/src/routes/docs/data/time-ranges/TimeRangesExample.svelte	symbols.json
+[{"name":".example :global(.gradient)","containerName":"style","range":{"start":{"line":40,"character":1},"end":{"line":43,"character":2}}},{"name":".example :global(.gradient:hover)","containerName":"style","range":{"start":{"line":44,"character":1},"end":{"line":46,"character":2}}}]
+=== 2 packages/docs-mdsvex/src/routes/docs/layout.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/docs/modules/create-tasks/CreateTasksExample.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/docs/modules/external/ExternalExample.svelte	symbols.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/docs/modules/table/TableExample.svelte	symbols.json
+[]
+=== 410 packages/docs-mdsvex/src/routes/docs/options/layout/LayoutExample.svelte	symbols.json
+[{"name":".example :global(.blue)","containerName":"style","range":{"start":{"line":45,"character":1},"end":{"line":47,"character":2}}},{"name":".example :global(.orange)","containerName":"style","range":{"start":{"line":48,"character":1},"end":{"line":50,"character":2}}},{"name":".example :global(.violet)","containerName":"style","range":{"start":{"line":51,"character":1},"end":{"line":53,"character":2}}}]
+=== 416 packages/docs-mdsvex/src/routes/docs/options/zoom/ZoomExample.svelte	symbols.json
+[{"name":".example :global(.blue)","containerName":"style","range":{"start":{"line":111,"character":1},"end":{"line":113,"character":2}}},{"name":".example :global(.orange)","containerName":"style","range":{"start":{"line":114,"character":1},"end":{"line":116,"character":2}}},{"name":".example :global(.violet)","containerName":"style","range":{"start":{"line":117,"character":1},"end":{"line":119,"character":2}}}]

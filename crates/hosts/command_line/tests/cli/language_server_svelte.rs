@@ -5,7 +5,10 @@ use serde_json::json;
 use crate::Scratch;
 use crate::language_server::{Client, uri};
 
-const APP: &str = "<script>\n\tlet a = 1;\n</script>\n\n<!--\n\tnote\n-->\n<p>\n\t{a}\n</p>\n";
+const APP: &str = concat!(
+    "<script>\n\tlet a = 1;\n</script>\n\n<!--\n\tnote\n-->\n<p>\n\t{a}\n</p>\n\n",
+    "<style>\n\tp {\n\t\tcolor: red;\n\t}\n</style>\n",
+);
 
 #[test]
 fn a_component_folds_where_the_official_language_server_folds_it() {
@@ -18,13 +21,16 @@ fn a_component_folds_where_the_official_language_server_folds_it() {
         "textDocument/foldingRange",
         &json!({ "textDocument": { "uri": uri(&app) } }),
     );
-    // What svelte-language-server 0.18.6 answers an editor that folds whole lines.
+    // What svelte-language-server 0.18.6 answers an editor that folds whole lines: the markup's
+    // ranges, then the style sheet's.
     assert_eq!(
         folded,
         json!([
             { "startLine": 0, "endLine": 1 },
             { "startLine": 4, "endLine": 6, "kind": "comment" },
             { "startLine": 7, "endLine": 8 },
+            { "startLine": 11, "endLine": 14 },
+            { "startLine": 12, "endLine": 13 },
         ]),
     );
     let main = root.join("src/main.ts");
@@ -52,7 +58,7 @@ fn a_component_lists_its_elements_as_the_official_language_server_does() {
         json!({ "start": { "line": start[0], "character": start[1] },
                 "end": { "line": end[0], "character": end[1] } })
     };
-    // A client without nested symbols gets the list the official server's HTML part makes.
+    // A client without nested symbols gets the list the official server's HTML and CSS parts make.
     assert_eq!(
         listed,
         json!([
@@ -60,6 +66,10 @@ fn a_component_lists_its_elements_as_the_official_language_server_does() {
               "location": { "uri": uri(&app), "range": range([0, 0], [2, 9]) } },
             { "name": "p", "kind": 8, "containerName": "",
               "location": { "uri": uri(&app), "range": range([7, 0], [9, 4]) } },
+            { "name": "style", "kind": 8, "containerName": "",
+              "location": { "uri": uri(&app), "range": range([11, 0], [15, 8]) } },
+            { "name": "p", "kind": 5, "containerName": "style",
+              "location": { "uri": uri(&app), "range": range([12, 1], [14, 2]) } },
         ]),
     );
     client.exit();

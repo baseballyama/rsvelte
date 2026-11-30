@@ -1,0 +1,1067 @@
+# rsvelte pack 1
+=== 2 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	symbols.json
+[]
+=== 2 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	symbols.json
+[]
+=== 115 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	symbols.json
+[{"name":"nav","containerName":"style","range":{"start":{"line":8,"character":1},"end":{"line":10,"character":2}}}]
+=== 2 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	symbols.json
+[]
+=== 2 packages/enhanced-img/test/Input.svelte	symbols.json
+[]
+=== 2 packages/enhanced-img/test/Output.svelte	symbols.json
+[]
+=== 2 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	symbols.json
+[]
+=== 2 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	symbols.json
+[]
+=== 2 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/src/runtime/components/error.svelte	symbols.json
+[]
+=== 2 packages/kit/src/runtime/components/layout.svelte	symbols.json
+[]
+=== 2 packages/kit/src/runtime/components/root.svelte	symbols.json
+[]
+=== 706 packages/kit/test/apps/async/src/routes/+error.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":17,"character":1},"end":{"line":20,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":18,"character":1},"end":{"line":20,"character":2}}},{"name":"h1","containerName":"style","range":{"start":{"line":22,"character":1},"end":{"line":27,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":29,"character":1},"end":{"line":31,"character":2}}},{"name":"@media (min-width: 480px)","containerName":"style","range":{"start":{"line":33,"character":1},"end":{"line":37,"character":2}}},{"name":"h1","containerName":"style","range":{"start":{"line":34,"character":2},"end":{"line":36,"character":3}}}]
+=== 2 packages/kit/test/apps/async/src/routes/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/fork/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	symbols.json
+[]
+=== 118 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	symbols.json
+[{"name":".form","containerName":"style","range":{"start":{"line":34,"character":1},"end":{"line":41,"character":2}}}]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	symbols.json
+[]
+=== 134 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	symbols.json
+[{"name":"[aria-invalid='true']","containerName":"style","range":{"start":{"line":14,"character":1},"end":{"line":16,"character":2}}}]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	symbols.json
+[]
+=== 706 packages/kit/test/apps/basics/src/routes/+error.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":13,"character":1},"end":{"line":16,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":14,"character":1},"end":{"line":16,"character":2}}},{"name":"h1","containerName":"style","range":{"start":{"line":18,"character":1},"end":{"line":23,"character":2}}},{"name":"p","containerName":"style","range":{"start":{"line":25,"character":1},"end":{"line":27,"character":2}}},{"name":"@media (min-width: 480px)","containerName":"style","range":{"start":{"line":29,"character":1},"end":{"line":33,"character":2}}},{"name":"h1","containerName":"style","range":{"start":{"line":30,"character":2},"end":{"line":32,"character":3}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	symbols.json
+[]
+=== 237 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":4,"character":1},"end":{"line":8,"character":2}}},{"name":"a","containerName":"style","range":{"start":{"line":10,"character":1},"end":{"line":13,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	symbols.json
+[]
+=== 354 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":16,"character":1},"end":{"line":20,"character":2}}},{"name":"a","containerName":"style","range":{"start":{"line":22,"character":1},"end":{"line":25,"character":2}}},{"name":"div","containerName":"style","range":{"start":{"line":27,"character":1},"end":{"line":30,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	symbols.json
+[]
+=== 113 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":7,"character":1},"end":{"line":9,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	symbols.json
+[]
+=== 125 packages/kit/test/apps/basics/src/routes/css/+page.svelte	symbols.json
+[{"name":".also-styled","containerName":"style","range":{"start":{"line":18,"character":1},"end":{"line":20,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	symbols.json
+[]
+=== 112 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 113 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/env/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	symbols.json
+[]
+=== 114 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":11,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	symbols.json
+[]
+=== 112 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/match/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	symbols.json
+[]
+=== 114 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":11,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	symbols.json
+[]
+=== 113 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":5,"character":1},"end":{"line":7,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	symbols.json
+[]
+=== 240 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	symbols.json
+[{"name":".container","containerName":"style","range":{"start":{"line":6,"character":1},"end":{"line":8,"character":2}}},{"name":".spacer","containerName":"style","range":{"start":{"line":10,"character":1},"end":{"line":12,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	symbols.json
+[]
+=== 121 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	symbols.json
+[{"name":"p:target","containerName":"style","range":{"start":{"line":11,"character":1},"end":{"line":13,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	symbols.json
+[]
+=== 237 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":4,"character":1},"end":{"line":8,"character":2}}},{"name":"a","containerName":"style","range":{"start":{"line":10,"character":1},"end":{"line":13,"character":2}}}]
+=== 2 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	symbols.json
+[]
+=== 117 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	symbols.json
+[{"name":"footer","containerName":"style","range":{"start":{"line":4,"character":1},"end":{"line":6,"character":2}}}]
+=== 2 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	symbols.json
+[]
+=== 112 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 112 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 2 packages/kit/test/apps/options-2/src/routes/+error.svelte	symbols.json
+[]
+=== 114 packages/kit/test/apps/options-2/src/routes/+page.svelte	symbols.json
+[{"name":"a","containerName":"style","range":{"start":{"line":12,"character":1},"end":{"line":14,"character":2}}}]
+=== 113 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":5,"character":1},"end":{"line":7,"character":2}}}]
+=== 2 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	symbols.json
+[]
+=== 114 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":10,"character":1},"end":{"line":12,"character":2}}}]
+=== 2 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	symbols.json
+[]
+=== 113 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 2 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	symbols.json
+[]
+=== 123 packages/kit/test/apps/options-3/src/routes/+layout.svelte	symbols.json
+[{"name":":global(h1)","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":11,"character":2}}}]
+=== 2 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/components/Message.svelte	symbols.json
+[]
+=== 112 packages/kit/test/apps/options/source/components/SharedCSS.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":5,"character":1},"end":{"line":7,"character":2}}}]
+=== 123 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	symbols.json
+[{"name":".svelte-logo","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":7,"character":2}}}]
+=== 2 packages/kit/test/apps/options/source/pages/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/csp/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/error/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	symbols.json
+[]
+=== 114 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":13,"character":1},"end":{"line":15,"character":2}}}]
+=== 115 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":15,"character":1},"end":{"line":17,"character":2}}}]
+=== 112 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 112 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":6,"character":2}}}]
+=== 114 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}}]
+=== 115 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":8,"character":1},"end":{"line":12,"character":2}}}]
+=== 112 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":7,"character":2}}}]
+=== 2 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/performance/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/options/source/pages/slash/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/options/src/routes/+layout.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	symbols.json
+[]
+=== 2 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	symbols.json
+[]
+=== 2 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	symbols.json
+[]
+=== 2 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	symbols.json
+[]
+=== 2 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	symbols.json
+[]
+=== 2 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	symbols.json
+[]
+=== 2 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	symbols.json
+[]
+=== 2 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	symbols.json
+[]
+=== 2 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	symbols.json
+[]
+=== 2 packages/package/test/watch/expected/post-error.svelte	symbols.json
+[]
+=== 2 playgrounds/basic/src/routes/+page.svelte	symbols.json
+[]

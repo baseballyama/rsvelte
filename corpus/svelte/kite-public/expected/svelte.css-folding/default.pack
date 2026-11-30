@@ -1,0 +1,235 @@
+# rsvelte pack 1
+=== 801 src/lib/components/AppNavigation.svelte	folding.json
+[{"startLine":270,"endLine":271},{"startLine":275,"endLine":276},{"startLine":279,"endLine":280},{"startLine":284,"endLine":296},{"startLine":299,"endLine":301},{"startLine":304,"endLine":305},{"startLine":309,"endLine":312},{"startLine":316,"endLine":326},{"startLine":329,"endLine":330},{"startLine":333,"endLine":334},{"startLine":337,"endLine":338},{"startLine":341,"endLine":343},{"startLine":346,"endLine":347},{"startLine":351,"endLine":352},{"startLine":355,"endLine":356},{"startLine":359,"endLine":360},{"startLine":363,"endLine":364},{"startLine":368,"endLine":376},{"startLine":379,"endLine":381},{"startLine":385,"endLine":389},{"startLine":392,"endLine":393},{"startLine":397,"endLine":399},{"startLine":402,"endLine":403},{"startLine":407,"endLine":411},{"startLine":414,"endLine":415}]
+=== 2 src/lib/components/BackToTop.svelte	folding.json
+[]
+=== 97 src/lib/components/BaseModal.svelte	folding.json
+[{"startLine":246,"endLine":248},{"startLine":251,"endLine":254},{"startLine":252,"endLine":253}]
+=== 2 src/lib/components/BetaLabel.svelte	folding.json
+[]
+=== 545 src/lib/components/CategoryNavigation.svelte	folding.json
+[{"startLine":423,"endLine":425},{"startLine":429,"endLine":430},{"startLine":434,"endLine":437},{"startLine":435,"endLine":436},{"startLine":440,"endLine":441},{"startLine":444,"endLine":446},{"startLine":449,"endLine":450},{"startLine":453,"endLine":454},{"startLine":457,"endLine":459},{"startLine":462,"endLine":463},{"startLine":467,"endLine":473},{"startLine":476,"endLine":477},{"startLine":485,"endLine":488},{"startLine":491,"endLine":493},{"startLine":500,"endLine":501},{"startLine":505,"endLine":508},{"startLine":511,"endLine":512}]
+=== 2 src/lib/components/ChaosIndex.svelte	folding.json
+[]
+=== 513 src/lib/components/ClusteringExplainerModal.svelte	folding.json
+[{"startLine":189,"endLine":192},{"startLine":194,"endLine":197},{"startLine":199,"endLine":202},{"startLine":204,"endLine":207},{"startLine":209,"endLine":212},{"startLine":216,"endLine":219},{"startLine":221,"endLine":224},{"startLine":226,"endLine":229},{"startLine":231,"endLine":234},{"startLine":238,"endLine":241},{"startLine":243,"endLine":246},{"startLine":248,"endLine":251},{"startLine":255,"endLine":258},{"startLine":260,"endLine":263},{"startLine":281,"endLine":298},{"startLine":282,"endLine":283}]
+=== 2 src/lib/components/DataLoader.svelte	folding.json
+[]
+=== 2 src/lib/components/Footer.svelte	folding.json
+[]
+=== 65 src/lib/components/Header.svelte	folding.json
+[{"startLine":705,"endLine":706},{"startLine":709,"endLine":711}]
+=== 2 src/lib/components/HistoryManager.svelte	folding.json
+[]
+=== 2 src/lib/components/IntroScreen.svelte	folding.json
+[]
+=== 2 src/lib/components/KeyboardNavigationHandler.svelte	folding.json
+[]
+=== 95 src/lib/components/KeyboardShortcutsHelp.svelte	folding.json
+[{"startLine":93,"endLine":99},{"startLine":103,"endLine":112},{"startLine":115,"endLine":117}]
+=== 2 src/lib/components/LottieAnimation.svelte	folding.json
+[]
+=== 2 src/lib/components/MapView.svelte	folding.json
+[]
+=== 2 src/lib/components/OnThisDay.svelte	folding.json
+[]
+=== 2 src/lib/components/OnboardingModal.svelte	folding.json
+[]
+=== 33 src/lib/components/ReportButton.svelte	folding.json
+[{"startLine":365,"endLine":366}]
+=== 161 src/lib/components/Select.svelte	folding.json
+[{"startLine":768,"endLine":771},{"startLine":773,"endLine":776},{"startLine":783,"endLine":784},{"startLine":788,"endLine":789},{"startLine":793,"endLine":794}]
+=== 2 src/lib/components/Settings.svelte	folding.json
+[]
+=== 33 src/lib/components/ShareButton.svelte	folding.json
+[{"startLine":273,"endLine":274}]
+=== 2 src/lib/components/SourceOverlay.svelte	folding.json
+[]
+=== 2 src/lib/components/SplashScreen.svelte	folding.json
+[]
+=== 2 src/lib/components/StoryList.svelte	folding.json
+[]
+=== 2 src/lib/components/TemporaryCategoryTooltip.svelte	folding.json
+[]
+=== 2 src/lib/components/TimeTravel.svelte	folding.json
+[]
+=== 121 src/lib/components/Toast.svelte	folding.json
+[{"startLine":76,"endLine":84},{"startLine":77,"endLine":79},{"startLine":81,"endLine":83},{"startLine":87,"endLine":88}]
+=== 33 src/lib/components/Tooltip.svelte	folding.json
+[{"startLine":344,"endLine":345}]
+=== 2 src/lib/components/ViewModeToggle.svelte	folding.json
+[]
+=== 2 src/lib/components/WikipediaPopup.svelte	folding.json
+[]
+=== 2 src/lib/components/WikipediaTooltip.svelte	folding.json
+[]
+=== 2 src/lib/components/__tests__/TestModalWithContent.svelte	folding.json
+[]
+=== 129 src/lib/components/common/FaviconImage.svelte	folding.json
+[{"startLine":128,"endLine":129},{"startLine":132,"endLine":134},{"startLine":137,"endLine":138},{"startLine":141,"endLine":142}]
+=== 2 src/lib/components/common/GlobePreview.svelte	folding.json
+[]
+=== 2 src/lib/components/contribute/ContributeCategoryStep.svelte	folding.json
+[]
+=== 2 src/lib/components/contribute/ContributeFeedStep.svelte	folding.json
+[]
+=== 2 src/lib/components/contribute/ContributeHistory.svelte	folding.json
+[]
+=== 737 src/lib/components/contribute/ContributeOnboarding.svelte	folding.json
+[{"startLine":531,"endLine":534},{"startLine":537,"endLine":541},{"startLine":538,"endLine":540},{"startLine":545,"endLine":550},{"startLine":552,"endLine":554},{"startLine":558,"endLine":561},{"startLine":563,"endLine":566},{"startLine":568,"endLine":571},{"startLine":573,"endLine":576},{"startLine":578,"endLine":581},{"startLine":583,"endLine":586},{"startLine":588,"endLine":591},{"startLine":593,"endLine":596},{"startLine":598,"endLine":601},{"startLine":603,"endLine":606},{"startLine":608,"endLine":611},{"startLine":613,"endLine":616},{"startLine":618,"endLine":621},{"startLine":623,"endLine":626},{"startLine":645,"endLine":647},{"startLine":657,"endLine":658},{"startLine":666,"endLine":667},{"startLine":670,"endLine":695}]
+=== 2 src/lib/components/contribute/ContributeSubmitStep.svelte	folding.json
+[]
+=== 2 src/lib/components/crypto/CryptoGrid.svelte	folding.json
+[]
+=== 2 src/lib/components/crypto/CryptoPrice.svelte	folding.json
+[]
+=== 2 src/lib/components/f1/F1Schedule.svelte	folding.json
+[]
+=== 2 src/lib/components/f1/F1Standings.svelte	folding.json
+[]
+=== 2 src/lib/components/nfl/NFLScores.svelte	folding.json
+[]
+=== 2 src/lib/components/nfl/NFLStandings.svelte	folding.json
+[]
+=== 2 src/lib/components/nhl/NHLScores.svelte	folding.json
+[]
+=== 2 src/lib/components/nhl/NHLStandings.svelte	folding.json
+[]
+=== 2 src/lib/components/onboarding/OnboardingStepAppearance.svelte	folding.json
+[]
+=== 2 src/lib/components/onboarding/OnboardingStepCategories.svelte	folding.json
+[]
+=== 2 src/lib/components/onboarding/OnboardingStepSections.svelte	folding.json
+[]
+=== 2 src/lib/components/onthisday/OnThisDayEventTimeline.svelte	folding.json
+[]
+=== 2 src/lib/components/onthisday/OnThisDayPeopleCarousel.svelte	folding.json
+[]
+=== 31 src/lib/components/onthisday/OnThisDaySkeleton.svelte	folding.json
+[{"startLine":71,"endLine":72}]
+=== 65 src/lib/components/search/SearchInput.svelte	folding.json
+[{"startLine":217,"endLine":220},{"startLine":223,"endLine":224}]
+=== 2 src/lib/components/search/SearchModal.svelte	folding.json
+[]
+=== 161 src/lib/components/search/SearchResults.svelte	folding.json
+[{"startLine":612,"endLine":617},{"startLine":620,"endLine":628},{"startLine":621,"endLine":623},{"startLine":625,"endLine":627},{"startLine":631,"endLine":632}]
+=== 2 src/lib/components/settings/ContributeCategoryModal.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsAbout.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsAccount.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsAppearance.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsCategories.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsContentFilter.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsExperimental.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsFilters.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsGeneral.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsImagePreloading.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsLanguage.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsSections.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsStories.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SettingsSyncPrivacy.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/SyncSetupModal.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/snippets/DataLanguageSelector.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/snippets/LanguageSelector.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/snippets/SectionsList.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/snippets/StoryCountSlider.svelte	folding.json
+[]
+=== 2 src/lib/components/settings/snippets/ThemeSelector.svelte	folding.json
+[]
+=== 33 src/lib/components/story/CitationItem.svelte	folding.json
+[{"startLine":113,"endLine":118}]
+=== 289 src/lib/components/story/CitationText.svelte	folding.json
+[{"startLine":646,"endLine":647},{"startLine":650,"endLine":651},{"startLine":654,"endLine":655},{"startLine":658,"endLine":659},{"startLine":662,"endLine":663},{"startLine":666,"endLine":669},{"startLine":672,"endLine":675},{"startLine":678,"endLine":681},{"startLine":684,"endLine":687}]
+=== 2 src/lib/components/story/CitationTooltip.svelte	folding.json
+[]
+=== 2 src/lib/components/story/SectionWrapper.svelte	folding.json
+[]
+=== 161 src/lib/components/story/SelectableText.svelte	folding.json
+[{"startLine":253,"endLine":262},{"startLine":254,"endLine":255},{"startLine":257,"endLine":258},{"startLine":260,"endLine":261},{"startLine":265,"endLine":266}]
+=== 2 src/lib/components/story/SimplifyButton.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryActionItems.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryActions.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryCard.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryCardSkeleton.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryContentSkeleton.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryDidYouKnow.svelte	folding.json
+[]
+=== 577 src/lib/components/story/StoryHeader.svelte	folding.json
+[{"startLine":454,"endLine":455},{"startLine":457,"endLine":458},{"startLine":460,"endLine":461},{"startLine":463,"endLine":464},{"startLine":466,"endLine":467},{"startLine":469,"endLine":470},{"startLine":472,"endLine":473},{"startLine":475,"endLine":476},{"startLine":478,"endLine":479},{"startLine":483,"endLine":484},{"startLine":486,"endLine":487},{"startLine":489,"endLine":490},{"startLine":492,"endLine":493},{"startLine":495,"endLine":496},{"startLine":498,"endLine":499},{"startLine":501,"endLine":502},{"startLine":504,"endLine":505},{"startLine":507,"endLine":508}]
+=== 33 src/lib/components/story/StoryHighlights.svelte	folding.json
+[{"startLine":151,"endLine":152}]
+=== 2 src/lib/components/story/StoryImage.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryInternationalReactions.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryListSection.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryPerspectives.svelte	folding.json
+[]
+=== 33 src/lib/components/story/StoryQuote.svelte	folding.json
+[{"startLine":138,"endLine":139}]
+=== 2 src/lib/components/story/StorySectionManager.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StorySources.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StorySuggestedQnA.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StorySummary.svelte	folding.json
+[]
+=== 2 src/lib/components/story/StoryTextSection.svelte	folding.json
+[]
+=== 385 src/lib/components/story/StoryTimeline.svelte	folding.json
+[{"startLine":129,"endLine":131},{"startLine":134,"endLine":137},{"startLine":140,"endLine":141},{"startLine":144,"endLine":151},{"startLine":154,"endLine":169},{"startLine":172,"endLine":180},{"startLine":183,"endLine":184},{"startLine":187,"endLine":190},{"startLine":193,"endLine":196},{"startLine":199,"endLine":201},{"startLine":205,"endLine":206},{"startLine":209,"endLine":210}]
+=== 2 src/lib/components/weather/Weather.svelte	folding.json
+[]
+=== 2 src/routes/+error.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 2 src/routes/+page.svelte	folding.json
+[]
+=== 2 src/routes/[batchId=batchId]/+page.svelte	folding.json
+[]
+=== 2 src/routes/[batchId=batchId]/[categoryId=categoryId]/+page.svelte	folding.json
+[]
+=== 2 src/routes/[batchId=batchId]/[categoryId=categoryId]/[storyIndex]/+page.svelte	folding.json
+[]
+=== 2 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/+page.svelte	folding.json
+[]
+=== 2 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/[slug]/+page.svelte	folding.json
+[]
+=== 2 src/routes/[categoryId=categoryId]/latest/+page.svelte	folding.json
+[]
+=== 2 src/routes/about/+page.svelte	folding.json
+[]
+=== 2 src/routes/contribute/+page.svelte	folding.json
+[]
+=== 2 src/routes/latest/+page.svelte	folding.json
+[]
+=== 2 src/routes/latest/[categoryId]/+page.svelte	folding.json
+[]
+=== 2 src/routes/latest/[categoryId]/[storyIndex]/+page.svelte	folding.json
+[]

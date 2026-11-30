@@ -1,0 +1,273 @@
+# rsvelte pack 1
+=== 2 src/lib/components/AiSettingsView.svelte	symbols.json
+[]
+=== 2 src/lib/components/AppList.svelte	symbols.json
+[]
+=== 2 src/lib/components/BaseList.svelte	symbols.json
+[]
+=== 2 src/lib/components/Calculator.svelte	symbols.json
+[]
+=== 2 src/lib/components/ClipboardHistoryView.svelte	symbols.json
+[]
+=== 2 src/lib/components/CommandDeeplinkConfirm.svelte	symbols.json
+[]
+=== 2 src/lib/components/Extensions.svelte	symbols.json
+[]
+=== 2 src/lib/components/FileSearchView.svelte	symbols.json
+[]
+=== 2 src/lib/components/HeaderInput.svelte	symbols.json
+[]
+=== 2 src/lib/components/Icon.svelte	symbols.json
+[]
+=== 2 src/lib/components/ImportSnippets.svelte	symbols.json
+[]
+=== 2 src/lib/components/InfoList.svelte	symbols.json
+[]
+=== 2 src/lib/components/KeyboardShortcut.svelte	symbols.json
+[]
+=== 2 src/lib/components/LoadingIndicator.svelte	symbols.json
+[]
+=== 2 src/lib/components/NodeRenderer.svelte	symbols.json
+[]
+=== 2 src/lib/components/OAuthView.svelte	symbols.json
+[]
+=== 2 src/lib/components/PasswordInput.svelte	symbols.json
+[]
+=== 2 src/lib/components/PluginRunner.svelte	symbols.json
+[]
+=== 2 src/lib/components/QuicklinkForm.svelte	symbols.json
+[]
+=== 2 src/lib/components/SearchSnippets.svelte	symbols.json
+[]
+=== 2 src/lib/components/SettingsView.svelte	symbols.json
+[]
+=== 2 src/lib/components/SnippetForm.svelte	symbols.json
+[]
+=== 2 src/lib/components/command-palette/ActionBar.svelte	symbols.json
+[]
+=== 2 src/lib/components/command-palette/CommandPalette.svelte	symbols.json
+[]
+=== 2 src/lib/components/extensions/CategoryFilter.svelte	symbols.json
+[]
+=== 2 src/lib/components/extensions/ExtensionDetailView.svelte	symbols.json
+[]
+=== 2 src/lib/components/extensions/ExtensionInstallConfirm.svelte	symbols.json
+[]
+=== 2 src/lib/components/extensions/ExtensionListItem.svelte	symbols.json
+[]
+=== 2 src/lib/components/extensions/ExtensionListView.svelte	symbols.json
+[]
+=== 2 src/lib/components/extensions/ImageLightbox.svelte	symbols.json
+[]
+=== 2 src/lib/components/layout/Content.svelte	symbols.json
+[]
+=== 2 src/lib/components/layout/Header.svelte	symbols.json
+[]
+=== 2 src/lib/components/layout/MainLayout.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/Grid.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/GridEmptyView.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/GridItem.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/GridSection.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/List.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/ListItem.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/ListSection.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/detail/Detail.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/detail/Metadata.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataLabel.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataLink.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataSeparator.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataTagList.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataTagListItem.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/form/Description.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/form/Dropdown.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/form/Form.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/form/LinkAccessory.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/form/TextArea.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/form/TextField.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/list/ItemDetail.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/shared/AccessoryDropdown.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/shared/ActionBar.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/shared/ActionMenu.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/shared/DropdownItem.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/shared/DropdownSection.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/shared/ListItemBase.svelte	symbols.json
+[]
+=== 2 src/lib/components/nodes/shared/Toast.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/button/button.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-next.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-previous.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/checkbox/checkbox.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-dialog.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-empty.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-group.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-input.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-link-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-list.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-separator.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command-shortcut.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/command/command.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-close.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-description.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-footer.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-header.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-overlay.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-title.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/input/input.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/kbd/kbd.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/label/label.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/popover/popover-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/popover/popover-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-group-heading.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-group.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-item.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-label.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-scroll-down-button.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-scroll-up-button.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-separator.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/select/select-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/separator/separator.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/switch/switch.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-content.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-list.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-trigger.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs.svelte	symbols.json
+[]
+=== 2 src/lib/components/ui/textarea/textarea.svelte	symbols.json
+[]
+=== 2 src/routes/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/+page.svelte	symbols.json
+[]
+=== 126 src/routes/hud/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":42,"character":1},"end":{"line":44,"character":2}}}]

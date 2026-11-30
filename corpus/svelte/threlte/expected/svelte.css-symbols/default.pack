@@ -1,0 +1,1477 @@
+# rsvelte pack 1
+=== 241 apps/docs/scripts/example-template/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":14,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":19,"character":3}}}]
+=== 2 apps/docs/scripts/example-template/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Button/Button.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Code/CopyCodeButton.svelte	symbols.json
+[]
+=== 255 apps/docs/src/components/ContactForm/ContactForm.svelte	symbols.json
+[{"name":".loader","containerName":"style","range":{"start":{"line":103,"character":2},"end":{"line":112,"character":3}}},{"name":"@keyframes rotation","containerName":"style","range":{"start":{"line":114,"character":2},"end":{"line":121,"character":3}}}]
+=== 117 apps/docs/src/components/ContactForm/Form.svelte	symbols.json
+[{"name":"form","containerName":"style","range":{"start":{"line":66,"character":2},"end":{"line":73,"character":3}}}]
+=== 2 apps/docs/src/components/ContactForm/fields/EmailField.svelte	symbols.json
+[]
+=== 1005 apps/docs/src/components/ContactForm/fields/Field.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":29,"character":2},"end":{"line":38,"character":3}}},{"name":"div:focus-within","containerName":"style","range":{"start":{"line":39,"character":2},"end":{"line":41,"character":3}}},{"name":"div :global(*)","containerName":"style","range":{"start":{"line":43,"character":2},"end":{"line":45,"character":3}}},{"name":"div :global(input)","containerName":"style","range":{"start":{"line":46,"character":2},"end":{"line":51,"character":3}}},{"name":"div :global(textarea)","containerName":"style","range":{"start":{"line":52,"character":2},"end":{"line":55,"character":3}}},{"name":"div :global(*:focus-within)","containerName":"style","range":{"start":{"line":56,"character":2},"end":{"line":59,"character":3}}},{"name":"span","containerName":"style","range":{"start":{"line":61,"character":2},"end":{"line":63,"character":3}}},{"name":"label","containerName":"style","range":{"start":{"line":65,"character":2},"end":{"line":67,"character":3}}}]
+=== 1118 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	symbols.json
+[{"name":"fieldset","containerName":"style","range":{"start":{"line":24,"character":2},"end":{"line":32,"character":3}}},{"name":".nowrap","containerName":"style","range":{"start":{"line":34,"character":2},"end":{"line":36,"character":3}}},{"name":".nowrap :global(*)","containerName":"style","range":{"start":{"line":38,"character":2},"end":{"line":40,"character":3}}},{"name":".center","containerName":"style","range":{"start":{"line":42,"character":2},"end":{"line":44,"character":3}}},{"name":".right","containerName":"style","range":{"start":{"line":46,"character":2},"end":{"line":48,"character":3}}},{"name":"legend","containerName":"style","range":{"start":{"line":50,"character":2},"end":{"line":54,"character":3}}},{"name":"@media (max-width: 600px)","containerName":"style","range":{"start":{"line":56,"character":2},"end":{"line":64,"character":3}}},{"name":"fieldset","containerName":"style","range":{"start":{"line":57,"character":4},"end":{"line":59,"character":5}}},{"name":"fieldset :global(button)","containerName":"style","range":{"start":{"line":61,"character":4},"end":{"line":63,"character":5}}}]
+=== 2 apps/docs/src/components/ContactForm/fields/NumberField.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/ContactForm/fields/TextField.svelte	symbols.json
+[]
+=== 708 apps/docs/src/components/ContactForm/toast/Toast.svelte	symbols.json
+[{"name":":root","containerName":"style","range":{"start":{"line":55,"character":2},"end":{"line":57,"character":3}}},{"name":"section","containerName":"style","range":{"start":{"line":59,"character":2},"end":{"line":68,"character":3}}},{"name":"span","containerName":"style","range":{"start":{"line":70,"character":2},"end":{"line":76,"character":3}}},{"name":".error","containerName":"style","range":{"start":{"line":78,"character":2},"end":{"line":80,"character":3}}},{"name":".warning","containerName":"style","range":{"start":{"line":82,"character":2},"end":{"line":84,"character":3}}},{"name":".info","containerName":"style","range":{"start":{"line":86,"character":2},"end":{"line":88,"character":3}}}]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Example/CodeExplorer.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Example/CodeWrapper.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Example/Directory.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Example/File.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Example/OpenInStackblitz.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Example/SvelteWrapper.svelte	symbols.json
+[]
+=== 246 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	symbols.json
+[{"name":":global(body, html)","containerName":"style","range":{"start":{"line":9,"character":2},"end":{"line":11,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":13,"character":2},"end":{"line":18,"character":3}}}]
+=== 2 apps/docs/src/components/Hero/AnimatableCube.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/AnimatableStarField.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/FadeOut.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/HeroWrapper.svelte	symbols.json
+[]
+=== 504 apps/docs/src/components/Hero/Intro/Intro.svelte	symbols.json
+[{"name":"@keyframes custom-pulse","containerName":"style","range":{"start":{"line":126,"character":2},"end":{"line":130,"character":3}}},{"name":".pulse-1","containerName":"style","range":{"start":{"line":131,"character":2},"end":{"line":133,"character":3}}},{"name":".pulse-2","containerName":"style","range":{"start":{"line":134,"character":2},"end":{"line":136,"character":3}}},{"name":".pulse-3","containerName":"style","range":{"start":{"line":137,"character":2},"end":{"line":139,"character":3}}}]
+=== 2 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/KeyboardControls.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/PostProcessing.svelte	symbols.json
+[]
+=== 120 apps/docs/src/components/Hero/Reveal.svelte	symbols.json
+[{"name":".reveal","containerName":"style","range":{"start":{"line":24,"character":2},"end":{"line":32,"character":3}}}]
+=== 2 apps/docs/src/components/Hero/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/ScrollSheet.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/StarField/StarField.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/TextEffect.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/Trigger.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	symbols.json
+[]
+=== 116 apps/docs/src/components/Icons/inline/Discord.svelte	symbols.json
+[{"name":"svg","containerName":"style","range":{"start":{"line":13,"character":2},"end":{"line":15,"character":3}}}]
+=== 116 apps/docs/src/components/Icons/inline/Github.svelte	symbols.json
+[{"name":"svg","containerName":"style","range":{"start":{"line":13,"character":2},"end":{"line":15,"character":3}}}]
+=== 2 apps/docs/src/components/Intro/IntroExample.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Menu/BurgerIcon.svelte	symbols.json
+[]
+=== 283 apps/docs/src/components/Menu/Details.svelte	symbols.json
+[{"name":"details > summary","containerName":"style","range":{"start":{"line":68,"character":2},"end":{"line":70,"character":3}}},{"name":"details > summary::-webkit-details-marker","containerName":"style","range":{"start":{"line":71,"character":2},"end":{"line":73,"character":3}}}]
+=== 2 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Menu/MobileDocsNav.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Menu/MobileMainNav.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Menu/MobileNav.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	symbols.json
+[]
+=== 2 apps/docs/src/components/Search/Search.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":14,"character":3}}}]
+=== 2 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":15,"character":2},"end":{"line":17,"character":3}}}]
+=== 2 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":18,"character":3}}}]
+=== 116 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":21,"character":2},"end":{"line":23,"character":3}}}]
+=== 116 apps/docs/src/examples/animation/transitions/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":40,"character":2},"end":{"line":42,"character":3}}}]
+=== 2 apps/docs/src/examples/animation/transitions/Character.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/animation/transitions/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/blog/gltf/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":71,"character":2},"end":{"line":73,"character":3}}}]
+=== 2 apps/docs/src/examples/blog/gltf/Mesh.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/blog/gltf/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/align/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":63,"character":2},"end":{"line":65,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/align/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":15,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":18,"character":2},"end":{"line":20,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":108,"character":2},"end":{"line":110,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":36,"character":2},"end":{"line":38,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/backdrop/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":51,"character":2},"end":{"line":53,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/backdrop/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":25,"character":2},"end":{"line":27,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":14,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/billboard/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/billboard/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/bounds/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":72,"character":2},"end":{"line":74,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/bounds/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/points/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/points/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/simple/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/camera-controls/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/camera-controls/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/contact-shadows/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":15,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/csm/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":55,"character":2},"end":{"line":57,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/csm/Scene.svelte	symbols.json
+[]
+=== 117 apps/docs/src/examples/extras/cube-camera/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":99,"character":2},"end":{"line":101,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/cube-camera/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":87,"character":2},"end":{"line":89,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/decal/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":39,"character":2},"end":{"line":41,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/decal/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/detailed/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":14,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/detailed/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/edges/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/environment/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":122,"character":2},"end":{"line":124,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/environment/basic/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":25,"character":2},"end":{"line":27,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":48,"character":2},"end":{"line":50,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/float/Blob.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/float/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/gizmo/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":128,"character":2},"end":{"line":133,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/gizmo/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/gltf/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":195,"character":2},"end":{"line":197,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":194,"character":2},"end":{"line":196,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/grid/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":273,"character":2},"end":{"line":275,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/grid/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/html/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":22,"character":2},"end":{"line":24,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/html/basic/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/html/phone/Geometries.svelte	symbols.json
+[]
+=== 127 apps/docs/src/examples/extras/html/phone/Scene.svelte	symbols.json
+[{"name":".phone-wrapper","containerName":"style","range":{"start":{"line":79,"character":2},"end":{"line":85,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/hud/simple/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/image-material/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/image-material/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/instanced-sprite/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":33,"character":2},"end":{"line":35,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/interactivity/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/mask/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":17,"character":2},"end":{"line":19,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/mask/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/mesh-bounds/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":25,"character":2},"end":{"line":27,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/meshline-geometry/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":47,"character":2},"end":{"line":49,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":65,"character":2},"end":{"line":67,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/orbit-controls/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":43,"character":2},"end":{"line":48,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/outlines/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/perf-monitor/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":14,"character":2},"end":{"line":16,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/points-material/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/portals/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":15,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/portals/basic/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/portals/helper/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Button.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Disc.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":25,"character":2},"end":{"line":27,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/resize/plugin/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":34,"character":2},"end":{"line":36,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/shadow-alpha/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":45,"character":2},"end":{"line":47,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/shadow-material/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/shadow-material/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/sky/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/sky/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/soft-shadows/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":54,"character":2},"end":{"line":56,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/sparkles/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/sparkles/Sphere.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/stars/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":111,"character":2},"end":{"line":113,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/stars/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/suspense/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":15,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/suspense/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/suspense/Spaceship.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/suspense/Star.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/svg/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":31,"character":2},"end":{"line":33,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/svg/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":91,"character":2},"end":{"line":93,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/text/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":233,"character":2},"end":{"line":236,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/text/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/trackball-controls/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":40,"character":2},"end":{"line":45,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/transform-controls/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":27,"character":2},"end":{"line":32,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/transform-controls/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/transform-controls/Settings.svelte	symbols.json
+[]
+=== 241 apps/docs/src/examples/extras/transitions/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":37,"character":2},"end":{"line":39,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":41,"character":2},"end":{"line":44,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/transitions/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/use-cursor/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/use-fbo/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/use-follow/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":312,"character":2},"end":{"line":314,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/use-follow/Character.svelte	symbols.json
+[]
+=== 719 apps/docs/src/examples/extras/use-follow/Scene.svelte	symbols.json
+[{"name":".overlay","containerName":"style","range":{"start":{"line":280,"character":2},"end":{"line":288,"character":3}}},{"name":".hint","containerName":"style","range":{"start":{"line":290,"character":2},"end":{"line":294,"character":3}}},{"name":".stats","containerName":"style","range":{"start":{"line":296,"character":2},"end":{"line":303,"character":3}}},{"name":".value","containerName":"style","range":{"start":{"line":305,"character":2},"end":{"line":307,"character":3}}},{"name":".badge","containerName":"style","range":{"start":{"line":309,"character":2},"end":{"line":317,"character":3}}},{"name":".on","containerName":"style","range":{"start":{"line":319,"character":2},"end":{"line":321,"character":3}}}]
+=== 116 apps/docs/src/examples/extras/use-gamepad/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":91,"character":2},"end":{"line":93,"character":3}}}]
+=== 497 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	symbols.json
+[{"name":".states","containerName":"style","range":{"start":{"line":335,"character":2},"end":{"line":342,"character":3}}},{"name":".badge","containerName":"style","range":{"start":{"line":344,"character":2},"end":{"line":353,"character":3}}},{"name":".just-pressed","containerName":"style","range":{"start":{"line":355,"character":2},"end":{"line":357,"character":3}}},{"name":".just-released","containerName":"style","range":{"start":{"line":359,"character":2},"end":{"line":361,"character":3}}}]
+=== 116 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":56,"character":2},"end":{"line":58,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/use-gltf/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/use-input-map/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":40,"character":2},"end":{"line":42,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/use-input-map/Character.svelte	symbols.json
+[]
+=== 961 apps/docs/src/examples/extras/use-input-map/Scene.svelte	symbols.json
+[{"name":".overlay","containerName":"style","range":{"start":{"line":167,"character":2},"end":{"line":174,"character":3}}},{"name":".hint","containerName":"style","range":{"start":{"line":176,"character":2},"end":{"line":180,"character":3}}},{"name":".info","containerName":"style","range":{"start":{"line":182,"character":2},"end":{"line":188,"character":3}}},{"name":".label","containerName":"style","range":{"start":{"line":190,"character":2},"end":{"line":193,"character":3}}},{"name":".value","containerName":"style","range":{"start":{"line":195,"character":2},"end":{"line":197,"character":3}}},{"name":".badge","containerName":"style","range":{"start":{"line":199,"character":2},"end":{"line":207,"character":3}}},{"name":".sprint","containerName":"style","range":{"start":{"line":209,"character":2},"end":{"line":211,"character":3}}},{"name":".walk","containerName":"style","range":{"start":{"line":213,"character":2},"end":{"line":215,"character":3}}}]
+=== 497 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	symbols.json
+[{"name":".states","containerName":"style","range":{"start":{"line":194,"character":2},"end":{"line":201,"character":3}}},{"name":".badge","containerName":"style","range":{"start":{"line":203,"character":2},"end":{"line":212,"character":3}}},{"name":".just-pressed","containerName":"style","range":{"start":{"line":214,"character":2},"end":{"line":216,"character":3}}},{"name":".just-released","containerName":"style","range":{"start":{"line":218,"character":2},"end":{"line":220,"character":3}}}]
+=== 601 apps/docs/src/examples/extras/use-progress/App.svelte	symbols.json
+[{"name":"div.main","containerName":"style","range":{"start":{"line":43,"character":2},"end":{"line":45,"character":3}}},{"name":".wrapper","containerName":"style","range":{"start":{"line":46,"character":2},"end":{"line":59,"character":3}}},{"name":".loading","containerName":"style","range":{"start":{"line":61,"character":2},"end":{"line":64,"character":3}}},{"name":".bar-wrapper","containerName":"style","range":{"start":{"line":66,"character":2},"end":{"line":71,"character":3}}},{"name":".bar","containerName":"style","range":{"start":{"line":73,"character":2},"end":{"line":76,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/use-progress/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/use-trail-texture/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":114,"character":2},"end":{"line":117,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":104,"character":2},"end":{"line":107,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/use-viewport/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/uv-material/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/uv-material/Scene.svelte	symbols.json
+[]
+=== 644 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	symbols.json
+[{"name":"div#container","containerName":"style","range":{"start":{"line":64,"character":2},"end":{"line":67,"character":3}}},{"name":"div#content","containerName":"style","range":{"start":{"line":68,"character":2},"end":{"line":73,"character":3}}},{"name":"div#item","containerName":"style","range":{"start":{"line":74,"character":2},"end":{"line":83,"character":3}}},{"name":"div#item > div:first-child","containerName":"style","range":{"start":{"line":84,"character":2},"end":{"line":87,"character":3}}},{"name":"div#item > div:last-child","containerName":"style","range":{"start":{"line":88,"character":2},"end":{"line":91,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	symbols.json
+[]
+=== 249 apps/docs/src/examples/extras/view/shared-scene/App.svelte	symbols.json
+[{"name":"div#container","containerName":"style","range":{"start":{"line":29,"character":2},"end":{"line":32,"character":3}}},{"name":"div#minimap","containerName":"style","range":{"start":{"line":34,"character":2},"end":{"line":42,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":25,"character":2},"end":{"line":29,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":16,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":34,"character":2},"end":{"line":38,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/wireframe/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":114,"character":2},"end":{"line":118,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/wireframe/Character.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/extras/wireframe/Scene.svelte	symbols.json
+[]
+=== 118 apps/docs/src/examples/extras/wobble/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":205,"character":2},"end":{"line":207,"character":3}}}]
+=== 2 apps/docs/src/examples/extras/wobble/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-1/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-2/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-3/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-4/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-5/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-6/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-7/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/create-class-parser/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	symbols.json
+[]
+=== 1004 apps/docs/src/examples/flex/examples/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":93,"character":2},"end":{"line":95,"character":3}}},{"name":"nav","containerName":"style","range":{"start":{"line":97,"character":2},"end":{"line":100,"character":3}}},{"name":".split-view","containerName":"style","range":{"start":{"line":102,"character":2},"end":{"line":106,"character":3}}},{"name":".split-view > *","containerName":"style","range":{"start":{"line":108,"character":2},"end":{"line":110,"character":3}}},{"name":".split-view > :nth-child(2)","containerName":"style","range":{"start":{"line":112,"character":2},"end":{"line":114,"character":3}}},{"name":".example-view","containerName":"style","range":{"start":{"line":116,"character":2},"end":{"line":120,"character":3}}},{"name":".threlte","containerName":"style","range":{"start":{"line":122,"character":2},"end":{"line":124,"character":3}}},{"name":".dom","containerName":"style","range":{"start":{"line":126,"character":2},"end":{"line":131,"character":3}}}]
+=== 2 apps/docs/src/examples/flex/examples/Gizmo.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/Plane.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/Common.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/flex/intro/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":95,"character":2},"end":{"line":97,"character":3}}}]
+=== 2 apps/docs/src/examples/flex/intro/Button.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Circle.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Label.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Matcap.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Plane.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Window.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/geometry/physics-terrain/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":40,"character":2},"end":{"line":42,"character":3}}}]
+=== 2 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/points/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":38,"character":2},"end":{"line":40,"character":3}}}]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":35,"character":2},"end":{"line":37,"character":3}}}]
+=== 2 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":28,"character":2},"end":{"line":30,"character":3}}}]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/geometry/terrain/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":36,"character":2},"end":{"line":38,"character":3}}}]
+=== 2 apps/docs/src/examples/geometry/terrain/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":39,"character":2},"end":{"line":41,"character":3}}}]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":67,"character":2},"end":{"line":69,"character":3}}}]
+=== 2 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	symbols.json
+[]
+=== 114 apps/docs/src/examples/meshline/cursor-lines/App.svelte	symbols.json
+[{"name":"p","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":16,"character":3}}}]
+=== 2 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/plugins/lookAt/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/outline/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/outline/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	symbols.json
+[]
+=== 233 apps/docs/src/examples/rapier/attractor/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":114,"character":2},"end":{"line":116,"character":3}}},{"name":"p","containerName":"style","range":{"start":{"line":118,"character":2},"end":{"line":121,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/auto-colliders/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":52,"character":2},"end":{"line":54,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/collider/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":61,"character":2},"end":{"line":63,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Emitter.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Particle.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Sensor.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/TestBed.svelte	symbols.json
+[]
+=== 229 apps/docs/src/examples/rapier/collision-groups/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":40,"character":2},"end":{"line":42,"character":3}}},{"name":"p","containerName":"style","range":{"start":{"line":43,"character":2},"end":{"line":46,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/debug/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":48,"character":2},"end":{"line":50,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/debug/Scene.svelte	symbols.json
+[]
+=== 242 apps/docs/src/examples/rapier/framerate-debug/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":40,"character":2},"end":{"line":43,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":45,"character":2},"end":{"line":51,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	symbols.json
+[]
+=== 491 apps/docs/src/examples/rapier/framerate/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":111,"character":2},"end":{"line":114,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":116,"character":2},"end":{"line":119,"character":3}}},{"name":"div.threlte","containerName":"style","range":{"start":{"line":121,"character":2},"end":{"line":129,"character":3}}},{"name":"canvas","containerName":"style","range":{"start":{"line":122,"character":2},"end":{"line":129,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/framerate/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":47,"character":2},"end":{"line":49,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":47,"character":2},"end":{"line":49,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":47,"character":2},"end":{"line":49,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":49,"character":2},"end":{"line":51,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":47,"character":2},"end":{"line":49,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/rapier/pachinko/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":57,"character":2},"end":{"line":70,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/pachinko/Ball.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Balls.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	symbols.json
+[]
+=== 1749 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	symbols.json
+[{"name":".score-card","containerName":"style","range":{"start":{"line":79,"character":2},"end":{"line":88,"character":3}}},{"name":".score-label","containerName":"style","range":{"start":{"line":90,"character":2},"end":{"line":95,"character":3}}},{"name":".score-value","containerName":"style","range":{"start":{"line":97,"character":2},"end":{"line":103,"character":3}}},{"name":".last-hit","containerName":"style","range":{"start":{"line":105,"character":2},"end":{"line":110,"character":3}}},{"name":".last-hit.jackpot","containerName":"style","range":{"start":{"line":112,"character":2},"end":{"line":116,"character":3}}},{"name":".power","containerName":"style","range":{"start":{"line":118,"character":2},"end":{"line":126,"character":3}}},{"name":".power-label","containerName":"style","range":{"start":{"line":128,"character":2},"end":{"line":131,"character":3}}},{"name":".autofire","containerName":"style","range":{"start":{"line":133,"character":2},"end":{"line":139,"character":3}}},{"name":".power-bar","containerName":"style","range":{"start":{"line":141,"character":2},"end":{"line":146,"character":3}}},{"name":".power-fill","containerName":"style","range":{"start":{"line":148,"character":2},"end":{"line":152,"character":3}}},{"name":".power-fill.max","containerName":"style","range":{"start":{"line":154,"character":2},"end":{"line":157,"character":3}}},{"name":"kbd","containerName":"style","range":{"start":{"line":159,"character":2},"end":{"line":166,"character":3}}},{"name":"@keyframes pop","containerName":"style","range":{"start":{"line":168,"character":2},"end":{"line":180,"character":3}}},{"name":"@keyframes blink","containerName":"style","range":{"start":{"line":182,"character":2},"end":{"line":186,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/pachinko/Frame.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	symbols.json
+[]
+=== 229 apps/docs/src/examples/rapier/rigid-body/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":39,"character":2},"end":{"line":41,"character":3}}},{"name":"p","containerName":"style","range":{"start":{"line":42,"character":2},"end":{"line":45,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	symbols.json
+[]
+=== 242 apps/docs/src/examples/rapier/rocketry/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":21,"character":2},"end":{"line":24,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":26,"character":2},"end":{"line":32,"character":3}}}]
+=== 2 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Goal.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Level.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Player.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Start.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	symbols.json
+[]
+=== 253 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	symbols.json
+[{"name":"div#main","containerName":"style","range":{"start":{"line":21,"character":2},"end":{"line":23,"character":3}}},{"name":"#css-renderer-target","containerName":"style","range":{"start":{"line":24,"character":2},"end":{"line":29,"character":3}}}]
+=== 119 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	symbols.json
+[{"name":"button","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":23,"character":3}}}]
+=== 2 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/renderers/WebGPU/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":23,"character":2},"end":{"line":25,"character":3}}}]
+=== 2 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	symbols.json
+[]
+=== 251 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	symbols.json
+[{"name":"div.wrapper","containerName":"style","range":{"start":{"line":24,"character":2},"end":{"line":26,"character":3}}},{"name":"div.description","containerName":"style","range":{"start":{"line":28,"character":2},"end":{"line":34,"character":3}}}]
+=== 2 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/shaders/interactiveShader/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":13,"character":2},"end":{"line":15,"character":3}}}]
+=== 2 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	symbols.json
+[]
+=== 230 apps/docs/src/examples/shaders/useFboScope/App.svelte	symbols.json
+[{"name":"ul","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":20,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":21,"character":2},"end":{"line":23,"character":3}}}]
+=== 2 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	symbols.json
+[]
+=== 241 apps/docs/src/examples/studio/getting-started/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":19,"character":2},"end":{"line":21,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":23,"character":2},"end":{"line":26,"character":3}}}]
+=== 2 apps/docs/src/examples/studio/getting-started/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	symbols.json
+[]
+=== 241 apps/docs/src/examples/studio/static-state-gap/App.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":18,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":20,"character":2},"end":{"line":23,"character":3}}}]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Box.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Box.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Sphere.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/template/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":24,"character":2},"end":{"line":26,"character":3}}}]
+=== 2 apps/docs/src/examples/template/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	symbols.json
+[]
+=== 234 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":28,"character":2},"end":{"line":33,"character":3}}},{"name":"button","containerName":"style","range":{"start":{"line":35,"character":2},"end":{"line":40,"character":3}}}]
+=== 2 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/theatre/sequence/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":45,"character":2},"end":{"line":47,"character":3}}}]
+=== 488 apps/docs/src/examples/theatre/sequence/Controller.svelte	symbols.json
+[{"name":"menu","containerName":"style","range":{"start":{"line":50,"character":2},"end":{"line":61,"character":3}}},{"name":"menu :global(svg)","containerName":"style","range":{"start":{"line":63,"character":2},"end":{"line":67,"character":3}}},{"name":"menu div","containerName":"style","range":{"start":{"line":69,"character":2},"end":{"line":72,"character":3}}},{"name":"menu input","containerName":"style","range":{"start":{"line":74,"character":2},"end":{"line":76,"character":3}}}]
+=== 2 apps/docs/src/examples/theatre/sequence/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/theatre/sheet-object/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":25,"character":2},"end":{"line":28,"character":3}}}]
+=== 2 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/theatre/use-sequence/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":19,"character":2},"end":{"line":21,"character":3}}}]
+=== 2 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":15,"character":3}}}]
+=== 2 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/xr/ar-button/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":14,"character":2},"end":{"line":16,"character":3}}}]
+=== 2 apps/docs/src/examples/xr/ar-button/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/ar-button/Stars.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/xr/bonksaber/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":17,"character":2},"end":{"line":19,"character":3}}}]
+=== 2 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Menu.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/xr/controller/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":14,"character":2},"end":{"line":16,"character":3}}}]
+=== 2 apps/docs/src/examples/xr/controller/Controller.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/controller/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/hands/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/headset/Microphone.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/headset/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/xr/pointer-controls/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":32,"character":2},"end":{"line":34,"character":3}}}]
+=== 2 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/xr/teleport-controls/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":35,"character":2},"end":{"line":37,"character":3}}}]
+=== 2 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	symbols.json
+[]
+=== 116 apps/docs/src/examples/xr/touch-controls/App.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":32,"character":2},"end":{"line":34,"character":3}}}]
+=== 2 apps/docs/src/examples/xr/touch-controls/Button.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/touch-controls/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/vr-button/Random.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/vr-button/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/xr-factory/Scene.svelte	symbols.json
+[]
+=== 237 apps/docs/src/examples/xr/xr-origin/App.svelte	symbols.json
+[{"name":".example","containerName":"style","range":{"start":{"line":20,"character":2},"end":{"line":23,"character":3}}},{"name":".hud","containerName":"style","range":{"start":{"line":25,"character":2},"end":{"line":39,"character":3}}}]
+=== 2 apps/docs/src/examples/xr/xr-origin/Pad.svelte	symbols.json
+[]
+=== 2 apps/docs/src/examples/xr/xr-origin/Scene.svelte	symbols.json
+[]
+=== 2 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	symbols.json
+[]
+=== 234 packages/core/src/lib/Canvas.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":31,"character":2},"end":{"line":36,"character":3}}},{"name":"canvas","containerName":"style","range":{"start":{"line":38,"character":2},"end":{"line":43,"character":3}}}]
+=== 2 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/Context/Context.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/Camera.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/T.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	symbols.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	symbols.json
+[]
+=== 242 packages/core/src/routes/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":14,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":19,"character":3}}}]
+=== 2 packages/core/src/routes/scene.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/audio/Audio/Audio.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Align/Align.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Billboard/Billboard.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Bounds/Bounds.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/CSM/CSM.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Decal/Decal.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Detailed/Detailed.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Edges/Edges.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Float/Float.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/GLTF/GLTF.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Grid/Grid.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/HTML/HTML.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/HUD/HUD.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/Api.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/Instance.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Mask/Mask.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Outlines/Outlines.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Resize/Resize.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Sky/Sky.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Stars/Stars.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Svg/Svg.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Text/Text.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/View/InnerView.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/View/View.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/Wobble/Wobble.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/environment/Environment/Environment.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/portals/Portal.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/components/portals/PortalTarget.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	symbols.json
+[]
+=== 2 packages/extras/src/lib/suspense/Suspense.svelte	symbols.json
+[]
+=== 242 packages/extras/src/routes/+page.svelte	symbols.json
+[{"name":"main","containerName":"style","range":{"start":{"line":12,"character":2},"end":{"line":14,"character":3}}},{"name":":global(body)","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":19,"character":3}}}]
+=== 2 packages/extras/src/routes/Gamepad.svelte	symbols.json
+[]
+=== 2 packages/extras/src/routes/MountedGamepad.svelte	symbols.json
+[]
+=== 2 packages/extras/src/routes/Scene.svelte	symbols.json
+[]
+=== 2 packages/flex/src/lib/Box/Box.svelte	symbols.json
+[]
+=== 2 packages/flex/src/lib/Flex/Flex.svelte	symbols.json
+[]
+=== 2 packages/flex/src/lib/Flex/InnerFlex.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/Gizmo.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/01 - basic/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/02 - flex/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/05 - gap/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/07 - auto/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/09 - nested/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	symbols.json
+[]
+=== 2 packages/flex/src/routes/examples/Common.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/Attractor/Attractor.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/Debug/Debug.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/World/InnerWorld.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/lib/components/World/World.svelte	symbols.json
+[]
+=== 606 packages/rapier/src/routes/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":80,"character":2},"end":{"line":83,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":85,"character":2},"end":{"line":88,"character":3}}},{"name":"div.meta","containerName":"style","range":{"start":{"line":90,"character":2},"end":{"line":97,"character":3}}},{"name":"div.threlte","containerName":"style","range":{"start":{"line":99,"character":2},"end":{"line":107,"character":3}}},{"name":"canvas","containerName":"style","range":{"start":{"line":100,"character":2},"end":{"line":107,"character":3}}}]
+=== 2 packages/rapier/src/routes/ReqAnim.svelte	symbols.json
+[]
+=== 2 packages/rapier/src/routes/Scene.svelte	symbols.json
+[]
+=== 243 packages/studio/src/lib/components/DropDownPane.svelte	symbols.json
+[{"name":".tooltip","containerName":"style","range":{"start":{"line":139,"character":2},"end":{"line":152,"character":3}}},{"name":".arrow","containerName":"style","range":{"start":{"line":153,"character":2},"end":{"line":160,"character":3}}}]
+=== 540 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":11,"character":2},"end":{"line":15,"character":3}}},{"name":"div :global(button)","containerName":"style","range":{"start":{"line":17,"character":2},"end":{"line":19,"character":3}}},{"name":"div :global(> *:first-child button)","containerName":"style","range":{"start":{"line":21,"character":2},"end":{"line":24,"character":3}}},{"name":"div :global(> *:last-child button)","containerName":"style","range":{"start":{"line":26,"character":2},"end":{"line":29,"character":3}}}]
+=== 476 packages/studio/src/lib/components/Icon.svelte	symbols.json
+[{"name":"svg","containerName":"style","range":{"start":{"line":46,"character":2},"end":{"line":48,"character":3}}},{"name":"path","containerName":"style","range":{"start":{"line":50,"character":2},"end":{"line":52,"character":3}}},{"name":"@keyframes spin","containerName":"style","range":{"start":{"line":54,"character":2},"end":{"line":61,"character":3}}},{"name":".spin","containerName":"style","range":{"start":{"line":63,"character":2},"end":{"line":65,"character":3}}}]
+=== 801 packages/studio/src/lib/components/IconButton.svelte	symbols.json
+[{"name":"button","containerName":"style","range":{"start":{"line":116,"character":2},"end":{"line":129,"character":3}}},{"name":"button:disabled","containerName":"style","range":{"start":{"line":131,"character":2},"end":{"line":134,"character":3}}},{"name":"button::after","containerName":"style","range":{"start":{"line":136,"character":2},"end":{"line":146,"character":3}}},{"name":"button:not(:disabled):hover","containerName":"style","range":{"start":{"line":148,"character":2},"end":{"line":150,"character":3}}},{"name":"button:not(:disabled):focus","containerName":"style","range":{"start":{"line":152,"character":2},"end":{"line":154,"character":3}}},{"name":"button:not(:disabled):active","containerName":"style","range":{"start":{"line":156,"character":2},"end":{"line":158,"character":3}}}]
+=== 2 packages/studio/src/lib/components/NestedComponents.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/components/Portal.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/components/Studio.svelte	symbols.json
+[]
+=== 1025 packages/studio/src/lib/components/Toolbar.svelte	symbols.json
+[{"name":"#toolbar-items-wrapper","containerName":"style","range":{"start":{"line":28,"character":2},"end":{"line":37,"character":3}}},{"name":"#toolbar-items-wrapper::-webkit-scrollbar","containerName":"style","range":{"start":{"line":40,"character":2},"end":{"line":42,"character":3}}},{"name":".toolbar-items > :global(* + *)","containerName":"style","range":{"start":{"line":44,"character":2},"end":{"line":49,"character":3}}},{"name":"#toolbar-items-wrapper .toolbar-items-center","containerName":"style","range":{"start":{"line":51,"character":2},"end":{"line":53,"character":3}}},{"name":"#toolbar-items-wrapper .toolbar-items-right","containerName":"style","range":{"start":{"line":55,"character":2},"end":{"line":57,"character":3}}},{"name":"#toolbar-items-wrapper div","containerName":"style","range":{"start":{"line":59,"character":2},"end":{"line":65,"character":3}}},{"name":":global(.tp-lblv_v:has(.tp-ckbv))","containerName":"style","range":{"start":{"line":68,"character":2},"end":{"line":70,"character":3}}}]
+=== 2 packages/studio/src/lib/components/ToolbarButton.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/components/ToolbarItem.svelte	symbols.json
+[]
+=== 239 packages/studio/src/lib/components/Tooltip.svelte	symbols.json
+[{"name":".tooltip","containerName":"style","range":{"start":{"line":79,"character":2},"end":{"line":92,"character":3}}},{"name":".arrow","containerName":"style","range":{"start":{"line":93,"character":2},"end":{"line":99,"character":3}}}]
+=== 2 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/grid/Grid.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/Helpers.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/Mounter.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/Bindings.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/Inspector.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	symbols.json
+[]
+=== 134 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	symbols.json
+[{"name":":global(.selectBox)","containerName":"style","range":{"start":{"line":146,"character":2},"end":{"line":150,"character":3}}}]
+=== 2 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/snapping/Snapping.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/space/Space.svelte	symbols.json
+[]
+=== 118 packages/studio/src/lib/extensions/static-state/StaticState.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":166,"character":2},"end":{"line":171,"character":3}}}]
+=== 2 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	symbols.json
+[]
+=== 230 packages/studio/src/lib/extensions/transactions/Changes.svelte	symbols.json
+[{"name":"div","containerName":"style","range":{"start":{"line":31,"character":2},"end":{"line":36,"character":3}}},{"name":"ul","containerName":"style","range":{"start":{"line":38,"character":2},"end":{"line":41,"character":3}}}]
+=== 2 packages/studio/src/lib/extensions/transactions/Transactions.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	symbols.json
+[]
+=== 2 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	symbols.json
+[]
+=== 241 packages/studio/src/routes/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":19,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":21,"character":2},"end":{"line":24,"character":3}}}]
+=== 2 packages/studio/src/routes/Scene.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/project/Project.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/sheet/Sheet.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/SheetObject.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/studio/InnerStudio.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/studio/Studio.svelte	symbols.json
+[]
+=== 2 packages/theatre/src/lib/theatre/Theatre.svelte	symbols.json
+[]
+=== 117 packages/theatre/src/routes/+page.svelte	symbols.json
+[{"name":"main","containerName":"style","range":{"start":{"line":15,"character":2},"end":{"line":17,"character":3}}}]
+=== 2 packages/theatre/src/routes/scene.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/ARButton.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/Controller.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/Hand.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/Headset.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/VRButton.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/XR.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/XRButton.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/XROrigin.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/internal/Cursor.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/internal/PointerCursor.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/internal/ShortRay.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/internal/TeleportCursor.svelte	symbols.json
+[]
+=== 2 packages/xr/src/lib/components/internal/TeleportRay.svelte	symbols.json
+[]
+=== 242 packages/xr/src/routes/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":20,"character":2},"end":{"line":22,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":23,"character":2},"end":{"line":25,"character":3}}}]
+=== 2 packages/xr/src/routes/Gamepad.svelte	symbols.json
+[]
+=== 2 packages/xr/src/routes/Teleport.svelte	symbols.json
+[]
+=== 241 packages/xr/src/routes/pointer-controls/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":32,"character":2},"end":{"line":34,"character":3}}},{"name":"div","containerName":"style","range":{"start":{"line":35,"character":2},"end":{"line":37,"character":3}}}]
+=== 2 packages/xr/src/routes/pointer-controls/Scene.svelte	symbols.json
+[]
+=== 2 packages/xr/src/routes/scene.svelte	symbols.json
+[]

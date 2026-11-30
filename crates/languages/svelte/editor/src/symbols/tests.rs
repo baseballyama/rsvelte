@@ -16,6 +16,7 @@ fn listed(text: &str) -> Vec<(String, String, u32, u32)> {
             name,
             span,
             children,
+            ..
         },
         container,
     )) = walk.pop()

@@ -1,0 +1,239 @@
+# rsvelte pack 1
+=== 1056 site/src/Demo.svelte	folding.json
+[{"startLine":99,"endLine":100},{"startLine":102,"endLine":104},{"startLine":107,"endLine":108},{"startLine":111,"endLine":115},{"startLine":117,"endLine":120},{"startLine":123,"endLine":126},{"startLine":129,"endLine":130},{"startLine":133,"endLine":135},{"startLine":138,"endLine":167},{"startLine":139,"endLine":155},{"startLine":152,"endLine":154},{"startLine":158,"endLine":159},{"startLine":162,"endLine":166},{"startLine":170,"endLine":201},{"startLine":171,"endLine":174},{"startLine":177,"endLine":184},{"startLine":187,"endLine":192},{"startLine":195,"endLine":196},{"startLine":198,"endLine":200},{"startLine":204,"endLine":205},{"startLine":207,"endLine":208},{"startLine":211,"endLine":249},{"startLine":212,"endLine":230},{"startLine":213,"endLine":214},{"startLine":217,"endLine":218},{"startLine":220,"endLine":222},{"startLine":225,"endLine":226},{"startLine":228,"endLine":229},{"startLine":232,"endLine":236},{"startLine":238,"endLine":239},{"startLine":241,"endLine":242},{"startLine":244,"endLine":245},{"startLine":247,"endLine":248}]
+=== 91 site/src/Main.svelte	folding.json
+[{"startLine":21,"endLine":25},{"startLine":27,"endLine":35},{"startLine":37,"endLine":41}]
+=== 2 site/src/ThemeSelect.svelte	folding.json
+[]
+=== 91 site/src/components/CalendarUploader.svelte	folding.json
+[{"startLine":13,"endLine":18},{"startLine":20,"endLine":21},{"startLine":23,"endLine":25}]
+=== 61 site/src/components/CustomThemeSelect.svelte	folding.json
+[{"startLine":33,"endLine":37},{"startLine":39,"endLine":40}]
+=== 321 site/src/components/Form.svelte	folding.json
+[{"startLine":112,"endLine":119},{"startLine":121,"endLine":126},{"startLine":128,"endLine":130},{"startLine":132,"endLine":136},{"startLine":138,"endLine":139},{"startLine":141,"endLine":145},{"startLine":147,"endLine":148},{"startLine":150,"endLine":153},{"startLine":155,"endLine":156},{"startLine":158,"endLine":160}]
+=== 2 site/src/components/Icons/LockIcon.svelte	folding.json
+[]
+=== 121 site/src/components/RadioCheckboxes.svelte	folding.json
+[{"startLine":23,"endLine":29},{"startLine":31,"endLine":32},{"startLine":34,"endLine":36},{"startLine":38,"endLine":39}]
+=== 276 site/src/components/SearchList.svelte	folding.json
+[{"startLine":53,"endLine":62},{"startLine":64,"endLine":68},{"startLine":70,"endLine":74},{"startLine":77,"endLine":80},{"startLine":82,"endLine":86},{"startLine":88,"endLine":90},{"startLine":92,"endLine":102},{"startLine":104,"endLine":108},{"startLine":111,"endLine":116}]
+=== 331 site/src/components/Topbar.svelte	folding.json
+[{"startLine":44,"endLine":48},{"startLine":50,"endLine":57},{"startLine":59,"endLine":61},{"startLine":63,"endLine":64},{"startLine":66,"endLine":67},{"startLine":69,"endLine":71},{"startLine":73,"endLine":74},{"startLine":76,"endLine":77},{"startLine":79,"endLine":80},{"startLine":82,"endLine":84},{"startLine":86,"endLine":89}]
+=== 2 site/src/icons/Logo.svelte	folding.json
+[]
+=== 2 site/src/icons/Willow.svelte	folding.json
+[]
+=== 2 site/src/icons/WillowDark.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Area.svelte	folding.json
+[]
+=== 225 svelte/demos/cases/Avatar.svelte	folding.json
+[{"startLine":169,"endLine":174},{"startLine":177,"endLine":182},{"startLine":185,"endLine":195},{"startLine":198,"endLine":202},{"startLine":205,"endLine":207},{"startLine":210,"endLine":214},{"startLine":217,"endLine":224}]
+=== 2 svelte/demos/cases/Basic.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Buttons.svelte	folding.json
+[]
+=== 61 svelte/demos/cases/Calendar.svelte	folding.json
+[{"startLine":60,"endLine":65},{"startLine":68,"endLine":69}]
+=== 2 svelte/demos/cases/Checkbox.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ColorPicker.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ColorSelect.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Combo.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Counter.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/DatePicker.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/DateRangePicker.svelte	folding.json
+[]
+=== 121 svelte/demos/cases/Dropdown.svelte	folding.json
+[{"startLine":51,"endLine":56},{"startLine":58,"endLine":60},{"startLine":62,"endLine":63},{"startLine":65,"endLine":66}]
+=== 31 svelte/demos/cases/DropdownScroll.svelte	folding.json
+[{"startLine":34,"endLine":40}]
+=== 2 svelte/demos/cases/Field.svelte	folding.json
+[]
+=== 181 svelte/demos/cases/Fullscreen.svelte	folding.json
+[{"startLine":57,"endLine":60},{"startLine":62,"endLine":63},{"startLine":65,"endLine":68},{"startLine":70,"endLine":74},{"startLine":77,"endLine":81},{"startLine":78,"endLine":80}]
+=== 2 svelte/demos/cases/Icon.svelte	folding.json
+[]
+=== 91 svelte/demos/cases/Locales.svelte	folding.json
+[{"startLine":63,"endLine":65},{"startLine":67,"endLine":71},{"startLine":73,"endLine":74}]
+=== 2 svelte/demos/cases/Messages.svelte	folding.json
+[]
+=== 61 svelte/demos/cases/ModalArea.svelte	folding.json
+[{"startLine":25,"endLine":26},{"startLine":28,"endLine":29}]
+=== 151 svelte/demos/cases/Month.svelte	folding.json
+[{"startLine":41,"endLine":43},{"startLine":45,"endLine":48},{"startLine":50,"endLine":52},{"startLine":55,"endLine":60},{"startLine":63,"endLine":65}]
+=== 2 svelte/demos/cases/MultiCombo.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Pager.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/Popup.svelte	folding.json
+[{"startLine":53,"endLine":54}]
+=== 2 svelte/demos/cases/Radio.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/RangeCalendar.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/RichSelect.svelte	folding.json
+[]
+=== 61 svelte/demos/cases/Segmented.svelte	folding.json
+[{"startLine":61,"endLine":65},{"startLine":67,"endLine":70}]
+=== 2 svelte/demos/cases/Select.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/SideArea.svelte	folding.json
+[{"startLine":22,"endLine":25}]
+=== 2 svelte/demos/cases/Slider.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Switch.svelte	folding.json
+[]
+=== 61 svelte/demos/cases/Tabs.svelte	folding.json
+[{"startLine":44,"endLine":46},{"startLine":48,"endLine":50}]
+=== 2 svelte/demos/cases/Text.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/TextArea.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/TimePicker.svelte	folding.json
+[]
+=== 225 svelte/demos/cases/Tooltips.svelte	folding.json
+[{"startLine":167,"endLine":177},{"startLine":175,"endLine":176},{"startLine":180,"endLine":184},{"startLine":187,"endLine":192},{"startLine":195,"endLine":205},{"startLine":201,"endLine":204},{"startLine":208,"endLine":209}]
+=== 2 svelte/demos/cases/TwoState.svelte	folding.json
+[]
+=== 2017 svelte/demos/common/Index.svelte	folding.json
+[{"startLine":194,"endLine":195},{"startLine":199,"endLine":200},{"startLine":203,"endLine":214},{"startLine":217,"endLine":229},{"startLine":232,"endLine":239},{"startLine":242,"endLine":243},{"startLine":246,"endLine":250},{"startLine":252,"endLine":256},{"startLine":259,"endLine":274},{"startLine":268,"endLine":270},{"startLine":272,"endLine":273},{"startLine":277,"endLine":284},{"startLine":287,"endLine":289},{"startLine":292,"endLine":297},{"startLine":300,"endLine":303},{"startLine":306,"endLine":307},{"startLine":310,"endLine":311},{"startLine":314,"endLine":318},{"startLine":321,"endLine":322},{"startLine":325,"endLine":332},{"startLine":335,"endLine":338},{"startLine":341,"endLine":349},{"startLine":343,"endLine":344},{"startLine":347,"endLine":348},{"startLine":352,"endLine":355},{"startLine":359,"endLine":360},{"startLine":364,"endLine":365},{"startLine":368,"endLine":378},{"startLine":381,"endLine":403},{"startLine":391,"endLine":393},{"startLine":396,"endLine":397},{"startLine":400,"endLine":402},{"startLine":406,"endLine":409},{"startLine":411,"endLine":412},{"startLine":415,"endLine":420},{"startLine":423,"endLine":425},{"startLine":428,"endLine":432},{"startLine":435,"endLine":437},{"startLine":440,"endLine":442},{"startLine":445,"endLine":446},{"startLine":449,"endLine":505},{"startLine":458,"endLine":462},{"startLine":465,"endLine":468},{"startLine":470,"endLine":471},{"startLine":473,"endLine":474},{"startLine":476,"endLine":478},{"startLine":481,"endLine":485},{"startLine":488,"endLine":490},{"startLine":493,"endLine":496},{"startLine":499,"endLine":504},{"startLine":508,"endLine":511},{"startLine":514,"endLine":521},{"startLine":524,"endLine":530},{"startLine":533,"endLine":561},{"startLine":534,"endLine":537},{"startLine":540,"endLine":547},{"startLine":550,"endLine":555},{"startLine":558,"endLine":560},{"startLine":564,"endLine":574},{"startLine":565,"endLine":566},{"startLine":568,"endLine":569},{"startLine":571,"endLine":573},{"startLine":579,"endLine":580}]
+=== 91 svelte/demos/common/Link.svelte	folding.json
+[{"startLine":20,"endLine":30},{"startLine":33,"endLine":34},{"startLine":38,"endLine":41}]
+=== 2 svelte/demos/common/Router.svelte	folding.json
+[]
+=== 2 svelte/demos/custom/MyTooltipContent.svelte	folding.json
+[]
+=== 181 svelte/demos/custom/UserOption.svelte	folding.json
+[{"startLine":19,"endLine":25},{"startLine":28,"endLine":29},{"startLine":32,"endLine":33},{"startLine":36,"endLine":37},{"startLine":40,"endLine":45},{"startLine":48,"endLine":54}]
+=== 2 svelte/src/Locale.svelte	folding.json
+[]
+=== 193 svelte/src/components/Avatar.svelte	folding.json
+[{"startLine":110,"endLine":119},{"startLine":122,"endLine":125},{"startLine":128,"endLine":129},{"startLine":132,"endLine":140},{"startLine":143,"endLine":145},{"startLine":148,"endLine":150}]
+=== 692 svelte/src/components/Button.svelte	folding.json
+[{"startLine":42,"endLine":66},{"startLine":69,"endLine":73},{"startLine":78,"endLine":79},{"startLine":82,"endLine":86},{"startLine":89,"endLine":91},{"startLine":94,"endLine":95},{"startLine":98,"endLine":106},{"startLine":108,"endLine":112},{"startLine":115,"endLine":118},{"startLine":120,"endLine":122},{"startLine":125,"endLine":127},{"startLine":133,"endLine":135},{"startLine":140,"endLine":142},{"startLine":147,"endLine":149},{"startLine":152,"endLine":155},{"startLine":157,"endLine":158},{"startLine":162,"endLine":164},{"startLine":166,"endLine":167},{"startLine":170,"endLine":172},{"startLine":175,"endLine":179},{"startLine":183,"endLine":184},{"startLine":186,"endLine":187}]
+=== 2 svelte/src/components/Calendar.svelte	folding.json
+[]
+=== 466 svelte/src/components/Checkbox.svelte	folding.json
+[{"startLine":37,"endLine":41},{"startLine":43,"endLine":52},{"startLine":54,"endLine":63},{"startLine":65,"endLine":66},{"startLine":68,"endLine":75},{"startLine":77,"endLine":85},{"startLine":87,"endLine":95},{"startLine":97,"endLine":111},{"startLine":113,"endLine":115},{"startLine":117,"endLine":118},{"startLine":120,"endLine":122},{"startLine":124,"endLine":125},{"startLine":127,"endLine":128},{"startLine":130,"endLine":131},{"startLine":134,"endLine":136}]
+=== 121 svelte/src/components/CheckboxGroup.svelte	folding.json
+[{"startLine":35,"endLine":40},{"startLine":42,"endLine":45},{"startLine":48,"endLine":50},{"startLine":53,"endLine":56}]
+=== 481 svelte/src/components/ColorBoard.svelte	folding.json
+[{"startLine":215,"endLine":220},{"startLine":223,"endLine":227},{"startLine":231,"endLine":235},{"startLine":237,"endLine":239},{"startLine":241,"endLine":243},{"startLine":246,"endLine":249},{"startLine":252,"endLine":257},{"startLine":261,"endLine":265},{"startLine":268,"endLine":282},{"startLine":285,"endLine":289},{"startLine":292,"endLine":295},{"startLine":299,"endLine":300},{"startLine":303,"endLine":304},{"startLine":307,"endLine":318},{"startLine":321,"endLine":322}]
+=== 380 svelte/src/components/ColorPicker.svelte	folding.json
+[{"startLine":74,"endLine":76},{"startLine":79,"endLine":87},{"startLine":90,"endLine":112},{"startLine":114,"endLine":115},{"startLine":117,"endLine":118},{"startLine":120,"endLine":124},{"startLine":126,"endLine":127},{"startLine":129,"endLine":130},{"startLine":132,"endLine":134},{"startLine":137,"endLine":151},{"startLine":153,"endLine":154},{"startLine":156,"endLine":158}]
+=== 449 svelte/src/components/ColorSelect.svelte	folding.json
+[{"startLine":103,"endLine":105},{"startLine":108,"endLine":112},{"startLine":115,"endLine":119},{"startLine":122,"endLine":126},{"startLine":129,"endLine":151},{"startLine":153,"endLine":154},{"startLine":156,"endLine":157},{"startLine":159,"endLine":163},{"startLine":165,"endLine":166},{"startLine":169,"endLine":170},{"startLine":172,"endLine":174},{"startLine":177,"endLine":191},{"startLine":194,"endLine":208},{"startLine":210,"endLine":212}]
+=== 417 svelte/src/components/Combo.svelte	folding.json
+[{"startLine":162,"endLine":164},{"startLine":167,"endLine":187},{"startLine":189,"endLine":190},{"startLine":192,"endLine":193},{"startLine":195,"endLine":199},{"startLine":201,"endLine":202},{"startLine":204,"endLine":205},{"startLine":207,"endLine":209},{"startLine":211,"endLine":212},{"startLine":215,"endLine":229},{"startLine":231,"endLine":232},{"startLine":235,"endLine":237},{"startLine":240,"endLine":242}]
+=== 447 svelte/src/components/Counter.svelte	folding.json
+[{"startLine":93,"endLine":97},{"startLine":100,"endLine":101},{"startLine":104,"endLine":117},{"startLine":120,"endLine":133},{"startLine":137,"endLine":138},{"startLine":142,"endLine":143},{"startLine":146,"endLine":147},{"startLine":149,"endLine":150},{"startLine":154,"endLine":155},{"startLine":158,"endLine":159},{"startLine":163,"endLine":165},{"startLine":168,"endLine":169},{"startLine":175,"endLine":176},{"startLine":179,"endLine":180}]
+=== 33 svelte/src/components/DatePicker.svelte	folding.json
+[{"startLine":108,"endLine":110}]
+=== 33 svelte/src/components/DateRangePicker.svelte	folding.json
+[{"startLine":130,"endLine":132}]
+=== 31 svelte/src/components/Dropdown.svelte	folding.json
+[{"startLine":40,"endLine":41}]
+=== 335 svelte/src/components/Field.svelte	folding.json
+[{"startLine":38,"endLine":41},{"startLine":43,"endLine":46},{"startLine":48,"endLine":55},{"startLine":57,"endLine":58},{"startLine":60,"endLine":61},{"startLine":64,"endLine":70},{"startLine":72,"endLine":78},{"startLine":80,"endLine":86},{"startLine":89,"endLine":97},{"startLine":100,"endLine":102},{"startLine":105,"endLine":107}]
+=== 121 svelte/src/components/Fullscreen.svelte	folding.json
+[{"startLine":56,"endLine":57},{"startLine":59,"endLine":63},{"startLine":65,"endLine":68},{"startLine":70,"endLine":79}]
+=== 2 svelte/src/components/Globals.svelte	folding.json
+[]
+=== 61 svelte/src/components/Icon.svelte	folding.json
+[{"startLine":25,"endLine":32},{"startLine":34,"endLine":35}]
+=== 159 svelte/src/components/Modal.svelte	folding.json
+[{"startLine":88,"endLine":99},{"startLine":102,"endLine":108},{"startLine":111,"endLine":117},{"startLine":120,"endLine":125},{"startLine":128,"endLine":131}]
+=== 61 svelte/src/components/ModalArea.svelte	folding.json
+[{"startLine":13,"endLine":23},{"startLine":26,"endLine":31}]
+=== 2 svelte/src/components/Month.svelte	folding.json
+[]
+=== 769 svelte/src/components/MultiCombo.svelte	folding.json
+[{"startLine":147,"endLine":149},{"startLine":151,"endLine":152},{"startLine":154,"endLine":156},{"startLine":158,"endLine":160},{"startLine":162,"endLine":165},{"startLine":167,"endLine":169},{"startLine":171,"endLine":172},{"startLine":174,"endLine":175},{"startLine":177,"endLine":178},{"startLine":180,"endLine":181},{"startLine":183,"endLine":185},{"startLine":187,"endLine":188},{"startLine":190,"endLine":191},{"startLine":193,"endLine":194},{"startLine":196,"endLine":197},{"startLine":200,"endLine":203},{"startLine":206,"endLine":210},{"startLine":213,"endLine":224},{"startLine":226,"endLine":240},{"startLine":242,"endLine":243},{"startLine":246,"endLine":248},{"startLine":250,"endLine":252},{"startLine":255,"endLine":256},{"startLine":259,"endLine":279}]
+=== 467 svelte/src/components/Notice.svelte	folding.json
+[{"startLine":24,"endLine":41},{"startLine":43,"endLine":54},{"startLine":56,"endLine":65},{"startLine":69,"endLine":72},{"startLine":75,"endLine":81},{"startLine":84,"endLine":94},{"startLine":96,"endLine":98},{"startLine":100,"endLine":109},{"startLine":111,"endLine":112},{"startLine":118,"endLine":119},{"startLine":123,"endLine":124},{"startLine":127,"endLine":128},{"startLine":131,"endLine":132},{"startLine":135,"endLine":136},{"startLine":142,"endLine":143}]
+=== 31 svelte/src/components/Notices.svelte	folding.json
+[{"startLine":13,"endLine":17}]
+=== 289 svelte/src/components/Pager.svelte	folding.json
+[{"startLine":104,"endLine":109},{"startLine":112,"endLine":126},{"startLine":128,"endLine":129},{"startLine":131,"endLine":132},{"startLine":135,"endLine":141},{"startLine":143,"endLine":144},{"startLine":146,"endLine":147},{"startLine":149,"endLine":152},{"startLine":157,"endLine":160}]
+=== 31 svelte/src/components/Popup.svelte	folding.json
+[{"startLine":86,"endLine":92}]
+=== 31 svelte/src/components/Portal.svelte	folding.json
+[{"startLine":41,"endLine":42}]
+=== 402 svelte/src/components/RadioButton.svelte	folding.json
+[{"startLine":39,"endLine":43},{"startLine":45,"endLine":54},{"startLine":56,"endLine":65},{"startLine":67,"endLine":68},{"startLine":70,"endLine":77},{"startLine":79,"endLine":87},{"startLine":89,"endLine":97},{"startLine":99,"endLine":115},{"startLine":117,"endLine":119},{"startLine":121,"endLine":122},{"startLine":124,"endLine":126},{"startLine":128,"endLine":129},{"startLine":131,"endLine":132}]
+=== 121 svelte/src/components/RadioButtonGroup.svelte	folding.json
+[{"startLine":37,"endLine":42},{"startLine":44,"endLine":47},{"startLine":50,"endLine":52},{"startLine":55,"endLine":58}]
+=== 65 svelte/src/components/RangeCalendar.svelte	folding.json
+[{"startLine":126,"endLine":128},{"startLine":131,"endLine":132}]
+=== 477 svelte/src/components/RichSelect.svelte	folding.json
+[{"startLine":88,"endLine":96},{"startLine":98,"endLine":99},{"startLine":101,"endLine":104},{"startLine":106,"endLine":107},{"startLine":109,"endLine":110},{"startLine":112,"endLine":113},{"startLine":115,"endLine":116},{"startLine":118,"endLine":119},{"startLine":122,"endLine":135},{"startLine":138,"endLine":139},{"startLine":142,"endLine":156},{"startLine":158,"endLine":159},{"startLine":161,"endLine":162},{"startLine":164,"endLine":166},{"startLine":169,"endLine":172}]
+=== 308 svelte/src/components/Segmented.svelte	folding.json
+[{"startLine":40,"endLine":47},{"startLine":50,"endLine":71},{"startLine":76,"endLine":77},{"startLine":80,"endLine":81},{"startLine":84,"endLine":85},{"startLine":90,"endLine":93},{"startLine":96,"endLine":101},{"startLine":103,"endLine":107},{"startLine":109,"endLine":110},{"startLine":113,"endLine":114}]
+=== 436 svelte/src/components/Select.svelte	folding.json
+[{"startLine":55,"endLine":57},{"startLine":60,"endLine":81},{"startLine":83,"endLine":84},{"startLine":86,"endLine":90},{"startLine":92,"endLine":93},{"startLine":95,"endLine":96},{"startLine":98,"endLine":100},{"startLine":102,"endLine":103},{"startLine":105,"endLine":106},{"startLine":109,"endLine":130},{"startLine":133,"endLine":147},{"startLine":149,"endLine":150},{"startLine":152,"endLine":154},{"startLine":156,"endLine":158}]
+=== 61 svelte/src/components/SideArea.svelte	folding.json
+[{"startLine":16,"endLine":25},{"startLine":27,"endLine":29}]
+=== 889 svelte/src/components/Slider.svelte	folding.json
+[{"startLine":66,"endLine":67},{"startLine":70,"endLine":77},{"startLine":80,"endLine":84},{"startLine":87,"endLine":97},{"startLine":100,"endLine":101},{"startLine":104,"endLine":111},{"startLine":114,"endLine":125},{"startLine":128,"endLine":135},{"startLine":138,"endLine":148},{"startLine":151,"endLine":155},{"startLine":158,"endLine":166},{"startLine":169,"endLine":172},{"startLine":175,"endLine":178},{"startLine":181,"endLine":191},{"startLine":194,"endLine":195},{"startLine":198,"endLine":199},{"startLine":202,"endLine":204},{"startLine":206,"endLine":207},{"startLine":209,"endLine":212},{"startLine":214,"endLine":215},{"startLine":217,"endLine":220},{"startLine":222,"endLine":224},{"startLine":226,"endLine":227},{"startLine":229,"endLine":231},{"startLine":233,"endLine":235},{"startLine":237,"endLine":240},{"startLine":242,"endLine":243},{"startLine":245,"endLine":246}]
+=== 243 svelte/src/components/Switch.svelte	folding.json
+[{"startLine":31,"endLine":36},{"startLine":39,"endLine":48},{"startLine":51,"endLine":62},{"startLine":65,"endLine":82},{"startLine":85,"endLine":86},{"startLine":89,"endLine":92},{"startLine":95,"endLine":98},{"startLine":100,"endLine":102}]
+=== 596 svelte/src/components/Tabs.svelte	folding.json
+[{"startLine":34,"endLine":36},{"startLine":39,"endLine":64},{"startLine":67,"endLine":81},{"startLine":84,"endLine":86},{"startLine":88,"endLine":90},{"startLine":95,"endLine":96},{"startLine":99,"endLine":100},{"startLine":105,"endLine":108},{"startLine":110,"endLine":111},{"startLine":113,"endLine":114},{"startLine":118,"endLine":124},{"startLine":127,"endLine":128},{"startLine":131,"endLine":132},{"startLine":136,"endLine":137},{"startLine":141,"endLine":142},{"startLine":145,"endLine":150},{"startLine":152,"endLine":156},{"startLine":158,"endLine":159},{"startLine":162,"endLine":163}]
+=== 545 svelte/src/components/Text.svelte	folding.json
+[{"startLine":107,"endLine":109},{"startLine":111,"endLine":112},{"startLine":114,"endLine":115},{"startLine":117,"endLine":131},{"startLine":133,"endLine":134},{"startLine":137,"endLine":139},{"startLine":142,"endLine":144},{"startLine":146,"endLine":148},{"startLine":151,"endLine":168},{"startLine":170,"endLine":171},{"startLine":173,"endLine":174},{"startLine":177,"endLine":180},{"startLine":183,"endLine":186},{"startLine":189,"endLine":194},{"startLine":196,"endLine":197},{"startLine":200,"endLine":202},{"startLine":204,"endLine":209}]
+=== 181 svelte/src/components/TextArea.svelte	folding.json
+[{"startLine":34,"endLine":50},{"startLine":52,"endLine":53},{"startLine":55,"endLine":56},{"startLine":59,"endLine":64},{"startLine":66,"endLine":67},{"startLine":70,"endLine":72}]
+=== 193 svelte/src/components/TimePicker.svelte	folding.json
+[{"startLine":194,"endLine":196},{"startLine":199,"endLine":200},{"startLine":203,"endLine":207},{"startLine":210,"endLine":223},{"startLine":226,"endLine":227},{"startLine":230,"endLine":232}]
+=== 417 svelte/src/components/Tooltip.svelte	folding.json
+[{"startLine":299,"endLine":302},{"startLine":305,"endLine":314},{"startLine":317,"endLine":318},{"startLine":321,"endLine":327},{"startLine":322,"endLine":323},{"startLine":325,"endLine":326},{"startLine":330,"endLine":332},{"startLine":335,"endLine":338},{"startLine":344,"endLine":347},{"startLine":350,"endLine":355},{"startLine":358,"endLine":363},{"startLine":366,"endLine":371},{"startLine":374,"endLine":379}]
+=== 2 svelte/src/components/TwoState.svelte	folding.json
+[]
+=== 90 svelte/src/components/calendar/Button.svelte	folding.json
+[{"startLine":9,"endLine":29},{"startLine":33,"endLine":34},{"startLine":36,"endLine":37}]
+=== 183 svelte/src/components/calendar/Duodecade.svelte	folding.json
+[{"startLine":71,"endLine":74},{"startLine":77,"endLine":88},{"startLine":90,"endLine":92},{"startLine":94,"endLine":95},{"startLine":98,"endLine":99},{"startLine":101,"endLine":106}]
+=== 181 svelte/src/components/calendar/Header.svelte	folding.json
+[{"startLine":51,"endLine":58},{"startLine":62,"endLine":65},{"startLine":67,"endLine":77},{"startLine":79,"endLine":80},{"startLine":82,"endLine":83},{"startLine":86,"endLine":94}]
+=== 417 svelte/src/components/calendar/Month.svelte	folding.json
+[{"startLine":126,"endLine":129},{"startLine":132,"endLine":138},{"startLine":141,"endLine":143},{"startLine":146,"endLine":158},{"startLine":160,"endLine":161},{"startLine":163,"endLine":164},{"startLine":166,"endLine":167},{"startLine":169,"endLine":171},{"startLine":173,"endLine":175},{"startLine":177,"endLine":179},{"startLine":181,"endLine":183},{"startLine":185,"endLine":186},{"startLine":188,"endLine":189}]
+=== 161 svelte/src/components/calendar/Panel.svelte	folding.json
+[{"startLine":102,"endLine":111},{"startLine":113,"endLine":114},{"startLine":116,"endLine":118},{"startLine":120,"endLine":125},{"startLine":127,"endLine":128}]
+=== 151 svelte/src/components/calendar/Year.svelte	folding.json
+[{"startLine":59,"endLine":62},{"startLine":65,"endLine":76},{"startLine":78,"endLine":80},{"startLine":82,"endLine":83},{"startLine":86,"endLine":91}]
+=== 481 svelte/src/components/colorboard/Layout.svelte	folding.json
+[{"startLine":196,"endLine":201},{"startLine":204,"endLine":208},{"startLine":212,"endLine":216},{"startLine":218,"endLine":220},{"startLine":222,"endLine":224},{"startLine":227,"endLine":230},{"startLine":233,"endLine":238},{"startLine":242,"endLine":246},{"startLine":249,"endLine":263},{"startLine":266,"endLine":270},{"startLine":273,"endLine":276},{"startLine":280,"endLine":281},{"startLine":284,"endLine":285},{"startLine":288,"endLine":299},{"startLine":302,"endLine":303}]
+=== 33 svelte/src/components/datepicker/Layout.svelte	folding.json
+[{"startLine":105,"endLine":107}]
+=== 33 svelte/src/components/daterangepicker/Layout.svelte	folding.json
+[{"startLine":126,"endLine":128}]
+=== 400 svelte/src/components/helpers/InlineDropdown.svelte	folding.json
+[{"startLine":45,"endLine":52},{"startLine":55,"endLine":58},{"startLine":61,"endLine":64},{"startLine":67,"endLine":70},{"startLine":73,"endLine":76},{"startLine":79,"endLine":82},{"startLine":85,"endLine":88},{"startLine":91,"endLine":94},{"startLine":97,"endLine":100},{"startLine":103,"endLine":106},{"startLine":109,"endLine":112},{"startLine":115,"endLine":118},{"startLine":121,"endLine":124}]
+=== 291 svelte/src/components/helpers/SuggestDropdown.svelte	folding.json
+[{"startLine":244,"endLine":247},{"startLine":250,"endLine":252},{"startLine":255,"endLine":259},{"startLine":262,"endLine":272},{"startLine":274,"endLine":277,"kind":"comment"},{"startLine":278,"endLine":279},{"startLine":281,"endLine":283,"kind":"comment"},{"startLine":284,"endLine":285}]
+=== 215 svelte/src/components/helpers/suggestDropdown/Layout.svelte	folding.json
+[{"startLine":57,"endLine":59},{"startLine":62,"endLine":72},{"startLine":74,"endLine":77,"kind":"comment"},{"startLine":78,"endLine":79},{"startLine":81,"endLine":83,"kind":"comment"},{"startLine":84,"endLine":85}]
+=== 159 svelte/src/components/modal/Layout.svelte	folding.json
+[{"startLine":86,"endLine":97},{"startLine":100,"endLine":106},{"startLine":109,"endLine":115},{"startLine":118,"endLine":123},{"startLine":126,"endLine":129}]
+=== 289 svelte/src/components/pager/Layout.svelte	folding.json
+[{"startLine":102,"endLine":106},{"startLine":109,"endLine":123},{"startLine":125,"endLine":126},{"startLine":128,"endLine":129},{"startLine":132,"endLine":138},{"startLine":140,"endLine":141},{"startLine":143,"endLine":144},{"startLine":146,"endLine":149},{"startLine":154,"endLine":157}]
+=== 193 svelte/src/components/timepicker/Layout.svelte	folding.json
+[{"startLine":186,"endLine":188},{"startLine":191,"endLine":192},{"startLine":195,"endLine":199},{"startLine":202,"endLine":215},{"startLine":218,"endLine":219},{"startLine":222,"endLine":224}]
+=== 2 svelte/src/themes/FontOpenSans.svelte	folding.json
+[]
+=== 2 svelte/src/themes/FonttRoboto.svelte	folding.json
+[]
+=== 96 svelte/src/themes/Material.svelte	folding.json
+[{"startLine":26,"endLine":313},{"startLine":316,"endLine":325},{"startLine":331,"endLine":332}]
+=== 96 svelte/src/themes/Willow.svelte	folding.json
+[{"startLine":26,"endLine":328},{"startLine":331,"endLine":340},{"startLine":346,"endLine":347}]
+=== 96 svelte/src/themes/WillowDark.svelte	folding.json
+[{"startLine":26,"endLine":324},{"startLine":327,"endLine":337},{"startLine":343,"endLine":344}]
+=== 211 svelte/tests/Index.svelte	folding.json
+[{"startLine":57,"endLine":62},{"startLine":64,"endLine":68},{"startLine":71,"endLine":74},{"startLine":76,"endLine":77},{"startLine":79,"endLine":80},{"startLine":82,"endLine":84},{"startLine":87,"endLine":91}]

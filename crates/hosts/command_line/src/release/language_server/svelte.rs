@@ -5,11 +5,12 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use rsvelte_kernel::source::positions::LineIndex;
+use rsvelte_kernel::source::positions::{LineIndex, Span};
 use rsvelte_svelte_editor::completion::{self, Completion, Kind};
 use rsvelte_svelte_editor::folding::{self, FoldingKind};
 use rsvelte_svelte_editor::hover::{self, Contents};
 use rsvelte_svelte_editor::markup::Markup;
+use rsvelte_svelte_editor::stylesheet;
 use rsvelte_svelte_editor::symbols::{self, Symbol};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use tower_lsp_server::LanguageServer;
@@ -156,8 +157,16 @@ impl LanguageServer for Svelte {
         FoldingRangeParams { text_document, .. }: FoldingRangeParams,
     ) -> impl Future<Output = Result<Option<Vec<FoldingRange>>>> + Send {
         let folds = self.answer(&text_document.uri, |component, text| {
+            // The official server lists the markup's ranges, then the style sheet's.
+            let style = stylesheet::of(component, text)
+                .ok()
+                .flatten()
+                .map(|sheet| stylesheet::folding::folding_ranges(sheet, text));
             let ranges = folding::folding_ranges(component, text).into_iter();
-            ranges.map(range).collect()
+            ranges
+                .chain(style.into_iter().flatten())
+                .map(range)
+                .collect()
         });
         std::future::ready(Ok(folds))
     }
@@ -169,13 +178,28 @@ impl LanguageServer for Svelte {
         let nested = self.nested_symbols.load(Ordering::Relaxed);
         let uri = &text_document.uri;
         let symbols = self.answer(uri, |component, text| {
-            let symbols = symbols::symbols(component, text);
+            let markup = symbols::symbols(component, text);
+            let style = stylesheet::of(component, text)
+                .ok()
+                .flatten()
+                .map(|sheet| stylesheet::symbols::symbols(sheet, text));
             let lines = super::convert::lines(text);
             if nested {
-                DocumentSymbolResponse::from(nest(&lines, symbols))
+                let mut flat = Vec::new();
+                flatten(markup, &mut flat);
+                flat.extend(style.into_iter().flatten());
+                DocumentSymbolResponse::from(nest(&lines, flat))
             } else {
                 let mut listed = Vec::new();
-                list(&lines, uri, symbols, None, &mut listed);
+                list(&lines, uri, markup, None, &mut listed);
+                let container = Some(stylesheet::symbols::CONTAINER);
+                list(
+                    &lines,
+                    uri,
+                    style.unwrap_or_default(),
+                    container,
+                    &mut listed,
+                );
                 DocumentSymbolResponse::from(listed)
             }
         });
@@ -303,29 +327,62 @@ fn completion_item(lines: &LineIndex, item: Completion) -> CompletionItem {
     }
 }
 
-/// `symbols` with the symbols in each, as fields, the kind the official server gives elements.
-fn nest(lines: &LineIndex, symbols: Vec<Symbol>) -> Vec<DocumentSymbol> {
-    (symbols.into_iter())
-        .map(
-            |Symbol {
-                 name,
-                 span,
-                 children,
-             }| {
-                let range = super::convert::range(lines, span);
-                DocumentSymbol::new(
-                    name,
-                    None,
-                    SymbolKind::Field,
-                    None,
-                    None,
-                    range,
-                    range,
-                    (!children.is_empty()).then(|| nest(lines, children)),
-                )
-            },
+/// `symbols` and the symbols in them, each before those in it, without their children.
+fn flatten(symbols: Vec<Symbol>, flat: &mut Vec<Symbol>) {
+    for mut symbol in symbols {
+        let children = std::mem::take(&mut symbol.children);
+        flat.push(symbol);
+        flatten(children, flat);
+    }
+}
+
+/// `flat` with each symbol in the last one before it whose range holds it, as the official
+/// server nests the symbols of all its parts.
+fn nest(lines: &LineIndex, mut flat: Vec<Symbol>) -> Vec<DocumentSymbol> {
+    flat.sort_by_key(|symbol| {
+        (
+            symbol.span.start_offset,
+            std::cmp::Reverse(symbol.span.end_offset),
         )
-        .collect()
+    });
+    let mut flat = flat.into_iter().peekable();
+    nested_in(lines, &mut flat, None)
+}
+
+fn nested_in(
+    lines: &LineIndex,
+    flat: &mut std::iter::Peekable<std::vec::IntoIter<Symbol>>,
+    parent: Option<Span>,
+) -> Vec<DocumentSymbol> {
+    let mut nested = Vec::new();
+    while let Some(symbol) = flat.next_if(|symbol| {
+        parent.is_none_or(|parent| {
+            parent.start_offset <= symbol.span.start_offset
+                && symbol.span.end_offset <= parent.end_offset
+        })
+    }) {
+        let range = super::convert::range(lines, symbol.span);
+        let children = nested_in(lines, flat, Some(symbol.span));
+        nested.push(DocumentSymbol::new(
+            symbol.name,
+            None,
+            kind(symbol.kind),
+            None,
+            None,
+            range,
+            range,
+            Some(children),
+        ));
+    }
+    nested
+}
+
+const fn kind(kind: symbols::SymbolKind) -> SymbolKind {
+    match kind {
+        symbols::SymbolKind::Field => SymbolKind::Field,
+        symbols::SymbolKind::Class => SymbolKind::Class,
+        symbols::SymbolKind::Module => SymbolKind::Module,
+    }
 }
 
 /// `symbols` and the symbols in them, each after the one it is in, which names it.
@@ -338,6 +395,7 @@ fn list(
 ) {
     for Symbol {
         name,
+        kind: symbol_kind,
         span,
         children,
     } in symbols
@@ -345,7 +403,7 @@ fn list(
         let location = Location::new(uri.clone(), super::convert::range(lines, span));
         let base = BaseSymbolInformation::new(
             name.clone(),
-            SymbolKind::Field,
+            kind(symbol_kind),
             None,
             Some(container.unwrap_or_default().to_owned()),
         );

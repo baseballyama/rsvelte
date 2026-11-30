@@ -1,0 +1,2849 @@
+# rsvelte pack 1
+=== 2 docs/src/content/guides/layers/FeatureTable.svelte	folding.json
+[]
+=== 2 docs/src/content/guides/scales/DomainRangeChart.svelte	folding.json
+[]
+=== 2 docs/src/content/guides/scales/ResizableRect.svelte	folding.json
+[]
+=== 2 docs/src/content/guides/styles/color-schemes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/bar-chart.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/horizontal-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/horizontal-with-range.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/sloped.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/vertical-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/vertical-with-rotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationLine/vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/band-scale-on-axis.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/band-scale-on-value.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/line-to-point.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/link-callouts.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/on-axis-with-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/on-series-with-line-and-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/on-series-with-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/series-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/us-cities.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationPoint/world-landmarks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/bar-chart-(multiple).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/bar-chart-(single).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/bar-chart-(value).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/hide-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/horizontal-with-fill-multiple.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-lower-bound.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-range.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-upper-bound.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/label-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/vertical-with-gradient-range.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/vertical-with-pattern-lower-bound.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/vertical-with-pattern-range.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AnnotationRange/vertical-with-pattern-upper-bound.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/clock.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/color-wheel.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/concentric.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/draggable-arc.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/gauge-gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/gauge.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/label-direction.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/partial-arc.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/segmented-arc-clip-mask.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/segmented-arc.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/speedometer.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Arc/tween-value-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/gradient-with-text.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/radius-fixed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/radius-offset.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/radius-percent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-arc.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-individual.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-motion-spring.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-motion-tween.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-start-180.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-start-90.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series-track-color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ArcChart/series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/clip-tween-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/clipped-area-on-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/explicit-axis-ticks-min-max.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/gradient-separate-stroke.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/highlight-color-based-on-value-using-color-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/highlight-color-based-on-value-using-tooltip-slot-prop.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/multiple-series-using-overrides.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/multiple-series-with-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/multiple-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/oscilloscope-ridgeline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/ridgeline-kde.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/ridgeline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/stack-with-gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/stack.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/threshold-with-lineargradient-over-under.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/threshold-with-lineargradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/threshold-with-rectclippath-over-under.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/threshold-with-rectclippath.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/tween-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/with-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Area/with-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/all-zero.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/band-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/brush-sync.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/curve.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/custom-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/custom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/default-series-label.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/funnel.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/line-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/markers.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/motion-tween.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/null-gaps.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/point-annotations.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/point-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/points.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/radial.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/range-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-individual-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-overlap.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-point-annotations.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-point-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-separate-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-stack-diverging.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-stack-expand.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-stack-gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-stack-legend-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-stack-legend-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-stack-legend.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-stack.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/series-tooltip-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/single-axis-x.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/single-axis-y.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/sparkline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/threshold-gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/threshold.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/tooltip-external.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/tooltip-fixed-with-hide-delay.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/AreaChart/tooltip-locking.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/arrow-markers.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/axis-label-placement-left-right.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/axis-label-placement-top-bottom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/barchart-tickspacing.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/barchart-xinterval-xinset.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/explicit-ticks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/extent-ticks-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/grid-dashed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/grid.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/hide-zero-filter.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/hide-zero-format.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/inject-ticks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/integer-only-filter.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/integer-only-format.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/labels-next-hash.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/linechart-tickspacing.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/log-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/multiline-tick-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/multiple-axis-grid-and-rules-separate-grid.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/multiple-axis-grid-and-rules.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/multiple-axis-grid-with-single-rule.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/multiple-axis-same-placement-bottom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/multiple-axis-same-placement-right.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/override-axis-ticks-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/placement-bottom-left-rule.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/placement-bottom-left.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/placement-top-right-rule.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/placement-top-right.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/radial-grid.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/radial-rule.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/remove-tick-marks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/rotate-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/tick-count.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/tick-label-styling.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/tick-spacing.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/time-scale-auto-format-filtering.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/time-scale-auto-multiline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/time-scale-auto.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/time-scale-brush-multiline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/time-scale-brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/time-scale-explicit-multiline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/time-scale-explicit.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Axis/utc-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/axis-labels-inside-bars-using-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/axis-labels-inside-bars.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/both-axis-grid-align-between.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/both-axis-grid.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/brush-band.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/brush-pan-zoom-band.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/brush-pan-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/color-bars-class.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/color-per-value.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/color-threshold.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/color-using-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/company-race.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/custom-chart.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/custom-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-bars-color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-bars-dense-lanes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-bars-dense.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-bars-lanes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-bars.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-civilization-timeline-dense.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-civilization-timeline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-points-color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration-points.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/duration.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/dynamic-height.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/facet-stack-long-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-long-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-series-bar-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-series-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-series-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-series-series-long-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-stack-long-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-stack-series-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/group-stack-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/highlight-below-marks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/histogram-date-time-count.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/histogram-date-time-interval.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/histogram-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/histogram-random-distribution.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/histogram-vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/labels-inside-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/labels-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/language-race.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/legend-custom-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/legend-group-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/legend-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/legend-stack-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/line-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/motion-tween.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/oscilloscope-frequency.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/override-axis-ticks-with-custom-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/pan-zoom-band.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/pan-zoom-domain-extent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/pan-zoom-scale-extent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/pan-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/point-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-horizontal-color-per-value.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-horizontal-duration.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-horizontal-grid-between.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-vertical-arcpadding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-vertical-yrange.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/radial-weather.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/range-annotation-multiple.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/range-annotation-single.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/range-annotation-value.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/remove-rounding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/scale-override.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-diverging.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-horizontal-diverging-as-percent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-horizontal-diverging-label-gap.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-horizontal-diverging-split-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-horizontal-diverging.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-horizontal-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series-stack-separate-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/single-axis-x.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/single-axis-y.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/single-dimension.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/single-stack-with-indicator.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/sparkbar-fixed-position-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/sparkbar-negative-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph-with-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/sparkbar.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/stack-long-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/stack-series-diverging.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/stack-series-expand.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/stack-series-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/stack-series-padded.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/stack-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/time-scale-interval-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/time-scale-interval-with-inset.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/time-scale-interval.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/tooltip-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/vertical-default.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/vertical-fixed-width.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BarChart/waterfall.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-average-annotation-rule.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-calculated-value-domain-negative.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-calculated-value-domain-positive.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-candlestick-bars.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-click-handler.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-customize-individual-styles.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-grouped-and-stacked.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-grouped-stacked-or-both-transition.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-grouped.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-highlight-individual-bar-line.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-highlight-individual-bar.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-inside-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-limit-ticks-count.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-limit-ticks-second-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-multiple-diverging.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-multiple-overlapping.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-outside-labels-default.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-rounded-right-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-stacked-percent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-stacked.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-stagger-tween-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-time-scale-with-inset.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-time-scale-with-interval.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-time-scale-with-missing-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-tooltip-and-bar-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-tooltip-and-clipped-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-tween-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-with-grid-on-top-mix-blend.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/horizontal-with-grid-on-top.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-average-annotation-rule.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-calculated-value-domain-negative.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-calculated-value-domain-positive.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-click-handler.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-customize-individual-styles.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-fixed-width.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-grouped-and-stacked.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-grouped-stacked-or-both-transition.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-grouped.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-highlight-individual-bar-line.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-highlight-individual-bar.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-inside-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-limit-ticks-count.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-limit-ticks-second-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-multiple-diverging-rounded-specific.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-multiple-diverging.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-multiple-overlapping.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-outside-labels-default.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-rounded-top-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-stacked-percent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-stacked.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount-rounded-edge.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-time-scale-with-inset.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-time-scale-with-interval-months.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-time-scale-with-missing-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-tooltip-and-bar-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-tooltip-and-clipped-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-tween-on-mount-rounded-edge.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-tween-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-with-grid-on-top-mix-blend.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Bars/vertical-with-grid-on-top.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BoxPlot/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BoxPlot/horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BoxPlot/pre-computed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BoxPlot/styled.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BoxPlot/with-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BoxPlot/with-violin.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Brush/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Brush/html.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Brush/programmatic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Brush/region.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Brush/two-dimensional.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Brush/vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/constant-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/flame-chart.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/handle-arrows.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/handle-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/integrated-brush-(both-axis-area).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/integrated-brush-(x-axis).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/integrated-brush-(y-axis).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/max-window.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/min-max-extent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/minimap.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/programmatic-control.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/selection.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/separate-chart-(clip-data).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/separate-chart-(clip-data-y-axis).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/separate-chart-(filter-data).svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/simple-styling.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/snap-to-month.svelte	folding.json
+[]
+=== 31 docs/src/examples/components/BrushContext/striped-background.svelte	folding.json
+[{"startLine":18,"endLine":24}]
+=== 2 docs/src/examples/components/BrushContext/synced-brushes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/BrushContext/tooltip-interop.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/90-days.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/fixed-cell-size.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/html-with-padding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/last-month.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/multiple-years.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/responsive-cell-size-default.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Calendar/rounded-cells.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Cell/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Cell/circle.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Cell/color-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Cell/punchcard.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Cell/rounded-insets.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/compound-common-scale-with-extra-marks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/compound-dual-axis-with-single-chart-using-remapped-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/compound-dual-axis-with-stacked-charts.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-and-overridden-marks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-with-inverted-range-top-down.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/data-chart-multi.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/data-chart-single.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/data-mark-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/data-primitive-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/data-series-chart-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/data-series-separate-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-bars.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-brush-band.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-brush-overview.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-brush-summary.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-brush-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-composed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-grid.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-lines.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-non-faceted-marks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-spacing.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-two-dimensional.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-wrap.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-x.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/facet-y.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/mixed-marks-with-stack-long-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chart/mixed-marks-with-stack.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/coordinated-views.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/faceted-group.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/highlight-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/minimap.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/programmatic-control.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/synced-brushes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/synced-legend.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ChartGroup/synced-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chord/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chord/directed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chord/gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chord/hover.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Chord/ticks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Circle/color-via-ordinal-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Circle/color-via-threshold-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Circle/data-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Circle/styling-using-attributes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Circle/styling-using-classes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Circle/styling-using-css-variables.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/CircleLegend/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/CircleLegend/label-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/CircleLegend/scale-types.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ClipPath/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ClipPath/clip-snippet.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ClipPath/inverted.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ClipPath/use-id.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ColorRamp/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ColorRamp/pixelated.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ColorRamp/schemes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Contour/sampled-interactive.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Contour/sampled.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Contour/volcano-filled-interactive.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Contour/volcano-filled.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Contour/volcano-lines.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dagre/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dagre/software-user-flow.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dagre/tcp-state-diagram.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Density/bandwidth.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Density/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Density/stroke-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Density/thresholds.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Density/walmart.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/anchor.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/bank-failures.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/beeswarm.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/duration-bars-dense-lanes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/grouped-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/grouped-vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/image-beeswarm.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/penguins.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/tech-layoffs.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/text-beeswarm.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/timeline-bidirectional.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/timeline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Dodge/variable-radius.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Ellipse/color-via-ordinal-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Ellipse/color-via-threshold-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Ellipse/data-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Ellipse/styling-using-attributes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Ellipse/styling-using-classes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Ellipse/styling-using-css-variables.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/beeswarm.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/collision-detection.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/disjoint-graph.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/games-industry-layoffs.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/graph-drag.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/graph-playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/lattice.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/layoffs-by-industry.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/text.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ForceSimulation/tree.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Frame/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Frame/border.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Frame/full.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Frame/gradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoCircle/earthquake-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoCircle/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoClipPath/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoLegend/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoLegend/canvas-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoLegend/stacked-units.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoLegend/tick-format.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoLegend/ticks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoLegend/variants.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/animated-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/bubble-map.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/choropleth.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/eclipses-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/interpolating-projections.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/paint-brush-selection.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/sketchy-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/spike-map.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/submarine-cables-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/timezones.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/transform-canvas-scale-extent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/transform-canvas.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/transform-globe-constrain.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/transform-globe-inertia.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/transform-projection.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/translucent-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/us-country-map.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/us-state-with-counties.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/us-state-with-surrounding-states.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoPath/us-state.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoProjection/geojson-preview.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoProjection/satellite.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoProjection/shapefile-preview.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoProjection/topojson-preview.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoProjection/true-size-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoProjection/true-size.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoRaster/globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoRaster/planets.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoRaster/projections.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoRaster/textures.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoRaster/tiles-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoSpline/draggable-globe.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoSpline/world-map.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoTile/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoTile/clipped.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoTile/zoomable-seamless-layers.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoTile/zoomable-with-padding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/GeoTile/zoomable.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Graticule/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/band-scale-between.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/band-scale-default.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/dashed-lines.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/explicit-ticks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/inject-tick-value.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/integer-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/padding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/radial-linear.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/radial.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/tick-count-null.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/tick-count.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/x-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Grid/y-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Group/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Group/data-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Image/country-flags.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Image/pixel-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Image/planets.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Image/sports-logos.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Image/us-presidents.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Labels/voronoi-geo.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Labels/voronoi.svelte	folding.json
+[]
+=== 121 docs/src/examples/components/Layer/all-3-layers.svelte	folding.json
+[{"startLine":27,"endLine":29},{"startLine":32,"endLine":44},{"startLine":36,"endLine":37},{"startLine":42,"endLine":43}]
+=== 2 docs/src/examples/components/Legend/chart-integration.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/chart-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/children-override.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/click-handler.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/diverging-sqrt.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/diverging.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/ordinal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/quantile.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/quantize.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/responsive-swatches.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/sequential-log.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/sequential-quantile.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/sequential-sqrt.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/sequential.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/sqrt.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/square-swatch.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/styling.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/threshold.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Legend/vertical-orientation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Line/color-via-ordinal-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Line/color-via-threshold-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Line/data-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Line/styling-using-attributes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Line/styling-using-classes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Line/styling-using-css-variables.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/axis-labels-inside.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/brush-pan-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/bump-state-population-ranks.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/curve.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/custom-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/custom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/default-series-label.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/draw.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/dynamic-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/gradient-encoding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/gradient-threshold.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/labels-with-points.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/labels-within-points.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/large-radial-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/large-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/legend.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/line-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/long-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/motion-tween.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/null-dashed-gaps.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/null-gaps.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/oscilloscope-time.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/override-color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/pan-zoom-custom-constrain.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/pan-zoom-domain-extent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/pan-zoom-with-overview.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/pan-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/perf-dimension-arrays-processed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/perf-dimension-arrays.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/perf-series-arrays.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/perf-streaming.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/perf-wide-data-processed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/perf-wide-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/persist-brush-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/persist-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/point-annotations.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/points.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/radar-rounded.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/radar-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/radar.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/range-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-custom-highlight-point.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-individual-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-labels-hover.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-point-annotations.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-point-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-programmatic-control.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-separate-data-diff-length.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-separate-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series-with-nulls.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/single-axis-x.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/single-axis-y.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/smart-labels-with-points.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/sparkline-fixed-position-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/sparkline-within-a-paragraph-with-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/sparkline-within-a-paragraph.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/sparkline-zero-axis.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/sparkline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/svelte-milestones.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/threshold.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/tooltip-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LineChart/vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LinearGradient/direction-with-custom-colors.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LinearGradient/explicit-offsets.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LinearGradient/tailwind-colors.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/LinearGradient/units.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Link/bended-arrows.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Link/curves.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Link/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Link/types.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Marker/line.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Marker/orientation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Marker/spline-w-thicker-stroke.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Marker/spline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Marker/styling.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Month/90-days.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Month/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Month/custom-cell-size.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Month/multiple-years.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Month/without-day-numbers.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Month/without-month-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/MotionPath/repeat-indefinitely.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/MotionPath/rotate-object-with-path.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/MotionPath/sync-with-draw.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pack/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Partition/filterable.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Partition/flame-graph.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Partition/horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Partition/sunburst.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Partition/vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Path/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/circles-custom-pattern-svg-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/circles.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/lineargradient-as-pattern.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/lines-custom-pattern-svg-only.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/lines.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/rects.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/with-fill-color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pattern/with-lineargradient.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/default-slot-render-each-arc.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/disable-sorting.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/inner-radius-negative.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/inner-radius-positive.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/labels-centroid-multiple.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/labels-centroid.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/labels-outer-radial.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/labels-outer-with-padding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/labels-outer.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/multiple-data-prop.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/offset.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/outer-radius.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/pad-angle-with-inner-radius.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/pad-angle.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/partial-range-chart-xrange.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/partial-range-range-prop.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/placement-center.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/placement-left.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/placement-right.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/tooltip-with-arcs-slot.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Pie/tweened.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/arc-props.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/arc.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/colors-data-prop.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/colors-interpolator.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/colors-scheme.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/colors-variables.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/donut-with-text.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/donut.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/labels-callout.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/legend-custom-label.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/legend-placement.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/legend-programmatic-control.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/legend-responsive.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/legend-with-padding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/legend.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/motion-spring.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/motion-tween.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/offset-slice.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/placement-custom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/placement-left.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/placement-right.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/radius-fixed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/radius-offset.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/radius-percent.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/segments.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/series-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/series-props.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/PieChart/tooltip-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Point/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Points/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Points/color-via-class.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Points/color-via-fill.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Points/color-via-ordinal-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Points/color-via-threshold-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Points/with-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Points/with-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/10-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/12-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/14-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/16-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/18-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/20-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/6-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/8-point-star.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/arrow.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/color-via-ordinal-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/color-via-threshold-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/cross.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/data-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/diamond.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/hexagon.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/octagon.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/parallelogram.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/pentagon.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/rectangle.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/rhombus.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/square.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/trapezoid.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Polygon/triangle.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/RadialGradient/focal-location-and-radius-with-custom-colors.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/RadialGradient/spreadmethod.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/RadialGradient/tailwind-colors.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/RadialGradient/units.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Raster/mandelbrot.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Raster/math-functions.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Raster/sampled.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Raster/volcano.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Raster/with-contour-overlay.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rect/color-via-ordinal-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rect/color-via-threshold-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rect/data-mode-edge.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rect/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rect/styling-using-attributes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rect/styling-using-classes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rect/styling-using-css-variables.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/annotation-x.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/annotation-y.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/baseline-top-right.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/baseline-x-negative.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/baseline-x-y.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/baseline-y-negative.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/candlestick-open-close-line-color.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/candlestick-with-brushing.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/candlestick.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/data-x-band.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/data-x-date.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/data-x-range.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/data-y-range.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Rule/lollipop.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Sankey/complex.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Sankey/hierarchy.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Sankey/node-select.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Sankey/simple.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Sankey/tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/custom-tooltip.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/custom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/date-series-color-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/domain-baseline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/domain-nice.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/domain-padding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/line-annotation.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/point-annotations.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/punchcard.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/radius-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/range-annotation-both.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/range-annotation-horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/range-annotation-vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/single-axis-x.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/single-axis-y.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/single-dimension.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/ScatterChart/tooltip-click.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/basic-start-and-end-snippets.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/draw.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/end-slot-with-draw-with-value.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/end-snippet-with-draw.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/gradient-encoding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/gradient-threshold.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/label-using-start-end-snippets.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/markers-arrows.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/math-formula.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/multiple-series-using-overrides.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/multiple-series-with-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/multiple-series.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/parallel-coordinates-brush.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/parallel-coordinates-faceted.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/parallel-coordinates-mixed.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/parallel-coordinates.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/radial-line-with-areas.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/radial-multi-year-lines.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/radial-radar.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/stroke-grouping-with-legend.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/stroke-grouping.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/tween-on-mount.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/tweened.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/vertical.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/with-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Spline/with-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/color-via-ordinal-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/color-via-threshold-scale.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/data-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/segments.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/truncate-axis-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/word-wrap-axis-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Text/word-wrap-with-explicit-newline.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Threshold/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Threshold/with-labels.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Threshold/with-tooltip-and-highlight.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/anchor-location.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/area.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/color-swatch-using-theme.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/color-swatch.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/custom-content.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/data-snapping.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/disable-motion.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/duration.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/externally-access-tooltip-data.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/invert-variant.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/multiple-overlapping-bars.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/multiple-overlapping-durations.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis-scaleband.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/portal-overflow.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/programmatic-control.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/scatter-plot.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/simple-bars.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/single-date-time.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tooltip/stacked-area.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Trail/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Trail/curves.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Trail/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Trail/tdf-stage.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/TransformContext/pan-zoom-axes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/TransformContext/pan-zoom-html-image.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/TransformContext/pan-zoom-svg-image.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/TransformContext/planet-distances.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/TransformContext/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/TransformContext/scroll-activation-key.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tree/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tree/html-nodes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Tree/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Treemap/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Treemap/complex.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Treemap/nested-filter.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Treemap/nested-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Treemap/playground.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Treemap/stacked-zoom.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Vector/anchor.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Vector/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Vector/data-mode.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Vector/election-wind-map.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Vector/shapes.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Vector/wind-map.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Violin/bandwidth.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Violin/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Violin/horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Violin/with-box-median.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Voronoi/radius.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/auto-multiple.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/band-padding.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/basic.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/circular-cells.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/custom-symbol.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/horizontal.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/months.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/olympians-by-birth-year.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/olympians-by-sex.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/olympians-weight-by-sex.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/penguins.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/stacked.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/survey.svelte	folding.json
+[]
+=== 2 docs/src/examples/components/Waffle/unit-multiple.svelte	folding.json
+[]
+=== 2 docs/src/examples/utils/pivot/pivot-longer.svelte	folding.json
+[]
+=== 2 docs/src/examples/utils/pivot/pivot-wider.svelte	folding.json
+[]
+=== 2 docs/src/examples/utils/stats/compute-box-stats.svelte	folding.json
+[]
+=== 2 docs/src/examples/utils/stats/kde.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/DocsMenu.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/Example.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/Logo.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/OpenWithButton.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/PromiseExample.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/SourceExample.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/Stats.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/AnnotationRangePointLineControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/ArcControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/ArcPlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/AreaPlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/AxisControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/BarsControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/ColorRampControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/DagreControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/DagrePlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/ForceGraphPlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/ForceSimluationControls2.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/ForceSimulationControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/ForceTextControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoCircleEarthquakeControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoCirclePlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoContextPlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoPathGlobeControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoPathGlobeControls2.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoPathProjectionControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoPathStatesControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoPathSubmarineControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoPathTimezonesControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoPointControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GeoTileControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/GraticuleControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/HistogramControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/LineChartControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/LinkControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/MarkerControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/MarkerControls2.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/MotionPathControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/PackControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/PartitionControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/PieChartControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/PolygonControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/PolygonPlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/SankeyControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/SplineControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/SplineControls2.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/SunburstControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/TextPlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/TextTruncateControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/TooltipContextControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/TooltipContextControls2.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/TrailControls.svelte	folding.json
+[]
+=== 417 docs/src/lib/components/controls/TransformContextControls.svelte	folding.json
+[{"startLine":174,"endLine":238},{"startLine":175,"endLine":237},{"startLine":189,"endLine":190},{"startLine":193,"endLine":194},{"startLine":197,"endLine":199},{"startLine":201,"endLine":204},{"startLine":206,"endLine":208},{"startLine":210,"endLine":213},{"startLine":215,"endLine":218},{"startLine":220,"endLine":223},{"startLine":225,"endLine":227},{"startLine":229,"endLine":232},{"startLine":234,"endLine":236}]
+=== 2 docs/src/lib/components/controls/TransformContextPlaygroundControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/TreeControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/TreemapControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/VoronoiControls.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/fields/CurveMenuField.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/fields/OscilloscopeField.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/fields/PathDataMenuField.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/fields/RadialField.svelte	folding.json
+[]
+=== 2 docs/src/lib/components/controls/fields/ShowField.svelte	folding.json
+[]
+=== 2 docs/src/routes/+layout.svelte	folding.json
+[]
+=== 129 docs/src/routes/+page.svelte	folding.json
+[{"startLine":313,"endLine":351},{"startLine":354,"endLine":360},{"startLine":355,"endLine":356},{"startLine":358,"endLine":359}]
+=== 2 docs/src/routes/api/charts/area/AreaChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/api/charts/bar/BarChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/api/charts/geo/GeoChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/api/charts/line/LineChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/api/charts/sankey/SankeyChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/api/charts/scatter/ScatterChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/api/charts/tree/TreeChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/api/charts/treemap/TreemapChart.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/components/[name]/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/components/[name]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/components/[name]/[example]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/components/[name]/examples/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/examples/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/getting-started/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/guides/[...name]/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/guides/[...name]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/playground/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/playground/CodeEditor.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/playground/FileTree/FileTree.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/playground/FileTree/TreeView/TreeView.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/playground/FileTree/TreeView/TreeViewNode.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/playground/template/src/routes/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/playground/template/src/routes/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/releases/+page.svelte	folding.json
+[]
+=== 271 docs/src/routes/docs/releases/ReleaseContent.svelte	folding.json
+[{"startLine":11,"endLine":12},{"startLine":15,"endLine":16},{"startLine":19,"endLine":20},{"startLine":23,"endLine":24},{"startLine":27,"endLine":28},{"startLine":31,"endLine":32},{"startLine":35,"endLine":36},{"startLine":39,"endLine":40},{"startLine":43,"endLine":44}]
+=== 2 docs/src/routes/docs/releases/[tag]/+page.svelte	folding.json
+[]
+=== 31 docs/src/routes/docs/screenshot/[component]/+layout@.svelte	folding.json
+[{"startLine":17,"endLine":19}]
+=== 2 docs/src/routes/docs/screenshot/[component]/[example]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/showcase/Showcase.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/utils/[name]/+layout.svelte	folding.json
+[]
+=== 2 docs/src/routes/docs/utils/[name]/+page.svelte	folding.json
+[]
+=== 2 docs/src/routes/og/Thumbnail.svelte	folding.json
+[]
+=== 2 examples/daisyui-5/src/routes/+layout.svelte	folding.json
+[]
+=== 2 examples/daisyui-5/src/routes/+page.svelte	folding.json
+[]
+=== 2 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-container.svelte	folding.json
+[]
+=== 2 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-style.svelte	folding.json
+[]
+=== 2 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-tooltip.svelte	folding.json
+[]
+=== 2 examples/shadcn-svelte-1/src/lib/components/ui/switch/switch.svelte	folding.json
+[]
+=== 2 examples/shadcn-svelte-1/src/routes/+layout.svelte	folding.json
+[]
+=== 2 examples/shadcn-svelte-1/src/routes/container/+page.svelte	folding.json
+[]
+=== 2 examples/skeleton-3/src/routes/+layout.svelte	folding.json
+[]
+=== 2 examples/skeleton-4/src/routes/+layout.svelte	folding.json
+[]
+=== 2 examples/standalone/src/routes/+layout.svelte	folding.json
+[]
+=== 61 examples/standalone/src/routes/+page.svelte	folding.json
+[{"startLine":64,"endLine":68},{"startLine":71,"endLine":72}]
+=== 2 examples/svelte-ux-2/src/routes/+layout.svelte	folding.json
+[]
+=== 2 examples/unocss-1/src/routes/+layout.svelte	folding.json
+[]
+=== 2 examples/unocss-1/src/routes/+page.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/bench/ComposableLineChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/bench/GeoBench.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/bench/PrimitiveBench.svelte	folding.json
+[]
+=== 97 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.base.svelte	folding.json
+[{"startLine":176,"endLine":184},{"startLine":177,"endLine":178},{"startLine":181,"endLine":183}]
+=== 2 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svg.svelte	folding.json
+[]
+=== 129 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.base.svelte	folding.json
+[{"startLine":175,"endLine":189},{"startLine":176,"endLine":177},{"startLine":180,"endLine":182},{"startLine":185,"endLine":188}]
+=== 2 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svg.svelte	folding.json
+[]
+=== 65 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.base.svelte	folding.json
+[{"startLine":130,"endLine":134},{"startLine":131,"endLine":133}]
+=== 2 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Arc/Arc.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Arc/Arc.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Arc/Arc.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Arc/Arc.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Area/Area.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Area/Area.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Area/Area.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Area/Area.svg.svelte	folding.json
+[]
+=== 161 packages/layerchart/src/lib/components/Axis/Axis.base.svelte	folding.json
+[{"startLine":174,"endLine":204},{"startLine":175,"endLine":180},{"startLine":183,"endLine":188},{"startLine":191,"endLine":196},{"startLine":199,"endLine":203}]
+=== 2 packages/layerchart/src/lib/components/Axis/Axis.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Axis/Axis.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Axis/Axis.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Axis/Axis.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bar/Bar.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bar/Bar.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bar/Bar.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bar/Bar.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bar/Bar.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bars/Bars.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bars/Bars.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bars/Bars.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bars/Bars.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bars/Bars.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Blur/Blur.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Blur/Blur.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Blur/Blur.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Blur/Blur.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Bounds.svelte	folding.json
+[]
+=== 129 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.base.svelte	folding.json
+[{"startLine":291,"endLine":308},{"startLine":292,"endLine":293},{"startLine":296,"endLine":302},{"startLine":305,"endLine":307}]
+=== 2 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svg.svelte	folding.json
+[]
+=== 291 packages/layerchart/src/lib/components/Brush/Brush.base.svelte	folding.json
+[{"startLine":191,"endLine":223},{"startLine":192,"endLine":196,"kind":"comment"},{"startLine":199,"endLine":200},{"startLine":203,"endLine":204},{"startLine":207,"endLine":208},{"startLine":211,"endLine":215,"kind":"comment"},{"startLine":217,"endLine":218},{"startLine":221,"endLine":222}]
+=== 2 packages/layerchart/src/lib/components/Brush/Brush.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Brush/Brush.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Brush/Brush.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Brush/Brush.svg.svelte	folding.json
+[]
+=== 257 packages/layerchart/src/lib/components/BrushContext.svelte	folding.json
+[{"startLine":358,"endLine":394},{"startLine":359,"endLine":361},{"startLine":364,"endLine":365},{"startLine":368,"endLine":369},{"startLine":372,"endLine":377},{"startLine":380,"endLine":393},{"startLine":386,"endLine":387},{"startLine":391,"endLine":392}]
+=== 97 packages/layerchart/src/lib/components/Calendar/Calendar.base.svelte	folding.json
+[{"startLine":113,"endLine":124},{"startLine":114,"endLine":119},{"startLine":122,"endLine":123}]
+=== 2 packages/layerchart/src/lib/components/Calendar/Calendar.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Calendar/Calendar.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Calendar/Calendar.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Calendar/Calendar.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Cell/Cell.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Cell/Cell.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Cell/Cell.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Cell/Cell.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Cell/Cell.svg.svelte	folding.json
+[]
+=== 114 packages/layerchart/src/lib/components/Chart/Chart.base.svelte	folding.json
+[{"startLine":593,"endLine":594},{"startLine":597,"endLine":606,"kind":"comment"},{"startLine":607,"endLine":609}]
+=== 2 packages/layerchart/src/lib/components/Chart/Chart.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Chart/Chart.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Chart/Chart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Chart/Chart.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Chart/ChartCore.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ChartGroup.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Circle/Circle.canvas.svelte	folding.json
+[]
+=== 152 packages/layerchart/src/lib/components/Circle/Circle.html.svelte	folding.json
+[{"startLine":84,"endLine":100},{"startLine":85,"endLine":87},{"startLine":91,"endLine":93},{"startLine":95,"endLine":96},{"startLine":98,"endLine":99}]
+=== 2 packages/layerchart/src/lib/components/Circle/Circle.svelte	folding.json
+[]
+=== 121 packages/layerchart/src/lib/components/Circle/Circle.svg.svelte	folding.json
+[{"startLine":66,"endLine":78},{"startLine":67,"endLine":69},{"startLine":73,"endLine":74},{"startLine":76,"endLine":77}]
+=== 2 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svg.svelte	folding.json
+[]
+=== 577 packages/layerchart/src/lib/components/CircleLegend.svelte	folding.json
+[{"startLine":311,"endLine":386},{"startLine":312,"endLine":360},{"startLine":316,"endLine":317},{"startLine":320,"endLine":322},{"startLine":324,"endLine":327},{"startLine":329,"endLine":331},{"startLine":333,"endLine":336},{"startLine":338,"endLine":341},{"startLine":343,"endLine":346},{"startLine":348,"endLine":350},{"startLine":352,"endLine":355},{"startLine":357,"endLine":359},{"startLine":363,"endLine":365},{"startLine":368,"endLine":369},{"startLine":372,"endLine":373},{"startLine":376,"endLine":377},{"startLine":380,"endLine":381},{"startLine":384,"endLine":385}]
+=== 2 packages/layerchart/src/lib/components/ClipPath/ClipPath.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ClipPath/ClipPath.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ClipPath/ClipPath.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ClipPath/ClipPath.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/ColorRamp.svelte	folding.json
+[]
+=== 61 packages/layerchart/src/lib/components/ComputedStyles.svelte	folding.json
+[{"startLine":29,"endLine":32},{"startLine":30,"endLine":31}]
+=== 65 packages/layerchart/src/lib/components/Contour/Contour.base.svelte	folding.json
+[{"startLine":242,"endLine":245},{"startLine":243,"endLine":244}]
+=== 2 packages/layerchart/src/lib/components/Contour/Contour.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Contour/Contour.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Contour/Contour.svg.svelte	folding.json
+[]
+=== 65 packages/layerchart/src/lib/components/Density/Density.base.svelte	folding.json
+[{"startLine":125,"endLine":128},{"startLine":126,"endLine":127}]
+=== 2 packages/layerchart/src/lib/components/Density/Density.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Density/Density.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Density/Density.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Dodge/Dodge.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Ellipse/Ellipse.canvas.svelte	folding.json
+[]
+=== 151 packages/layerchart/src/lib/components/Ellipse/Ellipse.html.svelte	folding.json
+[{"startLine":72,"endLine":86},{"startLine":73,"endLine":75},{"startLine":78,"endLine":79},{"startLine":81,"endLine":82},{"startLine":84,"endLine":85}]
+=== 2 packages/layerchart/src/lib/components/Ellipse/Ellipse.svelte	folding.json
+[]
+=== 121 packages/layerchart/src/lib/components/Ellipse/Ellipse.svg.svelte	folding.json
+[{"startLine":75,"endLine":87},{"startLine":76,"endLine":78},{"startLine":82,"endLine":83},{"startLine":85,"endLine":86}]
+=== 2 packages/layerchart/src/lib/components/Facet.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/FacetAxis.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/FacetPanel.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Frame/Frame.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Frame/Frame.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Frame/Frame.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Frame/Frame.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Frame/Frame.svg.svelte	folding.json
+[]
+=== 97 packages/layerchart/src/lib/components/Grid/Grid.base.svelte	folding.json
+[{"startLine":197,"endLine":222},{"startLine":207,"endLine":212},{"startLine":215,"endLine":221}]
+=== 2 packages/layerchart/src/lib/components/Grid/Grid.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Grid/Grid.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Grid/Grid.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Grid/Grid.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Group/Group.canvas.svelte	folding.json
+[]
+=== 61 packages/layerchart/src/lib/components/Group/Group.html.svelte	folding.json
+[{"startLine":94,"endLine":97},{"startLine":95,"endLine":96}]
+=== 2 packages/layerchart/src/lib/components/Group/Group.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Group/Group.svg.svelte	folding.json
+[]
+=== 161 packages/layerchart/src/lib/components/Highlight/Highlight.base.svelte	folding.json
+[{"startLine":171,"endLine":196},{"startLine":172,"endLine":173},{"startLine":176,"endLine":177},{"startLine":180,"endLine":188},{"startLine":191,"endLine":195}]
+=== 2 packages/layerchart/src/lib/components/Highlight/Highlight.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Highlight/Highlight.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Highlight/Highlight.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Highlight/Highlight.svg.svelte	folding.json
+[]
+=== 65 packages/layerchart/src/lib/components/Hull/Hull.base.svelte	folding.json
+[{"startLine":115,"endLine":118},{"startLine":116,"endLine":117}]
+=== 2 packages/layerchart/src/lib/components/Hull/Hull.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Hull/Hull.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Hull/Hull.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Image/Image.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Image/Image.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Image/Image.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Image/Image.svg.svelte	folding.json
+[]
+=== 129 packages/layerchart/src/lib/components/Labels/Labels.base.svelte	folding.json
+[{"startLine":132,"endLine":152},{"startLine":133,"endLine":144},{"startLine":141,"endLine":143},{"startLine":147,"endLine":151}]
+=== 2 packages/layerchart/src/lib/components/Labels/Labels.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Labels/Labels.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Labels/Labels.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Labels/Labels.svg.svelte	folding.json
+[]
+=== 705 packages/layerchart/src/lib/components/Legend.svelte	folding.json
+[{"startLine":535,"endLine":641},{"startLine":536,"endLine":584},{"startLine":540,"endLine":541},{"startLine":544,"endLine":546},{"startLine":548,"endLine":551},{"startLine":553,"endLine":555},{"startLine":557,"endLine":560},{"startLine":562,"endLine":565},{"startLine":567,"endLine":570},{"startLine":572,"endLine":574},{"startLine":576,"endLine":579},{"startLine":581,"endLine":583},{"startLine":587,"endLine":589},{"startLine":592,"endLine":593},{"startLine":596,"endLine":598},{"startLine":601,"endLine":602},{"startLine":605,"endLine":606},{"startLine":609,"endLine":615},{"startLine":613,"endLine":614},{"startLine":618,"endLine":624},{"startLine":627,"endLine":631},{"startLine":634,"endLine":640}]
+=== 2 packages/layerchart/src/lib/components/Line/Line.canvas.svelte	folding.json
+[]
+=== 91 packages/layerchart/src/lib/components/Line/Line.html.svelte	folding.json
+[{"startLine":74,"endLine":82},{"startLine":75,"endLine":76},{"startLine":80,"endLine":81}]
+=== 2 packages/layerchart/src/lib/components/Line/Line.svelte	folding.json
+[]
+=== 97 packages/layerchart/src/lib/components/Line/Line.svg.svelte	folding.json
+[{"startLine":107,"endLine":115},{"startLine":108,"endLine":109},{"startLine":113,"endLine":114}]
+=== 2 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Link/Link.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Link/Link.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Link/Link.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Link/Link.svg.svelte	folding.json
+[]
+=== 193 packages/layerchart/src/lib/components/Marker.svelte	folding.json
+[{"startLine":134,"endLine":163},{"startLine":135,"endLine":162},{"startLine":141,"endLine":145},{"startLine":148,"endLine":149},{"startLine":155,"endLine":156},{"startLine":160,"endLine":161}]
+=== 2 packages/layerchart/src/lib/components/MarkerWrapper.svelte	folding.json
+[]
+=== 129 packages/layerchart/src/lib/components/Month/Month.base.svelte	folding.json
+[{"startLine":168,"endLine":188},{"startLine":169,"endLine":175},{"startLine":178,"endLine":183},{"startLine":186,"endLine":187}]
+=== 2 packages/layerchart/src/lib/components/Month/Month.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Month/Month.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Month/Month.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Month/Month.svg.svelte	folding.json
+[]
+=== 61 packages/layerchart/src/lib/components/MonthPath.svelte	folding.json
+[{"startLine":81,"endLine":88},{"startLine":82,"endLine":87}]
+=== 2 packages/layerchart/src/lib/components/MotionPath.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Path/Path.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Path/Path.svelte	folding.json
+[]
+=== 129 packages/layerchart/src/lib/components/Path/Path.svg.svelte	folding.json
+[{"startLine":174,"endLine":185},{"startLine":175,"endLine":177},{"startLine":180,"endLine":181},{"startLine":183,"endLine":184}]
+=== 2 packages/layerchart/src/lib/components/Pattern/Pattern.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Pattern/Pattern.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Pattern/Pattern.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Pattern/Pattern.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Pie/Pie.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Pie/Pie.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Pie/Pie.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Pie/Pie.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Point.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Points/Points.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Points/Points.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Points/Points.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Points/Points.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Points/Points.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Polygon/Polygon.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Polygon/Polygon.svelte	folding.json
+[]
+=== 121 packages/layerchart/src/lib/components/Polygon/Polygon.svg.svelte	folding.json
+[{"startLine":61,"endLine":73},{"startLine":62,"endLine":64},{"startLine":68,"endLine":69},{"startLine":71,"endLine":72}]
+=== 2 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Raster/Raster.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Raster/Raster.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Raster/Raster.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Raster/Raster.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Raster/Raster.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Rect/Rect.canvas.svelte	folding.json
+[]
+=== 152 packages/layerchart/src/lib/components/Rect/Rect.html.svelte	folding.json
+[{"startLine":85,"endLine":100},{"startLine":86,"endLine":88},{"startLine":92,"endLine":93},{"startLine":95,"endLine":96},{"startLine":98,"endLine":99}]
+=== 2 packages/layerchart/src/lib/components/Rect/Rect.svelte	folding.json
+[]
+=== 129 packages/layerchart/src/lib/components/Rect/Rect.svg.svelte	folding.json
+[{"startLine":136,"endLine":148},{"startLine":137,"endLine":139},{"startLine":143,"endLine":144},{"startLine":146,"endLine":147}]
+=== 2 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svg.svelte	folding.json
+[]
+=== 95 packages/layerchart/src/lib/components/Rule/Rule.base.svelte	folding.json
+[{"startLine":85,"endLine":105},{"startLine":95,"endLine":100},{"startLine":103,"endLine":104}]
+=== 2 packages/layerchart/src/lib/components/Rule/Rule.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Rule/Rule.html.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Rule/Rule.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Rule/Rule.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Spline/Spline.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Spline/Spline.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Spline/Spline.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Spline/Spline.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Text/Text.canvas.svelte	folding.json
+[]
+=== 205 packages/layerchart/src/lib/components/Text/Text.html.svelte	folding.json
+[{"startLine":89,"endLine":108},{"startLine":90,"endLine":92},{"startLine":96,"endLine":101},{"startLine":97,"endLine":100,"kind":"comment"},{"startLine":103,"endLine":104},{"startLine":106,"endLine":107}]
+=== 2 packages/layerchart/src/lib/components/Text/Text.svelte	folding.json
+[]
+=== 161 packages/layerchart/src/lib/components/Text/Text.svg.svelte	folding.json
+[{"startLine":162,"endLine":180},{"startLine":163,"endLine":165},{"startLine":168,"endLine":170},{"startLine":174,"endLine":176},{"startLine":178,"endLine":179}]
+=== 2 packages/layerchart/src/lib/components/Threshold/Threshold.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Threshold/Threshold.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Threshold/Threshold.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Threshold/Threshold.svg.svelte	folding.json
+[]
+=== 97 packages/layerchart/src/lib/components/Trail/Trail.base.svelte	folding.json
+[{"startLine":154,"endLine":161},{"startLine":155,"endLine":156},{"startLine":159,"endLine":160}]
+=== 2 packages/layerchart/src/lib/components/Trail/Trail.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Trail/Trail.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Trail/Trail.svg.svelte	folding.json
+[]
+=== 65 packages/layerchart/src/lib/components/TransformContext.svelte	folding.json
+[{"startLine":239,"endLine":242},{"startLine":240,"endLine":241}]
+=== 193 packages/layerchart/src/lib/components/Vector/Vector.base.svelte	folding.json
+[{"startLine":241,"endLine":259},{"startLine":242,"endLine":244},{"startLine":247,"endLine":248},{"startLine":250,"endLine":251},{"startLine":254,"endLine":255},{"startLine":257,"endLine":258}]
+=== 2 packages/layerchart/src/lib/components/Vector/Vector.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Vector/Vector.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Vector/Vector.svg.svelte	folding.json
+[]
+=== 97 packages/layerchart/src/lib/components/Violin/Violin.base.svelte	folding.json
+[{"startLine":237,"endLine":249},{"startLine":238,"endLine":239},{"startLine":242,"endLine":248}]
+=== 2 packages/layerchart/src/lib/components/Violin/Violin.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Violin/Violin.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Violin/Violin.svg.svelte	folding.json
+[]
+=== 65 packages/layerchart/src/lib/components/Voronoi/Voronoi.base.svelte	folding.json
+[{"startLine":206,"endLine":210},{"startLine":207,"endLine":209}]
+=== 2 packages/layerchart/src/lib/components/Voronoi/Voronoi.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Voronoi/Voronoi.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/Voronoi/Voronoi.svg.svelte	folding.json
+[]
+=== 65 packages/layerchart/src/lib/components/Waffle/Waffle.svelte	folding.json
+[{"startLine":141,"endLine":145},{"startLine":142,"endLine":144}]
+=== 2 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/BarChart/BarChart.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/BarChart/BarChart.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/BarChartFixedWidthTest.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ChartAnnotations.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/DefaultTooltip.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/LineChart/LineChart.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/LineChart/LineChart.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/PieChart/PieChart.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/PieChart/PieChart.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/__fixtures__/ArcChartTooltip.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/charts/__fixtures__/LineChartCustomMarks.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/force/ForceSimulation.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svg.svelte	folding.json
+[]
+=== 545 packages/layerchart/src/lib/components/geo/GeoLegend/GeoLegend.svelte	folding.json
+[{"startLine":359,"endLine":430},{"startLine":360,"endLine":408},{"startLine":364,"endLine":365},{"startLine":368,"endLine":370},{"startLine":372,"endLine":375},{"startLine":377,"endLine":379},{"startLine":381,"endLine":384},{"startLine":386,"endLine":389},{"startLine":391,"endLine":394},{"startLine":396,"endLine":398},{"startLine":400,"endLine":403},{"startLine":405,"endLine":407},{"startLine":411,"endLine":412},{"startLine":415,"endLine":417},{"startLine":420,"endLine":421},{"startLine":424,"endLine":425},{"startLine":428,"endLine":429}]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoProjection/GeoProjection.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoRaster/GeoRaster.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/GeoVisible/GeoVisible.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/Graticule/Graticule.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/Graticule/Graticule.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svg.svelte	folding.json
+[]
+=== 97 packages/layerchart/src/lib/components/geo/TileImage/TileImage.base.svelte	folding.json
+[{"startLine":112,"endLine":122},{"startLine":113,"endLine":115},{"startLine":118,"endLine":121}]
+=== 2 packages/layerchart/src/lib/components/geo/TileImage/TileImage.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/graph/Chord.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/graph/Dagre.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.base.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.canvas.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svg.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/graph/Sankey.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/hierarchy/Pack.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/hierarchy/Partition.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/hierarchy/Tree.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/hierarchy/Treemap.svelte	folding.json
+[]
+=== 161 packages/layerchart/src/lib/components/layers/Canvas.svelte	folding.json
+[{"startLine":490,"endLine":511},{"startLine":491,"endLine":497},{"startLine":495,"endLine":496},{"startLine":500,"endLine":510},{"startLine":507,"endLine":509}]
+=== 129 packages/layerchart/src/lib/components/layers/Html.svelte	folding.json
+[{"startLine":124,"endLine":136},{"startLine":125,"endLine":135},{"startLine":129,"endLine":130},{"startLine":133,"endLine":134}]
+=== 61 packages/layerchart/src/lib/components/layers/Layer.svelte	folding.json
+[{"startLine":79,"endLine":82},{"startLine":80,"endLine":81}]
+=== 129 packages/layerchart/src/lib/components/layers/Svg.svelte	folding.json
+[{"startLine":164,"endLine":177},{"startLine":165,"endLine":176},{"startLine":170,"endLine":171},{"startLine":174,"endLine":175}]
+=== 97 packages/layerchart/src/lib/components/layers/WebGL.svelte	folding.json
+[{"startLine":144,"endLine":152},{"startLine":145,"endLine":151},{"startLine":149,"endLine":150}]
+=== 2 packages/layerchart/src/lib/components/tests/BarsStackTestHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/BrushContextAccessHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/BrushMarkHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/BrushTestHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/ChartCoreTestHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/ChartGroupTestHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/ChartWithMarkSeries.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/MixedMarksHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/TestHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/TooltipTestHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/components/tests/TransformTestHarness.svelte	folding.json
+[]
+=== 321 packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	folding.json
+[{"startLine":559,"endLine":618},{"startLine":560,"endLine":571},{"startLine":565,"endLine":566},{"startLine":569,"endLine":570},{"startLine":574,"endLine":617},{"startLine":575,"endLine":586},{"startLine":589,"endLine":599},{"startLine":597,"endLine":598},{"startLine":602,"endLine":616},{"startLine":610,"endLine":615}]
+=== 321 packages/layerchart/src/lib/components/tooltip/TooltipContext.svelte	folding.json
+[{"startLine":942,"endLine":980},{"startLine":943,"endLine":944},{"startLine":947,"endLine":954},{"startLine":951,"endLine":953},{"startLine":957,"endLine":961},{"startLine":958,"endLine":960},{"startLine":964,"endLine":970},{"startLine":967,"endLine":969},{"startLine":973,"endLine":979},{"startLine":976,"endLine":978}]
+=== 97 packages/layerchart/src/lib/components/tooltip/TooltipHeader.svelte	folding.json
+[{"startLine":110,"endLine":130},{"startLine":111,"endLine":120},{"startLine":123,"endLine":129}]
+=== 289 packages/layerchart/src/lib/components/tooltip/TooltipItem.svelte	folding.json
+[{"startLine":170,"endLine":212},{"startLine":171,"endLine":172},{"startLine":176,"endLine":178},{"startLine":182,"endLine":183},{"startLine":186,"endLine":191},{"startLine":194,"endLine":198},{"startLine":201,"endLine":211},{"startLine":205,"endLine":206},{"startLine":209,"endLine":210}]
+=== 61 packages/layerchart/src/lib/components/tooltip/TooltipList.svelte	folding.json
+[{"startLine":37,"endLine":43},{"startLine":38,"endLine":42}]
+=== 61 packages/layerchart/src/lib/components/tooltip/TooltipSeparator.svelte	folding.json
+[{"startLine":36,"endLine":48},{"startLine":37,"endLine":47}]
+=== 2 packages/layerchart/src/lib/server/ContextCapture.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/server/ServerChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/server/TestBarChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/server/TestLineChart.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleChild.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleHarness.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleParent.svelte	folding.json
+[]
+=== 2 packages/layerchart/src/routes/+page.svelte	folding.json
+[]

@@ -1,0 +1,669 @@
+# rsvelte pack 1
+=== 2 src/lib/components/address/address-form-modal.svelte	folding.json
+[]
+=== 2 src/lib/components/address/address-form-renderer.svelte	folding.json
+[]
+=== 2 src/lib/components/address/address-list-modal.svelte	folding.json
+[]
+=== 2 src/lib/components/auth/auth-button.svelte	folding.json
+[]
+=== 2 src/lib/components/auth/auth-modal.svelte	folding.json
+[]
+=== 2 src/lib/components/auth/forgot-password-modal.svelte	folding.json
+[]
+=== 2 src/lib/components/auth/login-modal.svelte	folding.json
+[]
+=== 2 src/lib/components/auth/signup-modal.svelte	folding.json
+[]
+=== 2 src/lib/components/buttons/checkout-button.svelte	folding.json
+[]
+=== 2 src/lib/components/cart/cart-item.svelte	folding.json
+[]
+=== 2 src/lib/components/category/category-list.svelte	folding.json
+[]
+=== 2 src/lib/components/chat/conversational-shopping.svelte	folding.json
+[]
+=== 2 src/lib/components/checkout/checkout-header.svelte	folding.json
+[]
+=== 2 src/lib/components/collection/display-collections.svelte	folding.json
+[]
+=== 2 src/lib/components/common/back-button.svelte	folding.json
+[]
+=== 2 src/lib/components/common/footer-menu.svelte	folding.json
+[]
+=== 291 src/lib/components/common/footer.svelte	folding.json
+[{"startLine":235,"endLine":237,"kind":"comment"},{"startLine":238,"endLine":242},{"startLine":245,"endLine":248,"kind":"comment"},{"startLine":249,"endLine":251},{"startLine":254,"endLine":255},{"startLine":258,"endLine":259},{"startLine":262,"endLine":263},{"startLine":267,"endLine":268}]
+=== 2 src/lib/components/common/logo.svelte	folding.json
+[]
+=== 353 src/lib/components/common/modal.svelte	folding.json
+[{"startLine":163,"endLine":165},{"startLine":168,"endLine":171},{"startLine":169,"endLine":170},{"startLine":174,"endLine":177},{"startLine":175,"endLine":176},{"startLine":180,"endLine":183},{"startLine":181,"endLine":182},{"startLine":186,"endLine":189},{"startLine":187,"endLine":188},{"startLine":192,"endLine":195},{"startLine":193,"endLine":194}]
+=== 175 src/lib/components/common/newsletter.svelte	folding.json
+[{"startLine":90,"endLine":91,"kind":"comment"},{"startLine":92,"endLine":102},{"startLine":105,"endLine":107},{"startLine":110,"endLine":113},{"startLine":111,"endLine":112}]
+=== 2 src/lib/components/common/pagination.svelte	folding.json
+[]
+=== 2 src/lib/components/common/status-cell.svelte	folding.json
+[]
+=== 2 src/lib/components/common/store-font.svelte	folding.json
+[]
+=== 2 src/lib/components/common/store-palette.svelte	folding.json
+[]
+=== 2 src/lib/components/coupon/coupons-drawer.svelte	folding.json
+[]
+=== 2 src/lib/components/form/select.svelte	folding.json
+[]
+=== 2 src/lib/components/form/textbox.svelte	folding.json
+[]
+=== 2 src/lib/components/home/banners.svelte	folding.json
+[]
+=== 2 src/lib/components/home/brands-carousel.svelte	folding.json
+[]
+=== 2 src/lib/components/home/collections.svelte	folding.json
+[]
+=== 2 src/lib/components/home/homepage-banners.svelte	folding.json
+[]
+=== 2 src/lib/components/home/homepage-category-list-with-image.svelte	folding.json
+[]
+=== 91 src/lib/components/home/slider.svelte	folding.json
+[{"startLine":45,"endLine":46},{"startLine":48,"endLine":49},{"startLine":51,"endLine":53}]
+=== 2 src/lib/components/image/image-overlay.svelte	folding.json
+[]
+=== 2 src/lib/components/image/images-carousel.svelte	folding.json
+[]
+=== 2 src/lib/components/nav/bottom-nav.svelte	folding.json
+[]
+=== 2 src/lib/components/nav/cart-sidebar.svelte	folding.json
+[]
+=== 121 src/lib/components/nav/main-nav.svelte	folding.json
+[{"startLine":10,"endLine":15},{"startLine":18,"endLine":19},{"startLine":22,"endLine":25},{"startLine":23,"endLine":24}]
+=== 466 src/lib/components/nav/mega-menu.svelte	folding.json
+[{"startLine":199,"endLine":204},{"startLine":207,"endLine":208},{"startLine":211,"endLine":215},{"startLine":218,"endLine":220},{"startLine":223,"endLine":224},{"startLine":227,"endLine":229},{"startLine":232,"endLine":233},{"startLine":236,"endLine":238},{"startLine":241,"endLine":244},{"startLine":247,"endLine":248},{"startLine":251,"endLine":255},{"startLine":258,"endLine":259,"kind":"comment"},{"startLine":261,"endLine":264},{"startLine":267,"endLine":268}]
+=== 2 src/lib/components/nav/ms-search-renderer.svelte	folding.json
+[]
+=== 181 src/lib/components/nav/ms-search.svelte	folding.json
+[{"startLine":17,"endLine":19},{"startLine":22,"endLine":23},{"startLine":26,"endLine":30},{"startLine":33,"endLine":34},{"startLine":37,"endLine":40},{"startLine":38,"endLine":39}]
+=== 978 src/lib/components/nav/nav.svelte	folding.json
+[{"startLine":553,"endLine":557,"kind":"comment"},{"startLine":558,"endLine":563},{"startLine":566,"endLine":567},{"startLine":571,"endLine":573},{"startLine":576,"endLine":577},{"startLine":581,"endLine":585},{"startLine":588,"endLine":590},{"startLine":594,"endLine":597},{"startLine":602,"endLine":603},{"startLine":607,"endLine":608},{"startLine":611,"endLine":615},{"startLine":618,"endLine":624},{"startLine":627,"endLine":629},{"startLine":632,"endLine":634},{"startLine":637,"endLine":638},{"startLine":641,"endLine":643},{"startLine":646,"endLine":647},{"startLine":650,"endLine":651},{"startLine":654,"endLine":660},{"startLine":658,"endLine":659},{"startLine":663,"endLine":669},{"startLine":672,"endLine":679},{"startLine":682,"endLine":684},{"startLine":687,"endLine":694},{"startLine":688,"endLine":689},{"startLine":691,"endLine":693},{"startLine":697,"endLine":712},{"startLine":699,"endLine":701},{"startLine":704,"endLine":706},{"startLine":709,"endLine":711}]
+=== 271 src/lib/components/nav/profile-dropdown.svelte	folding.json
+[{"startLine":17,"endLine":19},{"startLine":22,"endLine":23},{"startLine":26,"endLine":30},{"startLine":33,"endLine":34},{"startLine":37,"endLine":40},{"startLine":43,"endLine":45},{"startLine":48,"endLine":49},{"startLine":52,"endLine":55},{"startLine":53,"endLine":54}]
+=== 2 src/lib/components/order/order-timeline.svelte	folding.json
+[]
+=== 271 src/lib/components/page-blocks/blocks.svelte	folding.json
+[{"startLine":54,"endLine":55},{"startLine":58,"endLine":61},{"startLine":59,"endLine":60},{"startLine":63,"endLine":66},{"startLine":64,"endLine":65},{"startLine":68,"endLine":71},{"startLine":69,"endLine":70},{"startLine":73,"endLine":76},{"startLine":74,"endLine":75}]
+=== 2 src/lib/components/page-blocks/blocks/banner-block.svelte	folding.json
+[]
+=== 2 src/lib/components/page-blocks/blocks/collection-carousel.svelte	folding.json
+[]
+=== 2 src/lib/components/page-blocks/blocks/collection-grid.svelte	folding.json
+[]
+=== 2 src/lib/components/page-blocks/blocks/collection.svelte	folding.json
+[]
+=== 2 src/lib/components/page-blocks/blocks/featured-categories.svelte	folding.json
+[]
+=== 2 src/lib/components/page-blocks/blocks/featured-products.svelte	folding.json
+[]
+=== 2 src/lib/components/page-blocks/blocks/image-block.svelte	folding.json
+[]
+=== 2 src/lib/components/page-blocks/blocks/rich-text-block.svelte	folding.json
+[]
+=== 786 src/lib/components/product-catalogue/desktop-filter.svelte	folding.json
+[{"startLine":418,"endLine":420,"kind":"comment"},{"startLine":421,"endLine":423},{"startLine":427,"endLine":433},{"startLine":436,"endLine":440},{"startLine":443,"endLine":444},{"startLine":448,"endLine":449},{"startLine":453,"endLine":459},{"startLine":464,"endLine":467},{"startLine":470,"endLine":471},{"startLine":474,"endLine":475},{"startLine":479,"endLine":486},{"startLine":489,"endLine":491},{"startLine":495,"endLine":498},{"startLine":502,"endLine":508},{"startLine":511,"endLine":514},{"startLine":518,"endLine":520},{"startLine":523,"endLine":525},{"startLine":528,"endLine":533},{"startLine":536,"endLine":541},{"startLine":545,"endLine":550},{"startLine":553,"endLine":555},{"startLine":558,"endLine":563},{"startLine":566,"endLine":570},{"startLine":568,"endLine":569}]
+=== 2 src/lib/components/product-catalogue/featured-products-grid.svelte	folding.json
+[]
+=== 385 src/lib/components/product-catalogue/listing-grid.svelte	folding.json
+[{"startLine":158,"endLine":160},{"startLine":164,"endLine":166},{"startLine":169,"endLine":175},{"startLine":178,"endLine":180},{"startLine":184,"endLine":185},{"startLine":189,"endLine":191},{"startLine":195,"endLine":207},{"startLine":211,"endLine":214},{"startLine":217,"endLine":220},{"startLine":223,"endLine":224},{"startLine":227,"endLine":231},{"startLine":229,"endLine":230}]
+=== 356 src/lib/components/product-catalogue/listing-header.svelte	folding.json
+[{"startLine":49,"endLine":51,"kind":"comment"},{"startLine":52,"endLine":58},{"startLine":62,"endLine":65},{"startLine":68,"endLine":74},{"startLine":77,"endLine":84},{"startLine":87,"endLine":89},{"startLine":92,"endLine":99},{"startLine":103,"endLine":116},{"startLine":119,"endLine":121},{"startLine":124,"endLine":127},{"startLine":125,"endLine":126}]
+=== 198 src/lib/components/product-catalogue/listing-page.svelte	folding.json
+[{"startLine":41,"endLine":43,"kind":"comment"},{"startLine":44,"endLine":45},{"startLine":48,"endLine":51},{"startLine":54,"endLine":55},{"startLine":58,"endLine":60},{"startLine":63,"endLine":65}]
+=== 2 src/lib/components/product-catalogue/listing-scehma.svelte	folding.json
+[]
+=== 980 src/lib/components/product-catalogue/mobile-filter.svelte	folding.json
+[{"startLine":333,"endLine":336,"kind":"comment"},{"startLine":338,"endLine":342,"kind":"comment"},{"startLine":343,"endLine":346},{"startLine":344,"endLine":345},{"startLine":350,"endLine":355},{"startLine":359,"endLine":362},{"startLine":365,"endLine":367},{"startLine":370,"endLine":373},{"startLine":377,"endLine":381},{"startLine":384,"endLine":386},{"startLine":389,"endLine":391},{"startLine":394,"endLine":395},{"startLine":398,"endLine":400,"kind":"comment"},{"startLine":401,"endLine":403},{"startLine":406,"endLine":409},{"startLine":412,"endLine":413},{"startLine":416,"endLine":417},{"startLine":421,"endLine":426},{"startLine":429,"endLine":432},{"startLine":436,"endLine":439},{"startLine":442,"endLine":444},{"startLine":447,"endLine":450},{"startLine":454,"endLine":457},{"startLine":461,"endLine":463},{"startLine":466,"endLine":468},{"startLine":471,"endLine":474},{"startLine":477,"endLine":480},{"startLine":483,"endLine":486},{"startLine":484,"endLine":485}]
+=== 2 src/lib/components/product-catalogue/pincode-check.svelte	folding.json
+[]
+=== 2 src/lib/components/product-catalogue/product-card.svelte	folding.json
+[]
+=== 2 src/lib/components/seo/canonical.svelte	folding.json
+[]
+=== 2 src/lib/components/seo/product-list-schema.svelte	folding.json
+[]
+=== 2 src/lib/components/seo/seo-header.svelte	folding.json
+[]
+=== 2 src/lib/components/seo/structured-data.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert/alert-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert/alert-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert/alert.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/avatar/avatar-fallback.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/avatar/avatar-image.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/avatar/avatar.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/badge/badge.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/breadcrumb-route.svelte	folding.json
+[]
+=== 61 src/lib/components/ui/breadcrumb.svelte	folding.json
+[{"startLine":47,"endLine":48},{"startLine":51,"endLine":53}]
+=== 2 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/breadcrumb/breadcrumb.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/button/button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/card/card-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/card/card-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/card/card-footer.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/card/card-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/card/card-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/card/card.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-next.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-previous.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/checkbox/checkbox.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/collapsible/collapsible-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-dialog.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-empty.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-link-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-list.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-shortcut.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/date-range-picker.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-footer.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-overlay.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-portal.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-element-field.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-field-errors.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-field.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-fieldset.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/form/form-legend.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-otp/input-otp-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-otp/input-otp-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-otp/input-otp-slot.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-otp/input-otp.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input/input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/label/label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/pagination/pagination-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/pagination/pagination-ellipsis.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/pagination/pagination-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/pagination/pagination-link.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/pagination/pagination-next-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/pagination/pagination-prev-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/pagination/pagination.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/popover/popover-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/radio-group/radio-group-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/radio-group/radio-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-cell.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-day.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-grid-body.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-grid-head.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-grid-row.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-grid.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-head-cell.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-heading.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-months.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-next-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar-prev-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/range-calendar/range-calendar.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/resizable/resizable-handle.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/resizable/resizable-pane-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/scroll-area/scroll-area.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-group-heading.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-scroll-down-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-scroll-up-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/separator/separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-overlay.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-footer.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-group-action.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-group-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-group-label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-inset.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-provider.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-rail.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/skeleton/skeleton.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sonner/sonner.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/switch/switch.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table-body.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table-caption.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table-cell.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table-footer.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table-head.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table-row.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/table/table.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/textarea/textarea.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tooltip/tooltip-content.svelte	folding.json
+[]
+=== 2 src/lib/components/vendor/vendor-card.svelte	folding.json
+[]
+=== 241 src/lib/core/components/common/loading-dots.svelte	folding.json
+[{"startLine":12,"endLine":16},{"startLine":19,"endLine":20},{"startLine":23,"endLine":29},{"startLine":32,"endLine":33},{"startLine":36,"endLine":37},{"startLine":40,"endLine":50},{"startLine":43,"endLine":45},{"startLine":47,"endLine":49}]
+=== 2 src/lib/core/components/common/theme-provider.svelte	folding.json
+[]
+=== 2 src/lib/core/components/image/empty-image.svelte	folding.json
+[]
+=== 31 src/lib/core/components/image/intersection-observer.svelte	folding.json
+[{"startLine":42,"endLine":44}]
+=== 129 src/lib/core/components/image/lazy-img-with-zoom.svelte	folding.json
+[{"startLine":319,"endLine":325},{"startLine":320,"endLine":321},{"startLine":323,"endLine":324},{"startLine":328,"endLine":331}]
+=== 129 src/lib/core/components/image/lazy-img.svelte	folding.json
+[{"startLine":205,"endLine":211},{"startLine":206,"endLine":207},{"startLine":209,"endLine":210},{"startLine":214,"endLine":217}]
+=== 2 src/lib/core/components/plugins/enquiry-modal.svelte	folding.json
+[]
+=== 2 src/lib/core/components/plugins/klaviyo-plugin.svelte	folding.json
+[]
+=== 2 src/lib/core/components/plugins/order-trust-badges.svelte	folding.json
+[]
+=== 2 src/lib/core/components/plugins/share-button.svelte	folding.json
+[]
+=== 181 src/lib/core/components/plugins/whatsapp-chat-button.svelte	folding.json
+[{"startLine":34,"endLine":35},{"startLine":38,"endLine":54},{"startLine":39,"endLine":41},{"startLine":43,"endLine":45},{"startLine":47,"endLine":49},{"startLine":51,"endLine":53}]
+=== 2 src/lib/theme/ThemeSections.svelte	folding.json
+[]
+=== 4433 src/lib/theme/default/DefaultHomepage.svelte	folding.json
+[{"startLine":578,"endLine":581,"kind":"comment"},{"startLine":582,"endLine":586},{"startLine":590,"endLine":592},{"startLine":595,"endLine":596},{"startLine":599,"endLine":602},{"startLine":605,"endLine":612},{"startLine":616,"endLine":621},{"startLine":624,"endLine":625},{"startLine":628,"endLine":631},{"startLine":634,"endLine":636},{"startLine":639,"endLine":644},{"startLine":647,"endLine":652},{"startLine":655,"endLine":659},{"startLine":662,"endLine":667},{"startLine":670,"endLine":674},{"startLine":678,"endLine":681,"kind":"comment"},{"startLine":682,"endLine":685},{"startLine":689,"endLine":692},{"startLine":690,"endLine":691},{"startLine":696,"endLine":699},{"startLine":697,"endLine":698},{"startLine":702,"endLine":703,"kind":"comment"},{"startLine":704,"endLine":707},{"startLine":705,"endLine":706},{"startLine":710,"endLine":717},{"startLine":720,"endLine":721},{"startLine":724,"endLine":727},{"startLine":731,"endLine":735},{"startLine":738,"endLine":756},{"startLine":759,"endLine":761},{"startLine":764,"endLine":765},{"startLine":768,"endLine":769},{"startLine":772,"endLine":774},{"startLine":777,"endLine":783},{"startLine":787,"endLine":799},{"startLine":802,"endLine":804},{"startLine":807,"endLine":818},{"startLine":821,"endLine":823},{"startLine":827,"endLine":843},{"startLine":846,"endLine":848},{"startLine":851,"endLine":854},{"startLine":857,"endLine":859},{"startLine":862,"endLine":871},{"startLine":874,"endLine":877},{"startLine":880,"endLine":881},{"startLine":885,"endLine":887},{"startLine":890,"endLine":900},{"startLine":903,"endLine":907},{"startLine":911,"endLine":916},{"startLine":919,"endLine":922},{"startLine":925,"endLine":926},{"startLine":930,"endLine":933},{"startLine":936,"endLine":938},{"startLine":941,"endLine":945},{"startLine":949,"endLine":954},{"startLine":957,"endLine":958},{"startLine":962,"endLine":963},{"startLine":966,"endLine":973},{"startLine":976,"endLine":980},{"startLine":983,"endLine":985},{"startLine":989,"endLine":991},{"startLine":994,"endLine":997},{"startLine":1001,"endLine":1007},{"startLine":1010,"endLine":1011},{"startLine":1014,"endLine":1016},{"startLine":1019,"endLine":1021},{"startLine":1024,"endLine":1028},{"startLine":1031,"endLine":1036},{"startLine":1039,"endLine":1040},{"startLine":1043,"endLine":1047},{"startLine":1051,"endLine":1054},{"startLine":1057,"endLine":1059},{"startLine":1062,"endLine":1065},{"startLine":1068,"endLine":1075},{"startLine":1078,"endLine":1080},{"startLine":1083,"endLine":1086},{"startLine":1089,"endLine":1090},{"startLine":1094,"endLine":1099},{"startLine":1102,"endLine":1106},{"startLine":1109,"endLine":1113},{"startLine":1116,"endLine":1121},{"startLine":1124,"endLine":1127},{"startLine":1130,"endLine":1135},{"startLine":1139,"endLine":1142},{"startLine":1145,"endLine":1149},{"startLine":1152,"endLine":1153},{"startLine":1156,"endLine":1161},{"startLine":1164,"endLine":1167},{"startLine":1170,"endLine":1173},{"startLine":1177,"endLine":1181},{"startLine":1184,"endLine":1187},{"startLine":1190,"endLine":1195},{"startLine":1198,"endLine":1202},{"startLine":1205,"endLine":1215},{"startLine":1218,"endLine":1220},{"startLine":1223,"endLine":1236},{"startLine":1239,"endLine":1240},{"startLine":1243,"endLine":1247},{"startLine":1250,"endLine":1253},{"startLine":1256,"endLine":1265},{"startLine":1269,"endLine":1271},{"startLine":1274,"endLine":1275},{"startLine":1278,"endLine":1279},{"startLine":1281,"endLine":1282},{"startLine":1284,"endLine":1285},{"startLine":1287,"endLine":1288},{"startLine":1290,"endLine":1291},{"startLine":1294,"endLine":1296},{"startLine":1299,"endLine":1300},{"startLine":1303,"endLine":1307},{"startLine":1304,"endLine":1306},{"startLine":1310,"endLine":1314},{"startLine":1311,"endLine":1313},{"startLine":1318,"endLine":1352},{"startLine":1319,"endLine":1321},{"startLine":1323,"endLine":1325},{"startLine":1327,"endLine":1329},{"startLine":1331,"endLine":1332},{"startLine":1334,"endLine":1335},{"startLine":1337,"endLine":1338},{"startLine":1340,"endLine":1341},{"startLine":1343,"endLine":1344},{"startLine":1346,"endLine":1347},{"startLine":1350,"endLine":1351},{"startLine":1355,"endLine":1361},{"startLine":1356,"endLine":1357},{"startLine":1359,"endLine":1360},{"startLine":1364,"endLine":1387},{"startLine":1366,"endLine":1369},{"startLine":1378,"endLine":1379},{"startLine":1381,"endLine":1384,"kind":"comment"},{"startLine":1385,"endLine":1386}]
+=== 1074 src/lib/theme/default/DefaultProductCard.svelte	folding.json
+[{"startLine":141,"endLine":147},{"startLine":150,"endLine":152},{"startLine":155,"endLine":160},{"startLine":163,"endLine":165,"kind":"comment"},{"startLine":166,"endLine":167},{"startLine":170,"endLine":174},{"startLine":177,"endLine":181},{"startLine":184,"endLine":193},{"startLine":196,"endLine":208},{"startLine":211,"endLine":230},{"startLine":234,"endLine":236},{"startLine":239,"endLine":240},{"startLine":243,"endLine":247},{"startLine":250,"endLine":252},{"startLine":255,"endLine":259},{"startLine":262,"endLine":264},{"startLine":267,"endLine":277},{"startLine":280,"endLine":281},{"startLine":284,"endLine":288},{"startLine":291,"endLine":294},{"startLine":297,"endLine":300},{"startLine":303,"endLine":308},{"startLine":311,"endLine":312},{"startLine":315,"endLine":330},{"startLine":333,"endLine":335},{"startLine":338,"endLine":340},{"startLine":343,"endLine":350},{"startLine":353,"endLine":361},{"startLine":364,"endLine":366},{"startLine":369,"endLine":371},{"startLine":374,"endLine":378},{"startLine":381,"endLine":385},{"startLine":383,"endLine":384}]
+=== 950 src/lib/theme/lime/LimeFooter.svelte	folding.json
+[{"startLine":64,"endLine":69},{"startLine":72,"endLine":73},{"startLine":76,"endLine":79},{"startLine":82,"endLine":87},{"startLine":90,"endLine":96},{"startLine":99,"endLine":101},{"startLine":104,"endLine":108},{"startLine":111,"endLine":117},{"startLine":120,"endLine":125},{"startLine":128,"endLine":132},{"startLine":135,"endLine":136},{"startLine":139,"endLine":140},{"startLine":143,"endLine":147},{"startLine":144,"endLine":146},{"startLine":151,"endLine":156},{"startLine":159,"endLine":162},{"startLine":165,"endLine":169},{"startLine":172,"endLine":234},{"startLine":173,"endLine":174},{"startLine":177,"endLine":180},{"startLine":183,"endLine":184},{"startLine":187,"endLine":190},{"startLine":193,"endLine":196},{"startLine":199,"endLine":200},{"startLine":203,"endLine":206},{"startLine":209,"endLine":210},{"startLine":213,"endLine":219},{"startLine":222,"endLine":223},{"startLine":227,"endLine":228},{"startLine":232,"endLine":233}]
+=== 2354 src/lib/theme/lime/LimeHomepage.svelte	folding.json
+[{"startLine":190,"endLine":196},{"startLine":201,"endLine":205},{"startLine":208,"endLine":212},{"startLine":216,"endLine":228},{"startLine":231,"endLine":233},{"startLine":236,"endLine":242},{"startLine":245,"endLine":249},{"startLine":252,"endLine":255},{"startLine":258,"endLine":262},{"startLine":265,"endLine":271},{"startLine":279,"endLine":281},{"startLine":284,"endLine":287},{"startLine":294,"endLine":298},{"startLine":301,"endLine":302},{"startLine":305,"endLine":308},{"startLine":311,"endLine":315},{"startLine":318,"endLine":319},{"startLine":322,"endLine":326},{"startLine":329,"endLine":331},{"startLine":334,"endLine":342},{"startLine":345,"endLine":352},{"startLine":355,"endLine":356},{"startLine":359,"endLine":361},{"startLine":364,"endLine":368},{"startLine":371,"endLine":378},{"startLine":381,"endLine":384},{"startLine":387,"endLine":394},{"startLine":397,"endLine":402},{"startLine":405,"endLine":407},{"startLine":410,"endLine":414},{"startLine":418,"endLine":426},{"startLine":429,"endLine":433},{"startLine":437,"endLine":449},{"startLine":452,"endLine":456},{"startLine":459,"endLine":464},{"startLine":467,"endLine":468},{"startLine":473,"endLine":479},{"startLine":484,"endLine":488},{"startLine":491,"endLine":496},{"startLine":499,"endLine":500},{"startLine":503,"endLine":504},{"startLine":507,"endLine":508},{"startLine":511,"endLine":512},{"startLine":515,"endLine":516},{"startLine":519,"endLine":530},{"startLine":533,"endLine":534},{"startLine":537,"endLine":538},{"startLine":541,"endLine":545},{"startLine":548,"endLine":681},{"startLine":549,"endLine":550},{"startLine":553,"endLine":554},{"startLine":557,"endLine":558},{"startLine":561,"endLine":566},{"startLine":569,"endLine":571},{"startLine":574,"endLine":576},{"startLine":584,"endLine":587},{"startLine":585,"endLine":586,"kind":"comment"},{"startLine":594,"endLine":596},{"startLine":604,"endLine":605},{"startLine":608,"endLine":610},{"startLine":616,"endLine":617},{"startLine":620,"endLine":622},{"startLine":625,"endLine":630},{"startLine":633,"endLine":634},{"startLine":637,"endLine":639},{"startLine":642,"endLine":644},{"startLine":647,"endLine":651},{"startLine":654,"endLine":656},{"startLine":659,"endLine":660},{"startLine":663,"endLine":664},{"startLine":668,"endLine":670},{"startLine":673,"endLine":674},{"startLine":677,"endLine":678}]
+=== 929 src/lib/theme/lime/LimeNav.svelte	folding.json
+[{"startLine":106,"endLine":115},{"startLine":118,"endLine":119},{"startLine":122,"endLine":132},{"startLine":135,"endLine":136},{"startLine":139,"endLine":142},{"startLine":145,"endLine":156},{"startLine":159,"endLine":162},{"startLine":166,"endLine":176},{"startLine":179,"endLine":189},{"startLine":192,"endLine":196},{"startLine":200,"endLine":203},{"startLine":206,"endLine":207},{"startLine":210,"endLine":228},{"startLine":211,"endLine":213},{"startLine":216,"endLine":217},{"startLine":220,"endLine":222},{"startLine":225,"endLine":227},{"startLine":231,"endLine":287},{"startLine":232,"endLine":235},{"startLine":238,"endLine":240},{"startLine":243,"endLine":245},{"startLine":248,"endLine":249},{"startLine":252,"endLine":255},{"startLine":258,"endLine":264},{"startLine":267,"endLine":268},{"startLine":271,"endLine":272},{"startLine":275,"endLine":277},{"startLine":280,"endLine":281},{"startLine":284,"endLine":286}]
+=== 542 src/lib/theme/lime/LimeProductCard.svelte	folding.json
+[{"startLine":91,"endLine":96},{"startLine":99,"endLine":101},{"startLine":104,"endLine":116},{"startLine":119,"endLine":120},{"startLine":123,"endLine":125},{"startLine":128,"endLine":132},{"startLine":135,"endLine":136},{"startLine":139,"endLine":143},{"startLine":146,"endLine":157},{"startLine":160,"endLine":163},{"startLine":161,"endLine":162},{"startLine":166,"endLine":169},{"startLine":172,"endLine":173},{"startLine":176,"endLine":182},{"startLine":186,"endLine":188},{"startLine":192,"endLine":196},{"startLine":193,"endLine":195}]
+=== 311 src/lib/theme/lime/ui/ll-button.svelte	folding.json
+[{"startLine":60,"endLine":79},{"startLine":82,"endLine":84},{"startLine":87,"endLine":89},{"startLine":92,"endLine":94},{"startLine":97,"endLine":99},{"startLine":102,"endLine":103},{"startLine":107,"endLine":109},{"startLine":112,"endLine":115},{"startLine":118,"endLine":121},{"startLine":119,"endLine":120}]
+=== 61 src/lib/theme/lime/ui/ll-heading.svelte	folding.json
+[{"startLine":33,"endLine":40},{"startLine":43,"endLine":48}]
+=== 151 src/lib/theme/lime/ui/ll-image.svelte	folding.json
+[{"startLine":31,"endLine":36},{"startLine":39,"endLine":42},{"startLine":45,"endLine":46},{"startLine":49,"endLine":50},{"startLine":53,"endLine":56}]
+=== 181 src/lib/theme/lime/ui/ll-price.svelte	folding.json
+[{"startLine":33,"endLine":36},{"startLine":39,"endLine":43},{"startLine":46,"endLine":49},{"startLine":52,"endLine":53},{"startLine":55,"endLine":56},{"startLine":58,"endLine":59}]
+=== 211 src/lib/theme/lime/ui/ll-rating.svelte	folding.json
+[{"startLine":41,"endLine":44},{"startLine":47,"endLine":49},{"startLine":52,"endLine":53},{"startLine":56,"endLine":58},{"startLine":61,"endLine":63},{"startLine":66,"endLine":68},{"startLine":71,"endLine":73}]
+=== 277 src/lib/theme/noor/NoorFooter.svelte	folding.json
+[{"startLine":43,"endLine":54},{"startLine":57,"endLine":60},{"startLine":63,"endLine":70},{"startLine":73,"endLine":78},{"startLine":81,"endLine":88},{"startLine":91,"endLine":97},{"startLine":100,"endLine":101},{"startLine":104,"endLine":109},{"startLine":105,"endLine":108}]
+=== 594 src/lib/theme/noor/NoorHomepage.svelte	folding.json
+[{"startLine":141,"endLine":145,"kind":"comment"},{"startLine":146,"endLine":149},{"startLine":152,"endLine":155},{"startLine":159,"endLine":163},{"startLine":166,"endLine":168},{"startLine":171,"endLine":177},{"startLine":180,"endLine":185},{"startLine":189,"endLine":192},{"startLine":195,"endLine":202},{"startLine":196,"endLine":197},{"startLine":200,"endLine":201},{"startLine":205,"endLine":209},{"startLine":213,"endLine":219},{"startLine":222,"endLine":227},{"startLine":230,"endLine":234},{"startLine":237,"endLine":242},{"startLine":245,"endLine":253},{"startLine":256,"endLine":262}]
+=== 737 src/lib/theme/noor/NoorNav.svelte	folding.json
+[{"startLine":103,"endLine":115},{"startLine":118,"endLine":125},{"startLine":128,"endLine":133},{"startLine":136,"endLine":137},{"startLine":140,"endLine":143},{"startLine":147,"endLine":158},{"startLine":161,"endLine":169},{"startLine":172,"endLine":176},{"startLine":180,"endLine":183},{"startLine":186,"endLine":191},{"startLine":194,"endLine":201},{"startLine":204,"endLine":205},{"startLine":208,"endLine":254},{"startLine":209,"endLine":210},{"startLine":213,"endLine":215},{"startLine":218,"endLine":219},{"startLine":222,"endLine":223},{"startLine":226,"endLine":228},{"startLine":231,"endLine":232},{"startLine":235,"endLine":236},{"startLine":239,"endLine":244},{"startLine":247,"endLine":248},{"startLine":251,"endLine":253}]
+=== 752 src/lib/theme/noor/NoorProductCard.svelte	folding.json
+[{"startLine":93,"endLine":99},{"startLine":102,"endLine":106},{"startLine":109,"endLine":117},{"startLine":112,"endLine":113,"kind":"comment"},{"startLine":120,"endLine":121},{"startLine":124,"endLine":134},{"startLine":137,"endLine":147},{"startLine":150,"endLine":152},{"startLine":155,"endLine":156},{"startLine":159,"endLine":161},{"startLine":165,"endLine":166},{"startLine":169,"endLine":170},{"startLine":173,"endLine":176},{"startLine":174,"endLine":175},{"startLine":179,"endLine":183},{"startLine":186,"endLine":194},{"startLine":197,"endLine":202},{"startLine":205,"endLine":208},{"startLine":211,"endLine":232},{"startLine":235,"endLine":237},{"startLine":241,"endLine":243},{"startLine":246,"endLine":250},{"startLine":247,"endLine":249}]
+=== 3789 src/lib/theme/organic/OrganicHomepage.svelte	folding.json
+[{"startLine":324,"endLine":326},{"startLine":329,"endLine":334},{"startLine":337,"endLine":338,"kind":"comment"},{"startLine":339,"endLine":344},{"startLine":347,"endLine":348},{"startLine":351,"endLine":357},{"startLine":355,"endLine":356,"kind":"comment"},{"startLine":360,"endLine":364},{"startLine":367,"endLine":371},{"startLine":374,"endLine":380},{"startLine":384,"endLine":386},{"startLine":389,"endLine":390},{"startLine":393,"endLine":398},{"startLine":401,"endLine":405},{"startLine":409,"endLine":419},{"startLine":422,"endLine":423},{"startLine":426,"endLine":427},{"startLine":430,"endLine":433},{"startLine":436,"endLine":437},{"startLine":444,"endLine":445},{"startLine":448,"endLine":450},{"startLine":453,"endLine":456},{"startLine":459,"endLine":464},{"startLine":467,"endLine":470},{"startLine":473,"endLine":478},{"startLine":481,"endLine":482},{"startLine":485,"endLine":488},{"startLine":491,"endLine":500},{"startLine":503,"endLine":505},{"startLine":508,"endLine":515},{"startLine":519,"endLine":523},{"startLine":527,"endLine":531},{"startLine":534,"endLine":535},{"startLine":538,"endLine":542},{"startLine":545,"endLine":552},{"startLine":555,"endLine":560},{"startLine":563,"endLine":571},{"startLine":574,"endLine":575},{"startLine":578,"endLine":581},{"startLine":584,"endLine":594},{"startLine":597,"endLine":599},{"startLine":603,"endLine":606},{"startLine":609,"endLine":610},{"startLine":613,"endLine":617},{"startLine":620,"endLine":623},{"startLine":626,"endLine":629},{"startLine":632,"endLine":640},{"startLine":643,"endLine":644},{"startLine":647,"endLine":652},{"startLine":655,"endLine":660},{"startLine":663,"endLine":664},{"startLine":667,"endLine":679},{"startLine":682,"endLine":686},{"startLine":689,"endLine":695},{"startLine":700,"endLine":701},{"startLine":704,"endLine":714},{"startLine":717,"endLine":718},{"startLine":721,"endLine":724},{"startLine":727,"endLine":729},{"startLine":732,"endLine":735},{"startLine":738,"endLine":743},{"startLine":746,"endLine":755},{"startLine":758,"endLine":772},{"startLine":775,"endLine":777},{"startLine":780,"endLine":781},{"startLine":784,"endLine":788},{"startLine":791,"endLine":796},{"startLine":799,"endLine":802},{"startLine":805,"endLine":808},{"startLine":811,"endLine":814},{"startLine":817,"endLine":823},{"startLine":826,"endLine":830},{"startLine":833,"endLine":839},{"startLine":842,"endLine":845},{"startLine":848,"endLine":857},{"startLine":860,"endLine":865},{"startLine":869,"endLine":870},{"startLine":873,"endLine":875},{"startLine":878,"endLine":880},{"startLine":883,"endLine":890},{"startLine":893,"endLine":903},{"startLine":906,"endLine":907},{"startLine":910,"endLine":911},{"startLine":914,"endLine":921},{"startLine":924,"endLine":925},{"startLine":928,"endLine":933},{"startLine":936,"endLine":938},{"startLine":941,"endLine":944},{"startLine":948,"endLine":958},{"startLine":961,"endLine":962},{"startLine":965,"endLine":969},{"startLine":972,"endLine":975},{"startLine":978,"endLine":981},{"startLine":984,"endLine":987},{"startLine":990,"endLine":998},{"startLine":1001,"endLine":1009},{"startLine":1012,"endLine":1015},{"startLine":1018,"endLine":1021},{"startLine":1024,"endLine":1031},{"startLine":1025,"endLine":1026},{"startLine":1029,"endLine":1030},{"startLine":1034,"endLine":1050},{"startLine":1037,"endLine":1038},{"startLine":1041,"endLine":1043},{"startLine":1048,"endLine":1049},{"startLine":1053,"endLine":1087},{"startLine":1054,"endLine":1056},{"startLine":1060,"endLine":1061},{"startLine":1065,"endLine":1066},{"startLine":1069,"endLine":1070},{"startLine":1073,"endLine":1076},{"startLine":1079,"endLine":1081},{"startLine":1085,"endLine":1086},{"startLine":1090,"endLine":1098},{"startLine":1092,"endLine":1093},{"startLine":1096,"endLine":1097}]
+=== 2 src/lib/theme/sections/banner.svelte	folding.json
+[]
+=== 2 src/lib/theme/sections/newsletter.svelte	folding.json
+[]
+=== 2 src/lib/theme/sections/product-grid.svelte	folding.json
+[]
+=== 2 src/lib/theme/sections/section-heading.svelte	folding.json
+[]
+=== 2 src/lib/theme/sections/tile-grid.svelte	folding.json
+[]
+=== 9878 src/lib/theme/wine/WineHomepage.svelte	folding.json
+[{"startLine":529,"endLine":538},{"startLine":541,"endLine":544},{"startLine":547,"endLine":551},{"startLine":554,"endLine":556},{"startLine":559,"endLine":566},{"startLine":569,"endLine":580},{"startLine":583,"endLine":586},{"startLine":589,"endLine":595},{"startLine":598,"endLine":604},{"startLine":607,"endLine":609},{"startLine":614,"endLine":618},{"startLine":621,"endLine":622},{"startLine":625,"endLine":631},{"startLine":634,"endLine":635},{"startLine":641,"endLine":642},{"startLine":645,"endLine":652},{"startLine":655,"endLine":659},{"startLine":662,"endLine":671},{"startLine":674,"endLine":682},{"startLine":685,"endLine":692},{"startLine":695,"endLine":698},{"startLine":701,"endLine":706},{"startLine":710,"endLine":714},{"startLine":717,"endLine":733},{"startLine":736,"endLine":737},{"startLine":740,"endLine":743},{"startLine":746,"endLine":747},{"startLine":750,"endLine":760},{"startLine":763,"endLine":775},{"startLine":778,"endLine":779},{"startLine":782,"endLine":785},{"startLine":788,"endLine":792},{"startLine":796,"endLine":798},{"startLine":802,"endLine":807},{"startLine":810,"endLine":812},{"startLine":815,"endLine":819},{"startLine":823,"endLine":827},{"startLine":830,"endLine":835},{"startLine":838,"endLine":846},{"startLine":849,"endLine":853},{"startLine":856,"endLine":860},{"startLine":863,"endLine":873},{"startLine":876,"endLine":879},{"startLine":882,"endLine":885},{"startLine":888,"endLine":891},{"startLine":898,"endLine":904},{"startLine":907,"endLine":913},{"startLine":916,"endLine":918},{"startLine":921,"endLine":923},{"startLine":926,"endLine":928},{"startLine":931,"endLine":935},{"startLine":938,"endLine":941},{"startLine":944,"endLine":947},{"startLine":950,"endLine":960},{"startLine":963,"endLine":965},{"startLine":968,"endLine":969},{"startLine":972,"endLine":975},{"startLine":980,"endLine":986},{"startLine":990,"endLine":993},{"startLine":997,"endLine":1000},{"startLine":1004,"endLine":1011},{"startLine":1015,"endLine":1017},{"startLine":1020,"endLine":1026},{"startLine":1029,"endLine":1035},{"startLine":1038,"endLine":1039},{"startLine":1042,"endLine":1046},{"startLine":1050,"endLine":1053},{"startLine":1056,"endLine":1057},{"startLine":1060,"endLine":1061},{"startLine":1064,"endLine":1065},{"startLine":1068,"endLine":1070},{"startLine":1073,"endLine":1078},{"startLine":1082,"endLine":1085},{"startLine":1088,"endLine":1095},{"startLine":1098,"endLine":1111},{"startLine":1114,"endLine":1117},{"startLine":1120,"endLine":1124},{"startLine":1127,"endLine":1130},{"startLine":1133,"endLine":1136},{"startLine":1139,"endLine":1145},{"startLine":1148,"endLine":1150},{"startLine":1153,"endLine":1155},{"startLine":1158,"endLine":1160},{"startLine":1163,"endLine":1166},{"startLine":1169,"endLine":1173},{"startLine":1176,"endLine":1177},{"startLine":1180,"endLine":1184},{"startLine":1187,"endLine":1191},{"startLine":1194,"endLine":1195},{"startLine":1199,"endLine":1209},{"startLine":1212,"endLine":1213},{"startLine":1216,"endLine":1219},{"startLine":1222,"endLine":1224},{"startLine":1227,"endLine":1230},{"startLine":1233,"endLine":1234},{"startLine":1237,"endLine":1241},{"startLine":1244,"endLine":1248},{"startLine":1251,"endLine":1253},{"startLine":1256,"endLine":1259},{"startLine":1262,"endLine":1263},{"startLine":1267,"endLine":1272},{"startLine":1276,"endLine":1277},{"startLine":1281,"endLine":1285},{"startLine":1288,"endLine":1292},{"startLine":1295,"endLine":1300},{"startLine":1303,"endLine":1304},{"startLine":1307,"endLine":1313},{"startLine":1316,"endLine":1320},{"startLine":1323,"endLine":1328},{"startLine":1331,"endLine":1338},{"startLine":1341,"endLine":1346},{"startLine":1349,"endLine":1351},{"startLine":1354,"endLine":1359},{"startLine":1362,"endLine":1365},{"startLine":1368,"endLine":1369},{"startLine":1372,"endLine":1374},{"startLine":1377,"endLine":1381},{"startLine":1384,"endLine":1390},{"startLine":1393,"endLine":1395},{"startLine":1398,"endLine":1400},{"startLine":1403,"endLine":1404},{"startLine":1407,"endLine":1409},{"startLine":1412,"endLine":1417},{"startLine":1420,"endLine":1426},{"startLine":1429,"endLine":1441},{"startLine":1444,"endLine":1451},{"startLine":1454,"endLine":1455},{"startLine":1462,"endLine":1463},{"startLine":1466,"endLine":1471},{"startLine":1474,"endLine":1475},{"startLine":1478,"endLine":1479},{"startLine":1482,"endLine":1494},{"startLine":1498,"endLine":1501},{"startLine":1504,"endLine":1510},{"startLine":1513,"endLine":1514},{"startLine":1517,"endLine":1522},{"startLine":1525,"endLine":1527},{"startLine":1532,"endLine":1533},{"startLine":1536,"endLine":1542},{"startLine":1545,"endLine":1551},{"startLine":1554,"endLine":1559},{"startLine":1562,"endLine":1574},{"startLine":1578,"endLine":1582},{"startLine":1585,"endLine":1586},{"startLine":1589,"endLine":1591},{"startLine":1594,"endLine":1596},{"startLine":1599,"endLine":1601},{"startLine":1604,"endLine":1607},{"startLine":1610,"endLine":1622},{"startLine":1625,"endLine":1633},{"startLine":1636,"endLine":1638},{"startLine":1641,"endLine":1644},{"startLine":1647,"endLine":1651},{"startLine":1654,"endLine":1658},{"startLine":1661,"endLine":1664},{"startLine":1667,"endLine":1671},{"startLine":1674,"endLine":1679},{"startLine":1682,"endLine":1686},{"startLine":1689,"endLine":1697},{"startLine":1700,"endLine":1705},{"startLine":1708,"endLine":1713},{"startLine":1716,"endLine":1718},{"startLine":1721,"endLine":1731},{"startLine":1734,"endLine":1738},{"startLine":1741,"endLine":1745},{"startLine":1748,"endLine":1750},{"startLine":1753,"endLine":1755},{"startLine":1758,"endLine":1759},{"startLine":1762,"endLine":1764},{"startLine":1767,"endLine":1775},{"startLine":1778,"endLine":1783},{"startLine":1786,"endLine":1799},{"startLine":1802,"endLine":1805},{"startLine":1808,"endLine":1809},{"startLine":1814,"endLine":1815},{"startLine":1818,"endLine":1822},{"startLine":1825,"endLine":1828},{"startLine":1831,"endLine":1832},{"startLine":1835,"endLine":1839},{"startLine":1842,"endLine":1843},{"startLine":1846,"endLine":1857},{"startLine":1860,"endLine":1861},{"startLine":1864,"endLine":1865},{"startLine":1868,"endLine":1873},{"startLine":1876,"endLine":1883},{"startLine":1886,"endLine":1890},{"startLine":1893,"endLine":1895},{"startLine":1898,"endLine":1901},{"startLine":1904,"endLine":1914},{"startLine":1917,"endLine":1920},{"startLine":1923,"endLine":1924},{"startLine":1927,"endLine":1930},{"startLine":1935,"endLine":1938},{"startLine":1943,"endLine":1950},{"startLine":1955,"endLine":1957},{"startLine":1960,"endLine":1963},{"startLine":1966,"endLine":1968},{"startLine":1971,"endLine":1972},{"startLine":1975,"endLine":1978},{"startLine":1981,"endLine":1986},{"startLine":1989,"endLine":1999},{"startLine":2002,"endLine":2004},{"startLine":2007,"endLine":2008},{"startLine":2011,"endLine":2012},{"startLine":2015,"endLine":2019},{"startLine":2022,"endLine":2023},{"startLine":2026,"endLine":2027},{"startLine":2030,"endLine":2037},{"startLine":2040,"endLine":2048},{"startLine":2052,"endLine":2053},{"startLine":2056,"endLine":2062},{"startLine":2065,"endLine":2066},{"startLine":2070,"endLine":2073},{"startLine":2076,"endLine":2078},{"startLine":2081,"endLine":2085},{"startLine":2088,"endLine":2089},{"startLine":2092,"endLine":2096},{"startLine":2099,"endLine":2101},{"startLine":2104,"endLine":2110},{"startLine":2113,"endLine":2115},{"startLine":2118,"endLine":2122},{"startLine":2125,"endLine":2129},{"startLine":2132,"endLine":2143},{"startLine":2146,"endLine":2148},{"startLine":2151,"endLine":2152},{"startLine":2155,"endLine":2159},{"startLine":2162,"endLine":2168},{"startLine":2171,"endLine":2175},{"startLine":2178,"endLine":2182},{"startLine":2185,"endLine":2190},{"startLine":2193,"endLine":2197},{"startLine":2200,"endLine":2205},{"startLine":2208,"endLine":2210},{"startLine":2213,"endLine":2216},{"startLine":2219,"endLine":2224},{"startLine":2227,"endLine":2233},{"startLine":2236,"endLine":2238},{"startLine":2241,"endLine":2246},{"startLine":2249,"endLine":2256},{"startLine":2259,"endLine":2264},{"startLine":2267,"endLine":2268},{"startLine":2273,"endLine":2283},{"startLine":2288,"endLine":2289},{"startLine":2292,"endLine":2293},{"startLine":2296,"endLine":2299},{"startLine":2302,"endLine":2306},{"startLine":2309,"endLine":2310},{"startLine":2313,"endLine":2323},{"startLine":2326,"endLine":2327},{"startLine":2330,"endLine":2333},{"startLine":2336,"endLine":2337},{"startLine":2340,"endLine":2345},{"startLine":2348,"endLine":2351},{"startLine":2354,"endLine":2359},{"startLine":2363,"endLine":2366},{"startLine":2369,"endLine":2372},{"startLine":2375,"endLine":2379},{"startLine":2382,"endLine":2386},{"startLine":2389,"endLine":2391},{"startLine":2394,"endLine":2396},{"startLine":2399,"endLine":2403},{"startLine":2406,"endLine":2408},{"startLine":2411,"endLine":2419},{"startLine":2422,"endLine":2428},{"startLine":2431,"endLine":2434},{"startLine":2432,"endLine":2433},{"startLine":2437,"endLine":2440},{"startLine":2438,"endLine":2439},{"startLine":2443,"endLine":2446},{"startLine":2444,"endLine":2445},{"startLine":2449,"endLine":2479},{"startLine":2452,"endLine":2453},{"startLine":2456,"endLine":2457},{"startLine":2460,"endLine":2461},{"startLine":2464,"endLine":2465},{"startLine":2473,"endLine":2474},{"startLine":2477,"endLine":2478},{"startLine":2482,"endLine":2552},{"startLine":2483,"endLine":2485},{"startLine":2488,"endLine":2489},{"startLine":2494,"endLine":2495},{"startLine":2498,"endLine":2499},{"startLine":2502,"endLine":2504},{"startLine":2507,"endLine":2508},{"startLine":2511,"endLine":2512},{"startLine":2515,"endLine":2516},{"startLine":2520,"endLine":2522},{"startLine":2525,"endLine":2526},{"startLine":2529,"endLine":2530},{"startLine":2533,"endLine":2534},{"startLine":2537,"endLine":2538},{"startLine":2541,"endLine":2543},{"startLine":2546,"endLine":2547},{"startLine":2550,"endLine":2551}]
+=== 2 src/routes/(legal)/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(legal)/about-us/+page.svelte	folding.json
+[]
+=== 2 src/routes/(legal)/blog/+page.svelte	folding.json
+[]
+=== 2 src/routes/(legal)/blog/[slug]/+page.svelte	folding.json
+[]
+=== 33 src/routes/(legal)/contact-us/+page.svelte	folding.json
+[{"startLine":248,"endLine":249}]
+=== 91 src/routes/(legal)/faqs/+page.svelte	folding.json
+[{"startLine":73,"endLine":74},{"startLine":76,"endLine":77},{"startLine":79,"endLine":80}]
+=== 2 src/routes/(legal)/p/[slug]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(legal)/privacy-policy/+page.svelte	folding.json
+[]
+=== 2 src/routes/(legal)/refund-policy/+page.svelte	folding.json
+[]
+=== 2 src/routes/(legal)/shipping-policy/+page.svelte	folding.json
+[]
+=== 2 src/routes/(legal)/terms-and-conditions/+page.svelte	folding.json
+[]
+=== 161 src/routes/(my)/+layout.svelte	folding.json
+[{"startLine":148,"endLine":149},{"startLine":153,"endLine":155},{"startLine":159,"endLine":161},{"startLine":165,"endLine":168},{"startLine":166,"endLine":167}]
+=== 2 src/routes/(my)/my/+page.svelte	folding.json
+[]
+=== 33 src/routes/(my)/my/addresses/+page.svelte	folding.json
+[{"startLine":147,"endLine":148}]
+=== 2 src/routes/(my)/my/addresses/[id]/+page.svelte	folding.json
+[]
+=== 33 src/routes/(my)/my/buy-again/+page.svelte	folding.json
+[{"startLine":169,"endLine":171}]
+=== 33 src/routes/(my)/my/orders/+page.svelte	folding.json
+[{"startLine":253,"endLine":254}]
+=== 33 src/routes/(my)/my/orders/[id]/+page.svelte	folding.json
+[{"startLine":386,"endLine":387}]
+=== 2 src/routes/(my)/my/orders/_OrderListSkeleton.svelte	folding.json
+[]
+=== 2 src/routes/(my)/my/orders/_OrderTracking.svelte	folding.json
+[]
+=== 33 src/routes/(my)/my/profile/+page.svelte	folding.json
+[{"startLine":128,"endLine":129}]
+=== 2 src/routes/(my)/my/profile/delete/+page.svelte	folding.json
+[]
+=== 33 src/routes/(my)/my/wishlist/+page.svelte	folding.json
+[{"startLine":171,"endLine":172}]
+=== 2 src/routes/(www)/+error.svelte	folding.json
+[]
+=== 2 src/routes/(www)/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(www)/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/[slug]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/change-password/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/change-password/success/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/forgot-password/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/forgot-password/success/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/join-as-vendor/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/join-as-vendor/success/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/reset-password/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/signup/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/signup/store/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/signup/store/details/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/signup/success/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/auth/verify/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/categories/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/categories/[slug]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/checkout/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(www)/checkout/address/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/checkout/address/address-form.svelte	folding.json
+[]
+=== 2 src/routes/(www)/checkout/cart/+page.svelte	folding.json
+[]
+=== 800 src/routes/(www)/checkout/failed/+page.svelte	folding.json
+[{"startLine":96,"endLine":102},{"startLine":105,"endLine":113},{"startLine":116,"endLine":119},{"startLine":122,"endLine":125},{"startLine":128,"endLine":132},{"startLine":135,"endLine":139},{"startLine":142,"endLine":144},{"startLine":147,"endLine":151},{"startLine":154,"endLine":158},{"startLine":161,"endLine":163},{"startLine":166,"endLine":172},{"startLine":175,"endLine":178},{"startLine":181,"endLine":182},{"startLine":185,"endLine":188},{"startLine":191,"endLine":194},{"startLine":197,"endLine":201},{"startLine":204,"endLine":209},{"startLine":212,"endLine":215},{"startLine":218,"endLine":223},{"startLine":226,"endLine":231},{"startLine":234,"endLine":243},{"startLine":235,"endLine":237},{"startLine":241,"endLine":242},{"startLine":246,"endLine":247},{"startLine":250,"endLine":251}]
+=== 2 src/routes/(www)/checkout/payment/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/checkout/payment/payment.svelte	folding.json
+[]
+=== 2 src/routes/(www)/checkout/payment/review.svelte	folding.json
+[]
+=== 33 src/routes/(www)/checkout/success/+page.svelte	folding.json
+[{"startLine":297,"endLine":298}]
+=== 2 src/routes/(www)/collections/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/collections/[slug]/+error.svelte	folding.json
+[]
+=== 2 src/routes/(www)/collections/[slug]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/enquiry/success/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/messages/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/order-tracking/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/products/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/products/[slug]/+error.svelte	folding.json
+[]
+=== 2 src/routes/(www)/products/[slug]/+page.svelte	folding.json
+[]
+=== 181 src/routes/(www)/products/[slug]/components/product-aggregation.svelte	folding.json
+[{"startLine":48,"endLine":54},{"startLine":57,"endLine":61},{"startLine":64,"endLine":81},{"startLine":84,"endLine":85},{"startLine":88,"endLine":91},{"startLine":94,"endLine":96}]
+=== 257 src/routes/(www)/products/[slug]/components/product-cart-and-wishlist-buttons.svelte	folding.json
+[{"startLine":137,"endLine":145},{"startLine":148,"endLine":149},{"startLine":152,"endLine":158},{"startLine":161,"endLine":163},{"startLine":166,"endLine":170},{"startLine":173,"endLine":180},{"startLine":175,"endLine":176},{"startLine":178,"endLine":179}]
+=== 121 src/routes/(www)/products/[slug]/components/product-description.svelte	folding.json
+[{"startLine":45,"endLine":46},{"startLine":49,"endLine":55},{"startLine":58,"endLine":61},{"startLine":64,"endLine":65}]
+=== 242 src/routes/(www)/products/[slug]/components/product-details.svelte	folding.json
+[{"startLine":383,"endLine":384,"kind":"comment"},{"startLine":385,"endLine":387},{"startLine":390,"endLine":393},{"startLine":391,"endLine":392},{"startLine":396,"endLine":400},{"startLine":403,"endLine":408},{"startLine":411,"endLine":418}]
+=== 33 src/routes/(www)/products/[slug]/components/product-gallery-section.svelte	folding.json
+[{"startLine":106,"endLine":109}]
+=== 146 src/routes/(www)/products/[slug]/components/product-gallery.svelte	folding.json
+[{"startLine":333,"endLine":334,"kind":"comment"},{"startLine":335,"endLine":336},{"startLine":339,"endLine":341},{"startLine":344,"endLine":345}]
+=== 91 src/routes/(www)/products/[slug]/components/product-meta-data-section.svelte	folding.json
+[{"startLine":28,"endLine":30},{"startLine":33,"endLine":40},{"startLine":43,"endLine":46}]
+=== 121 src/routes/(www)/products/[slug]/components/product-pricing.svelte	folding.json
+[{"startLine":40,"endLine":45},{"startLine":48,"endLine":51},{"startLine":54,"endLine":61},{"startLine":64,"endLine":68}]
+=== 129 src/routes/(www)/products/[slug]/components/product-reviews-section.svelte	folding.json
+[{"startLine":419,"endLine":422},{"startLine":425,"endLine":431},{"startLine":434,"endLine":437},{"startLine":440,"endLine":441}]
+=== 161 src/routes/(www)/products/[slug]/components/product-specifications.svelte	folding.json
+[{"startLine":112,"endLine":113},{"startLine":116,"endLine":122},{"startLine":125,"endLine":127},{"startLine":131,"endLine":132},{"startLine":135,"endLine":138}]
+=== 61 src/routes/(www)/products/[slug]/components/product-tags.svelte	folding.json
+[{"startLine":19,"endLine":20},{"startLine":23,"endLine":33}]
+=== 224 src/routes/(www)/products/[slug]/components/product-title-section.svelte	folding.json
+[{"startLine":92,"endLine":101},{"startLine":104,"endLine":110},{"startLine":113,"endLine":117},{"startLine":120,"endLine":121},{"startLine":124,"endLine":125},{"startLine":129,"endLine":130},{"startLine":133,"endLine":134}]
+=== 267 src/routes/(www)/products/[slug]/components/product-variation.svelte	folding.json
+[{"startLine":74,"endLine":75,"kind":"comment"},{"startLine":76,"endLine":82},{"startLine":85,"endLine":89},{"startLine":92,"endLine":109},{"startLine":112,"endLine":113},{"startLine":116,"endLine":119},{"startLine":122,"endLine":124},{"startLine":127,"endLine":129}]
+=== 198 src/routes/(www)/products/[slug]/components/related-products.svelte	folding.json
+[{"startLine":41,"endLine":42,"kind":"comment"},{"startLine":43,"endLine":46},{"startLine":49,"endLine":54},{"startLine":57,"endLine":63},{"startLine":66,"endLine":73},{"startLine":76,"endLine":77}]
+=== 33 src/routes/(www)/products/[slug]/components/size-guide-drawer.svelte	folding.json
+[{"startLine":132,"endLine":137}]
+=== 91 src/routes/(www)/products/[slug]/components/store-check.svelte	folding.json
+[{"startLine":83,"endLine":85},{"startLine":88,"endLine":92},{"startLine":95,"endLine":97}]
+=== 2 src/routes/(www)/profile/+page.svelte	folding.json
+[]
+=== 97 src/routes/(www)/reels/+page.svelte	folding.json
+[{"startLine":202,"endLine":203},{"startLine":205,"endLine":208},{"startLine":210,"endLine":213}]
+=== 2 src/routes/(www)/store/[slug]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/subscription-success/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/vendors/+page.svelte	folding.json
+[]
+=== 2 src/routes/(www)/vendors/[slug]/+error.svelte	folding.json
+[]
+=== 2 src/routes/+error.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]

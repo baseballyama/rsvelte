@@ -1,0 +1,335 @@
+# rsvelte pack 1
+=== 61 demos/plaintext-editor/src/App.svelte	folding.json
+[{"startLine":17,"endLine":21},{"startLine":24,"endLine":26}]
+=== 2 demos/plaintext-editor/src/PlainTextComposer.svelte	folding.json
+[]
+=== 91 demos/playground-lite/src/App.svelte	folding.json
+[{"startLine":53,"endLine":57},{"startLine":60,"endLine":63},{"startLine":66,"endLine":67}]
+=== 33 demos/playground-lite/src/InsertImageDialog.svelte	folding.json
+[{"startLine":117,"endLine":118}]
+=== 2 demos/playground-lite/src/RichTextComposer.svelte	folding.json
+[]
+=== 2 demos/playground-lite/src/ToolbarPlayground.svelte	folding.json
+[]
+=== 321 demos/playground-lite/src/settings/Settings.svelte	folding.json
+[{"startLine":110,"endLine":121},{"startLine":124,"endLine":133},{"startLine":136,"endLine":137},{"startLine":140,"endLine":141},{"startLine":144,"endLine":147},{"startLine":150,"endLine":151},{"startLine":154,"endLine":159},{"startLine":162,"endLine":170},{"startLine":163,"endLine":165},{"startLine":167,"endLine":169}]
+=== 211 demos/playground-lite/src/ui/Switch.svelte	folding.json
+[{"startLine":26,"endLine":32},{"startLine":35,"endLine":41},{"startLine":44,"endLine":56},{"startLine":59,"endLine":60},{"startLine":63,"endLine":72},{"startLine":75,"endLine":76},{"startLine":79,"endLine":80}]
+=== 91 demos/playground/src/App.svelte	folding.json
+[{"startLine":45,"endLine":49},{"startLine":52,"endLine":55},{"startLine":58,"endLine":59}]
+=== 2 demos/playground/src/RichTextComposer.svelte	folding.json
+[]
+=== 2 demos/playground/src/ToolbarPlayground.svelte	folding.json
+[]
+=== 321 demos/playground/src/settings/Settings.svelte	folding.json
+[{"startLine":117,"endLine":128},{"startLine":131,"endLine":140},{"startLine":143,"endLine":144},{"startLine":147,"endLine":148},{"startLine":151,"endLine":154},{"startLine":157,"endLine":158},{"startLine":161,"endLine":166},{"startLine":169,"endLine":177},{"startLine":170,"endLine":172},{"startLine":174,"endLine":176}]
+=== 271 demos/qalam/src/App.svelte	folding.json
+[{"startLine":35,"endLine":38},{"startLine":41,"endLine":45},{"startLine":48,"endLine":53},{"startLine":56,"endLine":58},{"startLine":61,"endLine":64},{"startLine":67,"endLine":71},{"startLine":74,"endLine":77},{"startLine":80,"endLine":89},{"startLine":92,"endLine":93}]
+=== 385 demos/qalam/src/lib/Editor.svelte	folding.json
+[{"startLine":281,"endLine":286},{"startLine":289,"endLine":295},{"startLine":298,"endLine":307},{"startLine":310,"endLine":311},{"startLine":314,"endLine":317},{"startLine":320,"endLine":324},{"startLine":327,"endLine":333},{"startLine":336,"endLine":337},{"startLine":340,"endLine":341},{"startLine":344,"endLine":346},{"startLine":349,"endLine":355},{"startLine":359,"endLine":360}]
+=== 161 demos/qalam/src/lib/InsertImageDialog.svelte	folding.json
+[{"startLine":202,"endLine":203},{"startLine":206,"endLine":209},{"startLine":212,"endLine":223},{"startLine":226,"endLine":227},{"startLine":230,"endLine":233}]
+=== 376 demos/qalam/src/lib/Settings.svelte	folding.json
+[{"startLine":57,"endLine":64},{"startLine":67,"endLine":73},{"startLine":76,"endLine":81},{"startLine":84,"endLine":88},{"startLine":91,"endLine":103},{"startLine":106,"endLine":107},{"startLine":110,"endLine":111},{"startLine":114,"endLine":121},{"startLine":124,"endLine":126},{"startLine":129,"endLine":138},{"startLine":141,"endLine":151},{"startLine":154,"endLine":155}]
+=== 737 demos/qalam/src/lib/Sidebar.svelte	folding.json
+[{"startLine":131,"endLine":140},{"startLine":143,"endLine":149},{"startLine":152,"endLine":156},{"startLine":159,"endLine":161},{"startLine":165,"endLine":178},{"startLine":181,"endLine":182},{"startLine":186,"endLine":187},{"startLine":190,"endLine":193},{"startLine":196,"endLine":197},{"startLine":200,"endLine":201},{"startLine":204,"endLine":206},{"startLine":209,"endLine":214},{"startLine":217,"endLine":226},{"startLine":229,"endLine":230},{"startLine":233,"endLine":234},{"startLine":237,"endLine":238},{"startLine":241,"endLine":246},{"startLine":249,"endLine":255},{"startLine":258,"endLine":260},{"startLine":263,"endLine":271},{"startLine":274,"endLine":289},{"startLine":292,"endLine":293},{"startLine":296,"endLine":298}]
+=== 2 demos/qalam/src/lib/Toolbar.svelte	folding.json
+[]
+=== 61 demos/richtext-editor/src/App.svelte	folding.json
+[{"startLine":20,"endLine":24},{"startLine":27,"endLine":29}]
+=== 2 demos/sveltekit/src/RichTextComposer.svelte	folding.json
+[]
+=== 61 demos/sveltekit/src/routes/+page.svelte	folding.json
+[{"startLine":20,"endLine":24},{"startLine":27,"endLine":29}]
+=== 2 packages/svelte-lexical/src/lib/components/actionbar/ActionBar.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/actionbar/ExportButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/actionbar/ImportButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/actionbar/ReadonlyButton.svelte	folding.json
+[]
+=== 91 packages/svelte-lexical/src/lib/components/generic/button/CloseCircleButton.svelte	folding.json
+[{"startLine":17,"endLine":25},{"startLine":28,"endLine":29},{"startLine":32,"endLine":34}]
+=== 225 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	folding.json
+[{"startLine":120,"endLine":121},{"startLine":124,"endLine":129},{"startLine":132,"endLine":138},{"startLine":141,"endLine":142},{"startLine":145,"endLine":153},{"startLine":155,"endLine":163},{"startLine":166,"endLine":170}]
+=== 2 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDropDown.svelte	folding.json
+[]
+=== 61 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	folding.json
+[{"startLine":73,"endLine":89},{"startLine":92,"endLine":99}]
+=== 2 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	folding.json
+[]
+=== 331 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	folding.json
+[{"startLine":55,"endLine":58},{"startLine":60,"endLine":61},{"startLine":63,"endLine":64},{"startLine":66,"endLine":67},{"startLine":69,"endLine":75},{"startLine":70,"endLine":71},{"startLine":73,"endLine":74},{"startLine":77,"endLine":78},{"startLine":80,"endLine":86},{"startLine":81,"endLine":82},{"startLine":84,"endLine":85}]
+=== 2 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/input/FileInput.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/input/NumberInput.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/input/TextInput.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/generic/theme/ThemeImage.svelte	folding.json
+[]
+=== 257 packages/svelte-lexical/src/lib/components/generic/theme/ThemeSelector.svelte	folding.json
+[{"startLine":154,"endLine":157},{"startLine":160,"endLine":170},{"startLine":173,"endLine":174},{"startLine":177,"endLine":187},{"startLine":190,"endLine":201},{"startLine":204,"endLine":205},{"startLine":208,"endLine":210},{"startLine":213,"endLine":216}]
+=== 2 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/richtext/ToolbarRichText.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/Divider.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/DropDownBackColorPicker.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/DropDownTextColorPicker.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	folding.json
+[]
+=== 61 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	folding.json
+[{"startLine":86,"endLine":88},{"startLine":91,"endLine":93}]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertBlueskyDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertColumnLayoutDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertHRDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertImageDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTableDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTweetDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertYoutubeDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/RedoButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/UndoButton.svelte	folding.json
+[]
+=== 33 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	folding.json
+[{"startLine":137,"endLine":138}]
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	folding.json
+[{"startLine":95,"endLine":96}]
+=== 2 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	folding.json
+[]
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUploadedDialogBody.svelte	folding.json
+[{"startLine":61,"endLine":62}]
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUriDialogBody.svelte	folding.json
+[{"startLine":49,"endLine":50}]
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	folding.json
+[{"startLine":81,"endLine":82}]
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	folding.json
+[{"startLine":77,"endLine":78}]
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	folding.json
+[{"startLine":75,"endLine":76}]
+=== 2 packages/svelte-lexical/src/lib/core/Composer.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/Decorator.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	folding.json
+[]
+=== 193 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	folding.json
+[{"startLine":167,"endLine":175},{"startLine":178,"endLine":179},{"startLine":182,"endLine":192},{"startLine":195,"endLine":201},{"startLine":204,"endLine":206},{"startLine":209,"endLine":211}]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	folding.json
+[]
+=== 65 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	folding.json
+[{"startLine":115,"endLine":116},{"startLine":119,"endLine":127}]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightShikiPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/MarkdownShortcut/MarkdownShortcutPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	folding.json
+[]
+=== 91 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	folding.json
+[{"startLine":46,"endLine":58},{"startLine":61,"endLine":64},{"startLine":62,"endLine":63}]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	folding.json
+[]
+=== 97 packages/svelte-lexical/src/lib/core/plugins/Table/TableCellResizerPlugin.svelte	folding.json
+[{"startLine":435,"endLine":437},{"startLine":440,"endLine":444},{"startLine":441,"endLine":443}]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/Table/TablePlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	folding.json
+[]
+=== 97 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	folding.json
+[{"startLine":772,"endLine":780},{"startLine":783,"endLine":785},{"startLine":788,"endLine":789}]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeViewPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	folding.json
+[]
+=== 31 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	folding.json
+[{"startLine":41,"endLine":44}]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/twitter/TweetComponent.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/youtube/YouTubeComponent.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	folding.json
+[]
+=== 121 packages/svelte-lexical/src/routes/+page.svelte	folding.json
+[{"startLine":45,"endLine":49},{"startLine":52,"endLine":55},{"startLine":58,"endLine":63},{"startLine":66,"endLine":71}]
+=== 31 packages/svelte-lexical/src/routes/GitHubButton.svelte	folding.json
+[{"startLine":20,"endLine":23}]
+=== 2 packages/svelte-lexical/src/routes/PlaygroundButton.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/RichTextComposer.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	folding.json
+[]
+=== 97 packages/svelte-lexical/src/routes/examples/+page.svelte	folding.json
+[{"startLine":100,"endLine":104},{"startLine":107,"endLine":109},{"startLine":112,"endLine":114}]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer1PlainText.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer1Toolbar.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer2RichTextBasic.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer2Toolbar.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer3RichTextAdv.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer3Toolbar.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer4RTLinks.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer4Toolbar.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer5Code.svelte	folding.json
+[]
+=== 2 packages/svelte-lexical/src/routes/examples/Composer5Toolbar.svelte	folding.json
+[]
+=== 31 packages/svelte-lexical/src/routes/examples/html/+page.svelte	folding.json
+[{"startLine":36,"endLine":38}]
+=== 2 packages/svelte-lexical/src/routes/examples/html/RichTextComposer.svelte	folding.json
+[]

@@ -1,0 +1,33 @@
+# rsvelte pack 1
+=== 2 src/lib/components/action.svelte	symbols.json
+[]
+=== 2 src/lib/components/code.svelte	symbols.json
+[]
+=== 258 src/lib/components/embed.svelte	symbols.json
+[{"name":".reveal","containerName":"style","range":{"start":{"line":151,"character":1},"end":{"line":158,"character":2}}},{"name":"@media (width > 600px)","containerName":"style","range":{"start":{"line":155,"character":2},"end":{"line":157,"character":3}}}]
+=== 2 src/lib/components/notes.svelte	symbols.json
+[]
+=== 2 src/lib/components/presentation.svelte	symbols.json
+[]
+=== 1127 src/lib/components/recorder.svelte	symbols.json
+[{"name":".recorder","containerName":"style","range":{"start":{"line":144,"character":1},"end":{"line":202,"character":2}}},{"name":"&[data-state='ready.countdown']","containerName":"style","range":{"start":{"line":158,"character":2},"end":{"line":163,"character":3}}},{"name":"& .circle","containerName":"style","range":{"start":{"line":159,"character":3},"end":{"line":162,"character":4}}},{"name":".record","containerName":"style","range":{"start":{"line":165,"character":2},"end":{"line":188,"character":3}}},{"name":"&:hover","containerName":"style","range":{"start":{"line":172,"character":3},"end":{"line":174,"character":4}}},{"name":".circle","containerName":"style","range":{"start":{"line":176,"character":3},"end":{"line":187,"character":4}}},{"name":".info","containerName":"style","range":{"start":{"line":190,"character":2},"end":{"line":201,"character":3}}},{"name":"& .shortcut","containerName":"style","range":{"start":{"line":193,"character":3},"end":{"line":195,"character":4}}},{"name":"& .description","containerName":"style","range":{"start":{"line":197,"character":3},"end":{"line":200,"character":4}}}]
+=== 2 src/lib/components/slide.svelte	symbols.json
+[]
+=== 2 src/lib/components/slides.svelte	symbols.json
+[]
+=== 122 src/lib/components/transition.svelte	symbols.json
+[{"name":".ignore","containerName":"style","range":{"start":{"line":164,"character":1},"end":{"line":166,"character":2}}}]
+=== 2 src/routes/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/file-based/+page.svelte	symbols.json
+[]
+=== 2 src/slides/100/slide.svelte	symbols.json
+[]
+=== 2 src/slides/200/slide.svelte	symbols.json
+[]
+=== 2 src/slides/300/slide.svelte	symbols.json
+[]
+=== 2 src/slides/400/slide.svelte	symbols.json
+[]
