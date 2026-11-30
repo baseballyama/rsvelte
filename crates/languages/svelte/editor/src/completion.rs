@@ -96,30 +96,27 @@ struct Offer<'a> {
 impl Offer<'_> {
     fn items(&self) -> Vec<Completion> {
         let offset = self.offset;
-        let Some(element) = self.markup.at(offset) else {
-            return self.references();
-        };
-        let tag = element.name.text(self.text);
-        let in_start_tag = offset < element.start_tag_end
-            || (element.start_tag_open && offset == element.start_tag_end);
-        if in_start_tag {
-            // The server leaves a component's attributes to the TypeScript part.
-            if is_component(tag) {
-                return Vec::new();
+        let element = self.markup.at(offset);
+        if let Some(element) = element {
+            let tag = element.name.text(self.text);
+            let in_start_tag = offset < element.start_tag_end
+                || (element.start_tag_open && offset == element.start_tag_end);
+            if in_start_tag {
+                // The server leaves a component's attributes to the TypeScript part.
+                if is_component(tag) {
+                    return Vec::new();
+                }
+                return self.in_start_tag(element, tag);
             }
-            return self.in_start_tag(element, tag);
-        }
-        // The server's scanner reads no markup in a script or a style sheet.
-        if tag.eq_ignore_ascii_case("script") || tag.eq_ignore_ascii_case("style") {
-            let in_content = element.end_tag.is_none_or(|(end_tag, _)| offset <= end_tag);
-            if in_content {
+            // The server's scanner reads no markup in a script or a style sheet.
+            let raw = tag.eq_ignore_ascii_case("script") || tag.eq_ignore_ascii_case("style");
+            if raw && element.end_tag.is_none_or(|(end_tag, _)| offset <= end_tag) {
                 return Vec::new();
             }
         }
-        if let Some((end_tag, name)) = element.end_tag
-            && offset > end_tag
-        {
-            if offset < end_tag + 2 || offset > name.end_offset {
+        // An element's end tag, or one being typed that closes none yet.
+        if let Some((end_tag, name)) = self.markup.end_tag_at(offset) {
+            if offset < end_tag + 2 {
                 return Vec::new();
             }
             let name_end = if offset == end_tag + 2 && name.start_offset != offset {
@@ -128,6 +125,12 @@ impl Offer<'_> {
                 name.end_offset
             };
             return self.end_tags(end_tag + 1, false, name_end);
+        }
+        if element
+            .and_then(|e| e.end_tag)
+            .is_some_and(|(end_tag, _)| offset > end_tag)
+        {
+            return Vec::new();
         }
         self.references()
     }
