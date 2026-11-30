@@ -19,19 +19,23 @@ export function canonical(ast: unknown): string {
 }
 
 /**
- * The modern AST, kept as the sha256 of its canonical JSON: the AST is many times the size of the
+ * The modern AST, strict or loose, kept as the sha256 of its canonical JSON: the AST is many times the size of the
  * component, so the corpus records whether it matches, not the AST. A parse error is itself the
  * expected result.
  */
 const task: Task = {
 	id: 'svelte.parse',
 	oracles: ['svelte'],
-	variants: [{ id: 'modern', options: { modern: true } }],
+	variants: [
+		{ id: 'modern', options: { modern: true } },
+		// What an editor reads while the component is being typed.
+		{ id: 'loose', options: { modern: true, loose: true } },
+	],
 	appliesTo: (unit) => unit.lang === 'svelte',
-	run: (_unit, src): Record<string, Artifact> => {
+	run: (_unit, src, variant): Record<string, Artifact> => {
 		let ast: unknown;
 		try {
-			ast = parse(src, { modern: true });
+			ast = parse(src, variant.options as { modern: true; loose?: boolean });
 		} catch (e) {
 			if (!(e as { code?: string }).code) throw e;
 			return {

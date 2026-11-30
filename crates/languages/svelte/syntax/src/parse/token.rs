@@ -60,6 +60,16 @@ impl Parser<'_, '_> {
     /// The tokens and comments the builder recorded for the part from `start_offset` to
     /// `end_offset`, and the whitespace between them; the parser goes on after the last of them.
     /// A comment after the part (`{a /* c */}`) is one of them.
+    /// Forgets the tokens from `offset` on, for a parser that reads from there again.
+    pub(super) fn rewind_tokens(&mut self, offset: u32) {
+        let tokens = &mut self.component.tokens;
+        let kept = tokens
+            .iter()
+            .rposition(|token| token.span.start_offset < offset)
+            .map_or(0, |at| at + 1);
+        tokens.truncate(kept);
+    }
+
     pub(super) fn javascript_region(&mut self, start_offset: u32, end_offset: u32) {
         let recorded = self.builder.recorded();
         let end_offset = recorded.end().map_or(end_offset, |end| end.max(end_offset));

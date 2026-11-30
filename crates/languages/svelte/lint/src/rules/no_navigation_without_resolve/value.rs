@@ -17,6 +17,7 @@ use rsvelte_typescript_semantic::static_value::{StaticValues, Value};
 use rustc_hash::FxHashMap;
 
 use super::super::shared::kit_navigation::{Script, has_scheme, is_empty_url, string, template};
+use super::declared::Declared;
 use super::each::{Item, array_index, property_name};
 use super::{Allow, Url};
 
@@ -31,6 +32,7 @@ pub(super) struct Check<'s, 'a> {
     pub(super) statics: StaticValues<'a>,
     /// The names `{#each}` contexts declare.
     pub(super) items: FxHashMap<SymbolId, Item<'a>>,
+    pub(super) declared: Declared<'s, 'a>,
 }
 
 /// What a check is following, so that values that refer to themselves end: the constants and
@@ -354,6 +356,9 @@ impl<'a> Check<'_, 'a> {
         allow: Allow,
         visited: &mut Visited,
     ) -> bool {
+        if self.declared.allowed(node, allow.nullish) {
+            return true;
+        }
         match node {
             Expression::Identifier(identifier) => {
                 if let Some(allowed) =

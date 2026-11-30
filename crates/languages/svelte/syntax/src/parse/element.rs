@@ -3,7 +3,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::ExpressionIdentifier;
 
 use super::whitespace::is_ascii_ecmascript_whitespace;
-use super::{AutoClosed, End, ParseResult, Parser, is_void};
+use super::{AutoClosed, Close, End, Markup, ParseResult, Parser, StartTagEnd, is_void};
 use crate::names::{META_TAGS, is_component_name, is_valid_element_name};
 use crate::syntax_tree::{
     AttributeKind, AttributeValue, ClosingTag, ElementEnd, ImplicitlyClosed, Part, Range,
@@ -59,8 +59,9 @@ impl<'a> Parser<'a, '_> {
     pub(super) fn element(&mut self, at_root: bool) -> ParseResult<Option<Read>> {
         let start_offset = self.position;
         self.eat_token(TokenType::TagOpen, 1);
-        // Upstream's `read_until` stops at the trimmed end before it reads the name.
-        if self.position >= self.source_text.len() {
+        // Upstream's `read_until` stops at the trimmed end before it reads the name; the loose
+        // parser reads no name there.
+        if self.position >= self.source_text.len() && !self.loose() {
             return self.unexpected_eof();
         }
         let name = self.tag_name();
@@ -70,7 +71,7 @@ impl<'a> Parser<'a, '_> {
         }
         if at_root
             && matches!(name_text, "script" | "style")
-            && !(self.self_closing_blocks && self.self_closing_block_ahead())
+            && !(self.markup == Markup::SelfClosingBlocks && self.self_closing_block_ahead())
         {
             self.script_or_style(start_offset, name_text)?;
             return Ok(None);
@@ -84,7 +85,9 @@ impl<'a> Parser<'a, '_> {
                  svelte:fragment or svelte:boundary",
             );
         }
-        let component_name = is_component_name(name_text);
+        // `<div.`, being typed, is a component to the loose parser.
+        let component_name =
+            is_component_name(name_text) || (self.loose() && name_text.ends_with('.'));
         if !is_valid_element_name(name_text) && !component_name {
             return Self::err_at(name, "tag_invalid_name", TAG_INVALID_NAME);
         }
@@ -109,7 +112,8 @@ impl<'a> Parser<'a, '_> {
         let component = component_name
             .then(|| self.component_reference(name))
             .flatten();
-        let (attributes, self_closing) = self.attributes()?;
+        let (attributes, start_tag_end) = self.attributes()?;
+        let self_closing = start_tag_end == StartTagEnd::SelfClose;
         if name_text == "svelte:component" {
             self.component_this(start_offset, attributes)?;
         }
@@ -121,17 +125,25 @@ impl<'a> Parser<'a, '_> {
             "slot" => self.ancestry.shadow_root,
             _ => true,
         };
-        let (children, closed, warned) = if self_closing || is_void(name_text) {
-            (self.empty_range(), ElementEnd::StartTag, None)
-        } else if name_text == "textarea" {
-            (self.textarea_children()?, ElementEnd::EndTag, None)
-        } else if matches!(name_text, "script" | "style") {
-            (self.raw_children(name_text)?, ElementEnd::EndTag, None)
-        } else {
-            self.element_children(name_text, regular, component_name, attributes, start_offset)?
-        };
-        let span = Span::new(start_offset as u32, self.position as u32);
-        let element = self.push_node(TemplateNode::Element {
+        let (children, closed, warned, close) =
+            if start_tag_end != StartTagEnd::Close || is_void(name_text) {
+                (
+                    self.empty_range(),
+                    ElementEnd::StartTag,
+                    None,
+                    self.close_here(),
+                )
+            } else if name_text == "textarea" {
+                let children = self.textarea_children()?;
+                (children, ElementEnd::EndTag, None, self.close_here())
+            } else if matches!(name_text, "script" | "style") {
+                let children = self.raw_children(name_text)?;
+                (children, ElementEnd::EndTag, None, self.close_here())
+            } else {
+                self.element_children(name_text, regular, component_name, attributes, start_offset)?
+            };
+        let span = Span::new(start_offset as u32, close.end);
+        let node = TemplateNode::Element {
             name,
             component,
             attributes,
@@ -140,7 +152,8 @@ impl<'a> Parser<'a, '_> {
             self_closing,
             end: closed,
             span,
-        });
+        };
+        let element = self.push_closed(node, close);
         if let Some(by) = warned {
             (self.component.implicitly_closed).push(ImplicitlyClosed { element, by });
         }
@@ -159,7 +172,7 @@ impl<'a> Parser<'a, '_> {
         component: bool,
         attributes: Range,
         start_offset: usize,
-    ) -> ParseResult<(Range, ElementEnd, Option<ClosingTag>)> {
+    ) -> ParseResult<(Range, ElementEnd, Option<ClosingTag>, Close)> {
         let ancestry = self.ancestry;
         if name == "svelte:head" {
             self.ancestry.head = true;
@@ -176,8 +189,19 @@ impl<'a> Parser<'a, '_> {
         });
         self.ancestry = ancestry;
         let children = children?;
+        if self.loose()
+            && !self.rest().starts_with('<')
+            && let Some(close) = self.implicit_close()
+        {
+            let end = if close.left_open {
+                ElementEnd::LeftOpen
+            } else {
+                ElementEnd::AncestorEndTag
+            };
+            return Ok((children, end, None, close));
+        }
         let (end, warned) = self.end_tag(name, regular)?;
-        Ok((children, end, warned))
+        Ok((children, end, warned, self.close_here()))
     }
 
     fn has_attribute(&self, attributes: Range, name: &str) -> bool {
@@ -251,15 +275,17 @@ impl<'a> Parser<'a, '_> {
             let by = ClosingTag::Start(Span::new(at + 1, at + 1 + by.len() as u32));
             return Ok((ElementEnd::NextStartTag, Some(by)));
         };
-        if self.position + 2 >= self.source_text.len() {
+        if self.position + 2 >= self.source_text.len() && !self.loose() {
             return self.unexpected_eof();
         }
         let closing = peek_tag_name(after);
         if closing != name {
-            if regular {
+            // The loose parser closes any element at an ancestor's end tag.
+            if regular || self.loose() {
                 // Upstream takes an end tag naming the element a start tag closed last as meant
-                // for that one, and does not warn about the elements it closes on the way.
-                let by = (self.auto_closed.is_none_or(|a| a.name != closing))
+                // for that one, and does not warn about the elements it closes on the way, nor
+                // about any but a regular element.
+                let by = (regular && self.auto_closed.is_none_or(|a| a.name != closing))
                     .then(|| ClosingTag::End(Span::new(at + 2, at + 2 + closing.len() as u32)));
                 return Ok((ElementEnd::AncestorEndTag, by));
             }

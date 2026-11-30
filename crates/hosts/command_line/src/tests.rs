@@ -58,6 +58,7 @@ fn plugin_tasks_and_type_views_select_their_own_documents() {
                 "svelte.compile.sourcemap/server",
                 "svelte.compile.warnings",
                 "svelte.parse/modern",
+                "svelte.parse/loose",
                 "svelte.format/default",
                 "svelte.lint/default",
                 rsvelte_svelte_typescript_projection::TASK,

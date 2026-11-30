@@ -8,6 +8,7 @@ use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_svelte_syntax::syntax_tree::{AttributeValue, Component, TagAttributes, TemplateNode};
 
+use crate::is_javascript_space;
 use crate::outline::{self, Item};
 
 /// The identifier of the task that writes each component's symbols.
@@ -136,11 +137,6 @@ fn name(tag: &str, id: Option<&str>, class: Option<&str>) -> String {
         name.push('?');
     }
     name
-}
-
-/// Whether JavaScript's `\s` matches `c`.
-const fn is_javascript_space(c: char) -> bool {
-    (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}'
 }
 
 /// `symbols` as the official server lists them, each after the one it is in.

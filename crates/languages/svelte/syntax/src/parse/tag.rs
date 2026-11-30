@@ -1,6 +1,7 @@
 use oxc_allocator::ArenaVec;
 use oxc_ast::ast::{
-    Expression, Statement, VariableDeclaration, VariableDeclarationKind, VariableDeclarator,
+    BindingPattern, Expression, Statement, VariableDeclaration, VariableDeclarationKind,
+    VariableDeclarator,
 };
 use oxc_parser::Kind;
 use oxc_span::GetSpan;
@@ -8,6 +9,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{DeclarationIdentifier, document_span};
 
 use super::javascript::javascript_failure;
+use super::loose::find_matching_bracket;
 use super::{ParseResult, Parser};
 use crate::syntax_tree::{Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
@@ -59,6 +61,9 @@ impl Parser<'_, '_> {
                 return Ok(None);
             }
             Err(error) => {
+                if let Some(unread) = self.unread_declaration(start_offset, mark) {
+                    return Ok(Some(unread));
+                }
                 let failure = javascript_failure(error);
                 // Upstream reads a statement that runs to the end of the input as unclosed.
                 if failure.span.start_offset as usize == self.source_text.len() {
@@ -87,6 +92,42 @@ impl Parser<'_, '_> {
         };
         self.javascript_region(start_offset, next);
         Ok(Some(self.builder.keep_declaration(declaration.unbox())))
+    }
+
+    /// The loose parser's declaration for one at `start` that does not parse: upstream's, with
+    /// one declarator without a name, up to the tag's `}`.
+    fn unread_declaration(&mut self, start: u32, mark: usize) -> Option<DeclarationIdentifier> {
+        if !self.loose() {
+            return None;
+        }
+        let end = find_matching_bracket(self.source_text, start as usize, b'{')?;
+        self.builder.rewind(mark);
+        self.position = end;
+        self.token(TokenType::JavaScript(Kind::Undetermined), start as usize);
+        let end = end as u32;
+        let kind = if self.source_text[start as usize..].starts_with("const") {
+            VariableDeclarationKind::Const
+        } else {
+            VariableDeclarationKind::Let
+        };
+        let nodes = self.builder.nodes();
+        let at = oxc_span::Span::new(end, end);
+        let declarator = VariableDeclarator::new(
+            at,
+            BindingPattern::new_binding_identifier(at, "", &nodes),
+            None,
+            None,
+            false,
+            &nodes,
+        );
+        let declaration = VariableDeclaration::new(
+            oxc_span::Span::new(start, end),
+            kind,
+            ArenaVec::from_value_in(declarator, &nodes),
+            false,
+            &nodes,
+        );
+        Some(self.builder.keep_declaration(declaration))
     }
 
     /// Whether an expression at `start` runs to the tag's `}`, read and then forgotten.
@@ -142,8 +183,8 @@ impl Parser<'_, '_> {
         }
         if self.eat_marker('@', "debug") {
             let list_start = self.component.debug_identifiers.len();
-            self.skip_ws();
-            if self.peek() != Some(b'}') {
+            // Upstream reads the expression from right after `debug`.
+            if !super::whitespace::trim_whitespace_start(self.rest()).starts_with('}') {
                 let identifiers = match self.read_expression()? {
                     Expression::SequenceExpression(sequence) => sequence.unbox().expressions,
                     expression => ArenaVec::from_value_in(expression, &self.builder.nodes()),
@@ -182,6 +223,7 @@ impl Parser<'_, '_> {
             return self.expected_token("=");
         }
         self.eat_token(TokenType::JavaScript(Kind::Eq), 1);
+        self.skip_ws();
         let expression_start = self.position;
         let initializer = self.read_expression()?;
         let at = initializer.span();

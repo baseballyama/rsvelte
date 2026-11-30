@@ -2635,6 +2635,8 @@
 [{"startLine":0,"endLine":8}]
 === 29 compiler/phases/phase3_transform/client/tests/projected_replacement_crossing_removed_typescript_falls_back/9070ccecab26f416.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 29 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	folding.json
 [{"startLine":0,"endLine":3}]
 === 29 compiler/phases/phase3_transform/client/tests/projected_typescript_wrapped_rune_initializer_falls_back/cf035a9e44bfa458.svelte	folding.json

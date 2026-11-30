@@ -56222,6 +56222,21 @@ export default function Ecfb15b1a6c7599a($$renderer) {
 		count++;
 	}
 }
+=== 245 ts_assertion_assignment_targets/assertion_targets_are_erased_from_codegen/7556fcf6e120499a.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function _556fcf6e120499a($$renderer) {
+	let count = 0;
+
+	function f() {
+		count++;
+		--count;
+		count += 1;
+		count = 3;
+	}
+
+	$$renderer.push(`<button>${$.escape(count)}</button>`);
+}
 === 167 ts_assertion_assignment_targets/compound_assignment_lhs_preserves_wrapper/cf2aa1dbca1f2b33.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -56350,6 +56365,18 @@ export default function _805ee718480eb55($$renderer) {
 	function f() {
 		obj.p = 1;
 	}
+}
+=== 207 ts_assertion_assignment_targets/state_writes_through_an_assertion_target_still_reach_the_runtime/2968f4e0362e206c.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function _968f4e0362e206c($$renderer) {
+	let count = 0;
+
+	function f() {
+		count++;
+	}
+
+	$$renderer.push(`<button>${$.escape(count)}</button>`);
 }
 === 142 ts_assertion_expressions/as_cast_inside_for_of_body_is_erased/3bc82466da4a8919.svelte	js
 import * as $ from 'svelte/internal/server';

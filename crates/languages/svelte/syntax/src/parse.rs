@@ -13,6 +13,7 @@ mod element_rules;
 mod fragment;
 mod identifier;
 mod javascript;
+mod loose;
 mod module;
 mod options;
 mod pattern;
@@ -20,6 +21,7 @@ mod script;
 mod sequence;
 mod snippet;
 mod tag;
+mod template;
 mod token;
 mod whitespace;
 
@@ -32,14 +34,11 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::performance::buffer_pool;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_kernel::source::tokens::Tokens;
-use rsvelte_typescript_tree::{SyntaxError, Tree, TreeBuilder, TypeScriptReader};
+use rsvelte_typescript_tree::{Tree, TreeBuilder, TypeScriptReader};
 use rustc_hash::FxHashSet;
+use template::Template;
 
-use crate::syntax_tree::{
-    Attribute, Component, ImplicitlyClosed, Part, Range, Script, Style, TemplateNode,
-    TemplateNodeIdentifier, TokenType,
-};
+use crate::syntax_tree::{Component, Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
 type ParseResult<T> = Result<T, Diagnostic>;
 
@@ -93,9 +92,6 @@ impl<'a> From<&'a ParseError> for &'a Diagnostic {
 /// default stack.
 pub const MAX_NESTING: u32 = 1 << 16;
 
-const ESTIMATED_BYTES_PER_TOKEN: usize = 4;
-const INITIAL_TOKEN_CAPACITY_LIMIT: usize = 8192;
-
 /// The TypeScript grammar rules oxc checks and acorn-typescript, upstream's parser, does not.
 ///
 /// Upstream compiles each one, such as a class member without an implementation (2390, 2391),
@@ -122,7 +118,32 @@ pub const ACORN_UNCHECKED_TYPESCRIPT_RULES: &[&str] = &[
 /// support. A style sheet's error alone is kept on
 /// [`Style::sheet`](crate::syntax_tree::Style::sheet); [`crate::fully_parsed`] reports it.
 pub fn parse(source_text: &str) -> Result<Component, ParseError> {
-    parse_with(source_text, Scripts::Read, false)
+    parse_with(source_text, Scripts::Read, Markup::Compiler)
+}
+
+/// The component as upstream's `parse(source, { loose: true })` reads it, for an editor: an
+/// expression that does not parse is an empty identifier, and an element or block left open
+/// ends with the component.
+///
+/// # Errors
+///
+/// As [`parse`], at what even the loose parser refuses, such as a script's syntax error.
+pub fn parse_loose(source_text: &str) -> Result<Component, ParseError> {
+    parse_with(source_text, Scripts::Read, Markup::Loose)
+}
+
+/// The component as [`parse_loose`] reads its markup and [`parse_reading_scripts_as_typescript`]
+/// its scripts, for an editor that reads the markup while it is typed.
+///
+/// # Errors
+///
+/// As [`parse_loose`], outside the scripts.
+pub fn parse_loose_reading_scripts_as_typescript(source_text: &str) -> ParseResult<Component> {
+    Ok(parse_with(
+        source_text,
+        Scripts::ReadAsTypeScript,
+        Markup::Loose,
+    )?)
 }
 
 /// The component as svelte2tsx parses it: with each script's content left out, so a script's
@@ -132,7 +153,7 @@ pub fn parse(source_text: &str) -> Result<Component, ParseError> {
 ///
 /// As [`parse`], for the markup.
 pub fn parse_without_scripts(source_text: &str) -> ParseResult<Component> {
-    Ok(parse_with(source_text, Scripts::Left, false)?)
+    Ok(parse_with(source_text, Scripts::Left, Markup::Compiler)?)
 }
 
 /// The component as Prettier's Svelte plugin reads it.
@@ -145,7 +166,11 @@ pub fn parse_without_scripts(source_text: &str) -> ParseResult<Component> {
 ///
 /// As [`parse`], outside the scripts.
 pub fn parse_reading_scripts_as_typescript(source_text: &str) -> ParseResult<Component> {
-    Ok(parse_with(source_text, Scripts::ReadAsTypeScript, false)?)
+    Ok(parse_with(
+        source_text,
+        Scripts::ReadAsTypeScript,
+        Markup::Compiler,
+    )?)
 }
 
 /// The component as svelte-check's checker reads svelte2tsx's output.
@@ -160,7 +185,7 @@ pub fn parse_reading_scripts_as_typescript(source_text: &str) -> ParseResult<Com
 ///
 /// As [`parse`], outside the scripts.
 pub fn parse_as_checked(source_text: &str) -> ParseResult<Component> {
-    let component = parse_with(source_text, Scripts::ReadAsChecked, false)?;
+    let component = parse_with(source_text, Scripts::ReadAsChecked, Markup::Compiler)?;
     // The compiler's language came first; svelte2tsx's can differ only by the script tags.
     let read_as = |component: &Component| {
         [&component.instance, &component.module]
@@ -172,7 +197,13 @@ pub fn parse_as_checked(source_text: &str) -> ParseResult<Component> {
     if read_as(&component) == typescript {
         return Ok(component);
     }
-    Ok(parse_as(source_text, Scripts::ReadAsChecked, false, typescript).0?)
+    Ok(parse_as(
+        source_text,
+        Scripts::ReadAsChecked,
+        Markup::Compiler,
+        typescript,
+    )
+    .0?)
 }
 
 /// The component as svelte-eslint-parser reads it: as
@@ -183,7 +214,21 @@ pub fn parse_as_checked(source_text: &str) -> ParseResult<Component> {
 ///
 /// As [`parse_reading_scripts_as_typescript`].
 pub fn parse_as_svelte_eslint_parser(source_text: &str) -> ParseResult<Component> {
-    Ok(parse_with(source_text, Scripts::ReadAsTypeScript, true)?)
+    Ok(parse_with(
+        source_text,
+        Scripts::ReadAsTypeScript,
+        Markup::SelfClosingBlocks,
+    )?)
+}
+
+/// The markup the parser accepts beyond the compiler's.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Markup {
+    Compiler,
+    /// A self-closing `<script …/>` or `<style …/>` at the root, read as a plain element.
+    SelfClosingBlocks,
+    /// What upstream's loose parser accepts.
+    Loose,
 }
 
 /// How the parser reads each script's content.
@@ -202,10 +247,10 @@ enum Scripts {
 fn parse_with(
     source_text: &str,
     scripts: Scripts,
-    self_closing_blocks: bool,
+    markup: Markup,
 ) -> Result<Component, ParseError> {
     rsvelte_markup_syntax::script_language::parse_guessing_typescript(source_text, |typescript| {
-        parse_as(source_text, scripts, self_closing_blocks, typescript)
+        parse_as(source_text, scripts, markup, typescript)
     })
 }
 
@@ -214,7 +259,7 @@ fn parse_with(
 fn parse_as(
     source_text: &str,
     scripts: Scripts,
-    self_closing_blocks: bool,
+    markup: Markup,
     typescript: bool,
 ) -> (Result<Component, ParseError>, Option<bool>) {
     let mut lang_read = None;
@@ -238,7 +283,7 @@ fn parse_as(
             meta_tags: 0,
             depth: 0,
             scripts,
-            self_closing_blocks,
+            markup,
             ancestry: Ancestry::default(),
             auto_closed: None,
         };
@@ -334,79 +379,23 @@ fn svelte_error(
     }
 }
 
-/// The component without its JavaScript, while the parser fills the arena.
-struct Template {
-    nodes: Vec<TemplateNode>,
-    children: Vec<TemplateNodeIdentifier>,
-    attributes: Vec<Attribute>,
-    parts: Vec<Part>,
-    modifiers: Vec<Span>,
-    debug_identifiers: Vec<rsvelte_typescript_tree::ExpressionIdentifier>,
-    tag_comments: Vec<Span>,
-    implicitly_closed: Vec<ImplicitlyClosed>,
-    root: Range,
-    module: Option<Script>,
-    instance: Option<Script>,
-    style: Option<Style>,
-    script_typescript_errors: Vec<SyntaxError>,
-    tokens: Tokens<TokenType>,
+/// How a start tag ends.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum StartTagEnd {
+    /// `>`
+    Close,
+    /// `/>`
+    SelfClose,
+    /// Not at all, which only the loose parser reads.
+    Open,
 }
 
-impl Template {
-    fn new(source_len: usize) -> Self {
-        Self {
-            nodes: buffer_pool::take_keyed::<Component, _>(),
-            children: buffer_pool::take_keyed::<Component, _>(),
-            attributes: buffer_pool::take_keyed::<Component, _>(),
-            parts: buffer_pool::take_keyed::<Component, _>(),
-            modifiers: buffer_pool::take_keyed::<Component, _>(),
-            debug_identifiers: buffer_pool::take_keyed::<Component, _>(),
-            // Rare, so it starts without an allocation instead of from the pool.
-            tag_comments: Vec::new(),
-            implicitly_closed: Vec::new(),
-            root: Range::default(),
-            module: None,
-            instance: None,
-            style: None,
-            script_typescript_errors: Vec::new(),
-            // Long text regions need few tokens even when the source is large.
-            tokens: Tokens::with_capacity(
-                (source_len / ESTIMATED_BYTES_PER_TOKEN).min(INITIAL_TOKEN_CAPACITY_LIMIT),
-            ),
-        }
-    }
-
-    fn into_component(mut self, javascript: Tree) -> Component {
-        Component {
-            javascript,
-            nodes: std::mem::take(&mut self.nodes),
-            children: std::mem::take(&mut self.children),
-            attributes: std::mem::take(&mut self.attributes),
-            parts: std::mem::take(&mut self.parts),
-            modifiers: std::mem::take(&mut self.modifiers),
-            debug_identifiers: std::mem::take(&mut self.debug_identifiers),
-            tag_comments: std::mem::take(&mut self.tag_comments),
-            implicitly_closed: std::mem::take(&mut self.implicitly_closed),
-            root: self.root,
-            module: self.module.take(),
-            instance: self.instance.take(),
-            style: self.style.take(),
-            script_typescript_errors: std::mem::take(&mut self.script_typescript_errors),
-            tokens: std::mem::take(&mut self.tokens),
-        }
-    }
-}
-
-/// A component that does not parse gives its buffers back, as a parsed one does when dropped.
-impl Drop for Template {
-    fn drop(&mut self) {
-        buffer_pool::give_keyed::<Component, _>(std::mem::take(&mut self.nodes));
-        buffer_pool::give_keyed::<Component, _>(std::mem::take(&mut self.children));
-        buffer_pool::give_keyed::<Component, _>(std::mem::take(&mut self.attributes));
-        buffer_pool::give_keyed::<Component, _>(std::mem::take(&mut self.parts));
-        buffer_pool::give_keyed::<Component, _>(std::mem::take(&mut self.modifiers));
-        buffer_pool::give_keyed::<Component, _>(std::mem::take(&mut self.debug_identifiers));
-    }
+/// Where an element or block ends.
+#[derive(Clone, Copy)]
+struct Close {
+    end: u32,
+    /// The component ends inside it, which only the loose parser reads.
+    left_open: bool,
 }
 
 /// What closes the fragment being read.
@@ -442,8 +431,7 @@ struct Parser<'a, 'b> {
     /// How many fragments are open.
     depth: u32,
     scripts: Scripts,
-    /// Whether a self-closing `<script …/>` or `<style …/>` at the root is a plain element.
-    self_closing_blocks: bool,
+    markup: Markup,
     ancestry: Ancestry,
     /// Upstream's `last_auto_closed_tag`.
     auto_closed: Option<AutoClosed<'a>>,
@@ -478,6 +466,11 @@ impl<'a> Parser<'a, '_> {
         } else {
             SourceType::mjs()
         }
+    }
+
+    /// Whether this is upstream's loose parser.
+    fn loose(&self) -> bool {
+        self.markup == Markup::Loose
     }
 
     /// Upstream's error `code` at the current position.
@@ -566,6 +559,15 @@ impl<'a> Parser<'a, '_> {
     fn push_node(&mut self, node: TemplateNode) -> TemplateNodeIdentifier {
         self.component.nodes.push(node);
         (self.component.nodes.len() - 1) as TemplateNodeIdentifier
+    }
+
+    /// `node`, an element or block that ends as `close` says.
+    fn push_closed(&mut self, node: TemplateNode, close: Close) -> TemplateNodeIdentifier {
+        let node = self.push_node(node);
+        if close.left_open {
+            self.component.left_open.push(node);
+        }
+        node
     }
 
     fn finish_children(&mut self, children_start: usize) -> Range {

@@ -5864,6 +5864,9 @@ c32f129bb4394edcee7ac0ef7bd4e064e05aa51770416deaefb4946710b312e7
 === 65 compiler/phases/phase3_transform/client/tests/projected_replacement_crossing_removed_typescript_falls_back/9070ccecab26f416.svelte	ast.sha256
 7b0ac67a4a26c94000cf4d9d5d250101e67f9198bf7a973660accc5d739052b0
 
+=== 65 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	ast.sha256
+34513356d8aa0354080fc291b08b6c5e077749469879e07809dc6cf4ea65ee7a
+
 === 65 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	ast.sha256
 b0161ad604a91edca60ea12bc3e548129af604e8dcaaa8ca0a415f21290445a8
 

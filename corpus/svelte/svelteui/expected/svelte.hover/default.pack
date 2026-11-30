@@ -1,0 +1,2333 @@
+# rsvelte pack 1
+=== 121 apps/docs/src/lib/components/Global.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+174:2 174:2-174:8 markdown a8665280a436c6a6
+
+=== 367 apps/docs/src/lib/components/Logo.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+12:1 12:1-12:2 markdown ba0d23d7185bacf3
+12:3 12:3-12:7 markdown 28c0fbbad6ac323d
+12:18 12:18-12:23 markdown 628a1473bdeda401
+20:2 20:2-20:3 markdown ba0d23d7185bacf3
+22:1 22:1-22:6 markdown d347c7749687dae8
+27:2 27:2-27:7 markdown d347c7749687dae8
+
+=== 496 apps/docs/src/lib/components/homepage/AllComponents.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+36:8 36:8-36:24 markdown a6a3e003dcad035c
+44:7 44:7-44:8 markdown ba0d23d7185bacf3
+44:9 44:9-44:13 markdown 28c0fbbad6ac323d
+48:8 48:8-48:9 markdown ba0d23d7185bacf3
+53:7 53:7-53:23 markdown a6a3e003dcad035c
+54:8 54:8-54:12 markdown 4f98cdfa25ef64fd
+54:39 54:39-54:43 markdown 4f98cdfa25ef64fd
+55:8 55:8-55:24 markdown a6a3e003dcad035c
+57:7 57:7-57:23 markdown a6a3e003dcad035c
+
+=== 235 apps/docs/src/lib/components/homepage/Features.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
+6:5 6:5-6:7 markdown d7ab264a65702248
+19:8 19:8-19:24 markdown a6a3e003dcad035c
+28:2 28:2-28:5 markdown 4a87e9ccd6f2c172
+
+=== 160 apps/docs/src/lib/components/mainpages/NextSteps.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+28:6 28:6-28:22 markdown a6a3e003dcad035c
+
+=== 499 apps/docs/src/lib/theme/components/Example.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:10 markdown 628a1473bdeda401
+1:2 1:2-1:5 markdown 4a87e9ccd6f2c172
+1:6 1:6-1:11 markdown 628a1473bdeda401
+2:3 2:3-2:7 markdown 4f98cdfa25ef64fd
+2:8 2:8-2:12 markdown 1bf8fce143f82713
+3:3 3:3-3:6 markdown 4a87e9ccd6f2c172
+4:2 4:2-4:5 markdown 4a87e9ccd6f2c172
+4:6 4:6-4:11 markdown 628a1473bdeda401
+5:3 5:3-5:7 markdown 4f98cdfa25ef64fd
+5:8 5:8-5:12 markdown 1bf8fce143f82713
+6:3 6:3-6:6 markdown 4a87e9ccd6f2c172
+7:2 7:2-7:5 markdown 4a87e9ccd6f2c172
+
+=== 520 apps/docs/src/routes/+error.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:12 markdown 948730f17a93de49
+5:2 5:2-5:7 markdown 893e93df97a5536c
+5:15 5:15-5:20 markdown 893e93df97a5536c
+6:2 6:2-6:13 markdown 948730f17a93de49
+8:1 8:1-8:3 markdown b2007c53bd8a317c
+8:21 8:21-8:23 markdown b2007c53bd8a317c
+10:1 10:1-10:2 markdown ba0d23d7185bacf3
+10:3 10:3-10:7 markdown 28c0fbbad6ac323d
+10:36 10:36-10:37 markdown ba0d23d7185bacf3
+12:1 12:1-12:6 markdown d347c7749687dae8
+20:2 20:2-20:7 markdown d347c7749687dae8
+
+=== 1461 apps/docs/src/routes/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+15:2 15:2-15:8 markdown a8665280a436c6a6
+22:1 22:1-22:12 markdown 948730f17a93de49
+23:2 23:2-23:7 markdown 893e93df97a5536c
+23:87 23:87-23:92 markdown 893e93df97a5536c
+24:2 24:2-24:13 markdown 948730f17a93de49
+28:2 28:2-28:5 markdown 4a87e9ccd6f2c172
+28:6 28:6-28:11 markdown 628a1473bdeda401
+29:3 29:3-29:5 markdown b2007c53bd8a317c
+29:6 29:6-29:11 markdown 628a1473bdeda401
+31:4 31:4-31:6 markdown 95e8acb7033bd885
+31:7 31:7-31:12 markdown 628a1473bdeda401
+32:4 32:4-32:8 markdown c1dc2f3cd5014b5c
+32:9 32:9-32:14 markdown 628a1473bdeda401
+32:69 32:69-32:73 markdown c1dc2f3cd5014b5c
+33:4 33:4-33:6 markdown b2007c53bd8a317c
+34:3 34:3-34:4 markdown d23d57b2c55694f8
+34:5 34:5-34:10 markdown 628a1473bdeda401
+37:4 37:4-37:5 markdown d23d57b2c55694f8
+39:4 39:4-39:5 markdown ba0d23d7185bacf3
+39:6 39:6-39:10 markdown 28c0fbbad6ac323d
+49:5 49:5-49:6 markdown ba0d23d7185bacf3
+50:4 50:4-50:5 markdown ba0d23d7185bacf3
+50:6 50:6-50:10 markdown 28c0fbbad6ac323d
+60:5 60:5-60:6 markdown ba0d23d7185bacf3
+62:3 62:3-62:6 markdown 4a87e9ccd6f2c172
+83:4 83:4-83:6 markdown 95e8acb7033bd885
+93:4 93:4-93:5 markdown ba0d23d7185bacf3
+93:6 93:6-93:10 markdown 28c0fbbad6ac323d
+94:76 94:76-94:77 markdown ba0d23d7185bacf3
+96:4 96:4-96:5 markdown ba0d23d7185bacf3
+96:6 96:6-96:10 markdown 28c0fbbad6ac323d
+100:5 100:5-100:6 markdown ba0d23d7185bacf3
+105:1 105:1-105:6 markdown d347c7749687dae8
+214:2 214:2-214:7 markdown d347c7749687dae8
+
+=== 159 configuration/storybook/ThemeDecorator.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+21:2 21:2-21:6 markdown 4f98cdfa25ef64fd
+
+=== 197 packages/svelteui-composables/src/actions/use-click-outside/use-click-outside.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+11:2 11:2-11:5 markdown 4a87e9ccd6f2c172
+16:3 16:3-16:6 markdown 4a87e9ccd6f2c172
+
+=== 197 packages/svelteui-composables/src/actions/use-focus-trap/use-focus-trap.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+14:2 14:2-14:5 markdown 4a87e9ccd6f2c172
+25:3 25:3-25:6 markdown 4a87e9ccd6f2c172
+
+=== 447 packages/svelteui-composables/src/actions/use-move/use-move.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+21:2 21:2-21:5 markdown 4a87e9ccd6f2c172
+26:2 26:2-26:7 markdown 7192e58e17b618a3
+28:3 28:3-28:6 markdown 4a87e9ccd6f2c172
+29:3 29:3-29:8 markdown 7192e58e17b618a3
+34:3 34:3-34:6 markdown 4a87e9ccd6f2c172
+35:2 35:2-35:5 markdown 4a87e9ccd6f2c172
+35:6 35:6-35:11 markdown 7192e58e17b618a3
+37:3 37:3-37:6 markdown 4a87e9ccd6f2c172
+
+=== 118 packages/svelteui-composables/src/utilities/use-debounce/use-debounce.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+
+=== 191 packages/svelteui-composables/test/actions/components/use-focus.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:6 markdown 01ba790ba8f17476
+4:7 4:7-4:9 markdown d7ab264a65702248
+
+=== 1766 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+12:4 12:4-12:7 markdown 4a87e9ccd6f2c172
+12:8 12:8-12:12 markdown c3698922b32933d6
+12:41 12:41-12:44 markdown 4a87e9ccd6f2c172
+18:4 18:4-18:7 markdown 4a87e9ccd6f2c172
+18:8 18:8-18:12 markdown c3698922b32933d6
+18:39 18:39-18:42 markdown 4a87e9ccd6f2c172
+23:4 23:4-23:7 markdown 4a87e9ccd6f2c172
+23:8 23:8-23:12 markdown c3698922b32933d6
+23:46 23:46-23:49 markdown 4a87e9ccd6f2c172
+37:4 37:4-37:7 markdown 4a87e9ccd6f2c172
+37:8 37:8-37:12 markdown c3698922b32933d6
+37:41 37:41-37:44 markdown 4a87e9ccd6f2c172
+43:4 43:4-43:7 markdown 4a87e9ccd6f2c172
+43:8 43:8-43:12 markdown c3698922b32933d6
+43:39 43:39-43:42 markdown 4a87e9ccd6f2c172
+48:4 48:4-48:7 markdown 4a87e9ccd6f2c172
+48:8 48:8-48:12 markdown c3698922b32933d6
+48:46 48:46-48:49 markdown 4a87e9ccd6f2c172
+58:4 58:4-58:7 markdown 4a87e9ccd6f2c172
+58:8 58:8-58:12 markdown c3698922b32933d6
+58:41 58:41-58:44 markdown 4a87e9ccd6f2c172
+64:4 64:4-64:7 markdown 4a87e9ccd6f2c172
+64:8 64:8-64:12 markdown c3698922b32933d6
+64:39 64:39-64:42 markdown 4a87e9ccd6f2c172
+69:4 69:4-69:7 markdown 4a87e9ccd6f2c172
+69:8 69:8-69:12 markdown c3698922b32933d6
+69:46 69:46-69:49 markdown 4a87e9ccd6f2c172
+77:2 77:2-77:8 markdown 600c68a0ae85886c
+78:2 78:2-78:10 markdown b928462069533b30
+81:18 81:18-81:24 markdown 600c68a0ae85886c
+86:4 86:4-86:7 markdown 4a87e9ccd6f2c172
+86:8 86:8-86:12 markdown c3698922b32933d6
+86:41 86:41-86:44 markdown 4a87e9ccd6f2c172
+92:4 92:4-92:7 markdown 4a87e9ccd6f2c172
+92:8 92:8-92:12 markdown c3698922b32933d6
+92:39 92:39-92:42 markdown 4a87e9ccd6f2c172
+97:4 97:4-97:7 markdown 4a87e9ccd6f2c172
+97:8 97:8-97:12 markdown c3698922b32933d6
+97:46 97:46-97:49 markdown 4a87e9ccd6f2c172
+
+=== 239 packages/svelteui-core/src/components/ActionIcon/ActionIcon.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+30:2 30:2-30:5 markdown 4a87e9ccd6f2c172
+30:6 30:6-30:11 markdown 7192e58e17b618a3
+41:3 41:3-41:6 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelteui-core/src/components/Alert/Alert.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-core/src/components/AppShell/AppShell.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+25:3 25:3-25:6 markdown 4a87e9ccd6f2c172
+25:7 25:7-25:12 markdown 7192e58e17b618a3
+25:56 25:56-25:59 markdown 4a87e9ccd6f2c172
+
+=== 242 packages/svelteui-core/src/components/AspectRatio/AspectRatio.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+14:3 14:3-14:6 markdown 4a87e9ccd6f2c172
+14:7 14:7-14:12 markdown 7192e58e17b618a3
+14:54 14:54-14:57 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelteui-core/src/components/Badge/Badge.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 372 packages/svelteui-core/src/components/Blockquote/Blockquote.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+16:3 16:3-16:6 markdown 4a87e9ccd6f2c172
+16:7 16:7-16:12 markdown 7192e58e17b618a3
+19:5 19:5-19:20 markdown e5a9c4c38d0b481d
+19:21 19:21-19:25 markdown c3698922b32933d6
+19:49 19:49-19:64 markdown e5a9c4c38d0b481d
+21:4 21:4-21:7 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelteui-core/src/components/Breadcrumbs/Breadcrumbs.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 239 packages/svelteui-core/src/components/Button/Button.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+32:2 32:2-32:5 markdown 4a87e9ccd6f2c172
+32:6 32:6-32:11 markdown 7192e58e17b618a3
+41:3 41:3-41:6 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelteui-core/src/components/Card/Card.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 239 packages/svelteui-core/src/components/Checkbox/Checkbox.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+18:2 18:2-18:5 markdown 4a87e9ccd6f2c172
+18:6 18:6-18:11 markdown 7192e58e17b618a3
+22:3 22:3-22:6 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelteui-core/src/components/Chip/Chip.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 631 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+38:2 38:2-38:3 markdown d23d57b2c55694f8
+38:30 38:30-38:34 markdown a7818e199f0a6626
+38:64 38:64-38:68 markdown a7818e199f0a6626
+38:71 38:71-38:72 markdown d23d57b2c55694f8
+50:2 50:2-50:3 markdown d23d57b2c55694f8
+50:30 50:30-50:34 markdown a7818e199f0a6626
+50:64 50:64-50:68 markdown a7818e199f0a6626
+50:71 50:71-50:72 markdown d23d57b2c55694f8
+55:3 55:3-55:4 markdown d23d57b2c55694f8
+55:25 55:25-55:26 markdown d23d57b2c55694f8
+70:3 70:3-70:4 markdown d23d57b2c55694f8
+70:29 70:29-70:30 markdown d23d57b2c55694f8
+
+=== 285 packages/svelteui-core/src/components/Collapse/Collapse.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+23:2 23:2-23:5 markdown 4a87e9ccd6f2c172
+23:28 23:28-23:31 markdown 4a87e9ccd6f2c172
+50:2 50:2-50:5 markdown 4a87e9ccd6f2c172
+50:19 50:19-50:22 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelteui-core/src/components/Divider/Divider.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 1463 packages/svelteui-core/src/components/FileUpload/FileUpload.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+26:2 26:2-26:5 markdown 4a87e9ccd6f2c172
+26:6 26:6-26:11 markdown 7192e58e17b618a3
+28:3 28:3-28:6 markdown 4a87e9ccd6f2c172
+34:2 34:2-34:5 markdown 4a87e9ccd6f2c172
+34:6 34:6-34:11 markdown 7192e58e17b618a3
+52:3 52:3-52:6 markdown 4a87e9ccd6f2c172
+56:2 56:2-56:5 markdown 4a87e9ccd6f2c172
+56:6 56:6-56:11 markdown 7192e58e17b618a3
+65:3 65:3-65:5 markdown 95e8acb7033bd885
+74:3 74:3-74:5 markdown 95e8acb7033bd885
+83:3 83:3-83:5 markdown 95e8acb7033bd885
+92:3 92:3-92:6 markdown 4a87e9ccd6f2c172
+96:2 96:2-96:5 markdown 4a87e9ccd6f2c172
+96:6 96:6-96:11 markdown 7192e58e17b618a3
+106:3 106:3-106:6 markdown 4a87e9ccd6f2c172
+110:2 110:2-110:5 markdown 4a87e9ccd6f2c172
+110:6 110:6-110:11 markdown 7192e58e17b618a3
+124:3 124:3-124:5 markdown 88c024ceb6d93417
+124:6 124:6-124:11 markdown 7192e58e17b618a3
+126:5 126:5-126:7 markdown 2e61b345764dc70b
+127:5 127:5-127:10 markdown 7192e58e17b618a3
+129:6 129:6-129:9 markdown 32412d12a26be5b5
+129:10 129:10-129:15 markdown 7192e58e17b618a3
+129:45 129:45-129:48 markdown 91fec07bf9c054e3
+129:65 129:65-129:68 markdown b1a3da843748b154
+130:6 130:6-130:10 markdown c1dc2f3cd5014b5c
+130:11 130:11-130:16 markdown 7192e58e17b618a3
+130:41 130:41-130:45 markdown c1dc2f3cd5014b5c
+134:6 134:6-134:8 markdown 2e61b345764dc70b
+136:4 136:4-136:6 markdown 88c024ceb6d93417
+137:3 137:3-137:6 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelteui-core/src/components/Flex/Flex.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 329 packages/svelteui-core/src/components/IconRenderer/IconRenderer.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+38:2 38:2-38:6 markdown c1dc2f3cd5014b5c
+38:25 38:25-38:29 markdown c1dc2f3cd5014b5c
+40:2 40:2-40:4 markdown 95e8acb7033bd885
+41:2 41:2-41:6 markdown c1dc2f3cd5014b5c
+41:20 41:20-41:24 markdown c1dc2f3cd5014b5c
+
+=== 409 packages/svelteui-core/src/components/IconRenderer/IconRendererUsage.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+30:2 30:2-30:8 markdown a8665280a436c6a6
+47:2 47:2-47:4 markdown 95e8acb7033bd885
+56:2 56:2-56:4 markdown 95e8acb7033bd885
+65:2 65:2-65:4 markdown 95e8acb7033bd885
+71:3 71:3-71:6 markdown 4a87e9ccd6f2c172
+71:7 71:7-71:11 markdown c3698922b32933d6
+71:32 71:32-71:35 markdown 4a87e9ccd6f2c172
+81:2 81:2-81:4 markdown 95e8acb7033bd885
+
+=== 371 packages/svelteui-core/src/components/Input/Input.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+36:3 36:3-36:18 markdown e5a9c4c38d0b481d
+36:19 36:19-36:23 markdown c3698922b32933d6
+38:4 38:4-38:19 markdown e5a9c4c38d0b481d
+44:3 44:3-44:18 markdown e5a9c4c38d0b481d
+44:19 44:19-44:23 markdown c3698922b32933d6
+46:4 46:4-46:19 markdown e5a9c4c38d0b481d
+
+=== 115 packages/svelteui-core/src/components/JsonInput/JsonInput.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-core/src/components/Loader/Loader.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-core/src/components/Mark/Mark.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 297 packages/svelteui-core/src/components/Menu/Menu.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+13:2 13:2-13:8 markdown a8665280a436c6a6
+106:2 106:2-106:4 markdown 59f5ed1c010e0a67
+108:4 108:4-108:6 markdown 2e61b345764dc70b
+108:16 108:16-108:18 markdown 2e61b345764dc70b
+110:3 110:3-110:5 markdown 59f5ed1c010e0a67
+
+=== 203 packages/svelteui-core/src/components/Modal/Modal.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+43:4 43:4-43:5 markdown d23d57b2c55694f8
+43:11 43:11-43:12 markdown d23d57b2c55694f8
+
+=== 245 packages/svelteui-core/src/components/NativeSelect/NativeSelect.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+49:3 49:3-49:18 markdown e5a9c4c38d0b481d
+49:19 49:19-49:23 markdown c3698922b32933d6
+49:42 49:42-49:57 markdown e5a9c4c38d0b481d
+
+=== 243 packages/svelteui-core/src/components/NumberInput/NumberInput.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+28:3 28:3-28:18 markdown e5a9c4c38d0b481d
+28:19 28:19-28:23 markdown c3698922b32933d6
+30:4 30:4-30:19 markdown e5a9c4c38d0b481d
+
+=== 115 packages/svelteui-core/src/components/Paper/Paper.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-core/src/components/PasswordInput/PasswordInput.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-core/src/components/Progress/Progress.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 634 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+39:2 39:2-39:3 markdown d23d57b2c55694f8
+39:30 39:30-39:34 markdown a7818e199f0a6626
+39:48 39:48-39:52 markdown a7818e199f0a6626
+39:55 39:55-39:56 markdown d23d57b2c55694f8
+51:2 51:2-51:3 markdown d23d57b2c55694f8
+51:30 51:30-51:34 markdown a7818e199f0a6626
+51:48 51:48-51:52 markdown a7818e199f0a6626
+51:55 51:55-51:56 markdown d23d57b2c55694f8
+56:3 56:3-56:4 markdown d23d57b2c55694f8
+56:25 56:25-56:26 markdown d23d57b2c55694f8
+72:3 72:3-72:4 markdown d23d57b2c55694f8
+72:29 72:29-72:30 markdown d23d57b2c55694f8
+
+=== 0 packages/svelteui-core/src/components/SegmentedControl/SegmentedControl.svelte	hover.txt
+
+=== 115 packages/svelteui-core/src/components/Stack/Stack.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-core/src/components/Switch/Switch.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 243 packages/svelteui-core/src/components/Tabs/Tabs.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+64:4 64:4-64:19 markdown e5a9c4c38d0b481d
+64:20 64:20-64:24 markdown c3698922b32933d6
+66:5 66:5-66:20 markdown e5a9c4c38d0b481d
+
+=== 115 packages/svelteui-core/src/components/Text/Text.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 243 packages/svelteui-core/src/components/TextInput/TextInput.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+52:3 52:3-52:18 markdown e5a9c4c38d0b481d
+52:19 52:19-52:23 markdown c3698922b32933d6
+54:4 54:4-54:19 markdown e5a9c4c38d0b481d
+
+=== 115 packages/svelteui-core/src/components/Textarea/Textarea.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-core/src/components/Title/Title.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelteui-dates/src/components/Month/Month.stories.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 323 packages/svelteui-demos/src/demos/composables/actions/use-click-outside/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+33:2 33:2-33:8 markdown a8665280a436c6a6
+36:2 36:2-36:5 markdown 4a87e9ccd6f2c172
+37:2 37:2-37:7 markdown 7192e58e17b618a3
+65:3 65:3-65:6 markdown 4a87e9ccd6f2c172
+
+=== 200 packages/svelteui-demos/src/demos/composables/actions/use-clipboard/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+33:1 33:1-33:7 markdown a8665280a436c6a6
+45:2 45:2-45:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/composables/actions/use-download/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+30:1 30:1-30:7 markdown a8665280a436c6a6
+39:2 39:2-39:8 markdown a8665280a436c6a6
+
+=== 285 packages/svelteui-demos/src/demos/composables/actions/use-focus/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+30:1 30:1-30:7 markdown a8665280a436c6a6
+39:2 39:2-39:8 markdown a8665280a436c6a6
+42:2 42:2-42:3 markdown d23d57b2c55694f8
+42:18 42:18-42:19 markdown d23d57b2c55694f8
+
+=== 242 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/target.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+30:1 30:1-30:7 markdown a8665280a436c6a6
+30:8 30:8-30:12 markdown c3c057cf2310ba0b
+39:2 39:2-39:8 markdown a8665280a436c6a6
+
+=== 241 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+29:2 29:2-29:8 markdown a8665280a436c6a6
+33:2 33:2-33:5 markdown 4a87e9ccd6f2c172
+
+=== 450 packages/svelteui-demos/src/demos/composables/actions/use-io/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+33:1 33:1-33:7 markdown a8665280a436c6a6
+39:2 39:2-39:8 markdown a8665280a436c6a6
+42:2 42:2-42:5 markdown 4a87e9ccd6f2c172
+42:6 42:6-42:11 markdown 7192e58e17b618a3
+43:3 43:3-43:6 markdown 4a87e9ccd6f2c172
+43:33 43:33-43:42 markdown 9e90654a600e6f2d
+49:4 49:4-49:7 markdown 4a87e9ccd6f2c172
+50:3 50:3-50:6 markdown 4a87e9ccd6f2c172
+
+=== 367 packages/svelteui-demos/src/demos/composables/actions/use-lazy/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+29:3 29:3-29:4 markdown d23d57b2c55694f8
+33:4 33:4-33:5 markdown d23d57b2c55694f8
+35:2 35:2-35:5 markdown 32412d12a26be5b5
+35:89 35:89-35:92 markdown b1a3da843748b154
+
+=== 286 packages/svelteui-demos/src/demos/composables/actions/use-lock-scroll/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+33:2 33:2-33:8 markdown a8665280a436c6a6
+37:3 37:3-37:19 markdown a6a3e003dcad035c
+37:65 37:65-37:69 markdown c3698922b32933d6
+
+=== 408 packages/svelteui-demos/src/demos/composables/actions/use-long-press/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+34:2 34:2-34:8 markdown a8665280a436c6a6
+36:1 36:1-36:7 markdown a8665280a436c6a6
+42:2 42:2-42:8 markdown a8665280a436c6a6
+45:2 45:2-45:5 markdown 4a87e9ccd6f2c172
+46:3 46:3-46:8 markdown 01ba790ba8f17476
+48:3 48:3-48:6 markdown 4a87e9ccd6f2c172
+59:3 59:3-59:4 markdown d23d57b2c55694f8
+59:62 59:62-59:63 markdown d23d57b2c55694f8
+
+=== 571 packages/svelteui-demos/src/demos/composables/actions/use-move/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+26:8 26:8-26:12 markdown c3c057cf2310ba0b
+40:2 40:2-40:8 markdown a8665280a436c6a6
+42:1 42:1-42:4 markdown 4a87e9ccd6f2c172
+47:1 47:1-47:6 markdown 7192e58e17b618a3
+49:2 49:2-49:5 markdown 4a87e9ccd6f2c172
+50:2 50:2-50:7 markdown 7192e58e17b618a3
+55:2 55:2-55:5 markdown 4a87e9ccd6f2c172
+56:1 56:1-56:4 markdown 4a87e9ccd6f2c172
+56:5 56:5-56:10 markdown 7192e58e17b618a3
+58:2 58:2-58:5 markdown 4a87e9ccd6f2c172
+
+=== 406 packages/svelteui-demos/src/demos/composables/actions/use-persistent-tab/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+25:1 25:1-25:7 markdown a8665280a436c6a6
+30:2 30:2-30:8 markdown a8665280a436c6a6
+33:2 33:2-33:8 markdown 600c68a0ae85886c
+33:9 33:9-33:17 markdown b928462069533b30
+35:3 35:3-35:9 markdown 600c68a0ae85886c
+37:2 37:2-37:5 markdown 4a87e9ccd6f2c172
+39:3 39:3-39:6 markdown 4a87e9ccd6f2c172
+
+=== 367 packages/svelteui-demos/src/demos/composables/actions/use-portal/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+33:1 33:1-33:7 markdown a8665280a436c6a6
+38:2 38:2-38:8 markdown a8665280a436c6a6
+42:3 42:3-42:6 markdown 4a87e9ccd6f2c172
+42:36 42:36-42:39 markdown 4a87e9ccd6f2c172
+44:2 44:2-44:5 markdown 4a87e9ccd6f2c172
+51:3 51:3-51:6 markdown 4a87e9ccd6f2c172
+
+=== 200 packages/svelteui-demos/src/demos/composables/utilities/use-debounce/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+35:1 35:1-35:7 markdown a8665280a436c6a6
+48:2 48:2-48:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/composables/utilities/use-eye-dropper/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+33:1 33:1-33:7 markdown a8665280a436c6a6
+39:2 39:2-39:8 markdown a8665280a436c6a6
+
+=== 282 packages/svelteui-demos/src/demos/composables/utilities/use-focus-within/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+36:2 36:2-36:8 markdown a8665280a436c6a6
+38:1 38:1-38:7 markdown a8665280a436c6a6
+46:2 46:2-46:8 markdown a8665280a436c6a6
+48:1 48:1-48:4 markdown 4a87e9ccd6f2c172
+55:2 55:2-55:5 markdown 4a87e9ccd6f2c172
+
+=== 373 packages/svelteui-demos/src/demos/composables/utilities/use-hash/persist.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+29:2 29:2-29:3 markdown d23d57b2c55694f8
+29:39 29:39-29:40 markdown b45b44ace4ce0ca1
+29:47 29:47-29:48 markdown b45b44ace4ce0ca1
+29:51 29:51-29:52 markdown d23d57b2c55694f8
+
+=== 373 packages/svelteui-demos/src/demos/composables/utilities/use-hash/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+28:2 28:2-28:3 markdown d23d57b2c55694f8
+28:21 28:21-28:22 markdown b45b44ace4ce0ca1
+28:29 28:29-28:30 markdown b45b44ace4ce0ca1
+28:33 28:33-28:34 markdown d23d57b2c55694f8
+
+=== 373 packages/svelteui-demos/src/demos/composables/utilities/use-id/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+28:2 28:2-28:3 markdown d23d57b2c55694f8
+28:19 28:19-28:20 markdown b45b44ace4ce0ca1
+28:29 28:29-28:30 markdown b45b44ace4ce0ca1
+28:33 28:33-28:34 markdown d23d57b2c55694f8
+
+=== 373 packages/svelteui-demos/src/demos/composables/utilities/use-os/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+23:2 23:2-23:8 markdown a8665280a436c6a6
+26:2 26:2-26:3 markdown d23d57b2c55694f8
+26:16 26:16-26:17 markdown b45b44ace4ce0ca1
+26:24 26:24-26:25 markdown b45b44ace4ce0ca1
+26:28 26:28-26:29 markdown d23d57b2c55694f8
+
+=== 285 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/options.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+30:2 30:2-30:8 markdown a8665280a436c6a6
+33:2 33:2-33:5 markdown 4a87e9ccd6f2c172
+33:22 33:22-33:25 markdown 4a87e9ccd6f2c172
+
+=== 285 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+32:2 32:2-32:8 markdown a8665280a436c6a6
+35:2 35:2-35:5 markdown 4a87e9ccd6f2c172
+35:22 35:22-35:25 markdown 4a87e9ccd6f2c172
+
+=== 200 packages/svelteui-demos/src/demos/composables/utilities/use-throttle/usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+35:2 35:2-35:8 markdown a8665280a436c6a6
+37:1 37:1-37:7 markdown a8665280a436c6a6
+50:2 50:2-50:8 markdown a8665280a436c6a6
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.chevron.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+34:1 34:1-34:7 markdown a8665280a436c6a6
+34:8 34:8-34:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+41:3 41:3-41:6 markdown 4a87e9ccd6f2c172
+41:7 41:7-41:11 markdown c3698922b32933d6
+41:40 41:40-41:43 markdown 4a87e9ccd6f2c172
+46:3 46:3-46:6 markdown 4a87e9ccd6f2c172
+46:7 46:7-46:11 markdown c3698922b32933d6
+46:38 46:38-46:41 markdown 4a87e9ccd6f2c172
+51:3 51:3-51:6 markdown 4a87e9ccd6f2c172
+51:7 51:7-51:11 markdown c3698922b32933d6
+51:45 51:45-51:48 markdown 4a87e9ccd6f2c172
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.controlled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+31:1 31:1-31:7 markdown a8665280a436c6a6
+31:8 31:8-31:12 markdown c3c057cf2310ba0b
+35:2 35:2-35:8 markdown a8665280a436c6a6
+39:3 39:3-39:6 markdown 4a87e9ccd6f2c172
+39:7 39:7-39:11 markdown c3698922b32933d6
+39:40 39:40-39:43 markdown 4a87e9ccd6f2c172
+44:3 44:3-44:6 markdown 4a87e9ccd6f2c172
+44:7 44:7-44:11 markdown c3698922b32933d6
+44:38 44:38-44:41 markdown 4a87e9ccd6f2c172
+49:3 49:3-49:6 markdown 4a87e9ccd6f2c172
+49:7 49:7-49:11 markdown c3698922b32933d6
+49:45 49:45-49:48 markdown 4a87e9ccd6f2c172
+
+=== 617 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.custom.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+57:2 57:2-57:8 markdown a8665280a436c6a6
+59:1 59:1-59:7 markdown a8665280a436c6a6
+59:8 59:8-59:12 markdown c3c057cf2310ba0b
+62:2 62:2-62:8 markdown a8665280a436c6a6
+66:3 66:3-66:6 markdown 4a87e9ccd6f2c172
+66:7 66:7-66:11 markdown c3698922b32933d6
+76:4 76:4-76:7 markdown 4a87e9ccd6f2c172
+83:3 83:3-83:6 markdown 4a87e9ccd6f2c172
+83:7 83:7-83:11 markdown c3698922b32933d6
+93:4 93:4-93:7 markdown 4a87e9ccd6f2c172
+99:3 99:3-99:6 markdown 4a87e9ccd6f2c172
+99:7 99:7-99:11 markdown c3698922b32933d6
+109:4 109:4-109:7 markdown 4a87e9ccd6f2c172
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.data.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+36:2 36:2-36:8 markdown a8665280a436c6a6
+38:1 38:1-38:7 markdown a8665280a436c6a6
+38:8 38:8-38:12 markdown c3c057cf2310ba0b
+40:2 40:2-40:8 markdown a8665280a436c6a6
+53:3 53:3-53:6 markdown 4a87e9ccd6f2c172
+53:7 53:7-53:11 markdown c3698922b32933d6
+53:40 53:40-53:43 markdown 4a87e9ccd6f2c172
+58:3 58:3-58:6 markdown 4a87e9ccd6f2c172
+58:7 58:7-58:11 markdown c3698922b32933d6
+58:38 58:38-58:41 markdown 4a87e9ccd6f2c172
+63:3 63:3-63:6 markdown 4a87e9ccd6f2c172
+63:7 63:7-63:11 markdown c3698922b32933d6
+63:45 63:45-63:48 markdown 4a87e9ccd6f2c172
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.default.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+29:1 29:1-29:7 markdown a8665280a436c6a6
+29:8 29:8-29:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+35:3 35:3-35:6 markdown 4a87e9ccd6f2c172
+35:7 35:7-35:11 markdown c3698922b32933d6
+35:40 35:40-35:43 markdown 4a87e9ccd6f2c172
+40:3 40:3-40:6 markdown 4a87e9ccd6f2c172
+40:7 40:7-40:11 markdown c3698922b32933d6
+40:38 40:38-40:41 markdown 4a87e9ccd6f2c172
+45:3 45:3-45:6 markdown 4a87e9ccd6f2c172
+45:7 45:7-45:11 markdown c3698922b32933d6
+45:45 45:45-45:48 markdown 4a87e9ccd6f2c172
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.defaultMultiple.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+29:1 29:1-29:7 markdown a8665280a436c6a6
+29:8 29:8-29:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+35:3 35:3-35:6 markdown 4a87e9ccd6f2c172
+35:7 35:7-35:11 markdown c3698922b32933d6
+35:40 35:40-35:43 markdown 4a87e9ccd6f2c172
+40:3 40:3-40:6 markdown 4a87e9ccd6f2c172
+40:7 40:7-40:11 markdown c3698922b32933d6
+40:38 40:38-40:41 markdown 4a87e9ccd6f2c172
+45:3 45:3-45:6 markdown 4a87e9ccd6f2c172
+45:7 45:7-45:11 markdown c3698922b32933d6
+45:45 45:45-45:48 markdown 4a87e9ccd6f2c172
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.disabled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+33:1 33:1-33:7 markdown a8665280a436c6a6
+33:8 33:8-33:12 markdown c3c057cf2310ba0b
+35:2 35:2-35:8 markdown a8665280a436c6a6
+39:3 39:3-39:6 markdown 4a87e9ccd6f2c172
+39:7 39:7-39:11 markdown c3698922b32933d6
+39:40 39:40-39:43 markdown 4a87e9ccd6f2c172
+44:3 44:3-44:6 markdown 4a87e9ccd6f2c172
+44:7 44:7-44:11 markdown c3698922b32933d6
+44:38 44:38-44:41 markdown 4a87e9ccd6f2c172
+49:3 49:3-49:6 markdown 4a87e9ccd6f2c172
+49:7 49:7-49:11 markdown c3698922b32933d6
+49:45 49:45-49:48 markdown 4a87e9ccd6f2c172
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.noTransition.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+29:1 29:1-29:7 markdown a8665280a436c6a6
+29:8 29:8-29:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+35:3 35:3-35:6 markdown 4a87e9ccd6f2c172
+35:7 35:7-35:11 markdown c3698922b32933d6
+35:40 35:40-35:43 markdown 4a87e9ccd6f2c172
+40:3 40:3-40:6 markdown 4a87e9ccd6f2c172
+40:7 40:7-40:11 markdown c3698922b32933d6
+40:38 40:38-40:41 markdown 4a87e9ccd6f2c172
+45:3 45:3-45:6 markdown 4a87e9ccd6f2c172
+45:7 45:7-45:11 markdown c3698922b32933d6
+45:45 45:45-45:48 markdown 4a87e9ccd6f2c172
+
+=== 623 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.transitionDuration.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+29:1 29:1-29:7 markdown a8665280a436c6a6
+29:8 29:8-29:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+35:3 35:3-35:6 markdown 4a87e9ccd6f2c172
+35:7 35:7-35:11 markdown c3698922b32933d6
+35:40 35:40-35:43 markdown 4a87e9ccd6f2c172
+40:3 40:3-40:6 markdown 4a87e9ccd6f2c172
+40:7 40:7-40:11 markdown c3698922b32933d6
+40:38 40:38-40:41 markdown 4a87e9ccd6f2c172
+45:3 45:3-45:6 markdown 4a87e9ccd6f2c172
+45:7 45:7-45:11 markdown c3698922b32933d6
+45:45 45:45-45:48 markdown 4a87e9ccd6f2c172
+
+=== 242 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.close.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 233 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.colors.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:7 markdown a8665280a436c6a6
+9:8 9:8-9:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.variants.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+36:2 36:2-36:8 markdown a8665280a436c6a6
+
+=== 538 packages/svelteui-demos/src/demos/core/Affix/Affix.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+35:1 35:1-35:7 markdown a8665280a436c6a6
+35:8 35:8-35:12 markdown c3c057cf2310ba0b
+41:2 41:2-41:8 markdown a8665280a436c6a6
+43:1 43:1-43:14 markdown a71b7aa3e22d2b8e
+43:15 43:15-43:24 markdown 7bf5d45aa0343816
+48:3 48:3-48:6 markdown 4a87e9ccd6f2c172
+50:5 50:5-50:20 markdown e5a9c4c38d0b481d
+50:21 50:21-50:25 markdown c3698922b32933d6
+52:6 52:6-52:21 markdown e5a9c4c38d0b481d
+55:4 55:4-55:7 markdown 4a87e9ccd6f2c172
+
+=== 242 packages/svelteui-demos/src/demos/core/Anchor/Anchor.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.responsive.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+42:2 42:2-42:8 markdown a8665280a436c6a6
+44:1 44:1-44:7 markdown a8665280a436c6a6
+47:2 47:2-47:8 markdown a8665280a436c6a6
+
+=== 285 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+39:2 39:2-39:8 markdown a8665280a436c6a6
+41:1 41:1-41:7 markdown a8665280a436c6a6
+54:2 54:2-54:8 markdown a8665280a436c6a6
+86:2 86:2-86:6 markdown 4f98cdfa25ef64fd
+86:33 86:33-86:37 markdown 4f98cdfa25ef64fd
+
+=== 200 packages/svelteui-demos/src/demos/core/AspectRatio/AspectRatio.demo.image.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 327 packages/svelteui-demos/src/demos/core/AspectRatio/AspectRatio.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+20:2 20:2-20:8 markdown a8665280a436c6a6
+23:2 23:2-23:5 markdown 4a87e9ccd6f2c172
+23:6 23:6-23:11 markdown 7192e58e17b618a3
+23:53 23:53-23:56 markdown 4a87e9ccd6f2c172
+
+=== 498 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.sections.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+29:1 29:1-29:7 markdown a8665280a436c6a6
+29:8 29:8-29:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+36:3 36:3-36:18 markdown e5a9c4c38d0b481d
+36:19 36:19-36:23 markdown c3698922b32933d6
+38:4 38:4-38:19 markdown e5a9c4c38d0b481d
+43:3 43:3-43:18 markdown e5a9c4c38d0b481d
+43:19 43:19-43:23 markdown c3698922b32933d6
+45:4 45:4-45:19 markdown e5a9c4c38d0b481d
+
+=== 242 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.width.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 372 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+24:8 24:8-24:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+34:3 34:3-34:18 markdown e5a9c4c38d0b481d
+34:19 34:19-34:23 markdown c3698922b32933d6
+34:43 34:43-34:58 markdown e5a9c4c38d0b481d
+
+=== 372 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.noicon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+32:3 32:3-32:18 markdown e5a9c4c38d0b481d
+32:19 32:19-32:23 markdown c3698922b32933d6
+32:51 32:51-32:66 markdown e5a9c4c38d0b481d
+
+=== 372 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+26:8 26:8-26:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+38:3 38:3-38:18 markdown e5a9c4c38d0b481d
+38:19 38:19-38:23 markdown c3698922b32933d6
+38:47 38:47-38:62 markdown e5a9c4c38d0b481d
+
+=== 242 packages/svelteui-demos/src/demos/core/Box/Box.demo.custom.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Box/Box.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+31:1 31:1-31:7 markdown a8665280a436c6a6
+31:8 31:8-31:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Breadcrumbs/Breadcrumbs.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+33:1 33:1-33:7 markdown a8665280a436c6a6
+33:8 33:8-33:12 markdown c3c057cf2310ba0b
+36:2 36:2-36:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.color.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.size.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.compact.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.customize.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+31:1 31:1-31:7 markdown a8665280a436c6a6
+31:8 31:8-31:12 markdown c3c057cf2310ba0b
+44:2 44:2-44:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.gradient.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+31:1 31:1-31:7 markdown a8665280a436c6a6
+31:8 31:8-31:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.icons.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+26:8 26:8-26:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.overflow.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.ripple.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.root.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Button/Button.demo.variants.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+26:8 26:8-26:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+
+=== 366 packages/svelteui-demos/src/demos/core/Card/Card.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+39:2 39:2-39:8 markdown a8665280a436c6a6
+41:1 41:1-41:7 markdown a8665280a436c6a6
+41:8 41:8-41:12 markdown c3c057cf2310ba0b
+55:2 55:2-55:8 markdown a8665280a436c6a6
+57:1 57:1-57:4 markdown 4a87e9ccd6f2c172
+57:5 57:5-57:10 markdown 7192e58e17b618a3
+81:2 81:2-81:5 markdown 4a87e9ccd6f2c172
+
+=== 242 packages/svelteui-demos/src/demos/core/Center/Center.demo.inline.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Center/Center.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+28:1 28:1-28:7 markdown a8665280a436c6a6
+28:8 28:8-28:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.sizes.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.states.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Chip/Chip.demo.states.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Code/Code.demo.block.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Code/Code.demo.color.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Code/Code.demo.prism.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+15:2 15:2-15:8 markdown a8665280a436c6a6
+17:1 17:1-17:7 markdown a8665280a436c6a6
+17:8 17:8-17:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Code/Code.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+15:2 15:2-15:8 markdown a8665280a436c6a6
+17:1 17:1-17:7 markdown a8665280a436c6a6
+17:8 17:8-17:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+
+=== 327 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.nested.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+39:1 39:1-39:7 markdown a8665280a436c6a6
+39:8 39:8-39:12 markdown c3c057cf2310ba0b
+44:2 44:2-44:8 markdown a8665280a436c6a6
+68:2 68:2-68:5 markdown 4a87e9ccd6f2c172
+68:19 68:19-68:22 markdown 4a87e9ccd6f2c172
+
+=== 242 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.transition.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Container/Container.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+29:1 29:1-29:7 markdown a8665280a436c6a6
+29:8 29:8-29:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 493 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.label.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+34:1 34:1-34:7 markdown a8665280a436c6a6
+34:8 34:8-34:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+46:2 46:2-46:5 markdown 4a87e9ccd6f2c172
+46:6 46:6-46:10 markdown c3698922b32933d6
+48:3 48:3-48:7 markdown c1dc2f3cd5014b5c
+48:8 48:8-48:13 markdown 7192e58e17b618a3
+48:56 48:56-48:60 markdown c1dc2f3cd5014b5c
+49:3 49:3-49:6 markdown 4a87e9ccd6f2c172
+
+=== 242 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.size.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.vertical.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 156 packages/svelteui-demos/src/demos/core/Grid/ColWrapper.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+16:3 16:3-16:7 markdown 4f98cdfa25ef64fd
+
+=== 200 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.columns.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.offset.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.responsive.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.rows.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Image/Image.demo.background.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Image/Image.demo.caption.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+16:1 16:1-16:7 markdown a8665280a436c6a6
+16:8 16:8-16:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/Image/Image.demo.placeholder.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+30:3 30:3-30:18 markdown e5a9c4c38d0b481d
+30:19 30:19-30:23 markdown c3698922b32933d6
+32:4 32:4-32:19 markdown e5a9c4c38d0b481d
+
+=== 242 packages/svelteui-demos/src/demos/core/Image/Image.demo.radius.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Image/Image.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+16:1 16:1-16:7 markdown a8665280a436c6a6
+16:8 16:8-16:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Image/Image.demo.width.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 496 packages/svelteui-demos/src/demos/core/Input/Input.demo.custom.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+26:2 26:2-26:8 markdown 234f4d8860b3a900
+26:9 26:9-26:14 markdown dbabfdeb333d3873
+26:22 26:22-26:28 markdown 234f4d8860b3a900
+27:2 27:2-27:8 markdown 234f4d8860b3a900
+27:9 27:9-27:14 markdown dbabfdeb333d3873
+27:22 27:22-27:28 markdown 234f4d8860b3a900
+
+=== 368 packages/svelteui-demos/src/demos/core/Input/Input.demo.headless.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+34:2 34:2-34:3 markdown d23d57b2c55694f8
+34:4 34:4-34:8 markdown c3698922b32933d6
+34:27 34:27-34:28 markdown d23d57b2c55694f8
+
+=== 242 packages/svelteui-demos/src/demos/core/Input/Input.demo.sections.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+26:8 26:8-26:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 230 packages/svelteui-demos/src/demos/core/Input/Input.demo.sizes.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:7 markdown a8665280a436c6a6
+7:8 7:8-7:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Input/Input.demo.variants.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.disabled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.format.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.validation.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+20:8 20:8-20:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.example.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+28:1 28:1-28:7 markdown a8665280a436c6a6
+28:8 28:8-28:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+39:2 39:2-39:17 markdown e5a9c4c38d0b481d
+39:18 39:18-39:22 markdown c3698922b32933d6
+43:3 43:3-43:18 markdown e5a9c4c38d0b481d
+
+=== 242 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.colors.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.size.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+15:2 15:2-15:8 markdown a8665280a436c6a6
+17:1 17:1-17:7 markdown a8665280a436c6a6
+17:8 17:8-17:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+16:1 16:1-16:7 markdown a8665280a436c6a6
+16:8 16:8-16:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.variants.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+18:8 18:8-18:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Mark/Mark.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/MediaQuery/MediaQuery.demo.query.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+42:2 42:2-42:8 markdown a8665280a436c6a6
+44:1 44:1-44:7 markdown a8665280a436c6a6
+59:2 59:2-59:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/MediaQuery/MediaQuery.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.control.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.custom.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+28:1 28:1-28:7 markdown a8665280a436c6a6
+28:8 28:8-28:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.disabled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+35:1 35:1-35:7 markdown a8665280a436c6a6
+35:8 35:8-35:12 markdown c3c057cf2310ba0b
+38:2 38:2-38:8 markdown a8665280a436c6a6
+47:4 47:4-47:19 markdown e5a9c4c38d0b481d
+47:20 47:20-47:24 markdown c3698922b32933d6
+49:5 49:5-49:20 markdown e5a9c4c38d0b481d
+
+=== 370 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.hover.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+35:1 35:1-35:7 markdown a8665280a436c6a6
+35:8 35:8-35:12 markdown c3c057cf2310ba0b
+38:2 38:2-38:8 markdown a8665280a436c6a6
+47:4 47:4-47:19 markdown e5a9c4c38d0b481d
+47:20 47:20-47:24 markdown c3698922b32933d6
+49:5 49:5-49:20 markdown e5a9c4c38d0b481d
+
+=== 242 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.outside.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.styles.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+43:2 43:2-43:8 markdown a8665280a436c6a6
+45:1 45:1-45:7 markdown a8665280a436c6a6
+45:8 45:8-45:12 markdown c3c057cf2310ba0b
+58:2 58:2-58:8 markdown a8665280a436c6a6
+67:4 67:4-67:19 markdown e5a9c4c38d0b481d
+67:20 67:20-67:24 markdown c3698922b32933d6
+69:5 69:5-69:20 markdown e5a9c4c38d0b481d
+
+=== 370 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.transition.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+35:1 35:1-35:7 markdown a8665280a436c6a6
+35:8 35:8-35:12 markdown c3c057cf2310ba0b
+38:2 38:2-38:8 markdown a8665280a436c6a6
+47:4 47:4-47:19 markdown e5a9c4c38d0b481d
+47:20 47:20-47:24 markdown c3698922b32933d6
+49:5 49:5-49:20 markdown e5a9c4c38d0b481d
+
+=== 370 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+35:1 35:1-35:7 markdown a8665280a436c6a6
+35:8 35:8-35:12 markdown c3c057cf2310ba0b
+38:2 38:2-38:8 markdown a8665280a436c6a6
+47:4 47:4-47:19 markdown e5a9c4c38d0b481d
+47:20 47:20-47:24 markdown c3698922b32933d6
+49:5 49:5-49:20 markdown e5a9c4c38d0b481d
+
+=== 242 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.centered.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.header.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overflow.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+31:2 31:2-31:8 markdown a8665280a436c6a6
+40:3 40:3-40:4 markdown d23d57b2c55694f8
+40:10 40:10-40:11 markdown d23d57b2c55694f8
+46:3 46:3-46:4 markdown d23d57b2c55694f8
+46:10 46:10-46:11 markdown d23d57b2c55694f8
+
+=== 200 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overlay.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+25:1 25:1-25:7 markdown a8665280a436c6a6
+30:2 30:2-30:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.binding.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.disabled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+16:1 16:1-16:7 markdown a8665280a436c6a6
+16:8 16:8-16:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.error.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.objects.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+26:8 26:8-26:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+
+=== 328 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.section.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+32:2 32:2-32:18 markdown a6a3e003dcad035c
+32:38 32:38-32:42 markdown c3698922b32933d6
+
+=== 242 packages/svelteui-demos/src/demos/core/Notification/Notification.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+30:2 30:2-30:8 markdown a8665280a436c6a6
+32:1 32:1-32:7 markdown a8665280a436c6a6
+32:8 32:8-32:12 markdown c3c057cf2310ba0b
+35:2 35:2-35:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.controls.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+30:1 30:1-30:7 markdown a8665280a436c6a6
+30:8 30:8-30:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.decimal.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+25:1 25:1-25:7 markdown a8665280a436c6a6
+25:8 25:8-25:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.externalcontrols.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+39:1 39:1-39:7 markdown a8665280a436c6a6
+39:8 39:8-39:12 markdown c3c057cf2310ba0b
+43:2 43:2-43:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.hold.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+30:1 30:1-30:7 markdown a8665280a436c6a6
+30:8 30:8-30:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+26:8 26:8-26:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.invalid.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.minmax.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+31:1 31:1-31:7 markdown a8665280a436c6a6
+31:8 31:8-31:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.parser.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.separator.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+24:8 24:8-24:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.options.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+15:2 15:2-15:8 markdown a8665280a436c6a6
+17:1 17:1-17:7 markdown a8665280a436c6a6
+19:2 19:2-19:8 markdown a8665280a436c6a6
+
+=== 625 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.slots.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+28:2 28:2-28:8 markdown a8665280a436c6a6
+32:3 32:3-32:6 markdown 4a87e9ccd6f2c172
+32:39 32:39-32:42 markdown 4a87e9ccd6f2c172
+33:3 33:3-33:6 markdown 4a87e9ccd6f2c172
+33:37 33:37-33:40 markdown 4a87e9ccd6f2c172
+34:3 34:3-34:6 markdown 4a87e9ccd6f2c172
+34:45 34:45-34:48 markdown 4a87e9ccd6f2c172
+35:3 35:3-35:6 markdown 4a87e9ccd6f2c172
+35:59 35:59-35:62 markdown 4a87e9ccd6f2c172
+36:3 36:3-36:6 markdown 4a87e9ccd6f2c172
+36:27 36:27-36:30 markdown 4a87e9ccd6f2c172
+
+=== 324 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+30:2 30:2-30:8 markdown a8665280a436c6a6
+32:1 32:1-32:7 markdown a8665280a436c6a6
+34:2 34:2-34:8 markdown a8665280a436c6a6
+37:2 37:2-37:5 markdown 4a87e9ccd6f2c172
+37:6 37:6-37:11 markdown 7192e58e17b618a3
+45:3 45:3-45:6 markdown 4a87e9ccd6f2c172
+
+=== 200 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.blur.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+31:2 31:2-31:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.content.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.gradient.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+31:1 31:1-31:7 markdown a8665280a436c6a6
+36:2 36:2-36:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.controlledvisibility.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+25:1 25:1-25:7 markdown a8665280a436c6a6
+25:8 25:8-25:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.disabled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.invalid.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityfocus.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityicon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+30:2 30:2-30:8 markdown a8665280a436c6a6
+34:3 34:3-34:18 markdown e5a9c4c38d0b481d
+34:19 34:19-34:23 markdown c3698922b32933d6
+40:4 40:4-40:19 markdown e5a9c4c38d0b481d
+
+=== 200 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.colors.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.label.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.sections.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.tween.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+13:1 13:1-13:7 markdown a8665280a436c6a6
+17:2 17:2-17:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Seo/Seo.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/SimpleGrid/SimpleGrid.demo.breakpoints.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+30:1 30:1-30:7 markdown a8665280a436c6a6
+32:2 32:2-32:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Skeleton/Skeleton.demo.content.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+25:1 25:1-25:7 markdown a8665280a436c6a6
+25:8 25:8-25:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Switch/Switch.demo.inner.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.colors.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.component.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:7 markdown a8665280a436c6a6
+28:2 28:2-28:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.icons.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+24:2 24:2-24:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Text/Text.demo.custom.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Text/Text.demo.dimmed.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+16:1 16:1-16:7 markdown a8665280a436c6a6
+18:2 18:2-18:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Text/Text.demo.inherit.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+24:2 24:2-24:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Text/Text.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+29:2 29:2-29:8 markdown a8665280a436c6a6
+31:1 31:1-31:7 markdown a8665280a436c6a6
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.disabled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.invalid.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.rightsection.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+25:1 25:1-25:7 markdown a8665280a436c6a6
+25:8 25:8-25:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+31:3 31:3-31:18 markdown e5a9c4c38d0b481d
+31:19 31:19-31:23 markdown c3698922b32933d6
+33:4 33:4-33:19 markdown e5a9c4c38d0b481d
+
+=== 242 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.disabled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.icon.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown a8665280a436c6a6
+19:8 19:8-19:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.invalid.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 370 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.rightsection.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+28:3 28:3-28:18 markdown e5a9c4c38d0b481d
+28:19 28:19-28:23 markdown c3698922b32933d6
+30:4 30:4-30:19 markdown e5a9c4c38d0b481d
+
+=== 233 packages/svelteui-demos/src/demos/core/ThemeIcon/ThemeIcon.demo.colors.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:7 markdown a8665280a436c6a6
+9:8 9:8-9:12 markdown c3c057cf2310ba0b
+38:2 38:2-38:8 markdown a8665280a436c6a6
+
+=== 456 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.component.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+42:2 42:2-42:8 markdown a8665280a436c6a6
+44:1 44:1-44:7 markdown a8665280a436c6a6
+47:2 47:2-47:8 markdown a8665280a436c6a6
+58:4 58:4-58:19 markdown e5a9c4c38d0b481d
+58:20 58:20-58:24 markdown c3698922b32933d6
+60:5 60:5-60:20 markdown e5a9c4c38d0b481d
+64:4 64:4-64:19 markdown e5a9c4c38d0b481d
+64:20 64:20-64:24 markdown c3698922b32933d6
+66:5 66:5-66:20 markdown e5a9c4c38d0b481d
+
+=== 200 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+50:2 50:2-50:8 markdown a8665280a436c6a6
+52:1 52:1-52:7 markdown a8665280a436c6a6
+55:2 55:2-55:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Title/Title.demo.shared.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown a8665280a436c6a6
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/core/Title/Title.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.arrow.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.controlled.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:7 markdown a8665280a436c6a6
+21:8 21:8-21:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.delay.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+23:1 23:1-23:7 markdown a8665280a436c6a6
+23:8 23:8-23:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.multiline.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+25:1 25:1-25:7 markdown a8665280a436c6a6
+25:8 25:8-25:12 markdown c3c057cf2310ba0b
+27:2 27:2-27:8 markdown a8665280a436c6a6
+
+=== 410 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.pointer.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+43:2 43:2-43:8 markdown a8665280a436c6a6
+45:1 45:1-45:7 markdown a8665280a436c6a6
+45:8 45:8-45:12 markdown c3c057cf2310ba0b
+49:2 49:2-49:8 markdown a8665280a436c6a6
+61:3 61:3-61:6 markdown 4a87e9ccd6f2c172
+61:7 61:7-61:11 markdown c3698922b32933d6
+61:20 61:20-61:25 markdown 7192e58e17b618a3
+67:4 67:4-67:7 markdown 4a87e9ccd6f2c172
+
+=== 230 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.positions.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:7 markdown a8665280a436c6a6
+7:8 7:8-7:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelteui-demos/src/demos/core/TypographyProvider/TypographyProvider.demo.all.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:7 markdown a8665280a436c6a6
+46:2 46:2-46:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelteui-demos/src/demos/core/TypographyProvider/TypographyProvider.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+23:2 23:2-23:8 markdown a8665280a436c6a6
+
+=== 324 packages/svelteui-demos/src/demos/core/UnstyledButton/UnstyledButton.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+39:4 39:4-39:7 markdown 4a87e9ccd6f2c172
+42:5 42:5-42:8 markdown 4a87e9ccd6f2c172
+
+=== 200 packages/svelteui-demos/src/demos/dates/Month/Month.demo.boundaries.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+34:2 34:2-34:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/dates/Month/Month.demo.exclude.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/dates/Month/Month.demo.firstDaySunday.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+15:2 15:2-15:8 markdown a8665280a436c6a6
+17:1 17:1-17:7 markdown a8665280a436c6a6
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/dates/Month/Month.demo.localization.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+26:2 26:2-26:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/dates/Month/Month.demo.range.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+28:2 28:2-28:8 markdown a8665280a436c6a6
+
+=== 324 packages/svelteui-demos/src/demos/dates/Month/Month.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown a8665280a436c6a6
+26:2 26:2-26:8 markdown a8665280a436c6a6
+30:3 30:3-30:6 markdown 4a87e9ccd6f2c172
+30:7 30:7-30:12 markdown 7192e58e17b618a3
+32:4 32:4-32:7 markdown 4a87e9ccd6f2c172
+
+=== 200 packages/svelteui-demos/src/demos/dates/Month/Month.demo.weekdays.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+15:2 15:2-15:8 markdown a8665280a436c6a6
+17:1 17:1-17:7 markdown a8665280a436c6a6
+20:2 20:2-20:8 markdown a8665280a436c6a6
+
+=== 200 packages/svelteui-demos/src/demos/dates/Month/Month.demo.weekendDays.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+29:2 29:2-29:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/misc/contributing/tree.demo.example.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+12:1 12:1-12:7 markdown a8665280a436c6a6
+12:8 12:8-12:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/prism/Prism.demo.copy.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+34:1 34:1-34:7 markdown a8665280a436c6a6
+34:8 34:8-34:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/prism/Prism.demo.lineHighlight.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+34:1 34:1-34:7 markdown a8665280a436c6a6
+34:8 34:8-34:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/prism/Prism.demo.lineNumbers.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+34:1 34:1-34:7 markdown a8665280a436c6a6
+34:8 34:8-34:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/prism/Prism.demo.usage.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+34:1 34:1-34:7 markdown a8665280a436c6a6
+34:8 34:8-34:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/theme/DarkTheme.demo.basic.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+25:2 25:2-25:8 markdown a8665280a436c6a6
+27:1 27:1-27:7 markdown a8665280a436c6a6
+27:8 27:8-27:12 markdown c3c057cf2310ba0b
+33:2 33:2-33:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/theme/DefaultTheme.demo.basic.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+20:2 20:2-20:8 markdown a8665280a436c6a6
+22:1 22:1-22:7 markdown a8665280a436c6a6
+22:8 22:8-22:12 markdown c3c057cf2310ba0b
+41:2 41:2-41:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/theme/Override.demo.basic.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+28:2 28:2-28:8 markdown a8665280a436c6a6
+30:1 30:1-30:7 markdown a8665280a436c6a6
+30:8 30:8-30:12 markdown c3c057cf2310ba0b
+42:2 42:2-42:8 markdown a8665280a436c6a6
+
+=== 242 packages/svelteui-demos/src/demos/theme/ThemeUtilities.demo.basic.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+22:2 22:2-22:8 markdown a8665280a436c6a6
+24:1 24:1-24:7 markdown a8665280a436c6a6
+24:8 24:8-24:12 markdown c3c057cf2310ba0b
+32:2 32:2-32:8 markdown a8665280a436c6a6
+

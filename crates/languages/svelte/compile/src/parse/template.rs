@@ -1,5 +1,7 @@
 //! Blocks and the nodes of a fragment.
 
+use oxc_ast::ast::VariableDeclaration;
+use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{TemplateNode, decode_text};
 
@@ -7,7 +9,7 @@ use super::{Place, Printer};
 
 impl Printer<'_> {
     /// A block: `{#if}`, `{#key}` or `{#await}`.
-    pub(super) fn template_block(&mut self, node: &TemplateNode, place: Place) {
+    pub(super) fn template_block(&mut self, id: u32, node: &TemplateNode, place: Place) {
         match *node {
             TemplateNode::If {
                 test,
@@ -26,7 +28,7 @@ impl Printer<'_> {
                 } else {
                     span
                 };
-                self.tag("IfBlock", span, |p| {
+                self.template_tag("IfBlock", id, span, |p| {
                     p.out.key("elseif").boolean(elseif);
                     p.out.key("test");
                     p.expression(test);
@@ -44,7 +46,7 @@ impl Printer<'_> {
                 body,
                 span,
             } => {
-                self.tag("KeyBlock", span, |p| {
+                self.template_tag("KeyBlock", id, span, |p| {
                     p.out.key("expression");
                     p.expression(expression);
                     p.out.key("fragment");
@@ -60,7 +62,7 @@ impl Printer<'_> {
                 catch,
                 span,
             } => {
-                self.tag("AwaitBlock", span, |p| {
+                self.template_tag("AwaitBlock", id, span, |p| {
                     p.out.key("expression");
                     p.expression(expression);
                     for (key, pattern) in [("value", value), ("error", error)] {
@@ -83,7 +85,7 @@ impl Printer<'_> {
         }
     }
 
-    pub(super) fn snippet_block(&mut self, node: &TemplateNode, place: Place) {
+    pub(super) fn snippet_block(&mut self, id: u32, node: &TemplateNode, place: Place) {
         let TemplateNode::Snippet {
             name,
             type_parameters,
@@ -95,7 +97,7 @@ impl Printer<'_> {
         else {
             unreachable!("node() passes snippets only");
         };
-        self.tag("SnippetBlock", span, |p| {
+        self.template_tag("SnippetBlock", id, span, |p| {
             p.out.key("expression");
             let name = p.component.javascript.get_expression(name);
             let name = rsvelte_typescript_tree::node_span(name);
@@ -122,7 +124,7 @@ impl Printer<'_> {
         });
     }
 
-    pub(super) fn each_block(&mut self, node: &TemplateNode, place: Place) {
+    pub(super) fn each_block(&mut self, id: u32, node: &TemplateNode, place: Place) {
         let TemplateNode::Each {
             expression,
             context,
@@ -136,7 +138,7 @@ impl Printer<'_> {
         else {
             unreachable!("node() passes each blocks only");
         };
-        self.tag("EachBlock", span, |p| {
+        self.template_tag("EachBlock", id, span, |p| {
             p.out.key("expression");
             p.expression(expression);
             p.out.key("body");
@@ -165,9 +167,9 @@ impl Printer<'_> {
         });
     }
 
-    pub(super) fn node(&mut self, node: u32, place: Place) {
+    pub(super) fn node(&mut self, id: u32, place: Place) {
         let component = self.component;
-        match component.node(node) {
+        match component.node(id) {
             &TemplateNode::Text { span } => {
                 self.out.object();
                 self.out.key("type").string("Text");
@@ -212,7 +214,11 @@ impl Printer<'_> {
                 self.tag("DeclarationTag", span, |p| {
                     p.out.key("declaration");
                     let declaration = p.component.javascript.get_declaration(declaration);
-                    p.javascript(declaration);
+                    if is_unread(declaration) {
+                        p.unread_declaration(declaration);
+                    } else {
+                        p.javascript(declaration);
+                    }
                 });
             }
             &TemplateNode::Debug { identifiers, span } => {
@@ -225,19 +231,46 @@ impl Printer<'_> {
                     p.out.end_array();
                 });
             }
-            node @ TemplateNode::Each { .. } => self.each_block(node, place),
+            node @ TemplateNode::Each { .. } => self.each_block(id, node, place),
             node @ (TemplateNode::If { .. }
             | TemplateNode::Key { .. }
-            | TemplateNode::Await { .. }) => self.template_block(node, place),
-            node @ TemplateNode::Snippet { .. } => self.snippet_block(node, place),
+            | TemplateNode::Await { .. }) => self.template_block(id, node, place),
+            node @ TemplateNode::Snippet { .. } => self.snippet_block(id, node, place),
             &TemplateNode::Element {
                 name,
                 attributes,
                 children,
                 span,
                 ..
-            } => self.element(name, attributes, children, span, place),
+            } => self.element(id, name, attributes, children, span, place),
         }
+    }
+
+    /// The declaration the loose parser makes of one that does not parse, which svelte writes
+    /// without a `loc`.
+    fn unread_declaration(&mut self, declaration: &VariableDeclaration<'_>) {
+        let at = |p: &mut Self, span: oxc_span::Span| {
+            p.span(Span::new(span.start, span.end));
+        };
+        self.out.object();
+        self.out.key("type").string("VariableDeclaration");
+        self.out.key("kind").string(declaration.kind.as_str());
+        self.out.key("declarations").array();
+        for declarator in &declaration.declarations {
+            self.out.element().object();
+            self.out.key("type").string("VariableDeclarator");
+            self.out.key("id").object();
+            self.out.key("type").string("Identifier");
+            self.out.key("name").string("");
+            at(self, declarator.id.span());
+            self.out.end();
+            self.out.key("init").null();
+            at(self, declarator.span);
+            self.out.end();
+        }
+        self.out.end_array();
+        at(self, declaration.span);
+        self.out.end();
     }
 
     /// An identifier that svelte's parser reads itself, with a `loc` from its locator.
@@ -297,10 +330,12 @@ impl Printer<'_> {
             self.out.null();
             return;
         };
-        // The tag's `}`, and the end of the expression before the space ahead of it.
+        // The tag's `}`, and the end of the expression before the space ahead of it, or of the
+        // loose parser's unread one, which takes the space.
         let close = tag.end_offset - 1;
         let inside = &self.source[..close as usize];
-        let init_end = inside.trim_end().len() as u32;
+        let init_end = (inside.trim_end().len() as u32)
+            .max(declarator.init.as_ref().map_or(0, |init| init.span().end));
         self.out.object();
         self.out.key("type").string("VariableDeclaration");
         self.out.key("kind").string("const");
@@ -325,4 +360,11 @@ impl Printer<'_> {
         self.span(Span::new(tag.start_offset + 2, close));
         self.out.end();
     }
+}
+
+/// Whether `declaration` is the loose parser's for one that does not parse: its declarator has no
+/// name, which a declaration that parses cannot have.
+fn is_unread(declaration: &VariableDeclaration<'_>) -> bool {
+    matches!(&declaration.declarations[..], [declarator]
+        if declarator.id.get_binding_identifier().is_some_and(|id| id.name.is_empty()))
 }

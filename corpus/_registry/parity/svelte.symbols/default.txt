@@ -1,4 +1,4 @@
-# svelte.symbols/default: 34031 match
+# svelte.symbols/default: 34033 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	refused
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	refused
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	refused

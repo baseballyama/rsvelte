@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/client: 5324 match
+# svelte.compileModule.comments/client: 5326 match
 svelte/bits-ui/packages/bits-ui/src/lib/bits/command/command.svelte.ts	mismatch
 svelte/bits-ui/packages/bits-ui/src/lib/bits/menu/menu.svelte.ts	unexpected
 svelte/kite-public/src/lib/hooks/usePageHelpers.svelte.ts	unexpected
@@ -181,6 +181,8 @@ svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_names
 svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_namespace_shape_as_a_js_parse_error/e2a752406ba26629.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/ts_namespace_3244/compile_module_rejects_every_namespace_shape_as_a_js_parse_error/fb9aac17933af83e.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_svelte_js_module_is_rejected/bceff6930784d387.svelte.js	official-rejected
+svelte/rsvelte/errors/js_parse_error_parenthesized_statement.svelte.js	official-rejected
+svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte.js	official-rejected
 svelte/rsvelte/lint/no-svelte-internal/07-module.svelte.js	official-rejected
 svelte/rsvelte/lint/prefer-derived-over-derived-by/21-module-js.svelte.js	official-rejected
 svelte/rsvelte/lint/prefer-destructured-store-props/20-module-surface.svelte.js	official-rejected
@@ -454,7 +456,6 @@ svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction5_es6.svelte.ts
 svelte/typescript/async/es6/asyncAwait_es6.svelte.ts	skipped
 svelte/typescript/async/es6/asyncConstructor_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/asyncEnum_es6.svelte.ts	official-rejected
-svelte/typescript/async/es6/asyncModule_es6.svelte.ts	refused
 svelte/typescript/async/es6/asyncSetter_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/asyncWithVarShadowing_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration11_es6.svelte.ts	official-rejected
@@ -893,7 +894,6 @@ svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList1.svelte.
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/Protected/Protected1.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/Protected/Protected2.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected4.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Protected/Protected7.svelte.ts	refused

@@ -6,6 +6,7 @@
 //! it alone.
 
 use std::path::{Component, Path, PathBuf};
+use std::sync::Arc;
 
 use rsvelte_kernel::computation::database::Facet;
 use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
@@ -71,6 +72,32 @@ impl Facet for PostcssConfiguration {
     type Output = bool;
 
     const NAME: &'static str = "svelte.lint.postcss_configuration";
+}
+
+/// Resolves an import to the file it names, as TypeScript resolves it, for a host that has files.
+pub trait ResolveImport: Send + Sync {
+    /// The file `specifier` names when the file `importer` imports it.
+    fn resolve(&self, importer: &Path, specifier: &str) -> Option<PathBuf>;
+}
+
+/// The host's [`ResolveImport`], which rules ask to read a type an imported module declares.
+/// Without one, a rule reads only the document.
+#[derive(Debug)]
+pub struct ImportResolver;
+
+impl Facet for ImportResolver {
+    type Output = Arc<dyn ResolveImport>;
+
+    const NAME: &'static str = "svelte.lint.import_resolver";
+}
+
+/// Answers [`ImportResolver`] with `resolver` for each document that is a file.
+pub fn register_import_resolver(registry: &mut Registry, resolver: Arc<dyn ResolveImport>) {
+    registry.provide::<ImportResolver>(
+        "svelte.lint.import_resolver",
+        |document| document.file.is_some(),
+        move |_| Arc::clone(&resolver),
+    );
 }
 
 /// What `eslint-plugin-svelte` knows of the `SvelteKit` project a document is in.

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const SOURCE = path.join(
 	fs.realpathSync(path.resolve(import.meta.dirname, '../node_modules/svelte-language-server')),
@@ -13,6 +14,7 @@ const load = createRequire(import.meta.url);
 /** A document of the server, which reads its HTML when it is opened. */
 export interface ServerDocument {
 	readonly brand: unique symbol;
+	positionAt(offset: number): Position;
 }
 
 interface FoldingRange {
@@ -21,7 +23,7 @@ interface FoldingRange {
 	kind?: string;
 }
 
-interface Position {
+export interface Position {
 	line: number;
 	character: number;
 }
@@ -32,9 +34,31 @@ interface HtmlSymbol {
 	location: { range: { start: Position; end: Position } };
 }
 
+interface Hover {
+	contents: string | { kind: string; value: string };
+	range: { start: Position; end: Position };
+}
+
+export interface CompletionItem {
+	label: string;
+	kind?: number;
+	sortText?: string;
+	filterText?: string;
+	insertText?: string;
+	insertTextFormat?: number;
+	textEdit?: { range: { start: Position; end: Position }; newText: string };
+	documentation?: string | { kind: string; value: string };
+	command?: { title: string; command: string };
+}
+
 interface HtmlPlugin {
 	getFoldingRanges(document: ServerDocument): FoldingRange[];
+	getCompletions(
+		document: ServerDocument,
+		position: Position,
+	): Promise<{ isIncomplete: boolean; items: CompletionItem[] } | null>;
 	getDocumentSymbols(document: ServerDocument): HtmlSymbol[];
+	doHover(document: ServerDocument, position: Position): Hover | null;
 }
 
 interface Documents {
@@ -49,7 +73,10 @@ interface Modules {
 
 let modules: Modules | undefined;
 
-/** The server's plugins, set up as Visual Studio Code sets them up: it folds whole lines. */
+/**
+ * The server's plugins, set up as Visual Studio Code sets them up: it folds whole lines and shows
+ * markdown.
+ */
 function server(): Modules {
 	if (modules) return modules;
 	const { Document, DocumentManager } = load(path.join(SOURCE, 'lib/documents/index.js')) as {
@@ -59,7 +86,10 @@ function server(): Modules {
 		) => Documents;
 	};
 	const { LSConfigManager } = load(path.join(SOURCE, 'ls-config.js')) as {
-		LSConfigManager: new () => { updateClientCapabilities(capabilities: unknown): void };
+		LSConfigManager: new () => {
+			updateClientCapabilities(capabilities: unknown): void;
+			update(config: unknown): void;
+		};
 	};
 	const { HTMLPlugin } = load(path.join(SOURCE, 'plugins/html/HTMLPlugin.js')) as {
 		HTMLPlugin: new (
@@ -70,7 +100,15 @@ function server(): Modules {
 		) => HtmlPlugin;
 	};
 	const config = new LSConfigManager();
-	config.updateClientCapabilities({ textDocument: { foldingRange: { lineFoldingOnly: true } } });
+	config.updateClientCapabilities({
+		textDocument: {
+			foldingRange: { lineFoldingOnly: true },
+			hover: { contentFormat: ['markdown', 'plaintext'] },
+			completion: { completionItem: { documentationFormat: ['markdown', 'plaintext'] } },
+		},
+	});
+	// rsvelte does not expand Emmet abbreviations.
+	config.update({ html: { completions: { emmet: false } } });
 	// Without a Svelte configuration, which the server would look for beside the file.
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
 	modules = { documents, html: new HTMLPlugin(documents, config, undefined, []) };
@@ -88,6 +126,25 @@ export function withDocument<T>(
 	const opened = documents.openClientDocument({ uri, text });
 	try {
 		return read(html, opened);
+	} finally {
+		documents.closeDocument(uri);
+	}
+}
+
+/**
+ * What `read` resolves to on `text` opened at `filename` in this package, for a feature the server
+ * answers later: it reads the version of the Svelte it finds from the file, Svelte 5 here.
+ */
+export async function withDocumentLater<T>(
+	filename: string,
+	text: string,
+	read: (html: HtmlPlugin, opened: ServerDocument) => Promise<T>,
+): Promise<T> {
+	const { documents, html } = server();
+	const uri = pathToFileURL(path.resolve(import.meta.dirname, '../generated/units', filename)).href;
+	const opened = documents.openClientDocument({ uri, text });
+	try {
+		return await read(html, opened);
 	} finally {
 		documents.closeDocument(uri);
 	}

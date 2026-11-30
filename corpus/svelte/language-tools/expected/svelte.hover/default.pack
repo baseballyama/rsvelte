@@ -1,0 +1,3518 @@
+# rsvelte pack 1
+=== 117 packages/language-server/test/plugins/svelte/testfiles/diagnostics-module.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:25 0:25-0:29 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 199 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action-rel.svelte	hover.txt
+0:1 0:1-0:2 markdown ba0d23d7185bacf3
+0:3 0:3-0:7 markdown 28c0fbbad6ac323d
+0:29 0:29-0:35 markdown cdf1e0b1c3e19481
+0:45 0:45-0:48 markdown 0f8788308195c448
+0:68 0:68-0:69 markdown ba0d23d7185bacf3
+
+=== 158 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action.svelte	hover.txt
+0:1 0:1-0:2 markdown ba0d23d7185bacf3
+0:3 0:3-0:7 markdown 28c0fbbad6ac323d
+0:29 0:29-0:35 markdown cdf1e0b1c3e19481
+0:53 0:53-0:54 markdown ba0d23d7185bacf3
+
+=== 363 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action-ts.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:4 markdown 32412d12a26be5b5
+10:5 10:5-10:6 markdown ba0d23d7185bacf3
+10:9 10:9-10:10 markdown ba0d23d7185bacf3
+12:5 12:5-12:6 markdown ba0d23d7185bacf3
+13:8 13:8-13:12 markdown 28c0fbbad6ac323d
+14:12 14:12-14:13 markdown ba0d23d7185bacf3
+
+=== 315 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	hover.txt
+0:1 0:1-0:4 markdown 32412d12a26be5b5
+3:5 3:5-3:6 markdown ba0d23d7185bacf3
+3:9 3:9-3:10 markdown ba0d23d7185bacf3
+5:5 5:5-5:6 markdown ba0d23d7185bacf3
+6:8 6:8-6:12 markdown 28c0fbbad6ac323d
+7:12 7:12-7:13 markdown ba0d23d7185bacf3
+10:1 10:1-10:7 markdown a8665280a436c6a6
+14:2 14:2-14:8 markdown a8665280a436c6a6
+
+=== 310 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+3:1 3:1-3:2 markdown d23d57b2c55694f8
+3:5 3:5-3:6 markdown d23d57b2c55694f8
+5:1 5:1-5:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+10:1 10:1-10:2 markdown d23d57b2c55694f8
+10:5 10:5-10:6 markdown d23d57b2c55694f8
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events-usage/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 245 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+16:1 16:1-16:7 markdown 600c68a0ae85886c
+16:8 16:8-16:16 markdown b928462069533b30
+16:24 16:24-16:30 markdown 600c68a0ae85886c
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$generic-filter-out-unused/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props-usage/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 233 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots-usage/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+8:5 8:5-8:8 markdown 4a87e9ccd6f2c172
+8:9 8:9-8:13 markdown c3698922b32933d6
+12:6 12:6-12:9 markdown 4a87e9ccd6f2c172
+
+=== 449 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+13:1 13:1-13:5 markdown 4f98cdfa25ef64fd
+14:1 14:1-14:5 markdown 4f98cdfa25ef64fd
+15:1 15:1-15:5 markdown 4f98cdfa25ef64fd
+15:6 15:6-15:10 markdown 1bf8fce143f82713
+16:1 16:1-16:5 markdown 4f98cdfa25ef64fd
+16:6 16:6-16:10 markdown 1bf8fce143f82713
+17:1 17:1-17:5 markdown 4f98cdfa25ef64fd
+17:6 17:6-17:10 markdown 1bf8fce143f82713
+
+=== 242 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$bindable-reassign.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:7 markdown 600c68a0ae85886c
+11:8 11:8-11:15 markdown b928462069533b30
+11:36 11:36-11:42 markdown 600c68a0ae85886c
+
+=== 447 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-bind/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+11:1 11:1-11:4 markdown 4a87e9ccd6f2c172
+11:5 11:5-11:22 markdown 87972ed9b7ba13bd
+13:1 13:1-13:4 markdown 4a87e9ccd6f2c172
+13:5 13:5-13:22 markdown 87972ed9b7ba13bd
+17:1 17:1-17:4 markdown 4a87e9ccd6f2c172
+17:5 17:5-17:22 markdown 87972ed9b7ba13bd
+19:1 19:1-19:4 markdown 4a87e9ccd6f2c172
+19:5 19:5-19:22 markdown 87972ed9b7ba13bd
+
+=== 233 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-control-flow/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+31:2 31:2-31:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-undefined/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+13:2 13:2-13:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-uninitialized/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 230 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 405 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
+9:23 9:23-9:26 markdown 4a87e9ccd6f2c172
+12:1 12:1-12:2 markdown d23d57b2c55694f8
+12:18 12:18-12:19 markdown d23d57b2c55694f8
+14:1 14:1-14:2 markdown d23d57b2c55694f8
+14:16 14:16-14:17 markdown d23d57b2c55694f8
+15:1 15:1-15:6 markdown 01ba790ba8f17476
+
+=== 241 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+22:1 22:1-22:4 markdown 4a87e9ccd6f2c172
+25:1 25:1-25:4 markdown 4a87e9ccd6f2c172
+26:1 26:1-26:4 markdown 4a87e9ccd6f2c172
+
+=== 194 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bind-union/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:6 markdown 01ba790ba8f17476
+7:23 7:23-7:35 markdown 2c27fe382af8325c
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/Runes.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 156 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/RunesGeneric.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/boolean-literal-props/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-js/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-ts/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+2:2 2:2-2:5 markdown 4a87e9ccd6f2c172
+
+=== 61 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	error.txt
+Unexpected character ' '
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	hover.txt
+0:1 0:1-0:2 markdown d23d57b2c55694f8
+0:7 0:7-0:8 markdown d23d57b2c55694f8
+
+=== 539 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+12:1 12:1-12:17 markdown a6a3e003dcad035c
+13:1 13:1-13:17 markdown a6a3e003dcad035c
+13:41 13:41-13:49 markdown b928462069533b30
+15:2 15:2-15:18 markdown a6a3e003dcad035c
+16:1 16:1-16:17 markdown a6a3e003dcad035c
+21:1 21:1-21:17 markdown a6a3e003dcad035c
+27:1 27:1-27:17 markdown a6a3e003dcad035c
+27:46 27:46-27:54 markdown b928462069533b30
+29:2 29:2-29:18 markdown a6a3e003dcad035c
+33:1 33:1-33:17 markdown a6a3e003dcad035c
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-slot-prop-in-snippet.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 415 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+13:5 13:5-13:8 markdown 4a87e9ccd6f2c172
+13:58 13:58-13:61 markdown 4a87e9ccd6f2c172
+15:5 15:5-15:11 markdown 600c68a0ae85886c
+15:12 15:12-15:20 markdown b928462069533b30
+15:72 15:72-15:78 markdown 600c68a0ae85886c
+25:5 25:5-25:8 markdown 4a87e9ccd6f2c172
+25:52 25:52-25:55 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 440 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/custom-types/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+11:1 11:1-11:4 markdown 4a87e9ccd6f2c172
+12:1 12:1-12:4 markdown 4a87e9ccd6f2c172
+19:1 19:1-19:4 markdown 4a87e9ccd6f2c172
+20:1 20:1-20:4 markdown 4a87e9ccd6f2c172
+21:1 21:1-21:4 markdown 4a87e9ccd6f2c172
+22:1 22:1-22:4 markdown 4a87e9ccd6f2c172
+
+=== 282 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/declaration-tag.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+14:5 14:5-14:6 markdown d23d57b2c55694f8
+14:44 14:44-14:45 markdown d23d57b2c55694f8
+15:5 15:5-15:8 markdown 4a87e9ccd6f2c172
+18:6 18:6-18:9 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/deprecated-unused-hints/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 628 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+13:2 13:2-13:8 markdown a8665280a436c6a6
+17:3 17:3-17:6 markdown 4a87e9ccd6f2c172
+17:22 17:22-17:25 markdown 4a87e9ccd6f2c172
+20:3 20:3-20:6 markdown 4a87e9ccd6f2c172
+20:22 20:22-20:25 markdown 4a87e9ccd6f2c172
+25:3 25:3-25:6 markdown 4a87e9ccd6f2c172
+25:66 25:66-25:69 markdown 4a87e9ccd6f2c172
+30:3 30:3-30:6 markdown 4a87e9ccd6f2c172
+30:21 30:21-30:24 markdown 4a87e9ccd6f2c172
+34:3 34:3-34:6 markdown 4a87e9ccd6f2c172
+34:21 34:21-34:24 markdown 4a87e9ccd6f2c172
+39:3 39:3-39:6 markdown 4a87e9ccd6f2c172
+39:22 39:22-39:25 markdown 4a87e9ccd6f2c172
+
+=== 309 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-attributes/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
+6:5 6:5-6:10 markdown 628a1473bdeda401
+9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/exports-map-svelte/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 156 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/ValueComponent.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/component-with-getters.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 153 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/diagnostics-if-control-flow-imported.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:5 markdown 4f98cdfa25ef64fd
+
+=== 118 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/SnippetParent.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/import-precedence/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/invalid-import/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/js-untyped/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 120 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/modulescript-boolean-not-assignable-to-string/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:25 0:25-0:29 markdown c3c057cf2310ba0b
+0:66 0:66-0:72 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/no-typechecks-for-js/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 95 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	error.txt
+A component can have a single top-level `<style>` element
+https://svelte.dev/e/style_duplicate
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/paths/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/props-untyped/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 236 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:9 markdown 5844d3acba46bc1c
+7:10 7:10-7:14 markdown c3c057cf2310ba0b
+10:2 10:2-10:10 markdown 5844d3acba46bc1c
+
+=== 53 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/script-boolean-not-assignable-to-string/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:49 0:49-0:55 markdown a8665280a436c6a6
+
+=== 355 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/slot-typechecks/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+7:3 7:3-7:4 markdown d23d57b2c55694f8
+7:5 7:5-7:9 markdown c3698922b32933d6
+11:4 11:4-11:5 markdown d23d57b2c55694f8
+13:3 13:3-13:4 markdown d23d57b2c55694f8
+13:5 13:5-13:9 markdown c3698922b32933d6
+18:4 18:4-18:5 markdown d23d57b2c55694f8
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-js.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 194 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-scope.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
+10:2 10:2-10:5 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 194 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:7 markdown 600c68a0ae85886c
+7:8 7:8-7:16 markdown b928462069533b30
+7:24 7:24-7:30 markdown 600c68a0ae85886c
+
+=== 513 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
+7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+11:1 11:1-11:4 markdown 4a87e9ccd6f2c172
+12:1 12:1-12:4 markdown 4a87e9ccd6f2c172
+13:1 13:1-13:4 markdown 4a87e9ccd6f2c172
+16:1 16:1-16:4 markdown 4a87e9ccd6f2c172
+17:1 17:1-17:4 markdown 4a87e9ccd6f2c172
+
+=== 634 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+13:2 13:2-13:8 markdown a8665280a436c6a6
+16:1 16:1-16:15 markdown 3d8be0dade8bf0ff
+17:1 17:1-17:15 markdown 3d8be0dade8bf0ff
+17:34 17:34-17:48 markdown 3d8be0dade8bf0ff
+18:1 18:1-18:15 markdown 3d8be0dade8bf0ff
+18:27 18:27-18:36 markdown fa2b1504bc7351b0
+18:50 18:50-18:58 markdown b928462069533b30
+19:1 19:1-19:15 markdown 3d8be0dade8bf0ff
+19:33 19:33-19:42 markdown fa2b1504bc7351b0
+19:58 19:58-19:66 markdown b928462069533b30
+22:1 22:1-22:15 markdown 3d8be0dade8bf0ff
+22:27 22:27-22:36 markdown fa2b1504bc7351b0
+23:1 23:1-23:15 markdown 3d8be0dade8bf0ff
+
+=== 404 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-native/input.svelte	hover.txt
+1:5 1:5-1:10 markdown 911796bc0cf4c4e7
+1:11 1:11-1:16 markdown 628a1473bdeda401
+3:13 3:13-3:17 markdown c1dc2f3cd5014b5c
+3:18 3:18-3:23 markdown 628a1473bdeda401
+4:13 4:13-4:17 markdown c1dc2f3cd5014b5c
+6:6 6:6-6:11 markdown 911796bc0cf4c4e7
+7:5 7:5-7:8 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:7 markdown a8665280a436c6a6
+10:8 10:8-10:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-ts-file/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings-arrow/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 435 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/tags-without-attrs/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:7 2:7-2:10 markdown 4a87e9ccd6f2c172
+4:1 4:1-4:14 markdown a71b7aa3e22d2b8e
+4:17 4:17-4:30 markdown a71b7aa3e22d2b8e
+5:1 5:1-5:12 markdown 20735bfc8b706d36
+5:15 5:15-5:26 markdown 20735bfc8b706d36
+6:1 6:1-6:12 markdown 948730f17a93de49
+6:15 6:15-6:26 markdown 948730f17a93de49
+
+=== 156 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/transition-options/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+
+=== 229 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ts-ignore-attribute.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+6:4 6:4-6:7 markdown b5d106be5b086408
+7:3 7:3-7:6 markdown 4a87e9ccd6f2c172
+
+=== 76 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/typechecks-js-with-ts-check/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/undeclared-component/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+
+=== 158 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+7:5 7:5-7:7 markdown b2007c53bd8a317c
+7:25 7:25-7:27 markdown b2007c53bd8a317c
+
+=== 322 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown b2007c53bd8a317c
+3:33 3:33-3:35 markdown b2007c53bd8a317c
+7:5 7:5-7:7 markdown b2007c53bd8a317c
+7:25 7:25-7:27 markdown b2007c53bd8a317c
+10:5 10:5-10:7 markdown b2007c53bd8a317c
+10:33 10:33-10:35 markdown b2007c53bd8a317c
+
+=== 79 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:17 1:17-1:19 markdown b2007c53bd8a317c
+
+=== 486 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown b2007c53bd8a317c
+3:34 3:34-3:36 markdown b2007c53bd8a317c
+5:5 5:5-5:7 markdown b2007c53bd8a317c
+5:33 5:33-5:35 markdown b2007c53bd8a317c
+9:5 9:5-9:7 markdown b2007c53bd8a317c
+9:25 9:25-9:27 markdown b2007c53bd8a317c
+12:5 12:5-12:7 markdown b2007c53bd8a317c
+12:34 12:34-12:36 markdown b2007c53bd8a317c
+15:5 15:5-15:7 markdown b2007c53bd8a317c
+15:33 15:33-15:35 markdown b2007c53bd8a317c
+
+=== 158 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown b2007c53bd8a317c
+3:33 3:33-3:35 markdown b2007c53bd8a317c
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	hover.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	hover.txt
+
+=== 158 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+7:5 7:5-7:7 markdown b2007c53bd8a317c
+7:25 7:25-7:27 markdown b2007c53bd8a317c
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-block/input.svelte	hover.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-else/input.svelte	hover.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-keyed/input.svelte	hover.txt
+
+=== 486 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/if-block/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:23 1:23-1:25 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown f4a5acdf09ec07ca
+3:23 3:23-3:25 markdown f4a5acdf09ec07ca
+5:5 5:5-5:7 markdown 46a983e6281f34cb
+5:21 5:21-5:23 markdown 46a983e6281f34cb
+9:5 9:5-9:7 markdown f4a5acdf09ec07ca
+9:21 9:21-9:23 markdown f4a5acdf09ec07ca
+13:5 13:5-13:7 markdown f4a5acdf09ec07ca
+13:12 13:12-13:14 markdown f4a5acdf09ec07ca
+15:5 15:5-15:7 markdown 46a983e6281f34cb
+15:15 15:15-15:17 markdown 46a983e6281f34cb
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	hover.txt
+
+=== 53 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 115 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 240 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:10 0:10-0:16 markdown a8665280a436c6a6
+3:5 3:5-3:8 markdown 4a87e9ccd6f2c172
+3:10 3:10-3:14 markdown 4f98cdfa25ef64fd
+3:17 3:17-3:21 markdown 4f98cdfa25ef64fd
+3:24 3:24-3:27 markdown 4a87e9ccd6f2c172
+
+=== 76 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$store/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 234 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown 600c68a0ae85886c
+4:21 4:21-4:27 markdown 600c68a0ae85886c
+5:1 5:1-5:7 markdown 600c68a0ae85886c
+5:32 5:32-5:38 markdown 600c68a0ae85886c
+
+=== 155 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/animation/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+7:5 7:5-7:8 markdown 4a87e9ccd6f2c172
+7:24 7:24-7:27 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/component-handler/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-argument-name-match/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-type-name-match/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/each/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 351 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown 600c68a0ae85886c
+4:8 4:8-4:16 markdown b928462069533b30
+4:19 4:19-4:25 markdown 600c68a0ae85886c
+5:1 5:1-5:7 markdown 600c68a0ae85886c
+5:8 5:8-5:16 markdown b928462069533b30
+5:33 5:33-5:39 markdown 600c68a0ae85886c
+
+=== 115 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/function-call-in-props/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/property-declaration/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/snippet.v5/input.svelte	hover.txt
+
+=== 392 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/transition/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:29 4:29-4:32 markdown 4a87e9ccd6f2c172
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+5:21 5:21-5:24 markdown 4a87e9ccd6f2c172
+6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
+6:22 6:22-6:25 markdown 4a87e9ccd6f2c172
+7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
+7:49 7:49-7:52 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/another-ref-format-date.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/call-hierarchy-import.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/outgoing-component.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	hover.txt
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 236 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+9:5 9:5-9:11 markdown 600c68a0ae85886c
+9:12 9:12-9:20 markdown b928462069533b30
+9:39 9:39-9:45 markdown 600c68a0ae85886c
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component2.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component3.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component4.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component5.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 201 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+13:1 13:1-13:7 markdown 600c68a0ae85886c
+13:8 13:8-13:16 markdown b928462069533b30
+
+=== 89 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	error.txt
+Cannot use keyword 'await' outside an async function
+https://svelte.dev/e/js_parse_error
+
+=== 192 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown 600c68a0ae85886c
+4:8 4:8-4:16 markdown b928462069533b30
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 407 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+10:1 10:1-10:2 markdown d23d57b2c55694f8
+10:17 10:17-10:18 markdown d23d57b2c55694f8
+11:1 11:1-11:2 markdown d23d57b2c55694f8
+11:18 11:18-11:19 markdown d23d57b2c55694f8
+12:1 12:1-12:2 markdown d23d57b2c55694f8
+12:18 12:18-12:19 markdown d23d57b2c55694f8
+
+=== 230 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+1:2 1:2-1:8 markdown a8665280a436c6a6
+3:1 3:1-3:7 markdown a8665280a436c6a6
+3:8 3:8-3:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged1.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged2.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 191 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-with-module.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown a8665280a436c6a6
+5:8 5:8-5:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 79 packages/language-server/test/plugins/typescript/testfiles/code-actions/remove-imports-inline.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:56 0:56-0:62 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/codelens/importing.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/codelens/references.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 79 packages/language-server/test/plugins/typescript/testfiles/completions/ScndImport.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:10 0:10-0:16 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 71 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-event-dispatcher.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-interface.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-completion-rune.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 79 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	hover.txt
+0:1 0:1-0:7 markdown 600c68a0ae85886c
+0:17 0:17-0:23 markdown 600c68a0ae85886c
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/emptytext-importer.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-2nd-import.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 268 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+6:3 6:3-6:6 markdown 4a87e9ccd6f2c172
+7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
+7:7 7:7-7:10 markdown 4a87e9ccd6f2c172
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 152 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 152 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions8.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 152 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/testfiles/completions/object-member.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+15:2 15:2-15:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/completions/string-completion.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 152 packages/language-server/test/plugins/typescript/testfiles/completions/ts-directive-comment.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/declaration-map/import-from-base64-sourcemap.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/declaration-map/importing.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/definition/definition-rune.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/definition/imported-rune.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/testfiles/definitions.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics-imported-js-update.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:49 0:49-0:55 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport2.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/document-highlight/document-highlight.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/documentation.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-no-final-newline.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-snippets.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/find-component-references-child.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 290 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:15 0:15-0:19 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+21:3 21:3-21:4 markdown d23d57b2c55694f8
+21:11 21:11-21:12 markdown d23d57b2c55694f8
+22:3 22:3-22:4 markdown d23d57b2c55694f8
+22:11 22:11-22:12 markdown d23d57b2c55694f8
+
+=== 117 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent2.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:15 0:15-0:19 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/find-file-references-parent.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/find-references-$store-other.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 152 packages/language-server/test/plugins/typescript/testfiles/find-references-$store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/hover/hover-$store.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/testfiles/hover/hover-events-interface.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+
+=== 79 packages/language-server/test/plugins/typescript/testfiles/hover/hoverinfo.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+10:2 10:2-10:8 markdown a8665280a436c6a6
+
+=== 453 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+16:1 16:1-16:4 markdown 4a87e9ccd6f2c172
+16:5 16:5-16:13 markdown b928462069533b30
+17:5 17:5-17:6 markdown d23d57b2c55694f8
+17:20 17:20-17:21 markdown d23d57b2c55694f8
+18:5 18:5-18:9 markdown 4f98cdfa25ef64fd
+19:2 19:2-19:5 markdown 4a87e9ccd6f2c172
+28:5 28:5-28:6 markdown d23d57b2c55694f8
+28:22 28:22-28:23 markdown d23d57b2c55694f8
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action-outside-root.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/preferences/imports.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/preferences/module-specifier-js.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/preferences/with-context-module.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes-importer.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-events-importer.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 192 packages/language-server/test/plugins/typescript/testfiles/rename/rename2.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
+7:5 7:5-7:10 markdown 628a1473bdeda401
+
+=== 152 packages/language-server/test/plugins/typescript/testfiles/rename/rename4.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:5 markdown 7edf7f069809c5f2
+9:2 9:2-9:6 markdown 7edf7f069809c5f2
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/rename/rename5.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 153 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range-import.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 152 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:6 markdown d347c7749687dae8
+6:2 6:2-6:7 markdown d347c7749687dae8
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/semantic-tokens/jsToken.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 118 packages/language-server/test/plugins/typescript/testfiles/signature-help/signature-help.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+16:2 16:2-16:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/typedefinition/typedefinition.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/update-imports/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 76 packages/language-server/test/plugins/typescript/testfiles/update-imports/updateimports.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/language-server/test/plugins/typescript/testfiles/workspace-symbols/workspace-symbols.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 203 packages/svelte-check/test-error/Index.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+14:1 14:1-14:2 markdown d23d57b2c55694f8
+14:12 14:12-14:13 markdown d23d57b2c55694f8
+
+=== 76 packages/svelte-check/test-success/Index.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 38 packages/svelte-vscode/test/grammar/samples/action/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+
+=== 158 packages/svelte-vscode/test/grammar/samples/animation/input.svelte	hover.txt
+1:2 1:2-1:4 markdown 2e61b345764dc70b
+1:26 1:26-1:28 markdown 2e61b345764dc70b
+5:2 5:2-5:4 markdown 2e61b345764dc70b
+5:43 5:43-5:45 markdown 2e61b345764dc70b
+
+=== 0 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	hover.txt
+
+=== 114 packages/svelte-vscode/test/grammar/samples/bind/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:6 markdown 01ba790ba8f17476
+
+=== 158 packages/svelte-vscode/test/grammar/samples/class-directive/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:20 0:20-0:23 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:30 2:30-2:33 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/svelte-vscode/test/grammar/samples/component-docs/input.svelte	hover.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/const/input.svelte	hover.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	hover.txt
+
+=== 158 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:17 1:17-1:20 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:8 markdown 4a87e9ccd6f2c172
+3:11 3:11-3:14 markdown 4a87e9ccd6f2c172
+
+=== 79 packages/svelte-vscode/test/grammar/samples/element-namespace/input.svelte	hover.txt
+1:1 1:1-1:2 markdown ba0d23d7185bacf3
+1:22 1:22-1:23 markdown ba0d23d7185bacf3
+
+=== 355 packages/svelte-vscode/test/grammar/samples/elements/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+1:10 1:10-1:13 markdown 4a87e9ccd6f2c172
+1:16 1:16-1:19 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:5 markdown 4f98cdfa25ef64fd
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:7 4:7-4:10 markdown 4a87e9ccd6f2c172
+4:12 4:12-4:13 markdown d23d57b2c55694f8
+4:16 4:16-4:17 markdown d23d57b2c55694f8
+
+=== 118 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:13 markdown b928462069533b30
+0:42 0:42-0:45 markdown 4a87e9ccd6f2c172
+
+=== 79 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:16 1:16-1:19 markdown 4a87e9ccd6f2c172
+
+=== 73 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	error.txt
+Unexpected block closing tag
+https://svelte.dev/e/block_unexpected_close
+
+=== 0 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	hover.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	hover.txt
+
+=== 677 packages/svelte-vscode/test/grammar/samples/props/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+2:1 2:1-2:6 markdown 01ba790ba8f17476
+3:1 3:1-3:6 markdown 01ba790ba8f17476
+5:1 5:1-5:6 markdown 01ba790ba8f17476
+7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
+7:5 7:5-7:13 markdown f7c6c18c0ad4e6e0
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+8:5 8:5-8:13 markdown f7c6c18c0ad4e6e0
+9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+10:18 10:18-10:21 markdown 4a87e9ccd6f2c172
+11:1 11:1-11:4 markdown 4a87e9ccd6f2c172
+11:5 11:5-11:13 markdown f7c6c18c0ad4e6e0
+17:1 17:1-17:4 markdown 4a87e9ccd6f2c172
+17:5 17:5-17:10 markdown 3916c08280b39fb7
+18:29 18:29-18:32 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelte-vscode/test/grammar/samples/script-coffee/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 117 packages/svelte-vscode/test/grammar/samples/script-context-lang/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:25 0:25-0:29 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 117 packages/svelte-vscode/test/grammar/samples/script-type-no-semicolon/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:25 0:25-0:29 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 238 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:25 0:25-0:29 markdown c3c057cf2310ba0b
+0:48 0:48-0:54 markdown a8665280a436c6a6
+1:1 1:1-1:7 markdown a8665280a436c6a6
+1:8 1:8-1:12 markdown c3c057cf2310ba0b
+1:20 1:20-1:26 markdown a8665280a436c6a6
+
+=== 76 packages/svelte-vscode/test/grammar/samples/store/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 237 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:33 0:33-0:36 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:22 2:22-2:25 markdown 4a87e9ccd6f2c172
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:33 4:33-4:36 markdown 4a87e9ccd6f2c172
+
+=== 115 packages/svelte-vscode/test/grammar/samples/style-less/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+0:7 0:7-0:11 markdown c3c057cf2310ba0b
+2:2 2:2-2:7 markdown d347c7749687dae8
+
+=== 115 packages/svelte-vscode/test/grammar/samples/style-postcss/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+0:7 0:7-0:11 markdown c3c057cf2310ba0b
+2:2 2:2-2:7 markdown d347c7749687dae8
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	hover.txt
+
+=== 77 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 115 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+0:7 0:7-0:11 markdown c3c057cf2310ba0b
+2:2 2:2-2:7 markdown d347c7749687dae8
+
+=== 79 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+0:31 0:31-0:36 markdown d347c7749687dae8
+
+=== 77 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 76 packages/svelte-vscode/test/grammar/samples/style/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+2:2 2:2-2:7 markdown d347c7749687dae8
+
+=== 118 packages/svelte-vscode/test/grammar/samples/template-pug/input.svelte	hover.txt
+0:1 0:1-0:9 markdown 5844d3acba46bc1c
+0:10 0:10-0:14 markdown c3c057cf2310ba0b
+2:2 2:2-2:10 markdown 5844d3acba46bc1c
+
+=== 237 packages/svelte-vscode/test/grammar/samples/transition/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:23 0:23-0:26 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:15 2:15-2:18 markdown 4a87e9ccd6f2c172
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:16 4:16-4:19 markdown 4a87e9ccd6f2c172
+
+=== 275 packages/svelte2tsx/repl/index.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:15 0:15-0:19 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+5:5 5:5-5:8 markdown 4a87e9ccd6f2c172
+5:16 5:16-5:19 markdown 4a87e9ccd6f2c172
+9:5 9:5-9:8 markdown 4a87e9ccd6f2c172
+9:16 9:16-9:19 markdown 4a87e9ccd6f2c172
+
+=== 53 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 115 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 153 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:13 markdown b928462069533b30
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+2:2 2:2-2:5 markdown 4a87e9ccd6f2c172
+
+=== 53 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 194 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:2 markdown d23d57b2c55694f8
+6:15 6:15-6:16 markdown d23d57b2c55694f8
+
+=== 156 packages/svelte2tsx/test/emitDts/samples/typescript-runes-generics.v5/src/TestRunes.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/emitDts/samples/typescript-runes.v5/src/TestRunes2.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelte2tsx/test/emitDts/samples/typescript/src/Interfaces.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/action-bare/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:21 0:21-0:23 markdown b2007c53bd8a317c
+
+=== 193 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	hover.txt
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+2:3 2:3-2:8 markdown 01ba790ba8f17476
+3:3 3:3-3:4 markdown d23d57b2c55694f8
+3:19 3:19-3:20 markdown d23d57b2c55694f8
+5:2 5:2-5:5 markdown 4a87e9ccd6f2c172
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:29 0:29-0:31 markdown b2007c53bd8a317c
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:31 1:31-1:33 markdown b2007c53bd8a317c
+2:1 2:1-2:3 markdown b2007c53bd8a317c
+2:31 2:31-2:33 markdown b2007c53bd8a317c
+
+=== 39 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	hover.txt
+0:1 0:1-0:12 markdown 20735bfc8b706d36
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:25 0:25-0:27 markdown b2007c53bd8a317c
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:50 0:50-0:52 markdown b2007c53bd8a317c
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:52 1:52-1:54 markdown b2007c53bd8a317c
+2:1 2:1-2:3 markdown b2007c53bd8a317c
+2:52 2:52-2:54 markdown b2007c53bd8a317c
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:19 0:19-0:22 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:30 1:30-1:33 markdown 4a87e9ccd6f2c172
+
+=== 156 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-bare/input.svelte	hover.txt
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:5 4:5-4:12 markdown d09a1394beab1478
+4:15 4:15-4:18 markdown 4a87e9ccd6f2c172
+
+=== 38 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-data/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-element/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:23 0:23-0:26 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:25 1:25-1:28 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:41 2:41-2:44 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	hover.txt
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:27 1:27-1:30 markdown 4a87e9ccd6f2c172
+
+=== 120 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	hover.txt
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+12:1 12:1-12:4 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-nullish-coalescing/input.svelte	hover.txt
+
+=== 118 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-number/input.svelte	hover.txt
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:5 1:5-1:13 markdown f7c6c18c0ad4e6e0
+1:69 1:69-1:72 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-optional-chaining/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-quoted/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-shorthand/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-text/input.svelte	hover.txt
+
+=== 590 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-value-escape/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:10 markdown 628a1473bdeda401
+0:22 0:22-0:25 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:5 1:5-1:10 markdown 628a1473bdeda401
+1:20 1:20-1:23 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:5 2:5-2:10 markdown 628a1473bdeda401
+2:20 2:20-2:23 markdown 4a87e9ccd6f2c172
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:10 markdown 628a1473bdeda401
+3:18 3:18-3:21 markdown 4a87e9ccd6f2c172
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+5:5 5:5-5:10 markdown 628a1473bdeda401
+5:22 5:22-5:25 markdown 4a87e9ccd6f2c172
+
+=== 152 packages/svelte2tsx/test/htmlx2jsx/samples/auto-closing-tag/input.svelte	hover.txt
+0:1 0:1-0:8 markdown 61a339aef15bb7aa
+1:5 1:5-1:6 markdown d23d57b2c55694f8
+2:5 2:5-2:6 markdown d23d57b2c55694f8
+3:2 3:2-3:9 markdown 61a339aef15bb7aa
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:26 1:26-1:28 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown f4a5acdf09ec07ca
+3:25 3:25-3:27 markdown f4a5acdf09ec07ca
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:26 1:26-1:28 markdown b2007c53bd8a317c
+5:5 5:5-5:7 markdown b2007c53bd8a317c
+5:20 5:20-5:22 markdown b2007c53bd8a317c
+7:5 7:5-7:7 markdown b2007c53bd8a317c
+7:26 7:26-7:28 markdown b2007c53bd8a317c
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	hover.txt
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:21 1:21-1:24 markdown 4a87e9ccd6f2c172
+5:3 5:3-5:6 markdown 4a87e9ccd6f2c172
+5:19 5:19-5:22 markdown 4a87e9ccd6f2c172
+7:3 7:3-7:6 markdown 4a87e9ccd6f2c172
+7:21 7:21-7:24 markdown 4a87e9ccd6f2c172
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:26 1:26-1:28 markdown b2007c53bd8a317c
+5:5 5:5-5:7 markdown b2007c53bd8a317c
+5:20 5:20-5:22 markdown b2007c53bd8a317c
+7:5 7:5-7:7 markdown b2007c53bd8a317c
+7:26 7:26-7:28 markdown b2007c53bd8a317c
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown b2007c53bd8a317c
+3:34 3:34-3:36 markdown b2007c53bd8a317c
+5:5 5:5-5:7 markdown b2007c53bd8a317c
+5:33 5:33-5:35 markdown b2007c53bd8a317c
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown b2007c53bd8a317c
+3:34 3:34-3:36 markdown b2007c53bd8a317c
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:26 1:26-1:28 markdown b2007c53bd8a317c
+
+=== 117 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+1:23 1:23-1:35 markdown 2c27fe382af8325c
+
+=== 230 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:21 markdown 87972ed9b7ba13bd
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:5 4:5-4:21 markdown 81a21dc9aa2fe214
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:20 0:20-0:30 markdown 7c1221f46dad1900
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+1:34 1:34-1:44 markdown 7c1221f46dad1900
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:20 0:20-0:30 markdown 7c1221f46dad1900
+
+=== 522 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+1:4 1:4-1:20 markdown 87972ed9b7ba13bd
+2:4 2:4-2:21 markdown 87972ed9b7ba13bd
+3:4 3:4-3:20 markdown 87972ed9b7ba13bd
+4:4 4:4-4:21 markdown 87972ed9b7ba13bd
+7:1 7:1-7:6 markdown 0f798a26609f1f48
+9:4 9:4-9:17 markdown 71843b6eda982d8e
+10:4 10:4-10:17 markdown 2b7335af00f38445
+11:4 11:4-11:17 markdown 2b7335af00f38445
+12:4 12:4-12:16 markdown ca7113c82bff453e
+13:4 13:4-13:15 markdown 2b7335af00f38445
+14:4 14:4-14:14 markdown ca7113c82bff453e
+15:3 15:3-15:8 markdown 0f798a26609f1f48
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	hover.txt
+
+=== 236 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-get-set.v5/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:14 markdown fa2b1504bc7351b0
+0:29 0:29-0:32 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:5 1:5-1:14 markdown fa2b1504bc7351b0
+1:44 1:44-1:47 markdown 4a87e9ccd6f2c172
+
+=== 80 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-body/input.svelte	hover.txt
+0:1 0:1-0:12 markdown 20735bfc8b706d36
+0:13 0:13-0:22 markdown fa2b1504bc7351b0
+
+=== 80 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-component/input.svelte	hover.txt
+0:1 0:1-0:17 markdown a6a3e003dcad035c
+0:27 0:27-0:36 markdown fa2b1504bc7351b0
+
+=== 80 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-self/input.svelte	hover.txt
+1:5 1:5-1:16 markdown 0defe8c5257d76e6
+1:17 1:17-1:26 markdown fa2b1504bc7351b0
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:20 0:20-0:29 markdown fa2b1504bc7351b0
+
+=== 114 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+1:1 1:1-1:6 markdown 01ba790ba8f17476
+2:1 2:1-2:6 markdown 01ba790ba8f17476
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/class-bare/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:24 0:24-0:26 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:43 0:43-0:45 markdown b2007c53bd8a317c
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:41 0:41-0:43 markdown b2007c53bd8a317c
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:43 1:43-1:45 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/comment/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:11 0:11-0:13 markdown b2007c53bd8a317c
+
+=== 236 packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+2:7 2:7-2:11 markdown c1dc2f3cd5014b5c
+2:18 2:18-2:22 markdown c1dc2f3cd5014b5c
+4:7 4:7-4:11 markdown c1dc2f3cd5014b5c
+4:22 4:22-4:26 markdown c1dc2f3cd5014b5c
+6:5 6:5-6:8 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-empty/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:21 1:21-1:23 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:27 1:27-1:29 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:15 1:15-1:17 markdown b2007c53bd8a317c
+
+=== 625 packages/svelte2tsx/test/htmlx2jsx/samples/component-multi-slot/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:25 1:25-1:27 markdown b2007c53bd8a317c
+2:5 2:5-2:8 markdown 4a87e9ccd6f2c172
+2:9 2:9-2:13 markdown c3698922b32933d6
+3:9 3:9-3:11 markdown f4a5acdf09ec07ca
+3:30 3:30-3:32 markdown f4a5acdf09ec07ca
+4:6 4:6-4:9 markdown 4a87e9ccd6f2c172
+5:5 5:5-5:8 markdown 4a87e9ccd6f2c172
+5:9 5:9-5:13 markdown c3698922b32933d6
+5:64 5:64-5:67 markdown 4a87e9ccd6f2c172
+6:5 6:5-6:8 markdown 4a87e9ccd6f2c172
+6:9 6:9-6:13 markdown c3698922b32933d6
+6:74 6:74-6:77 markdown 4a87e9ccd6f2c172
+7:5 7:5-7:6 markdown d23d57b2c55694f8
+7:7 7:7-7:11 markdown c3698922b32933d6
+9:6 9:6-9:7 markdown d23d57b2c55694f8
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-name-dot/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-no-slots/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-attribute-as-prop.v5/input.svelte	hover.txt
+
+=== 76 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	hover.txt
+4:5 4:5-4:8 markdown 4a87e9ccd6f2c172
+6:6 6:6-6:9 markdown 4a87e9ccd6f2c172
+
+=== 127 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	hover.txt
+13:5 13:5-13:6 markdown d23d57b2c55694f8
+13:7 13:7-13:11 markdown c3698922b32933d6
+13:51 13:51-13:52 markdown d23d57b2c55694f8
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	hover.txt
+
+=== 76 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:7 markdown 2e64addbf834b193
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	hover.txt
+
+=== 308 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:4 0:4-0:12 markdown b928462069533b30
+0:49 0:49-0:51 markdown b2007c53bd8a317c
+2:1 2:1-2:4 markdown 32412d12a26be5b5
+3:1 3:1-3:4 markdown 32412d12a26be5b5
+4:1 4:1-4:4 markdown 32412d12a26be5b5
+5:1 5:1-5:4 markdown 32412d12a26be5b5
+6:1 6:1-6:4 markdown 32412d12a26be5b5
+
+=== 270 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	hover.txt
+1:1 1:1-1:5 markdown 139b643a8093cd92
+1:6 1:6-1:10 markdown c3c057cf2310ba0b
+2:1 2:1-2:5 markdown bc844e599acf8419
+3:5 3:5-3:7 markdown b2007c53bd8a317c
+3:16 3:16-3:18 markdown b2007c53bd8a317c
+4:2 4:2-4:6 markdown bc844e599acf8419
+5:2 5:2-5:6 markdown 139b643a8093cd92
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic-sequence/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:17 1:17-1:20 markdown 4a87e9ccd6f2c172
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:17 1:17-1:20 markdown 4a87e9ccd6f2c172
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-index/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:20 1:20-1:23 markdown 4a87e9ccd6f2c172
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key-else/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:20 1:20-1:23 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:8 markdown 4a87e9ccd6f2c172
+3:19 3:19-3:22 markdown 4a87e9ccd6f2c172
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:20 1:20-1:23 markdown 4a87e9ccd6f2c172
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-nullish-coalescing/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:17 1:17-1:20 markdown 4a87e9ccd6f2c172
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-optional-chaining/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:17 1:17-1:20 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	hover.txt
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 106 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	error.txt
+`</div>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:11 0:11-0:13 markdown b2007c53bd8a317c
+
+=== 118 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:4 0:4-0:12 markdown b928462069533b30
+0:20 0:20-0:22 markdown b2007c53bd8a317c
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-bare/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-customname/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:59 0:59-0:61 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-modifiers/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:59 0:59-0:61 markdown b2007c53bd8a317c
+
+=== 236 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-quoted/input.svelte	hover.txt
+0:1 0:1-0:7 markdown 600c68a0ae85886c
+0:8 0:8-0:16 markdown b928462069533b30
+0:33 0:33-0:39 markdown 600c68a0ae85886c
+1:1 1:1-1:7 markdown 600c68a0ae85886c
+1:8 1:8-1:16 markdown b928462069533b30
+1:33 1:33-1:39 markdown 600c68a0ae85886c
+
+=== 80 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	hover.txt
+0:1 0:1-0:17 markdown a6a3e003dcad035c
+0:34 0:34-0:43 markdown f6fed93dad86d7a0
+
+=== 118 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:4 0:4-0:12 markdown b928462069533b30
+0:83 0:83-0:85 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/expression-nullish-coalescing-optional-chaining/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:37 0:37-0:39 markdown b2007c53bd8a317c
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/html-block/input.svelte	hover.txt
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	hover.txt
+2:5 2:5-2:7 markdown b2007c53bd8a317c
+2:23 2:23-2:25 markdown b2007c53bd8a317c
+5:5 5:5-5:7 markdown b2007c53bd8a317c
+5:23 5:23-5:25 markdown b2007c53bd8a317c
+8:5 8:5-8:7 markdown b2007c53bd8a317c
+8:23 8:23-8:25 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/if-block/input.svelte	hover.txt
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:18 1:18-1:20 markdown b2007c53bd8a317c
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/if-comma-block/input.svelte	hover.txt
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:18 1:18-1:20 markdown b2007c53bd8a317c
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block-nested/input.svelte	hover.txt
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:22 1:22-1:24 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown f4a5acdf09ec07ca
+3:22 3:22-3:24 markdown f4a5acdf09ec07ca
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-block/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:23 1:23-1:25 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown f4a5acdf09ec07ca
+3:23 3:23-3:25 markdown f4a5acdf09ec07ca
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-nullish-coalescing/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:23 1:23-1:25 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown f4a5acdf09ec07ca
+3:23 3:23-3:25 markdown f4a5acdf09ec07ca
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-optional-chaining/input.svelte	hover.txt
+1:5 1:5-1:7 markdown b2007c53bd8a317c
+1:23 1:23-1:25 markdown b2007c53bd8a317c
+3:5 3:5-3:7 markdown f4a5acdf09ec07ca
+3:23 3:23-3:25 markdown f4a5acdf09ec07ca
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	hover.txt
+
+=== 344 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block-shadowed/input.svelte	hover.txt
+2:9 2:9-2:12 markdown 4a87e9ccd6f2c172
+2:25 2:25-2:28 markdown 4a87e9ccd6f2c172
+23:13 23:13-23:16 markdown 4a87e9ccd6f2c172
+23:24 23:24-23:27 markdown 4a87e9ccd6f2c172
+31:13 31:13-31:16 markdown 4a87e9ccd6f2c172
+31:31 31:31-31:34 markdown 4a87e9ccd6f2c172
+35:13 35:13-35:16 markdown 4a87e9ccd6f2c172
+35:26 35:26-35:29 markdown 4a87e9ccd6f2c172
+
+=== 420 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block/input.svelte	hover.txt
+2:9 2:9-2:12 markdown 4a87e9ccd6f2c172
+2:24 2:24-2:27 markdown 4a87e9ccd6f2c172
+6:13 6:13-6:16 markdown 4a87e9ccd6f2c172
+6:25 6:25-6:28 markdown 4a87e9ccd6f2c172
+8:13 8:13-8:14 markdown d23d57b2c55694f8
+8:19 8:19-8:20 markdown d23d57b2c55694f8
+12:13 12:13-12:16 markdown 4a87e9ccd6f2c172
+12:28 12:28-12:31 markdown 4a87e9ccd6f2c172
+16:13 16:13-16:16 markdown 4a87e9ccd6f2c172
+16:25 16:25-16:28 markdown 4a87e9ccd6f2c172
+
+=== 900 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let-shadowed/input.svelte	hover.txt
+13:9 13:9-13:24 markdown e5a9c4c38d0b481d
+13:25 13:25-13:29 markdown c3698922b32933d6
+17:10 17:10-17:25 markdown e5a9c4c38d0b481d
+18:9 18:9-18:10 markdown d23d57b2c55694f8
+18:11 18:11-18:15 markdown c3698922b32933d6
+22:10 22:10-22:11 markdown d23d57b2c55694f8
+48:13 48:13-48:16 markdown 4a87e9ccd6f2c172
+48:17 48:17-48:21 markdown c3698922b32933d6
+50:14 50:14-50:17 markdown 4a87e9ccd6f2c172
+54:13 54:13-54:16 markdown 4a87e9ccd6f2c172
+54:17 54:17-54:21 markdown c3698922b32933d6
+56:14 56:14-56:17 markdown 4a87e9ccd6f2c172
+69:5 69:5-69:20 markdown e5a9c4c38d0b481d
+69:21 69:21-69:25 markdown c3698922b32933d6
+77:6 77:6-77:21 markdown e5a9c4c38d0b481d
+78:5 78:5-78:6 markdown d23d57b2c55694f8
+78:7 78:7-78:11 markdown c3698922b32933d6
+86:6 86:6-86:7 markdown d23d57b2c55694f8
+87:5 87:5-87:6 markdown d23d57b2c55694f8
+87:7 87:7-87:11 markdown c3698922b32933d6
+96:6 96:6-96:7 markdown d23d57b2c55694f8
+
+=== 264 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	hover.txt
+10:13 10:13-10:16 markdown 4a87e9ccd6f2c172
+10:17 10:17-10:21 markdown c3698922b32933d6
+12:14 12:14-12:17 markdown 4a87e9ccd6f2c172
+16:13 16:13-16:16 markdown 4a87e9ccd6f2c172
+16:17 16:17-16:21 markdown c3698922b32933d6
+18:14 18:14-18:17 markdown 4a87e9ccd6f2c172
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	hover.txt
+1:5 1:5-1:6 markdown d23d57b2c55694f8
+1:14 1:14-1:15 markdown d23d57b2c55694f8
+4:5 4:5-4:6 markdown d23d57b2c55694f8
+4:14 4:14-4:15 markdown d23d57b2c55694f8
+7:5 7:5-7:6 markdown d23d57b2c55694f8
+7:14 7:14-7:15 markdown d23d57b2c55694f8
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-if-else-if-and-each-block/input.svelte	hover.txt
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	hover.txt
+27:1 27:1-27:4 markdown 4a87e9ccd6f2c172
+30:2 30:2-30:5 markdown 4a87e9ccd6f2c172
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	hover.txt
+0:1 0:1-0:2 markdown ba0d23d7185bacf3
+0:21 0:21-0:22 markdown ba0d23d7185bacf3
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-prefetch/input.svelte	hover.txt
+0:1 0:1-0:2 markdown ba0d23d7185bacf3
+0:21 0:21-0:22 markdown ba0d23d7185bacf3
+
+=== 79 packages/svelte2tsx/test/htmlx2jsx/samples/simple-expression/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:18 0:18-0:20 markdown b2007c53bd8a317c
+
+=== 498 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	hover.txt
+1:2 1:2-1:5 markdown 4a87e9ccd6f2c172
+1:14 1:14-1:17 markdown 4a87e9ccd6f2c172
+5:2 5:2-5:5 markdown 4a87e9ccd6f2c172
+5:11 5:11-5:14 markdown 4a87e9ccd6f2c172
+13:2 13:2-13:5 markdown 4a87e9ccd6f2c172
+13:14 13:14-13:17 markdown 4a87e9ccd6f2c172
+21:2 21:2-21:5 markdown 4a87e9ccd6f2c172
+21:13 21:13-21:16 markdown 4a87e9ccd6f2c172
+23:3 23:3-23:6 markdown 4a87e9ccd6f2c172
+23:15 23:15-23:18 markdown 4a87e9ccd6f2c172
+44:2 44:2-44:3 markdown d23d57b2c55694f8
+44:27 44:27-44:28 markdown d23d57b2c55694f8
+
+=== 916 packages/svelte2tsx/test/htmlx2jsx/samples/style-directive/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:28 0:28-0:31 markdown 4a87e9ccd6f2c172
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:31 1:31-1:34 markdown 4a87e9ccd6f2c172
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:32 2:32-2:35 markdown 4a87e9ccd6f2c172
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+3:33 3:33-3:36 markdown 4a87e9ccd6f2c172
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:32 4:32-4:35 markdown 4a87e9ccd6f2c172
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+5:30 5:30-5:33 markdown 4a87e9ccd6f2c172
+6:1 6:1-6:4 markdown 4a87e9ccd6f2c172
+6:39 6:39-6:42 markdown 4a87e9ccd6f2c172
+7:1 7:1-7:4 markdown 4a87e9ccd6f2c172
+7:37 7:37-7:40 markdown 4a87e9ccd6f2c172
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+8:39 8:39-8:42 markdown 4a87e9ccd6f2c172
+9:1 9:1-9:4 markdown 4a87e9ccd6f2c172
+9:45 9:45-9:48 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+10:46 10:46-10:49 markdown 4a87e9ccd6f2c172
+12:1 12:1-12:4 markdown 4a87e9ccd6f2c172
+
+=== 199 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-boundary.v5/input.svelte	hover.txt
+0:1 0:1-0:16 markdown 0cacb7b82f792480
+0:17 0:17-0:24 markdown 2221af25b69a0824
+3:9 3:9-3:10 markdown d23d57b2c55694f8
+3:23 3:23-3:24 markdown d23d57b2c55694f8
+5:2 5:2-5:17 markdown 0cacb7b82f792480
+
+=== 741 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-fragment/input.svelte	hover.txt
+1:5 1:5-1:20 markdown e5a9c4c38d0b481d
+2:9 2:9-2:10 markdown d23d57b2c55694f8
+2:15 2:15-2:16 markdown d23d57b2c55694f8
+3:6 3:6-3:21 markdown e5a9c4c38d0b481d
+5:5 5:5-5:20 markdown e5a9c4c38d0b481d
+5:21 5:21-5:25 markdown c3698922b32933d6
+6:9 6:9-6:10 markdown d23d57b2c55694f8
+6:15 6:15-6:16 markdown d23d57b2c55694f8
+7:6 7:6-7:21 markdown e5a9c4c38d0b481d
+11:5 11:5-11:20 markdown e5a9c4c38d0b481d
+12:9 12:9-12:10 markdown d23d57b2c55694f8
+12:24 12:24-12:25 markdown d23d57b2c55694f8
+13:6 13:6-13:21 markdown e5a9c4c38d0b481d
+15:5 15:5-15:20 markdown e5a9c4c38d0b481d
+15:21 15:21-15:25 markdown c3698922b32933d6
+16:9 16:9-16:10 markdown d23d57b2c55694f8
+16:24 16:24-16:25 markdown d23d57b2c55694f8
+17:6 17:6-17:21 markdown e5a9c4c38d0b481d
+
+=== 157 packages/svelte2tsx/test/htmlx2jsx/samples/sveltehead-title/input.svelte	hover.txt
+0:1 0:1-0:12 markdown 948730f17a93de49
+1:2 1:2-1:7 markdown 893e93df97a5536c
+1:14 1:14-1:19 markdown 893e93df97a5536c
+2:2 2:2-2:13 markdown 948730f17a93de49
+
+=== 829 packages/svelte2tsx/test/htmlx2jsx/samples/sveltekit-anchor-attrs/input.svelte	hover.txt
+0:1 0:1-0:2 markdown ba0d23d7185bacf3
+0:3 0:3-0:27 markdown d4add1852e5518a5
+0:30 0:30-0:31 markdown ba0d23d7185bacf3
+1:1 1:1-1:2 markdown ba0d23d7185bacf3
+1:3 1:3-1:26 markdown c93eeaf6aee6c6c1
+1:29 1:29-1:30 markdown ba0d23d7185bacf3
+2:1 2:1-2:2 markdown ba0d23d7185bacf3
+2:3 2:3-2:30 markdown 9567088f121757af
+2:33 2:33-2:34 markdown ba0d23d7185bacf3
+3:1 3:1-3:2 markdown ba0d23d7185bacf3
+3:3 3:3-3:30 markdown 9567088f121757af
+3:33 3:33-3:34 markdown ba0d23d7185bacf3
+4:1 4:1-4:2 markdown ba0d23d7185bacf3
+4:3 4:3-4:24 markdown a410fff1ab6214ee
+4:27 4:27-4:28 markdown ba0d23d7185bacf3
+5:1 5:1-5:2 markdown ba0d23d7185bacf3
+5:3 5:3-5:30 markdown 5bf1365e243cd321
+5:33 5:33-5:34 markdown ba0d23d7185bacf3
+6:1 6:1-6:15 markdown 3d8be0dade8bf0ff
+6:25 6:25-6:52 markdown 9567088f121757af
+6:55 6:55-6:69 markdown 3d8be0dade8bf0ff
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svg-attributes/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	hover.txt
+
+=== 1057 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	hover.txt
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:27 1:27-1:29 markdown b2007c53bd8a317c
+2:1 2:1-2:3 markdown b2007c53bd8a317c
+2:27 2:27-2:29 markdown b2007c53bd8a317c
+3:1 3:1-3:3 markdown b2007c53bd8a317c
+3:26 3:26-3:28 markdown b2007c53bd8a317c
+4:1 4:1-4:3 markdown b2007c53bd8a317c
+4:28 4:28-4:30 markdown b2007c53bd8a317c
+5:1 5:1-5:3 markdown b2007c53bd8a317c
+5:28 5:28-5:30 markdown b2007c53bd8a317c
+6:1 6:1-6:3 markdown b2007c53bd8a317c
+6:27 6:27-6:29 markdown b2007c53bd8a317c
+8:1 8:1-8:3 markdown b2007c53bd8a317c
+8:19 8:19-8:21 markdown b2007c53bd8a317c
+9:1 9:1-9:3 markdown b2007c53bd8a317c
+9:20 9:20-9:22 markdown b2007c53bd8a317c
+11:1 11:1-11:3 markdown b2007c53bd8a317c
+11:24 11:24-11:26 markdown b2007c53bd8a317c
+13:1 13:1-13:3 markdown b2007c53bd8a317c
+13:26 13:26-13:28 markdown b2007c53bd8a317c
+14:1 14:1-14:3 markdown b2007c53bd8a317c
+14:18 14:18-14:20 markdown b2007c53bd8a317c
+15:1 15:1-15:3 markdown b2007c53bd8a317c
+15:19 15:19-15:21 markdown b2007c53bd8a317c
+16:1 16:1-16:3 markdown b2007c53bd8a317c
+16:23 16:23-16:25 markdown b2007c53bd8a317c
+
+=== 237 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:28 0:28-0:30 markdown b2007c53bd8a317c
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:20 1:20-1:22 markdown b2007c53bd8a317c
+2:1 2:1-2:3 markdown b2007c53bd8a317c
+2:21 2:21-2:23 markdown b2007c53bd8a317c
+
+=== 76 packages/svelte2tsx/test/htmlx2jsx/samples/transition-modifiers/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+2:2 2:2-2:5 markdown 4a87e9ccd6f2c172
+
+=== 395 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:53 0:53-0:55 markdown b2007c53bd8a317c
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:45 1:45-1:47 markdown b2007c53bd8a317c
+2:1 2:1-2:3 markdown b2007c53bd8a317c
+2:46 2:46-2:48 markdown b2007c53bd8a317c
+3:1 3:1-3:3 markdown b2007c53bd8a317c
+3:48 3:48-3:50 markdown b2007c53bd8a317c
+4:1 4:1-4:3 markdown b2007c53bd8a317c
+4:48 4:48-4:50 markdown b2007c53bd8a317c
+
+=== 454 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:20 0:20-0:26 markdown a8665280a436c6a6
+54:1 54:1-54:7 markdown 600c68a0ae85886c
+54:8 54:8-54:15 markdown b928462069533b30
+54:50 54:50-54:56 markdown 600c68a0ae85886c
+56:1 56:1-56:6 markdown 911796bc0cf4c4e7
+56:7 56:7-56:9 markdown d7ab264a65702248
+56:18 56:18-56:23 markdown 911796bc0cf4c4e7
+58:1 58:1-58:4 markdown 4a87e9ccd6f2c172
+58:5 58:5-58:21 markdown 87972ed9b7ba13bd
+
+=== 544 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	hover.txt
+0:1 0:1-0:5 markdown fdd0ccd673fbe79b
+1:1 1:1-1:5 markdown 9d78b827cfefe9c5
+2:1 2:1-2:3 markdown 95e8acb7033bd885
+3:1 3:1-3:4 markdown 7057d4dcc1e392a8
+4:1 4:1-4:6 markdown 7a8718aec6233625
+5:1 5:1-5:3 markdown 48d72dc9baa760b7
+6:1 6:1-6:4 markdown 32412d12a26be5b5
+7:1 7:1-7:6 markdown 01ba790ba8f17476
+8:1 8:1-8:5 markdown 6396fa526140b505
+9:1 9:1-9:5 markdown cd22e86c76839c69
+10:1 10:1-10:6 markdown 5f03f033a34c5f2c
+11:1 11:1-11:7 markdown 29762da37e7113a8
+12:1 12:1-12:6 markdown 1c051b3a2dc3dc8d
+13:1 13:1-13:4 markdown 04567a1aef91a0b2
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	hover.txt
+
+=== 749 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	hover.txt
+1:2 1:2-1:4 markdown 2e61b345764dc70b
+1:31 1:31-1:33 markdown 2e61b345764dc70b
+5:2 5:2-5:4 markdown 2e61b345764dc70b
+5:40 5:40-5:42 markdown 2e61b345764dc70b
+9:2 9:2-9:4 markdown 2e61b345764dc70b
+9:30 9:30-9:32 markdown 2e61b345764dc70b
+13:2 13:2-13:4 markdown 2e61b345764dc70b
+13:6 13:6-13:10 markdown c1dc2f3cd5014b5c
+13:17 13:17-13:21 markdown c1dc2f3cd5014b5c
+13:48 13:48-13:50 markdown 2e61b345764dc70b
+17:2 17:2-17:4 markdown 2e61b345764dc70b
+17:6 17:6-17:10 markdown c1dc2f3cd5014b5c
+17:17 17:17-17:21 markdown c1dc2f3cd5014b5c
+17:52 17:52-17:54 markdown 2e61b345764dc70b
+21:2 21:2-21:3 markdown d23d57b2c55694f8
+21:17 21:17-21:18 markdown d23d57b2c55694f8
+23:2 23:2-23:3 markdown d23d57b2c55694f8
+23:21 23:21-23:22 markdown d23d57b2c55694f8
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	hover.txt
+
+=== 118 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	hover.txt
+1:1 1:1-1:7 markdown 600c68a0ae85886c
+1:8 1:8-1:16 markdown b928462069533b30
+1:52 1:52-1:58 markdown 600c68a0ae85886c
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	hover.txt
+
+=== 53 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 79 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	hover.txt
+0:1 0:1-0:7 markdown 600c68a0ae85886c
+0:24 0:24-0:30 markdown 600c68a0ae85886c
+
+=== 79 packages/svelte2tsx/test/sourcemaps/samples/simple-element/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:17 0:17-0:19 markdown b2007c53bd8a317c
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/slot-let/input.svelte	hover.txt
+
+=== 396 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	hover.txt
+0:1 0:1-0:5 markdown 4f98cdfa25ef64fd
+2:1 2:1-2:5 markdown 4f98cdfa25ef64fd
+2:6 2:6-2:10 markdown 1bf8fce143f82713
+2:27 2:27-2:31 markdown 4f98cdfa25ef64fd
+4:1 4:1-4:5 markdown 4f98cdfa25ef64fd
+4:16 4:16-4:20 markdown 1bf8fce143f82713
+4:48 4:48-4:52 markdown 4f98cdfa25ef64fd
+6:1 6:1-6:5 markdown 4f98cdfa25ef64fd
+7:11 7:11-7:15 markdown 1bf8fce143f82713
+10:2 10:2-10:6 markdown 4f98cdfa25ef64fd
+
+=== 155 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+15:2 15:2-15:5 markdown 4a87e9ccd6f2c172
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	hover.txt
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+25:2 25:2-25:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:14 0:14-0:20 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:17 0:17-0:23 markdown a8665280a436c6a6
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	hover.txt
+
+=== 155 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+6:2 6:2-6:3 markdown d23d57b2c55694f8
+6:13 6:13-6:14 markdown d23d57b2c55694f8
+
+=== 384 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+0:5 0:5-0:22 markdown 87972ed9b7ba13bd
+1:1 1:1-1:4 markdown 4a87e9ccd6f2c172
+1:5 1:5-1:22 markdown 87972ed9b7ba13bd
+2:1 2:1-2:4 markdown 4a87e9ccd6f2c172
+2:5 2:5-2:14 markdown fa2b1504bc7351b0
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:14 markdown fa2b1504bc7351b0
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+
+=== 117 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	hover.txt
+0:1 0:1-0:6 markdown 01ba790ba8f17476
+0:7 0:7-0:9 markdown d7ab264a65702248
+0:35 0:35-0:45 markdown 7c1221f46dad1900
+
+=== 1065 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	hover.txt
+8:1 8:1-8:7 markdown a8665280a436c6a6
+65:2 65:2-65:8 markdown a8665280a436c6a6
+67:1 67:1-67:6 markdown d347c7749687dae8
+99:2 99:2-99:7 markdown d347c7749687dae8
+101:1 101:1-101:4 markdown 4a87e9ccd6f2c172
+101:5 101:5-101:10 markdown 628a1473bdeda401
+102:2 102:2-102:8 markdown 600c68a0ae85886c
+102:9 102:9-102:17 markdown b928462069533b30
+102:39 102:39-102:47 markdown 0e2f4c0bd8531711
+102:66 102:66-102:72 markdown 600c68a0ae85886c
+103:2 103:2-103:8 markdown 600c68a0ae85886c
+103:9 103:9-103:17 markdown b928462069533b30
+103:39 103:39-103:47 markdown 0e2f4c0bd8531711
+103:84 103:84-103:90 markdown 600c68a0ae85886c
+104:2 104:2-104:5 markdown 4a87e9ccd6f2c172
+106:5 106:5-106:13 markdown b928462069533b30
+109:3 109:3-109:11 markdown b928462069533b30
+120:2 120:2-120:5 markdown 4a87e9ccd6f2c172
+120:6 120:6-120:11 markdown 628a1473bdeda401
+121:3 121:3-121:4 markdown d23d57b2c55694f8
+121:64 121:64-121:65 markdown d23d57b2c55694f8
+122:3 122:3-122:8 markdown 01ba790ba8f17476
+122:41 122:41-122:49 markdown 6454fffe8ee1e18f
+123:3 123:3-123:6 markdown 4a87e9ccd6f2c172
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 239 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+11:4 11:4-11:12 markdown b928462069533b30
+21:4 21:4-21:13 markdown fa2b1504bc7351b0
+25:3 25:3-25:6 markdown 4a87e9ccd6f2c172
+
+=== 231 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+4:5 4:5-4:9 markdown 4f98cdfa25ef64fd
+4:23 4:23-4:27 markdown 4f98cdfa25ef64fd
+5:2 5:2-5:5 markdown 4a87e9ccd6f2c172
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-constant/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-dispatcher/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+13:2 13:2-13:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-string-literals/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:7 markdown 600c68a0ae85886c
+7:8 7:8-7:16 markdown b928462069533b30
+7:20 7:20-7:26 markdown 600c68a0ae85886c
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/component-events-type/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 471 packages/svelte2tsx/test/svelte2tsx/samples/component-multiple-slots/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+6:5 6:5-6:9 markdown 4f98cdfa25ef64fd
+6:23 6:23-6:27 markdown 4f98cdfa25ef64fd
+7:5 7:5-7:9 markdown 4f98cdfa25ef64fd
+7:10 7:10-7:14 markdown 1bf8fce143f82713
+7:34 7:34-7:38 markdown 4f98cdfa25ef64fd
+8:5 8:5-8:9 markdown 4f98cdfa25ef64fd
+8:10 8:10-8:14 markdown 1bf8fce143f82713
+8:31 8:31-8:35 markdown 4f98cdfa25ef64fd
+9:2 9:2-9:5 markdown 4a87e9ccd6f2c172
+
+=== 326 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-interface/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+12:1 12:1-12:4 markdown 4a87e9ccd6f2c172
+13:5 13:5-13:9 markdown 4f98cdfa25ef64fd
+14:5 14:5-14:9 markdown 4f98cdfa25ef64fd
+14:10 14:10-14:14 markdown 1bf8fce143f82713
+15:2 15:2-15:5 markdown 4a87e9ccd6f2c172
+
+=== 326 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-type/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+12:1 12:1-12:4 markdown 4a87e9ccd6f2c172
+13:5 13:5-13:9 markdown 4f98cdfa25ef64fd
+14:5 14:5-14:9 markdown 4f98cdfa25ef64fd
+14:10 14:10-14:14 markdown 1bf8fce143f82713
+15:2 15:2-15:5 markdown 4a87e9ccd6f2c172
+
+=== 231 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-crazy-attributes/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+4:5 4:5-4:9 markdown 4f98cdfa25ef64fd
+4:49 4:49-4:53 markdown 4f98cdfa25ef64fd
+5:2 5:2-5:5 markdown 4a87e9ccd6f2c172
+
+=== 353 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-fallback/input.svelte	hover.txt
+0:1 0:1-0:5 markdown 4f98cdfa25ef64fd
+0:7 0:7-0:10 markdown 4a87e9ccd6f2c172
+0:29 0:29-0:32 markdown 4a87e9ccd6f2c172
+0:35 0:35-0:39 markdown 4f98cdfa25ef64fd
+1:1 1:1-1:5 markdown 4f98cdfa25ef64fd
+1:6 1:6-1:10 markdown 1bf8fce143f82713
+2:5 2:5-2:6 markdown d23d57b2c55694f8
+2:17 2:17-2:18 markdown d23d57b2c55694f8
+3:2 3:2-3:6 markdown 4f98cdfa25ef64fd
+
+=== 38 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	hover.txt
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+
+=== 319 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	hover.txt
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+1:27 1:27-1:31 markdown 4f98cdfa25ef64fd
+3:5 3:5-3:9 markdown 4f98cdfa25ef64fd
+3:10 3:10-3:14 markdown 1bf8fce143f82713
+3:38 3:38-3:42 markdown 4f98cdfa25ef64fd
+6:5 6:5-6:9 markdown 4f98cdfa25ef64fd
+6:10 6:10-6:14 markdown 1bf8fce143f82713
+6:37 6:37-6:41 markdown 4f98cdfa25ef64fd
+
+=== 199 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-each/input.svelte	hover.txt
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+1:26 1:26-1:30 markdown 4f98cdfa25ef64fd
+4:5 4:5-4:9 markdown 4f98cdfa25ef64fd
+4:10 4:10-4:14 markdown 1bf8fce143f82713
+4:35 4:35-4:39 markdown 4f98cdfa25ef64fd
+
+=== 195 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	hover.txt
+1:5 1:5-1:8 markdown 4a87e9ccd6f2c172
+1:9 1:9-1:13 markdown c3698922b32933d6
+2:9 2:9-2:13 markdown 4f98cdfa25ef64fd
+2:20 2:20-2:24 markdown 4f98cdfa25ef64fd
+3:6 3:6-3:9 markdown 4a87e9ccd6f2c172
+
+=== 38 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	hover.txt
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+
+=== 327 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	hover.txt
+2:9 2:9-2:13 markdown 4f98cdfa25ef64fd
+2:25 2:25-2:29 markdown 4f98cdfa25ef64fd
+4:5 4:5-4:9 markdown 4f98cdfa25ef64fd
+4:10 4:10-4:14 markdown 1bf8fce143f82713
+4:32 4:32-4:36 markdown 4f98cdfa25ef64fd
+10:1 10:1-10:5 markdown 4f98cdfa25ef64fd
+10:6 10:6-10:10 markdown 1bf8fce143f82713
+10:29 10:29-10:33 markdown 4f98cdfa25ef64fd
+
+=== 155 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:28 4:28-4:31 markdown 4a87e9ccd6f2c172
+
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	hover.txt
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+1:122 1:122-1:126 markdown 4f98cdfa25ef64fd
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	hover.txt
+1:5 1:5-1:9 markdown 4f98cdfa25ef64fd
+1:27 1:27-1:31 markdown 4f98cdfa25ef64fd
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/component-with-documentation/input.svelte	hover.txt
+2:1 2:1-2:5 markdown 7edf7f069809c5f2
+2:32 2:32-2:36 markdown 7edf7f069809c5f2
+
+=== 85 packages/svelte2tsx/test/svelte2tsx/samples/component-with-indented-multiline-documentation/input.svelte	hover.txt
+15:1 15:1-15:5 markdown 7edf7f069809c5f2
+15:32 15:32-15:36 markdown 7edf7f069809c5f2
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/component-with-multiline-documentation/input.svelte	hover.txt
+9:1 9:1-9:5 markdown 7edf7f069809c5f2
+9:32 9:32-9:36 markdown 7edf7f069809c5f2
+
+=== 159 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	hover.txt
+0:1 0:1-0:7 markdown 600c68a0ae85886c
+0:8 0:8-0:16 markdown b928462069533b30
+0:18 0:18-0:22 markdown 4f98cdfa25ef64fd
+0:27 0:27-0:33 markdown 600c68a0ae85886c
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	hover.txt
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 153 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:6 markdown 01ba790ba8f17476
+7:7 7:7-7:15 markdown 2236b34f9d9e3d2b
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	hover.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	hover.txt
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	hover.txt
+0:1 0:1-0:7 markdown 600c68a0ae85886c
+0:8 0:8-0:16 markdown b928462069533b30
+0:19 0:19-0:25 markdown 600c68a0ae85886c
+
+=== 242 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-svelte-element/input.svelte	hover.txt
+0:1 0:1-0:12 markdown 20735bfc8b706d36
+0:13 0:13-0:21 markdown b928462069533b30
+0:24 0:24-0:35 markdown 20735bfc8b706d36
+1:1 1:1-1:14 markdown a71b7aa3e22d2b8e
+1:15 1:15-1:24 markdown cbe5165790b8e818
+1:27 1:27-1:40 markdown a71b7aa3e22d2b8e
+
+=== 206 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events-alias/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+12:2 12:2-12:8 markdown a8665280a436c6a6
+14:1 14:1-14:7 markdown 600c68a0ae85886c
+14:8 14:8-14:16 markdown b928462069533b30
+14:47 14:47-14:53 markdown 600c68a0ae85886c
+
+=== 206 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+12:2 12:2-12:8 markdown a8665280a436c6a6
+14:1 14:1-14:7 markdown 600c68a0ae85886c
+14:8 14:8-14:16 markdown b928462069533b30
+14:47 14:47-14:53 markdown 600c68a0ae85886c
+
+=== 203 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:7 markdown 600c68a0ae85886c
+11:8 11:8-11:16 markdown b928462069533b30
+11:19 11:19-11:25 markdown 600c68a0ae85886c
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/export-class/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/export-const-array-destructuring/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/export-const-object-destructuring/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/export-list-runes.v5/input.svelte	hover.txt
+2:1 2:1-2:7 markdown a8665280a436c6a6
+18:2 18:2-18:8 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/export-list/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+16:2 16:2-16:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/generics-attribute.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:16 markdown 01422748f0240682
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/import-leading-comment/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/import-single-quote/input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 152 packages/svelte2tsx/test/svelte2tsx/samples/imports-module-instance/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/js-jsdoc-before-first-import/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-runes.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-sveltekit-autotypes-runes.v5/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 325 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-various.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:16 markdown 01422748f0240682
+4:2 4:2-4:8 markdown a8665280a436c6a6
+10:1 10:1-10:4 markdown 4a87e9ccd6f2c172
+10:5 10:5-10:21 markdown 81a21dc9aa2fe214
+10:31 10:31-10:34 markdown 4a87e9ccd6f2c172
+11:1 11:1-11:5 markdown 4f98cdfa25ef64fd
+11:8 11:8-11:12 markdown 4f98cdfa25ef64fd
+
+=== 152 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:4 0:4-0:12 markdown b928462069533b30
+24:7 24:7-24:9 markdown b2007c53bd8a317c
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-not-$props-init.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-spread.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	error.txt
+Identifier 'count3' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	hover.txt
+2:1 2:1-2:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 280 packages/svelte2tsx/test/svelte2tsx/samples/rewrite-imports/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:7 markdown a8665280a436c6a6
+18:2 18:2-18:8 markdown a8665280a436c6a6
+20:1 20:1-20:7 markdown 600c68a0ae85886c
+21:4 21:4-21:11 markdown b928462069533b30
+28:8 28:8-28:14 markdown 600c68a0ae85886c
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/runes-best-effort-types.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable-reserved-name.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/runes-looking-like-stores.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/runes-only-export.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 114 packages/svelte2tsx/test/svelte2tsx/samples/runes-with-slots.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:5 markdown 4f98cdfa25ef64fd
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/runes.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/script-in-rawhtml/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 557 packages/svelte2tsx/test/svelte2tsx/samples/script-inside-head-after-toplevel-script/input.svelte	hover.txt
+0:1 0:1-0:4 markdown 4a87e9ccd6f2c172
+1:3 1:3-1:9 markdown a8665280a436c6a6
+1:36 1:36-1:42 markdown a8665280a436c6a6
+2:2 2:2-2:5 markdown 4a87e9ccd6f2c172
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:12 markdown 948730f17a93de49
+9:3 9:3-9:7 markdown 6396fa526140b505
+9:8 9:8-9:11 markdown 4fe346d4d96a10c8
+9:25 9:25-9:29 markdown da236a1872b6cd2d
+10:3 10:3-10:9 markdown a8665280a436c6a6
+10:10 10:10-10:13 markdown 04dbf12225a749d4
+12:4 12:4-12:10 markdown a8665280a436c6a6
+13:2 13:2-13:13 markdown 948730f17a93de49
+
+=== 191 packages/svelte2tsx/test/svelte2tsx/samples/script-tag-in-style-comment-with-real-script/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+2:2 2:2-2:7 markdown d347c7749687dae8
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 197 packages/svelte2tsx/test/svelte2tsx/samples/script-with-src/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:11 markdown 04dbf12225a749d4
+0:25 0:25-0:31 markdown a8665280a436c6a6
+1:1 1:1-1:6 markdown d347c7749687dae8
+1:24 1:24-1:29 markdown d347c7749687dae8
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/self-closing-component/input.svelte	hover.txt
+1:1 1:1-1:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 79 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:11 0:11-0:13 markdown b2007c53bd8a317c
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	hover.txt
+0:1 0:1-0:5 markdown 4f98cdfa25ef64fd
+0:6 0:6-0:10 markdown 1bf8fce143f82713
+0:15 0:15-0:24 markdown fa2b1504bc7351b0
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 1001 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+10:5 10:5-10:8 markdown 4a87e9ccd6f2c172
+10:16 10:16-10:19 markdown 4a87e9ccd6f2c172
+14:5 14:5-14:8 markdown 4a87e9ccd6f2c172
+14:16 14:16-14:19 markdown 4a87e9ccd6f2c172
+18:5 18:5-18:8 markdown 4a87e9ccd6f2c172
+18:16 18:16-18:19 markdown 4a87e9ccd6f2c172
+22:5 22:5-22:8 markdown 4a87e9ccd6f2c172
+22:16 22:16-22:19 markdown 4a87e9ccd6f2c172
+26:5 26:5-26:11 markdown 600c68a0ae85886c
+26:12 26:12-26:19 markdown b928462069533b30
+26:36 26:36-26:42 markdown 600c68a0ae85886c
+30:5 30:5-30:8 markdown 4a87e9ccd6f2c172
+30:19 30:19-30:22 markdown 4a87e9ccd6f2c172
+34:5 34:5-34:8 markdown 4a87e9ccd6f2c172
+34:21 34:21-34:24 markdown 4a87e9ccd6f2c172
+38:5 38:5-38:8 markdown 4a87e9ccd6f2c172
+38:19 38:19-38:22 markdown 4a87e9ccd6f2c172
+51:5 51:5-51:8 markdown 4a87e9ccd6f2c172
+51:16 51:16-51:19 markdown 4a87e9ccd6f2c172
+
+=== 279 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-2.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+6:5 6:5-6:8 markdown 4a87e9ccd6f2c172
+6:16 6:16-6:19 markdown 4a87e9ccd6f2c172
+10:5 10:5-10:8 markdown 4a87e9ccd6f2c172
+10:16 10:16-10:19 markdown 4a87e9ccd6f2c172
+
+=== 357 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-4.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:15 0:15-0:19 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+9:5 9:5-9:8 markdown 4a87e9ccd6f2c172
+9:16 9:16-9:19 markdown 4a87e9ccd6f2c172
+21:2 21:2-21:4 markdown b2007c53bd8a317c
+21:15 21:15-21:17 markdown b2007c53bd8a317c
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-5.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-6.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 152 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-7.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 322 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:2 markdown d23d57b2c55694f8
+11:14 11:14-11:15 markdown d23d57b2c55694f8
+12:1 12:1-12:2 markdown d23d57b2c55694f8
+12:14 12:14-12:15 markdown d23d57b2c55694f8
+
+=== 313 packages/svelte2tsx/test/svelte2tsx/samples/store-import/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:2 markdown d23d57b2c55694f8
+6:14 6:14-6:15 markdown d23d57b2c55694f8
+7:1 7:1-7:2 markdown d23d57b2c55694f8
+7:14 7:14-7:15 markdown d23d57b2c55694f8
+8:1 8:1-8:2 markdown d23d57b2c55694f8
+8:14 8:14-8:15 markdown d23d57b2c55694f8
+
+=== 844 packages/svelte2tsx/test/svelte2tsx/samples/store-property-access/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+11:2 11:2-11:8 markdown a8665280a436c6a6
+12:1 12:1-12:2 markdown d23d57b2c55694f8
+12:13 12:13-12:14 markdown d23d57b2c55694f8
+13:1 13:1-13:2 markdown d23d57b2c55694f8
+13:18 13:18-13:19 markdown d23d57b2c55694f8
+14:1 14:1-14:2 markdown d23d57b2c55694f8
+14:21 14:21-14:22 markdown d23d57b2c55694f8
+15:1 15:1-15:2 markdown d23d57b2c55694f8
+15:30 15:30-15:31 markdown d23d57b2c55694f8
+16:1 16:1-16:2 markdown d23d57b2c55694f8
+16:33 16:33-16:34 markdown d23d57b2c55694f8
+17:1 17:1-17:2 markdown d23d57b2c55694f8
+17:33 17:33-17:34 markdown d23d57b2c55694f8
+18:1 18:1-18:2 markdown d23d57b2c55694f8
+18:36 18:36-18:37 markdown d23d57b2c55694f8
+19:1 19:1-19:2 markdown d23d57b2c55694f8
+19:31 19:31-19:32 markdown d23d57b2c55694f8
+20:1 20:1-20:2 markdown d23d57b2c55694f8
+20:32 20:32-20:33 markdown d23d57b2c55694f8
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	hover.txt
+
+=== 153 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	hover.txt
+0:1 0:1-0:7 markdown 8d23c5e705f025fa
+0:8 0:8-0:11 markdown 1336012eff19f50a
+1:1 1:1-1:6 markdown d347c7749687dae8
+5:2 5:2-5:7 markdown d347c7749687dae8
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute-bare/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+4:2 4:2-4:7 markdown d347c7749687dae8
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+0:7 0:7-0:11 markdown c3c057cf2310ba0b
+4:2 4:2-4:7 markdown d347c7749687dae8
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/style-in-script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/style-tag-in-script-comment-with-real-style/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:6 markdown d347c7749687dae8
+4:21 4:21-4:26 markdown d347c7749687dae8
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/style/input.svelte	hover.txt
+0:1 0:1-0:6 markdown d347c7749687dae8
+4:2 4:2-4:7 markdown d347c7749687dae8
+
+=== 433 packages/svelte2tsx/test/svelte2tsx/samples/svelte-element/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:15 markdown 3d8be0dade8bf0ff
+5:1 5:1-5:15 markdown 3d8be0dade8bf0ff
+6:1 6:1-6:15 markdown 3d8be0dade8bf0ff
+7:1 7:1-7:15 markdown 3d8be0dade8bf0ff
+7:34 7:34-7:48 markdown 3d8be0dade8bf0ff
+8:1 8:1-8:15 markdown 3d8be0dade8bf0ff
+8:27 8:27-8:35 markdown b928462069533b30
+9:1 9:1-9:15 markdown 3d8be0dade8bf0ff
+9:27 9:27-9:54 markdown 9567088f121757af
+
+=== 201 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+10:5 10:5-10:16 markdown 0defe8c5257d76e6
+10:26 10:26-10:37 markdown 0defe8c5257d76e6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune-no-changes.v5/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 80 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	error.txt
+Identifier 'form' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 282 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+14:5 14:5-14:6 markdown d23d57b2c55694f8
+14:26 14:26-14:27 markdown d23d57b2c55694f8
+15:5 15:5-15:8 markdown 4a87e9ccd6f2c172
+18:6 18:6-18:9 markdown 4a87e9ccd6f2c172
+
+=== 245 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+17:2 17:2-17:8 markdown a8665280a436c6a6
+19:1 19:1-19:7 markdown 600c68a0ae85886c
+19:8 19:8-19:16 markdown b928462069533b30
+19:47 19:47-19:53 markdown 600c68a0ae85886c
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 72 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.txt
+The keyword 'interface' is reserved
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 156 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-generics.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-1.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-2.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-4.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-5.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+14:2 14:2-14:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-6.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-7.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+3:1 3:1-3:7 markdown a8665280a436c6a6
+3:8 3:8-3:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+
+=== 191 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-8.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+3:1 3:1-3:7 markdown a8665280a436c6a6
+3:8 3:8-3:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-1.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-10.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+
+=== 118 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-12.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:7 markdown a8665280a436c6a6
+6:8 6:8-6:12 markdown c3c057cf2310ba0b
+12:2 12:2-12:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown a8665280a436c6a6
+5:8 5:8-5:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+1:2 1:2-1:8 markdown a8665280a436c6a6
+3:1 3:1-3:7 markdown a8665280a436c6a6
+3:8 3:8-3:12 markdown c3c057cf2310ba0b
+10:2 10:2-10:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-2.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+8:2 8:2-8:8 markdown a8665280a436c6a6
+
+=== 271 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-3.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:7 markdown a8665280a436c6a6
+5:8 5:8-5:12 markdown c3c057cf2310ba0b
+5:18 5:18-5:26 markdown 01422748f0240682
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 230 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-4.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 230 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-5.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-6.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-7.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 156 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-8.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 156 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-9.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 194 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-with-slot.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+0:18 0:18-0:26 markdown 01422748f0240682
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:5 markdown 4f98cdfa25ef64fd
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+
+=== 230 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+4:8 4:8-4:12 markdown c3c057cf2310ba0b
+6:2 6:2-6:8 markdown a8665280a436c6a6
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 115 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+
+=== 60 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	error.txt
+`<div>` was left open
+https://svelte.dev/e/element_unclosed
+
+=== 347 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:3 markdown b2007c53bd8a317c
+5:12 5:12-5:14 markdown b2007c53bd8a317c
+6:1 6:1-6:5 markdown 4f98cdfa25ef64fd
+6:6 6:6-6:10 markdown 1bf8fce143f82713
+7:1 7:1-7:5 markdown 4f98cdfa25ef64fd
+7:6 7:6-7:10 markdown 1bf8fce143f82713
+8:1 8:1-8:5 markdown 4f98cdfa25ef64fd
+
+=== 350 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	hover.txt
+0:1 0:1-0:3 markdown b2007c53bd8a317c
+0:19 0:19-0:21 markdown b2007c53bd8a317c
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:30 1:30-1:32 markdown b2007c53bd8a317c
+3:1 3:1-3:5 markdown 4f98cdfa25ef64fd
+3:6 3:6-3:10 markdown 1bf8fce143f82713
+4:1 4:1-4:5 markdown 4f98cdfa25ef64fd
+4:6 4:6-4:10 markdown 1bf8fce143f82713
+5:1 5:1-5:5 markdown 4f98cdfa25ef64fd
+
+=== 119 packages/svelte2tsx/test/svelte2tsx/samples/uses-$property/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+10:4 10:4-10:10 markdown a8665280a436c6a6
+
+=== 1603 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-assignment-operators/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+16:2 16:2-16:8 markdown a8665280a436c6a6
+18:1 18:1-18:7 markdown 600c68a0ae85886c
+18:8 18:8-18:16 markdown b928462069533b30
+18:46 18:46-18:52 markdown 600c68a0ae85886c
+19:1 19:1-19:7 markdown 600c68a0ae85886c
+19:8 19:8-19:16 markdown b928462069533b30
+19:51 19:51-19:57 markdown 600c68a0ae85886c
+20:1 20:1-20:7 markdown 600c68a0ae85886c
+20:8 20:8-20:16 markdown b928462069533b30
+20:51 20:51-20:57 markdown 600c68a0ae85886c
+21:1 21:1-21:7 markdown 600c68a0ae85886c
+21:8 21:8-21:16 markdown b928462069533b30
+21:49 21:49-21:55 markdown 600c68a0ae85886c
+22:1 22:1-22:7 markdown 600c68a0ae85886c
+22:8 22:8-22:16 markdown b928462069533b30
+22:52 22:52-22:58 markdown 600c68a0ae85886c
+23:1 23:1-23:7 markdown 600c68a0ae85886c
+23:8 23:8-23:16 markdown b928462069533b30
+23:46 23:46-23:52 markdown 600c68a0ae85886c
+24:1 24:1-24:7 markdown 600c68a0ae85886c
+24:8 24:8-24:16 markdown b928462069533b30
+24:53 24:53-24:59 markdown 600c68a0ae85886c
+25:1 25:1-25:7 markdown 600c68a0ae85886c
+25:8 25:8-25:16 markdown b928462069533b30
+25:54 25:54-25:60 markdown 600c68a0ae85886c
+26:1 26:1-26:7 markdown 600c68a0ae85886c
+26:8 26:8-26:16 markdown b928462069533b30
+26:64 26:64-26:70 markdown 600c68a0ae85886c
+27:1 27:1-27:7 markdown 600c68a0ae85886c
+27:8 27:8-27:16 markdown b928462069533b30
+27:46 27:46-27:52 markdown 600c68a0ae85886c
+28:1 28:1-28:7 markdown 600c68a0ae85886c
+28:8 28:8-28:16 markdown b928462069533b30
+28:46 28:46-28:52 markdown 600c68a0ae85886c
+29:1 29:1-29:7 markdown 600c68a0ae85886c
+29:8 29:8-29:16 markdown b928462069533b30
+29:45 29:45-29:51 markdown 600c68a0ae85886c
+
+=== 430 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-increments/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:7 markdown 600c68a0ae85886c
+7:8 7:8-7:16 markdown b928462069533b30
+7:39 7:39-7:45 markdown 600c68a0ae85886c
+8:1 8:1-8:7 markdown 600c68a0ae85886c
+8:8 8:8-8:16 markdown b928462069533b30
+8:44 8:44-8:50 markdown 600c68a0ae85886c
+9:1 9:1-9:7 markdown 600c68a0ae85886c
+9:8 9:8-9:16 markdown b928462069533b30
+9:39 9:39-9:45 markdown 600c68a0ae85886c
+
+=== 575 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+7:2 7:2-7:8 markdown a8665280a436c6a6
+9:1 9:1-9:7 markdown 600c68a0ae85886c
+9:8 9:8-9:16 markdown b928462069533b30
+9:38 9:38-9:44 markdown 600c68a0ae85886c
+10:1 10:1-10:7 markdown 600c68a0ae85886c
+10:8 10:8-10:16 markdown b928462069533b30
+10:38 10:38-10:44 markdown 600c68a0ae85886c
+11:1 11:1-11:7 markdown 600c68a0ae85886c
+11:8 11:8-11:16 markdown b928462069533b30
+11:38 11:38-11:44 markdown 600c68a0ae85886c
+12:1 12:1-12:7 markdown 600c68a0ae85886c
+12:8 12:8-12:16 markdown b928462069533b30
+12:38 12:38-12:44 markdown 600c68a0ae85886c
+
+=== 197 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:25 0:25-0:31 markdown a8665280a436c6a6
+1:1 1:1-1:3 markdown b2007c53bd8a317c
+1:4 1:4-1:12 markdown b928462069533b30
+1:43 1:43-1:45 markdown b2007c53bd8a317c
+
+=== 232 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	hover.txt
+1:1 1:1-1:12 markdown 0defe8c5257d76e6
+2:5 2:5-2:9 markdown 4f98cdfa25ef64fd
+3:2 3:2-3:13 markdown 0defe8c5257d76e6
+5:1 5:1-5:17 markdown a6a3e003dcad035c
+6:5 6:5-6:9 markdown 4f98cdfa25ef64fd
+7:2 7:2-7:18 markdown a6a3e003dcad035c
+
+=== 644 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	hover.txt
+1:1 1:1-1:12 markdown 0defe8c5257d76e6
+3:1 3:1-3:17 markdown a6a3e003dcad035c
+4:5 4:5-4:7 markdown b2007c53bd8a317c
+4:17 4:17-4:19 markdown b2007c53bd8a317c
+5:2 5:2-5:18 markdown a6a3e003dcad035c
+6:1 6:1-6:14 markdown a71b7aa3e22d2b8e
+6:15 6:15-6:23 markdown b928462069533b30
+7:1 7:1-7:12 markdown 20735bfc8b706d36
+7:13 7:13-7:21 markdown b928462069533b30
+8:1 8:1-8:12 markdown 948730f17a93de49
+9:5 9:5-9:7 markdown b2007c53bd8a317c
+9:12 9:12-9:14 markdown b2007c53bd8a317c
+10:2 10:2-10:13 markdown 948730f17a93de49
+12:1 12:1-12:16 markdown e5a9c4c38d0b481d
+13:1 13:1-13:16 markdown 564e2474a050a810
+13:27 13:27-13:35 markdown b928462069533b30
+

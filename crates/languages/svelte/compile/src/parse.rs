@@ -18,13 +18,21 @@ use rsvelte_svelte_syntax::syntax_tree::{
     Component, Range, Script, TemplateNode, decode_attribute,
 };
 
-/// The modern AST of `source`, as JSON.
+/// The modern AST of `source`, as JSON, read by the loose parser for an editor when `loose`.
 ///
 /// # Errors
 ///
 /// What the official parser rejects.
-pub fn parse(source: &str) -> Result<String, Diagnostic> {
-    let component = rsvelte_svelte_syntax::parse::parse(source).map_err(Diagnostic::from)?;
+pub fn parse(source: &str, loose: bool) -> Result<String, Diagnostic> {
+    let component = if loose {
+        rsvelte_svelte_syntax::parse::parse_loose(source)
+    } else {
+        rsvelte_svelte_syntax::parse::parse(source)
+    };
+    let component = component.map_err(Diagnostic::from)?;
+    if let Some(error) = component.style_error() {
+        return Err(error.clone());
+    }
     Ok(print(source, &component))
 }
 
@@ -114,6 +122,19 @@ impl<'a> Printer<'a> {
 
     fn character(&self, byte: u32) -> u32 {
         self.lines.line_column(byte).character
+    }
+
+    /// An element's or block's `start` and `end`. svelte leaves the end of each node the
+    /// component ends inside at -1, but for the innermost one, which ends with the component.
+    fn node_span(&mut self, node: u32, span: Span) {
+        let outer = self.component.left_open.get(1..).unwrap_or_default();
+        if outer.contains(&node) {
+            let start = self.character(span.start_offset);
+            self.out.key("start").number(start);
+            self.out.key("end").raw("-1");
+        } else {
+            self.span(span);
+        }
     }
 
     fn span(&mut self, span: Span) {
