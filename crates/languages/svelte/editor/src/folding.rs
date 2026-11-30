@@ -30,7 +30,7 @@ pub enum FoldingKind {
 }
 
 impl FoldingKind {
-    const fn name(self) -> &'static str {
+    pub(crate) const fn name(self) -> &'static str {
         match self {
             Self::Comment => "comment",
             Self::Region => "region",
@@ -244,7 +244,7 @@ fn line(lines: &LineIndex, byte: u32) -> u32 {
 }
 
 /// `ranges` as the protocol's JSON.
-fn json(ranges: &[FoldingRange]) -> String {
+pub(crate) fn json(ranges: &[FoldingRange]) -> String {
     let mut out = StructuredDataWriter::new(false);
     out.begin_array();
     for range in ranges {
