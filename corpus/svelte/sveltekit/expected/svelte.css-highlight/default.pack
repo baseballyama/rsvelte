@@ -1,0 +1,1465 @@
+# rsvelte pack 1
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	highlight.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	highlight.txt
+
+=== 93 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	highlight.txt
+8:1 8:1-8:4 3
+8:4 8:1-8:4 3
+9:2 9:2-9:18 2
+9:18 9:2-9:18 2
+9:20 9:20-9:29 2
+9:29 9:20-9:29 2
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	highlight.txt
+
+=== 0 packages/enhanced-img/test/Input.svelte	highlight.txt
+
+=== 0 packages/enhanced-img/test/Output.svelte	highlight.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	highlight.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	highlight.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	highlight.txt
+
+=== 0 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/src/runtime/components/error.svelte	highlight.txt
+
+=== 0 packages/kit/src/runtime/components/layout.svelte	highlight.txt
+
+=== 0 packages/kit/src/runtime/components/root.svelte	highlight.txt
+
+=== 1157 packages/kit/test/apps/async/src/routes/+error.svelte	highlight.txt
+17:1 17:1-17:3 3 22:1-22:3 3
+17:3 17:1-17:3 3 22:1-22:3 3
+18:1 18:1-18:2 3 29:1-29:2 3
+18:2 18:1-18:2 3 29:1-29:2 3
+19:2 19:2-19:8 2 25:2-25:8 2 30:2-30:8 2
+19:8 19:2-19:8 2 25:2-25:8 2 30:2-30:8 2
+19:10 19:10-19:11 2 25:10-25:11 2 25:12-25:13 2 25:20-25:21 2
+19:16 19:12-19:16 2 30:14-30:18 2
+22:1 17:1-17:3 3 22:1-22:3 3
+22:3 17:1-17:3 3 22:1-22:3 3
+23:2 23:2-23:11 2 35:3-35:12 2
+23:11 23:2-23:11 2 35:3-35:12 2
+23:13 23:13-23:18 2
+23:18 23:13-23:18 2
+24:2 24:2-24:13 2
+24:13 24:2-24:13 2
+24:15 24:15-24:18 2
+24:18 24:15-24:18 2
+25:2 19:2-19:8 2 25:2-25:8 2 30:2-30:8 2
+25:8 19:2-19:8 2 25:2-25:8 2 30:2-30:8 2
+25:10 19:10-19:11 2 25:10-25:11 2 25:12-25:13 2 25:20-25:21 2
+25:21 19:10-19:11 2 25:10-25:11 2 25:12-25:13 2 25:20-25:21 2
+26:2 26:2-26:7 2
+26:7 26:2-26:7 2
+26:9 26:9-26:12 2
+26:12 26:9-26:12 2
+29:1 18:1-18:2 3 29:1-29:2 3
+29:2 18:1-18:2 3 29:1-29:2 3
+30:2 19:2-19:8 2 25:2-25:8 2 30:2-30:8 2
+30:8 19:2-19:8 2 25:2-25:8 2 30:2-30:8 2
+30:10 30:10-30:13 2
+30:18 19:12-19:16 2 30:14-30:18 2
+33:2 33:1-37:2 2
+34:2 34:2-34:4 3
+34:4 34:2-34:4 3
+35:3 23:2-23:11 2 35:3-35:12 2
+35:12 23:2-23:11 2 35:3-35:12 2
+35:14 35:14-35:17 2
+35:17 35:14-35:17 2
+
+=== 0 packages/kit/test/apps/async/src/routes/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/fork/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	highlight.txt
+
+=== 484 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	highlight.txt
+34:1 34:1-34:6 3
+34:6 34:1-34:6 3
+35:2 35:2-35:9 2
+35:9 35:2-35:9 2
+35:11 35:11-35:15 2
+35:15 35:11-35:15 2
+36:2 36:2-36:16 2
+36:16 36:2-36:16 2
+36:18 36:18-36:24 2
+36:24 36:18-36:24 2
+37:2 37:2-37:11 2
+37:11 37:2-37:11 2
+37:13 37:13-37:18 2
+37:18 37:13-37:18 2
+38:2 38:2-38:5 2
+38:5 38:2-38:5 2
+38:7 38:7-38:14 2
+38:14 38:7-38:14 2
+39:2 39:2-39:9 2
+39:9 39:2-39:9 2
+39:11 39:11-39:17 2
+39:17 39:11-39:17 2
+40:2 40:2-40:12 2
+40:12 40:2-40:12 2
+40:14 40:14-40:18 2
+40:18 40:14-40:18 2
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	highlight.txt
+
+=== 111 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	highlight.txt
+14:1 14:1-14:22 3
+14:22 14:1-14:22 3
+15:2 15:2-15:9 2
+15:9 15:2-15:9 2
+15:11 15:11-15:14 2
+15:24 15:21-15:24 2
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	highlight.txt
+
+=== 1157 packages/kit/test/apps/basics/src/routes/+error.svelte	highlight.txt
+13:1 13:1-13:3 3 18:1-18:3 3
+13:3 13:1-13:3 3 18:1-18:3 3
+14:1 14:1-14:2 3 25:1-25:2 3
+14:2 14:1-14:2 3 25:1-25:2 3
+15:2 15:2-15:8 2 21:2-21:8 2 26:2-26:8 2
+15:8 15:2-15:8 2 21:2-21:8 2 26:2-26:8 2
+15:10 15:10-15:11 2 21:10-21:11 2 21:12-21:13 2 21:20-21:21 2
+15:16 15:12-15:16 2 26:14-26:18 2
+18:1 13:1-13:3 3 18:1-18:3 3
+18:3 13:1-13:3 3 18:1-18:3 3
+19:2 19:2-19:11 2 31:3-31:12 2
+19:11 19:2-19:11 2 31:3-31:12 2
+19:13 19:13-19:18 2
+19:18 19:13-19:18 2
+20:2 20:2-20:13 2
+20:13 20:2-20:13 2
+20:15 20:15-20:18 2
+20:18 20:15-20:18 2
+21:2 15:2-15:8 2 21:2-21:8 2 26:2-26:8 2
+21:8 15:2-15:8 2 21:2-21:8 2 26:2-26:8 2
+21:10 15:10-15:11 2 21:10-21:11 2 21:12-21:13 2 21:20-21:21 2
+21:21 15:10-15:11 2 21:10-21:11 2 21:12-21:13 2 21:20-21:21 2
+22:2 22:2-22:7 2
+22:7 22:2-22:7 2
+22:9 22:9-22:12 2
+22:12 22:9-22:12 2
+25:1 14:1-14:2 3 25:1-25:2 3
+25:2 14:1-14:2 3 25:1-25:2 3
+26:2 15:2-15:8 2 21:2-21:8 2 26:2-26:8 2
+26:8 15:2-15:8 2 21:2-21:8 2 26:2-26:8 2
+26:10 26:10-26:13 2
+26:18 15:12-15:16 2 26:14-26:18 2
+29:2 29:1-33:2 2
+30:2 30:2-30:4 3
+30:4 30:2-30:4 3
+31:3 19:2-19:11 2 31:3-31:12 2
+31:12 19:2-19:11 2 31:3-31:12 2
+31:14 31:14-31:17 2
+31:17 31:14-31:17 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	highlight.txt
+
+=== 449 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	highlight.txt
+4:1 4:1-4:14 3
+4:14 4:1-4:14 3
+5:2 5:2-5:18 2
+5:18 5:2-5:18 2
+5:20 5:20-5:23 2
+5:23 5:20-5:23 2
+6:2 6:2-6:9 2 11:2-11:9 2
+6:9 6:2-6:9 2 11:2-11:9 2
+6:11 6:11-6:15 2
+6:15 6:11-6:15 2
+7:2 7:2-7:16 2
+7:16 7:2-7:16 2
+7:18 7:18-7:24 2
+7:24 7:18-7:24 2
+10:1 10:1-10:2 3
+10:2 10:1-10:2 3
+11:2 6:2-6:9 2 11:2-11:9 2
+11:9 6:2-6:9 2 11:2-11:9 2
+11:11 11:11-11:16 2
+11:16 11:11-11:16 2
+12:2 12:2-12:8 2
+12:8 12:2-12:8 2
+12:10 12:10-12:14 2
+12:14 12:10-12:14 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	highlight.txt
+
+=== 732 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	highlight.txt
+16:1 16:1-16:14 3
+16:14 16:1-16:14 3
+17:2 17:2-17:18 2 28:2-28:18 2
+17:18 17:2-17:18 2 28:2-28:18 2
+17:20 17:20-17:23 2
+17:23 17:20-17:23 2
+18:2 18:2-18:9 2 23:2-23:9 2
+18:9 18:2-18:9 2 23:2-23:9 2
+18:11 18:11-18:15 2
+18:15 18:11-18:15 2
+19:2 19:2-19:16 2
+19:16 19:2-19:16 2
+19:18 19:18-19:24 2
+19:24 19:18-19:24 2
+22:1 22:1-22:2 3
+22:2 22:1-22:2 3
+23:2 18:2-18:9 2 23:2-23:9 2
+23:9 18:2-18:9 2 23:2-23:9 2
+23:11 23:11-23:16 2
+23:16 23:11-23:16 2
+24:2 24:2-24:8 2
+24:8 24:2-24:8 2
+24:10 24:10-24:14 2
+24:14 24:10-24:14 2
+27:1 27:1-27:4 3
+27:4 27:1-27:4 3
+28:2 17:2-17:18 2 28:2-28:18 2
+28:18 17:2-17:18 2 28:2-28:18 2
+28:20 28:20-28:27 2
+28:27 28:20-28:27 2
+29:2 29:2-29:8 2
+29:8 29:2-29:8 2
+29:10 29:10-29:15 2
+29:15 29:10-29:15 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	highlight.txt
+
+=== 93 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	highlight.txt
+7:1 7:1-7:3 3
+7:3 7:1-7:3 3
+8:2 8:2-8:13 2
+8:13 8:2-8:13 2
+8:15 8:15-8:20 2
+8:20 8:15-8:20 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	highlight.txt
+
+=== 108 packages/kit/test/apps/basics/src/routes/css/+page.svelte	highlight.txt
+18:1 18:1-18:13 3
+18:13 18:1-18:13 3
+19:2 19:2-19:7 2
+19:7 19:2-19:7 2
+19:9 19:9-19:13 2
+19:13 19:9-19:13 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	highlight.txt
+
+=== 87 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	highlight.txt
+3:1 3:1-3:2 3
+3:2 3:1-3:2 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:13 2
+4:13 4:9-4:13 2
+
+=== 87 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	highlight.txt
+3:1 3:1-3:3 3
+3:3 3:1-3:3 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:15 2
+4:15 4:9-4:15 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/env/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	highlight.txt
+
+=== 99 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	highlight.txt
+9:1 9:1-9:3 3
+9:3 9:1-9:3 3
+10:2 10:2-10:7 2
+10:7 10:2-10:7 2
+10:9 10:9-10:13 2
+10:13 10:9-10:13 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	highlight.txt
+
+=== 87 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	highlight.txt
+3:1 3:1-3:2 3
+3:2 3:1-3:2 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:12 2
+4:12 4:9-4:12 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	highlight.txt
+
+=== 99 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	highlight.txt
+9:1 9:1-9:3 3
+9:3 9:1-9:3 3
+10:2 10:2-10:7 2
+10:7 10:2-10:7 2
+10:9 10:9-10:13 2
+10:13 10:9-10:13 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	highlight.txt
+
+=== 87 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	highlight.txt
+5:1 5:1-5:3 3
+5:3 5:1-5:3 3
+6:2 6:2-6:7 2
+6:7 6:2-6:7 2
+6:9 6:9-6:12 2
+6:12 6:9-6:12 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	highlight.txt
+
+=== 204 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	highlight.txt
+6:1 6:1-6:11 3
+6:11 6:1-6:11 3
+7:2 7:2-7:12 2
+7:12 7:2-7:12 2
+7:14 7:14-7:19 2
+7:19 7:14-7:19 2
+10:1 10:1-10:8 3
+10:8 10:1-10:8 3
+11:2 11:2-11:8 2
+11:8 11:2-11:8 2
+11:10 11:10-11:16 2
+11:16 11:10-11:16 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	highlight.txt
+
+=== 122 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	highlight.txt
+11:1 11:1-11:2 2
+11:2 11:1-11:2 2
+11:9 11:3-11:9 2
+12:2 12:2-12:7 2
+12:7 12:2-12:7 2
+12:9 12:9-12:12 2
+12:12 12:9-12:12 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	highlight.txt
+
+=== 449 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	highlight.txt
+4:1 4:1-4:14 3
+4:14 4:1-4:14 3
+5:2 5:2-5:18 2
+5:18 5:2-5:18 2
+5:20 5:20-5:23 2
+5:23 5:20-5:23 2
+6:2 6:2-6:9 2 11:2-11:9 2
+6:9 6:2-6:9 2 11:2-11:9 2
+6:11 6:11-6:15 2
+6:15 6:11-6:15 2
+7:2 7:2-7:16 2
+7:16 7:2-7:16 2
+7:18 7:18-7:24 2
+7:24 7:18-7:24 2
+10:1 10:1-10:2 3
+10:2 10:1-10:2 3
+11:2 6:2-6:9 2 11:2-11:9 2
+11:9 6:2-6:9 2 11:2-11:9 2
+11:11 11:11-11:16 2
+11:16 11:11-11:16 2
+12:2 12:2-12:8 2
+12:8 12:2-12:8 2
+12:10 12:10-12:14 2
+12:14 12:10-12:14 2
+
+=== 0 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	highlight.txt
+
+=== 87 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	highlight.txt
+4:1 4:1-4:7 3
+4:7 4:1-4:7 3
+5:2 5:2-5:7 2
+5:7 5:2-5:7 2
+5:9 5:9-5:15 2
+5:15 5:9-5:15 2
+
+=== 0 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	highlight.txt
+
+=== 87 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	highlight.txt
+3:1 3:1-3:2 3
+3:2 3:1-3:2 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:13 2
+4:13 4:9-4:13 2
+
+=== 87 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	highlight.txt
+3:1 3:1-3:2 3
+3:2 3:1-3:2 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:12 2
+4:12 4:9-4:12 2
+
+=== 0 packages/kit/test/apps/options-2/src/routes/+error.svelte	highlight.txt
+
+=== 111 packages/kit/test/apps/options-2/src/routes/+page.svelte	highlight.txt
+12:1 12:1-12:2 3
+12:2 12:1-12:2 3
+13:2 13:2-13:17 2
+13:17 13:2-13:17 2
+13:19 13:19-13:23 2
+13:23 13:19-13:23 2
+
+=== 108 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	highlight.txt
+3:2 3:1-3:24 2
+5:1 5:1-5:3 3
+5:3 5:1-5:3 3
+6:2 6:2-6:13 2
+6:13 6:2-6:13 2
+6:15 6:15-6:20 2
+6:20 6:15-6:20 2
+
+=== 0 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	highlight.txt
+
+=== 105 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	highlight.txt
+10:1 10:1-10:2 3
+10:2 10:1-10:2 3
+11:2 11:2-11:7 2
+11:7 11:2-11:7 2
+11:9 11:9-11:12 2
+11:12 11:9-11:12 2
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	highlight.txt
+
+=== 93 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	highlight.txt
+3:1 3:1-3:3 3
+3:3 3:1-3:3 3
+4:2 4:2-4:18 2
+4:18 4:2-4:18 2
+4:20 4:20-4:25 2
+4:25 4:20-4:25 2
+
+=== 0 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	highlight.txt
+
+=== 102 packages/kit/test/apps/options-3/src/routes/+layout.svelte	highlight.txt
+9:1 9:1-9:12 3
+9:12 9:1-9:12 3
+10:2 10:2-10:7 2
+10:7 10:2-10:7 2
+10:9 10:9-10:13 2
+10:13 10:9-10:13 2
+
+=== 0 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/components/Message.svelte	highlight.txt
+
+=== 87 packages/kit/test/apps/options/source/components/SharedCSS.svelte	highlight.txt
+5:1 5:1-5:2 3
+5:2 5:1-5:2 3
+6:2 6:2-6:7 2
+6:7 6:2-6:7 2
+6:9 6:9-6:13 2
+6:13 6:9-6:13 2
+
+=== 223 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	highlight.txt
+3:1 3:1-3:13 3
+3:13 3:1-3:13 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:14 2
+4:14 4:9-4:14 2
+5:2 5:2-5:8 2
+5:8 5:2-5:8 2
+5:10 5:10-5:15 2
+5:15 5:10-5:15 2
+6:2 6:2-6:12 2
+6:12 6:2-6:12 2
+6:14 6:14-6:1950 2
+6:1950 6:14-6:1950 2
+
+=== 0 packages/kit/test/apps/options/source/pages/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/error/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	highlight.txt
+
+=== 111 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	highlight.txt
+13:1 13:1-13:2 3
+13:2 13:1-13:2 3
+14:2 14:2-14:13 2
+14:13 14:2-14:13 2
+14:15 14:15-14:39 2
+14:51 14:41-14:51 2
+
+=== 105 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	highlight.txt
+15:1 15:1-15:3 3
+15:3 15:1-15:3 3
+16:2 16:2-16:7 2
+16:7 16:2-16:7 2
+16:9 16:9-16:12 2
+16:12 16:9-16:12 2
+
+=== 87 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	highlight.txt
+3:1 3:1-3:2 3
+3:2 3:1-3:2 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:13 2
+4:13 4:9-4:13 2
+
+=== 152 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	highlight.txt
+3:1 3:1-3:2 3
+3:2 3:1-3:2 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:13 2
+4:13 4:9-4:13 2
+5:2 5:2-5:11 2
+5:11 5:2-5:11 2
+5:13 5:13-5:17 2
+5:17 5:13-5:17 2
+
+=== 87 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	highlight.txt
+3:1 3:1-3:4 3
+3:4 3:1-3:4 3
+4:2 4:2-4:7 2
+4:7 4:2-4:7 2
+4:9 4:9-4:13 2
+4:13 4:9-4:13 2
+
+=== 292 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	highlight.txt
+8:1 8:1-8:4 3
+8:4 8:1-8:4 3
+9:2 9:2-9:12 2
+9:12 9:2-9:12 2
+9:14 9:14-9:35 2
+9:35 9:14-9:35 2
+10:2 10:2-10:8 2
+10:8 10:2-10:8 2
+10:10 10:10-10:15 2 11:9-11:14 2
+10:15 10:10-10:15 2 11:9-11:14 2
+11:2 11:2-11:7 2
+11:7 11:2-11:7 2
+11:9 10:10-10:15 2 11:9-11:14 2
+11:14 10:10-10:15 2 11:9-11:14 2
+
+=== 260 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	highlight.txt
+3:1 3:1-3:2 3
+3:2 3:1-3:2 3
+4:2 4:2-4:12 2
+4:12 4:2-4:12 2
+4:14 4:14-4:28 2
+4:28 4:14-4:28 2
+5:2 5:2-5:8 2
+5:8 5:2-5:8 2
+5:10 5:10-5:15 2 6:9-6:14 2
+5:15 5:10-5:15 2 6:9-6:14 2
+6:2 6:2-6:7 2
+6:7 6:2-6:7 2
+6:9 5:10-5:15 2 6:9-6:14 2
+6:14 5:10-5:15 2 6:9-6:14 2
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/performance/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/slash/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	highlight.txt
+
+=== 60 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/+layout.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	highlight.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	highlight.txt
+
+=== 0 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	highlight.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	highlight.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	highlight.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	highlight.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	highlight.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	highlight.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	highlight.txt
+
+=== 0 packages/package/test/watch/expected/post-error.svelte	highlight.txt
+
+=== 0 playgrounds/basic/src/routes/+page.svelte	highlight.txt
+

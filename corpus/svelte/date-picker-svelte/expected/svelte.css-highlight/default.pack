@@ -1,0 +1,60 @@
+# rsvelte pack 1
+=== 77 src/lib/DateInput.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/DatePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/TimePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/+layout.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 439 src/routes/+page.svelte	highlight.txt
+119:1 119:1-119:9 3
+119:9 119:1-119:9 3
+120:2 120:2-120:9 2
+120:9 120:2-120:9 2
+120:11 120:11-120:15 2
+120:15 120:11-120:15 2
+121:2 121:2-121:5 2
+121:5 121:2-121:5 2
+121:7 121:7-121:11 2
+121:11 121:7-121:11 2
+122:2 122:2-122:12 2
+122:12 122:2-122:12 2
+122:14 122:14-122:18 2
+122:18 122:14-122:18 2
+123:3 123:2-125:3 2
+124:3 124:3-124:24 2
+124:24 124:3-124:24 2
+124:26 124:26-124:29 2 124:30-124:33 2
+124:33 124:26-124:29 2 124:30-124:33 2
+
+=== 0 src/routes/404/+page.svelte	highlight.txt
+
+=== 0 src/routes/DemoDateInput.svelte	highlight.txt
+
+=== 0 src/routes/DemoDatePicker.svelte	highlight.txt
+
+=== 0 src/routes/bug/+page.svelte	highlight.txt
+
+=== 0 src/routes/bug/isdisableddate/+page.svelte	highlight.txt
+
+=== 0 src/routes/bug/timeprecision/+page.svelte	highlight.txt
+
+=== 0 src/routes/demo/+page.svelte	highlight.txt
+
+=== 77 src/routes/prop.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/split.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
