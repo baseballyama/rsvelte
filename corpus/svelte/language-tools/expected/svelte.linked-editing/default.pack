@@ -1,0 +1,3257 @@
+# rsvelte pack 1
+=== 48 packages/language-server/test/plugins/svelte/testfiles/diagnostics-module.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 54 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action-rel.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:68-0:69
+0:68 0:69 0:1-0:2 0:68-0:69
+
+=== 54 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:53-0:54
+0:53 0:54 0:1-0:2 0:53-0:54
+
+=== 177 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action-ts.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+10:5 10:6 10:5-10:6 10:9-10:10
+10:9 10:10 10:5-10:6 10:9-10:10
+12:5 12:6 12:5-12:6 14:12-14:13
+14:12 14:13 12:5-12:6 14:12-14:13
+
+=== 165 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	linked-editing.txt
+3:5 3:6 3:5-3:6 3:9-3:10
+3:9 3:10 3:5-3:6 3:9-3:10
+5:5 5:6 5:5-5:6 7:12-7:13
+7:12 7:13 5:5-5:6 7:12-7:13
+10:1 10:7 10:1-10:7 14:2-14:8
+14:2 14:8 10:1-10:7 14:2-14:8
+
+=== 204 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+3:1 3:2 3:1-3:2 3:5-3:6
+3:5 3:6 3:1-3:2 3:5-3:6
+5:1 5:7 5:1-5:7 8:2-8:8
+8:2 8:8 5:1-5:7 8:2-8:8
+10:1 10:2 10:1-10:2 10:5-10:6
+10:5 10:6 10:1-10:2 10:5-10:6
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events-usage/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 120 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 14:2-14:8
+14:2 14:8 0:1-0:7 14:2-14:8
+16:1 16:7 16:1-16:7 16:24-16:30
+16:24 16:30 16:1-16:7 16:24-16:30
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$generic-filter-out-unused/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props-usage/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 102 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:6 4:1-4:6 4:21-4:26
+4:21 4:26 4:1-4:6 4:21-4:26
+
+=== 156 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots-usage/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:6 4:1-4:6 13:2-13:7
+8:5 8:8 8:5-8:8 12:6-12:9
+12:6 12:9 8:5-8:8 12:6-12:9
+13:2 13:7 4:1-4:6 13:2-13:7
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+
+=== 114 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$bindable-reassign.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+11:1 11:7 11:1-11:7 11:36-11:42
+11:36 11:42 11:1-11:7 11:36-11:42
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-bind/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 102 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-control-flow/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 31:2-31:8
+31:2 31:8 4:1-4:7 31:2-31:8
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-undefined/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-uninitialized/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 96 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 9:2-9:8
+9:2 9:8 4:1-4:7 9:2-9:8
+
+=== 300 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+9:1 9:4 9:1-9:4 9:23-9:26
+9:23 9:26 9:1-9:4 9:23-9:26
+10:1 10:5 10:1-10:5 10:24-10:28
+10:24 10:28 10:1-10:5 10:24-10:28
+12:1 12:2 12:1-12:2 12:18-12:19
+12:18 12:19 12:1-12:2 12:18-12:19
+14:1 14:2 14:1-14:2 14:16-14:17
+14:16 14:17 14:1-14:2 14:16-14:17
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 19:2-19:8
+19:2 19:8 0:1-0:7 19:2-19:8
+
+=== 117 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bind-union/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+17:1 17:10 17:1-17:10 17:24-17:33
+17:24 17:33 17:1-17:10 17:24-17:33
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/Runes.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/RunesGeneric.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 14:2-14:8
+14:2 14:8 0:1-0:7 14:2-14:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/boolean-literal-props/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-js/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-ts/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 2:2-2:5
+2:2 2:5 0:1-0:4 2:2-2:5
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 29:2-29:8
+29:2 29:8 0:1-0:7 29:2-29:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:7-0:8
+0:7 0:8 0:1-0:2 0:7-0:8
+
+=== 300 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+8:1 8:7 8:1-8:7 10:2-10:8
+10:2 10:8 8:1-8:7 10:2-10:8
+13:1 13:17 13:1-13:17 15:2-15:18
+15:2 15:18 13:1-13:17 15:2-15:18
+24:1 24:11 24:1-24:11 26:2-26:12
+26:2 26:12 24:1-24:11 26:2-26:12
+27:1 27:17 27:1-27:17 29:2-29:18
+29:2 29:18 27:1-27:17 29:2-29:18
+
+=== 153 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-slot-prop-in-snippet.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+5:1 5:7 5:1-5:7 9:2-9:8
+7:9 7:20 7:9-7:20 7:36-7:47
+7:36 7:47 7:9-7:20 7:36-7:47
+9:2 9:8 5:1-5:7 9:2-9:8
+
+=== 249 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+13:5 13:8 13:5-13:8 13:58-13:61
+13:58 13:61 13:5-13:8 13:58-13:61
+15:5 15:11 15:5-15:11 15:72-15:78
+15:72 15:78 15:5-15:11 15:72-15:78
+25:5 25:8 25:5-25:8 25:52-25:55
+25:52 25:55 25:5-25:8 25:52-25:55
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/custom-types/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:20-0:26
+0:20 0:26 0:1-0:7 0:20-0:26
+
+=== 174 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/declaration-tag.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+14:5 14:6 14:5-14:6 14:44-14:45
+14:44 14:45 14:5-14:6 14:44-14:45
+15:5 15:8 15:5-15:8 18:6-18:9
+18:6 18:9 15:5-15:8 18:6-18:9
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/deprecated-unused-hints/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 450 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+17:3 17:6 17:3-17:6 17:22-17:25
+17:22 17:25 17:3-17:6 17:22-17:25
+20:3 20:6 20:3-20:6 20:22-20:25
+20:22 20:25 20:3-20:6 20:22-20:25
+25:3 25:6 25:3-25:6 25:66-25:69
+25:66 25:69 25:3-25:6 25:66-25:69
+30:3 30:6 30:3-30:6 30:21-30:24
+30:21 30:24 30:3-30:6 30:21-30:24
+34:3 34:6 34:3-34:6 34:21-34:24
+34:21 34:24 34:3-34:6 34:21-34:24
+39:3 39:6 39:3-39:6 39:22-39:25
+39:22 39:25 39:3-39:6 39:22-39:25
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-attributes/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-events/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/exports-map-svelte/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/ValueComponent.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 225 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+5:1 5:9 5:1-5:9 7:2-7:10
+7:2 7:10 5:1-5:9 7:2-7:10
+10:1 10:9 10:1-10:9 12:2-12:10
+12:2 12:10 10:1-10:9 12:2-12:10
+14:1 14:9 14:1-14:9 16:2-16:10
+16:2 16:10 14:1-14:9 16:2-16:10
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/component-with-getters.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/diagnostics-if-control-flow-imported.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 123 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+28:9 28:13 28:9-28:13 35:10-35:14
+35:10 35:14 28:9-28:13 35:10-35:14
+
+=== 123 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+33:9 33:13 33:9-33:13 40:10-40:14
+40:10 40:14 33:9-33:13 40:10-40:14
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/SnippetParent.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 108 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:14 4:1-4:14 10:2-10:15
+10:2 10:15 4:1-4:14 10:2-10:15
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/import-precedence/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/invalid-import/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 102 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/js-untyped/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:8 4:1-4:8 4:63-4:70
+4:63 4:70 4:1-4:8 4:63-4:70
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/modulescript-boolean-not-assignable-to-string/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:66-0:72
+0:66 0:72 0:1-0:7 0:66-0:72
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/no-typechecks-for-js/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 102 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 0:9-0:14
+0:9 0:14 0:1-0:6 0:9-0:14
+1:1 1:6 1:1-1:6 1:9-1:14
+1:9 1:14 1:1-1:6 1:9-1:14
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/paths/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/props-untyped/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 105 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+7:1 7:9 7:1-7:9 10:2-10:10
+10:2 10:10 7:1-7:9 10:2-10:10
+
+=== 120 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+14:1 14:2 14:1-14:2 14:19-14:20
+14:19 14:20 14:1-14:2 14:19-14:20
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/script-boolean-not-assignable-to-string/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:49-0:55
+0:49 0:55 0:1-0:7 0:49-0:55
+
+=== 216 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/slot-typechecks/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:6 4:1-4:6 19:2-19:7
+7:3 7:4 7:3-7:4 11:4-11:5
+11:4 11:5 7:3-7:4 11:4-11:5
+13:3 13:4 13:3-13:4 18:4-18:5
+18:4 18:5 13:3-13:4 18:4-18:5
+19:2 19:7 4:1-4:6 19:2-19:7
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-js.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 102 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-scope.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+6:1 6:4 6:1-6:4 10:2-10:5
+10:2 10:5 6:1-6:4 10:2-10:5
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 102 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+7:1 7:7 7:1-7:7 7:24-7:30
+7:24 7:30 7:1-7:7 7:24-7:30
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+
+=== 123 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+17:1 17:15 17:1-17:15 17:34-17:48
+17:34 17:48 17:1-17:15 17:34-17:48
+
+=== 219 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-native/input.svelte	linked-editing.txt
+0:1 0:5 0:1-0:5 8:2-8:6
+1:5 1:10 1:5-1:10 6:6-6:11
+2:9 2:24 2:9-2:24 5:10-5:25
+5:10 5:25 2:9-2:24 5:10-5:25
+6:6 6:11 1:5-1:10 6:6-6:11
+8:2 8:6 0:1-0:5 8:2-8:6
+10:1 10:7 10:1-10:7 12:2-12:8
+12:2 12:8 10:1-10:7 12:2-12:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-ts-file/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings-arrow/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 99 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+5:1 5:5 5:1-5:5 5:8-5:12
+5:8 5:12 5:1-5:5 5:8-5:12
+
+=== 327 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/tags-without-attrs/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:20-0:26
+0:20 0:26 0:1-0:7 0:20-0:26
+2:1 2:4 2:1-2:4 2:7-2:10
+2:7 2:10 2:1-2:4 2:7-2:10
+3:1 3:4 3:1-3:4 3:7-3:10
+3:7 3:10 3:1-3:4 3:7-3:10
+4:1 4:14 4:1-4:14 4:17-4:30
+4:17 4:30 4:1-4:14 4:17-4:30
+5:1 5:12 5:1-5:12 5:15-5:26
+5:15 5:26 5:1-5:12 5:15-5:26
+6:1 6:12 6:1-6:12 6:15-6:26
+6:15 6:26 6:1-6:12 6:15-6:26
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/transition-options/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 96 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ts-ignore-attribute.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:4 4:1-4:4 7:3-7:6
+7:3 7:6 4:1-4:4 7:3-7:6
+
+=== 48 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/typechecks-js-with-ts-check/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/undeclared-component/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:20-0:26
+0:20 0:26 0:1-0:7 0:20-0:26
+
+=== 108 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+7:5 7:7 7:5-7:7 7:25-7:27
+7:25 7:27 7:5-7:7 7:25-7:27
+
+=== 228 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+3:5 3:7 3:5-3:7 3:33-3:35
+3:33 3:35 3:5-3:7 3:33-3:35
+7:5 7:7 7:5-7:7 7:25-7:27
+7:25 7:27 7:5-7:7 7:25-7:27
+10:5 10:7 10:5-10:7 10:33-10:35
+10:33 10:35 10:5-10:7 10:33-10:35
+
+=== 54 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:17-1:19
+1:17 1:19 1:5-1:7 1:17-1:19
+
+=== 348 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+3:5 3:7 3:5-3:7 3:34-3:36
+3:34 3:36 3:5-3:7 3:34-3:36
+5:5 5:7 5:5-5:7 5:33-5:35
+5:33 5:35 5:5-5:7 5:33-5:35
+9:5 9:7 9:5-9:7 9:25-9:27
+9:25 9:27 9:5-9:7 9:25-9:27
+12:5 12:7 12:5-12:7 12:34-12:36
+12:34 12:36 12:5-12:7 12:34-12:36
+15:5 15:7 15:5-15:7 15:33-15:35
+15:33 15:35 15:5-15:7 15:33-15:35
+
+=== 108 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+3:5 3:7 3:5-3:7 3:33-3:35
+3:33 3:35 3:5-3:7 3:33-3:35
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	linked-editing.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	linked-editing.txt
+
+=== 108 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+7:5 7:7 7:5-7:7 7:25-7:27
+7:25 7:27 7:5-7:7 7:25-7:27
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-block/input.svelte	linked-editing.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-else/input.svelte	linked-editing.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-keyed/input.svelte	linked-editing.txt
+
+=== 348 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/if-block/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:23-1:25
+1:23 1:25 1:5-1:7 1:23-1:25
+3:5 3:7 3:5-3:7 3:23-3:25
+3:23 3:25 3:5-3:7 3:23-3:25
+5:5 5:7 5:5-5:7 5:21-5:23
+5:21 5:23 5:5-5:7 5:21-5:23
+9:5 9:7 9:5-9:7 9:21-9:23
+9:21 9:23 9:5-9:7 9:21-9:23
+13:5 13:7 13:5-13:7 13:12-13:14
+13:12 13:14 13:5-13:7 13:12-13:14
+15:5 15:7 15:5-15:7 15:15-15:17
+15:15 15:17 15:5-15:7 15:15-15:17
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	linked-editing.txt
+
+=== 156 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+7:5 7:8 7:5-7:8 7:11-7:14
+7:11 7:14 7:5-7:8 7:11-7:14
+9:5 9:8 9:5-9:8 9:11-9:14
+9:11 9:14 9:5-9:8 9:11-9:14
+
+=== 48 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 168 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:10-0:16
+0:10 0:16 0:1-0:7 0:10-0:16
+3:5 3:8 3:5-3:8 3:24-3:27
+3:10 3:14 3:10-3:14 3:17-3:21
+3:17 3:21 3:10-3:14 3:17-3:21
+3:24 3:27 3:5-3:8 3:24-3:27
+
+=== 48 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$store/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 156 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 4:21-4:27
+4:21 4:27 4:1-4:7 4:21-4:27
+5:1 5:7 5:1-5:7 5:32-5:38
+5:32 5:38 5:1-5:7 5:32-5:38
+
+=== 102 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/animation/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+7:5 7:8 7:5-7:8 7:24-7:27
+7:24 7:27 7:5-7:8 7:24-7:27
+
+=== 162 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/component-handler/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+8:1 8:10 8:1-8:10 8:22-8:31
+8:22 8:31 8:1-8:10 8:22-8:31
+9:1 9:10 9:1-9:10 9:36-9:45
+9:36 9:45 9:1-9:10 9:36-9:45
+
+=== 48 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-argument-name-match/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-type-name-match/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/each/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 156 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 4:19-4:25
+4:19 4:25 4:1-4:7 4:19-4:25
+5:1 5:7 5:1-5:7 5:33-5:39
+5:33 5:39 5:1-5:7 5:33-5:39
+
+=== 105 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/function-call-in-props/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+7:1 7:10 7:1-7:10 7:27-7:36
+7:27 7:36 7:1-7:10 7:27-7:36
+
+=== 48 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/property-declaration/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/snippet.v5/input.svelte	linked-editing.txt
+
+=== 264 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/transition/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:4 4:1-4:4 4:29-4:32
+4:29 4:32 4:1-4:4 4:29-4:32
+5:1 5:4 5:1-5:4 5:21-5:24
+5:21 5:24 5:1-5:4 5:21-5:24
+6:1 6:4 6:1-6:4 6:22-6:25
+6:22 6:25 6:1-6:4 6:22-6:25
+7:1 7:4 7:1-7:4 7:49-7:52
+7:49 7:52 7:1-7:4 7:49-7:52
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/another-ref-format-date.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/call-hierarchy-import.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/outgoing-component.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	linked-editing.txt
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:37-0:43
+0:37 0:43 0:1-0:7 0:37-0:43
+
+=== 102 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+6:1 6:7 6:1-6:7 6:27-6:33
+6:27 6:33 6:1-6:7 6:27-6:33
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 105 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+9:5 9:11 9:5-9:11 9:39-9:45
+9:39 9:45 9:5-9:11 9:39-9:45
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 105 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component3.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+5:1 5:16 5:1-5:16 5:20-5:35
+5:20 5:35 5:1-5:16 5:20-5:35
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component4.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component5.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 294 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 8:2-8:8
+8:2 8:8 4:1-4:7 8:2-8:8
+10:1 10:2 10:1-10:2 10:17-10:18
+10:17 10:18 10:1-10:2 10:17-10:18
+11:1 11:2 11:1-11:2 11:18-11:19
+11:18 11:19 11:1-11:2 11:18-11:19
+12:1 12:2 12:1-12:2 12:18-12:19
+12:18 12:19 12:1-12:2 12:18-12:19
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+3:1 3:7 3:1-3:7 5:2-5:8
+5:2 5:8 3:1-3:7 5:2-5:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged1.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 156 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-with-module.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+5:1 5:7 5:1-5:7 8:2-8:8
+8:2 8:8 5:1-5:7 8:2-8:8
+10:1 10:2 10:1-10:2 10:8-10:9
+10:8 10:9 10:1-10:2 10:8-10:9
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/code-actions/remove-imports-inline.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:56-0:62
+0:56 0:62 0:1-0:7 0:56-0:62
+
+=== 105 packages/language-server/test/plugins/typescript/testfiles/codelens/importing.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+4:1 4:11 4:1-4:11 4:14-4:24
+4:14 4:24 4:1-4:11 4:14-4:24
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/codelens/references.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/ScndImport.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:10-0:16
+0:10 0:16 0:1-0:7 0:10-0:16
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 16:2-16:8
+16:2 16:8 0:1-0:7 16:2-16:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:51-0:57
+0:51 0:57 0:1-0:7 0:51-0:57
+
+=== 102 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:42-0:48
+0:42 0:48 0:1-0:7 0:42-0:48
+1:1 1:6 1:1-1:6 5:2-5:7
+5:2 5:7 1:1-1:6 5:2-5:7
+
+=== 219 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:13 4:1-4:13 4:19-4:31
+4:19 4:31 4:1-4:13 4:19-4:31
+5:1 5:13 5:1-5:13 5:20-5:32
+5:20 5:32 5:1-5:13 5:20-5:32
+6:1 6:14 6:1-6:14 6:20-6:33
+6:20 6:33 6:1-6:14 6:20-6:33
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-event-dispatcher.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-interface.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-completion-rune.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	linked-editing.txt
+
+=== 651 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+24:1 24:4 24:1-24:4 24:23-24:26
+24:23 24:26 24:1-24:4 24:23-24:26
+26:1 26:4 26:1-26:4 26:28-26:31
+26:28 26:31 26:1-26:4 26:28-26:31
+28:1 28:7 28:1-28:7 28:30-28:36
+28:30 28:36 28:1-28:7 28:30-28:36
+34:1 34:4 34:1-34:4 34:25-34:28
+34:25 34:28 34:1-34:4 34:25-34:28
+36:1 36:4 36:1-36:4 36:27-36:30
+36:27 36:30 36:1-36:4 36:27-36:30
+38:1 38:4 38:1-38:4 38:28-38:31
+38:28 38:31 38:1-38:4 38:28-38:31
+40:1 40:10 40:1-40:10 40:21-40:30
+40:21 40:30 40:1-40:10 40:21-40:30
+42:1 42:10 42:1-42:10 42:26-42:35
+42:26 42:35 42:1-42:10 42:26-42:35
+44:1 44:10 44:1-44:10 44:33-44:42
+44:33 44:42 44:1-44:10 44:33-44:42
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:17-0:23
+0:17 0:23 0:1-0:7 0:17-0:23
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/emptytext-importer.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-2nd-import.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 258 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+5:1 5:4 5:1-5:4 6:3-6:6
+6:3 6:6 5:1-5:4 6:3-6:6
+7:1 7:4 7:1-7:4 7:7-7:10
+7:7 7:10 7:1-7:4 7:7-7:10
+8:1 8:5 8:1-8:5 9:3-9:7
+9:3 9:7 8:1-8:5 9:3-9:7
+10:1 10:5 10:1-10:5 10:8-10:12
+10:8 10:12 10:1-10:5 10:8-10:12
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:46-0:52
+0:46 0:52 0:1-0:7 0:46-0:52
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:47-0:53
+0:47 0:53 0:1-0:7 0:47-0:53
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	linked-editing.txt
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 8:2-8:8
+8:2 8:8 4:1-4:7 8:2-8:8
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions8.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	linked-editing.txt
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 381 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+9:1 9:25 9:1-9:25 9:38-9:62
+9:38 9:62 9:1-9:25 9:38-9:62
+10:1 10:26 10:1-10:26 10:39-10:64
+10:39 10:64 10:1-10:26 10:39-10:64
+11:1 11:26 11:1-11:26 11:39-11:64
+11:39 11:64 11:1-11:26 11:39-11:64
+12:1 12:36 12:1-12:36 12:49-12:84
+12:49 12:84 12:1-12:36 12:49-12:84
+13:1 13:36 13:1-13:36 13:56-13:91
+13:56 13:91 13:1-13:36 13:56-13:91
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/object-member.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 15:2-15:8
+15:2 15:8 0:1-0:7 15:2-15:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/completions/string-completion.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/completions/ts-directive-comment.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/declaration-map/import-from-base64-sourcemap.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/declaration-map/importing.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 105 packages/language-server/test/plugins/typescript/testfiles/definition/definition-rune.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:13 4:1-4:13 4:16-4:28
+4:16 4:28 4:1-4:13 4:16-4:28
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/definition/imported-rune.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 123 packages/language-server/test/plugins/typescript/testfiles/definitions.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+12:1 12:13 12:1-12:13 12:16-12:28
+12:16 12:28 12:1-12:13 12:16-12:28
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics-imported-js-update.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:49-0:55
+0:49 0:55 0:1-0:7 0:49-0:55
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/document-highlight/document-highlight.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/documentation.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 99 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-no-final-newline.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:6 4:1-4:6 4:9-4:14
+4:9 4:14 4:1-4:6 4:9-4:14
+
+=== 180 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-snippets.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+12:1 12:10 12:1-12:10 16:2-16:11
+16:2 16:11 12:1-12:10 16:2-16:11
+18:1 18:10 18:1-18:10 22:2-22:11
+22:2 22:11 18:1-18:10 22:2-22:11
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/find-component-references-child.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 252 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 16:2-16:8
+16:2 16:8 0:1-0:7 16:2-16:8
+20:1 20:11 20:1-20:11 23:2-23:12
+21:3 21:4 21:3-21:4 21:11-21:12
+21:11 21:12 21:3-21:4 21:11-21:12
+22:3 22:4 22:3-22:4 22:11-22:12
+22:11 22:12 22:3-22:4 22:11-22:12
+23:2 23:12 20:1-20:11 23:2-23:12
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 105 packages/language-server/test/plugins/typescript/testfiles/find-file-references-parent.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+9:1 9:24 9:1-9:24 9:27-9:50
+9:27 9:50 9:1-9:24 9:27-9:50
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/find-references-$store-other.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/find-references-$store.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 8:2-8:8
+8:2 8:8 4:1-4:7 8:2-8:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/hover/hover-$store.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/hover/hover-events-interface.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+
+=== 123 packages/language-server/test/plugins/typescript/testfiles/hover/hoverinfo.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+13:1 13:15 13:1-13:15 13:28-13:42
+13:28 13:42 13:1-13:15 13:28-13:42
+
+=== 312 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 14:2-14:8
+14:2 14:8 0:1-0:7 14:2-14:8
+16:1 16:4 16:1-16:4 19:2-19:5
+17:5 17:6 17:5-17:6 17:20-17:21
+17:20 17:21 17:5-17:6 17:20-17:21
+19:2 19:5 16:1-16:4 19:2-19:5
+21:1 21:21 21:1-21:21 29:2-29:22
+28:5 28:6 28:5-28:6 28:22-28:23
+28:22 28:23 28:5-28:6 28:22-28:23
+29:2 29:22 21:1-21:21 29:2-29:22
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action-outside-root.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/preferences/imports.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 102 packages/language-server/test/plugins/typescript/testfiles/preferences/module-specifier-js.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:8 4:1-4:8 4:11-4:18
+4:11 4:18 4:1-4:8 4:11-4:18
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/preferences/with-context-module.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes-importer.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 102 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-events-importer.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:2 4:1-4:2 4:49-4:50
+4:49 4:50 4:1-4:2 4:49-4:50
+
+=== 102 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:2 4:1-4:2 4:29-4:30
+4:29 4:30 4:1-4:2 4:29-4:30
+
+=== 156 packages/language-server/test/plugins/typescript/testfiles/rename/rename2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+5:1 5:7 5:1-5:7 5:27-5:33
+5:27 5:33 5:1-5:7 5:27-5:33
+6:1 6:8 6:1-6:8 6:34-6:41
+6:34 6:41 6:1-6:8 6:34-6:41
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/rename/rename4.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+6:1 6:5 6:1-6:5 9:2-9:6
+9:2 9:6 6:1-6:5 9:2-9:6
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/rename/rename5.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range-import.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 96 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:6 4:1-4:6 6:2-6:7
+6:2 6:7 4:1-4:6 6:2-6:7
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/semantic-tokens/jsToken.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/signature-help/signature-help.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 16:2-16:8
+16:2 16:8 0:1-0:7 16:2-16:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/typedefinition/typedefinition.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/update-imports/+page.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/language-server/test/plugins/typescript/testfiles/update-imports/updateimports.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 105 packages/language-server/test/plugins/typescript/testfiles/workspace-symbols/workspace-symbols.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+6:1 6:10 6:1-6:10 6:13-6:22
+6:13 6:22 6:1-6:10 6:13-6:22
+
+=== 120 packages/svelte-check/test-error/Index.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+14:1 14:2 14:1-14:2 14:12-14:13
+14:12 14:13 14:1-14:2 14:12-14:13
+
+=== 48 packages/svelte-check/test-success/Index.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 0 packages/svelte-vscode/test/grammar/samples/action/input.svelte	linked-editing.txt
+
+=== 108 packages/svelte-vscode/test/grammar/samples/animation/input.svelte	linked-editing.txt
+1:2 1:4 1:2-1:4 1:26-1:28
+1:26 1:28 1:2-1:4 1:26-1:28
+5:2 5:4 5:2-5:4 5:43-5:45
+5:43 5:45 5:2-5:4 5:43-5:45
+
+=== 0 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	linked-editing.txt
+
+=== 48 packages/svelte-vscode/test/grammar/samples/bind/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 108 packages/svelte-vscode/test/grammar/samples/class-directive/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:20-0:23
+0:20 0:23 0:1-0:4 0:20-0:23
+2:1 2:4 2:1-2:4 2:30-2:33
+2:30 2:33 2:1-2:4 2:30-2:33
+
+=== 0 packages/svelte-vscode/test/grammar/samples/component-docs/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/const/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	linked-editing.txt
+
+=== 108 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:17-1:20
+1:17 1:20 1:5-1:8 1:17-1:20
+3:5 3:8 3:5-3:8 3:11-3:14
+3:11 3:14 3:5-3:8 3:11-3:14
+
+=== 108 packages/svelte-vscode/test/grammar/samples/element-namespace/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:25-0:28
+0:25 0:28 0:1-0:4 0:25-0:28
+1:1 1:2 1:1-1:2 1:22-1:23
+1:22 1:23 1:1-1:2 1:22-1:23
+
+=== 453 packages/svelte-vscode/test/grammar/samples/elements/input.svelte	linked-editing.txt
+0:10 0:19 0:10-0:19 0:22-0:31
+0:22 0:31 0:10-0:19 0:22-0:31
+1:10 1:13 1:10-1:13 1:16-1:19
+1:16 1:19 1:10-1:13 1:16-1:19
+2:9 2:18 2:9-2:18 2:21-2:30
+2:21 2:30 2:9-2:18 2:21-2:30
+3:1 3:10 3:1-3:10 3:13-3:22
+3:13 3:22 3:1-3:10 3:13-3:22
+3:24 3:33 3:24-3:33 3:36-3:45
+3:36 3:45 3:24-3:33 3:36-3:45
+4:1 4:4 4:1-4:4 4:7-4:10
+4:7 4:10 4:1-4:4 4:7-4:10
+4:12 4:13 4:12-4:13 4:16-4:17
+4:16 4:17 4:12-4:13 4:16-4:17
+5:1 5:2 5:1-5:2 5:5-5:6
+5:5 5:6 5:1-5:2 5:5-5:6
+
+=== 111 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:42-0:45
+0:42 0:45 0:1-0:4 0:42-0:45
+2:1 2:10 2:1-2:10 2:46-2:55
+2:46 2:55 2:1-2:10 2:46-2:55
+
+=== 54 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:16-1:19
+1:16 1:19 1:5-1:8 1:16-1:19
+
+=== 0 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	linked-editing.txt
+
+=== 336 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	linked-editing.txt
+0:1 0:9 0:1-0:9 0:12-0:20
+0:12 0:20 0:1-0:9 0:12-0:20
+1:1 1:18 1:1-1:18 1:21-1:38
+1:21 1:38 1:1-1:18 1:21-1:38
+2:1 2:22 2:1-2:22 2:25-2:46
+2:25 2:46 2:1-2:22 2:25-2:46
+3:1 3:9 3:1-3:9 3:12-3:20
+3:12 3:20 3:1-3:9 3:12-3:20
+4:1 4:18 4:1-4:18 4:21-4:38
+4:21 4:38 4:1-4:18 4:21-4:38
+5:1 5:22 5:1-5:22 5:25-5:46
+5:25 5:46 5:1-5:22 5:25-5:46
+
+=== 132 packages/svelte-vscode/test/grammar/samples/props/input.svelte	linked-editing.txt
+10:1 10:4 10:1-10:4 10:18-10:21
+10:18 10:21 10:1-10:4 10:18-10:21
+17:1 17:4 17:1-17:4 18:29-18:32
+18:29 18:32 17:1-17:4 18:29-18:32
+
+=== 48 packages/svelte-vscode/test/grammar/samples/script-coffee/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte-vscode/test/grammar/samples/script-context-lang/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte-vscode/test/grammar/samples/script-type-no-semicolon/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 108 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:48-0:54
+0:48 0:54 0:1-0:7 0:48-0:54
+1:1 1:7 1:1-1:7 1:20-1:26
+1:20 1:26 1:1-1:7 1:20-1:26
+
+=== 48 packages/svelte-vscode/test/grammar/samples/store/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 162 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:33-0:36
+0:33 0:36 0:1-0:4 0:33-0:36
+2:1 2:4 2:1-2:4 2:22-2:25
+2:22 2:25 2:1-2:4 2:22-2:25
+4:1 4:4 4:1-4:4 4:33-4:36
+4:33 4:36 4:1-4:4 4:33-4:36
+
+=== 48 packages/svelte-vscode/test/grammar/samples/style-less/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 2:2-2:7
+2:2 2:7 0:1-0:6 2:2-2:7
+
+=== 48 packages/svelte-vscode/test/grammar/samples/style-postcss/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 2:2-2:7
+2:2 2:7 0:1-0:6 2:2-2:7
+
+=== 57 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 0:34-0:43
+0:34 0:43 0:1-0:10 0:34-0:43
+
+=== 48 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 2:2-2:7
+2:2 2:7 0:1-0:6 2:2-2:7
+
+=== 48 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 2:2-2:7
+2:2 2:7 0:1-0:6 2:2-2:7
+
+=== 54 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 0:31-0:36
+0:31 0:36 0:1-0:6 0:31-0:36
+
+=== 48 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 2:2-2:7
+2:2 2:7 0:1-0:6 2:2-2:7
+
+=== 48 packages/svelte-vscode/test/grammar/samples/style/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 2:2-2:7
+2:2 2:7 0:1-0:6 2:2-2:7
+
+=== 51 packages/svelte-vscode/test/grammar/samples/template-pug/input.svelte	linked-editing.txt
+0:1 0:9 0:1-0:9 2:2-2:10
+2:2 2:10 0:1-0:9 2:2-2:10
+
+=== 162 packages/svelte-vscode/test/grammar/samples/transition/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:23-0:26
+0:23 0:26 0:1-0:4 0:23-0:26
+2:1 2:4 2:1-2:4 2:15-2:18
+2:15 2:18 2:1-2:4 2:15-2:18
+4:1 4:4 4:1-4:4 4:16-4:19
+4:16 4:19 4:1-4:4 4:16-4:19
+
+=== 156 packages/svelte2tsx/repl/index.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+5:5 5:8 5:5-5:8 5:16-5:19
+5:16 5:19 5:5-5:8 5:16-5:19
+9:5 9:8 9:5-9:8 9:16-9:19
+9:16 9:19 9:5-9:8 9:16-9:19
+
+=== 48 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 48 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 2:2-2:5
+2:2 2:5 0:1-0:4 2:2-2:5
+
+=== 48 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 102 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+6:1 6:2 6:1-6:2 6:15-6:16
+6:15 6:16 6:1-6:2 6:15-6:16
+
+=== 48 packages/svelte2tsx/test/emitDts/samples/typescript-runes-generics.v5/src/TestRunes.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/svelte2tsx/test/emitDts/samples/typescript-runes.v5/src/TestRunes2.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 54 packages/svelte2tsx/test/emitDts/samples/typescript/src/Interfaces.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/action-bare/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:21-0:23
+0:21 0:23 0:1-0:3 0:21-0:23
+
+=== 213 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:21-0:24
+0:21 0:24 0:1-0:4 0:21-0:24
+1:1 1:4 1:1-1:4 5:2-5:5
+3:3 3:4 3:3-3:4 3:19-3:20
+3:19 3:20 3:3-3:4 3:19-3:20
+4:3 4:13 4:3-4:13 4:34-4:44
+4:34 4:44 4:3-4:13 4:34-4:44
+5:2 5:5 1:1-1:4 5:2-5:5
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:29-0:31
+0:29 0:31 0:1-0:3 0:29-0:31
+1:1 1:3 1:1-1:3 1:31-1:33
+1:31 1:33 1:1-1:3 1:31-1:33
+2:1 2:3 2:1-2:3 2:31-2:33
+2:31 2:33 2:1-2:3 2:31-2:33
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:25-0:27
+0:25 0:27 0:1-0:3 0:25-0:27
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:50-0:52
+0:50 0:52 0:1-0:3 0:50-0:52
+1:1 1:3 1:1-1:3 1:52-1:54
+1:52 1:54 1:1-1:3 1:52-1:54
+2:1 2:3 2:1-2:3 2:52-2:54
+2:52 2:54 2:1-2:3 2:52-2:54
+
+=== 216 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:19-0:22
+0:19 0:22 0:1-0:4 0:19-0:22
+1:1 1:4 1:1-1:4 1:30-1:33
+1:30 1:33 1:1-1:4 1:30-1:33
+3:1 3:5 3:1-3:5 3:20-3:24
+3:20 3:24 3:1-3:5 3:20-3:24
+4:1 4:5 4:1-4:5 4:31-4:35
+4:31 4:35 4:1-4:5 4:31-4:35
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-bare/input.svelte	linked-editing.txt
+4:1 4:4 4:1-4:4 4:15-4:18
+4:15 4:18 4:1-4:4 4:15-4:18
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-data/input.svelte	linked-editing.txt
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-element/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:23-0:26
+0:23 0:26 0:1-0:4 0:23-0:26
+1:1 1:4 1:1-1:4 1:25-1:28
+1:25 1:28 1:1-1:4 1:25-1:28
+2:1 2:4 2:1-2:4 2:41-2:44
+2:41 2:44 2:1-2:4 2:41-2:44
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	linked-editing.txt
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 0:21-0:26
+0:21 0:26 0:1-0:6 0:21-0:26
+1:1 1:4 1:1-1:4 1:27-1:30
+1:27 1:30 1:1-1:4 1:27-1:30
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-nullish-coalescing/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-number/input.svelte	linked-editing.txt
+1:1 1:4 1:1-1:4 1:69-1:72
+1:69 1:72 1:1-1:4 1:69-1:72
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-optional-chaining/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-quoted/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-shorthand/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-text/input.svelte	linked-editing.txt
+
+=== 270 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-value-escape/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:22-0:25
+0:22 0:25 0:1-0:4 0:22-0:25
+1:1 1:4 1:1-1:4 1:20-1:23
+1:20 1:23 1:1-1:4 1:20-1:23
+2:1 2:4 2:1-2:4 2:20-2:23
+2:20 2:23 2:1-2:4 2:20-2:23
+3:1 3:4 3:1-3:4 3:18-3:21
+3:18 3:21 3:1-3:4 3:18-3:21
+5:1 5:4 5:1-5:4 5:22-5:25
+5:22 5:25 5:1-5:4 5:22-5:25
+
+=== 48 packages/svelte2tsx/test/htmlx2jsx/samples/auto-closing-tag/input.svelte	linked-editing.txt
+0:1 0:8 0:1-0:8 3:2-3:9
+3:2 3:9 0:1-0:8 3:2-3:9
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:26-1:28
+1:26 1:28 1:5-1:7 1:26-1:28
+3:5 3:7 3:5-3:7 3:25-3:27
+3:25 3:27 3:5-3:7 3:25-3:27
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:26-1:28
+1:26 1:28 1:5-1:7 1:26-1:28
+5:5 5:7 5:5-5:7 5:20-5:22
+5:20 5:22 5:5-5:7 5:20-5:22
+7:5 7:7 7:5-7:7 7:26-7:28
+7:26 7:28 7:5-7:7 7:26-7:28
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	linked-editing.txt
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:21-1:24
+1:21 1:24 1:5-1:8 1:21-1:24
+5:3 5:6 5:3-5:6 5:19-5:22
+5:19 5:22 5:3-5:6 5:19-5:22
+7:3 7:6 7:3-7:6 7:21-7:24
+7:21 7:24 7:3-7:6 7:21-7:24
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:26-1:28
+1:26 1:28 1:5-1:7 1:26-1:28
+5:5 5:7 5:5-5:7 5:20-5:22
+5:20 5:22 5:5-5:7 5:20-5:22
+7:5 7:7 7:5-7:7 7:26-7:28
+7:26 7:28 7:5-7:7 7:26-7:28
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+3:5 3:7 3:5-3:7 3:34-3:36
+3:34 3:36 3:5-3:7 3:34-3:36
+5:5 5:7 5:5-5:7 5:33-5:35
+5:33 5:35 5:5-5:7 5:33-5:35
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+3:5 3:7 3:5-3:7 3:34-3:36
+3:34 3:36 3:5-3:7 3:34-3:36
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:26-1:28
+1:26 1:28 1:5-1:7 1:26-1:28
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	linked-editing.txt
+7:1 7:6 7:1-7:6 15:3-15:8
+15:3 15:8 7:1-7:6 15:3-15:8
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	linked-editing.txt
+
+=== 216 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-get-set.v5/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:29-0:32
+0:29 0:32 0:1-0:4 0:29-0:32
+1:1 1:4 1:1-1:4 1:44-1:47
+1:44 1:47 1:1-1:4 1:44-1:47
+3:1 3:6 3:1-3:6 3:31-3:36
+3:31 3:36 3:1-3:6 3:31-3:36
+4:1 4:6 4:1-4:6 4:46-4:51
+4:46 4:51 4:1-4:6 4:46-4:51
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-body/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-component/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-self/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	linked-editing.txt
+7:1 7:6 7:1-7:6 7:39-7:44
+7:39 7:44 7:1-7:6 7:39-7:44
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/class-bare/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:24-0:26
+0:24 0:26 0:1-0:3 0:24-0:26
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:43-0:45
+0:43 0:45 0:1-0:3 0:43-0:45
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:41-0:43
+0:41 0:43 0:1-0:3 0:41-0:43
+1:1 1:3 1:1-1:3 1:43-1:45
+1:43 1:45 1:1-1:3 1:43-1:45
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/comment/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:11-0:13
+0:11 0:13 0:1-0:3 0:11-0:13
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 6:5-6:8
+2:7 2:11 2:7-2:11 2:18-2:22
+2:18 2:22 2:7-2:11 2:18-2:22
+4:7 4:11 4:7-4:11 4:22-4:26
+4:22 4:26 4:7-4:11 4:22-4:26
+6:5 6:8 0:1-0:4 6:5-6:8
+
+=== 57 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-empty/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 0:45-0:54
+0:45 0:54 0:1-0:10 0:45-0:54
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 2:2-2:11
+1:5 1:7 1:5-1:7 1:21-1:23
+1:21 1:23 1:5-1:7 1:21-1:23
+2:2 2:11 0:1-0:10 2:2-2:11
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 2:2-2:11
+1:5 1:7 1:5-1:7 1:27-1:29
+1:27 1:29 1:5-1:7 1:27-1:29
+2:2 2:11 0:1-0:10 2:2-2:11
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 2:2-2:11
+1:5 1:7 1:5-1:7 1:15-1:17
+1:15 1:17 1:5-1:7 1:15-1:17
+2:2 2:11 0:1-0:10 2:2-2:11
+
+=== 375 packages/svelte2tsx/test/htmlx2jsx/samples/component-multi-slot/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 10:2-10:11
+1:5 1:7 1:5-1:7 1:25-1:27
+1:25 1:27 1:5-1:7 1:25-1:27
+2:5 2:8 2:5-2:8 4:6-4:9
+3:9 3:11 3:9-3:11 3:30-3:32
+3:30 3:32 3:9-3:11 3:30-3:32
+4:6 4:9 2:5-2:8 4:6-4:9
+5:5 5:8 5:5-5:8 5:64-5:67
+5:64 5:67 5:5-5:8 5:64-5:67
+6:5 6:8 6:5-6:8 6:74-6:77
+6:74 6:77 6:5-6:8 6:74-6:77
+7:5 7:6 7:5-7:6 9:6-9:7
+9:6 9:7 7:5-7:6 9:6-9:7
+10:2 10:11 0:1-0:10 10:2-10:11
+
+=== 57 packages/svelte2tsx/test/htmlx2jsx/samples/component-name-dot/input.svelte	linked-editing.txt
+1:1 1:21 1:1-1:21 1:24-1:44
+1:24 1:44 1:1-1:21 1:24-1:44
+
+=== 156 packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+1:5 1:14 1:5-1:14 3:6-3:15
+3:6 3:15 1:5-1:14 3:6-3:15
+4:5 4:14 4:5-4:14 6:6-6:15
+6:6 6:15 4:5-4:14 6:6-6:15
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 57 packages/svelte2tsx/test/htmlx2jsx/samples/component-no-slots/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 0:29-0:38
+0:29 0:38 0:1-0:10 0:29-0:38
+
+=== 105 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-attribute-as-prop.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+3:9 3:18 3:9-3:18 5:10-5:19
+5:10 5:19 3:9-3:18 5:10-5:19
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 150 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+1:5 1:14 1:5-1:14 3:6-3:15
+3:6 3:15 1:5-1:14 3:6-3:15
+4:5 4:8 4:5-4:8 6:6-6:9
+6:6 6:9 4:5-4:8 6:6-6:9
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 258 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 18:2-18:11
+13:5 13:6 13:5-13:6 13:51-13:52
+13:51 13:52 13:5-13:6 13:51-13:52
+15:5 15:8 15:5-15:8 15:82-15:85
+15:82 15:85 15:5-15:8 15:82-15:85
+17:5 17:8 17:5-17:8 17:70-17:73
+17:70 17:73 17:5-17:8 17:70-17:73
+18:2 18:11 0:1-0:10 18:2-18:11
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:49-0:51
+0:49 0:51 0:1-0:3 0:49-0:51
+
+=== 150 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	linked-editing.txt
+1:1 1:5 1:1-1:5 5:2-5:6
+2:1 2:5 2:1-2:5 4:2-4:6
+3:5 3:7 3:5-3:7 3:16-3:18
+3:16 3:18 3:5-3:7 3:16-3:18
+4:2 4:6 2:1-2:5 4:2-4:6
+5:2 5:6 1:1-1:5 5:2-5:6
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic-sequence/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:17-1:20
+1:17 1:20 1:5-1:8 1:17-1:20
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:17-1:20
+1:17 1:20 1:5-1:8 1:17-1:20
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-index/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:20-1:23
+1:20 1:23 1:5-1:8 1:20-1:23
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key-else/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:20-1:23
+1:20 1:23 1:5-1:8 1:20-1:23
+3:5 3:8 3:5-3:8 3:19-3:22
+3:19 3:22 3:5-3:8 3:19-3:22
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:20-1:23
+1:20 1:23 1:5-1:8 1:20-1:23
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-nullish-coalescing/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:17-1:20
+1:17 1:20 1:5-1:8 1:17-1:20
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-optional-chaining/input.svelte	linked-editing.txt
+1:5 1:8 1:5-1:8 1:17-1:20
+1:17 1:20 1:5-1:8 1:17-1:20
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:25-0:28
+0:25 0:28 0:1-0:4 0:25-0:28
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	linked-editing.txt
+1:2 1:4 1:2-1:4 1:34-1:36
+1:34 1:36 1:2-1:4 1:34-1:36
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:24-0:27
+0:24 0:27 0:1-0:4 0:24-0:27
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	linked-editing.txt
+
+=== 273 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:9-0:12
+0:9 0:12 0:1-0:4 0:9-0:12
+2:1 2:4 2:1-2:4 2:15-2:18
+2:15 2:18 2:1-2:4 2:15-2:18
+3:1 3:4 3:1-3:4 3:10-3:13
+3:10 3:13 3:1-3:4 3:10-3:13
+5:1 5:10 5:1-5:10 5:21-5:30
+5:21 5:30 5:1-5:10 5:21-5:30
+6:1 6:10 6:1-6:10 6:16-6:25
+6:16 6:25 6:1-6:10 6:16-6:25
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:28-0:31
+0:28 0:31 0:1-0:4 0:28-0:31
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	linked-editing.txt
+
+=== 51 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	linked-editing.txt
+5:1 5:5 5:1-5:5 5:9-5:13
+5:9 5:13 5:1-5:5 5:9-5:13
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	linked-editing.txt
+
+=== 111 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 0:18-0:23
+0:18 0:23 0:1-0:6 0:18-0:23
+2:1 2:10 2:1-2:10 2:23-2:32
+2:23 2:32 2:1-2:10 2:23-2:32
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:31-0:34
+0:31 0:34 0:1-0:4 0:31-0:34
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:33-0:36
+0:33 0:36 0:1-0:4 0:33-0:36
+
+=== 156 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 2:2-2:5
+2:2 2:5 0:1-0:4 2:2-2:5
+4:1 4:4 4:1-4:4 7:2-7:5
+7:2 7:5 4:1-4:4 7:2-7:5
+9:1 9:10 9:1-9:10 11:2-11:11
+11:2 11:11 9:1-9:10 11:2-11:11
+
+=== 48 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	linked-editing.txt
+4:1 4:4 4:1-4:4 6:2-6:5
+6:2 6:5 4:1-4:4 6:2-6:5
+
+=== 48 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	linked-editing.txt
+4:1 4:4 4:1-4:4 6:2-6:5
+6:2 6:5 4:1-4:4 6:2-6:5
+
+=== 96 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 2:2-2:5
+2:2 2:5 0:1-0:4 2:2-2:5
+4:1 4:4 4:1-4:4 6:2-6:5
+6:2 6:5 4:1-4:4 6:2-6:5
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:11-0:13
+0:11 0:13 0:1-0:3 0:11-0:13
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:20-0:22
+0:20 0:22 0:1-0:3 0:20-0:22
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-bare/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-customname/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:59-0:61
+0:59 0:61 0:1-0:3 0:59-0:61
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-modifiers/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:59-0:61
+0:59 0:61 0:1-0:3 0:59-0:61
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-quoted/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:33-0:39
+0:33 0:39 0:1-0:7 0:33-0:39
+1:1 1:7 1:1-1:7 1:33-1:39
+1:33 1:39 1:1-1:7 1:33-1:39
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:83-0:85
+0:83 0:85 0:1-0:3 0:83-0:85
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/expression-nullish-coalescing-optional-chaining/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:37-0:39
+0:37 0:39 0:1-0:3 0:37-0:39
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/html-block/input.svelte	linked-editing.txt
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	linked-editing.txt
+2:5 2:7 2:5-2:7 2:23-2:25
+2:23 2:25 2:5-2:7 2:23-2:25
+5:5 5:7 5:5-5:7 5:23-5:25
+5:23 5:25 5:5-5:7 5:23-5:25
+8:5 8:7 8:5-8:7 8:23-8:25
+8:23 8:25 8:5-8:7 8:23-8:25
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/if-block/input.svelte	linked-editing.txt
+1:1 1:3 1:1-1:3 1:18-1:20
+1:18 1:20 1:1-1:3 1:18-1:20
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/if-comma-block/input.svelte	linked-editing.txt
+1:1 1:3 1:1-1:3 1:18-1:20
+1:18 1:20 1:1-1:3 1:18-1:20
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block-nested/input.svelte	linked-editing.txt
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:22-1:24
+1:22 1:24 1:5-1:7 1:22-1:24
+3:5 3:7 3:5-3:7 3:22-3:24
+3:22 3:24 3:5-3:7 3:22-3:24
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-block/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:23-1:25
+1:23 1:25 1:5-1:7 1:23-1:25
+3:5 3:7 3:5-3:7 3:23-3:25
+3:23 3:25 3:5-3:7 3:23-3:25
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-nullish-coalescing/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:23-1:25
+1:23 1:25 1:5-1:7 1:23-1:25
+3:5 3:7 3:5-3:7 3:23-3:25
+3:23 3:25 3:5-3:7 3:23-3:25
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-optional-chaining/input.svelte	linked-editing.txt
+1:5 1:7 1:5-1:7 1:23-1:25
+1:23 1:25 1:5-1:7 1:23-1:25
+3:5 3:7 3:5-3:7 3:23-3:25
+3:23 3:25 3:5-3:7 3:23-3:25
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	linked-editing.txt
+
+=== 273 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block-shadowed/input.svelte	linked-editing.txt
+2:9 2:12 2:9-2:12 2:25-2:28
+2:25 2:28 2:9-2:12 2:25-2:28
+23:13 23:16 23:13-23:16 23:24-23:27
+23:24 23:27 23:13-23:16 23:24-23:27
+31:13 31:16 31:13-31:16 31:31-31:34
+31:31 31:34 31:13-31:16 31:31-31:34
+35:13 35:16 35:13-35:16 35:26-35:29
+35:26 35:29 35:13-35:16 35:26-35:29
+
+=== 321 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block/input.svelte	linked-editing.txt
+2:9 2:12 2:9-2:12 2:24-2:27
+2:24 2:27 2:9-2:12 2:24-2:27
+6:13 6:16 6:13-6:16 6:25-6:28
+6:25 6:28 6:13-6:16 6:25-6:28
+8:13 8:14 8:13-8:14 8:19-8:20
+8:19 8:20 8:13-8:14 8:19-8:20
+12:13 12:16 12:13-12:16 12:28-12:31
+12:28 12:31 12:13-12:16 12:28-12:31
+16:13 16:16 16:13-16:16 16:25-16:28
+16:25 16:28 16:13-16:16 16:25-16:28
+
+=== 1125 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let-shadowed/input.svelte	linked-editing.txt
+1:5 1:9 1:5-1:9 41:6-41:10
+3:9 3:13 3:9-3:13 7:10-7:14
+7:10 7:14 3:9-3:13 7:10-7:14
+8:9 8:13 8:9-8:13 12:10-12:14
+12:10 12:14 8:9-8:13 12:10-12:14
+13:9 13:24 13:9-13:24 17:10-17:25
+17:10 17:25 13:9-13:24 17:10-17:25
+18:9 18:10 18:9-18:10 22:10-22:11
+22:10 22:11 18:9-18:10 22:10-22:11
+23:9 23:13 23:9-23:13 27:10-27:14
+27:10 27:14 23:9-23:13 27:10-27:14
+29:13 29:17 29:13-29:17 33:14-33:18
+33:14 33:18 29:13-29:17 33:14-33:18
+34:13 34:17 34:13-34:17 39:14-39:18
+39:14 39:18 34:13-34:17 39:14-39:18
+41:6 41:10 1:5-1:9 41:6-41:10
+43:9 43:13 43:9-43:13 45:10-45:14
+45:10 45:14 43:9-43:13 45:10-45:14
+47:9 47:13 47:9-47:13 51:10-51:14
+48:13 48:16 48:13-48:16 50:14-50:17
+50:14 50:17 48:13-48:16 50:14-50:17
+51:10 51:14 47:9-47:13 51:10-51:14
+53:9 53:13 53:9-53:13 57:10-57:14
+54:13 54:16 54:13-54:16 56:14-56:17
+56:14 56:17 54:13-54:16 56:14-56:17
+57:10 57:14 53:9-53:13 57:10-57:14
+61:1 61:5 61:1-61:5 97:2-97:6
+69:5 69:20 69:5-69:20 77:6-77:21
+77:6 77:21 69:5-69:20 77:6-77:21
+78:5 78:6 78:5-78:6 86:6-86:7
+86:6 86:7 78:5-78:6 86:6-86:7
+87:5 87:6 87:5-87:6 96:6-96:7
+96:6 96:7 87:5-87:6 96:6-96:7
+97:2 97:6 61:1-61:5 97:2-97:6
+
+=== 384 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	linked-editing.txt
+1:5 1:9 1:5-1:9 3:6-3:10
+3:6 3:10 1:5-1:9 3:6-3:10
+5:9 5:13 5:9-5:13 7:10-7:14
+7:10 7:14 5:9-5:13 7:10-7:14
+9:9 9:13 9:9-9:13 13:10-13:14
+10:13 10:16 10:13-10:16 12:14-12:17
+12:14 12:17 10:13-10:16 12:14-12:17
+13:10 13:14 9:9-9:13 13:10-13:14
+15:9 15:13 15:9-15:13 19:10-19:14
+16:13 16:16 16:13-16:16 18:14-18:17
+18:14 18:17 16:13-16:16 18:14-18:17
+19:10 19:14 15:9-15:13 19:10-19:14
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	linked-editing.txt
+1:5 1:6 1:5-1:6 1:14-1:15
+1:14 1:15 1:5-1:6 1:14-1:15
+4:5 4:6 4:5-4:6 4:14-4:15
+4:14 4:15 4:5-4:6 4:14-4:15
+7:5 7:6 7:5-7:6 7:14-7:15
+7:14 7:15 7:5-7:6 7:14-7:15
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-if-else-if-and-each-block/input.svelte	linked-editing.txt
+
+=== 126 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	linked-editing.txt
+27:1 27:4 27:1-27:4 30:2-30:5
+30:2 30:5 27:1-27:4 30:2-30:5
+32:1 32:10 32:1-32:10 35:2-35:11
+35:2 35:11 32:1-32:10 35:2-35:11
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:21-0:22
+0:21 0:22 0:1-0:2 0:21-0:22
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-prefetch/input.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:21-0:22
+0:21 0:22 0:1-0:2 0:21-0:22
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/simple-expression/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:18-0:20
+0:18 0:20 0:1-0:3 0:18-0:20
+
+=== 618 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	linked-editing.txt
+1:2 1:5 1:2-1:5 1:14-1:17
+1:14 1:17 1:2-1:5 1:14-1:17
+5:2 5:5 5:2-5:5 5:11-5:14
+5:11 5:14 5:2-5:5 5:11-5:14
+13:2 13:5 13:2-13:5 13:14-13:17
+13:14 13:17 13:2-13:5 13:14-13:17
+20:1 20:10 20:1-20:10 25:2-25:11
+21:2 21:5 21:2-21:5 21:13-21:16
+21:13 21:16 21:2-21:5 21:13-21:16
+23:3 23:6 23:3-23:6 23:15-23:18
+23:15 23:18 23:3-23:6 23:15-23:18
+25:2 25:11 20:1-20:10 25:2-25:11
+27:1 27:5 27:1-27:5 34:2-34:6
+34:2 34:6 27:1-27:5 34:2-34:6
+36:1 36:5 36:1-36:5 38:2-38:6
+38:2 38:6 36:1-36:5 38:2-38:6
+40:1 40:5 40:1-40:5 48:2-48:6
+44:2 44:3 44:2-44:3 44:27-44:28
+44:27 44:28 44:2-44:3 44:27-44:28
+48:2 48:6 40:1-40:5 48:2-48:6
+
+=== 606 packages/svelte2tsx/test/htmlx2jsx/samples/style-directive/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:28-0:31
+0:28 0:31 0:1-0:4 0:28-0:31
+1:1 1:4 1:1-1:4 1:31-1:34
+1:31 1:34 1:1-1:4 1:31-1:34
+2:1 2:4 2:1-2:4 2:32-2:35
+2:32 2:35 2:1-2:4 2:32-2:35
+3:1 3:4 3:1-3:4 3:33-3:36
+3:33 3:36 3:1-3:4 3:33-3:36
+4:1 4:4 4:1-4:4 4:32-4:35
+4:32 4:35 4:1-4:4 4:32-4:35
+5:1 5:4 5:1-5:4 5:30-5:33
+5:30 5:33 5:1-5:4 5:30-5:33
+6:1 6:4 6:1-6:4 6:39-6:42
+6:39 6:42 6:1-6:4 6:39-6:42
+7:1 7:4 7:1-7:4 7:37-7:40
+7:37 7:40 7:1-7:4 7:37-7:40
+8:1 8:4 8:1-8:4 8:39-8:42
+8:39 8:42 8:1-8:4 8:39-8:42
+9:1 9:4 9:1-9:4 9:45-9:48
+9:45 9:48 9:1-9:4 9:45-9:48
+10:1 10:4 10:1-10:4 10:46-10:49
+10:46 10:49 10:1-10:4 10:46-10:49
+
+=== 111 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-boundary.v5/input.svelte	linked-editing.txt
+0:1 0:16 0:1-0:16 5:2-5:17
+3:9 3:10 3:9-3:10 3:23-3:24
+3:23 3:24 3:9-3:10 3:23-3:24
+5:2 5:17 0:1-0:16 5:2-5:17
+
+=== 612 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-fragment/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 8:2-8:11
+1:5 1:20 1:5-1:20 3:6-3:21
+2:9 2:10 2:9-2:10 2:15-2:16
+2:15 2:16 2:9-2:10 2:15-2:16
+3:6 3:21 1:5-1:20 3:6-3:21
+5:5 5:20 5:5-5:20 7:6-7:21
+6:9 6:10 6:9-6:10 6:15-6:16
+6:15 6:16 6:9-6:10 6:15-6:16
+7:6 7:21 5:5-5:20 7:6-7:21
+8:2 8:11 0:1-0:10 8:2-8:11
+10:1 10:10 10:1-10:10 18:2-18:11
+11:5 11:20 11:5-11:20 13:6-13:21
+12:9 12:10 12:9-12:10 12:24-12:25
+12:24 12:25 12:9-12:10 12:24-12:25
+13:6 13:21 11:5-11:20 13:6-13:21
+15:5 15:20 15:5-15:20 17:6-17:21
+16:9 16:10 16:9-16:10 16:24-16:25
+16:24 16:25 16:9-16:10 16:24-16:25
+17:6 17:21 15:5-15:20 17:6-17:21
+18:2 18:11 10:1-10:10 18:2-18:11
+
+=== 108 packages/svelte2tsx/test/htmlx2jsx/samples/sveltehead-title/input.svelte	linked-editing.txt
+0:1 0:12 0:1-0:12 2:2-2:13
+1:2 1:7 1:2-1:7 1:14-1:19
+1:14 1:19 1:2-1:7 1:14-1:19
+2:2 2:13 0:1-0:12 2:2-2:13
+
+=== 381 packages/svelte2tsx/test/htmlx2jsx/samples/sveltekit-anchor-attrs/input.svelte	linked-editing.txt
+0:1 0:2 0:1-0:2 0:30-0:31
+0:30 0:31 0:1-0:2 0:30-0:31
+1:1 1:2 1:1-1:2 1:29-1:30
+1:29 1:30 1:1-1:2 1:29-1:30
+2:1 2:2 2:1-2:2 2:33-2:34
+2:33 2:34 2:1-2:2 2:33-2:34
+3:1 3:2 3:1-3:2 3:33-3:34
+3:33 3:34 3:1-3:2 3:33-3:34
+4:1 4:2 4:1-4:2 4:27-4:28
+4:27 4:28 4:1-4:2 4:27-4:28
+5:1 5:2 5:1-5:2 5:33-5:34
+5:33 5:34 5:1-5:2 5:33-5:34
+6:1 6:15 6:1-6:15 6:55-6:69
+6:55 6:69 6:1-6:15 6:55-6:69
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/svg-attributes/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 0:50-0:53
+0:50 0:53 0:1-0:4 0:50-0:53
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	linked-editing.txt
+
+=== 762 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	linked-editing.txt
+1:1 1:3 1:1-1:3 1:27-1:29
+1:27 1:29 1:1-1:3 1:27-1:29
+2:1 2:3 2:1-2:3 2:27-2:29
+2:27 2:29 2:1-2:3 2:27-2:29
+3:1 3:3 3:1-3:3 3:26-3:28
+3:26 3:28 3:1-3:3 3:26-3:28
+4:1 4:3 4:1-4:3 4:28-4:30
+4:28 4:30 4:1-4:3 4:28-4:30
+5:1 5:3 5:1-5:3 5:28-5:30
+5:28 5:30 5:1-5:3 5:28-5:30
+6:1 6:3 6:1-6:3 6:27-6:29
+6:27 6:29 6:1-6:3 6:27-6:29
+8:1 8:3 8:1-8:3 8:19-8:21
+8:19 8:21 8:1-8:3 8:19-8:21
+9:1 9:3 9:1-9:3 9:20-9:22
+9:20 9:22 9:1-9:3 9:20-9:22
+11:1 11:3 11:1-11:3 11:24-11:26
+11:24 11:26 11:1-11:3 11:24-11:26
+13:1 13:3 13:1-13:3 13:26-13:28
+13:26 13:28 13:1-13:3 13:26-13:28
+14:1 14:3 14:1-14:3 14:18-14:20
+14:18 14:20 14:1-14:3 14:18-14:20
+15:1 15:3 15:1-15:3 15:19-15:21
+15:19 15:21 15:1-15:3 15:19-15:21
+16:1 16:3 16:1-16:3 16:23-16:25
+16:23 16:25 16:1-16:3 16:23-16:25
+
+=== 162 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:28-0:30
+0:28 0:30 0:1-0:3 0:28-0:30
+1:1 1:3 1:1-1:3 1:20-1:22
+1:20 1:22 1:1-1:3 1:20-1:22
+2:1 2:3 2:1-2:3 2:21-2:23
+2:21 2:23 2:1-2:3 2:21-2:23
+
+=== 48 packages/svelte2tsx/test/htmlx2jsx/samples/transition-modifiers/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 2:2-2:5
+2:2 2:5 0:1-0:4 2:2-2:5
+
+=== 270 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:53-0:55
+0:53 0:55 0:1-0:3 0:53-0:55
+1:1 1:3 1:1-1:3 1:45-1:47
+1:45 1:47 1:1-1:3 1:45-1:47
+2:1 2:3 2:1-2:3 2:46-2:48
+2:46 2:48 2:1-2:3 2:46-2:48
+3:1 3:3 3:1-3:3 3:48-3:50
+3:48 3:50 3:1-3:3 3:48-3:50
+4:1 4:3 4:1-4:3 4:48-4:50
+4:48 4:50 4:1-4:3 4:48-4:50
+
+=== 186 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:20-0:26
+0:20 0:26 0:1-0:7 0:20-0:26
+54:1 54:7 54:1-54:7 54:50-54:56
+54:50 54:56 54:1-54:7 54:50-54:56
+56:1 56:6 56:1-56:6 56:18-56:23
+56:18 56:23 56:1-56:6 56:18-56:23
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	linked-editing.txt
+
+=== 564 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	linked-editing.txt
+1:2 1:4 1:2-1:4 1:31-1:33
+1:31 1:33 1:2-1:4 1:31-1:33
+5:2 5:4 5:2-5:4 5:40-5:42
+5:40 5:42 5:2-5:4 5:40-5:42
+9:2 9:4 9:2-9:4 9:30-9:32
+9:30 9:32 9:2-9:4 9:30-9:32
+13:2 13:4 13:2-13:4 13:48-13:50
+13:6 13:10 13:6-13:10 13:17-13:21
+13:17 13:21 13:6-13:10 13:17-13:21
+13:48 13:50 13:2-13:4 13:48-13:50
+17:2 17:4 17:2-17:4 17:52-17:54
+17:6 17:10 17:6-17:10 17:17-17:21
+17:17 17:21 17:6-17:10 17:17-17:21
+17:52 17:54 17:2-17:4 17:52-17:54
+21:2 21:3 21:2-21:3 21:17-21:18
+21:17 21:18 21:2-21:3 21:17-21:18
+23:2 23:3 23:2-23:3 23:21-23:22
+23:21 23:22 23:2-23:3 23:21-23:22
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	linked-editing.txt
+1:1 1:7 1:1-1:7 1:52-1:58
+1:52 1:58 1:1-1:7 1:52-1:58
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	linked-editing.txt
+
+=== 48 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 54 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:24-0:30
+0:24 0:30 0:1-0:7 0:24-0:30
+
+=== 54 packages/svelte2tsx/test/sourcemaps/samples/simple-element/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:17-0:19
+0:17 0:19 0:1-0:3 0:17-0:19
+
+=== 54 packages/svelte2tsx/test/sourcemaps/samples/slot-let/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 2:2-2:11
+2:2 2:11 0:1-0:10 2:2-2:11
+
+=== 162 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	linked-editing.txt
+2:1 2:5 2:1-2:5 2:27-2:31
+2:27 2:31 2:1-2:5 2:27-2:31
+4:1 4:5 4:1-4:5 4:48-4:52
+4:48 4:52 4:1-4:5 4:48-4:52
+6:1 6:5 6:1-6:5 10:2-10:6
+10:2 10:6 6:1-6:5 10:2-10:6
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+8:1 8:4 8:1-8:4 15:2-15:5
+15:2 15:5 8:1-8:4 15:2-15:5
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 21:2-21:8
+21:2 21:8 0:1-0:7 21:2-21:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 25:2-25:8
+25:2 25:8 0:1-0:7 25:2-25:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:14-0:20
+0:14 0:20 0:1-0:7 0:14-0:20
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:17-0:23
+0:17 0:23 0:1-0:7 0:17-0:23
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	linked-editing.txt
+0:1 0:8 0:1-0:8 0:57-0:64
+0:57 0:64 0:1-0:8 0:57-0:64
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+6:2 6:3 6:2-6:3 6:13-6:14
+6:13 6:14 6:2-6:3 6:13-6:14
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	linked-editing.txt
+
+=== 564 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	linked-editing.txt
+8:1 8:7 8:1-8:7 65:2-65:8
+65:2 65:8 8:1-8:7 65:2-65:8
+67:1 67:6 67:1-67:6 99:2-99:7
+99:2 99:7 67:1-67:6 99:2-99:7
+101:1 101:4 101:1-101:4 104:2-104:5
+102:2 102:8 102:2-102:8 102:66-102:72
+102:66 102:72 102:2-102:8 102:66-102:72
+103:2 103:8 103:2-103:8 103:84-103:90
+103:84 103:90 103:2-103:8 103:84-103:90
+104:2 104:5 101:1-101:4 104:2-104:5
+106:1 106:4 106:1-106:4 117:2-117:5
+117:2 117:5 106:1-106:4 117:2-117:5
+120:2 120:5 120:2-120:5 123:3-123:6
+121:3 121:4 121:3-121:4 121:64-121:65
+121:64 121:65 121:3-121:4 121:64-121:65
+123:3 123:6 120:2-120:5 123:3-123:6
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 168 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:4 4:1-4:4 25:3-25:6
+25:3 25:6 4:1-4:4 25:3-25:6
+27:1 27:10 27:1-27:10 44:3-44:12
+44:3 44:12 27:1-27:10 44:3-44:12
+
+=== 150 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+3:1 3:4 3:1-3:4 5:2-5:5
+4:5 4:9 4:5-4:9 4:23-4:27
+4:23 4:27 4:5-4:9 4:23-4:27
+5:2 5:5 3:1-3:4 5:2-5:5
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-constant/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-dispatcher/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-string-literals/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+7:1 7:7 7:1-7:7 7:20-7:26
+7:20 7:26 7:1-7:7 7:20-7:26
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/component-events-type/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 258 packages/svelte2tsx/test/svelte2tsx/samples/component-multiple-slots/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+5:1 5:4 5:1-5:4 9:2-9:5
+6:5 6:9 6:5-6:9 6:23-6:27
+6:23 6:27 6:5-6:9 6:23-6:27
+7:5 7:9 7:5-7:9 7:34-7:38
+7:34 7:38 7:5-7:9 7:34-7:38
+8:5 8:9 8:5-8:9 8:31-8:35
+8:31 8:35 8:5-8:9 8:31-8:35
+9:2 9:5 5:1-5:4 9:2-9:5
+
+=== 114 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-interface/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+12:1 12:4 12:1-12:4 15:2-15:5
+15:2 15:5 12:1-12:4 15:2-15:5
+
+=== 114 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-type/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+12:1 12:4 12:1-12:4 15:2-15:5
+15:2 15:5 12:1-12:4 15:2-15:5
+
+=== 150 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-crazy-attributes/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+3:1 3:4 3:1-3:4 5:2-5:5
+4:5 4:9 4:5-4:9 4:49-4:53
+4:49 4:53 4:5-4:9 4:49-4:53
+5:2 5:5 3:1-3:4 5:2-5:5
+
+=== 213 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-fallback/input.svelte	linked-editing.txt
+0:1 0:5 0:1-0:5 0:35-0:39
+0:7 0:10 0:7-0:10 0:29-0:32
+0:29 0:32 0:7-0:10 0:29-0:32
+0:35 0:39 0:1-0:5 0:35-0:39
+1:1 1:5 1:1-1:5 3:2-3:6
+2:5 2:6 2:5-2:6 2:17-2:18
+2:17 2:18 2:5-2:6 2:17-2:18
+3:2 3:6 1:1-1:5 3:2-3:6
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 162 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	linked-editing.txt
+1:5 1:9 1:5-1:9 1:27-1:31
+1:27 1:31 1:5-1:9 1:27-1:31
+3:5 3:9 3:5-3:9 3:38-3:42
+3:38 3:42 3:5-3:9 3:38-3:42
+6:5 6:9 6:5-6:9 6:37-6:41
+6:37 6:41 6:5-6:9 6:37-6:41
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-each/input.svelte	linked-editing.txt
+1:5 1:9 1:5-1:9 1:26-1:30
+1:26 1:30 1:5-1:9 1:26-1:30
+4:5 4:9 4:5-4:9 4:35-4:39
+4:35 4:39 4:5-4:9 4:35-4:39
+
+=== 159 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 4:2-4:11
+1:5 1:8 1:5-1:8 3:6-3:9
+2:9 2:13 2:9-2:13 2:20-2:24
+2:20 2:24 2:9-2:13 2:20-2:24
+3:6 3:9 1:5-1:8 3:6-3:9
+4:2 4:11 0:1-0:10 4:2-4:11
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	linked-editing.txt
+0:1 0:10 0:1-0:10 2:2-2:11
+2:2 2:11 0:1-0:10 2:2-2:11
+
+=== 234 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	linked-editing.txt
+2:9 2:13 2:9-2:13 2:25-2:29
+2:25 2:29 2:9-2:13 2:25-2:29
+4:5 4:9 4:5-4:9 4:32-4:36
+4:32 4:36 4:5-4:9 4:32-4:36
+6:1 6:10 6:1-6:10 6:24-6:33
+6:24 6:33 6:1-6:10 6:24-6:33
+10:1 10:5 10:1-10:5 10:29-10:33
+10:29 10:33 10:1-10:5 10:29-10:33
+
+=== 159 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:4 4:1-4:4 4:28-4:31
+4:6 4:10 4:6-4:10 4:21-4:25
+4:21 4:25 4:6-4:10 4:21-4:25
+4:28 4:31 4:1-4:4 4:28-4:31
+
+=== 60 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	linked-editing.txt
+1:5 1:9 1:5-1:9 1:122-1:126
+1:122 1:126 1:5-1:9 1:122-1:126
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	linked-editing.txt
+1:5 1:9 1:5-1:9 1:27-1:31
+1:27 1:31 1:5-1:9 1:27-1:31
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-with-documentation/input.svelte	linked-editing.txt
+2:1 2:5 2:1-2:5 2:32-2:36
+2:32 2:36 2:1-2:5 2:32-2:36
+
+=== 66 packages/svelte2tsx/test/svelte2tsx/samples/component-with-indented-multiline-documentation/input.svelte	linked-editing.txt
+15:1 15:5 15:1-15:5 15:32-15:36
+15:32 15:36 15:1-15:5 15:32-15:36
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-with-multiline-documentation/input.svelte	linked-editing.txt
+9:1 9:5 9:1-9:5 9:32-9:36
+9:32 9:36 9:1-9:5 9:32-9:36
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:27-0:33
+0:27 0:33 0:1-0:7 0:27-0:33
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	linked-editing.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	linked-editing.txt
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	linked-editing.txt
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:19-0:25
+0:19 0:25 0:1-0:7 0:19-0:25
+1:1 1:6 1:1-1:6 1:18-1:23
+1:18 1:23 1:1-1:6 1:18-1:23
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	linked-editing.txt
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:19-0:25
+0:19 0:25 0:1-0:7 0:19-0:25
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:19-0:25
+0:19 0:25 0:1-0:7 0:19-0:25
+
+=== 114 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-svelte-element/input.svelte	linked-editing.txt
+0:1 0:12 0:1-0:12 0:24-0:35
+0:24 0:35 0:1-0:12 0:24-0:35
+1:1 1:14 1:1-1:14 1:27-1:40
+1:27 1:40 1:1-1:14 1:27-1:40
+
+=== 120 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events-alias/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+14:1 14:7 14:1-14:7 14:47-14:53
+14:47 14:53 14:1-14:7 14:47-14:53
+
+=== 120 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+14:1 14:7 14:1-14:7 14:47-14:53
+14:47 14:53 14:1-14:7 14:47-14:53
+
+=== 114 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+11:1 11:7 11:1-11:7 11:19-11:25
+11:19 11:25 11:1-11:7 11:19-11:25
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/export-class/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/export-const-array-destructuring/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/export-const-object-destructuring/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/export-list-runes.v5/input.svelte	linked-editing.txt
+2:1 2:7 2:1-2:7 18:2-18:8
+18:2 18:8 2:1-2:7 18:2-18:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/export-list/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 16:2-16:8
+16:2 16:8 0:1-0:7 16:2-16:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/generics-attribute.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/import-leading-comment/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/import-single-quote/input.svelte	linked-editing.txt
+0:1 0:5 0:1-0:5 0:15-0:19
+0:15 0:19 0:1-0:5 0:15-0:19
+1:1 1:7 1:1-1:7 3:2-3:8
+3:2 3:8 1:1-1:7 3:2-3:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/imports-module-instance/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/js-jsdoc-before-first-import/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-runes.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-sveltekit-autotypes-runes.v5/+page.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 177 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-various.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+10:1 10:4 10:1-10:4 10:31-10:34
+10:31 10:34 10:1-10:4 10:31-10:34
+11:1 11:5 11:1-11:5 11:8-11:12
+11:8 11:12 11:1-11:5 11:8-11:12
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 21:2-21:8
+21:2 21:8 0:1-0:7 21:2-21:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 24:7-24:9
+24:7 24:9 0:1-0:3 24:7-24:9
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-not-$props-init.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-spread.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 14:2-14:8
+14:2 14:8 0:1-0:7 14:2-14:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	linked-editing.txt
+2:1 2:7 2:1-2:7 6:2-6:8
+6:2 6:8 2:1-2:7 6:2-6:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 165 packages/svelte2tsx/test/svelte2tsx/samples/rewrite-imports/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+9:1 9:7 9:1-9:7 18:2-18:8
+18:2 18:8 9:1-9:7 18:2-18:8
+20:1 20:7 20:1-20:7 28:8-28:14
+28:8 28:14 20:1-20:7 28:8-28:14
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/runes-best-effort-types.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable-reserved-name.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/runes-looking-like-stores.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/runes-only-export.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/runes-with-slots.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/runes.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/script-in-rawhtml/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 273 packages/svelte2tsx/test/svelte2tsx/samples/script-inside-head-after-toplevel-script/input.svelte	linked-editing.txt
+0:1 0:4 0:1-0:4 2:2-2:5
+1:3 1:9 1:3-1:9 1:36-1:42
+1:36 1:42 1:3-1:9 1:36-1:42
+2:2 2:5 0:1-0:4 2:2-2:5
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+8:1 8:12 8:1-8:12 13:2-13:13
+10:3 10:9 10:3-10:9 12:4-12:10
+12:4 12:10 10:3-10:9 12:4-12:10
+13:2 13:13 8:1-8:12 13:2-13:13
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/script-style-like-component/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/script-tag-in-style-comment-with-real-script/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 2:2-2:7
+2:2 2:7 0:1-0:6 2:2-2:7
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/script-with-src/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:25-0:31
+0:25 0:31 0:1-0:7 0:25-0:31
+1:1 1:6 1:1-1:6 1:24-1:29
+1:24 1:29 1:1-1:6 1:24-1:29
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/self-closing-component/input.svelte	linked-editing.txt
+1:1 1:7 1:1-1:7 4:2-4:8
+4:2 4:8 1:1-1:7 4:2-4:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:11-0:13
+0:11 0:13 0:1-0:3 0:11-0:13
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	linked-editing.txt
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 693 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 7:2-7:8
+7:2 7:8 4:1-4:7 7:2-7:8
+10:5 10:8 10:5-10:8 10:16-10:19
+10:16 10:19 10:5-10:8 10:16-10:19
+14:5 14:8 14:5-14:8 14:16-14:19
+14:16 14:19 14:5-14:8 14:16-14:19
+18:5 18:8 18:5-18:8 18:16-18:19
+18:16 18:19 18:5-18:8 18:16-18:19
+22:5 22:8 22:5-22:8 22:16-22:19
+22:16 22:19 22:5-22:8 22:16-22:19
+26:5 26:11 26:5-26:11 26:36-26:42
+26:36 26:42 26:5-26:11 26:36-26:42
+30:5 30:8 30:5-30:8 30:19-30:22
+30:19 30:22 30:5-30:8 30:19-30:22
+34:5 34:8 34:5-34:8 34:21-34:24
+34:21 34:24 34:5-34:8 34:21-34:24
+38:5 38:8 38:5-38:8 38:19-38:22
+38:19 38:22 38:5-38:8 38:19-38:22
+51:5 51:8 51:5-51:8 51:16-51:19
+51:16 51:19 51:5-51:8 51:16-51:19
+
+=== 168 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-2.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+6:5 6:8 6:5-6:8 6:16-6:19
+6:16 6:19 6:5-6:8 6:16-6:19
+10:5 10:8 10:5-10:8 10:16-10:19
+10:16 10:19 10:5-10:8 10:16-10:19
+
+=== 216 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-4.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+9:5 9:8 9:5-9:8 9:16-9:19
+9:16 9:19 9:5-9:8 9:16-9:19
+21:2 21:4 21:2-21:4 21:15-21:17
+21:15 21:17 21:2-21:4 21:15-21:17
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-5.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-6.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-7.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 318 packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+5:1 5:2 5:1-5:2 5:13-5:14
+5:13 5:14 5:1-5:2 5:13-5:14
+6:1 6:2 6:1-6:2 6:14-6:15
+6:14 6:15 6:1-6:2 6:14-6:15
+7:1 7:2 7:1-7:2 7:14-7:15
+7:14 7:15 7:1-7:2 7:14-7:15
+8:1 8:2 8:1-8:2 8:14-8:15
+8:14 8:15 8:1-8:2 8:14-8:15
+9:1 9:2 9:1-9:2 9:14-9:15
+9:14 9:15 9:1-9:2 9:14-9:15
+
+=== 228 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+6:1 6:7 6:1-6:7 9:2-9:8
+9:2 9:8 6:1-6:7 9:2-9:8
+11:1 11:2 11:1-11:2 11:14-11:15
+11:14 11:15 11:1-11:2 11:14-11:15
+12:1 12:2 12:1-12:2 12:14-12:15
+12:14 12:15 12:1-12:2 12:14-12:15
+
+=== 210 packages/svelte2tsx/test/svelte2tsx/samples/store-import/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+6:1 6:2 6:1-6:2 6:14-6:15
+6:14 6:15 6:1-6:2 6:14-6:15
+7:1 7:2 7:1-7:2 7:14-7:15
+7:14 7:15 7:1-7:2 7:14-7:15
+8:1 8:2 8:1-8:2 8:14-8:15
+8:14 8:15 8:1-8:2 8:14-8:15
+
+=== 648 packages/svelte2tsx/test/svelte2tsx/samples/store-property-access/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+12:1 12:2 12:1-12:2 12:13-12:14
+12:13 12:14 12:1-12:2 12:13-12:14
+13:1 13:2 13:1-13:2 13:18-13:19
+13:18 13:19 13:1-13:2 13:18-13:19
+14:1 14:2 14:1-14:2 14:21-14:22
+14:21 14:22 14:1-14:2 14:21-14:22
+15:1 15:2 15:1-15:2 15:30-15:31
+15:30 15:31 15:1-15:2 15:30-15:31
+16:1 16:2 16:1-16:2 16:33-16:34
+16:33 16:34 16:1-16:2 16:33-16:34
+17:1 17:2 17:1-17:2 17:33-17:34
+17:33 17:34 17:1-17:2 17:33-17:34
+18:1 18:2 18:1-18:2 18:36-18:37
+18:36 18:37 18:1-18:2 18:36-18:37
+19:1 19:2 19:1-19:2 19:31-19:32
+19:31 19:32 19:1-19:2 19:31-19:32
+20:1 20:2 20:1-20:2 20:32-20:33
+20:32 20:33 20:1-20:2 20:32-20:33
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	linked-editing.txt
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	linked-editing.txt
+1:1 1:6 1:1-1:6 5:2-5:7
+5:2 5:7 1:1-1:6 5:2-5:7
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute-bare/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 4:2-4:7
+4:2 4:7 0:1-0:6 4:2-4:7
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 4:2-4:7
+4:2 4:7 0:1-0:6 4:2-4:7
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/style-in-script/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/style-tag-in-script-comment-with-real-style/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:6 4:1-4:6 4:21-4:26
+4:21 4:26 4:1-4:6 4:21-4:26
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/style/input.svelte	linked-editing.txt
+0:1 0:6 0:1-0:6 4:2-4:7
+4:2 4:7 0:1-0:6 4:2-4:7
+
+=== 105 packages/svelte2tsx/test/svelte2tsx/samples/svelte-element/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+7:1 7:15 7:1-7:15 7:34-7:48
+7:34 7:48 7:1-7:15 7:34-7:48
+
+=== 117 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+10:5 10:16 10:5-10:16 10:26-10:37
+10:26 10:37 10:5-10:16 10:26-10:37
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune-no-changes.v5/+page.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 174 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+14:5 14:6 14:5-14:6 14:26-14:27
+14:26 14:27 14:5-14:6 14:26-14:27
+15:5 15:8 15:5-15:8 18:6-18:9
+18:6 18:9 15:5-15:8 18:6-18:9
+
+=== 120 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 17:2-17:8
+17:2 17:8 0:1-0:7 17:2-17:8
+19:1 19:7 19:1-19:7 19:47-19:53
+19:47 19:53 19:1-19:7 19:47-19:53
+
+=== 120 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 25:2-25:8
+25:2 25:8 0:1-0:7 25:2-25:8
+27:1 27:7 27:1-27:7 27:47-27:53
+27:47 27:53 27:1-27:7 27:47-27:53
+
+=== 120 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 14:2-14:8
+14:2 14:8 0:1-0:7 14:2-14:8
+16:1 16:7 16:1-16:7 16:19-16:25
+16:19 16:25 16:1-16:7 16:19-16:25
+
+=== 120 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 14:2-14:8
+14:2 14:8 0:1-0:7 14:2-14:8
+16:1 16:7 16:1-16:7 16:19-16:25
+16:19 16:25 16:1-16:7 16:19-16:25
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	linked-editing.txt
+1:1 1:7 1:1-1:7 18:2-18:8
+18:2 18:8 1:1-1:7 18:2-18:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	linked-editing.txt
+1:1 1:7 1:1-1:7 18:2-18:8
+18:2 18:8 1:1-1:7 18:2-18:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 17:2-17:8
+17:2 17:8 0:1-0:7 17:2-17:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+4:1 4:3 4:1-4:3 4:49-4:51
+4:49 4:51 4:1-4:3 4:49-4:51
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-generics.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-1.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 19:2-19:8
+19:2 19:8 4:1-4:7 19:2-19:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-2.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 11:2-11:8
+11:2 11:8 4:1-4:7 11:2-11:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-4.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-5.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 14:2-14:8
+14:2 14:8 4:1-4:7 14:2-14:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-6.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-7.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+3:1 3:7 3:1-3:7 12:2-12:8
+12:2 12:8 3:1-3:7 12:2-12:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-8.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+3:1 3:7 3:1-3:7 9:2-9:8
+9:2 9:8 3:1-3:7 9:2-9:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-1.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-10.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-12.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 12:2-12:8
+12:2 12:8 0:1-0:7 12:2-12:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+6:1 6:7 6:1-6:7 12:2-12:8
+12:2 12:8 6:1-6:7 12:2-12:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+5:1 5:7 5:1-5:7 11:2-11:8
+11:2 11:8 5:1-5:7 11:2-11:8
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 1:2-1:8
+1:2 1:8 0:1-0:7 1:2-1:8
+3:1 3:7 3:1-3:7 10:2-10:8
+10:2 10:8 3:1-3:7 10:2-10:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-2.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 8:2-8:8
+8:2 8:8 0:1-0:7 8:2-8:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-3.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+5:1 5:7 5:1-5:7 7:2-7:8
+7:2 7:8 5:1-5:7 7:2-7:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-4.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 7:2-7:8
+7:2 7:8 4:1-4:7 7:2-7:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-5.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 7:2-7:8
+7:2 7:8 4:1-4:7 7:2-7:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-6.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-7.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 6:2-6:8
+6:2 6:8 0:1-0:7 6:2-6:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-8.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-9.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-with-slot.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+
+=== 96 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+4:1 4:7 4:1-4:7 6:2-6:8
+6:2 6:8 4:1-4:7 6:2-6:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 48 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 4:2-4:8
+4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 99 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	linked-editing.txt
+1:2 1:3 1:2-1:3 1:6-1:7
+1:6 1:7 1:2-1:3 1:6-1:7
+3:2 3:5 3:2-3:5 3:8-3:11
+3:8 3:11 3:2-3:5 3:8-3:11
+
+=== 102 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 3:2-3:8
+3:2 3:8 0:1-0:7 3:2-3:8
+5:1 5:3 5:1-5:3 5:12-5:14
+5:12 5:14 5:1-5:3 5:12-5:14
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	linked-editing.txt
+0:1 0:3 0:1-0:3 0:19-0:21
+0:19 0:21 0:1-0:3 0:19-0:21
+1:1 1:3 1:1-1:3 1:30-1:32
+1:30 1:32 1:1-1:3 1:30-1:32
+
+=== 57 packages/svelte2tsx/test/svelte2tsx/samples/uses-$property/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:4-10:10
+10:4 10:10 0:1-0:7 10:4-10:10
+
+=== 846 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-assignment-operators/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 16:2-16:8
+16:2 16:8 0:1-0:7 16:2-16:8
+18:1 18:7 18:1-18:7 18:46-18:52
+18:46 18:52 18:1-18:7 18:46-18:52
+19:1 19:7 19:1-19:7 19:51-19:57
+19:51 19:57 19:1-19:7 19:51-19:57
+20:1 20:7 20:1-20:7 20:51-20:57
+20:51 20:57 20:1-20:7 20:51-20:57
+21:1 21:7 21:1-21:7 21:49-21:55
+21:49 21:55 21:1-21:7 21:49-21:55
+22:1 22:7 22:1-22:7 22:52-22:58
+22:52 22:58 22:1-22:7 22:52-22:58
+23:1 23:7 23:1-23:7 23:46-23:52
+23:46 23:52 23:1-23:7 23:46-23:52
+24:1 24:7 24:1-24:7 24:53-24:59
+24:53 24:59 24:1-24:7 24:53-24:59
+25:1 25:7 25:1-25:7 25:54-25:60
+25:54 25:60 25:1-25:7 25:54-25:60
+26:1 26:7 26:1-26:7 26:64-26:70
+26:64 26:70 26:1-26:7 26:64-26:70
+27:1 27:7 27:1-27:7 27:46-27:52
+27:46 27:52 27:1-27:7 27:46-27:52
+28:1 28:7 28:1-28:7 28:46-28:52
+28:46 28:52 28:1-28:7 28:46-28:52
+29:1 29:7 29:1-29:7 29:45-29:51
+29:45 29:51 29:1-29:7 29:45-29:51
+
+=== 210 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-increments/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+7:1 7:7 7:1-7:7 7:39-7:45
+7:39 7:45 7:1-7:7 7:39-7:45
+8:1 8:7 8:1-8:7 8:44-8:50
+8:44 8:50 8:1-8:7 8:44-8:50
+9:1 9:7 9:1-9:7 9:39-9:45
+9:39 9:45 9:1-9:7 9:39-9:45
+
+=== 300 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+9:1 9:7 9:1-9:7 9:38-9:44
+9:38 9:44 9:1-9:7 9:38-9:44
+10:1 10:7 10:1-10:7 10:38-10:44
+10:38 10:44 10:1-10:7 10:38-10:44
+11:1 11:7 11:1-11:7 11:38-11:44
+11:38 11:44 11:1-11:7 11:38-11:44
+12:1 12:7 12:1-12:7 12:38-12:44
+12:38 12:44 12:1-12:7 12:38-12:44
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 0:25-0:31
+0:25 0:31 0:1-0:7 0:25-0:31
+1:1 1:3 1:1-1:3 1:43-1:45
+1:43 1:45 1:1-1:3 1:43-1:45
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	linked-editing.txt
+1:1 1:12 1:1-1:12 3:2-3:13
+3:2 3:13 1:1-1:12 3:2-3:13
+5:1 5:17 5:1-5:17 7:2-7:18
+7:2 7:18 5:1-5:17 7:2-7:18
+
+=== 222 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	linked-editing.txt
+3:1 3:17 3:1-3:17 5:2-5:18
+4:5 4:7 4:5-4:7 4:17-4:19
+4:17 4:19 4:5-4:7 4:17-4:19
+5:2 5:18 3:1-3:17 5:2-5:18
+8:1 8:12 8:1-8:12 10:2-10:13
+9:5 9:7 9:5-9:7 9:12-9:14
+9:12 9:14 9:5-9:7 9:12-9:14
+10:2 10:13 8:1-8:12 10:2-10:13
+

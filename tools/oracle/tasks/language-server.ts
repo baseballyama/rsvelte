@@ -67,6 +67,10 @@ interface HtmlPlugin {
 	): Promise<{ isIncomplete: boolean; items: CompletionItem[] } | null>;
 	getDocumentSymbols(document: ServerDocument): HtmlSymbol[];
 	doHover(document: ServerDocument, position: Position): Hover | null;
+	getLinkedEditingRanges(
+		document: ServerDocument,
+		position: Position,
+	): { ranges: Range[]; wordPattern: string } | null;
 }
 
 /** The plugin that reads a component's markup with the Svelte compiler. */
