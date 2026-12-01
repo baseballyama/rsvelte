@@ -1052,6 +1052,19 @@
 		}
 	},
 	{
+		"id": "rsvelte-format-boundary",
+		"url": null,
+		"commit": null,
+		"checkout": "corpus/_own/format-boundary",
+		"license": {
+			"spdx": "BSD-3-Clause",
+			"file": "corpus/_own/format-boundary/LICENSE"
+		},
+		"tasks": [
+			"svelte.format"
+		]
+	},
+	{
 		"id": "test262",
 		"url": null,
 		"commit": null,

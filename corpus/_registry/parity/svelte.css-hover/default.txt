@@ -1,4 +1,4 @@
-# svelte.css-hover/default: 35535 match
+# svelte.css-hover/default: 35534 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
@@ -376,6 +376,7 @@ svelte/svelte/packages/svelte/tests/migrate/samples/is-not-where-has/output.svel
 svelte/svelte/packages/svelte/tests/sourcemaps/samples/external/input.svelte	refused
 svelte/syntaxfm-website/src/lib/AdminSearch.svelte	refused
 svelte/syntaxfm-website/src/lib/AmsterdamBanner.svelte	refused
+svelte/syntaxfm-website/src/lib/ComponentWindow.svelte	refused
 svelte/syntaxfm-website/src/lib/DropdownMenu.svelte	refused
 svelte/syntaxfm-website/src/lib/FacePile.svelte	refused
 svelte/syntaxfm-website/src/lib/HostsAndGuests.svelte	refused

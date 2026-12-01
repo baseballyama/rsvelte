@@ -16,6 +16,7 @@ result.
 | `rsvelte/lsp/`          | `rsvelte`                 | language server probes                         |
 | `rsvelte/errors/`       | `rsvelte`                 | a component for each code no other unit raises |
 | `mutants/`              | `rsvelte-mutants`         | broken copies of components svelte compiles    |
+| `format-boundary/`      | `rsvelte-format-boundary` | what the formatter's parsers throw on or read  |
 | `test262/`              | `test262`                 | test262's language tests, as rune modules      |
 | `typescript/`           | `typescript`              | TypeScript conformance tests, as rune modules  |
 | `main-tests/core-1/` …  | `rsvelte-tests-core-1` …  | inputs of the compiler's tests                 |
@@ -36,6 +37,17 @@ them. `mutants/` is the output of
 `node tools/oracle/mutate.ts`: it breaks one node of each component of the MIT sources, and keeps
 a copy that svelte rejects. It keeps two for each mutation, code and kind of node, under
 `<source>/<mutation>/<code>/`.
+
+`format-boundary/` is the output of `node tools/oracle/format-boundary.ts <test262 checkout>`.
+prettier-plugin-svelte reads each part of a component with another parser: Babel or
+typescript-estree for a script, Svelte's acorn for the template. When the parser throws, the
+plugin keeps the part as written or fails. Real projects almost never hold such code, so the
+formatter's rules for it went unmeasured. Each cell puts one payload in one place: a character in
+a context (a string, a comment, JSX, between two tokens), a named shape, or a test262 test that must
+fail to parse. The places are a script, a module script, a TypeScript script, a script nested in
+markup, the template, and a JSON script. `sources.json` names `svelte.format` as the only task
+of the source. A new shape the formatter gets wrong goes in `SHAPES` or `CONTEXTS`, not in a
+crate test.
 
 `test262/` and `typescript/` are the output of `node tools/oracle/conformance.ts <suite>
 <checkout>`, which takes up to eight tests of each directory of test262's `test/language` and of

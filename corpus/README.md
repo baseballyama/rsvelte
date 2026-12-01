@@ -30,12 +30,16 @@ The corpus holds only the `svelte` family today. The `vue` and `cross` languages
 [languages.ts](../tools/oracle/languages.ts) admit files from no registered source, so the
 `vue.*`, `svue.*` and `vuelte.*` tasks measure no corpus unit.
 
+A source made for some tasks names them in `sources.json` (`"tasks": ["svelte.format"]`), and no
+other task runs on its units.
+
 A pack is one text file that holds many: each entry is a line
 `=== <length in bytes> <path>\t<attributes>` and then the file's bytes. A source is then a few
 files for git and CI instead of thousands.
 
 Never edit `expected/`. `cargo test -p rsvelte_command_line --test corpus` compares rsvelte with
-it ([rsvelte_corpus](../crates/language_independent/corpus/README.md)). A task the official
+it ([rsvelte_corpus](../crates/language_independent/corpus/README.md)). Where the official tool
+throws and rsvelte says it does not support the unit, the verdict is `refused`, not `match`. A task the official
 output cannot be trusted on for a unit is skipped in `units.toml`:
 
 ```toml

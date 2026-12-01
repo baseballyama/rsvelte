@@ -163,12 +163,23 @@ pub(crate) struct Reader {
     pub(crate) file: String,
 }
 
+/// A source's entry in `sources.json`, as far as the comparison reads it.
+#[derive(Deserialize, Debug)]
+struct SourceEntry {
+    id: String,
+    /// The only tasks that run on the source, when it was made for them.
+    #[serde(default)]
+    tasks: Option<Vec<String>>,
+}
+
 /// The shared files of the corpus.
 pub(crate) struct Registry {
     pub(crate) dir: PathBuf,
     pub(crate) units: BTreeMap<String, UnitTable>,
     /// Each reader task by name.
     pub(crate) readers: BTreeMap<String, Reader>,
+    /// The tasks of each source made for some tasks only, as `sources.json` names them.
+    tasks: BTreeMap<String, Vec<String>>,
 }
 
 impl Registry {
@@ -184,11 +195,25 @@ impl Registry {
             .map_err(|e| format!("unparseable.txt: {e}"))?;
         let readers =
             toml::from_str(&read("readers.toml")?).map_err(|e| format!("readers.toml: {e}"))?;
+        let entries: Vec<SourceEntry> = serde_json::from_str(&read("sources.json")?)
+            .map_err(|e| format!("sources.json: {e}"))?;
+        let tasks = (entries.into_iter())
+            .filter_map(|e| Some((e.id, e.tasks?)))
+            .collect();
         Ok(Self {
             dir,
             units,
             readers,
+            tasks,
         })
+    }
+
+    /// Whether `task`, as `<task>/<variant>`, runs on the units of the source named `source`.
+    pub(crate) fn runs(&self, source: &str, task: &str) -> bool {
+        let (name, _) = crate::task_files::location(task);
+        self.tasks
+            .get(source)
+            .is_none_or(|tasks| tasks.iter().any(|t| t == name || t == task))
     }
 
     /// Whether `table` skips `pack`'s task and every task that reads one of its files.

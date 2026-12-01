@@ -108,6 +108,20 @@ fn rejection_on_either_side() {
         judge(&[("js", "f()")], &[], Some(DIAGNOSTIC)),
         Some(Verdict::Refused)
     );
+    // Giving up where the official tool throws is no agreement.
+    let unsupported = DIAGNOSTIC.replace(r#""w""#, r#""format_unsupported""#);
+    assert_eq!(
+        judge(&[("error.txt", "oops\n")], &[], Some(&unsupported)),
+        Some(Verdict::Refused)
+    );
+    assert_eq!(
+        judge(
+            &[("error.json", error)],
+            &[],
+            Some(&unsupported.replace("format_", ""))
+        ),
+        Some(Verdict::Refused)
+    );
     assert_eq!(judge(&[], &[], None), None);
     assert_eq!(
         judge(&[], &[("js", "f()")], None),

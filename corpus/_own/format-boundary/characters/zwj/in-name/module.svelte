@@ -1,0 +1,6 @@
+<script module>
+let c‍d = 1;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
