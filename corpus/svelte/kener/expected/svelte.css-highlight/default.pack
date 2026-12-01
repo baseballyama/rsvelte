@@ -1,0 +1,1021 @@
+# rsvelte pack 1
+=== 0 src/lib/components/BadgesMenu.svelte	highlight.txt
+
+=== 0 src/lib/components/CopyButton.svelte	highlight.txt
+
+=== 0 src/lib/components/EmbedMenu.svelte	highlight.txt
+
+=== 0 src/lib/components/EventsCard.svelte	highlight.txt
+
+=== 0 src/lib/components/GroupMonitorPopover.svelte	highlight.txt
+
+=== 0 src/lib/components/IncidentItem.svelte	highlight.txt
+
+=== 0 src/lib/components/IncidentMonitorList.svelte	highlight.txt
+
+=== 0 src/lib/components/KenerFooter.svelte	highlight.txt
+
+=== 0 src/lib/components/KenerNav.svelte	highlight.txt
+
+=== 0 src/lib/components/LanguageSelector.svelte	highlight.txt
+
+=== 0 src/lib/components/LatencyTrendChart.svelte	highlight.txt
+
+=== 0 src/lib/components/MaintenanceItem.svelte	highlight.txt
+
+=== 487 src/lib/components/MinuteGrid.svelte	highlight.txt
+334:2 334:2-334:8 3
+334:8 334:2-334:8 3
+335:4 335:4-335:19 2 336:4-336:19 2 337:4-337:19 2
+335:19 335:4-335:19 2 336:4-336:19 2 337:4-337:19 2
+335:21 335:21-335:46 2
+335:46 335:21-335:46 2
+336:4 335:4-335:19 2 336:4-336:19 2 337:4-337:19 2
+336:19 335:4-335:19 2 336:4-336:19 2 337:4-337:19 2
+336:21 336:21-336:32 2
+336:32 336:21-336:32 2
+337:4 335:4-335:19 2 336:4-336:19 2 337:4-337:19 2
+337:19 335:4-335:19 2 336:4-336:19 2 337:4-337:19 2
+337:21 337:21-337:30 2
+337:30 337:21-337:30 2
+
+=== 0 src/lib/components/MonitorBar.svelte	highlight.txt
+
+=== 0 src/lib/components/MonitorDayDetail.svelte	highlight.txt
+
+=== 0 src/lib/components/MonitorOverview.svelte	highlight.txt
+
+=== 0 src/lib/components/MonitorPicker.svelte	highlight.txt
+
+=== 0 src/lib/components/NotificationsList.svelte	highlight.txt
+
+=== 0 src/lib/components/NotificationsPopover.svelte	highlight.txt
+
+=== 0 src/lib/components/PageList.svelte	highlight.txt
+
+=== 0 src/lib/components/PageSelector.svelte	highlight.txt
+
+=== 0 src/lib/components/SiteBanner.svelte	highlight.txt
+
+=== 487 src/lib/components/StatusBarCalendar.svelte	highlight.txt
+390:2 390:2-390:8 3
+390:8 390:2-390:8 3
+391:4 391:4-391:19 2 392:4-392:19 2 393:4-393:19 2
+391:19 391:4-391:19 2 392:4-392:19 2 393:4-393:19 2
+391:21 391:21-391:46 2
+391:46 391:21-391:46 2
+392:4 391:4-391:19 2 392:4-392:19 2 393:4-393:19 2
+392:19 391:4-391:19 2 392:4-392:19 2 393:4-393:19 2
+392:21 392:21-392:32 2
+392:32 392:21-392:32 2
+393:4 391:4-391:19 2 392:4-392:19 2 393:4-393:19 2
+393:19 391:4-391:19 2 392:4-392:19 2 393:4-393:19 2
+393:21 393:21-393:30 2
+393:30 393:21-393:30 2
+
+=== 0 src/lib/components/SubscribeMenu.svelte	highlight.txt
+
+=== 0 src/lib/components/ThemePlus.svelte	highlight.txt
+
+=== 0 src/lib/components/TimezoneSelector.svelte	highlight.txt
+
+=== 0 src/lib/components/loaderbox.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert/alert-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert/alert-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert/alert.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button-group/button-group-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button-group/button-group-text.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button-group/button-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chart/chart-container.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chart/chart-style.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chart/chart-tooltip.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-close.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-error.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-legend.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-set.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-addon.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-text.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-textarea.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-slot.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-actions.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-media.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-indicator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-link.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-viewport.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-caption.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-day.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-head-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-month-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-months.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-next-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-prev-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-year-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-close.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sonner/sonner.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/spinner/spinner.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-body.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-caption.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-head.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-row.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/toggle/toggle.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-provider.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip.svelte	highlight.txt
+
+=== 111 src/routes/(account)/+layout.svelte	highlight.txt
+58:2 58:2-58:3 3
+58:3 58:2-58:3 3
+59:4 59:4-59:15 2
+59:15 59:4-59:15 2
+59:17 59:17-59:20 2
+59:35 59:17-59:35 2
+
+=== 0 src/routes/(account)/account/forgot/+page.svelte	highlight.txt
+
+=== 0 src/routes/(account)/account/invitation/+page.svelte	highlight.txt
+
+=== 0 src/routes/(account)/account/signin/+page.svelte	highlight.txt
+
+=== 0 src/routes/(account)/account/verify/+page.svelte	highlight.txt
+
+=== 0 src/routes/(docs)/+layout.svelte	highlight.txt
+
+=== 0 src/routes/(docs)/docs/(with-sidebar)/+layout.svelte	highlight.txt
+
+=== 4286 src/routes/(docs)/docs/(with-sidebar)/[...slug]/+page.svelte	highlight.txt
+259:2 259:2-259:25 3
+259:25 259:2-259:25 3
+260:4 260:4-260:12 2 293:4-293:12 2
+260:12 260:4-260:12 2 293:4-293:12 2
+260:14 260:14-260:22 2 293:14-293:22 2
+260:22 260:14-260:22 2 293:14-293:22 2
+261:4 261:4-261:7 2 295:4-295:7 2
+261:7 261:4-261:7 2 295:4-295:7 2
+261:9 261:9-261:15 2 262:11-262:17 2
+261:15 261:9-261:15 2 262:11-262:17 2
+262:4 262:4-262:9 2
+262:9 262:4-262:9 2
+262:11 261:9-261:15 2 262:11-262:17 2
+262:17 261:9-261:15 2 262:11-262:17 2
+263:4 263:4-263:11 2 297:4-297:11 2
+263:11 263:4-263:11 2 297:4-297:11 2
+263:13 263:13-263:21 2 264:19-264:27 2
+263:21 263:13-263:21 2 264:19-264:27 2
+264:4 264:4-264:17 2 298:4-298:17 2
+264:17 264:4-264:17 2 298:4-298:17 2
+264:19 263:13-263:21 2 264:19-264:27 2
+264:27 263:13-263:21 2 264:19-264:27 2
+265:4 265:4-265:20 2 272:6-272:22 2 283:4-283:20 2
+265:20 265:4-265:20 2 272:6-272:22 2 283:4-283:20 2
+265:22 265:22-265:25 2 266:11-266:14 2 267:22-267:25 2 283:22-283:25 2 284:11-284:14 2 288:11-288:14 2 299:11-299:14 2 318:11-318:14 2 323:11-323:14 2
+265:39 265:22-265:39 2
+266:4 266:4-266:9 2 284:4-284:9 2 288:4-288:9 2 299:4-299:9 2 303:6-303:11 2 318:4-318:9 2 323:4-323:9 2
+266:9 266:4-266:9 2 284:4-284:9 2 288:4-288:9 2 299:4-299:9 2 303:6-303:11 2 318:4-318:9 2 323:4-323:9 2
+266:11 265:22-265:25 2 266:11-266:14 2 267:22-267:25 2 283:22-283:25 2 284:11-284:14 2 288:11-288:14 2 299:11-299:14 2 318:11-318:14 2 323:11-323:14 2
+266:39 266:11-266:39 2 299:11-299:39 2
+267:4 267:4-267:10 2
+267:10 267:4-267:10 2
+267:12 267:12-267:15 2
+267:40 267:22-267:40 2
+268:4 268:4-268:10 2
+268:10 268:4-268:10 2
+268:12 268:12-268:19 2
+268:19 268:12-268:19 2
+269:4 269:4-269:11 2 271:6-271:13 2 279:4-279:11 2 300:4-300:11 2 302:6-302:13 2 314:4-314:11 2 322:4-322:11 2
+269:11 269:4-269:11 2 271:6-271:13 2 279:4-279:11 2 300:4-300:11 2 302:6-302:13 2 314:4-314:11 2 322:4-322:11 2
+269:13 269:13-269:14 2 300:13-300:14 2
+269:14 269:13-269:14 2 300:13-300:14 2
+270:4 270:4-270:14 2 301:4-301:14 2
+270:14 270:4-270:14 2 301:4-301:14 2
+271:6 269:4-269:11 2 271:6-271:13 2 279:4-279:11 2 300:4-300:11 2 302:6-302:13 2 314:4-314:11 2 322:4-322:11 2
+272:27 271:14-271:18 2 272:23-272:27 2 302:14-302:18 2 303:12-303:16 2
+273:4 273:4-273:11 2 304:4-304:11 2
+273:11 273:4-273:11 2 304:4-304:11 2
+273:13 273:13-273:17 2 304:13-304:17 2
+273:17 273:13-273:17 2 304:13-304:17 2
+274:4 274:4-274:15 2 305:4-305:15 2
+274:15 274:4-274:15 2 305:4-305:15 2
+274:17 274:17-274:23 2 275:21-275:27 2 305:17-305:23 2 306:21-306:27 2
+274:23 274:17-274:23 2 275:21-275:27 2 305:17-305:23 2 306:21-306:27 2
+275:4 275:4-275:19 2 306:4-306:19 2
+275:19 275:4-275:19 2 306:4-306:19 2
+275:21 274:17-274:23 2 275:21-275:27 2 305:17-305:23 2 306:21-306:27 2
+275:27 274:17-274:23 2 275:21-275:27 2 305:17-305:23 2 306:21-306:27 2
+278:2 278:2-278:35 3
+278:35 278:2-278:35 3
+279:4 269:4-269:11 2 271:6-271:13 2 279:4-279:11 2 300:4-300:11 2 302:6-302:13 2 314:4-314:11 2 322:4-322:11 2
+279:11 269:4-269:11 2 271:6-271:13 2 279:4-279:11 2 300:4-300:11 2 302:6-302:13 2 314:4-314:11 2 322:4-322:11 2
+279:13 279:13-279:14 2 314:13-314:14 2 322:13-322:14 2
+279:14 279:13-279:14 2 314:13-314:14 2 322:13-322:14 2
+282:2 282:2-282:31 3
+282:31 282:2-282:31 3
+283:4 265:4-265:20 2 272:6-272:22 2 283:4-283:20 2
+283:20 265:4-265:20 2 272:6-272:22 2 283:4-283:20 2
+283:22 265:22-265:25 2 266:11-266:14 2 267:22-267:25 2 283:22-283:25 2 284:11-284:14 2 288:11-288:14 2 299:11-299:14 2 318:11-318:14 2 323:11-323:14 2
+283:40 283:22-283:40 2
+284:4 266:4-266:9 2 284:4-284:9 2 288:4-288:9 2 299:4-299:9 2 303:6-303:11 2 318:4-318:9 2 323:4-323:9 2
+284:9 266:4-266:9 2 284:4-284:9 2 288:4-288:9 2 299:4-299:9 2 303:6-303:11 2 318:4-318:9 2 323:4-323:9 2
+284:11 265:22-265:25 2 266:11-266:14 2 267:22-267:25 2 283:22-283:25 2 284:11-284:14 2 288:11-288:14 2 299:11-299:14 2 318:11-318:14 2 323:11-323:14 2
+284:40 284:11-284:40 2
+287:2 287:2-287:32 3
+287:32 287:2-287:32 3
+288:4 266:4-266:9 2 284:4-284:9 2 288:4-288:9 2 299:4-299:9 2 303:6-303:11 2 318:4-318:9 2 323:4-323:9 2
+288:9 266:4-266:9 2 284:4-284:9 2 288:4-288:9 2 299:4-299:9 2 303:6-303:11 2 318:4-318:9 2 323:4-323:9 2
+288:11 265:22-265:25 2 266:11-266:14 2 267:22-267:25 2 283:22-283:25 2 284:11-284:14 2 288:11-288:14 2 299:11-299:14 2 318:11-318:14 2 323:11-323:14 2
+288:30 288:11-288:30 2 318:11-318:30 2 323:11-323:30 2
+
+=== 0 src/routes/(docs)/docs/+layout.svelte	highlight.txt
+
+=== 11143 src/routes/(docs)/docs/+page.svelte	highlight.txt
+698:2 698:2-698:15 3 702:17-702:30 2 706:2-706:15 2 715:2-715:15 2 1065:2-1065:15 2
+698:15 698:2-698:15 3 702:17-702:30 2 706:2-706:15 2 715:2-715:15 2 1065:2-1065:15 2
+699:4 699:4-699:13 3 703:4-703:13 3 871:20-871:29 2 911:20-911:29 2 916:50-916:59 2
+699:13 699:4-699:13 3 703:4-703:13 3 871:20-871:29 2 911:20-911:29 2 916:50-916:59 2
+699:15 699:15-699:20 2 703:15-703:20 2 747:29-747:34 2 748:30-748:35 2 756:29-756:34 2 757:31-757:36 2 772:29-772:34 2 783:35-783:40 2 791:31-791:36 2 792:29-792:34 2 801:35-801:40 2 805:41-805:46 2 814:42-814:47 2 826:29-826:34 2 852:39-852:44 2 888:39-888:44 2 898:42-898:47 2 904:29-904:34 2 916:39-916:44 2 972:42-972:47 2 980:42-980:47 2 997:29-997:34 2 1013:29-1013:34 2 1018:35-1018:40 2 1019:29-1019:34 2 1047:40-1047:45 2 1061:29-1061:34 2
+699:35 699:15-699:35 2
+702:2 702:2-702:16 2
+702:17 698:2-698:15 3 702:17-702:30 2 706:2-706:15 2 715:2-715:15 2 1065:2-1065:15 2
+702:30 698:2-698:15 3 702:17-702:30 2 706:2-706:15 2 715:2-715:15 2 1065:2-1065:15 2
+703:4 699:4-699:13 3 703:4-703:13 3 871:20-871:29 2 911:20-911:29 2 916:50-916:59 2
+703:13 699:4-699:13 3 703:4-703:13 3 871:20-871:29 2 911:20-911:29 2 916:50-916:59 2
+703:15 699:15-699:20 2 703:15-703:20 2 747:29-747:34 2 748:30-748:35 2 756:29-756:34 2 757:31-757:36 2 772:29-772:34 2 783:35-783:40 2 791:31-791:36 2 792:29-792:34 2 801:35-801:40 2 805:41-805:46 2 814:42-814:47 2 826:29-826:34 2 852:39-852:44 2 888:39-888:44 2 898:42-898:47 2 904:29-904:34 2 916:39-916:44 2 972:42-972:47 2 980:42-980:47 2 997:29-997:34 2 1013:29-1013:34 2 1018:35-1018:40 2 1019:29-1019:34 2 1047:40-1047:45 2 1061:29-1061:34 2
+703:35 703:15-703:35 2
+706:2 698:2-698:15 3 702:17-702:30 2 706:2-706:15 2 715:2-715:15 2 1065:2-1065:15 2
+706:16 706:16-706:38 2
+706:38 706:16-706:38 2
+707:4 707:4-707:15 2 830:4-830:15 2 860:4-860:15 2
+707:15 707:4-707:15 2 830:4-830:15 2 860:4-860:15 2
+708:6 708:6-708:13 2
+712:16 712:6-712:16 2
+715:2 698:2-698:15 3 702:17-702:30 2 706:2-706:15 2 715:2-715:15 2 1065:2-1065:15 2
+715:16 715:16-715:18 2
+715:19 715:19-715:21 2
+715:21 715:19-715:21 2
+716:4 716:4-716:14 2
+716:14 716:4-716:14 2
+716:16 716:16-716:22 2 876:19-876:25 2
+716:22 716:16-716:22 2 876:19-876:25 2
+717:4 717:4-717:9 2 745:4-745:9 2 782:4-782:9 2 832:4-832:9 2 846:4-846:9 2 863:4-863:9 2 923:4-923:9 2 930:4-930:9 2 940:4-940:9 2 941:16-941:21 2 945:4-945:9 2 971:4-971:9 2 979:4-979:9 2 985:4-985:9 2 991:4-991:9 2 995:4-995:9 2 1001:4-1001:9 2 1037:4-1037:9 2
+717:9 717:4-717:9 2 745:4-745:9 2 782:4-782:9 2 832:4-832:9 2 846:4-846:9 2 863:4-863:9 2 923:4-923:9 2 930:4-930:9 2 940:4-940:9 2 941:16-941:21 2 945:4-945:9 2 971:4-971:9 2 979:4-979:9 2 985:4-985:9 2 991:4-991:9 2 995:4-995:9 2 1001:4-1001:9 2 1037:4-1037:9 2
+717:11 717:11-717:14 2 744:16-744:19 2 745:11-745:14 2 747:36-747:39 2 748:37-748:40 2 756:36-756:39 2 757:38-757:41 2 772:36-772:39 2 782:11-782:14 2 783:42-783:45 2 791:38-791:41 2 792:36-792:39 2 801:42-801:45 2 802:24-802:27 2 804:16-804:19 2 805:48-805:51 2 814:49-814:52 2 826:36-826:39 2 832:11-832:14 2 846:11-846:14 2 852:46-852:49 2 863:11-863:14 2 871:16-871:19 2 888:46-888:49 2 898:49-898:52 2 904:36-904:39 2 911:16-911:19 2 916:46-916:49 2 923:11-923:14 2 930:11-930:14 2 940:11-940:14 2 945:11-945:14 2 971:11-971:14 2 972:49-972:52 2 979:11-979:14 2 980:49-980:52 2 985:11-985:14 2 991:11-991:14 2 995:11-995:14 2 997:36-997:39 2 1001:11-1001:14 2 1013:36-1013:39 2 1018:42-1018:45 2 1019:36-1019:39 2 1020:24-1020:27 2 1036:16-1036:19 2 1037:11-1037:14 2 1047:47-1047:50 2 1061:36-1061:39 2 1066:23-1066:26 2
+717:25 717:11-717:25 2 744:16-744:30 2 747:36-747:50 2 748:37-748:51 2 756:36-756:50 2 757:38-757:52 2 945:11-945:25 2 995:11-995:25 2 997:36-997:50 2 1001:11-1001:25 2 1018:42-1018:56 2 1019:36-1019:50 2 1066:23-1066:37 2
+721:3 721:2-721:12 3
+723:6 723:6-723:13 2 727:6-727:13 2 733:4-733:11 2 1039:6-1039:13 2 1045:4-1045:11 2 1074:6-1074:13 2
+723:13 723:6-723:13 2 727:6-727:13 2 733:4-733:11 2 1039:6-1039:13 2 1045:4-1045:11 2 1074:6-1074:13 2
+723:15 723:15-723:16 2 728:28-728:29 2 733:13-733:14 2 734:52-734:53 2 747:6-747:7 2 748:6-748:7 2 750:47-750:48 2 751:47-751:48 2 756:6-756:7 2 757:6-757:7 2 785:49-785:50 2 786:47-786:48 2 787:47-787:48 2 805:16-805:17 2 813:13-813:14 2 900:57-900:58 2 916:16-916:17 2 916:18-916:19 2 916:20-916:21 2 941:52-941:53 2 961:20-961:21 2 1009:57-1009:58 2 1039:44-1039:45 2 1040:47-1040:48 2 1041:47-1041:48 2 1047:16-1047:17 2
+723:16 723:15-723:16 2 728:28-728:29 2 733:13-733:14 2 734:52-734:53 2 747:6-747:7 2 748:6-748:7 2 750:47-750:48 2 751:47-751:48 2 756:6-756:7 2 757:6-757:7 2 785:49-785:50 2 786:47-786:48 2 787:47-787:48 2 805:16-805:17 2 813:13-813:14 2 900:57-900:58 2 916:16-916:17 2 916:18-916:19 2 916:20-916:21 2 941:52-941:53 2 961:20-961:21 2 1009:57-1009:58 2 1039:44-1039:45 2 1040:47-1040:48 2 1041:47-1041:48 2 1047:16-1047:17 2
+724:6 724:6-724:15 2 728:6-728:15 2 751:6-751:15 2 758:4-758:13 2 762:4-762:13 2 787:6-787:15 2 796:4-796:13 2 853:4-853:13 2 912:4-912:13 2 1041:6-1041:15 2 1046:4-1046:13 2 1051:4-1051:13 2 1082:6-1082:15 2
+724:15 724:6-724:15 2 728:6-728:15 2 751:6-751:15 2 758:4-758:13 2 762:4-762:13 2 787:6-787:15 2 796:4-796:13 2 853:4-853:13 2 912:4-912:13 2 1041:6-1041:15 2 1046:4-1046:13 2 1051:4-1051:13 2 1082:6-1082:15 2
+724:17 724:17-724:27 2 728:17-728:27 2 758:15-758:25 2 853:15-853:25 2 912:15-912:25 2 1046:15-1046:25 2
+724:33 724:17-724:33 2
+727:6 723:6-723:13 2 727:6-727:13 2 733:4-733:11 2 1039:6-1039:13 2 1045:4-1045:11 2 1074:6-1074:13 2
+727:13 723:6-723:13 2 727:6-727:13 2 733:4-733:11 2 1039:6-1039:13 2 1045:4-1045:11 2 1074:6-1074:13 2
+727:15 727:15-727:16 2 734:55-734:56 2 750:50-750:51 2 751:50-751:51 2 785:52-785:53 2 786:50-786:51 2 787:50-787:51 2 851:10-851:11 2 900:60-900:61 2 941:55-941:56 2 1009:60-1009:61 2 1039:47-1039:48 2 1040:50-1040:51 2 1041:50-1041:51 2 1074:15-1074:16 2
+727:16 727:15-727:16 2 734:55-734:56 2 750:50-750:51 2 751:50-751:51 2 785:52-785:53 2 786:50-786:51 2 787:50-787:51 2 851:10-851:11 2 900:60-900:61 2 941:55-941:56 2 1009:60-1009:61 2 1039:47-1039:48 2 1040:50-1040:51 2 1041:50-1041:51 2 1074:15-1074:16 2
+728:6 724:6-724:15 2 728:6-728:15 2 751:6-751:15 2 758:4-758:13 2 762:4-762:13 2 787:6-787:15 2 796:4-796:13 2 853:4-853:13 2 912:4-912:13 2 1041:6-1041:15 2 1046:4-1046:13 2 1051:4-1051:13 2 1082:6-1082:15 2
+728:15 724:6-724:15 2 728:6-728:15 2 751:6-751:15 2 758:4-758:13 2 762:4-762:13 2 787:6-787:15 2 796:4-796:13 2 853:4-853:13 2 912:4-912:13 2 1041:6-1041:15 2 1046:4-1046:13 2 1051:4-1051:13 2 1082:6-1082:15 2
+728:17 724:17-724:27 2 728:17-728:27 2 758:15-758:25 2 853:15-853:25 2 912:15-912:25 2 1046:15-1046:25 2
+728:30 728:17-728:30 2
+732:2 732:2-732:10 3
+732:10 732:2-732:10 3
+733:4 723:6-723:13 2 727:6-727:13 2 733:4-733:11 2 1039:6-1039:13 2 1045:4-1045:11 2 1074:6-1074:13 2
+733:11 723:6-723:13 2 727:6-727:13 2 733:4-733:11 2 1039:6-1039:13 2 1045:4-1045:11 2 1074:6-1074:13 2
+733:13 723:15-723:16 2 728:28-728:29 2 733:13-733:14 2 734:52-734:53 2 747:6-747:7 2 748:6-748:7 2 750:47-750:48 2 751:47-751:48 2 756:6-756:7 2 757:6-757:7 2 785:49-785:50 2 786:47-786:48 2 787:47-787:48 2 805:16-805:17 2 813:13-813:14 2 900:57-900:58 2 916:16-916:17 2 916:18-916:19 2 916:20-916:21 2 941:52-941:53 2 961:20-961:21 2 1009:57-1009:58 2 1039:44-1039:45 2 1040:47-1040:48 2 1041:47-1041:48 2 1047:16-1047:17 2
+733:14 723:15-723:16 2 728:28-728:29 2 733:13-733:14 2 734:52-734:53 2 747:6-747:7 2 748:6-748:7 2 750:47-750:48 2 751:47-751:48 2 756:6-756:7 2 757:6-757:7 2 785:49-785:50 2 786:47-786:48 2 787:47-787:48 2 805:16-805:17 2 813:13-813:14 2 900:57-900:58 2 916:16-916:17 2 916:18-916:19 2 916:20-916:21 2 941:52-941:53 2 961:20-961:21 2 1009:57-1009:58 2 1039:44-1039:45 2 1040:47-1040:48 2 1041:47-1041:48 2 1047:16-1047:17 2
+734:4 734:4-734:13 2 1073:6-1073:15 2
+734:13 734:4-734:13 2 1073:6-1073:15 2
+734:15 721:13-721:19 3 734:15-734:21 2
+734:66 734:58-734:66 2
+738:2 738:2-738:19 3 754:2-754:19 2 761:2-761:19 2 1077:4-1077:21 2 1078:4-1078:21 2
+738:19 738:2-738:19 3 754:2-754:19 2 761:2-761:19 2 1077:4-1077:21 2 1078:4-1078:21 2
+739:4 739:4-739:11 2 766:4-766:11 2 776:4-776:11 2 809:4-809:11 2 818:4-818:11 2 837:4-837:11 2 857:4-857:11 2 879:6-879:13 2 892:4-892:11 2 935:4-935:11 2 1031:4-1031:11 2 1055:4-1055:11 2
+739:11 739:4-739:11 2 766:4-766:11 2 776:4-776:11 2 809:4-809:11 2 818:4-818:11 2 837:4-837:11 2 857:4-857:11 2 879:6-879:13 2 892:4-892:11 2 935:4-935:11 2 1031:4-1031:11 2 1055:4-1055:11 2
+739:13 739:13-739:24 2 766:13-766:24 2 776:13-776:24 2 818:13-818:24 2 857:13-857:24 2 935:13-935:24 2 1031:13-1031:24 2 1055:13-1055:24 2
+739:24 739:13-739:24 2 766:13-766:24 2 776:13-776:24 2 818:13-818:24 2 857:13-857:24 2 935:13-935:24 2 1031:13-1031:24 2 1055:13-1055:24 2
+740:4 740:4-740:15 2 767:4-767:15 2 777:4-777:15 2 810:4-810:15 2 838:4-838:15 2 858:4-858:15 2 896:4-896:15 2 936:4-936:15 2 951:6-951:17 2 1032:4-1032:15 2 1056:4-1056:15 2
+740:15 740:4-740:15 2 767:4-767:15 2 777:4-777:15 2 810:4-810:15 2 838:4-838:15 2 858:4-858:15 2 896:4-896:15 2 936:4-936:15 2 951:6-951:17 2 1032:4-1032:15 2 1056:4-1056:15 2
+740:17 740:17-740:23 2 767:17-767:23 2 768:21-768:27 2 777:17-777:23 2 810:17-810:23 2 858:17-858:23 2 936:17-936:23 2 967:16-967:22 2 978:16-978:22 2 1032:17-1032:23 2 1056:17-1056:23 2 1057:21-1057:27 2
+740:23 740:17-740:23 2 767:17-767:23 2 768:21-768:27 2 777:17-777:23 2 810:17-810:23 2 858:17-858:23 2 936:17-936:23 2 967:16-967:22 2 978:16-978:22 2 1032:17-1032:23 2 1056:17-1056:23 2 1057:21-1057:27 2
+741:4 741:4-741:7 2 778:4-778:7 2 811:4-811:7 2 819:4-819:7 2 839:4-839:7 2 859:4-859:7 2 937:4-937:7 2 1033:4-1033:7 2
+741:7 741:4-741:7 2 778:4-778:7 2 811:4-811:7 2 819:4-819:7 2 839:4-839:7 2 859:4-859:7 2 937:4-937:7 2 1033:4-1033:7 2
+741:9 741:9-741:17 2 743:13-743:21 2 743:22-743:30 2 743:31-743:39 2 897:18-897:26 2 987:18-987:26 2 1033:9-1033:17 2 1035:13-1035:21 2 1035:22-1035:30 2 1035:31-1035:39 2
+741:17 741:9-741:17 2 743:13-743:21 2 743:22-743:30 2 743:31-743:39 2 897:18-897:26 2 987:18-987:26 2 1033:9-1033:17 2 1035:13-1035:21 2 1035:22-1035:30 2 1035:31-1035:39 2
+742:4 742:4-742:17 2 771:4-771:17 2 779:4-779:17 2 802:4-802:17 2 825:4-825:17 2 870:4-870:17 2 910:4-910:17 2 1020:4-1020:17 2 1034:4-1034:17 2 1060:4-1060:17 2
+742:17 742:4-742:17 2 771:4-771:17 2 779:4-779:17 2 802:4-802:17 2 825:4-825:17 2 870:4-870:17 2 910:4-910:17 2 1020:4-1020:17 2 1034:4-1034:17 2 1060:4-1060:17 2
+742:19 742:19-742:25 2 771:19-771:25 2 779:19-779:25 2 825:19-825:25 2 870:19-870:25 2 910:19-910:25 2 1034:19-1034:25 2 1060:19-1060:25 2
+742:25 742:19-742:25 2 771:19-771:25 2 779:19-779:25 2 825:19-825:25 2 870:19-870:25 2 910:19-910:25 2 1034:19-1034:25 2 1060:19-1060:25 2
+743:4 743:4-743:11 2 780:4-780:11 2 813:4-813:11 2 897:4-897:11 2 966:4-966:11 2 977:4-977:11 2 1021:4-1021:11 2 1026:6-1026:13 2 1035:4-1035:11 2
+743:11 743:4-743:11 2 780:4-780:11 2 813:4-813:11 2 897:4-897:11 2 966:4-966:11 2 977:4-977:11 2 1021:4-1021:11 2 1026:6-1026:13 2 1035:4-1035:11 2
+743:13 741:9-741:17 2 743:13-743:21 2 743:22-743:30 2 743:31-743:39 2 897:18-897:26 2 987:18-987:26 2 1033:9-1033:17 2 1035:13-1035:21 2 1035:22-1035:30 2 1035:31-1035:39 2
+
+=== 0 src/routes/(docs)/docs/DocsNavbar.svelte	highlight.txt
+
+=== 0 src/routes/(docs)/docs/DocsPageNavigation.svelte	highlight.txt
+
+=== 0 src/routes/(docs)/docs/DocsSearch.svelte	highlight.txt
+
+=== 215 src/routes/(docs)/docs/DocsSidebar.svelte	highlight.txt
+193:2 193:2-193:9 3
+193:9 193:2-193:9 3
+194:4 194:4-194:9 2
+194:9 194:4-194:9 2
+194:11 194:11-194:14 2
+194:25 194:11-194:25 2
+195:4 195:4-195:15 2
+195:15 195:4-195:15 2
+195:17 195:17-195:20 2
+195:20 195:17-195:20 2
+
+=== 185 src/routes/(docs)/docs/DocsTableOfContents.svelte	highlight.txt
+85:2 85:2-85:9 3
+85:9 85:2-85:9 3
+86:4 86:4-86:9 2
+86:9 86:4-86:9 2
+86:11 86:11-86:14 2
+86:35 86:11-86:35 2
+87:4 87:4-87:15 2
+87:15 87:4-87:15 2
+87:17 87:17-87:20 2
+87:20 87:17-87:20 2
+
+=== 4602 src/routes/(docs)/docs/LandingStatusDemo.svelte	highlight.txt
+106:2 106:2-106:13 3
+106:13 106:2-106:13 3
+107:4 107:4-107:10 2
+107:10 107:4-107:10 2
+107:12 107:12-107:15 2
+107:77 107:22-107:77 2
+108:4 108:4-108:17 2 131:4-131:17 2 209:4-209:17 2
+108:17 108:4-108:17 2 131:4-131:17 2 209:4-209:17 2
+108:19 108:19-108:23 2
+108:44 108:19-108:44 2
+109:4 109:4-109:14 2 132:4-132:14 2 134:16-134:26 2 154:4-154:14 2 210:4-210:14 2 214:4-214:14 2
+109:14 109:4-109:14 2 132:4-132:14 2 134:16-134:26 2 154:4-154:14 2 210:4-210:14 2 214:4-214:14 2
+109:16 107:42-107:45 2 108:24-108:27 2 109:16-109:19 2 132:16-132:19 2 145:46-145:49 2 154:16-154:19 2 164:11-164:14 2 177:11-177:14 2 192:11-192:14 2 197:11-197:14 2 210:16-210:19 2 214:16-214:19 2 242:11-242:14 2
+109:27 109:16-109:27 2
+110:4 110:4-110:11 2
+110:11 110:4-110:11 2
+110:13 110:13-110:21 2
+110:34 110:30-110:34 2 117:9-117:13 2 238:9-238:13 2
+113:2 113:2-113:12 3
+113:12 113:2-113:12 3
+114:4 114:4-114:11 2 122:4-122:11 2 181:4-181:11 2 201:4-201:11 2 236:4-236:11 2 248:6-248:13 2
+114:11 114:4-114:11 2 122:4-122:11 2 181:4-181:11 2 201:4-201:11 2 236:4-236:11 2 248:6-248:13 2
+114:13 114:13-114:17 2 133:4-133:8 2 181:13-181:17 2 184:4-184:8 2 201:13-201:17 2 207:4-207:8 2 236:13-236:17 2
+114:17 114:13-114:17 2 133:4-133:8 2 181:13-181:17 2 184:4-184:8 2 201:13-201:17 2 207:4-207:8 2 236:13-236:17 2
+115:4 115:4-115:15 2 123:4-123:15 2 171:6-171:17 2 182:4-182:15 2
+115:15 115:4-115:15 2 123:4-123:15 2 171:6-171:17 2 182:4-182:15 2
+115:17 115:17-115:25 2 182:17-182:25 2
+115:25 115:17-115:25 2 182:17-182:25 2
+116:4 116:4-116:19 2 237:4-237:19 2
+116:19 116:4-116:19 2 237:4-237:19 2
+116:21 116:21-116:34 2 237:21-237:34 2
+116:34 116:21-116:34 2 237:21-237:34 2
+117:4 117:4-117:7 2 124:4-124:7 2 172:6-172:9 2 183:4-183:7 2 202:4-202:7 2 238:4-238:7 2
+117:7 117:4-117:7 2 124:4-124:7 2 172:6-172:9 2 183:4-183:7 2 202:4-202:7 2 238:4-238:7 2
+117:9 110:30-110:34 2 117:9-117:13 2 238:9-238:13 2
+117:13 110:30-110:34 2 117:9-117:13 2 238:9-238:13 2
+118:4 118:4-118:17 2
+118:17 118:4-118:17 2
+118:19 118:19-118:27 2
+118:27 118:19-118:27 2
+121:2 121:2-121:13 3 153:2-153:13 2 176:2-176:13 2
+121:13 121:2-121:13 3 153:2-153:13 2 176:2-176:13 2
+122:4 114:4-114:11 2 122:4-122:11 2 181:4-181:11 2 201:4-201:11 2 236:4-236:11 2 248:6-248:13 2
+122:11 114:4-114:11 2 122:4-122:11 2 181:4-181:11 2 201:4-201:11 2 236:4-236:11 2 248:6-248:13 2
+122:13 122:13-122:24 2
+122:24 122:13-122:24 2
+123:4 115:4-115:15 2 123:4-123:15 2 171:6-171:17 2 182:4-182:15 2
+123:15 115:4-115:15 2 123:4-123:15 2 171:6-171:17 2 182:4-182:15 2
+123:17 123:17-123:23 2
+123:23 123:17-123:23 2
+124:4 117:4-117:7 2 124:4-124:7 2 172:6-172:9 2 183:4-183:7 2 202:4-202:7 2 238:4-238:7 2
+124:7 117:4-117:7 2 124:4-124:7 2 172:6-172:9 2 183:4-183:7 2 202:4-202:7 2 238:4-238:7 2
+124:9 124:9-124:17 2
+124:17 124:9-124:17 2
+125:4 125:4-125:13 2 208:4-208:13 2
+125:13 125:4-125:13 2 208:4-208:13 2
+125:15 125:15-125:16 2 134:57-134:58 2 139:56-139:57 2 145:18-145:19 2 145:20-145:21 2 145:22-145:23 2 145:24-145:25 2 149:18-149:19 2 149:20-149:21 2 149:22-149:23 2 207:14-207:15 2 208:15-208:16 2 220:54-220:55 2
+125:16 125:15-125:16 2 134:57-134:58 2 139:56-139:57 2 145:18-145:19 2 145:20-145:21 2 145:22-145:23 2 145:24-145:25 2 149:18-149:19 2 149:20-149:21 2 149:22-149:23 2 207:14-207:15 2 208:15-208:16 2 220:54-220:55 2
+128:2 128:2-128:11 3 153:23-153:32 2
+128:11 128:2-128:11 3 153:23-153:32 2
+129:4 129:4-129:9 2
+129:9 129:4-129:9 2
+129:11 129:11-129:17 2 130:12-130:18 2
+129:17 129:11-129:17 2 130:12-130:18 2
+130:4 130:4-130:10 2 203:4-203:10 2
+130:10 130:4-130:10 2 203:4-203:10 2
+130:12 129:11-129:17 2 130:12-130:18 2
+130:18 129:11-129:17 2 130:12-130:18 2
+131:4 108:4-108:17 2 131:4-131:17 2 209:4-209:17 2
+131:17 108:4-108:17 2 131:4-131:17 2 209:4-209:17 2
+131:19 131:19-131:25 2
+131:25 131:19-131:25 2
+132:4 109:4-109:14 2 132:4-132:14 2 134:16-134:26 2 154:4-154:14 2 210:4-210:14 2 214:4-214:14 2
+132:14 109:4-109:14 2 132:4-132:14 2 134:16-134:26 2 154:4-154:14 2 210:4-210:14 2 214:4-214:14 2
+132:16 107:42-107:45 2 108:24-108:27 2 109:16-109:19 2 132:16-132:19 2 145:46-145:49 2 154:16-154:19 2 164:11-164:14 2 177:11-177:14 2 192:11-192:14 2 197:11-197:14 2 210:16-210:19 2 214:16-214:19 2 242:11-242:14 2
+132:30 132:16-132:30 2 145:46-145:60 2 210:16-210:30 2
+133:4 114:13-114:17 2 133:4-133:8 2 181:13-181:17 2 184:4-184:8 2 201:13-201:17 2 207:4-207:8 2 236:13-236:17 2
+133:8 114:13-114:17 2 133:4-133:8 2 181:13-181:17 2 184:4-184:8 2 201:13-201:17 2 207:4-207:8 2 236:13-236:17 2
+133:10 133:10-133:14 2 155:15-155:19 2 184:10-184:14 2 248:15-248:19 2
+133:14 133:10-133:14 2 155:15-155:19 2 184:10-184:14 2 248:15-248:19 2
+
+=== 111 src/routes/(embed)/+layout.svelte	highlight.txt
+52:2 52:2-52:3 3
+52:3 52:2-52:3 3
+53:4 53:4-53:15 2
+53:15 53:4-53:15 2
+53:17 53:17-53:20 2
+53:35 53:17-53:35 2
+
+=== 0 src/routes/(embed)/embed/events/live/+page.svelte	highlight.txt
+
+=== 0 src/routes/(embed)/embed/latency-[tag]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(embed)/embed/monitor-[tag]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(kener)/+error.svelte	highlight.txt
+
+=== 111 src/routes/(kener)/+layout.svelte	highlight.txt
+72:2 72:2-72:3 3
+72:3 72:2-72:3 3
+73:4 73:4-73:15 2
+73:15 73:4-73:15 2
+73:17 73:17-73:20 2
+73:35 73:17-73:35 2
+
+=== 0 src/routes/(kener)/+page.svelte	highlight.txt
+
+=== 0 src/routes/(kener)/[page_path]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(kener)/[page_path]/events/[MMMM]-[YYYY]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(kener)/events/[MMMM]-[YYYY]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(kener)/incidents/[incident_id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(kener)/maintenances/[maintenance_id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(kener)/monitors/[monitor_tag]/+page.svelte	highlight.txt
+
+=== 129 src/routes/(manage)/+layout.svelte	highlight.txt
+122:2 122:2-122:3 3
+122:3 122:2-122:3 3
+123:4 123:4-123:15 2
+123:15 123:4-123:15 2
+123:17 123:17-123:20 2
+123:35 123:17-123:35 2
+
+=== 0 src/routes/(manage)/manage/app-sidebar.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/alerts/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/alerts/[alert_config_id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/alerts/logs/[alert_config_id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/analytics-providers/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/api-keys/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/badges/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/customizations/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/embed/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/incidents/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/incidents/[incident_id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/internationalization/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/maintenances/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/maintenances/[id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitoring-data/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/DangerZoneCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/GeneralSettingsCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/ModifyDataCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/MonitorRecentLogs.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/MonitorSharingOptionsCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/MonitorTypeCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/PageVisibilityCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/StatusHistoryDaysCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/components/UptimeSettingsCard.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-api.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-dns.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-gamedig.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-group.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-grpc.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-heartbeat.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-none.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-ping.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-sql.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-ssl.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/monitors/[tag]/types/monitor-tcp.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/pages/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/pages/[page_id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/roles/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/site-configurations/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/subscriptions/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/templates/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/triggers/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/triggers/[trigger_id]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/app/users/+page.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/nav-main.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/nav-user.svelte	highlight.txt
+
+=== 0 src/routes/(manage)/manage/site-header.svelte	highlight.txt
+
+=== 2514 src/routes/+error.svelte	highlight.txt
+31:2 31:2-31:15 3
+31:15 31:2-31:15 3
+32:4 32:4-32:10 2 51:4-51:10 2 59:4-59:10 2 65:4-65:10 2
+32:10 32:4-32:10 2 51:4-51:10 2 59:4-59:10 2 65:4-65:10 2
+32:12 32:12-32:13 2 59:12-59:13 2 59:14-59:15 2 65:20-65:21 2
+32:13 32:12-32:13 2 59:12-59:13 2 59:14-59:15 2 65:20-65:21 2
+34:2 34:2-34:13 3
+34:13 34:2-34:13 3
+35:4 35:4-35:14 2
+35:14 35:4-35:14 2
+35:16 35:16-35:21 2
+35:21 35:16-35:21 2
+36:4 36:4-36:11 2
+36:11 36:4-36:11 2
+36:13 36:13-36:17 2
+36:17 36:13-36:17 2
+37:4 37:4-37:15 2
+37:15 37:4-37:15 2
+37:17 37:17-37:23 2 38:21-38:27 2 55:16-55:22 2
+37:23 37:17-37:23 2 38:21-38:27 2 55:16-55:22 2
+38:4 38:4-38:19 2
+38:19 38:4-38:19 2
+38:21 37:17-37:23 2 38:21-38:27 2 55:16-55:22 2
+38:27 37:17-37:23 2 38:21-38:27 2 55:16-55:22 2
+39:4 39:4-39:14 2 74:6-74:16 2
+39:14 39:4-39:14 2 74:6-74:16 2
+39:16 39:16-39:23 2
+39:23 39:16-39:23 2
+40:4 40:4-40:9 2 62:4-62:9 2 68:4-68:9 2 75:6-75:11 2 82:6-82:11 2
+40:9 40:4-40:9 2 62:4-62:9 2 68:4-68:9 2 75:6-75:11 2 82:6-82:11 2
+40:11 40:11-40:18 2 74:18-74:25 2
+40:18 40:11-40:18 2 74:18-74:25 2
+41:4 41:4-41:15 2
+41:15 41:4-41:15 2
+42:6 42:6-42:19 2
+47:16 47:6-47:16 2
+49:2 49:2-49:13 3
+49:13 49:2-49:13 3
+50:4 50:4-50:13 2
+50:13 50:4-50:13 2
+50:15 50:15-50:20 2
+50:20 50:15-50:20 2
+51:4 32:4-32:10 2 51:4-51:10 2 59:4-59:10 2 65:4-65:10 2
+51:10 32:4-32:10 2 51:4-51:10 2 59:4-59:10 2 65:4-65:10 2
+51:12 51:12-51:16 2 54:19-54:23 2
+51:16 51:12-51:16 2 54:19-54:23 2
+52:4 52:4-52:11 2
+52:11 52:4-52:11 2
+52:13 52:13-52:17 2
+52:17 52:13-52:17 2
+53:4 53:4-53:10 2
+53:10 53:4-53:10 2
+53:12 53:12-53:15 2
+53:29 53:22-53:29 2
+54:4 54:4-54:17 2
+54:17 54:4-54:17 2
+54:19 51:12-51:16 2 54:19-54:23 2
+54:23 51:12-51:16 2 54:19-54:23 2
+55:4 55:4-55:14 2
+55:14 55:4-55:14 2
+55:16 37:17-37:23 2 38:21-38:27 2 55:16-55:22 2
+55:22 37:17-37:23 2 38:21-38:27 2 55:16-55:22 2
+57:2 57:2-57:4 3
+57:4 57:2-57:4 3
+58:4 58:4-58:13 2 63:4-63:13 2 69:4-69:13 2
+58:13 58:4-58:13 2 63:4-63:13 2 69:4-69:13 2
+58:15 58:15-58:22 2 70:16-70:23 2
+58:22 58:15-58:22 2 70:16-70:23 2
+59:4 32:4-32:10 2 51:4-51:10 2 59:4-59:10 2 65:4-65:10 2
+59:10 32:4-32:10 2 51:4-51:10 2 59:4-59:10 2 65:4-65:10 2
+59:12 32:12-32:13 2 59:12-59:13 2 59:14-59:15 2 65:20-65:21 2
+59:22 59:16-59:22 2
+61:2 61:2-61:3 3
+61:3 61:2-61:3 3
+62:4 40:4-40:9 2 62:4-62:9 2 68:4-68:9 2 75:6-75:11 2 82:6-82:11 2
+62:9 40:4-40:9 2 62:4-62:9 2 68:4-68:9 2 75:6-75:11 2 82:6-82:11 2
+62:11 62:11-62:18 2 68:11-68:18 2
+62:18 62:11-62:18 2 68:11-68:18 2
+63:4 58:4-58:13 2 63:4-63:13 2 69:4-69:13 2
+63:13 58:4-58:13 2 63:4-63:13 2 69:4-69:13 2
+

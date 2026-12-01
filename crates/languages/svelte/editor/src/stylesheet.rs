@@ -10,6 +10,7 @@ pub mod colors;
 pub mod completion;
 mod facts;
 pub mod folding;
+pub mod highlight;
 pub mod hover;
 mod nodes;
 mod places;

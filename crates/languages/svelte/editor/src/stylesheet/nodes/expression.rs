@@ -8,14 +8,14 @@ use super::{Kind, NodeId, Nodes};
 
 /// Adds the value and the `!important` of the declaration `parent` from its `tokens`, and gives
 /// where the declaration ends; `None` when it has no value. The value of a custom property is an
-/// expression only where one reads it whole and a `;` follows it.
+/// expression only where one reads it whole and a `;`, or the `)` that `stopped` it, follows.
 pub(super) fn value(
     nodes: &mut Nodes,
     parent: NodeId,
     tokens: &[Scanned],
     text: &str,
     custom: bool,
-    semicolon: Option<u32>,
+    stopped: bool,
 ) -> Option<u32> {
     let mut parser = Parser {
         nodes,
@@ -27,7 +27,7 @@ pub(super) fn value(
     let expression = parser.expression(false);
     let prio = parser.prio();
     let whole = parser.at == tokens.len();
-    if !custom || (expression.is_some() && !parser.error && whole && semicolon.is_some()) {
+    if !custom || (expression.is_some() && !parser.error && whole && stopped) {
         if let Some(expression) = expression {
             parser.nodes.attach(parent, expression);
         }
@@ -60,6 +60,71 @@ pub(super) fn value(
         last = Some(parser.last_end());
     }
     last
+}
+
+/// Runs `read` on a parser at token `at`, and moves `at` past what it reads.
+fn reading<'a, T>(
+    nodes: &'a mut Nodes,
+    tokens: &'a [Scanned],
+    text: &'a str,
+    at: &mut usize,
+    read: impl FnOnce(&mut Parser<'a>) -> T,
+) -> T {
+    let mut parser = Parser {
+        nodes,
+        tokens,
+        text,
+        at: *at,
+        error: false,
+    };
+    let read = read(&mut parser);
+    *at = parser.at;
+    read
+}
+
+/// The term at token `at`, as a media feature's value.
+pub(super) fn term_expression(
+    nodes: &mut Nodes,
+    tokens: &[Scanned],
+    text: &str,
+    at: &mut usize,
+) -> Option<NodeId> {
+    reading(nodes, tokens, text, at, Parser::term_expression)
+}
+
+/// The operator at token `at`, as an attribute selector's.
+pub(super) fn operator(
+    nodes: &mut Nodes,
+    tokens: &[Scanned],
+    text: &str,
+    at: &mut usize,
+) -> Option<NodeId> {
+    reading(nodes, tokens, text, at, Parser::operator)
+}
+
+/// Terms joined by operators at token `at`, as an attribute selector's value.
+pub(super) fn binary(
+    nodes: &mut Nodes,
+    tokens: &[Scanned],
+    text: &str,
+    at: &mut usize,
+) -> Option<NodeId> {
+    reading(nodes, tokens, text, at, Parser::binary)
+}
+
+/// The terms and operators of an `An+B` up to an `of`, which the parser reads one by one.
+pub(super) fn nth(nodes: &mut Nodes, tokens: &[Scanned], text: &str) -> Vec<NodeId> {
+    let mut at = 0;
+    reading(nodes, tokens, text, &mut at, |parser| {
+        let mut read = Vec::new();
+        while !(parser.peek())
+            .is_some_and(|token| token.kind == Token::Ident && token.span.text(text) == "of")
+            && let Some(node) = parser.term().or_else(|| parser.operator())
+        {
+            read.push(node);
+        }
+        read
+    })
 }
 
 struct Parser<'a> {

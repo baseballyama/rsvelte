@@ -19,10 +19,11 @@ use tower_lsp_server::gen_lsp_types::{
     BaseSymbolInformation, Command, CompletionItem, CompletionItemKind, CompletionList,
     CompletionOptions, CompletionParams, CompletionResponse, Contents as HoverContents,
     DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams,
-    DocumentSymbol, DocumentSymbolParams, DocumentSymbolResponse, Documentation, FoldingRange,
-    FoldingRangeKind, FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult,
-    InsertTextFormat, Location, MarkupContent, MarkupKind, ServerCapabilities, SymbolInformation,
-    SymbolKind, TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
+    DocumentHighlight, DocumentHighlightKind, DocumentHighlightParams, DocumentSymbol,
+    DocumentSymbolParams, DocumentSymbolResponse, Documentation, FoldingRange, FoldingRangeKind,
+    FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult, InsertTextFormat,
+    Location, MarkupContent, MarkupKind, ServerCapabilities, SymbolInformation, SymbolKind,
+    TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
 };
 use tower_lsp_server::jsonrpc::Result;
 
@@ -38,6 +39,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/completion",
     "textDocument/documentColor",
     "textDocument/colorPresentation",
+    "textDocument/documentHighlight",
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].
@@ -47,6 +49,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "hoverProvider",
     "completionProvider",
     "colorProvider",
+    "documentHighlightProvider",
 ];
 
 /// The characters the official server's HTML part completes after.
@@ -110,6 +113,7 @@ impl LanguageServer for Svelte {
                 document_symbol_provider: Some(true.into()),
                 hover_provider: Some(true.into()),
                 color_provider: Some(true.into()),
+                document_highlight_provider: Some(true.into()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
                         TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),
@@ -233,6 +237,35 @@ impl LanguageServer for Svelte {
         }: CompletionParams,
     ) -> impl Future<Output = Result<Option<CompletionResponse>>> + Send {
         std::future::ready(Ok(self.completion_at(&at)))
+    }
+
+    fn document_highlight(
+        &self,
+        DocumentHighlightParams {
+            text_document_position_params: at,
+            ..
+        }: DocumentHighlightParams,
+    ) -> impl Future<Output = Result<Option<Vec<DocumentHighlight>>>> + Send {
+        // Outside the style sheet the next server answers, as the official server's next plugin.
+        let found = self.answer(&at.text_document.uri, |component, text| {
+            let lines = super::convert::lines(text);
+            let offset = lines.offset(at.position.line + 1, at.position.character)?;
+            let sheet = stylesheet::of(component, text).ok().flatten()?;
+            let found = stylesheet::highlight::highlights(sheet, text, offset)?;
+            Some(
+                (found.into_iter())
+                    .map(|found| DocumentHighlight {
+                        range: super::convert::range(&lines, found.span),
+                        kind: Some(if found.write {
+                            DocumentHighlightKind::Write
+                        } else {
+                            DocumentHighlightKind::Read
+                        }),
+                    })
+                    .collect(),
+            )
+        });
+        std::future::ready(Ok(found.flatten()))
     }
 }
 

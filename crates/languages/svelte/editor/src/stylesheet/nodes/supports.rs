@@ -88,7 +88,7 @@ impl Parser<'_> {
     fn in_parentheses(&mut self) -> NodeId {
         let start = self.at;
         if self.accept(Token::ParenL) {
-            let declaration = self.declaration();
+            let declaration = declaration(self.nodes, self.tokens, self.text, &mut self.at);
             // The parser reads a nested condition without keeping it, then the `)`.
             self.skip_past_close();
             let node = self.finish(Kind::SupportsCondition, start);
@@ -130,44 +130,55 @@ impl Parser<'_> {
             }
         }
     }
+}
 
-    /// A declaration up to the `)` that closes it, if a property and a `:` start one.
-    fn declaration(&mut self) -> Option<NodeId> {
-        let property = self.peek().filter(|token| token.kind == Token::Ident)?;
-        let colon = self.tokens.get(self.at + 1)?;
-        if colon.kind != Token::Colon {
-            return None;
-        }
-        let colon = colon.span.start_offset;
-        self.at += 2;
-        let mut depth = 0_u32;
-        let close = self.tokens[self.at..]
-            .iter()
-            .position(|token| {
-                match token.kind {
-                    Token::ParenL => depth += 1,
-                    Token::ParenR if depth == 0 => return true,
-                    Token::ParenR => depth -= 1,
-                    _ => {}
-                }
-                false
-            })
-            .map_or(self.tokens.len(), |at| self.at + at);
-        let custom = property.span.text(self.text).starts_with("--");
-        let kind = Kind::Declaration {
-            colon,
-            semicolon: None,
-            custom,
-        };
-        let node = self.nodes.alloc(kind, None);
-        let property_node = self.nodes.add(node, Kind::Property, Some(property.span));
-        self.nodes
-            .add(property_node, Kind::Identifier, Some(property.span));
-        let value = &self.tokens[self.at..close];
-        let end = expression::value(self.nodes, node, value, self.text, custom, None)
-            .unwrap_or(colon + 1);
-        self.nodes.nodes[node.0 as usize].span = Some(Span::new(property.span.start_offset, end));
-        self.at = close;
-        Some(node)
+/// A declaration at token `at` up to the `)` that closes it, if a property and a `:` start one;
+/// moves `at` to that `)`.
+pub(super) fn declaration(
+    nodes: &mut Nodes,
+    tokens: &[Scanned],
+    text: &str,
+    at: &mut usize,
+) -> Option<NodeId> {
+    let property = tokens.get(*at).filter(|token| token.kind == Token::Ident)?;
+    let colon = tokens.get(*at + 1)?;
+    if colon.kind != Token::Colon {
+        return None;
     }
+    let colon = colon.span.start_offset;
+    let from = *at + 2;
+    let mut depth = 0_u32;
+    let close = tokens[from..]
+        .iter()
+        .position(|token| {
+            match token.kind {
+                Token::ParenL => depth += 1,
+                Token::ParenR if depth == 0 => return true,
+                Token::ParenR => depth -= 1,
+                _ => {}
+            }
+            false
+        })
+        .map_or(tokens.len(), |offset| from + offset);
+    let custom = property.span.text(text).starts_with("--");
+    let kind = Kind::Declaration {
+        colon,
+        semicolon: None,
+        custom,
+    };
+    let node = nodes.alloc(kind, None);
+    let property_node = nodes.add(node, Kind::Property, Some(property.span));
+    nodes.add(property_node, Kind::Identifier, Some(property.span));
+    let end = expression::value(
+        nodes,
+        node,
+        &tokens[from..close],
+        text,
+        custom,
+        close < tokens.len(),
+    )
+    .unwrap_or(colon + 1);
+    nodes.nodes[node.0 as usize].span = Some(Span::new(property.span.start_offset, end));
+    *at = close;
+    Some(node)
 }

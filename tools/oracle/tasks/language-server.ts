@@ -82,6 +82,10 @@ export interface CssPlugin {
 		position: Position,
 	): Promise<{ isIncomplete: boolean; items: CompletionItem[] } | null>;
 	getDocumentColors(document: ServerDocument): { color: Color; range: Range }[];
+	findDocumentHighlight(
+		document: ServerDocument,
+		position: Position,
+	): { range: Range; kind?: number }[] | null;
 	getColorPresentations(
 		document: ServerDocument,
 		range: Range,
