@@ -327,6 +327,12 @@ fn an_optional_chain_whose_dropped_parentheses_come_before_an_optional_link_join
         ("(x?.y)?.()", "(x?.y)?.()"),
         ("(x?.y!)?.()", "(x?.y)?.()"),
         ("((x?.y as any)!)?.()", "(x?.y)?.()"),
+        ("(x?.y<T> as any)?.z", "(x?.y)?.z"),
+        ("(x?.y<T> as any)?.()", "(x?.y)?.()"),
+        ("(x?.y<T> satisfies any)?.[z]", "(x?.y)?.[z]"),
+        ("(<any>x?.y<T>)?.z", "(x?.y)?.z"),
+        ("(x?.()<T> as any)?.z", "(x?.())?.z"),
+        ("((x?.y as any)<T> as any)?.z", "(x?.y)?.z"),
     ] {
         assert_eq!(emitted(written), printed, "{written}");
     }

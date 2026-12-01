@@ -17,7 +17,9 @@ use oxc_span::GetSpan;
 /// Drops each pair TypeScript's `visitParenthesizedExpression` drops.
 ///
 /// That is one whose expression, through more pairs, is an `as`, a `<T>` or a `satisfies`
-/// (`src/compiler/transformers/ts.ts:1691-1720`). It runs before the types go, as it reads them.
+/// (`src/compiler/transformers/ts.ts:1691-1720`). An optional chain a pair was dropped around joins
+/// an optional link after it, as `parenthesizeLeftSideOfAccess` adds no pair there. It runs before
+/// the types go, as it reads them.
 pub struct AroundAssertions<'a> {
     allocator: &'a Allocator,
 }
@@ -26,6 +28,29 @@ impl<'a> AroundAssertions<'a> {
     #[must_use]
     pub const fn new(allocator: &'a Allocator) -> Self {
         Self { allocator }
+    }
+}
+
+impl<'a> AroundAssertions<'a> {
+    /// Joins the optional chain that `object`, the left side of an optional link, asserts a type
+    /// of. An instantiation is no left-hand side to TypeScript, which adds a pair around it.
+    fn join(&self, object: &mut Expression<'a>) {
+        let asserted = match object {
+            Expression::TSAsExpression(e) => &mut e.expression,
+            Expression::TSSatisfiesExpression(e) => &mut e.expression,
+            Expression::TSNonNullExpression(e) => &mut e.expression,
+            Expression::TSTypeAssertion(e) => &mut e.expression,
+            Expression::ChainExpression(chain) => {
+                *object = match chain.expression.take_in(&self.allocator) {
+                    ChainElement::CallExpression(call) => Expression::CallExpression(call),
+                    ChainElement::TSNonNullExpression(e) => Expression::TSNonNullExpression(e),
+                    element => element.into_member_expression().into(),
+                };
+                return;
+            }
+            _ => return,
+        };
+        self.join(asserted);
     }
 }
 
@@ -44,6 +69,20 @@ impl<'a> VisitMut<'a> for AroundAssertions<'a> {
         }
         walk_mut::walk_expression(self, it);
     }
+
+    fn visit_call_expression(&mut self, it: &mut CallExpression<'a>) {
+        walk_mut::walk_call_expression(self, it);
+        if it.optional {
+            self.join(&mut it.callee);
+        }
+    }
+
+    fn visit_member_expression(&mut self, it: &mut MemberExpression<'a>) {
+        walk_mut::walk_member_expression(self, it);
+        if it.optional() {
+            self.join(it.object_mut());
+        }
+    }
 }
 
 const fn is_assertion(expression: &Expression<'_>) -> bool {
@@ -55,9 +94,7 @@ const fn is_assertion(expression: &Expression<'_>) -> bool {
     )
 }
 
-/// Adds the pairs TypeScript's factory adds once the types are gone, and joins an optional chain
-/// to the optional link its dropped pair came before, as `parenthesizeLeftSideOfAccess`
-/// adds no pair there.
+/// Adds the pairs TypeScript's factory adds once the types are gone.
 ///
 /// Those are `parenthesizeExpressionOfExpressionStatement` (435-457),
 /// `parenthesizeConciseBodyOfArrowFunction` (461-469) and `parenthesizeExpressionOfExportDefault`
@@ -77,16 +114,6 @@ impl<'a> Factory<'a> {
         let inner = expression.take_in(&self.allocator);
         let builder = AstBuilder::new(self.allocator);
         *expression = Expression::new_parenthesized_expression(inner.span(), inner, &builder);
-    }
-
-    fn join(&self, before_link: &mut Expression<'a>) {
-        if let Expression::ChainExpression(chain) = before_link {
-            *before_link = match chain.expression.take_in(&self.allocator) {
-                ChainElement::CallExpression(call) => Expression::CallExpression(call),
-                ChainElement::TSNonNullExpression(e) => Expression::TSNonNullExpression(e),
-                element => element.into_member_expression().into(),
-            };
-        }
     }
 }
 
@@ -120,20 +147,6 @@ impl<'a> VisitMut<'a> for Factory<'a> {
             Expression::ObjectExpression(_) | Expression::FunctionExpression(_)
         ) {
             self.wrap(&mut it.expression);
-        }
-    }
-
-    fn visit_call_expression(&mut self, it: &mut CallExpression<'a>) {
-        walk_mut::walk_call_expression(self, it);
-        if it.optional {
-            self.join(&mut it.callee);
-        }
-    }
-
-    fn visit_member_expression(&mut self, it: &mut MemberExpression<'a>) {
-        walk_mut::walk_member_expression(self, it);
-        if it.optional() {
-            self.join(it.object_mut());
         }
     }
 

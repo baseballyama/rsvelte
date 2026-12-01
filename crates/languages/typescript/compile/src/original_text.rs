@@ -3,7 +3,10 @@
 use std::borrow::Cow;
 
 use oxc_allocator::Allocator;
-use oxc_ast::ast::{BigIntLiteral, Expression, NumericLiteral, Program, StaticMemberExpression};
+use oxc_ast::ast::{
+    BigIntLiteral, Expression, NumericLiteral, Program, StaticMemberExpression,
+    TSInterfaceDeclaration, TSType,
+};
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::GetSpan;
 use oxc_syntax::line_terminator::is_line_terminator;
@@ -59,6 +62,11 @@ impl<'o> VisitMut<'o> for OriginalText<'o> {
             number.raw = Some(self.allocator.alloc_str(&text).into());
         }
     }
+
+    // The types go, so their literals are not emitted.
+    fn visit_ts_type(&mut self, _: &mut TSType<'o>) {}
+
+    fn visit_ts_interface_declaration(&mut self, _: &mut TSInterfaceDeclaration<'o>) {}
 
     fn visit_big_int_literal(&mut self, it: &mut BigIntLiteral<'o>) {
         it.raw = it.raw.and_then(|raw| match scanned_hexadecimal(&raw)? {
