@@ -22,12 +22,14 @@ use tower_lsp_server::gen_lsp_types::{
     DocumentHighlight, DocumentHighlightKind, DocumentHighlightParams, DocumentSymbol,
     DocumentSymbolParams, DocumentSymbolResponse, Documentation, FoldingRange, FoldingRangeKind,
     FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult, InsertTextFormat,
-    Location, MarkupContent, MarkupKind, ServerCapabilities, SymbolInformation, SymbolKind,
-    TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
+    Location, MarkupContent, MarkupKind, SelectionRange, SelectionRangeParams, ServerCapabilities,
+    SymbolInformation, SymbolKind, TextDocumentContentChangeEvent, TextDocumentPositionParams,
+    TextEdit, Uri,
 };
 use tower_lsp_server::jsonrpc::Result;
 
 mod colors;
+mod selection;
 
 pub(super) use colors::service;
 
@@ -40,6 +42,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/documentColor",
     "textDocument/colorPresentation",
     "textDocument/documentHighlight",
+    "textDocument/selectionRange",
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].
@@ -50,6 +53,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "completionProvider",
     "colorProvider",
     "documentHighlightProvider",
+    "selectionRangeProvider",
 ];
 
 /// The characters the official server's HTML part completes after.
@@ -114,6 +118,7 @@ impl LanguageServer for Svelte {
                 hover_provider: Some(true.into()),
                 color_provider: Some(true.into()),
                 document_highlight_provider: Some(true.into()),
+                selection_range_provider: Some(true.into()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
                         TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),
@@ -237,6 +242,17 @@ impl LanguageServer for Svelte {
         }: CompletionParams,
     ) -> impl Future<Output = Result<Option<CompletionResponse>>> + Send {
         std::future::ready(Ok(self.completion_at(&at)))
+    }
+
+    fn selection_range(
+        &self,
+        SelectionRangeParams {
+            text_document,
+            positions,
+            ..
+        }: SelectionRangeParams,
+    ) -> impl Future<Output = Result<Option<Vec<SelectionRange>>>> + Send {
+        std::future::ready(Ok(self.selection_ranges(&text_document.uri, &positions)))
     }
 
     fn document_highlight(

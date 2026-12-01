@@ -12,6 +12,7 @@ import svelteCssFolding from './tasks/svelte-css-folding.ts';
 import svelteCssCompletion from './tasks/svelte-css-completion.ts';
 import svelteCssHighlight from './tasks/svelte-css-highlight.ts';
 import svelteCssHover from './tasks/svelte-css-hover.ts';
+import svelteCssSelection from './tasks/svelte-css-selection.ts';
 import svelteCssSymbols from './tasks/svelte-css-symbols.ts';
 import svelteFolding from './tasks/svelte-folding.ts';
 import svelteHover from './tasks/svelte-hover.ts';
@@ -39,6 +40,7 @@ export const TASKS: Task[] = [
 	svelteCssCompletion,
 	svelteCssHighlight,
 	svelteCssHover,
+	svelteCssSelection,
 	svelteCssSymbols,
 	svelteFolding,
 	svelteHover,

@@ -305,3 +305,42 @@ fn a_style_sheet_highlights_as_the_official_language_server_does() {
     assert_eq!(highlight(&mut client, 8, 2), json!(null));
     client.exit();
 }
+
+#[test]
+fn a_style_sheet_grows_a_selection_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(initialized["capabilities"]["selectionRangeProvider"], true);
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let ranges = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/selectionRange",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "positions": [{ "line": line, "character": character }] }),
+        )
+    };
+    // Each range from the innermost out, as svelte-language-server 0.18.6 gives them.
+    let outward = [
+        [13, 2, 13, 7],
+        [13, 2, 13, 12],
+        [12, 4, 14, 1],
+        [12, 3, 14, 2],
+        [12, 1, 14, 2],
+    ];
+    let expected = outward
+        .iter()
+        .rev()
+        .fold(None, |parent, &[sl, sc, el, ec]| {
+            let mut range = json!({ "range": { "start": { "line": sl, "character": sc },
+                                           "end": { "line": el, "character": ec } } });
+            if let Some(parent) = parent {
+                range["parent"] = parent;
+            }
+            Some(range)
+        });
+    assert_eq!(ranges(&mut client, 13, 2), json!([expected]));
+    // Outside the style sheet the CSS part answers nothing, and no other part runs here.
+    assert_eq!(ranges(&mut client, 8, 2), json!(null));
+    client.exit();
+}

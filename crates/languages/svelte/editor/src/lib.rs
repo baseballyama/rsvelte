@@ -31,6 +31,7 @@ pub fn register(registry: &mut Registry) {
     registry.task(stylesheet::highlight::StylesheetHighlights);
     registry.task(stylesheet::hover::StylesheetHovers);
     registry.task(stylesheet::completion::StylesheetCompletions);
+    registry.task(stylesheet::selection::StylesheetSelections);
     registry.task(stylesheet::symbols::StylesheetSymbols);
     registry.task(folding::Folding);
     registry.task(hover::Hovers);
