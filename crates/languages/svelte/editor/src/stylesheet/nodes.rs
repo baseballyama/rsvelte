@@ -94,8 +94,10 @@ pub(crate) const ROOT: NodeId = NodeId(0);
 impl Nodes {
     pub(crate) fn new(sheet: &StyleSheet, text: &str) -> Self {
         let mut nodes = Self { nodes: Vec::new() };
-        let span = match (sheet.rules.first(), sheet.rules.last()) {
-            (Some(first), Some(last)) => Span::new(first.span.start_offset, last.span.end_offset),
+        // The parser's sheet runs from its first token to its last, rules or not.
+        let tokens = language_service::tokens(text, sheet.content);
+        let span = match (tokens.first(), tokens.last()) {
+            (Some(first), Some(last)) => first.span.to(last.span),
             _ => sheet.content,
         };
         let root = nodes.alloc(Kind::Stylesheet, Some(span));

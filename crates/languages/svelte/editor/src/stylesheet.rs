@@ -15,6 +15,7 @@ pub mod hover;
 mod nodes;
 mod places;
 mod reading;
+pub mod selection;
 pub mod symbols;
 
 /// The style sheet the server reads as CSS; `Ok(None)` without a `<style>`.
