@@ -1,26 +1,57 @@
 //! The scripts the plugin prints as they are, because its parser for them throws.
 
 use oxc_ast::ast::{
-    AccessorProperty, ArrowFunctionExpression, Class, ClassElement, Function, PrivateIdentifier,
-    Program, PropertyDefinition, StaticBlock, Super, WithClause, WithClauseKeyword,
+    AccessorProperty, ArrowFunctionExpression, BindingIdentifier, Class, ClassElement, Expression,
+    Function, IdentifierReference, PrivateIdentifier, Program, PropertyDefinition, StaticBlock,
+    Super, WithClause, WithClauseKeyword,
 };
 use oxc_ast_visit::{Visit, walk};
-use oxc_span::GetSpan;
+use oxc_span::{GetSpan, SourceType};
 use oxc_syntax::scope::ScopeFlags;
 use rsvelte_svelte_syntax::syntax_tree::{Component, Script, TokenType};
-use rsvelte_typescript_tree::{Reader, Recorded, SyntaxError};
+use rsvelte_typescript_tree::{Reader, Recorded, SyntaxError, holds_non_ecmascript_whitespace};
 
-use super::javascript::script_errors;
-use super::{R, Span, Unsupported, in_typescript};
+use super::javascript::{reads_as_jsx, script_errors};
+use super::{R, ScriptParser, Span, Unsupported, in_typescript, javascript_scripts, script_parser};
 
-/// The bodies of the scripts the plugin keeps as they are, as its parser throws on them;
-/// `rejected` are the errors a module rejects, in source order.
-pub(super) fn unparsed_scripts(
-    c: &Component,
-    source_text: &str,
-    rejected: &[SyntaxError],
-) -> R<Vec<Span>> {
-    let mut unparsed_scripts = thrown_scripts(c, source_text)?;
+/// How the plugin's parsers read the top-level scripts' bodies.
+pub(super) struct Readings {
+    /// The bodies it keeps as they are, as its parser throws on them.
+    pub(super) kept: Vec<Span>,
+    /// The bodies that parse only with JSX, which the component's program does not read.
+    pub(super) jsx: Vec<Span>,
+}
+
+/// The [`Readings`] of the scripts; `rejected` are the errors a module rejects, in source order.
+pub(super) fn readings(c: &Component, source_text: &str, rejected: &[SyntaxError]) -> R<Readings> {
+    // The tree holds what oxc read before an error it stopped at, so a script with errors is read
+    // again.
+    let whitespace = |body: Span| {
+        let in_tree = (c.javascript.non_ecmascript_whitespace().iter())
+            .any(|&at| body.start_offset <= at && at < body.end_offset);
+        in_tree
+            || script_errors(c, body).next().is_some()
+                && holds_non_ecmascript_whitespace(body.text(source_text), SourceType::tsx())
+    };
+    let mut unparsed_scripts: Vec<Span> = (c.scripts())
+        .filter(|script| {
+            script_parser(&script.attributes, source_text).throws_on_non_ecmascript_whitespace()
+                && whitespace(script.content)
+        })
+        .map(|script| script.content)
+        .collect();
+    // JSX read as TypeScript alone has an error oxc stops at.
+    let jsx: Vec<Span> = javascript_scripts(c, source_text)
+        .filter(|script| !recovered(c, script))
+        .map(|script| script.content)
+        .filter(|&body| {
+            !unparsed_scripts.contains(&body)
+                && script_errors(c, body).next().is_some()
+                && reads_as_jsx(body.text(source_text))
+        })
+        .collect();
+    let read = [unparsed_scripts.as_slice(), &jsx].concat();
+    unparsed_scripts.extend(thrown_scripts(c, source_text, &read)?);
     let unparsed = |scripts: &[Span], span: Span| {
         scripts.iter().any(|body| {
             body.start_offset <= span.start_offset && span.end_offset <= body.end_offset
@@ -33,44 +64,56 @@ pub(super) fn unparsed_scripts(
         (c.scripts())
             .any(|script| script.span.start_offset <= at && at < script.content.start_offset)
     };
-    for rejected in rejected
-        .iter()
-        .filter(|rejected| !in_tag(rejected) && !read_in_template(c, rejected))
-    {
-        if !unparsed(&unparsed_scripts, rejected.diagnostic.span) {
+    // Nor does it read a JSON script as code.
+    let in_json = |rejected: &SyntaxError| {
+        let at = rejected.diagnostic.span.start_offset;
+        (c.scripts()).any(|script| {
+            script_parser(&script.attributes, source_text) == ScriptParser::Json
+                && script.span.start_offset <= at
+                && at <= script.span.end_offset
+        })
+    };
+    for rejected in rejected.iter().filter(|rejected| {
+        !in_tag(rejected) && !in_json(rejected) && !read_in_template(c, rejected)
+    }) {
+        if !unparsed(&unparsed_scripts, rejected.diagnostic.span)
+            && !unparsed(&jsx, rejected.diagnostic.span)
+        {
             unparsed_scripts.extend(unparsed_script(c, source_text, rejected)?);
         }
     }
-    for body in [
-        overriding_script(c, source_text),
-        assertion_script(c, source_text),
-    ] {
-        if let Some(body) = body.filter(|&body| !unparsed(&unparsed_scripts, body)) {
+    for body in shaped_scripts(c, source_text) {
+        if !unparsed(&unparsed_scripts, body) && !jsx.contains(&body) {
             unparsed_scripts.push(body);
         }
     }
-    Ok(unparsed_scripts)
+    Ok(Readings {
+        kept: unparsed_scripts,
+        jsx,
+    })
 }
 
-/// The bodies of the scripts whose TypeScript errors or whitespace the plugin's parser for them
-/// throws on.
-fn thrown_scripts(c: &Component, source_text: &str) -> R<Vec<Span>> {
+/// Whether oxc recovered a program from the errors in `script`, if it has any.
+fn recovered(c: &Component, script: &Script) -> bool {
+    !c.javascript.get_program(script.program).span.is_empty()
+}
+
+/// The bodies of the scripts whose TypeScript errors the plugin's parser for them throws on,
+/// leaving out those `read` already decides.
+fn thrown_scripts(c: &Component, source_text: &str, read: &[Span]) -> R<Vec<Span>> {
     let mut thrown = Vec::new();
-    for script in c.scripts() {
+    for script in javascript_scripts(c, source_text) {
         let body = script.content;
-        let reader = reader(script, source_text);
-        let whitespace = (c.javascript.non_ecmascript_whitespace().iter())
-            .any(|&at| body.start_offset <= at && at < body.end_offset);
-        if whitespace && reader.throws_on_non_ecmascript_whitespace() {
-            thrown.push(body);
+        if read.contains(&body) {
             continue;
         }
+        let reader = reader(script, source_text);
         let errors: Vec<&SyntaxError> = script_errors(c, body).collect();
         let Some(first) = errors.first() else {
             continue;
         };
-        // oxc recovered no program from an error that stopped it, and neither parser reads on.
-        let recovered = !c.javascript.get_program(script.program).span.is_empty();
+        // Neither parser reads on from an error oxc recovered no program from.
+        let recovered = recovered(c, script);
         let tokens: Vec<Recorded> = (c.tokens.iter())
             .filter(|token| {
                 body.start_offset <= token.span.start_offset
@@ -175,21 +218,100 @@ fn read_in_template(c: &Component, rejected: &SyntaxError) -> bool {
     !find.found
 }
 
-/// The body of the JavaScript script whose tree holds an `assert { … }` import attribute clause,
-/// which `babel-ts` throws on, so the plugin keeps that body as it is.
-fn assertion_script(c: &Component, source_text: &str) -> Option<Span> {
-    struct Find(bool);
-    impl<'a> Visit<'a> for Find {
-        fn visit_with_clause(&mut self, it: &WithClause<'a>) {
-            self.0 |= it.keyword == WithClauseKeyword::Assert;
+/// The bodies of the scripts `babel-ts` reads that hold what it throws on and oxc reports only
+/// some of, so the plugin keeps them as they are.
+fn shaped_scripts<'c>(c: &'c Component, source_text: &'c str) -> impl Iterator<Item = Span> + 'c {
+    javascript_scripts(c, source_text)
+        .filter(move |script| {
+            !in_typescript(script, source_text) && {
+                let mut find = ThrownShape {
+                    typescript: script.typescript,
+                    in_class: false,
+                    found: false,
+                };
+                find.visit_program(c.javascript.get_program(script.program));
+                find.found
+            }
+        })
+        .map(|script| script.content)
+}
+
+/// Finds an `assert { … }` import attribute clause; an `override` member, which only TypeScript
+/// has, in a class that extends none; and `arguments`, bound or read, in a class field's value or
+/// a class static block, outside every function but an arrow one.
+struct ThrownShape {
+    typescript: bool,
+    /// Whether the nearest scope that decides is a field's value or a static block.
+    in_class: bool,
+    found: bool,
+}
+
+impl ThrownShape {
+    fn name(&mut self, name: &str) {
+        self.found |= self.in_class && name == "arguments";
+    }
+
+    fn within(&mut self, in_class: bool, visit: impl FnOnce(&mut Self)) {
+        let outer = std::mem::replace(&mut self.in_class, in_class);
+        visit(self);
+        self.in_class = outer;
+    }
+
+    fn initializer(&mut self, value: Option<&Expression<'_>>) {
+        if let Some(value) = value {
+            self.within(true, |find| find.visit_expression(value));
         }
     }
-    let script = c.scripts().find(|script| {
-        let mut find = Find(false);
-        find.visit_program(c.javascript.get_program(script.program));
-        find.0 && !in_typescript(script, source_text)
-    })?;
-    Some(script.content)
+}
+
+impl<'a> Visit<'a> for ThrownShape {
+    fn visit_with_clause(&mut self, it: &WithClause<'a>) {
+        self.found |= it.keyword == WithClauseKeyword::Assert;
+    }
+
+    fn visit_class(&mut self, it: &Class<'a>) {
+        self.found |= self.typescript
+            && it.heritage.is_none()
+            && it.body.body.iter().any(|element| match element {
+                ClassElement::MethodDefinition(member) => member.r#override,
+                ClassElement::PropertyDefinition(member) => member.r#override,
+                ClassElement::AccessorProperty(member) => member.r#override,
+                ClassElement::StaticBlock(_) | ClassElement::TSIndexSignature(_) => false,
+            });
+        walk::walk_class(self, it);
+    }
+
+    fn visit_function(&mut self, it: &Function<'a>, flags: ScopeFlags) {
+        // Babel reads a declaration's name before it enters the function.
+        if it.is_declaration()
+            && let Some(id) = &it.id
+        {
+            self.visit_binding_identifier(id);
+        }
+        self.within(false, |find| walk::walk_function(find, it, flags));
+    }
+
+    fn visit_property_definition(&mut self, it: &PropertyDefinition<'a>) {
+        self.visit_property_key(&it.key);
+        self.initializer(it.value.as_ref());
+    }
+
+    fn visit_accessor_property(&mut self, it: &AccessorProperty<'a>) {
+        self.visit_property_key(&it.key);
+        self.initializer(it.value.as_ref());
+    }
+
+    fn visit_static_block(&mut self, it: &StaticBlock<'a>) {
+        self.within(true, |find| walk::walk_static_block(find, it));
+    }
+
+    fn visit_identifier_reference(&mut self, it: &IdentifierReference<'a>) {
+        self.name(&it.name);
+    }
+
+    fn visit_binding_identifier(&mut self, it: &BindingIdentifier<'a>) {
+        self.name(&it.name);
+    }
 }
 
 /// The body of the script holding `rejected` when the plugin's parser for it throws on that error,
@@ -201,8 +323,7 @@ fn unparsed_script(c: &Component, source_text: &str, rejected: &SyntaxError) -> 
     const SUPER: [u32; 2] = [2337, 2660];
     let span = rejected.diagnostic.span;
     let unknown = || Unsupported::at("code a module rejects", span);
-    let script = c
-        .scripts()
+    let script = javascript_scripts(c, source_text)
         .find(|script| {
             script.content.start_offset <= span.start_offset
                 && span.end_offset <= script.content.end_offset
@@ -225,33 +346,6 @@ fn unparsed_script(c: &Component, source_text: &str, rejected: &SyntaxError) -> 
         rsvelte_typescript_tree::babel_typescript_throws(code).ok_or_else(unknown)?
     };
     Ok(throws.then_some(script.content))
-}
-
-/// The body of a script `babel-ts` reads that has an `override` member in a class that extends
-/// none: Babel throws on it, so the plugin keeps that body as it is. Only TypeScript has the
-/// modifier.
-fn overriding_script(c: &Component, source_text: &str) -> Option<Span> {
-    struct Find(bool);
-    impl<'a> Visit<'a> for Find {
-        fn visit_class(&mut self, it: &Class<'a>) {
-            self.0 |= it.heritage.is_none()
-                && it.body.body.iter().any(|element| match element {
-                    ClassElement::MethodDefinition(member) => member.r#override,
-                    ClassElement::PropertyDefinition(member) => member.r#override,
-                    ClassElement::AccessorProperty(member) => member.r#override,
-                    ClassElement::StaticBlock(_) | ClassElement::TSIndexSignature(_) => false,
-                });
-            walk::walk_class(self, it);
-        }
-    }
-    let script = c.scripts().find(|script| {
-        script.typescript && !in_typescript(script, source_text) && {
-            let mut find = Find(false);
-            find.visit_program(c.javascript.get_program(script.program));
-            find.0
-        }
-    })?;
-    Some(script.content)
 }
 
 /// Whether a `super` that starts at `offset` in `program` is inside a function or a class

@@ -121,4 +121,4 @@ these fields may print plain text.
 
 CI runs a real sequential and strided memory control, and checks that the baseline gate rejects
 the deliberate rise in misses. The cache gate is for pinned counter configs and does not touch
-the allocation and instruction baseline of the whole corpus.
+the allocation and instruction baseline of the corpus, without the sources made for some tasks.

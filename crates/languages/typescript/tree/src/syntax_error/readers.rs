@@ -25,7 +25,9 @@ pub enum Reader {
 
 /// tsc's codes of errors oxc or the analysis reports, and whether `babel-ts` throws on each, as
 /// Prettier 3.10.1 does. Where that depends on a pair of modifiers, the pair is in source order.
-const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 65] = [
+const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 73] = [
+    (1002, None, true),
+    (1010, None, true),
     (1015, None, false),
     (1016, None, false),
     (1024, None, true),
@@ -50,6 +52,7 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 65] = [
     (1107, None, false),
     (1108, None, false),
     (1111, None, false),
+    (1113, None, true),
     (1114, None, true),
     (1117, None, true),
     (1121, None, false),
@@ -83,14 +86,19 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 65] = [
     (1488, None, false),
     (2335, None, true),
     (2337, None, true),
+    (2357, None, true),
+    (2364, None, true),
     (2368, None, false),
     (2392, None, false),
+    (2406, None, true),
+    (2487, None, true),
     (2523, None, true),
     (2524, None, true),
     (2681, None, false),
     (18010, None, true),
     (18011, None, true),
     (18037, None, true),
+    (18058, None, true),
 ];
 
 /// Whether `babel-ts` throws on an error of `code`, whatever the modifiers; `None` where that is
@@ -194,6 +202,8 @@ enum Codeless {
     FunctionAsBody { is_async: bool },
     /// `arguments` in a class field's initializer or a class static block.
     ArgumentsInClass,
+    /// A regular expression's pattern, which neither parser checks.
+    Pattern,
 }
 
 impl Codeless {
@@ -205,6 +215,7 @@ impl Codeless {
         function_as_body(program, at)
             .map(|is_async| Self::FunctionAsBody { is_async })
             .or_else(|| arguments_in_class(program, at).then_some(Self::ArgumentsInClass))
+            .or_else(|| in_pattern(program, at).then_some(Self::Pattern))
     }
 }
 
@@ -237,21 +248,35 @@ fn arguments_in_class(program: &Program<'_>, at: u32) -> bool {
     find.found
 }
 
-impl Reader {
-    /// Whether it throws on whitespace between tokens that ECMAScript does not allow, as Babel
-    /// does; typescript-estree reads it as tsc does.
-    #[must_use]
-    pub const fn throws_on_non_ecmascript_whitespace(self) -> bool {
-        matches!(self, Self::BabelTypescript)
+/// Whether `at` is inside a regular expression's pattern in `program`.
+#[must_use]
+pub fn in_pattern(program: &Program<'_>, at: u32) -> bool {
+    struct Find {
+        at: u32,
+        found: bool,
     }
+    impl<'a> Visit<'a> for Find {
+        fn enter_node(&mut self, kind: AstKind<'a>) {
+            if let AstKind::RegExpLiteral(literal) = kind {
+                let pattern = literal.span.start + 1;
+                let end = pattern + literal.regex.pattern.text.len() as u32;
+                self.found |= (pattern..=end).contains(&self.at);
+            }
+        }
+    }
+    let mut find = Find { at, found: false };
+    find.visit_program(program);
+    find.found
+}
 
+impl Reader {
     /// Whether it throws on `error`, which oxc reports in `program` without tsc's code; `None`
     /// where that is not known. Babel throws on an async function as a statement's body and on
-    /// `arguments` in a class; typescript-estree throws on neither.
+    /// `arguments` in a class; typescript-estree throws on neither, and neither on a pattern.
     #[must_use]
     pub fn throws_without_code(self, program: &Program<'_>, error: &SyntaxError) -> Option<bool> {
         Some(match (self, Codeless::of(program, error)?) {
-            (Self::TypescriptEstree, _) => false,
+            (Self::TypescriptEstree, _) | (Self::BabelTypescript, Codeless::Pattern) => false,
             (Self::BabelTypescript, Codeless::FunctionAsBody { is_async }) => is_async,
             (Self::BabelTypescript, Codeless::ArgumentsInClass) => true,
         })

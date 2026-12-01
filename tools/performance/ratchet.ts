@@ -111,7 +111,14 @@ function took(cmd: string, argv: string[], started: number) {
 export async function main(args: string[]): Promise<void> {
 	const ROOT = path.resolve(import.meta.dirname, '../..');
 	const BASELINE = path.join(ROOT, 'tools/performance/baseline.json');
-	const POPULATION = ['corpus/svelte'];
+	const sources = JSON.parse(
+		fs.readFileSync(path.join(ROOT, 'corpus/_registry/sources.json'), 'utf8'),
+	) as { id: string; tasks?: string[] }[];
+	/** A source made for some tasks is no input of the others. */
+	const POPULATION = [
+		'corpus/svelte',
+		...sources.filter((s) => s.tasks).map((s) => `without=${s.id}`),
+	];
 	/** Relative; cachegrind repeats itself exactly on one machine, this absorbs libc and CPU dispatch. */
 	const INSTRUCTION_TOLERANCE = 0.002;
 	/** Instructions count one corpus unit in this many. */

@@ -11641,3 +11641,75 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/rsvelte-format-boundary/characters/bom/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/en-quad/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ff/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/hair/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ideographic/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ls/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/mmsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/mvs/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/nbsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/nel/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/nnbsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ogham/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/ps/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/tab/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/vt/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/wj/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/zwj/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/zwnj/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/characters/zwsp/expression-tag-comment.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a template expression from its first leading comment to its end, so it deletes a comment after it"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/head.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/if.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/module.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/script.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
+
+["svelte/rsvelte-format-boundary/shapes/generic-arrow/ts.svelte".skip]
+"svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"

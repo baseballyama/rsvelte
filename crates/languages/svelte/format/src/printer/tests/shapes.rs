@@ -38,20 +38,12 @@ fn wide_characters_line_endings_and_unembedded_bindings_print_as_the_plugin_prin
 
 /// Each of these prints otherwise under the plugin (or fails there), in a way not ported.
 #[test]
-fn unported_literals_regions_and_script_languages_are_refused() {
+fn unported_literals_and_regions_are_refused() {
     let off = options(r#"{"embeddedLanguageFormatting": "off"}"#);
     let refused: Vec<&str> = [
         ("<p>{9007199254740993}</p>\n", &off),
         (
             "<p>x</p>\n<script>\n  let a;\n</script><!-- #ENDREGION -->\n<p>y</p>\n",
-            &Options::default(),
-        ),
-        (
-            "<script lang=\"json\">\n  'a'\n</script>\n",
-            &Options::default(),
-        ),
-        (
-            "<script type=\"importmap\">\n  [1]\n</script>\n",
             &Options::default(),
         ),
         ("<p>{007}</p>\n", &Options::default()),
@@ -68,12 +60,34 @@ fn unported_literals_regions_and_script_languages_are_refused() {
         [
             "an expression that `embeddedLanguageFormatting: off` cannot print",
             "`<!-- #endregion -->` after <script> or <style>",
-            "a script language other than JavaScript",
-            "a script language other than JavaScript",
             "code a module rejects",
             "`<!-- #endregion -->` after <svelte:options>",
         ]
     );
+}
+
+/// Expected outputs from prettier-plugin-svelte 4.2.0.
+#[test]
+fn a_json_script_prints_with_prettier_s_json_parser() {
+    for (source_text, expected) in [
+        (
+            "<script lang=\"json\">\n  'a'\n</script>\n",
+            "<script lang=\"json\">\n  \"a\"\n</script>\n",
+        ),
+        (
+            "<script type=\"importmap\">\n  [1]\n</script>\n",
+            "<script type=\"importmap\">\n  [1]\n</script>\n",
+        ),
+        (
+            "<div><script type=\"application/ld+json\">{\"a\":\n1}</script></div>\n",
+            concat!(
+                "<div>\n  <script type=\"application/ld+json\">\n",
+                "    { \"a\": 1 }\n  </script>\n</div>\n",
+            ),
+        ),
+    ] {
+        assert_eq!(formatted(source_text), expected, "{source_text:?}");
+    }
 }
 
 /// Expected outputs from prettier-plugin-svelte 4.1.1.

@@ -17,6 +17,7 @@ use rsvelte_kernel::index::IndexVector;
 use rsvelte_kernel::source::document::Document;
 
 mod acorn_grammar;
+pub use acorn_grammar::holds_non_ecmascript_whitespace;
 mod builder;
 pub use builder::{
     Holes, Recorded, RecordedPart, Rejected, TreeBuilder, TypeScriptReader, WithHoles,
@@ -24,7 +25,7 @@ pub use builder::{
 mod syntax_error;
 pub use syntax_error::{
     Locator, Reader, SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, babel_typescript_throws,
-    function_as_body, syntax_error, typescript_eslint_check, typescript_eslint_error,
+    function_as_body, in_pattern, syntax_error, typescript_eslint_check, typescript_eslint_error,
     typescript_estree_throws,
 };
 

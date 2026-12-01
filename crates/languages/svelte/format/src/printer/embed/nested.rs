@@ -1,5 +1,8 @@
 //! A `<script>` or `<style>` inside an element, which the plugin embeds as it embeds the root ones.
 
+use rsvelte_typescript_tree::holds_non_ecmascript_whitespace;
+
+use super::super::{ScriptParser, script_parser};
 use super::{
     Attribute, AttributeKind, AttributeValue, ElementKind, LayoutInstructionIdentifier, Part,
     Printer, R, Span, TagAttributes, TemplateNode, TemplateNodeIdentifier,
@@ -39,11 +42,23 @@ impl Printer<'_, '_, '_> {
         // Embedded, the tag is never printed by `print`, so the comment is consumed here.
         let ignored = std::mem::take(&mut self.ignore.next);
         // Without a Pug plugin the plugin keeps a Pug template's body.
+        let parser = script_parser(&named, self.source_text);
         let body = if ignored || self.unsupported(&named) || tag == "template" {
             self.preformatted(content)
         } else if tag == "script" {
             self.refuse_script_language(&named, content, false)?;
-            self.script_body(content, None)?
+            if parser.throws_on_non_ecmascript_whitespace()
+                && holds_non_ecmascript_whitespace(
+                    content.text(self.source_text),
+                    oxc_span::SourceType::tsx(),
+                )
+            {
+                self.preformatted(content)
+            } else if parser == ScriptParser::Json {
+                self.json_body(content)
+            } else {
+                self.script_body(content, None)?
+            }
         } else {
             self.style_body(content, &named)?
         };

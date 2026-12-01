@@ -126,7 +126,7 @@ pass	printer/long-control-blocks-dont-break.html
 unmeasured	printer/markdown.md
 pass	printer/nbsp-preservation.html
 pass	printer/nested-destructuring.html
-refused	printer/no-tag-snippings.html	a script language other than JavaScript
+pass	printer/no-tag-snippings.html
 pass	printer/pre-element-inside-other-element.html
 pass	printer/pre-element-with-code-element.html
 pass	printer/pre-element.html
