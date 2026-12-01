@@ -67,6 +67,8 @@ test(
 			// The ratchet builds into <root>/target, so it runs from a copy to keep the real binaries.
 			const root = path.join(directory, 'root');
 			fs.mkdirSync(path.join(root, 'tools/performance'), { recursive: true });
+			fs.mkdirSync(path.join(root, 'corpus/_registry'), { recursive: true });
+			fs.writeFileSync(path.join(root, 'corpus/_registry/sources.json'), '[]');
 			for (const file of ['performance.ts', 'ratchet.ts', 'baseline.json'])
 				fs.copyFileSync(path.join(source, file), path.join(root, 'tools/performance', file));
 			const ratchet = path.join(root, 'tools/performance/performance.ts');
@@ -139,6 +141,8 @@ test(
 			fs.writeFileSync(path.join(directory, 'valgrind'), VALGRIND, { mode: 0o755 });
 			const root = path.join(directory, 'root');
 			fs.mkdirSync(path.join(root, 'tools/performance'), { recursive: true });
+			fs.mkdirSync(path.join(root, 'corpus/_registry'), { recursive: true });
+			fs.writeFileSync(path.join(root, 'corpus/_registry/sources.json'), '[]');
 			for (const file of ['performance.ts', 'ratchet.ts'])
 				fs.copyFileSync(path.join(source, file), path.join(root, 'tools/performance', file));
 			const platform = `${process.arch}-${process.platform}`;
