@@ -1,0 +1,3293 @@
+# rsvelte pack 1
+=== 0 docs/src/lib/components/announcement.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-code.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-copy-code-button.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-file-tree.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-iframe.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-toolbar.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-tree.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-view-mobile.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer-view.svelte	colors.txt
+
+=== 0 docs/src/lib/components/block-viewer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/blocks-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/callout.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/activity-goal.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/appearance-settings.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/calendar.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/cards-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/chat.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/cookie-settings.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/create-account.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/exercise-minutes.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/field-checkbox.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/field-hear.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/forms.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/input-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/input-group-button-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/nested.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/notion-prompt-form.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/payments-actions-cell.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/payments-email-header.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/payments.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/report-issue.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/root-components.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/share.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/stats.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cards/team-members.svelte	colors.txt
+
+=== 0 docs/src/lib/components/chart-code-viewer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/chart-copy-button.svelte	colors.txt
+
+=== 0 docs/src/lib/components/chart-display.svelte	colors.txt
+
+=== 0 docs/src/lib/components/chart-toolbar.svelte	colors.txt
+
+=== 0 docs/src/lib/components/chart-tooltip-demo-item.svelte	colors.txt
+
+=== 0 docs/src/lib/components/charts-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/code-collapsible-wrapper.svelte	colors.txt
+
+=== 0 docs/src/lib/components/code-tabs.svelte	colors.txt
+
+=== 0 docs/src/lib/components/color-format-selector.svelte	colors.txt
+
+=== 0 docs/src/lib/components/color-indicator.svelte	colors.txt
+
+=== 0 docs/src/lib/components/color-palette.svelte	colors.txt
+
+=== 0 docs/src/lib/components/color.svelte	colors.txt
+
+=== 0 docs/src/lib/components/colors-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/colors/color-card.svelte	colors.txt
+
+=== 0 docs/src/lib/components/command-menu/command-menu-item.svelte	colors.txt
+
+=== 0 docs/src/lib/components/command-menu/command-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-code-viewer/component-code-viewer-code-title.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-code-viewer/component-code-viewer-code.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-code-viewer/component-code-viewer-copy-code-button.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-code-viewer/component-code-viewer-file-tree.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-code-viewer/component-code-viewer-tree.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-code-viewer/component-code-viewer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-preview-tabs.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-preview.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-source.svelte	colors.txt
+
+=== 0 docs/src/lib/components/components-list.svelte	colors.txt
+
+=== 0 docs/src/lib/components/copy-button.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cta-mobile.svelte	colors.txt
+
+=== 0 docs/src/lib/components/cta.svelte	colors.txt
+
+=== 0 docs/src/lib/components/customizer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/doc-tabs/doc-tabs-content.svelte	colors.txt
+
+=== 0 docs/src/lib/components/doc-tabs/doc-tabs-list.svelte	colors.txt
+
+=== 0 docs/src/lib/components/doc-tabs/doc-tabs-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/components/doc-tabs/doc-tabs.svelte	colors.txt
+
+=== 0 docs/src/lib/components/docs-copy-page.svelte	colors.txt
+
+=== 0 docs/src/lib/components/docs-figure.svelte	colors.txt
+
+=== 0 docs/src/lib/components/docs-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/components/docs-toc.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ethical.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/github-link.svelte	colors.txt
+
+=== 0 docs/src/lib/components/github.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icon-placeholder/hugeicons-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icon-placeholder/icon-placeholder.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icon-placeholder/lucide-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icon-placeholder/phosphor-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icon-placeholder/remixicon-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icon-placeholder/tabler-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/bash.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/css.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/json.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/svelte.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/ts.svelte	colors.txt
+
+=== 0 docs/src/lib/components/install-cards.svelte	colors.txt
+
+=== 0 docs/src/lib/components/install-tabs.svelte	colors.txt
+
+=== 0 docs/src/lib/components/layout-toggle.svelte	colors.txt
+
+=== 0 docs/src/lib/components/linked-card.svelte	colors.txt
+
+=== 0 docs/src/lib/components/logo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/main-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/a.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/blockquote.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/blueprint.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/figcaption.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/h1.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/h2.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/h3.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/h4.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/h5.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/h6.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/heading-anchor.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/hr.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/img.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/li.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/ol.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/p.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/pre.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/strong.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/table.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/td.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/th.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/tr.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mdsx/ul.svelte	colors.txt
+
+=== 0 docs/src/lib/components/metadata.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mobile-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/mode-switcher.svelte	colors.txt
+
+=== 0 docs/src/lib/components/og.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-header/page-actions.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-header/page-header-description.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-header/page-header-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-header/page-header.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-add-comp.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-block.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-create.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-execute.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-install.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-remove.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-run.svelte	colors.txt
+
+=== 0 docs/src/lib/components/pm-upgrade.svelte	colors.txt
+
+=== 0 docs/src/lib/components/site-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/site-header.svelte	colors.txt
+
+=== 0 docs/src/lib/components/spinner.svelte	colors.txt
+
+=== 0 docs/src/lib/components/step.svelte	colors.txt
+
+=== 0 docs/src/lib/components/steps.svelte	colors.txt
+
+=== 0 docs/src/lib/components/svelte-white.svelte	colors.txt
+
+=== 0 docs/src/lib/components/tab.svelte	colors.txt
+
+=== 0 docs/src/lib/components/tailwind-indicator.svelte	colors.txt
+
+=== 0 docs/src/lib/components/theme-customizer-code.svelte	colors.txt
+
+=== 0 docs/src/lib/components/theme-customizer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/theme-selector.svelte	colors.txt
+
+=== 0 docs/src/lib/features/design-system/components/design-system-provider.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-01.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-02.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-03.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-04.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-05.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-06.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-07.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-08.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-09.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-10.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-11.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-12.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-13.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-14.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-15.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-16.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-17.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-18.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-19.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-20.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-21.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-22.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-23.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-24.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-25.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-26.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-27.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-28.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-29.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-30.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-31.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/calendar-32.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-axes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-default.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-gradient.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-interactive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-legend.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-linear.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-stacked-expand.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-stacked.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-area-step.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-active.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-default.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-horizontal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-interactive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-label-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-mixed.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-negative.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-bar-stacked.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-default.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-dots-colors.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-dots-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-dots.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-interactive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-label-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-linear.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-line-step.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-donut-active.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-donut-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-donut.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-interactive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-label-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-label-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-legend.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-separator-none.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-simple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-pie-stacked.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-default.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-dots.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-grid-circle-fill.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-grid-circle-no-lines.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-grid-circle.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-grid-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-grid-fill.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-grid-none.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-label-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-legend.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-lines-only.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radar-radius.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radial-grid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radial-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radial-shape.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radial-simple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radial-stacked.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-radial-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-advanced.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-default.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-formatter.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-indicator-line.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-indicator-none.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-label-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-label-formatter.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/chart-tooltip-label-none.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/chart-area-interactive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-actions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-cell-viewer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-checkbox.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-drag-handle.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-header-limit.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-header-target.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-limit.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-reviewer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-status.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-target.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table-type.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/data-table.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/nav-documents.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/nav-secondary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/section-cards.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/dashboard-01/components/site-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-controlled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-group-action.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-group-collapsible.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-menu-action.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-menu-badge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-menu-collapsible.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-menu-sub.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/demo-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-01/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-01/components/login-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-02/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-02/components/login-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-03/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-03/components/login-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-04/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-04/components/login-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-05/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/login-05/components/login-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/appearance-settings.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/button-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/button-group-input-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/button-group-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/button-group-popover.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/empty-avatar-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/empty-input-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/field-choice-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/field-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/field-slider.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/input-group-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/input-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/input-group-textarea.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/item-avatar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/spinner-badge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/new-components-01/components/spinner-empty.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-01/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-01/components/otp-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-02/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-03/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-03/components/otp-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-04/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-04/components/otp-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-05/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/otp-05/components/otp-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-01/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-01/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-01/components/search-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-01/components/version-switcher.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-02/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-02/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-02/components/version-switcher.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-03/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-03/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-04/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-04/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-05/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-05/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-06/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-06/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-06/components/sidebar-opt-in-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-07/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-07/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-07/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-07/components/nav-projects.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-07/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-07/components/team-switcher.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-08/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-08/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-08/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-08/components/nav-projects.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-08/components/nav-secondary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-08/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-09/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-09/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-09/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/components/nav-actions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/components/nav-favorites.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/components/nav-secondary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/components/nav-workspaces.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-10/components/team-switcher.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-11/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-11/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-12/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-12/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-12/components/calendars.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-12/components/date-picker.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-12/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-13/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-13/components/settings-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-14/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-14/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/calendars.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/nav-favorites.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/nav-secondary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/nav-workspaces.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/sidebar-left.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/sidebar-right.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-15/components/team-switcher.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/components/nav-projects.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/components/nav-secondary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/components/search-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/sidebar-16/components/site-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-01/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-01/components/signup-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-02/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-02/components/signup-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-03/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-03/components/signup-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-04/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-04/components/signup-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-05/+page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/blocks/signup-05/components/signup-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/accordion-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/alert-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/alert-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/alert-dialog-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/aspect-ratio-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/avatar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/badge-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/badge-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/badge-outline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/badge-secondary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/breadcrumb-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/breadcrumb-dropdown.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/breadcrumb-ellipsis.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/breadcrumb-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/breadcrumb-responsive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/breadcrumb-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-default.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-ghost.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-dropdown-menu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-input-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-input-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-orientation-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-popover-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-select-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-separator-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-size-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-group-split-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-loading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-outline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-rounded.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-secondary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-size.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/button-with-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/calendar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/calendar-with-selects.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/card-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/card-edge-to-edge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/card-image.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/card-spacing.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/card-with-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/carousel-api.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/carousel-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/carousel-orientation.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/carousel-plugin.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/carousel-size.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/carousel-spacing.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/chart-bar-axis-tick-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/chart-bar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/chart-bar-legend-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/chart-bar-tooltip-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/chart-tooltip-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/checkbox-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/checkbox-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/checkbox-form-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/checkbox-form-single.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/checkbox-with-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/collapsible-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/combobox-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/combobox-dropdown-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/combobox-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/combobox-popover.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/combobox-responsive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/command-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/command-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/context-menu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/accordion/accordion-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/accordion/accordion-in-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/accordion/accordion-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/accordion/accordion-with-borders.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/accordion/accordion-with-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/accordion/accordion.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-small-with-media.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog-with-media.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert-dialog/alert-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert/alert-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert/alert-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert/alert-with-actions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert/alert-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/alert/alert.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-16x9.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-1x1.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-21x9.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio-9x16.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/aspect-ratio/aspect-ratio.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar-group-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar-group-with-count.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar-group-with-icon-count.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar-in-empty.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar-sizes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar-with-badge-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar-with-badge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/avatar/avatar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge-as-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge-custom-colors.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge-long-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge-variants.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge-with-icon-left.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge-with-icon-right.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge-with-spinner.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/badge/badge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-with-dropdown.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb-with-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/breadcrumb/breadcrumb.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-navigation.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-pagination-split.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-pagination.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-text-alignment.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-vertical-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-dropdown.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-input-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-like.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-select-and-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group-with-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button-group/button-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button/button-examples.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button/button-icon-left.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button/button-icon-only.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button/button-icon-right.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button/button-invalid-states.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button/button-variants-and-sizes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/button/button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-booked-dates.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-custom-days.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-in-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-in-popover.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-range-multiple-months.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-range.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-single.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-week-numbers.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-with-presets.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar-with-time.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/calendar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/date-picker-simple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/date-picker-with-dropdowns.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/calendar/date-picker-with-range.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-default.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-footer-with-border-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-footer-with-border.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-header-with-border-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-header-with-border.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-login.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-meeting-notes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-with-image-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card-with-image.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/card/card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/carousel/carousel-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/carousel/carousel-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/carousel/carousel-with-gap.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/carousel/carousel.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chart/chart-area-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chart/chart-bar-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chart/chart-line-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chart/chart-radar-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chart/chart-radial-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chart/chart.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chatgpt/chatgpt.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chatgpt/create-project-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chatgpt/group-chat-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chatgpt/model-selector.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/chatgpt/prompt-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox-in-table.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox-with-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox-with-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/checkbox/checkbox.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/collapsible/collapsible-file-tree.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/collapsible/collapsible-settings.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/collapsible/collapsible.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-disabled-items.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-in-popup.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-large-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-multiple-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-with-custom-items.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-with-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-with-groups-and-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox-with-groups.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/combobox/combobox.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/command/command-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/command/command-inline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/command/command-many-items.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/command/command-with-groups.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/command/command-with-shortcuts.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/command/command.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-checkboxes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-groups.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-inset.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-radio.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-shortcuts.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-sides.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu-with-submenu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/context-menu/context-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/demo/demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dialog/dialog-chat-settings.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dialog/dialog-no-close-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dialog/dialog-scrollable-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dialog/dialog-with-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dialog/dialog-with-sticky-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dialog/dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/drawer/drawer-scrollable-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/drawer/drawer-with-sides.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/drawer/drawer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-complex.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-avatar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-checkboxes-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-checkboxes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-radio-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-radio.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-shortcuts.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu-with-submenu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/dropdown-menu/dropdown-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/elevenlabs/bar-visualizer-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/elevenlabs/bar-visualizer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/elevenlabs/elevenlabs.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/elevenlabs/live-waveform.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/elevenlabs/waveform-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/empty/empty-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/empty/empty-in-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/empty/empty-with-border.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/empty/empty-with-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/empty/empty-with-muted-background-alt.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/empty/empty-with-muted-background.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/empty/empty.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-checkbox-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-horizontal-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-input-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-input-otp-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-native-select-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-radio-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-select-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-slider-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-switch-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field-textarea-fields.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/field/field.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/assign-issue.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/codespaces-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/contributions-activity.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/contributors.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/github.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/navbar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/profile.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/github/repository-toolbar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/badge-examples.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/button-group-examples.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/empty-avatar-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/field-examples.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/form-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/home.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/input-group-examples.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/item-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/observability-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/sheet-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/home/small-form-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/hover-card/hover-card-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/hover-card/hover-card-sides.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/hover-card/hover-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group-in-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group-textarea-examples.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group-with-addons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group-with-buttons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group-with-kbd.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group-with-tooltip.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-group/input-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-alphanumeric.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-four-digits.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-pattern.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-simple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp-with-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input-otp/input-otp.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-types.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-with-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-with-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-with-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-with-native-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input-with-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/input/input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-as-child.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-header-and-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-muted-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-muted-image.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-muted-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-outline-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-outline-image-extra-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-outline-image-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-outline-image.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-outline-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-variants.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item-with-image.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/item/item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-arrow-keys.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-group-example.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-in-input-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-in-tooltip.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-modifier-keys.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-with-icons-and-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd-with-samp.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/kbd/kbd.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/label/label-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/label/label-with-checkbox.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/label/label-with-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/label/label-with-textarea.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/label/label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-destructive.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-format.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-insert.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-with-checkboxes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-with-inset.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-with-radio.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-with-shortcuts.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar-with-submenu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/menubar/menubar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/native-select/native-select-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/native-select/native-select-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/native-select/native-select-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/native-select/native-select-sizes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/native-select/native-select-with-field.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/native-select/native-select-with-groups.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/native-select/native-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu-with-viewport.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu-without-viewport.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/navigation-menu/navigation-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/pagination/pagination-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/pagination/pagination-simple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/pagination/pagination-with-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/pagination/pagination.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/popover/popover-alignments.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/popover/popover-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/popover/popover-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/popover/popover-with-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/popover/popover.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/account-access.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/card-overview.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/claimable-balance.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/contribution-history.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/cover-art.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/dividend-income.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/empty-connect-bank.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/empty-distribute-track.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/empty-explore-catalog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/faq.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/front-door.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/index-investing.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/kitchen-island.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/loading-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/new-milestone.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/notification-settings.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/payments.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/payout-threshold.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/power-usage.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/preferences.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/qr-connect.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/receiving-method.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/recent-transactions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/release-catalog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/roller-shades.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/savings-progress.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/savings-targets.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/sidebar-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/social-links.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/stock-performance.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/syncing-state.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/transfer-funds.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/cards/upcoming-payments.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview-02/preview-02.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/activate-agent-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/analytics-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/anomaly-alert.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/assign-issue.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/bar-chart-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/bar-visualizer-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/book-appointment.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/codespaces-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/contributions-activity.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/contributors.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/environment-variables.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/feedback-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/file-upload.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/github-profile.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/icon-preview-grid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/invite-team.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/invoice.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/live-waveform.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/no-team-members.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/not-found.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/observability-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/pie-chart-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/report-bug.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/shipping-address.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/shortcuts.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/skeleton-loading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/sleep-report.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/style-overview.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/typography-specimen.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/ui-elements.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/usage-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/visitors.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/cards/weekly-fitness-summary.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/preview/preview.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/progress/progress-bar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/progress/progress-controlled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/progress/progress-file-upload-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/progress/progress-with-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/progress/progress.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/radio-group/radio-group-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/radio-group/radio-group-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/radio-group/radio-group-grid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/radio-group/radio-group-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/radio-group/radio-group-with-descriptions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/radio-group/radio-group-with-field-set.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/radio-group/radio-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/resizable/resizable-controlled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/resizable/resizable-horizontal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/resizable/resizable-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/resizable/resizable-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/resizable/resizable-with-handle.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/resizable/resizable.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/scroll-area/scroll-area-horizontal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/scroll-area/scroll-area-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/scroll-area/scroll-area.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-in-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-inline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-item-aligned.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-large-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-plan.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-sizes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-with-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-with-field.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-with-groups.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/select/select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/separator/separator-horizontal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/separator/separator-in-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/separator/separator-vertical-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/separator/separator-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/separator/separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sheet/sheet-no-close-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sheet/sheet-with-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sheet/sheet-with-sides.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sheet/sheet.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sidebar-floating/sidebar-floating.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sidebar-icon/sidebar-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sidebar-inset/sidebar-inset.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sidebar/sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/skeleton/skeleton-avatar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/skeleton/skeleton-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/skeleton/skeleton-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/skeleton/skeleton-table.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/skeleton/skeleton-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/skeleton/skeleton.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/slider/slider-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/slider/slider-controlled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/slider/slider-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/slider/slider-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/slider/slider-range.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/slider/slider-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/slider/slider.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sonner/sonner-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sonner/sonner-with-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/sonner/sonner.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/spinner/spinner-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/spinner/spinner-in-badges.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/spinner/spinner-in-buttons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/spinner/spinner-in-empty.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/spinner/spinner-in-input-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/spinner/spinner.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/switch/switch-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/switch/switch-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/switch/switch-sizes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/switch/switch-with-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/switch/switch.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table-simple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table-with-actions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table-with-badges.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table-with-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table-with-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table-with-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/table/table.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-icon-only.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-line-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-line-with-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-line.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-variants-comparison.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-with-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-with-dropdown.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs-with-input-and-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tabs/tabs.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/textarea/textarea-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/textarea/textarea-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/textarea/textarea-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/textarea/textarea-with-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/textarea/textarea-with-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/textarea/textarea.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-date-range.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-filter.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-font-weight-selector.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-outline-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-outline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-sizes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-sort.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-spacing.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-outline-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-outline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical-with-spacing.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-with-icons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group-with-input-and-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle-group/toggle-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-outline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-sizes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-with-button-icon-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-with-button-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-with-button-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle-with-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/toggle/toggle.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-basic.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-formatted.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-long-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-on-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-sides.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-with-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip-with-keyboard.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/tooltip/tooltip.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/activate-agent-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/analytics-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/anomaly-alert.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/billing-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/circular-gauge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/deployment-filter.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/feedback-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/observability-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/usage-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/create/vercel/vercel.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dark-mode-dropdown-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dark-mode-light-switch.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/data-table-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/data-table/data-table-actions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/data-table/data-table-checkbox.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/data-table/data-table-email-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/date-picker-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/date-picker-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/date-picker-with-presets.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/date-picker-with-range.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dialog-close-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dialog-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/drawer-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/drawer-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/drawer-direction.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dropdown-menu-checkboxes.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dropdown-menu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dropdown-menu-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/dropdown-menu-radio-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/empty-avatar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/empty-avatar-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/empty-background-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/empty-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/empty-outline-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-checkbox-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-field-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-field-set-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-input-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-radio-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-responsive-layout-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-select-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-switch-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/field-textarea-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/form-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/hover-card-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-file.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-button-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-button-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-custom-input-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-dropdown-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-icon-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-label-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-spinner-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-text-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-textarea-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-group-tooltip-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-otp-controlled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-otp-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-otp-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-otp-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-otp-pattern.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-otp-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-with-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-with-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/input-with-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-dropdown-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-header-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-icon-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-image-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-link-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/item-variants-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/kbd-button-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/kbd-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/kbd-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/kbd-input-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/kbd-tooltip-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/label-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/menubar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/native-select-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/native-select-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/native-select-groups.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/native-select-invalid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/navigation-menu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/pagination-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/popover-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/progress-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/radio-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/radio-group-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/range-calendar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/resizable-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/resizable-handle.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/resizable-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/scroll-area-both.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/scroll-area-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/scroll-area-horizontal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/select-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/select-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/select-scrollable.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/separator-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/sheet-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/sheet-side.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/skeleton-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/skeleton-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/slider-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/slider-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/slider-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/sonner-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/sonner-types.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-badge-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-button-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-color-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-custom-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-empty-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-input-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-item-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/spinner-size-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/switch-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/switch-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/table-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/tabs-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/textarea-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/textarea-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/textarea-form.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/textarea-with-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/textarea-with-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/textarea-with-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-group-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-group-lg.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-group-outline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-group-single.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-group-sm.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-group-spacing.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-lg.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-outline.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-sm.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/toggle-with-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/tooltip-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-blockquote.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-h1.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-h2.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-h3.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-h4.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-inline-code.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-large.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-lead.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-muted.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-p.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-small.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/examples/typography-table.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/icons/logos/hugeicons.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/icons/logos/lucide.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/icons/logos/phosphor.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/icons/logos/remixicon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/icons/logos/tabler.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/luma.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/lyra.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/maia.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/mira.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/nova.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/rhea.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/sera.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/styles/icons/vega.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/accordion/accordion-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/accordion/accordion-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/accordion/accordion-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/accordion/accordion.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-action.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-cancel.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-overlay.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert-dialog/alert-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert/alert-action.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert/alert-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert/alert-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/alert/alert.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/aspect-ratio/aspect-ratio.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/avatar/avatar-badge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/avatar/avatar-fallback.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/avatar/avatar-group-count.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/avatar/avatar-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/avatar/avatar-image.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/avatar/avatar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/badge/badge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/breadcrumb/breadcrumb-ellipsis.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/breadcrumb/breadcrumb-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/breadcrumb/breadcrumb-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/breadcrumb/breadcrumb-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/breadcrumb/breadcrumb-page.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/breadcrumb/breadcrumb-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/breadcrumb/breadcrumb.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/button-group/button-group-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/button-group/button-group-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/button-group/button-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/button/button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-caption.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-cell.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-day.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-grid-body.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-grid-head.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-grid-row.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-grid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-head-cell.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-month-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-month.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-months.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-next-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-prev-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar-year-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/calendar/calendar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/card/card-action.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/card/card-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/card/card-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/card/card-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/card/card-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/card/card-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/card/card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/carousel/carousel-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/carousel/carousel-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/carousel/carousel-next.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/carousel/carousel-previous.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/carousel/carousel.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/chart/chart-container.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/chart/chart-style.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/chart/chart-tooltip.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/checkbox/checkbox.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/collapsible/collapsible-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/collapsible/collapsible-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/collapsible/collapsible.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-empty.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-link-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-loading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command-shortcut.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/command/command.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-checkbox-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-group-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-radio-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-radio-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-shortcut.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-sub-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-sub-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-sub.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/context-menu/context-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-close.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-overlay.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dialog/dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-close.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-overlay.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/drawer/drawer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-group-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-shortcut.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-sub.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/dropdown-menu/dropdown-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/empty/empty-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/empty/empty-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/empty/empty-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/empty/empty-media.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/empty/empty-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/empty/empty.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-error.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-legend.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-set.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/field/field.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-element-field.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-field-errors.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-field.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-fieldset.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/form/form-legend.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/hover-card/hover-card-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/hover-card/hover-card-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/hover-card/hover-card-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/hover-card/hover-card.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-group/input-group-addon.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-group/input-group-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-group/input-group-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-group/input-group-text.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-group/input-group-textarea.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-group/input-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-otp/input-otp-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-otp/input-otp-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-otp/input-otp-slot.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input-otp/input-otp.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/input/input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-actions.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-media.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/item/item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/kbd/kbd-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/kbd/kbd.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/label/label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-checkbox-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-group-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-radio-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-radio-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-shortcut.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-sub-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-sub-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-sub.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/menubar/menubar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/native-select/native-select-opt-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/native-select/native-select-option.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/native-select/native-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu-indicator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu-viewport.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/navigation-menu/navigation-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-ellipsis.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-link.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-next-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-next.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-prev-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination-previous.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/pagination/pagination.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover-close.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/popover/popover.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/progress/progress.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/radio-group/radio-group-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/radio-group/radio-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-caption.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-cell.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-day.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-body.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-head.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-grid-row.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-grid.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-head-cell.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-month-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-month.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-next-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-prev-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar-year-select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/range-calendar/range-calendar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/resizable/resizable-handle.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/resizable/resizable-pane-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/scroll-area/scroll-area-scrollbar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/scroll-area/scroll-area.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-group-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-scroll-down-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-scroll-up-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/select/select.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/separator/separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-close.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-description.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-overlay.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-title.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sheet/sheet.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-group-action.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-group-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-group-label.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-input.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-inset.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-action.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-badge.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-skeleton.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub-button.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu-sub.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-menu.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-provider.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-rail.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-separator.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sidebar/sidebar.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/skeleton/skeleton.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/slider/slider.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/sonner/sonner.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/spinner/spinner.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/switch/switch.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table-body.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table-caption.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table-cell.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table-head.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table-header.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table-row.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/table/table.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tabs/tabs-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tabs/tabs-list.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tabs/tabs-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tabs/tabs.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/textarea/textarea.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/toggle-group/toggle-group-item.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/toggle-group/toggle-group.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/toggle/toggle.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tooltip/tooltip-content.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tooltip/tooltip-portal.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tooltip/tooltip-provider.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tooltip/tooltip-trigger.svelte	colors.txt
+
+=== 0 docs/src/lib/registry/ui/tooltip/tooltip.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/+layout@(app).svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/action-menu.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/base-color-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/chart-color-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/copy-preset.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/customizer-controls.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/customizer.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/example-wrapper.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/example.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/font-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/icon-library-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/initialize-dialog.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/item-explorer.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/lock-button.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/main-menu.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/menu-accent-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/menu-color-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/menu-icon-default.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/menu-icon-inverted.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/open-preset.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-checkbox-item.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-content.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-group.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-item.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-label.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-radio-group.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-radio-item.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-separator.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-shortcut.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker-trigger.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/picker/picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/preset-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/preview-switcher.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/preview.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/radius-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/random-button.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/reset-button.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/share.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/style-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/theme-picker.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/components/welcome-dialog.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/create/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(create)/create/[item]/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/account-access.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/analytics-card.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/cards-demo.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/claimable-balance.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/contribution-history.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/dividend-income.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/empty-distribute-track.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/new-milestone.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/notification-settings.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/payments.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/payout-threshold.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/power-usage.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/qr-connect.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/savings-targets.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/sidebar-nav.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/sidebar-section.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/account-access.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/analytics-card.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/claimable-balance.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/contribution-history.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/dividend-income.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/empty-distribute-track.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/new-milestone.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/notification-settings.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/payments.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/payout-threshold.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/power-usage.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/qr-connect.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/savings-targets.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/transfer-funds.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/skeleton/ui-elements.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/transfer-funds.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/(root)/cards/ui-elements.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/blocks/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/blocks/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/blocks/[category]/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/charts/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/charts/[t]/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/colors/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/colors/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/docs/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/docs/[...slug]/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/docs/changelog/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/authentication/(components)/user-auth-form.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/authentication/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/app-sidebar.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/chart-area-interactive.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-documents.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-main.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-secondary.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/nav-user.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/section-cards.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/dashboard/components/site-header.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/code-viewer.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/max-length-selector.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/model-item.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/model-selector.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-actions.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-save.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-selector.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/preset-share.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/temperature-selector.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/(components)/top-p-selector.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/playground/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-cell.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-column-header.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-faceted-filter.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-priority-cell.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-row-actions.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-status-cell.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-title-cell.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-toolbar.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table-view-options.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/data-table.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/examples/tasks/components/user-nav.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/themes/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/(layout)/themes/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(app)/preview/[item]/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(view)/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(view)/view/[view=view]/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/+error.svelte	colors.txt
+
+=== 0 docs/src/routes/+layout.svelte	colors.txt
+
+=== 0 repro/src/lib/components/ui/light-switch/light-switch.svelte	colors.txt
+
+=== 0 repro/src/routes/+layout.svelte	colors.txt
+
+=== 0 repro/src/routes/+page.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/blocks/checkout-steps/checkout-steps.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/blocks/complex-component/+page.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/blocks/complex-component/components/pokemon-card.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/blocks/complex-component/components/pokemon-image.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/blocks/example-form/example-form.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/blocks/example-with-css/example-card.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/blocks/hello-world/hello-world.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/button/button.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/card/card-action.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/card/card-content.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/card/card-description.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/card/card-footer.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/card/card-header.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/card/card-title.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/card/card.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/input/input.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/label/label.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper-item.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/lib/registry/ui/textarea/input.svelte	colors.txt
+
+=== 0 sv-addons/registry/template/src/routes/+page.svelte	colors.txt
+

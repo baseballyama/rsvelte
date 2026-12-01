@@ -93,7 +93,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
         };
         let (router_end, server_end) = tokio::io::duplex(1 << 20);
         let (server_input, server_output) = tokio::io::split(server_end);
-        let (service, socket) = tower_lsp_server::LspService::new(|_| svelte::Svelte::default());
+        let (service, socket) = svelte::service();
         tokio::spawn(
             tower_lsp_server::Server::new(server_input, server_output, socket).serve(service),
         );

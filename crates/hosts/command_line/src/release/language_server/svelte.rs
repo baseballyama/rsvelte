@@ -26,12 +26,18 @@ use tower_lsp_server::gen_lsp_types::{
 };
 use tower_lsp_server::jsonrpc::Result;
 
+mod colors;
+
+pub(super) use colors::service;
+
 /// The requests this server answers, on components alone.
 pub(super) const METHODS: &[&str] = &[
     "textDocument/foldingRange",
     "textDocument/documentSymbol",
     "textDocument/hover",
     "textDocument/completion",
+    "textDocument/documentColor",
+    "textDocument/colorPresentation",
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].
@@ -40,13 +46,14 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "documentSymbolProvider",
     "hoverProvider",
     "completionProvider",
+    "colorProvider",
 ];
 
 /// The characters the official server's HTML part completes after.
 const TRIGGER_CHARACTERS: &[&str] = &[".", ":", "<", "\"", "=", "/"];
 
 #[derive(Default)]
-pub(super) struct Svelte {
+pub(in crate::release) struct Svelte {
     /// The editor's text of each open document.
     open: Mutex<HashMap<Uri, Arc<str>>>,
     /// The editor shows symbols in the symbols they are in, rather than in a list.
@@ -102,6 +109,7 @@ impl LanguageServer for Svelte {
                 folding_range_provider: Some(true.into()),
                 document_symbol_provider: Some(true.into()),
                 hover_provider: Some(true.into()),
+                color_provider: Some(true.into()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
                         TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),

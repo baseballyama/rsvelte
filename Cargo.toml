@@ -85,6 +85,7 @@ oxc_transformer = { git = "https://github.com/baseballyama/oxc", rev = "d643b116
 oxfmt = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9", default-features = false }
 oxc_language_server = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
 tower-lsp-server = "0.24.0-rc.1"
+tower = { version = "0.5.3", default-features = false, features = ["util"] }
 tokio = { version = "1.52.3", default-features = false, features = ["rt-multi-thread"] }
 bpaf = "0.9.26"
 self_cell = "1.2.0"

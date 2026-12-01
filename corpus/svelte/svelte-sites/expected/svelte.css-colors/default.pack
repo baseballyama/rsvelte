@@ -1,0 +1,36 @@
+# rsvelte pack 1
+=== 378 sites/hn.svelte.dev/src/lib/Nav.svelte	colors.txt
+32:27-32:34 1 0.4 0 1	rgb(255, 102, 0)	#ff6600	hsl(24, 100%, 50%)	hwb(24 0% 0%)	lab(62.31% 55.01 71.34)	lch(62.31% 90.08 52.36)	oklab(69.577% 0.14819 0.14053)	oklch(69.577% 0.20423 43.479)
+81:20-81:27 1 0.4 0 1	rgb(255, 102, 0)	#ff6600	hsl(24, 100%, 50%)	hwb(24 0% 0%)	lab(62.31% 55.01 71.34)	lch(62.31% 90.08 52.36)	oklab(69.577% 0.14819 0.14053)	oklch(69.577% 0.20423 43.479)
+
+=== 577 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	colors.txt
+42:20-42:27 1 0.4 0 1	rgb(255, 102, 0)	#ff6600	hsl(24, 100%, 50%)	hwb(24 0% 0%)	lab(62.31% 55.01 71.34)	lch(62.31% 90.08 52.36)	oklab(69.577% 0.14819 0.14053)	oklch(69.577% 0.20423 43.479)
+50:20-50:44 1 1 1 0.3	rgba(255, 255, 255, 0.3)	#ffffff4d	hsla(0, 0%, 100%, 0.3)	hwb(0 100% 0% / 0.3)	lab(100% 0.01 -0.01 / 0.3)	lch(100% 0.01 296.81 / 0.3)	oklab(100% 0 -0.00011 / 0.3)	oklch(100% 0.00011 271.152 / 0.3)
+57:20-57:38 0 0 0 0.3	rgba(0, 0, 0, 0.3)	#0000004d	hsla(0, 0%, 0%, 0.3)	hwb(0 0% 100% / 0.3)	lab(0% 0 0 / 0.3)	lch(0% 0 0 / 0.3)	oklab(0% 0 0 / 0.3)	oklch(0% 0 0 / 0.3)
+
+=== 0 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	colors.txt
+
+=== 0 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	colors.txt
+
+=== 0 sites/hn.svelte.dev/src/routes/+error.svelte	colors.txt
+
+=== 0 sites/hn.svelte.dev/src/routes/+layout.svelte	colors.txt
+
+=== 0 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte	colors.txt
+
+=== 0 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	colors.txt
+
+=== 0 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	colors.txt
+
+=== 0 sites/hn.svelte.dev/src/routes/about/+page.svelte	colors.txt
+
+=== 388 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	colors.txt
+56:27-56:45 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+62:27-62:51 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+
+=== 388 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	colors.txt
+41:24-41:42 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+45:24-45:48 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+
+=== 0 sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte	colors.txt
+

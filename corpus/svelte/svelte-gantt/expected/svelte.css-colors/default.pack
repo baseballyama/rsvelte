@@ -1,0 +1,67 @@
+# rsvelte pack 1
+=== 0 examples/example-svelte/src/App.svelte	colors.txt
+
+=== 0 examples/example-svelte/src/routes/Dependencies.svelte	colors.txt
+
+=== 598 examples/example-svelte/src/routes/Events.svelte	colors.txt
+189:26-189:35 0 0 0 0.03137254901960784	rgba(0, 0, 0, 0.03137254901960784)	#00000008	hsla(0, 0%, 0%, 0.03137254901960784)	hwb(0 0% 100% / 0.03137254901960784)	lab(0% 0 0 / 0.03137254901960784)	lch(0% 0 0 / 0.03137254901960784)	oklab(0% 0 0 / 0.03137254901960784)	oklch(0% 0 0 / 0.03137254901960784)
+193:26-193:35 0 0 0 0.03137254901960784	rgba(0, 0, 0, 0.03137254901960784)	#00000008	hsla(0, 0%, 0%, 0.03137254901960784)	hwb(0 0% 100% / 0.03137254901960784)	lab(0% 0 0 / 0.03137254901960784)	lch(0% 0 0 / 0.03137254901960784)	oklab(0% 0 0 / 0.03137254901960784)	oklch(0% 0 0 / 0.03137254901960784)
+
+=== 419 examples/example-svelte/src/routes/External.svelte	colors.txt
+162:26-162:33 0.9333333333333333 0.43137254901960786 0.45098039215686275 1	rgb(238, 110, 115)	#ee6e73	hsl(358, 79%, 68%)	hwb(358 43% 7%)	lab(62.14% 49.77 21.41)	lch(62.14% 54.18 23.27)	oklab(69.279% 0.149 0.05341)	oklch(69.279% 0.15829 19.722)
+163:15-163:20 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 examples/example-svelte/src/routes/LargeDataset.svelte	colors.txt
+
+=== 0 examples/example-svelte/src/routes/Tree.svelte	colors.txt
+
+=== 1331 examples/example-sveltekit/src/routes/+layout.svelte	colors.txt
+30:20-30:27 0.8 0.34901960784313724 0.3686274509803922 1	rgb(204, 89, 94)	#cc595e	hsl(357, 53%, 57%)	hwb(357 35% 20%)	lab(52.72% 46.09 20.01)	lch(52.72% 50.25 23.47)	oklab(61.017999999999994% 0.13776 0.04966)	oklch(61.018% 0.14643 19.822)
+31:15-31:22 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+38:26-38:33 0.6941176470588235 0.30196078431372547 0.3176470588235294 1	rgb(177, 77, 81)	#b14d51	hsl(358, 39%, 50%)	hwb(358 30% 31%)	lab(45.97% 41.12 17.98)	lch(45.97% 44.88 23.61)	oklab(55.010000000000005% 0.12291 0.04463)	oklch(55.01% 0.13076 19.956)
+42:26-42:33 0.615686274509804 0.27058823529411763 0.2823529411764706 1	rgb(157, 69, 72)	#9d4548	hsl(358, 39%, 44%)	hwb(358 27% 38%)	lab(41.04% 36.95 16.3)	lch(41.04% 40.38 23.8)	oklab(50.599000000000004% 0.11046 0.04052)	oklch(50.599% 0.11766 20.145)
+48:20-48:27 0.9333333333333333 0.43137254901960786 0.45098039215686275 1	rgb(238, 110, 115)	#ee6e73	hsl(358, 79%, 68%)	hwb(358 43% 7%)	lab(62.14% 49.77 21.41)	lch(62.14% 54.18 23.27)	oklab(69.279% 0.149 0.05341)	oklch(69.279% 0.15829 19.722)
+75:15-75:22 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 415 packages/demo/src/routes/+layout.svelte	colors.txt
+55:20-55:27 0.9333333333333333 0.43137254901960786 0.45098039215686275 1	rgb(238, 110, 115)	#ee6e73	hsl(358, 79%, 68%)	hwb(358 43% 7%)	lab(62.14% 49.77 21.41)	lch(62.14% 54.18 23.27)	oklab(69.279% 0.149 0.05341)	oklch(69.279% 0.15829 19.722)
+82:15-82:22 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 packages/demo/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/CloseIcon.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/GithubIcon.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/MenuIcon.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/MoonIcon.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/lib/icons/SunIcon.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/FeatureCard.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/data/rows/RowsExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/data/rows/TreeExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/data/tasks/TaskComponentExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/data/tasks/TasksExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/data/time-ranges/TimeRangesExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/layout.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/modules/create-tasks/CreateTasksExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/modules/external/ExternalExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/modules/table/TableExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/options/layout/LayoutExample.svelte	colors.txt
+
+=== 0 packages/docs-mdsvex/src/routes/docs/options/zoom/ZoomExample.svelte	colors.txt
+

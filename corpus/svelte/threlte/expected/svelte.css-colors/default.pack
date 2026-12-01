@@ -1,0 +1,1571 @@
+# rsvelte pack 1
+=== 0 apps/docs/scripts/example-template/App.svelte	colors.txt
+
+=== 0 apps/docs/scripts/example-template/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Button/Button.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Code/CopyCodeButton.svelte	colors.txt
+
+=== 399 apps/docs/src/components/ContactForm/ContactForm.svelte	colors.txt
+106:22-106:26 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+107:25-107:32 1 0.3568627450980392 0.1568627450980392 1	rgb(255, 91, 40)	#ff5b28	hsl(14, 100%, 58%)	hwb(14 16% 0%)	lab(60.69% 60.19 59.69)	lch(60.69% 84.77 44.76)	oklab(68.398% 0.16724 0.12459)	oklch(68.398% 0.20855 36.685)
+
+=== 0 apps/docs/src/components/ContactForm/Form.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/EmailField.svelte	colors.txt
+
+=== 626 apps/docs/src/components/ContactForm/fields/Field.svelte	colors.txt
+30:22-30:27 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+40:23-40:30 0.996078431372549 0.23921568627450981 0 1	rgb(254, 61, 0)	#fe3d00	hsl(14, 100%, 50%)	hwb(14 0% 0%)	lab(56.49% 69.99 68.38)	lch(56.49% 97.85 44.33)	oklab(65.178% 0.19375 0.13103)	oklch(65.178% 0.2339 34.07)
+44:11-44:15 0.13333333333333333 0.13333333333333333 0.13333333333333333 1	rgb(34, 34, 34)	#222222	hsl(0, 0%, 13%)	hwb(0 13% 87%)	lab(13.23% 0 0)	lch(13.23% 0 296.81)	oklab(25.197000000000003% 0 -0.00003)	oklch(25.197% 0.00003 271.152)
+
+=== 0 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/NumberField.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextField.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/Toast.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Example/CodeExplorer.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Example/CodeWrapper.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Example/Directory.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Example/File.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Example/OpenInStackblitz.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Example/SvelteWrapper.svelte	colors.txt
+
+=== 254 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	colors.txt
+17:22-17:29 0.054901960784313725 0.08627450980392157 0.1450980392156863 1	rgb(14, 22, 37)	#0e1625	hsl(219, 45%, 10%)	hwb(219 5% 85%)	lab(7.23% 1.67 -11.48)	lch(7.23% 11.6 278.3)	oklab(20.058999999999997% -0.00434 -0.03237)	oklch(20.059% 0.03266 262.366)
+
+=== 0 apps/docs/src/components/Hero/AnimatableCube.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/AnimatableStarField.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/App.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/FadeOut.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/HeroWrapper.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/Intro/Intro.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/KeyboardControls.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/PostProcessing.svelte	colors.txt
+
+=== 123 apps/docs/src/components/Hero/Reveal.svelte	colors.txt
+31:39-31:43 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/components/Hero/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/ScrollSheet.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/StarField/StarField.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/TextEffect.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/Trigger.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Icons/inline/Discord.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Icons/inline/Github.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Intro/IntroExample.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	colors.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/BurgerIcon.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/Details.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/MobileDocsNav.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/MobileMainNav.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/MobileNav.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	colors.txt
+
+=== 0 apps/docs/src/components/Search/Search.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animation/transitions/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animation/transitions/Character.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/animation/transitions/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/blog/gltf/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/blog/gltf/Mesh.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/blog/gltf/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/align/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/align/Scene.svelte	colors.txt
+
+=== 123 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	colors.txt
+13:22-13:27 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/backdrop/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/backdrop/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bounds/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bounds/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/Scene.svelte	colors.txt
+
+=== 219 apps/docs/src/examples/extras/contact-shadows/App.svelte	colors.txt
+14:22-14:44 1 1 1 0.9	rgba(255, 255, 255, 0.9)	#ffffffe6	hsla(0, 0%, 100%, 0.9)	hwb(0 100% 0% / 0.9)	lab(100% 0.01 -0.01 / 0.9)	lch(100% 0.01 296.81 / 0.9)	oklab(100% 0 -0.00011 / 0.9)	oklch(100% 0.00011 271.152 / 0.9)
+
+=== 0 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/csm/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/csm/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/cube-camera/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/cube-camera/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/decal/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/decal/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/detailed/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/detailed/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/edges/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/environment/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/environment/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/float/Blob.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/float/Scene.svelte	colors.txt
+
+=== 256 apps/docs/src/examples/extras/gizmo/App.svelte	colors.txt
+132:22-132:37 0.054901960784313725 0.08627450980392157 0.1450980392156863 1	rgb(14, 22, 37)	#0e1625	hsl(219, 45%, 10%)	hwb(219 5% 85%)	lab(7.23% 1.67 -11.48)	lch(7.23% 11.6 278.3)	oklab(20.058999999999997% -0.00434 -0.03237)	oklch(20.059% 0.03266 262.366)
+
+=== 0 apps/docs/src/examples/extras/gizmo/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/gltf/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/grid/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/grid/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/html/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/html/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/html/phone/Geometries.svelte	colors.txt
+
+=== 169 apps/docs/src/examples/extras/html/phone/Scene.svelte	colors.txt
+84:22-84:40 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/hud/simple/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/interactivity/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/mask/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/mask/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-bounds/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-geometry/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	colors.txt
+
+=== 254 apps/docs/src/examples/extras/orbit-controls/App.svelte	colors.txt
+47:22-47:37 0.054901960784313725 0.08627450980392157 0.1450980392156863 1	rgb(14, 22, 37)	#0e1625	hsl(219, 45%, 10%)	hwb(219 5% 85%)	lab(7.23% 1.67 -11.48)	lch(7.23% 11.6 278.3)	oklab(20.058999999999997% -0.00434 -0.03237)	oklch(20.059% 0.03266 262.366)
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/outlines/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/perf-monitor/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/points-material/Scene.svelte	colors.txt
+
+=== 293 apps/docs/src/examples/extras/portals/basic/App.svelte	colors.txt
+14:22-14:43 0.1843137254901961 0.49019607843137253 0.7764705882352941 0.2	rgba(47, 125, 198, 0.2)	#2f7dc633	hsla(209, 62%, 48%, 0.2)	hwb(209 18% 22% / 0.2)	lab(51.09% 1.61 -44.73 / 0.2)	lch(51.09% 44.76 272.06 / 0.2)	oklab(57.789% -0.04579 -0.12749 / 0.2)	oklch(57.789% 0.13547 250.242 / 0.2)
+
+=== 0 apps/docs/src/examples/extras/portals/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/portals/helper/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Button.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Disc.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/resize/plugin/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-alpha/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/sky/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/sky/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Sphere.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/stars/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/stars/Scene.svelte	colors.txt
+
+=== 123 apps/docs/src/examples/extras/suspense/App.svelte	colors.txt
+14:22-14:27 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/examples/extras/suspense/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Spaceship.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Star.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/svg/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/svg/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	colors.txt
+
+=== 266 apps/docs/src/examples/extras/text/App.svelte	colors.txt
+235:22-235:41 0.996078431372549 0.23921568627450981 0 0.2	rgba(254, 61, 0, 0.2)	#fe3d0033	hsla(14, 100%, 50%, 0.2)	hwb(14 0% 0% / 0.2)	lab(56.49% 69.99 68.38 / 0.2)	lch(56.49% 97.85 44.33 / 0.2)	oklab(65.178% 0.19375 0.13103 / 0.2)	oklch(65.178% 0.2339 34.07 / 0.2)
+
+=== 0 apps/docs/src/examples/extras/text/Scene.svelte	colors.txt
+
+=== 254 apps/docs/src/examples/extras/trackball-controls/App.svelte	colors.txt
+44:22-44:37 0.054901960784313725 0.08627450980392157 0.1450980392156863 1	rgb(14, 22, 37)	#0e1625	hsl(219, 45%, 10%)	hwb(219 5% 85%)	lab(7.23% 1.67 -11.48)	lch(7.23% 11.6 278.3)	oklab(20.058999999999997% -0.00434 -0.03237)	oklch(20.059% 0.03266 262.366)
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	colors.txt
+
+=== 254 apps/docs/src/examples/extras/transform-controls/App.svelte	colors.txt
+31:22-31:37 0.054901960784313725 0.08627450980392157 0.1450980392156863 1	rgb(14, 22, 37)	#0e1625	hsl(219, 45%, 10%)	hwb(219 5% 85%)	lab(7.23% 1.67 -11.48)	lch(7.23% 11.6 278.3)	oklab(20.058999999999997% -0.00434 -0.03237)	oklch(20.059% 0.03266 262.366)
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Settings.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/transitions/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/transitions/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-cursor/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-fbo/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-follow/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-follow/Character.svelte	colors.txt
+
+=== 868 apps/docs/src/examples/extras/use-follow/Scene.svelte	colors.txt
+282:11-282:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+287:27-287:45 0 0 0 0.6	rgba(0, 0, 0, 0.6)	#00000099	hsla(0, 0%, 0%, 0.6)	hwb(0 0% 100% / 0.6)	lab(0% 0 0 / 0.6)	lch(0% 0 0 / 0.6)	oklab(0% 0 0 / 0.6)	oklch(0% 0 0 / 0.6)
+316:16-316:41 1 1 1 0.15	rgba(255, 255, 255, 0.15)	#ffffff26	hsla(0, 0%, 100%, 0.15)	hwb(0 100% 0% / 0.15)	lab(100% 0.01 -0.01 / 0.15)	lch(100% 0.01 296.81 / 0.15)	oklab(100% 0 -0.00011 / 0.15)	oklch(100% 0.00011 271.152 / 0.15)
+320:16-320:39 0.2901960784313726 0.5647058823529412 0.8509803921568627 0.8	rgba(74, 144, 217, 0.8)	#4a90d9cc	hsla(211, 65%, 57%, 0.8)	hwb(211 29% 15% / 0.8)	lab(58.43% 0.92 -43.81 / 0.8)	lch(58.43% 43.82 271.21 / 0.8)	oklab(64.101% -0.04171 -0.12421 / 0.8)	oklch(64.101% 0.13103 251.44 / 0.8)
+
+=== 0 apps/docs/src/examples/extras/use-gamepad/App.svelte	colors.txt
+
+=== 737 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	colors.txt
+351:11-351:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+356:16-356:37 0 0.7843137254901961 0.3137254901960784 0.7	rgba(0, 200, 80, 0.7)	#00c850b3	hsla(144, 100%, 39%, 0.7)	hwb(144 0% 22% / 0.7)	lab(70.79% -66.64 47.49 / 0.7)	lch(70.79% 81.83 144.53 / 0.7)	oklab(72.62100000000001% -0.17858 0.112 / 0.7)	oklch(72.621% 0.2108 147.905 / 0.7)
+360:16-360:37 0.7843137254901961 0.3137254901960784 0 0.7	rgba(200, 80, 0, 0.7)	#c85000b3	hsla(24, 100%, 39%, 0.7)	hwb(24 0% 22% / 0.7)	lab(49.52% 45.02 59.57 / 0.7)	lch(49.52% 74.67 52.92 / 0.7)	oklab(58.172999999999995% 0.12102 0.11753 / 0.7)	oklch(58.173% 0.1687 44.16 / 0.7)
+
+=== 0 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-gltf/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-input-map/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-input-map/Character.svelte	colors.txt
+
+=== 949 apps/docs/src/examples/extras/use-input-map/Scene.svelte	colors.txt
+169:11-169:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+206:16-206:41 1 1 1 0.15	rgba(255, 255, 255, 0.15)	#ffffff26	hsla(0, 0%, 100%, 0.15)	hwb(0 100% 0% / 0.15)	lab(100% 0.01 -0.01 / 0.15)	lch(100% 0.01 296.81 / 0.15)	oklab(100% 0 -0.00011 / 0.15)	oklch(100% 0.00011 271.152 / 0.15)
+210:16-210:37 1 0.24313725490196078 0 0.8	rgba(255, 62, 0, 0.8)	#ff3e00cc	hsla(15, 100%, 50%, 0.8)	hwb(15 0% 0% / 0.8)	lab(56.79% 69.99 68.62 / 0.8)	lch(56.79% 98.01 44.43 / 0.8)	oklab(65.429% 0.19368 0.13155 / 0.8)	oklch(65.429% 0.23413 34.185 / 0.8)
+214:16-214:39 0.2901960784313726 0.5647058823529412 0.8509803921568627 0.8	rgba(74, 144, 217, 0.8)	#4a90d9cc	hsla(211, 65%, 57%, 0.8)	hwb(211 29% 15% / 0.8)	lab(58.43% 0.92 -43.81 / 0.8)	lch(58.43% 43.82 271.21 / 0.8)	oklab(64.101% -0.04171 -0.12421 / 0.8)	oklch(64.101% 0.13103 251.44 / 0.8)
+
+=== 737 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	colors.txt
+210:11-210:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+215:16-215:37 0 0.7843137254901961 0.3137254901960784 0.7	rgba(0, 200, 80, 0.7)	#00c850b3	hsla(144, 100%, 39%, 0.7)	hwb(144 0% 22% / 0.7)	lab(70.79% -66.64 47.49 / 0.7)	lch(70.79% 81.83 144.53 / 0.7)	oklab(72.62100000000001% -0.17858 0.112 / 0.7)	oklch(72.621% 0.2108 147.905 / 0.7)
+219:16-219:37 0.7843137254901961 0.3137254901960784 0 0.7	rgba(200, 80, 0, 0.7)	#c85000b3	hsla(24, 100%, 39%, 0.7)	hwb(24 0% 22% / 0.7)	lab(49.52% 45.02 59.57 / 0.7)	lch(49.52% 74.67 52.92 / 0.7)	oklab(58.172999999999995% 0.12102 0.11753 / 0.7)	oklch(58.173% 0.1687 44.16 / 0.7)
+
+=== 542 apps/docs/src/examples/extras/use-progress/App.svelte	colors.txt
+52:22-52:27 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+58:11-58:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+69:22-69:27 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+75:22-75:27 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/examples/extras/use-progress/Scene.svelte	colors.txt
+
+=== 258 apps/docs/src/examples/extras/use-trail-texture/App.svelte	colors.txt
+116:22-116:29 0.12549019607843137 0.13333333333333333 0.16862745098039217 1	rgb(32, 34, 43)	#20222b	hsl(229, 15%, 15%)	hwb(229 13% 83%)	lab(13.38% 1.58 -6.29)	lch(13.38% 6.49 284.13)	oklab(25.387999999999998% 0.00159 -0.01719)	oklch(25.388% 0.01726 275.272)
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	colors.txt
+
+=== 253 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	colors.txt
+106:22-106:35 0.09411764705882353 0.09411764705882353 0.10588235294117647 1	rgb(24, 24, 27)	#18181b	hsl(240, 6%, 10%)	hwb(240 9% 89%)	lab(8.36% 0.81 -2.1)	lch(8.36% 2.25 290.98)	oklab(21.032999999999998% 0.00161 -0.00566)	oklch(21.033% 0.00588 285.832)
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/use-viewport/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/Scene.svelte	colors.txt
+
+=== 1053 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	colors.txt
+66:16-66:21 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+79:6-79:22 0 0 0 0	rgba(0, 0, 0, 0)	#00000000	hsla(0, 0%, 0%, 0)	hwb(0 0% 100% / 0)	lab(0% 0 0 / 0)	lch(0% 0 0 / 0)	oklab(0% 0 0 / 0)	oklch(0% 0 0 / 0)
+80:6-80:22 0 0 0 0	rgba(0, 0, 0, 0)	#00000000	hsla(0, 0%, 0%, 0)	hwb(0 0% 100% / 0)	lab(0% 0 0 / 0)	lch(0% 0 0 / 0)	oklab(0% 0 0 / 0)	oklch(0% 0 0 / 0)
+81:6-81:24 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+82:6-82:24 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+90:11-90:15 0.5333333333333333 0.5333333333333333 0.5333333333333333 1	rgb(136, 136, 136)	#888888	hsl(0, 0%, 53%)	hwb(0 53% 47%)	lab(56.7% 0 -0.01)	lch(56.7% 0.01 296.81)	oklab(62.675000000000004% 0 -0.00007)	oklch(62.675% 0.00007 271.152)
+
+=== 0 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	colors.txt
+
+=== 175 apps/docs/src/examples/extras/view/shared-scene/App.svelte	colors.txt
+41:22-41:26 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+
+=== 0 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	colors.txt
+
+=== 123 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	colors.txt
+26:22-26:27 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	colors.txt
+
+=== 123 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	colors.txt
+13:22-13:27 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	colors.txt
+
+=== 123 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	colors.txt
+35:22-35:27 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/wireframe/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/wireframe/Character.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/wireframe/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/wobble/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/extras/wobble/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-1/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-2/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-3/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-4/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-5/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-6/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-7/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	colors.txt
+
+=== 245 apps/docs/src/examples/flex/examples/App.svelte	colors.txt
+113:27-113:34 0.25098039215686274 0.27058823529411763 0.3137254901960784 1	rgb(64, 69, 80)	#404550	hsl(221, 11%, 28%)	hwb(221 25% 69%)	lab(29.22% 0.67 -7.28)	lch(29.22% 7.31 275.28)	oklab(39.006% -0.00136 -0.0198)	oklch(39.006% 0.01985 266.061)
+
+=== 0 apps/docs/src/examples/flex/examples/Gizmo.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/Plane.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/Common.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Button.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Circle.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Label.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Matcap.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Plane.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Window.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/points/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/terrain/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/geometry/terrain/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	colors.txt
+
+=== 173 apps/docs/src/examples/meshline/cursor-lines/App.svelte	colors.txt
+13:11-13:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/plugins/lookAt/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Emitter.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Particle.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Sensor.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/TestBed.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/debug/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/debug/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/framerate-debug/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/framerate/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/framerate/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	colors.txt
+
+=== 477 apps/docs/src/examples/rapier/pachinko/App.svelte	colors.txt
+60:51-60:58 0.10196078431372549 0.08235294117647059 0.18823529411764706 1	rgb(26, 21, 48)	#1a1530	hsl(251, 39%, 14%)	hwb(251 8% 81%)	lab(8.73% 10.7 -17.21)	lch(8.73% 20.27 301.88)	oklab(21.751% 0.01762 -0.04862)	oklch(21.751% 0.05172 289.922)
+60:63-60:70 0.0392156862745098 0.03137254901960784 0.0784313725490196 1	rgb(10, 8, 20)	#0a0814	hsl(250, 43%, 5%)	hwb(250 3% 92%)	lab(2.61% 2.62 -5.51)	lch(2.61% 6.1 295.39)	oklab(14.44% 0.00927 -0.02435)	oklch(14.44% 0.02605 290.833)
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Ball.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Balls.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	colors.txt
+
+=== 5904 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	colors.txt
+80:16-80:38 0.0784313725490196 0.047058823529411764 0.1568627450980392 0.85	rgba(20, 12, 40, 0.85)	#140c28d9	hsla(257, 54%, 10%, 0.85)	hwb(257 5% 84% / 0.85)	lab(5.1% 10.9 -17.03 / 0.85)	lch(5.1% 20.22 302.62 / 0.85)	oklab(18.342% 0.02188 -0.05057 / 0.85)	oklch(18.342% 0.0551 293.392 / 0.85)
+81:22-81:46 1 0.7843137254901961 0.3137254901960784 0.35	rgba(255, 200, 80, 0.35)	#ffc85059	hsla(41, 100%, 66%, 0.35)	hwb(41 31% 0% / 0.35)	lab(83.52% 7.77 65.09 / 0.35)	lch(83.52% 65.55 83.19 / 0.35)	oklab(86.083% 0.0162 0.14612 / 0.35)	oklch(86.083% 0.14701 83.672 / 0.35)
+84:11-84:18 0.9411764705882353 0.9098039215686274 1 1	rgb(240, 232, 255)	#f0e8ff	hsl(261, 100%, 95%)	hwb(261 91% 0%)	lab(93.21% 6.86 -10.14)	lch(93.21% 12.24 304.08)	oklab(94.407% 0.01668 -0.02722)	oklch(94.407% 0.03192 301.495)
+86:25-86:50 1 0.39215686274509803 0.7843137254901961 0.18	rgba(255, 100, 200, 0.18)	#ff64c82e	hsla(321, 100%, 70%, 0.18)	hwb(321 39% 0% / 0.18)	lab(65.39% 68.89 -22.12 / 0.18)	lch(65.39% 72.35 342.2 / 0.18)	oklab(72.987% 0.2067 -0.0589 / 0.18)	oklch(72.987% 0.21492 344.095 / 0.18)
+94:11-94:18 1 0.6901960784313725 0.4549019607843137 1	rgb(255, 176, 116)	#ffb074	hsl(26, 100%, 73%)	hwb(26 45% 0%)	lab(78.21% 22.64 42.12)	lch(78.21% 47.82 61.74)	oklab(82.059% 0.06472 0.10087)	oklch(82.059% 0.11985 57.312)
+100:11-100:18 1 0.8666666666666667 0.5019607843137255 1	rgb(255, 221, 128)	#ffdd80	hsl(44, 100%, 75%)	hwb(44 50% 0%)	lab(89.17% 0.33 49.67)	lch(89.17% 49.67 89.62)	oklab(90.689% 0.00024 0.11859)	oklch(90.689% 0.11859 89.884)
+101:26-101:49 1 0.7843137254901961 0.3137254901960784 0.6	rgba(255, 200, 80, 0.6)	#ffc85099	hsla(41, 100%, 66%, 0.6)	hwb(41 31% 0% / 0.6)	lab(83.52% 7.77 65.09 / 0.6)	lch(83.52% 65.55 83.19 / 0.6)	oklab(86.083% 0.0162 0.14612 / 0.6)	oklch(86.083% 0.14701 83.672 / 0.6)
+108:11-108:18 0.5333333333333333 1 0.8 1	rgb(136, 255, 204)	#88ffcc	hsl(154, 100%, 77%)	hwb(154 53% 0%)	lab(92.18% -45.12 14.08)	lch(92.18% 47.27 162.67)	oklab(91.64999999999999% -0.12553 0.03606)	oklch(91.65% 0.13061 163.972)
+113:11-113:18 1 0.4 0.8 1	rgb(255, 102, 204)	#ff66cc	hsl(320, 100%, 70%)	hwb(320 40% 0%)	lab(65.84% 68.6 -23.68)	lch(65.84% 72.57 340.96)	oklab(73.368% 0.20506 -0.06327)	oklch(73.368% 0.2146 342.854)
+115:25-115:49 1 0.39215686274509803 0.7843137254901961 0.8	rgba(255, 100, 200, 0.8)	#ff64c8cc	hsla(321, 100%, 70%, 0.8)	hwb(321 39% 0% / 0.8)	lab(65.39% 68.89 -22.12 / 0.8)	lch(65.39% 72.35 342.2 / 0.8)	oklab(72.987% 0.2067 -0.0589 / 0.8)	oklch(72.987% 0.21492 344.095 / 0.8)
+120:16-120:38 0.0784313725490196 0.047058823529411764 0.1568627450980392 0.85	rgba(20, 12, 40, 0.85)	#140c28d9	hsla(257, 54%, 10%, 0.85)	hwb(257 5% 84% / 0.85)	lab(5.1% 10.9 -17.03 / 0.85)	lch(5.1% 20.22 302.62 / 0.85)	oklab(18.342% 0.02188 -0.05057 / 0.85)	oklch(18.342% 0.0551 293.392 / 0.85)
+121:22-121:46 0.47058823529411764 0.39215686274509803 0.7058823529411765 0.4	rgba(120, 100, 180, 0.4)	#7864b466	hsla(255, 35%, 55%, 0.4)	hwb(255 39% 29% / 0.4)	lab(47.5% 26.35 -39.79 / 0.4)	lch(47.5% 47.72 303.52 / 0.4)	oklab(55.796% 0.04878 -0.11187 / 0.4)	oklch(55.796% 0.12204 293.56 / 0.4)
+124:11-124:18 0.9411764705882353 0.9098039215686274 1 1	rgb(240, 232, 255)	#f0e8ff	hsl(261, 100%, 95%)	hwb(261 91% 0%)	lab(93.21% 6.86 -10.14)	lch(93.21% 12.24 304.08)	oklab(94.407% 0.01668 -0.02722)	oklch(94.407% 0.03192 301.495)
+134:11-134:18 1 0.23921568627450981 0.5411764705882353 1	rgb(255, 61, 138)	#ff3d8a	hsl(336, 100%, 62%)	hwb(336 24% 0%)	lab(58.45% 75.89 3.26)	lch(58.45% 75.96 2.46)	oklab(67.223% 0.23279 0.00914)	oklch(67.223% 0.23297 2.249)
+137:25-137:48 1 0.23529411764705882 0.5490196078431373 0.9	rgba(255, 60, 140, 0.9)	#ff3c8ce6	hsla(335, 100%, 62%, 0.9)	hwb(335 24% 0% / 0.9)	lab(58.4% 76.34 2.02 / 0.9)	lch(58.4% 76.37 1.51 / 0.9)	oklab(67.209% 0.23434 0.00598 / 0.9)	oklch(67.209% 0.23442 1.462 / 0.9)
+143:16-143:38 0.23529411764705882 0.1568627450980392 0.39215686274509803 0.6	rgba(60, 40, 100, 0.6)	#3c286499	hsla(260, 43%, 27%, 0.6)	hwb(260 16% 61% / 0.6)	lab(21.57% 24.42 -32.3 / 0.6)	lch(21.57% 40.49 307.09 / 0.6)	oklab(33.415% 0.04428 -0.09171 / 0.6)	oklch(33.415% 0.10184 295.771 / 0.6)
+150:39-150:46 0.5333333333333333 1 0.8 1	rgb(136, 255, 204)	#88ffcc	hsl(154, 100%, 77%)	hwb(154 53% 0%)	lab(92.18% -45.12 14.08)	lch(92.18% 47.27 162.67)	oklab(91.64999999999999% -0.12553 0.03606)	oklch(91.65% 0.13061 163.972)
+150:48-150:55 1 0.8666666666666667 0.5019607843137255 1	rgb(255, 221, 128)	#ffdd80	hsl(44, 100%, 75%)	hwb(44 50% 0%)	lab(89.17% 0.33 49.67)	lch(89.17% 49.67 89.62)	oklab(90.689% 0.00024 0.11859)	oklch(90.689% 0.11859 89.884)
+150:57-150:64 1 0.4 0.8 1	rgb(255, 102, 204)	#ff66cc	hsl(320, 100%, 70%)	hwb(320 40% 0%)	lab(65.84% 68.6 -23.68)	lch(65.84% 72.57 340.96)	oklab(73.368% 0.20506 -0.06327)	oklch(73.368% 0.2146 342.854)
+155:39-155:46 1 0.4 0.8 1	rgb(255, 102, 204)	#ff66cc	hsl(320, 100%, 70%)	hwb(320 40% 0%)	lab(65.84% 68.6 -23.68)	lch(65.84% 72.57 340.96)	oklab(73.368% 0.20506 -0.06327)	oklch(73.368% 0.2146 342.854)
+155:48-155:55 1 0.23921568627450981 0.5411764705882353 1	rgb(255, 61, 138)	#ff3d8a	hsl(336, 100%, 62%)	hwb(336 24% 0%)	lab(58.45% 75.89 3.26)	lch(58.45% 75.96 2.46)	oklab(67.223% 0.23279 0.00914)	oklch(67.223% 0.23297 2.249)
+156:25-156:48 1 0.23529411764705882 0.5490196078431373 0.8	rgba(255, 60, 140, 0.8)	#ff3c8ccc	hsla(335, 100%, 62%, 0.8)	hwb(335 24% 0% / 0.8)	lab(58.4% 76.34 2.02 / 0.8)	lch(58.4% 76.37 1.51 / 0.8)	oklab(67.209% 0.23434 0.00598 / 0.8)	oklch(67.209% 0.23442 1.462 / 0.8)
+160:16-160:40 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+161:22-161:47 1 1 1 0.25	rgba(255, 255, 255, 0.25)	#ffffff40	hsla(0, 0%, 100%, 0.25)	hwb(0 100% 0% / 0.25)	lab(100% 0.01 -0.01 / 0.25)	lch(100% 0.01 296.81 / 0.25)	oklab(100% 0 -0.00011 / 0.25)	oklch(100% 0.00011 271.152 / 0.25)
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Frame.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Goal.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Level.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Player.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Start.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	colors.txt
+
+=== 499 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	colors.txt
+22:38-22:45 0.3686274509803922 0.4235294117647059 0.9568627450980393 1	rgb(94, 108, 244)	#5e6cf4	hsl(234, 87%, 66%)	hwb(234 37% 4%)	lab(51.42% 35.23 -70.04)	lch(51.42% 78.4 296.7)	oklab(59.504999999999995% 0.01444 -0.20133)	oklch(59.505% 0.20184 274.103)
+22:50-22:57 0.07450980392156863 0.2196078431372549 0.8588235294117647 1	rgb(19, 56, 219)	#1338db	hsl(229, 84%, 47%)	hwb(229 7% 14%)	lab(34.15% 50.8 -84.33)	lch(34.15% 98.45 301.07)	oklab(45.308% -0.02026 -0.2447)	oklch(45.308% 0.24554 265.266)
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/renderers/WebGPU/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	colors.txt
+
+=== 218 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	colors.txt
+33:11-33:18 0.996078431372549 0.23921568627450981 0 1	rgb(254, 61, 0)	#fe3d00	hsl(14, 100%, 50%)	hwb(14 0% 0%)	lab(56.49% 69.99 68.38)	lch(56.49% 97.85 44.33)	oklab(65.178% 0.19375 0.13103)	oklch(65.178% 0.2339 34.07)
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/interactiveShader/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Box.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Box.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Sphere.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/template/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/template/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	colors.txt
+
+=== 173 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	colors.txt
+36:22-36:27 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/sequence/App.svelte	colors.txt
+
+=== 346 apps/docs/src/examples/theatre/sequence/Controller.svelte	colors.txt
+59:11-59:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+64:10-64:15 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 apps/docs/src/examples/theatre/sequence/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/sheet-object/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/ar-button/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/ar-button/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/ar-button/Stars.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Menu.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/controller/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/controller/Controller.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/controller/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/hands/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Microphone.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/pointer-controls/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/App.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Button.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Random.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/xr-factory/Scene.svelte	colors.txt
+
+=== 761 apps/docs/src/examples/xr/xr-origin/App.svelte	colors.txt
+32:22-32:45 1 1 1 0.12	rgba(255, 255, 255, 0.12)	#ffffff1f	hsla(0, 0%, 100%, 0.12)	hwb(0 100% 0% / 0.12)	lab(100% 0.01 -0.01 / 0.12)	lch(100% 0.01 296.81 / 0.12)	oklab(100% 0 -0.00011 / 0.12)	oklch(100% 0.00011 271.152 / 0.12)
+34:16-34:36 0.0392156862745098 0.047058823529411764 0.06274509803921569 0.78	rgba(10, 12, 16, 0.78)	#0a0c10c7	hsla(220, 23%, 5%, 0.78)	hwb(220 4% 94% / 0.78)	lab(3.3% 0.14 -2.07 / 0.78)	lch(3.3% 2.08 273.8 / 0.78)	oklab(15.402% -0.00092 -0.00917 / 0.78)	oklch(15.402% 0.00922 264.301 / 0.78)
+35:11-35:27 0.8980392156862745 0.9058823529411765 0.9215686274509803 1	rgb(229, 231, 235)	#e5e7eb	hsl(220, 13%, 91%)	hwb(220 90% 8%)	lab(91.6% 0.06 -2.18)	lch(91.6% 2.18 271.57)	oklab(92.758% -0.00055 -0.00589)	oklch(92.758% 0.00592 264.656)
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Pad.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Scene.svelte	colors.txt
+
+=== 0 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	colors.txt
+
+=== 0 packages/core/src/lib/Canvas.svelte	colors.txt
+
+=== 0 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/Context/Context.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/Camera.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/T.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	colors.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	colors.txt
+
+=== 0 packages/core/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/core/src/routes/scene.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/audio/Audio/Audio.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Align/Align.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Billboard/Billboard.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Bounds/Bounds.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/CSM/CSM.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Decal/Decal.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Detailed/Detailed.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Edges/Edges.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Float/Float.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/GLTF/GLTF.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Grid/Grid.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/HTML/HTML.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/HUD/HUD.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Api.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Instance.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Mask/Mask.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Outlines/Outlines.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Resize/Resize.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Sky/Sky.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Stars/Stars.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Svg/Svg.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Text/Text.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/View/InnerView.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/View/View.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/Wobble/Wobble.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/environment/Environment/Environment.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/portals/Portal.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/components/portals/PortalTarget.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	colors.txt
+
+=== 0 packages/extras/src/lib/suspense/Suspense.svelte	colors.txt
+
+=== 0 packages/extras/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/extras/src/routes/Gamepad.svelte	colors.txt
+
+=== 0 packages/extras/src/routes/MountedGamepad.svelte	colors.txt
+
+=== 0 packages/extras/src/routes/Scene.svelte	colors.txt
+
+=== 0 packages/flex/src/lib/Box/Box.svelte	colors.txt
+
+=== 0 packages/flex/src/lib/Flex/Flex.svelte	colors.txt
+
+=== 0 packages/flex/src/lib/Flex/InnerFlex.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/Gizmo.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/01 - basic/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/02 - flex/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/05 - gap/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/07 - auto/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/09 - nested/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	colors.txt
+
+=== 0 packages/flex/src/routes/examples/Common.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/Attractor/Attractor.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/Debug/Debug.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/World/InnerWorld.svelte	colors.txt
+
+=== 0 packages/rapier/src/lib/components/World/World.svelte	colors.txt
+
+=== 0 packages/rapier/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/rapier/src/routes/ReqAnim.svelte	colors.txt
+
+=== 0 packages/rapier/src/routes/Scene.svelte	colors.txt
+
+=== 649 packages/studio/src/lib/components/DropDownPane.svelte	colors.txt
+145:16-145:20 0.13333333333333333 0.13333333333333333 0.13333333333333333 1	rgb(34, 34, 34)	#222222	hsl(0, 0%, 13%)	hwb(0 13% 87%)	lab(13.23% 0 0)	lch(13.23% 0 296.81)	oklab(25.197000000000003% 0 -0.00003)	oklch(25.197% 0.00003 271.152)
+146:11-146:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+155:16-155:20 0.13333333333333333 0.13333333333333333 0.13333333333333333 1	rgb(34, 34, 34)	#222222	hsl(0, 0%, 13%)	hwb(0 13% 87%)	lab(13.23% 0 0)	lch(13.23% 0 296.81)	oklab(25.197000000000003% 0 -0.00003)	oklch(25.197% 0.00003 271.152)
+
+=== 0 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/components/Icon.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/components/IconButton.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/components/NestedComponents.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/components/Portal.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/components/Studio.svelte	colors.txt
+
+=== 242 packages/studio/src/lib/components/Toolbar.svelte	colors.txt
+46:27-46:34 0.26666666666666666 0.27058823529411763 0.2823529411764706 1	rgb(68, 69, 72)	#444548	hsl(225, 3%, 27%)	hwb(225 27% 72%)	lab(29.29% 0.27 -1.95)	lch(29.29% 1.97 277.87)	oklab(39.055% 0.00012 -0.00525)	oklch(39.055% 0.00525 271.288)
+
+=== 0 packages/studio/src/lib/components/ToolbarButton.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/components/ToolbarItem.svelte	colors.txt
+
+=== 643 packages/studio/src/lib/components/Tooltip.svelte	colors.txt
+85:16-85:20 0.13333333333333333 0.13333333333333333 0.13333333333333333 1	rgb(34, 34, 34)	#222222	hsl(0, 0%, 13%)	hwb(0 13% 87%)	lab(13.23% 0 0)	lch(13.23% 0 296.81)	oklab(25.197000000000003% 0 -0.00003)	oklch(25.197% 0.00003 271.152)
+86:11-86:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+95:16-95:20 0.13333333333333333 0.13333333333333333 0.13333333333333333 1	rgb(34, 34, 34)	#222222	hsl(0, 0%, 13%)	hwb(0 13% 87%)	lab(13.23% 0 0)	lch(13.23% 0 296.81)	oklab(25.197000000000003% 0 -0.00003)	oklch(25.197% 0.00003 271.152)
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/grid/Grid.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Helpers.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Mounter.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Bindings.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Inspector.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	colors.txt
+
+=== 672 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	colors.txt
+147:22-147:29 0.21176470588235294 0.3843137254901961 0.8901960784313725 1	rgb(54, 98, 227)	#3662e3	hsl(225, 76%, 55%)	hwb(225 21% 11%)	lab(45.72% 30.12 -69.85)	lch(45.72% 76.06 293.33)	oklab(54.32% -0.01539 -0.20171)	oklch(54.32% 0.2023 265.636)
+148:22-148:31 0.21176470588235294 0.3803921568627451 0.8901960784313725 0.2235294117647059	rgba(54, 97, 227, 0.2235294117647059)	#3661e339	hsla(225, 76%, 55%, 0.2235294117647059)	hwb(225 21% 11% / 0.2235294117647059)	lab(45.47% 30.75 -70.26 / 0.2235294117647059)	lch(45.47% 76.7 293.64 / 0.2235294117647059)	oklab(54.129000000000005% -0.01473 -0.20294 / 0.2235294117647059)	oklch(54.129% 0.20348 265.849 / 0.2235294117647059)
+
+=== 0 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/snapping/Snapping.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/space/Space.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/static-state/StaticState.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/transactions/Changes.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/transactions/Transactions.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	colors.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	colors.txt
+
+=== 175 packages/studio/src/routes/+page.svelte	colors.txt
+17:16-17:23 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+
+=== 0 packages/studio/src/routes/Scene.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/project/Project.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/sheet/Sheet.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/SheetObject.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/studio/InnerStudio.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/studio/Studio.svelte	colors.txt
+
+=== 0 packages/theatre/src/lib/theatre/Theatre.svelte	colors.txt
+
+=== 0 packages/theatre/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/theatre/src/routes/scene.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/ARButton.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/Controller.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/Hand.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/Headset.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/VRButton.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/XR.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/XRButton.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/XROrigin.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/internal/Cursor.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/internal/PointerCursor.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/internal/ShortRay.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportCursor.svelte	colors.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportRay.svelte	colors.txt
+
+=== 0 packages/xr/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/xr/src/routes/Gamepad.svelte	colors.txt
+
+=== 0 packages/xr/src/routes/Teleport.svelte	colors.txt
+
+=== 0 packages/xr/src/routes/pointer-controls/+page.svelte	colors.txt
+
+=== 0 packages/xr/src/routes/pointer-controls/Scene.svelte	colors.txt
+
+=== 0 packages/xr/src/routes/scene.svelte	colors.txt
+

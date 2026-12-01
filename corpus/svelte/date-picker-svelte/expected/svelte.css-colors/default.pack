@@ -1,0 +1,29 @@
+# rsvelte pack 1
+=== 0 src/lib/DateInput.svelte	colors.txt
+
+=== 0 src/lib/DatePicker.svelte	colors.txt
+
+=== 0 src/lib/TimePicker.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/404/+page.svelte	colors.txt
+
+=== 0 src/routes/DemoDateInput.svelte	colors.txt
+
+=== 0 src/routes/DemoDatePicker.svelte	colors.txt
+
+=== 0 src/routes/bug/+page.svelte	colors.txt
+
+=== 0 src/routes/bug/isdisableddate/+page.svelte	colors.txt
+
+=== 0 src/routes/bug/timeprecision/+page.svelte	colors.txt
+
+=== 0 src/routes/demo/+page.svelte	colors.txt
+
+=== 0 src/routes/prop.svelte	colors.txt
+
+=== 0 src/routes/split.svelte	colors.txt
+

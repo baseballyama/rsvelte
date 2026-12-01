@@ -118,3 +118,66 @@ fn builds_the_language_services_nodes() {
 "#;
     assert_eq!(dumped(sheet), expected);
 }
+
+/// A condition of `@supports` holds its declarations; one nested in parentheses is left out.
+#[test]
+fn reads_a_supports_condition_as_the_language_service() {
+    let sheet = "@supports (color: rgb(1, 2, 3)) and (display: grid) { } \
+                 @supports not ((color: green) or (x: y)) { } \
+                 @supports selector(:has(a)) or (color: #fff) { }";
+    let expected = r##"Stylesheet 0..149 "…"
+  Supports 0..55 "…"
+    SupportsCondition 10..51 "…"
+      SupportsCondition 10..31 "(color: rgb(1, 2, 3))"
+        Declaration 11..30 "color: rgb(1, 2, 3)"
+          Property 11..16 "color"
+            Identifier 11..16 "color"
+          Expression 18..30 "rgb(1, 2, 3)"
+            BinaryExpression 18..30 "rgb(1, 2, 3)"
+              Term 18..30 "rgb(1, 2, 3)"
+                Function 18..30 "rgb(1, 2, 3)"
+                  Identifier 18..21 "rgb"
+                  List 22..29 "1, 2, 3"
+                    FunctionArgument 22..23 "1"
+                      Expression 22..23 "1"
+                        BinaryExpression 22..23 "1"
+                          Term 22..23 "1"
+                            Numeric 22..23 "1"
+                    FunctionArgument 25..26 "2"
+                      Expression 25..26 "2"
+                        BinaryExpression 25..26 "2"
+                          Term 25..26 "2"
+                            Numeric 25..26 "2"
+                    FunctionArgument 28..29 "3"
+                      Expression 28..29 "3"
+                        BinaryExpression 28..29 "3"
+                          Term 28..29 "3"
+                            Numeric 28..29 "3"
+      SupportsCondition 36..51 "(display: grid)"
+        Declaration 37..50 "display: grid"
+          Property 37..44 "display"
+            Identifier 37..44 "display"
+          Expression 46..50 "grid"
+            BinaryExpression 46..50 "grid"
+              Term 46..50 "grid"
+                Identifier 46..50 "grid"
+    Declarations 52..55 "{ }"
+  Supports 56..100 "…"
+    SupportsCondition 66..96 "not ((color: green) or (x: y))"
+      SupportsCondition 70..96 "((color: green) or (x: y))"
+    Declarations 97..100 "{ }"
+  Supports 101..149 "…"
+    SupportsCondition 111..145 "selector(:has(a)) or (color: #fff)"
+      SupportsCondition 111..128 "selector(:has(a))"
+      SupportsCondition 132..145 "(color: #fff)"
+        Declaration 133..144 "color: #fff"
+          Property 133..138 "color"
+            Identifier 133..138 "color"
+          Expression 140..144 "#fff"
+            BinaryExpression 140..144 "#fff"
+              Term 140..144 "#fff"
+                HexColor 140..144 "#fff"
+    Declarations 146..149 "{ }"
+"##;
+    assert_eq!(dumped(sheet), expected);
+}
