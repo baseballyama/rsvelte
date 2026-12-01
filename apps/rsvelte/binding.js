@@ -11,6 +11,7 @@ const path =
  * @typedef {import('./compiler-api.js').Compiler & {
  *   run(argv: string[], programs: string): number,
  *   format(fileName: string, sourceText: string, options: string): import('./format.d.ts').FormatResult,
+ *   lint(fileName: string, sourceText: string, configuration: string): string,
  * }} Binding
  */
 

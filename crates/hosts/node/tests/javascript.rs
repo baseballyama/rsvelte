@@ -55,6 +55,7 @@ fn the_package_does_what_svelte_compiler_and_the_executable_do() {
             "compiler.test.ts",
             "command.test.ts",
             "format.test.ts",
+            "lint.test.ts",
         ])
         .current_dir(&package)
         .env("RSVELTE_BINDING", addon)

@@ -14,6 +14,7 @@ mod format;
 pub use format::format_document;
 mod help;
 mod host_lint;
+pub use host_lint::lint_document;
 mod language_server;
 mod node_configuration;
 mod version;
