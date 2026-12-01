@@ -270,3 +270,38 @@ fn a_style_sheet_shows_its_colors_as_the_official_language_server_does() {
     assert_eq!(present(&mut client, &range([8, 1], [8, 4])), json!([]));
     client.exit();
 }
+
+#[test]
+fn a_style_sheet_highlights_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(
+        initialized["capabilities"]["documentHighlightProvider"],
+        true
+    );
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let highlight = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/documentHighlight",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    let range = |start: [u32; 2], end: [u32; 2]| {
+        json!({ "start": { "line": start[0], "character": start[1] },
+                "end": { "line": end[0], "character": end[1] } })
+    };
+    // A rule's selector is where it is written; a property's name is read.
+    assert_eq!(
+        highlight(&mut client, 12, 1),
+        json!([{ "range": range([12, 1], [12, 2]), "kind": 3 }]),
+    );
+    assert_eq!(
+        highlight(&mut client, 13, 2),
+        json!([{ "range": range([13, 2], [13, 7]), "kind": 2 }]),
+    );
+    // Outside the style sheet the CSS part answers nothing, and no other part runs here.
+    assert_eq!(highlight(&mut client, 8, 2), json!(null));
+    client.exit();
+}
