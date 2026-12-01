@@ -62,6 +62,7 @@ impl Drop for Kept {
 /// What few documents have.
 struct Rare {
     acorn_rejection: Option<acorn_grammar::Stop>,
+    acorn_rejection_outside_programs: Option<acorn_grammar::Stop>,
     /// How many pairs of parentheses wrapped each node that had any where upstream's parser keeps
     /// them, sorted by span.
     parentheses: Vec<(oxc_span::Span, u8)>,
@@ -210,6 +211,15 @@ impl Tree {
     pub fn acorn_rejection(&self) -> Option<SyntaxError> {
         (self.0.borrow_dependent().rare.as_ref())
             .and_then(|rare| rare.acorn_rejection)
+            .map(acorn_grammar::rejection)
+    }
+
+    /// [`Tree::acorn_rejection`] in the parts that are not programs, such as a template's
+    /// expressions, which a host that takes its programs out before acorn reads still meets.
+    #[must_use]
+    pub fn acorn_rejection_outside_programs(&self) -> Option<SyntaxError> {
+        (self.0.borrow_dependent().rare.as_ref())
+            .and_then(|rare| rare.acorn_rejection_outside_programs)
             .map(acorn_grammar::rejection)
     }
 

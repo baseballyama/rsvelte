@@ -349,7 +349,10 @@ impl Parser<'_, '_> {
                 let (_, value) = attributes
                     .iter()
                     .find(|(name, _)| name.text(self.source_text) == "generics")?;
-                self.builder.type_parameters((*value)?, source_type).ok()
+                let value = (*value)?;
+                (self.builder)
+                    .read_unread_by_acorn(|builder| builder.type_parameters(value, source_type))
+                    .ok()
             })
             .flatten();
         self.close_script();

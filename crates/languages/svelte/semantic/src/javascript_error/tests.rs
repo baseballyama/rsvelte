@@ -419,3 +419,19 @@ fn first_error_if_any(source: &str) -> Option<(String, String, u32)> {
 }
 
 mod parse_rejections;
+
+#[test]
+fn acorn_does_not_read_a_script_s_generics() {
+    // Svelte 5.59.1 parses each: it only strips `generics`.
+    for generics in ["T extends\u{85}string", "T extends '\\01'", "T extends 08"] {
+        let source = format!(
+            "<script lang=\"ts\" generics=\"{generics}\">\n\tlet x: T = 1;\n</script>\n{}",
+            "<p>{x}</p>\n"
+        );
+        let mut registry = Registry::new();
+        crate::register(&mut registry);
+        let document = Document::new("App.svelte".to_owned(), source.clone()).expect("small");
+        let context = DocumentContext::new(&document, registry.artifacts());
+        assert!(super::fully_parsed(&context).is_ok(), "{source:?}");
+    }
+}

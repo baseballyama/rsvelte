@@ -30,9 +30,12 @@ impl<'a> TreeBuilder<'a> {
             }),
         );
         let as_acorn = self.as_acorn.is_some();
+        let outside_programs = !matches!(part, Part::Program(_));
+        let unrecorded = self.acorn_rejection.is_none()
+            || (outside_programs && self.acorn_rejection_outside_programs.is_none());
         let first =
             (diagnostics.iter()).position(|error| reported(error, self.unchecked, as_acorn, visit));
-        let stop = if as_acorn && (first.is_some() || self.acorn_rejection.is_none()) {
+        let stop = if as_acorn && !self.unread_by_acorn && (first.is_some() || unrecorded) {
             let mut unsupported = Unsupported::new(self.typescript_reader(source_type), tokens);
             part.walk(&mut unsupported);
             let unsupported = unsupported.first.map(|stop| stop.shifted(shift));
@@ -74,6 +77,9 @@ impl<'a> TreeBuilder<'a> {
         }
         if self.acorn_rejection.is_none() {
             self.acorn_rejection = stop;
+        }
+        if outside_programs && self.acorn_rejection_outside_programs.is_none() {
+            self.acorn_rejection_outside_programs = stop;
         }
         // Another reader of the part may throw on what this host lets pass.
         (self.unchecked_errors).extend(

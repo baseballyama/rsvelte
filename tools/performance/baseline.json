@@ -27,8 +27,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 40677910,
-	"alloc_bytes": 12204264657,
+	"allocs": 40678177,
+	"alloc_bytes": 12204293186,
 	"peak_live_growth_bytes": 4863807,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -63,8 +63,8 @@
 		},
 		"svelte.compile.warnings": {
 			"calls": 75414,
-			"allocs": 643177,
-			"alloc_bytes": 59543188
+			"allocs": 643181,
+			"alloc_bytes": 59543292
 		},
 		"svelte.compile/client": {
 			"calls": 37707,
@@ -79,12 +79,12 @@
 		"svelte.compileModule/client": {
 			"calls": 6364,
 			"allocs": 183712,
-			"alloc_bytes": 58101322
+			"alloc_bytes": 58103722
 		},
 		"svelte.compileModule/server": {
 			"calls": 6364,
 			"allocs": 183712,
-			"alloc_bytes": 58101322
+			"alloc_bytes": 58103722
 		},
 		"svelte.compiler_syntax_tree": {
 			"calls": 35375,
@@ -98,8 +98,8 @@
 		},
 		"svelte.format/default": {
 			"calls": 37707,
-			"allocs": 3785059,
-			"alloc_bytes": 261253138
+			"allocs": 3785314,
+			"alloc_bytes": 261266795
 		},
 		"svelte.lint.legacy_reactivity": {
 			"calls": 595,
@@ -138,8 +138,8 @@
 		},
 		"svelte.lint/default": {
 			"calls": 37707,
-			"allocs": 242246,
-			"alloc_bytes": 32111393
+			"allocs": 242250,
+			"alloc_bytes": 32111497
 		},
 		"svelte.lower.client": {
 			"calls": 73970,
@@ -159,22 +159,22 @@
 		"svelte.parse": {
 			"calls": 37707,
 			"allocs": 435488,
-			"alloc_bytes": 100957793
+			"alloc_bytes": 100961889
 		},
 		"svelte.parse.checked": {
 			"calls": 2332,
 			"allocs": 20746,
-			"alloc_bytes": 4306112
+			"alloc_bytes": 4306304
 		},
 		"svelte.parse.typescript": {
 			"calls": 2472,
 			"allocs": 22454,
-			"alloc_bytes": 4676294
+			"alloc_bytes": 4677670
 		},
 		"svelte.parse/loose": {
 			"calls": 37707,
 			"allocs": 2394621,
-			"alloc_bytes": 2967178707
+			"alloc_bytes": 2967182803
 		},
 		"svelte.parse/modern": {
 			"calls": 37707,
@@ -213,8 +213,8 @@
 		},
 		"svelte.validate": {
 			"calls": 35173,
-			"allocs": 187753,
-			"alloc_bytes": 16261132
+			"allocs": 187757,
+			"alloc_bytes": 16261236
 		},
 		"svelte/block-lang": {
 			"calls": 8,
