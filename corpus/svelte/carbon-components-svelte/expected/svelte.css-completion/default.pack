@@ -1,0 +1,1423 @@
+# rsvelte pack 1
+=== 0 docs/src/App.svelte	completion.txt
+
+=== 0 docs/src/components/ComponentTocLabel.svelte	completion.txt
+
+=== 0 docs/src/components/HomePageActions.svelte	completion.txt
+
+=== 0 docs/src/pages/[...404].svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Accordion/BatchDisableAccordion.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Accordion/ExpandableAccordion.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/BadgeIndicator/FormattedCount.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Breadcrumbs/Breadcrumbs.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/Breakpoint.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/BreakpointObserver.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Button/AdjacentIconOnlyButtons.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Button/ProgrammaticFocus.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Button/SelectedIconOnlyButton.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxGroupReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Checkbox/MultipleCheckboxes.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ClickableTile/ReactiveClickableTile.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetAsync.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetCustomText.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetDisabledMulti.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetExpanded.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetFeedback.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideButtons.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideCopyButton.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideShowMore.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetInModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetMultiLine.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetOverride.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetPortalTooltip.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetRowCounts.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetSyntaxHighlight.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipAlignment.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipPosition.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetWrapText.svelte	completion.txt
+
+=== 169 docs/src/pages/framed/CodeSnippet/HiddenCodeSnippet.svelte	completion.txt
+26:2 378 0 d19f6724d320c3eb
+26:9 377 0 008f64df05a50119
+27:4 888 0 f28a5f8511b2a8f5
+27:11 888 0 f28a5f8511b2a8f5
+27:13 54 0 6de40a4c4e3e55f4
+27:17 54 0 6de40a4c4e3e55f4
+
+=== 0 docs/src/pages/framed/ComboBox/AllowCustomValue.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ClearFilterOnOpen.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxClear.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxHighlightMatch.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxPortalMenu.svelte	completion.txt
+
+=== 227 docs/src/pages/framed/ComboBox/ComboBoxSlot.svelte	completion.txt
+27:2 377 0 86daafad21d14365
+27:35 377 0 86daafad21d14365
+28:2 377 0 7a05fcb9342adc27
+28:43 377 0 7a05fcb9342adc27
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 55 0 91e0e1af0e272d65
+29:16 55 0 91e0e1af0e272d65
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBox.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBoxCustomLabel.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ReactiveComboBox.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ScrollEndComboBox.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadComboBox.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadCustomFilter.svelte	completion.txt
+
+=== 227 docs/src/pages/framed/ComboBox/VirtualizeItemHeight.svelte	completion.txt
+31:2 377 0 55f9149fc2e41c21
+31:35 377 0 55f9149fc2e41c21
+32:2 377 0 b3f4f35e1889a2c4
+32:43 377 0 b3f4f35e1889a2c4
+33:4 888 0 dd2d6b00c643574b
+33:10 888 0 dd2d6b00c643574b
+33:12 55 0 59f20ad515f08cc7
+33:16 55 0 59f20ad515f08cc7
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeOverscan.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeThreshold.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherConditional.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenu.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuNested.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuOptionProps.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuPreventDefault.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuRadioGroupNested.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuSelectableNested.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTarget.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTargets.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonAsync.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonInModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonOverride.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonPortalTooltip.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputAsync.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputInModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputPortalTooltip.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableAppendColumns.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableColumnVisibility.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableCustomCellRowState.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCells.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCellsRefreshCells.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandIcon.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandableZebra.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExport.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFilterMode.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFooter.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableHeaderWidth.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonExpandableRows.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonSelectableRows.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTablePagination.svelte	completion.txt
+
+=== 340 docs/src/pages/framed/DataTable/DataTableRowClass.svelte	completion.txt
+76:2 377 0 dc37f3dfecd618e8
+76:20 377 0 dc37f3dfecd618e8
+77:4 888 0 ff52fe7483b4d4f4
+77:11 888 0 ff52fe7483b4d4f4
+77:13 238 0 5a10507c28747f02
+77:39 0 0 e3b0c44298fc1c14
+80:2 377 0 af129390330a1c4d
+80:52 377 0 af129390330a1c4d
+81:4 888 0 d5fc335af7237d21
+81:15 888 0 d5fc335af7237d21
+81:17 236 0 9f8673418e559c35
+81:52 0 0 e3b0c44298fc1c14
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortPreventDefault.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortProp.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/StickyHeaderMaxHeight.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeMaxVisibleRows.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeOverscan.svelte	completion.txt
+
+=== 170 docs/src/pages/framed/DataTable/VirtualizeRowHeight.svelte	completion.txt
+42:2 377 0 e890cde79b8cef8e
+42:65 377 0 e890cde79b8cef8e
+43:4 888 0 89ad1fca200dc14c
+43:10 888 0 89ad1fca200dc14c
+43:12 55 0 1874dd43e1a231f3
+43:16 55 0 b303de75f2540411
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizedDataTable.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerAllowInput.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCalendarInstance.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCloseOnSelect.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCustomFormat.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDialog.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDisableAnimation.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerFlatpickrProps.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerLocale.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMinMax.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonth.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthCustomFormat.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthProgrammatic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerNonEnglishLocale.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerPopover.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerProgrammatic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerRange.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerSingle.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYear.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYearProgrammatic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Dialog/Dialog.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogCloseTriggers.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogPreventOutsideClick.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Dialog/ModalDialog.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Disclosure/ReactiveDisclosure.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Dropdown/DropdownPortalMenu.svelte	completion.txt
+
+=== 227 docs/src/pages/framed/Dropdown/DropdownSlot.svelte	completion.txt
+27:2 377 0 86daafad21d14365
+27:35 377 0 86daafad21d14365
+28:2 377 0 7a05fcb9342adc27
+28:43 377 0 7a05fcb9342adc27
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 55 0 91e0e1af0e272d65
+29:16 55 0 91e0e1af0e272d65
+
+=== 0 docs/src/pages/framed/Dropdown/ScrollToSelected.svelte	completion.txt
+
+=== 227 docs/src/pages/framed/Dropdown/VirtualizeItemHeight.svelte	completion.txt
+26:2 377 0 9795693e95685076
+26:35 377 0 9795693e95685076
+27:2 377 0 df0a8ac25377c9ad
+27:43 377 0 df0a8ac25377c9ad
+28:4 888 0 be2bbe859b41369c
+28:10 888 0 be2bbe859b41369c
+28:12 55 0 0ca2a0c5010afdc2
+28:16 55 0 0ca2a0c5010afdc2
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeOverscan.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeThreshold.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ExpandableTile/ExpandableTileReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderClearFiles.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderDropContainerValidation.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderMaxFileSize.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesCustom.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesPrepend.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPerFileStatus.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPreventDuplicate.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderProgrammaticInputAccess.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalBasic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDialog.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDirection.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicAlign.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicWidth.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalOverflow.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalPopover.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalSlotDirection.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/FluidForm/FluidFormModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/AspectRatioColumns.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/CondensedGrid.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/FullWidthGrid.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/Grid.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/NarrowGrid.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/OffsetColumns.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/PaddedGrid.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Grid/ResponsiveGrid.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ImageLoader/ProgrammaticImageLoader.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/InlineNotification/InlineNotificationReusable.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Loading/Loading.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuBasic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuDirection.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicAlign.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicWidth.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDanger.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDividers.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemIcons.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemNested.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemShortcuts.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuScrollable.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeLarge.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeMedium.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonKeepOpen.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonRadioGroup.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonScrollable.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonComposedModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalHideCloseButton.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPreventClose.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPrimaryButtonLoading.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerComposedModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthComposedModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/Modal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalButtonWithIcon.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalCustomFocus.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalExtraSmall.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalHideCloseButton.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalLarge.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalMultiple.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventClose.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventOutsideClick.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPrimaryButtonLoading.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalScrollingContent.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalSmall.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithDropdowns.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithForm.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/PassiveModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Modal/ProgressModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectFuzzyFilter.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectHighlightMatch.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectPortalMenu.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSelectAll.svelte	completion.txt
+
+=== 397 docs/src/pages/framed/MultiSelect/MultiSelectSlot.svelte	completion.txt
+27:2 377 0 86daafad21d14365
+27:35 377 0 86daafad21d14365
+28:2 377 0 7a05fcb9342adc27
+28:43 377 0 7a05fcb9342adc27
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 55 0 91e0e1af0e272d65
+29:16 55 0 91e0e1af0e272d65
+32:2 377 0 f5b4a555385f3cb1
+32:35 377 0 f5b4a555385f3cb1
+33:4 888 0 6729c4e2fc1d8d74
+33:11 888 0 6729c4e2fc1d8d74
+33:13 54 0 6def8745fca1dec9
+33:18 54 0 6def8745fca1dec9
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSortedItems.svelte	completion.txt
+
+=== 397 docs/src/pages/framed/MultiSelect/VirtualizeItemHeight.svelte	completion.txt
+27:2 377 0 86daafad21d14365
+27:35 377 0 86daafad21d14365
+28:2 377 0 7a05fcb9342adc27
+28:43 377 0 7a05fcb9342adc27
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 55 0 91e0e1af0e272d65
+29:16 55 0 91e0e1af0e272d65
+32:2 377 0 f5b4a555385f3cb1
+32:35 377 0 f5b4a555385f3cb1
+33:4 888 0 6729c4e2fc1d8d74
+33:11 888 0 6729c4e2fc1d8d74
+33:13 54 0 6def8745fca1dec9
+33:18 54 0 6def8745fca1dec9
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeOverscan.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeThreshold.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueBasic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueDeduplication.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueMax.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueOffsets.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePersistent.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePosition.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueRemove.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueUpdate.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputDecimal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputEmpty.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputStepperEvents.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuCancelableClose.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPortalMenu.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPreventDefault.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuScrollable.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Pagination/PageWindow.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/PaginationNav/PaginationNavReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/PasswordInput/ResetPasswordModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputBindable.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputProgrammatic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputUx.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Popover/WithButton.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Portal/BasicPortal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Portal/ComposedModalPortal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTagPortal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTargetPortal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Portal/ModalPortal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Portal/MultiplePortals.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ProgressIndicator/ProgrammaticProgressIndicator.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonStandalone.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactiveOneWay.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveList.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListExpressive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListFlatArray.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrdered.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrderedNative.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListStableKeys.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Search/SearchExpandableReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Search/SearchReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFilter.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFuzzyOptions.svelte	completion.txt
+
+=== 281 docs/src/pages/framed/SearchMenu/CustomHighlight.svelte	completion.txt
+47:2 377 0 5ea8be00247a9c60
+47:6 377 0 5ea8be00247a9c60
+48:4 888 0 b95bda50b7ddd204
+48:14 888 0 b95bda50b7ddd204
+48:16 266 0 b168a7192eb0e126
+48:23 0 0 e3b0c44298fc1c14
+49:4 888 0 aab7eb4ea6b07742
+49:9 888 0 aab7eb4ea6b07742
+49:11 181 0 3e8bdf25f57d382b
+49:18 0 0 e3b0c44298fc1c14
+
+=== 0 docs/src/pages/framed/SearchMenu/DefaultSearchMenu.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/DisabledItems.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/GroupedResults.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/RecentSearches.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SearchInputSkeleton.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeDecoupled.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraLarge.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraSmall.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeLarge.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeSmall.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SkeletonState.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Select/SelectReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactiveOneWay.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/SessionStorage/SessionStorageObject.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Stack/StackHorizontalGap.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Stack/StackVerticalGap.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/StructuredList/StructuredListMultiSelect.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsConditional.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissible.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleContainer.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleIcons.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsNavigation.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflow.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowContainer.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowDismissible.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowIconOnly.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowTall.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsVerticalOverflow.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagIconReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetCustomOverflowTooltip.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetDismissible.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetGap.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMaxVisible.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMultiline.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetOverflow.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/Theme.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdown.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdownCustom.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemePersist.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelect.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelectCustom.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggle.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggleCustom.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeTokens.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/ToastNotification/ToastNotificationReusable.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Toggle/ToggleReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchClear.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionEvents.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconReactive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeView.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewActive.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewAutoCollapse.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckbox.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxCompact.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxIndependent.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseAll.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseNodes.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCompact.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewEvents.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandAll.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandNodes.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpanded.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterById.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterNodes.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewIcons.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewInlineEditing.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLazyLoad.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLinks.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectDeep.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectNode.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectShallow.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewPerformance.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNode.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNodeOptions.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewSlot.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewVirtualizeLazy.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/Header.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderMultipleSwitcher.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNav.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavClassic.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavCustomBreakpoint.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavExternalLinks.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavFixed.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavRail.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSearchMenu.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSideNavItems.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSwitcher.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderUtilities.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithModal.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithToast.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/PersistedHamburgerMenu.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenu.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuDefaultAvatar.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuSimple.svelte	completion.txt
+
+=== 0 docs/src/pages/framed/UserAvatar/UserAvatarModal.svelte	completion.txt
+
+=== 0 docs/src/pages/index.svelte	completion.txt
+
+=== 0 e2e/fixtures/AccordionFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/AccordionNestedFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/BreadcrumbFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/BreakpointFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ButtonFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/CheckboxFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/CheckboxGroupFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ClickableTileFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ComboBoxFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ComboButtonFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ComposedModalFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ContainedListFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ContentSwitcherFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ContextMenuFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/CopyButtonFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/DataTableFixture.svelte	completion.txt
+
+=== 392 e2e/fixtures/DataTableOverflowMenuFixture.svelte	completion.txt
+69:2 378 0 30c9ce7de042c312
+69:11 377 0 43a4a6d6bd12dd3f
+70:4 888 0 165bfe922d6d2df7
+70:11 888 0 165bfe922d6d2df7
+70:13 54 0 8b751d01ea4bb402
+70:17 54 0 8b751d01ea4bb402
+71:4 888 0 1c855f020d6e3e10
+71:7 888 0 1c855f020d6e3e10
+71:9 6 0 7a6bec66c9656d91
+71:15 6 0 7a6bec66c9656d91
+72:4 888 0 3f22c5d14442af16
+72:17 888 0 3f22c5d14442af16
+72:19 52 0 3ccc662990dd5d38
+72:23 52 0 e4d228959be12366
+
+=== 0 e2e/fixtures/DataTableVirtualFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/DatePickerFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/DatePickerTopLayerFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/DialogFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/DropdownFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ExpandableTileFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/FileUploaderAdvancedFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/FileUploaderFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/FloatingPortalDialogFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/FloatingPortalFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/FloatingPortalIntrinsicFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/FloatingPortalPopoverFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/InlineNotificationFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ItemsResyncFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/LinkFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/LocalStorageFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/MenuButtonFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ModalFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ModalWithDropdownsFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/MultiSelectFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/NotificationQueueFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/NumberInputFixture.svelte	completion.txt
+
+=== 509 e2e/fixtures/OverflowMenuFixture.svelte	completion.txt
+28:2 378 0 6c85b6d80ee1139e
+28:21 377 0 0c1f0da8af60a0ad
+29:4 888 0 49179be8392494e1
+29:11 888 0 49179be8392494e1
+29:13 51 0 9e6dcd7bb4934d3c
+29:17 51 0 ca675260b5af036b
+30:4 888 0 bff85267d927b9a3
+30:14 888 0 bff85267d927b9a3
+30:16 265 0 5d980ac85a161529
+30:23 0 0 e3b0c44298fc1c14
+31:4 888 0 0cd5d20b8b57c696
+31:10 888 0 0cd5d20b8b57c696
+31:12 50 0 c8a62fb210eb1fa2
+31:19 50 0 c8a62fb210eb1fa2
+32:4 888 0 7be0155635ce02ac
+32:17 888 0 7be0155635ce02ac
+32:19 51 0 b739d6b64b3b4ce5
+32:22 51 0 f1db74684b15217b
+
+=== 0 e2e/fixtures/PaginationFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/PaginationNavFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/PasswordInputFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/PinCodeInputFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/PopoverFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/PortalFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ProgressIndicatorFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/RadioButtonGroupFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/RadioTileFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/RangeSliderFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/SearchFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/SearchMenuFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/SelectFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/SelectableTileFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/SessionStorageFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/SliderFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/StructuredListFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TabsFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TabsOverflowFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TagFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TextAreaFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TextInputFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ThemeFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TimePickerFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ToastNotificationFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/ToggleFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionModalFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TooltipFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TooltipIconFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TooltipIconModalFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TooltipIconReactiveFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TooltipNarrowContainerFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TreeViewFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TreeViewMultiselectFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/TreeViewVirtualizeFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/UIShellFixture.svelte	completion.txt
+
+=== 0 e2e/fixtures/UserAvatarGroupFixture.svelte	completion.txt
+
+=== 0 examples/rollup/src/App.svelte	completion.txt
+
+=== 0 examples/sveltekit/src/routes/+layout.svelte	completion.txt
+
+=== 0 examples/sveltekit/src/routes/+page.svelte	completion.txt
+
+=== 0 examples/vite/src/App.svelte	completion.txt
+
+=== 0 src/ContextMenu/ContextMenuDivider.svelte	completion.txt
+
+=== 0 src/UIShell/HeaderPanelDivider.svelte	completion.txt
+
+=== 0 src/UIShell/HeaderPanelLinks.svelte	completion.txt
+
+=== 0 src/UIShell/HeaderUtilities.svelte	completion.txt
+
+=== 0 src/UIShell/ProfileMenuDivider.svelte	completion.txt
+
+=== 0 src/UIShell/SideNavItems.svelte	completion.txt
+
+=== 0 tests/Accordion/Accordion.disabled.test.svelte	completion.txt
+
+=== 0 tests/Accordion/Accordion.programmatic.test.svelte	completion.txt
+
+=== 0 tests/Accordion/Accordion.single.test.svelte	completion.txt
+
+=== 0 tests/AspectRatio/AspectRatio.test.svelte	completion.txt
+
+=== 0 tests/BadgeIndicator/BadgeIndicator.test.svelte	completion.txt
+
+=== 0 tests/Box/Box.test.svelte	completion.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.ariaCurrent.test.svelte	completion.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.labelText.test.svelte	completion.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.noTrailingSlash.test.svelte	completion.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.size.test.svelte	completion.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton-sm.test.svelte	completion.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton.test.svelte	completion.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.test.svelte	completion.txt
+
+=== 0 tests/Breakpoint/Breakpoints.test.svelte	completion.txt
+
+=== 0 tests/Button/Button.test.svelte	completion.txt
+
+=== 0 tests/Button/ButtonPortalAdjacent.test.svelte	completion.txt
+
+=== 0 tests/Button/HeaderGlobalActionPortal.test.svelte	completion.txt
+
+=== 0 tests/Checkbox/Checkbox.skeleton.test.svelte	completion.txt
+
+=== 0 tests/Checkbox/Checkbox.slot.test.svelte	completion.txt
+
+=== 0 tests/Checkbox/CheckboxGroupStaticSelected.test.svelte	completion.txt
+
+=== 0 tests/Checkbox/CheckboxReadonlyChange.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCopyButton.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCustomEvents.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandable.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandedByDefault.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetInline.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetMultiline.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsButton.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSingle.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSpan.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithCustomCopyText.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithHideShowMore.test.svelte	completion.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithWrapText.test.svelte	completion.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/ComboBox/ComboBox.slot.test.svelte	completion.txt
+
+=== 0 tests/ComboBox/ComboBoxDuplicateIds.test.svelte	completion.txt
+
+=== 0 tests/ComboBox/ComboBoxGenerics.test.svelte	completion.txt
+
+=== 0 tests/ComboBox/ComboBoxIconSlots.test.svelte	completion.txt
+
+=== 0 tests/ComboBox/ComboBoxItemIcon.test.svelte	completion.txt
+
+=== 0 tests/ComboButton/ComboButton.slot.test.svelte	completion.txt
+
+=== 0 tests/ComposedModal/ComposedModalFocusReturn.test.svelte	completion.txt
+
+=== 0 tests/ComposedModal/ComposedModalStacked.test.svelte	completion.txt
+
+=== 0 tests/ContainedList/ContainedList.labelChildren.test.svelte	completion.txt
+
+=== 0 tests/ContainedList/ContainedListItem.action.test.svelte	completion.txt
+
+=== 0 tests/ContainedList/ContainedListItem.href.test.svelte	completion.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.custom.test.svelte	completion.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.disabled.test.svelte	completion.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.iconOnlyMixed.test.svelte	completion.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrast.test.svelte	completion.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrastIconOnly.test.svelte	completion.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.nested.test.svelte	completion.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.size.test.svelte	completion.txt
+
+=== 0 tests/ContextMenu/ContextMenu.target.test.svelte	completion.txt
+
+=== 0 tests/ContextMenu/ContextMenuOption.slot.test.svelte	completion.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableCustomBoth.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableCustomDescription.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableCustomSlots.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableDeepNesting.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableExpandIcon.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableExpandableDuplicateIds.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableExplicitGenerics.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableHiddenColumnSearch.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableRefilterOnRowsChange.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DataTableSkeleton.test.svelte	completion.txt
+
+=== 0 tests/DataTable/DuplicateDataTables.test.svelte	completion.txt
+
+=== 0 tests/DataTable/ToolbarSearchGenerics.test.svelte	completion.txt
+
+=== 0 tests/DatePicker/DatePicker.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/DatePicker/DatePickerInput.slot.test.svelte	completion.txt
+
+=== 0 tests/Disclosure/DisclosureSummaryProp.test.svelte	completion.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/Dropdown/Dropdown.slot.test.svelte	completion.txt
+
+=== 0 tests/Dropdown/DropdownDuplicateIds.test.svelte	completion.txt
+
+=== 0 tests/Dropdown/DropdownGenerics.test.svelte	completion.txt
+
+=== 0 tests/Dropdown/DropdownIconSlots.test.svelte	completion.txt
+
+=== 0 tests/Dropdown/DropdownItemIcon.test.svelte	completion.txt
+
+=== 0 tests/FileUploader/FileUploaderButton.slot.test.svelte	completion.txt
+
+=== 0 tests/FileUploader/FileUploaderDropContainer.slot.test.svelte	completion.txt
+
+=== 0 tests/Heading/Heading.test.svelte	completion.txt
+
+=== 0 tests/IconIndicator/IconIndicator.test.svelte	completion.txt
+
+=== 0 tests/InlineLoading/InlineLoading.test.svelte	completion.txt
+
+=== 0 tests/InlineNotification/InlineNotificationActionHref.test.svelte	completion.txt
+
+=== 0 tests/InlineNotification/InlineNotificationCustom.test.svelte	completion.txt
+
+=== 0 tests/InlineNotification/InlineNotificationSubtitleSlot.test.svelte	completion.txt
+
+=== 0 tests/InlineNotification/InlineNotificationTitleSlot.test.svelte	completion.txt
+
+=== 0 tests/Link/Link.test.svelte	completion.txt
+
+=== 0 tests/Link/OutboundLink.test.svelte	completion.txt
+
+=== 0 tests/Loading/Loading.test.svelte	completion.txt
+
+=== 0 tests/LocalStorage/LocalStorage.test.svelte	completion.txt
+
+=== 0 tests/Menu/MenuItem.slot.test.svelte	completion.txt
+
+=== 0 tests/Menu/MenuItem.test.svelte	completion.txt
+
+=== 0 tests/MenuButton/MenuButton.slot.test.svelte	completion.txt
+
+=== 0 tests/Modal/ModalFocusReturn.test.svelte	completion.txt
+
+=== 0 tests/Modal/ModalStacked.test.svelte	completion.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/MultiSelect/MultiSelect.slot.test.svelte	completion.txt
+
+=== 0 tests/MultiSelect/MultiSelectDuplicateIds.test.svelte	completion.txt
+
+=== 0 tests/MultiSelect/MultiSelectGenerics.test.svelte	completion.txt
+
+=== 0 tests/MultiSelect/MultiSelectItemToStringId.test.svelte	completion.txt
+
+=== 0 tests/NumberInput/NumberInput.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/NumberInput/NumberInputCustom.test.svelte	completion.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.allDisabled.test.svelte	completion.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabled.test.svelte	completion.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabledLink.test.svelte	completion.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.preventDefault.test.svelte	completion.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuItem.icons.test.svelte	completion.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuPrimaryFocus.test.svelte	completion.txt
+
+=== 0 tests/PasswordInput/PasswordInput.slot.test.svelte	completion.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/Portal/Portal.multiple.test.svelte	completion.txt
+
+=== 0 tests/ProgressBar/ProgressBar.slot.test.svelte	completion.txt
+
+=== 0 tests/ProgressBar/ProgressBar.test.svelte	completion.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepIconSlot.test.svelte	completion.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepStandalone.test.svelte	completion.txt
+
+=== 0 tests/RadioButton/RadioButtonCustom.test.svelte	completion.txt
+
+=== 0 tests/RadioButton/RadioButtonReadonlyChange.test.svelte	completion.txt
+
+=== 0 tests/RadioTile/RadioTile.group.test.svelte	completion.txt
+
+=== 0 tests/RadioTile/RadioTile.single.test.svelte	completion.txt
+
+=== 0 tests/RadioTile/RadioTileCustom.test.svelte	completion.txt
+
+=== 0 tests/RecursiveList/RecursiveList.hierarchy.test.svelte	completion.txt
+
+=== 0 tests/RecursiveList/RecursiveList.test.svelte	completion.txt
+
+=== 0 tests/Search/Search.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/Search/Search.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/Search/Search.slot.test.svelte	completion.txt
+
+=== 0 tests/Search/SearchSkeleton.test.svelte	completion.txt
+
+=== 0 tests/SearchMenu/SearchMenuSkeleton.test.svelte	completion.txt
+
+=== 0 tests/Select/Select.falsy.test.svelte	completion.txt
+
+=== 0 tests/Select/Select.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/Select/Select.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/Select/Select.skeleton.test.svelte	completion.txt
+
+=== 0 tests/Select/Select.slot.test.svelte	completion.txt
+
+=== 0 tests/SessionStorage/SessionStorage.test.svelte	completion.txt
+
+=== 0 tests/ShapeIndicator/ShapeIndicator.test.svelte	completion.txt
+
+=== 0 tests/Snippets/Snippets.test.svelte	completion.txt
+
+=== 0 tests/Stack/Stack.test.svelte	completion.txt
+
+=== 0 tests/StructuredList/StructuredListCustom.test.svelte	completion.txt
+
+=== 0 tests/StructuredList/StructuredListCustomIcon.test.svelte	completion.txt
+
+=== 0 tests/StructuredList/StructuredListInputStandalone.test.svelte	completion.txt
+
+=== 0 tests/Tabs/TabIconSecondaryLabel.test.svelte	completion.txt
+
+=== 0 tests/Tabs/TabSecondaryLabel.test.svelte	completion.txt
+
+=== 0 tests/Tabs/TabsAllDisabled.test.svelte	completion.txt
+
+=== 0 tests/Tag/SelectableTag.test.svelte	completion.txt
+
+=== 0 tests/Tag/Tag.test.svelte	completion.txt
+
+=== 0 tests/TagSet/TagSet.customTooltip.test.svelte	completion.txt
+
+=== 0 tests/Text/Text.test.svelte	completion.txt
+
+=== 0 tests/TextArea/TextArea.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/TextArea/TextArea.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/TextArea/TextAreaCustom.test.svelte	completion.txt
+
+=== 0 tests/TextInput/TextInput.fluidSkeleton.test.svelte	completion.txt
+
+=== 0 tests/TextInput/TextInputCustom.test.svelte	completion.txt
+
+=== 0 tests/TextInput/TextInputInlineLabelChildren.test.svelte	completion.txt
+
+=== 0 tests/Theme/ThemeDropdown.test.svelte	completion.txt
+
+=== 0 tests/Theme/ThemeDropdownCustom.test.svelte	completion.txt
+
+=== 0 tests/Theme/ThemeSelect.test.svelte	completion.txt
+
+=== 0 tests/Theme/ThemeSelectCustom.test.svelte	completion.txt
+
+=== 0 tests/Theme/ThemeSelectExported.svelte	completion.txt
+
+=== 0 tests/Theme/ThemeToggle.test.svelte	completion.txt
+
+=== 0 tests/Theme/ThemeToggleCustom.test.svelte	completion.txt
+
+=== 0 tests/Tile/RadioTileStandalone.test.svelte	completion.txt
+
+=== 0 tests/Tile/SelectableTileGroup.slot.test.svelte	completion.txt
+
+=== 0 tests/Tile/SelectableTileStandalone.test.svelte	completion.txt
+
+=== 0 tests/Tile/Tile.test.svelte	completion.txt
+
+=== 0 tests/Tile/TileGroup.slot.test.svelte	completion.txt
+
+=== 0 tests/TimePicker/TimePicker.fluidForm.test.svelte	completion.txt
+
+=== 0 tests/TimePicker/TimePickerSelect.slot.test.svelte	completion.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCaptionSlot.test.svelte	completion.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCustom.test.svelte	completion.txt
+
+=== 0 tests/ToastNotification/ToastNotificationSubtitleSlot.test.svelte	completion.txt
+
+=== 0 tests/ToastNotification/ToastNotificationTitleSlot.test.svelte	completion.txt
+
+=== 0 tests/Toggle/ToggleSkeleton.slot.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipAlignments.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipCustomContent.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipCustomIcon.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipDefault.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipDirections.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipEvents.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipFooterFocus.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipFooterStandalone.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipHideIcon.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipNoLabel.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipOpen.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipPortalDirections.test.svelte	completion.txt
+
+=== 0 tests/Tooltip/TooltipTwoInstancesFocus.test.svelte	completion.txt
+
+=== 0 tests/TooltipDefinition/TooltipDefinitionPortal.test.svelte	completion.txt
+
+=== 0 tests/TooltipIcon/TooltipIconPortal.test.svelte	completion.txt
+
+=== 0 tests/TreeView/TreeView.getNode.test.svelte	completion.txt
+
+=== 0 tests/TreeView/TreeView.showNode.idEscape.test.svelte	completion.txt
+
+=== 0 tests/TreeView/TreeView.slot.test.svelte	completion.txt
+
+=== 0 tests/TreeView/TreeViewDuplicateIds.test.svelte	completion.txt
+
+=== 0 tests/UIShell/Header.slot.test.svelte	completion.txt
+
+=== 0 tests/UIShell/HeaderAction.slot.test.svelte	completion.txt
+
+=== 0 tests/UIShell/HeaderGlobalAction.badge.test.svelte	completion.txt
+
+=== 0 tests/UIShell/HeaderNavItemIcon.test.svelte	completion.txt
+
+=== 0 tests/UIShell/HeaderNavKeyboard.test.svelte	completion.txt
+
+=== 0 tests/UIShell/HeaderSearchIcon.test.svelte	completion.txt
+
+=== 0 tests/UIShell/HeaderSwitcher.test.svelte	completion.txt
+
+=== 0 tests/UIShell/HeaderUtilities.test.svelte	completion.txt
+
+=== 0 tests/UIShell/ProfileMenuHeader.test.svelte	completion.txt
+
+=== 0 tests/UIShell/ProfileMenuItem.test.svelte	completion.txt
+
+=== 0 tests/UIShell/ProfileMenuList.test.svelte	completion.txt
+
+=== 0 tests/UserAvatar/UserAvatar.test.svelte	completion.txt
+
+=== 0 tests/UserAvatarGroup/UserAvatarGroup.test.svelte	completion.txt
+

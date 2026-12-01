@@ -308,9 +308,17 @@ impl Svelte {
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
             let markup = Markup::new(component, text);
             let items = completion::completions(&markup, text, offset, markdown);
-            let items = (items.into_iter())
+            let mut items: Vec<_> = (items.into_iter())
                 .map(|item| completion_item(&lines, item))
                 .collect();
+            // The official server lists its HTML part's completions, then its CSS part's.
+            let sheet = stylesheet::of(component, text).ok().flatten();
+            let style = sheet.and_then(|sheet| {
+                stylesheet::completion::completions(sheet, text, offset, markdown)
+            });
+            items.extend(
+                (style.into_iter().flatten()).map(|item| stylesheet_completion_item(&lines, item)),
+            );
             Some(CompletionResponse::from(CompletionList {
                 is_incomplete: false,
                 items,
@@ -356,6 +364,56 @@ fn completion_item(lines: &LineIndex, item: Completion) -> CompletionItem {
             .into(),
         ),
         command: item.suggest_again.then(|| Command {
+            title: "Suggest".to_owned(),
+            command: "editor.action.triggerSuggest".to_owned(),
+            ..Command::default()
+        }),
+        data: Some(super::router::COMPLETE.into()),
+        ..CompletionItem::default()
+    }
+}
+
+/// A style sheet's completion `item` as the protocol's.
+fn stylesheet_completion_item(
+    lines: &LineIndex,
+    item: stylesheet::completion::Item,
+) -> CompletionItem {
+    use stylesheet::completion::{Documentation as Written, ItemKind};
+    use tower_lsp_server::gen_lsp_types::CompletionItemTag;
+
+    let kind = match item.kind {
+        ItemKind::Function => CompletionItemKind::Function,
+        ItemKind::Variable => CompletionItemKind::Variable,
+        ItemKind::Property => CompletionItemKind::Property,
+        ItemKind::Unit => CompletionItemKind::Unit,
+        ItemKind::Value => CompletionItemKind::Value,
+        ItemKind::Keyword => CompletionItemKind::Keyword,
+        ItemKind::Color => CompletionItemKind::Color,
+    };
+    let documentation = item.documentation.map(|contents| match contents {
+        Written::Markup { markdown, value } => Documentation::MarkupContent(MarkupContent {
+            kind: markup_kind(markdown),
+            value,
+        }),
+        Written::Text(value) => Documentation::String(value),
+    });
+    let (span, new_text) = item.edit;
+    CompletionItem {
+        label: item.label,
+        kind: Some(kind),
+        detail: item.detail,
+        documentation,
+        tags: item.deprecated.then(|| vec![CompletionItemTag::Deprecated]),
+        sort_text: item.sort_text,
+        insert_text_format: item.snippet.then_some(InsertTextFormat::Snippet),
+        text_edit: Some(
+            TextEdit {
+                range: super::convert::range(lines, span),
+                new_text,
+            }
+            .into(),
+        ),
+        command: item.retrigger.then(|| Command {
             title: "Suggest".to_owned(),
             command: "editor.action.triggerSuggest".to_owned(),
             ..Command::default()

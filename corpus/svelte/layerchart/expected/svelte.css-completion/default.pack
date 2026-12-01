@@ -1,0 +1,4725 @@
+# rsvelte pack 1
+=== 0 docs/src/content/guides/layers/FeatureTable.svelte	completion.txt
+
+=== 0 docs/src/content/guides/scales/DomainRangeChart.svelte	completion.txt
+
+=== 0 docs/src/content/guides/scales/ResizableRect.svelte	completion.txt
+
+=== 0 docs/src/content/guides/styles/color-schemes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/bar-chart.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal-with-range.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/sloped.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical-with-rotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/band-scale-on-axis.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/band-scale-on-value.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/line-to-point.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/link-callouts.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-axis-with-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-series-with-line-and-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-series-with-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/series-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/us-cities.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/world-landmarks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(multiple).svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(single).svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(value).svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/hide-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-fill-multiple.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-lower-bound.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-range.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-upper-bound.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/label-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-gradient-range.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-lower-bound.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-range.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-upper-bound.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/clock.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/color-wheel.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/concentric.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/draggable-arc.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/gauge-gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/gauge.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/label-direction.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/partial-arc.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/segmented-arc-clip-mask.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/segmented-arc.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/speedometer.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Arc/tween-value-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/gradient-with-text.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-fixed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-offset.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-percent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-arc.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-individual.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-motion-spring.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-motion-tween.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-start-180.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-start-90.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-track-color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ArcChart/series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/clip-tween-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/clipped-area-on-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/explicit-axis-ticks-min-max.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/gradient-separate-stroke.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/highlight-color-based-on-value-using-color-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/highlight-color-based-on-value-using-tooltip-slot-prop.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-using-overrides.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-with-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/oscilloscope-ridgeline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/ridgeline-kde.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/ridgeline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/stack-with-gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/stack.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-lineargradient-over-under.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-lineargradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-rectclippath-over-under.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-rectclippath.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/tween-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/with-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Area/with-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/all-zero.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/band-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/brush-sync.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/curve.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/custom-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/custom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/default-series-label.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/funnel.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/line-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/markers.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/motion-tween.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/null-gaps.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/point-annotations.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/point-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/points.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/radial.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/range-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-individual-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-overlap.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-point-annotations.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-point-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-separate-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-diverging.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-expand.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-tooltip-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/single-axis-x.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/single-axis-y.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/sparkline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/threshold-gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/threshold.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-external.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-fixed-with-hide-delay.svelte	completion.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-locking.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/arrow-markers.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/axis-label-placement-left-right.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/axis-label-placement-top-bottom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/barchart-tickspacing.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/barchart-xinterval-xinset.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/explicit-ticks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/extent-ticks-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/grid-dashed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/grid.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/hide-zero-filter.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/hide-zero-format.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/inject-ticks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/integer-only-filter.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/integer-only-format.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/labels-next-hash.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/linechart-tickspacing.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/log-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/multiline-tick-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-and-rules-separate-grid.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-and-rules.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-with-single-rule.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-same-placement-bottom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-same-placement-right.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/override-axis-ticks-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/placement-bottom-left-rule.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/placement-bottom-left.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/placement-top-right-rule.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/placement-top-right.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/radial-grid.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/radial-rule.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/remove-tick-marks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/rotate-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/tick-count.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/tick-label-styling.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/tick-spacing.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto-format-filtering.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto-multiline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-brush-multiline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-explicit-multiline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-explicit.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Axis/utc-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/axis-labels-inside-bars-using-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/axis-labels-inside-bars.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/both-axis-grid-align-between.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/both-axis-grid.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-band.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-pan-zoom-band.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-pan-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/color-bars-class.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/color-per-value.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/color-threshold.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/color-using-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/company-race.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/custom-chart.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/custom-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-dense-lanes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-dense.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-lanes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-civilization-timeline-dense.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-civilization-timeline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-points-color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-points.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/duration.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/dynamic-height.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/facet-stack-long-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-long-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-bar-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-series-long-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-long-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-series-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/highlight-below-marks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-date-time-count.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-date-time-interval.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-random-distribution.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/labels-inside-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/labels-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/language-race.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-custom-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-group-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-stack-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/line-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/motion-tween.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/oscilloscope-frequency.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/override-axis-ticks-with-custom-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-band.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-domain-extent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-scale-extent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/point-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-color-per-value.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-duration.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-grid-between.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical-arcpadding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical-yrange.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-weather.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-multiple.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-single.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-value.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/remove-rounding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/scale-override.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-diverging.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-as-percent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-label-gap.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-split-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series-stack-separate-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/single-axis-x.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/single-axis-y.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/single-dimension.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/single-stack-with-indicator.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-fixed-position-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-negative-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph-with-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-long-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-diverging.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-expand.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-padded.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval-with-inset.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/tooltip-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/vertical-default.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/vertical-fixed-width.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BarChart/waterfall.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-average-annotation-rule.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-calculated-value-domain-negative.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-calculated-value-domain-positive.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-candlestick-bars.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-click-handler.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-customize-individual-styles.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped-and-stacked.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped-stacked-or-both-transition.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-highlight-individual-bar-line.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-highlight-individual-bar.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-inside-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-limit-ticks-count.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-limit-ticks-second-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-multiple-diverging.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-multiple-overlapping.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-outside-labels-default.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-rounded-right-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stacked-percent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stacked.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stagger-tween-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-inset.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-interval.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-missing-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-bar-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-clipped-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tween-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-with-grid-on-top-mix-blend.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-with-grid-on-top.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-average-annotation-rule.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-calculated-value-domain-negative.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-calculated-value-domain-positive.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-click-handler.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-customize-individual-styles.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-fixed-width.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped-and-stacked.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped-stacked-or-both-transition.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-highlight-individual-bar-line.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-highlight-individual-bar.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-inside-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-limit-ticks-count.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-limit-ticks-second-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-diverging-rounded-specific.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-diverging.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-overlapping.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-outside-labels-default.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-rounded-top-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stacked-percent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stacked.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount-rounded-edge.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-inset.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-interval-months.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-missing-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-bar-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-clipped-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tween-on-mount-rounded-edge.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tween-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-with-grid-on-top-mix-blend.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-with-grid-on-top.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BoxPlot/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BoxPlot/horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BoxPlot/pre-computed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BoxPlot/styled.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BoxPlot/with-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BoxPlot/with-violin.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Brush/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Brush/html.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Brush/programmatic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Brush/region.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Brush/two-dimensional.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Brush/vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/constant-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/flame-chart.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/handle-arrows.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/handle-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(both-axis-area).svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(x-axis).svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(y-axis).svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/max-window.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/min-max-extent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/minimap.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/programmatic-control.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/selection.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(clip-data).svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(clip-data-y-axis).svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(filter-data).svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/simple-styling.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/snap-to-month.svelte	completion.txt
+
+=== 281 docs/src/examples/components/BrushContext/striped-background.svelte	completion.txt
+18:1 377 0 6047dce385081e57
+18:29 377 0 6047dce385081e57
+19:2 888 0 4ea762891de325b3
+19:9 888 0 4ea762891de325b3
+19:11 238 0 73ee062ecbbb5411
+19:79 0 0 e3b0c44298fc1c14
+20:2 888 0 79a5765cab927773
+20:12 888 0 79a5765cab927773
+20:14 265 0 840d20ab360bd52c
+24:3 0 0 e3b0c44298fc1c14
+
+=== 0 docs/src/examples/components/BrushContext/synced-brushes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/BrushContext/tooltip-interop.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/90-days.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/fixed-cell-size.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/html-with-padding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/last-month.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/multiple-years.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/responsive-cell-size-default.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Calendar/rounded-cells.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Cell/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Cell/circle.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Cell/color-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Cell/punchcard.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Cell/rounded-insets.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/compound-common-scale-with-extra-marks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/compound-dual-axis-with-single-chart-using-remapped-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/compound-dual-axis-with-stacked-charts.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-and-overridden-marks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-with-inverted-range-top-down.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/data-chart-multi.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/data-chart-single.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/data-mark-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/data-primitive-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/data-series-chart-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/data-series-separate-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-bars.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-band.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-overview.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-summary.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-composed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-grid.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-lines.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-non-faceted-marks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-spacing.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-two-dimensional.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-wrap.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-x.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/facet-y.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/mixed-marks-with-stack-long-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chart/mixed-marks-with-stack.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/coordinated-views.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/faceted-group.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/highlight-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/minimap.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/programmatic-control.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-brushes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-legend.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chord/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chord/directed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chord/gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chord/hover.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Chord/ticks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Circle/color-via-ordinal-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Circle/color-via-threshold-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Circle/data-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-attributes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-classes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-css-variables.svelte	completion.txt
+
+=== 0 docs/src/examples/components/CircleLegend/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/CircleLegend/label-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/CircleLegend/scale-types.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ClipPath/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ClipPath/clip-snippet.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ClipPath/inverted.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ClipPath/use-id.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ColorRamp/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ColorRamp/pixelated.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ColorRamp/schemes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Contour/sampled-interactive.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Contour/sampled.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-filled-interactive.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-filled.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-lines.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dagre/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dagre/software-user-flow.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dagre/tcp-state-diagram.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Density/bandwidth.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Density/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Density/stroke-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Density/thresholds.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Density/walmart.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/anchor.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/bank-failures.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/beeswarm.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/duration-bars-dense-lanes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/grouped-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/grouped-vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/image-beeswarm.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/penguins.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/tech-layoffs.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/text-beeswarm.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/timeline-bidirectional.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/timeline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Dodge/variable-radius.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Ellipse/color-via-ordinal-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Ellipse/color-via-threshold-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Ellipse/data-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-attributes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-classes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-css-variables.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/beeswarm.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/collision-detection.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/disjoint-graph.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/games-industry-layoffs.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/graph-drag.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/graph-playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/lattice.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/layoffs-by-industry.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/text.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/tree.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Frame/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Frame/border.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Frame/full.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Frame/gradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoCircle/earthquake-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoCircle/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoClipPath/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoLegend/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoLegend/canvas-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoLegend/stacked-units.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoLegend/tick-format.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoLegend/ticks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoLegend/variants.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/animated-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/bubble-map.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/choropleth.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/eclipses-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/interpolating-projections.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/paint-brush-selection.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/sketchy-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/spike-map.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/submarine-cables-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/timezones.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-canvas-scale-extent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-canvas.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-globe-constrain.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-globe-inertia.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-projection.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/translucent-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-country-map.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state-with-counties.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state-with-surrounding-states.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoProjection/geojson-preview.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoProjection/satellite.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoProjection/shapefile-preview.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoProjection/topojson-preview.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoProjection/true-size-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoProjection/true-size.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoRaster/globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoRaster/planets.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoRaster/projections.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoRaster/textures.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoRaster/tiles-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoSpline/draggable-globe.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoSpline/world-map.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoTile/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoTile/clipped.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable-seamless-layers.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable-with-padding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Graticule/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/band-scale-between.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/band-scale-default.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/dashed-lines.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/explicit-ticks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/inject-tick-value.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/integer-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/padding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/radial-linear.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/radial.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/tick-count-null.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/tick-count.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/x-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Grid/y-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Group/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Group/data-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Image/country-flags.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Image/pixel-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Image/planets.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Image/sports-logos.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Image/us-presidents.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Labels/voronoi-geo.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Labels/voronoi.svelte	completion.txt
+
+=== 535 docs/src/examples/components/Layer/all-3-layers.svelte	completion.txt
+27:1 377 0 4c7b43c93a3a6c6f
+27:19 377 0 4c7b43c93a3a6c6f
+28:2 888 0 6a46a0ae9e1fdc3e
+28:18 888 0 6a46a0ae9e1fdc3e
+28:20 56 0 1e7c33d4e9cc7005
+28:26 56 0 1e7c33d4e9cc7005
+29:2 888 0 7999ddce746a2749
+29:11 888 0 7999ddce746a2749
+29:13 50 0 2efc8b4becf0b7a6
+29:43 50 0 24f7dca8fdc39f62
+32:2 402 0 d77d06eebc12ce86
+37:3 888 0 4d2dc6cdb5ca0e0d
+37:12 888 0 4d2dc6cdb5ca0e0d
+37:14 28 0 dee846826f0ab38d
+37:45 0 0 e3b0c44298fc1c14
+43:3 888 0 747fc36768d0e547
+43:12 888 0 747fc36768d0e547
+43:14 28 0 5937530d80458523
+43:47 0 0 e3b0c44298fc1c14
+
+=== 0 docs/src/examples/components/Legend/chart-integration.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/chart-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/children-override.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/click-handler.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/diverging-sqrt.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/diverging.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/ordinal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/quantile.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/quantize.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/responsive-swatches.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-log.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-quantile.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-sqrt.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/sequential.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/sqrt.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/square-swatch.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/styling.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/threshold.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Legend/vertical-orientation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Line/color-via-ordinal-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Line/color-via-threshold-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Line/data-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-attributes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-classes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-css-variables.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/axis-labels-inside.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/brush-pan-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/bump-state-population-ranks.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/curve.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/custom-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/custom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/default-series-label.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/draw.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/dynamic-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/gradient-encoding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/gradient-threshold.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/labels-with-points.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/labels-within-points.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/large-radial-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/large-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/legend.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/line-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/long-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/motion-tween.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/null-dashed-gaps.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/null-gaps.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/oscilloscope-time.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/override-color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-custom-constrain.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-domain-extent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-with-overview.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-dimension-arrays-processed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-dimension-arrays.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-series-arrays.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-streaming.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-wide-data-processed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-wide-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/persist-brush-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/persist-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/point-annotations.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/points.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/radar-rounded.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/radar-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/radar.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/range-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-custom-highlight-point.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-individual-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-labels-hover.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-point-annotations.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-point-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-programmatic-control.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-separate-data-diff-length.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-separate-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series-with-nulls.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/single-axis-x.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/single-axis-y.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/smart-labels-with-points.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-fixed-position-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-within-a-paragraph-with-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-within-a-paragraph.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-zero-axis.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/svelte-milestones.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/threshold.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/tooltip-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LineChart/vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LinearGradient/direction-with-custom-colors.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LinearGradient/explicit-offsets.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LinearGradient/tailwind-colors.svelte	completion.txt
+
+=== 0 docs/src/examples/components/LinearGradient/units.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Link/bended-arrows.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Link/curves.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Link/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Link/types.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Marker/line.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Marker/orientation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Marker/spline-w-thicker-stroke.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Marker/spline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Marker/styling.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Month/90-days.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Month/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Month/custom-cell-size.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Month/multiple-years.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Month/without-day-numbers.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Month/without-month-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/MotionPath/repeat-indefinitely.svelte	completion.txt
+
+=== 0 docs/src/examples/components/MotionPath/rotate-object-with-path.svelte	completion.txt
+
+=== 0 docs/src/examples/components/MotionPath/sync-with-draw.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pack/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Partition/filterable.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Partition/flame-graph.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Partition/horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Partition/sunburst.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Partition/vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Path/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/circles-custom-pattern-svg-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/circles.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/lineargradient-as-pattern.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/lines-custom-pattern-svg-only.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/lines.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/rects.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/with-fill-color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pattern/with-lineargradient.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/default-slot-render-each-arc.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/disable-sorting.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/inner-radius-negative.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/inner-radius-positive.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/labels-centroid-multiple.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/labels-centroid.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer-radial.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer-with-padding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/multiple-data-prop.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/offset.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/outer-radius.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/pad-angle-with-inner-radius.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/pad-angle.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/partial-range-chart-xrange.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/partial-range-range-prop.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/placement-center.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/placement-left.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/placement-right.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/tooltip-with-arcs-slot.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Pie/tweened.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/arc-props.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/arc.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-data-prop.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-interpolator.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-scheme.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-variables.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/donut-with-text.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/donut.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/labels-callout.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-custom-label.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-placement.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-programmatic-control.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-responsive.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-with-padding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/legend.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/motion-spring.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/motion-tween.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/offset-slice.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-custom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-left.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-right.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-fixed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-offset.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-percent.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/segments.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/series-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/series-props.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/PieChart/tooltip-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Point/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Points/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Points/color-via-class.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Points/color-via-fill.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Points/color-via-ordinal-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Points/color-via-threshold-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Points/with-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Points/with-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/10-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/12-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/14-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/16-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/18-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/20-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/6-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/8-point-star.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/arrow.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/color-via-ordinal-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/color-via-threshold-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/cross.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/data-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/diamond.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/hexagon.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/octagon.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/parallelogram.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/pentagon.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/rectangle.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/rhombus.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/square.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/trapezoid.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Polygon/triangle.svelte	completion.txt
+
+=== 0 docs/src/examples/components/RadialGradient/focal-location-and-radius-with-custom-colors.svelte	completion.txt
+
+=== 0 docs/src/examples/components/RadialGradient/spreadmethod.svelte	completion.txt
+
+=== 0 docs/src/examples/components/RadialGradient/tailwind-colors.svelte	completion.txt
+
+=== 0 docs/src/examples/components/RadialGradient/units.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Raster/mandelbrot.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Raster/math-functions.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Raster/sampled.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Raster/volcano.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Raster/with-contour-overlay.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rect/color-via-ordinal-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rect/color-via-threshold-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rect/data-mode-edge.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rect/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-attributes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-classes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-css-variables.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/annotation-x.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/annotation-y.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-top-right.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-x-negative.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-x-y.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-y-negative.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick-open-close-line-color.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick-with-brushing.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-band.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-date.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-range.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/data-y-range.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Rule/lollipop.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Sankey/complex.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Sankey/hierarchy.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Sankey/node-select.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Sankey/simple.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Sankey/tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/custom-tooltip.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/custom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/date-series-color-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-baseline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-nice.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-padding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/line-annotation.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/point-annotations.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/punchcard.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/radius-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-both.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-axis-x.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-axis-y.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-dimension.svelte	completion.txt
+
+=== 0 docs/src/examples/components/ScatterChart/tooltip-click.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/basic-start-and-end-snippets.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/draw.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/end-slot-with-draw-with-value.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/end-snippet-with-draw.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/gradient-encoding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/gradient-threshold.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/label-using-start-end-snippets.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/markers-arrows.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/math-formula.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-using-overrides.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-with-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-brush.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-faceted.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-mixed.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/radial-line-with-areas.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/radial-multi-year-lines.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/radial-radar.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/stroke-grouping-with-legend.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/stroke-grouping.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/tween-on-mount.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/tweened.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/vertical.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/with-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Spline/with-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/color-via-ordinal-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/color-via-threshold-scale.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/data-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/segments.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/truncate-axis-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/word-wrap-axis-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Text/word-wrap-with-explicit-newline.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Threshold/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Threshold/with-labels.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Threshold/with-tooltip-and-highlight.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/anchor-location.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/area.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/color-swatch-using-theme.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/color-swatch.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/custom-content.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/data-snapping.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/disable-motion.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/duration.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/externally-access-tooltip-data.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/invert-variant.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-overlapping-bars.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-overlapping-durations.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis-scaleband.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/portal-overflow.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/programmatic-control.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/scatter-plot.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/simple-bars.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/single-date-time.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tooltip/stacked-area.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Trail/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Trail/curves.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Trail/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Trail/tdf-stage.svelte	completion.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-axes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-html-image.svelte	completion.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-svg-image.svelte	completion.txt
+
+=== 0 docs/src/examples/components/TransformContext/planet-distances.svelte	completion.txt
+
+=== 0 docs/src/examples/components/TransformContext/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/TransformContext/scroll-activation-key.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tree/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tree/html-nodes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Tree/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Treemap/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Treemap/complex.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Treemap/nested-filter.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Treemap/nested-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Treemap/playground.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Treemap/stacked-zoom.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Vector/anchor.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Vector/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Vector/data-mode.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Vector/election-wind-map.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Vector/shapes.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Vector/wind-map.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Violin/bandwidth.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Violin/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Violin/horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Violin/with-box-median.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Voronoi/radius.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/auto-multiple.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/band-padding.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/basic.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/circular-cells.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/custom-symbol.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/horizontal.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/months.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-by-birth-year.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-by-sex.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-weight-by-sex.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/penguins.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/stacked.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/survey.svelte	completion.txt
+
+=== 0 docs/src/examples/components/Waffle/unit-multiple.svelte	completion.txt
+
+=== 0 docs/src/examples/utils/pivot/pivot-longer.svelte	completion.txt
+
+=== 0 docs/src/examples/utils/pivot/pivot-wider.svelte	completion.txt
+
+=== 0 docs/src/examples/utils/stats/compute-box-stats.svelte	completion.txt
+
+=== 0 docs/src/examples/utils/stats/kde.svelte	completion.txt
+
+=== 0 docs/src/lib/components/DocsMenu.svelte	completion.txt
+
+=== 0 docs/src/lib/components/Example.svelte	completion.txt
+
+=== 0 docs/src/lib/components/Logo.svelte	completion.txt
+
+=== 0 docs/src/lib/components/OpenWithButton.svelte	completion.txt
+
+=== 0 docs/src/lib/components/PromiseExample.svelte	completion.txt
+
+=== 0 docs/src/lib/components/SourceExample.svelte	completion.txt
+
+=== 0 docs/src/lib/components/Stats.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/AnnotationRangePointLineControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/ArcControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/ArcPlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/AreaPlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/AxisControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/BarsControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/ColorRampControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/DagreControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/DagrePlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/ForceGraphPlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/ForceSimluationControls2.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/ForceSimulationControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/ForceTextControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoCircleEarthquakeControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoCirclePlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoContextPlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathGlobeControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathGlobeControls2.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathProjectionControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathStatesControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathSubmarineControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathTimezonesControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoPointControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GeoTileControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/GraticuleControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/HistogramControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/LineChartControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/LinkControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/MarkerControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/MarkerControls2.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/MotionPathControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/PackControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/PartitionControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/PieChartControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/PolygonControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/PolygonPlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/SankeyControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/SplineControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/SplineControls2.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/SunburstControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/TextPlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/TextTruncateControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/TooltipContextControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/TooltipContextControls2.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/TrailControls.svelte	completion.txt
+
+=== 2342 docs/src/lib/components/controls/TransformContextControls.svelte	completion.txt
+174:2 402 0 612af7d9cab43bb3
+175:2 1087 0 2dd4402bc79ffc06
+175:32 1087 0 5f6f95e094a14f00
+176:3 888 0 bddad1c5fc91b8be
+176:10 888 0 bddad1c5fc91b8be
+176:12 54 0 36fa57f0058898b7
+176:16 54 0 36fa57f0058898b7
+177:3 888 0 78300d4fa5a64470
+177:13 888 0 78300d4fa5a64470
+177:15 265 0 7ae20ab75023bac6
+181:4 0 0 e3b0c44298fc1c14
+182:3 888 0 2e3955a2b5a98acd
+182:9 888 0 2e3955a2b5a98acd
+182:11 236 0 362788a34c166f89
+183:84 0 0 e3b0c44298fc1c14
+184:3 888 0 e65cee03e95a3cf1
+184:16 888 0 e65cee03e95a3cf1
+184:18 51 0 e6808b9af616d231
+184:24 51 0 cf8a9d82cf3fd1ca
+185:3 888 0 a20dbaa9867b1cb8
+185:9 888 0 a20dbaa9867b1cb8
+185:11 52 0 33d45df5e2b2e98d
+185:14 52 0 4e20cf05c0354ea3
+186:3 888 0 8b9d6cee886752e0
+186:18 888 0 8b9d6cee886752e0
+186:20 6 0 4c90ee6f45911c6c
+186:29 0 0 e3b0c44298fc1c14
+187:3 888 0 3775f3666d7b3208
+187:10 888 0 3775f3666d7b3208
+187:12 7 0 6944d6f79180ea51
+187:14 7 0 6944d6f79180ea51
+189:3 1087 0 4bec5e666ff03a08
+189:4 1087 0 a959cfafd58b162a
+189:33 1087 0 1bca222a874d9ffd
+190:4 888 0 9dcabf9349dac85e
+190:18 888 0 9dcabf9349dac85e
+190:20 10 0 100082a09333c982
+190:26 10 0 100082a09333c982
+193:3 1087 0 10bdf73943cb5ada
+193:4 1087 0 9314bff4e8285747
+193:20 1087 0 8f9fdc0a52c9caeb
+194:4 888 0 a13ade5892fd2ef4
+194:12 888 0 a13ade5892fd2ef4
+194:14 13 0 5d3b12244f7b43a4
+194:22 13 0 5d3b12244f7b43a4
+197:3 1087 0 25f00198932ab5c1
+197:4 1087 0 9aafb71c1bac3208
+197:31 1087 0 9454ed22289635a5
+198:4 888 0 59ee29ae4ea0262b
+198:7 888 0 59ee29ae4ea0262b
+198:9 52 0 6f384d5856d85d17
+198:10 52 0 6f384d5856d85d17
+199:4 888 0 921808a067b2d45b
+199:8 888 0 921808a067b2d45b
+199:10 52 0 cb440f1491019f84
+199:11 52 0 cb440f1491019f84
+201:3 1087 0 b8eafea575cbf282
+201:4 1087 0 4e00381af3269ddb
+201:26 1087 0 f41330095e2b4660
+202:4 888 0 69fa0afd49ef732c
+202:7 888 0 69fa0afd49ef732c
+202:9 52 0 b1eb771385c6da6d
+202:10 52 0 b1eb771385c6da6d
+203:4 888 0 78d80b4e2395eb5d
+203:8 888 0 78d80b4e2395eb5d
+203:10 52 0 78cb0b4be3c0afda
+203:13 52 0 32ebb1cb3f24221f
+204:4 888 0 b93cbfc446c210a4
+204:13 888 0 b93cbfc446c210a4
+204:15 28 0 3c11723638a3a8cc
+204:31 0 0 e3b0c44298fc1c14
+206:3 1087 0 cde140a5a4e36518
+206:4 1087 0 49589da182024bbf
+206:32 1087 0 039e285e3c20197d
+207:4 888 0 3bf6ea7ab381af0f
+207:7 888 0 3bf6ea7ab381af0f
+207:9 52 0 deea63c2f9774039
+207:10 52 0 deea63c2f9774039
+208:4 888 0 84a7c87c107018ec
+208:9 888 0 84a7c87c107018ec
+
+=== 0 docs/src/lib/components/controls/TransformContextPlaygroundControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/TreeControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/TreemapControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/VoronoiControls.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/fields/CurveMenuField.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/fields/OscilloscopeField.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/fields/PathDataMenuField.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/fields/RadialField.svelte	completion.txt
+
+=== 0 docs/src/lib/components/controls/fields/ShowField.svelte	completion.txt
+
+=== 0 docs/src/routes/+layout.svelte	completion.txt
+
+=== 839 docs/src/routes/+page.svelte	completion.txt
+313:1 378 0 212f5f32dccd2697
+313:17 377 0 1b7bf0c695aebe60
+314:2 888 0 a2b338a32636bec3
+314:8 888 0 a2b338a32636bec3
+314:10 3 0 017affdb8f87179e
+314:15 0 0 e3b0c44298fc1c14
+315:2 888 0 853a8a2cce84c5c6
+315:8 888 0 853a8a2cce84c5c6
+315:10 3 0 d548e2a784d00141
+315:75 0 0 e3b0c44298fc1c14
+316:2 888 0 720e33fecb7b886c
+316:14 888 0 720e33fecb7b886c
+316:16 3 0 947c6416797589c5
+316:81 0 0 e3b0c44298fc1c14
+318:2 888 0 0283e173edb4790f
+318:18 888 0 0283e173edb4790f
+351:2 888 0 d097744c6c8f41d0
+351:11 888 0 d097744c6c8f41d0
+351:13 53 0 dd940f199a0c24ca
+351:43 53 0 ca935a3ca23c9c1d
+354:2 403 0 bf9adac23c9dc48a
+356:3 888 0 d3d18b175d1dafac
+356:12 888 0 d3d18b175d1dafac
+356:14 31 0 416029a11ef3535f
+356:42 0 0 e3b0c44298fc1c14
+359:3 888 0 2953e54f66099033
+359:12 888 0 2953e54f66099033
+359:14 31 0 e6d9f51f9e8b85b5
+359:52 0 0 e3b0c44298fc1c14
+
+=== 0 docs/src/routes/api/charts/area/AreaChart.svelte	completion.txt
+
+=== 0 docs/src/routes/api/charts/bar/BarChart.svelte	completion.txt
+
+=== 0 docs/src/routes/api/charts/geo/GeoChart.svelte	completion.txt
+
+=== 0 docs/src/routes/api/charts/line/LineChart.svelte	completion.txt
+
+=== 0 docs/src/routes/api/charts/sankey/SankeyChart.svelte	completion.txt
+
+=== 0 docs/src/routes/api/charts/scatter/ScatterChart.svelte	completion.txt
+
+=== 0 docs/src/routes/api/charts/tree/TreeChart.svelte	completion.txt
+
+=== 0 docs/src/routes/api/charts/treemap/TreemapChart.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/+layout.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/components/[name]/+layout.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/components/[name]/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/components/[name]/[example]/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/components/[name]/examples/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/examples/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/getting-started/+layout.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/guides/[...name]/+layout.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/guides/[...name]/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/playground/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/playground/CodeEditor.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/FileTree.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/TreeView/TreeView.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/TreeView/TreeViewNode.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/playground/template/src/routes/+layout.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/playground/template/src/routes/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/releases/+page.svelte	completion.txt
+
+=== 1053 docs/src/routes/docs/releases/ReleaseContent.svelte	completion.txt
+9:2 403 0 42bb1f0f34a3c30f
+11:1 378 0 61502e9388d67ea6
+11:18 378 0 25f8ead8d278eb75
+11:29 378 0 25f8ead8d278eb75
+12:3 888 0 56a7726569d79998
+15:1 378 0 01f9ebc68b4dba1a
+15:18 378 0 f22c0110bab0c25a
+15:29 378 0 f22c0110bab0c25a
+16:3 888 0 43bcf552fc701a27
+19:1 378 0 ec47c71164b714d0
+19:18 378 0 aa8b0ca519e697e3
+19:29 378 0 aa8b0ca519e697e3
+20:3 888 0 3810fe2f894df3f6
+23:1 378 0 c07cb57ec23f82d6
+23:18 378 0 3e7a60b477251797
+23:29 378 0 3e7a60b477251797
+24:3 888 0 b809ad216ac766fe
+27:1 378 0 22fc1518fc4300bd
+27:18 378 0 14ffdb479a4a22ea
+27:28 378 0 14ffdb479a4a22ea
+28:3 888 0 9bb8c52ca4646755
+31:1 378 0 3a0bdc5cac283658
+31:18 378 0 ef012882e58b335d
+31:28 378 0 ef012882e58b335d
+32:3 888 0 98613b5cad754d2d
+35:1 378 0 204851b366f6324a
+35:18 378 0 3c406e09cada66e9
+35:37 378 0 3c406e09cada66e9
+36:3 888 0 9cd00dd987fa1d71
+39:1 378 0 ec3d97b79b3a78e9
+39:18 378 0 ffbccec55718d4d7
+39:65 378 0 ffbccec55718d4d7
+40:3 888 0 7b4c246def4c63ac
+43:1 378 0 49da7ee5901eeeb8
+43:18 378 0 263c404c7fd78fcc
+43:69 378 0 263c404c7fd78fcc
+44:3 888 0 7342f52a0194c581
+
+=== 0 docs/src/routes/docs/releases/[tag]/+page.svelte	completion.txt
+
+=== 172 docs/src/routes/docs/screenshot/[component]/+layout@.svelte	completion.txt
+17:1 377 0 f2c5996d2bc65129
+17:14 377 0 f2c5996d2bc65129
+19:2 888 0 60cf6a73728a32d4
+19:12 888 0 60cf6a73728a32d4
+19:14 265 0 d26a502f466e9538
+19:19 265 0 d26a502f466e9538
+
+=== 0 docs/src/routes/docs/screenshot/[component]/[example]/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/showcase/Showcase.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/utils/[name]/+layout.svelte	completion.txt
+
+=== 0 docs/src/routes/docs/utils/[name]/+page.svelte	completion.txt
+
+=== 0 docs/src/routes/og/Thumbnail.svelte	completion.txt
+
+=== 0 examples/daisyui-5/src/routes/+layout.svelte	completion.txt
+
+=== 0 examples/daisyui-5/src/routes/+page.svelte	completion.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-container.svelte	completion.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-style.svelte	completion.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-tooltip.svelte	completion.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/switch/switch.svelte	completion.txt
+
+=== 0 examples/shadcn-svelte-1/src/routes/+layout.svelte	completion.txt
+
+=== 0 examples/shadcn-svelte-1/src/routes/container/+page.svelte	completion.txt
+
+=== 0 examples/skeleton-3/src/routes/+layout.svelte	completion.txt
+
+=== 0 examples/skeleton-4/src/routes/+layout.svelte	completion.txt
+
+=== 0 examples/standalone/src/routes/+layout.svelte	completion.txt
+
+=== 670 examples/standalone/src/routes/+page.svelte	completion.txt
+64:1 378 0 8a40da0b4c87f835
+64:5 378 0 8a40da0b4c87f835
+65:2 888 0 e605e96cada21a64
+65:9 888 0 e605e96cada21a64
+65:11 51 0 2a6bc17846c2f4bf
+65:15 51 0 6167d4b65104df98
+66:2 888 0 af47c88265e27e4b
+66:9 888 0 af47c88265e27e4b
+66:11 54 0 7abacd10ac3c5e70
+66:15 54 0 7abacd10ac3c5e70
+67:2 888 0 7ff22dcf4ec6452b
+67:23 888 0 7ff22dcf4ec6452b
+67:25 58 0 93682858e2eadc8e
+67:32 58 0 f1ad5aba661985a6
+68:2 888 0 a264b4e034cb6ea3
+68:5 888 0 a264b4e034cb6ea3
+68:7 6 0 bb19ffbcd61e3801
+68:11 6 0 bb19ffbcd61e3801
+71:1 378 0 cc1d1e3479875b67
+71:7 377 0 277b0475bbb31003
+72:2 888 0 4b323a79bcd0eec5
+72:8 888 0 4b323a79bcd0eec5
+72:10 55 0 ed198a718e09140a
+72:15 55 0 7eaf9405ae365e47
+
+=== 0 examples/svelte-ux-2/src/routes/+layout.svelte	completion.txt
+
+=== 0 examples/unocss-1/src/routes/+layout.svelte	completion.txt
+
+=== 0 examples/unocss-1/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/bench/ComposableLineChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/bench/GeoBench.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/bench/PrimitiveBench.svelte	completion.txt
+
+=== 500 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.base.svelte	completion.txt
+176:3 402 0 8ded0bd93a00d50d
+177:4 1087 0 60baa2617cf9f47d
+177:40 1087 0 16b826b2a3ff2250
+178:6 888 0 44c0cf5e0311f484
+178:20 888 0 44c0cf5e0311f484
+178:22 1 0 b1fa8f489444ac6b
+178:64 0 0 e3b0c44298fc1c14
+181:4 1087 0 4ab9bf8ea36d9546
+181:46 1087 0 c5ee112d6cadb9d6
+182:6 888 0 a153c5531bce85ea
+182:15 888 0 a153c5531bce85ea
+182:17 61 0 723c4b94615d4f76
+182:21 61 0 b184463474afa24a
+183:6 888 0 0e2fa3019c14dc11
+183:20 888 0 0e2fa3019c14dc11
+183:22 16 0 2ba84edd5b5bc995
+183:26 16 0 2ba84edd5b5bc995
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svg.svelte	completion.txt
+
+=== 910 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.base.svelte	completion.txt
+175:3 402 0 639513b23a2f501d
+176:4 1087 0 e4125c58eee6412f
+176:47 1087 0 d412c66028ed1300
+177:6 888 0 4dfa8e649030705e
+177:20 888 0 4dfa8e649030705e
+177:22 17 0 87f42d68278276a9
+177:26 17 0 87f42d68278276a9
+180:4 1087 0 ef80e03202c4d856
+180:46 1087 0 2da7c7645b33c91d
+181:6 888 0 426ec59ee86d4a5f
+181:18 888 0 426ec59ee86d4a5f
+181:20 2 0 b854a4b9dd75a037
+181:24 0 0 e3b0c44298fc1c14
+182:6 888 0 4a593b6de06be096
+182:20 888 0 4a593b6de06be096
+182:22 5 0 397f3aae9c01bf26
+182:64 0 0 e3b0c44298fc1c14
+185:4 1087 0 4755da411bd8f2a8
+185:46 1087 0 c8fdcffbb64536e2
+186:6 888 0 a19c140265f39bcb
+186:20 888 0 a19c140265f39bcb
+186:22 5 0 7ece7d5abf8e3e12
+186:64 0 0 e3b0c44298fc1c14
+187:6 888 0 1705deb80f6a2523
+187:10 888 0 1705deb80f6a2523
+187:12 184 0 20f4a340bbfa95a9
+187:16 184 0 20f4a340bbfa95a9
+188:6 888 0 df211d70c2117dc1
+188:20 888 0 df211d70c2117dc1
+188:22 17 0 f715fe1c8817ed79
+188:26 17 0 f715fe1c8817ed79
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svg.svelte	completion.txt
+
+=== 324 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.base.svelte	completion.txt
+130:3 402 0 53f7f0e74e07c8d3
+131:4 1087 0 b9951a2015f33de6
+131:47 1087 0 62657ab3038e70c4
+132:6 888 0 9ac63fa8a699a900
+132:15 888 0 9ac63fa8a699a900
+132:17 60 0 7b964bbfa82ad0f5
+132:21 60 0 b0ece5bcccdddf49
+133:6 888 0 31a0b0cc138802f0
+133:20 888 0 31a0b0cc138802f0
+133:22 15 0 9d4ffb0c69e7a693
+133:26 15 0 9d4ffb0c69e7a693
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.svg.svelte	completion.txt
+
+=== 1085 packages/layerchart/src/lib/components/Axis/Axis.base.svelte	completion.txt
+174:3 402 0 71c877178ff3d696
+175:4 1087 0 4a72dc0455bf660e
+175:34 1087 0 b9ffd430d4c216ab
+176:6 888 0 8d32a85328bfa83e
+176:20 888 0 8d32a85328bfa83e
+176:22 10 0 3a77e51488c7969a
+180:7 0 0 e3b0c44298fc1c14
+183:4 1087 0 26c5ee319aacf49b
+183:34 1087 0 5af7bbcae2427d77
+184:6 888 0 b506e4429a9bac52
+184:20 888 0 b506e4429a9bac52
+184:22 10 0 6b59a8833da3c379
+188:7 0 0 e3b0c44298fc1c14
+191:4 1087 0 7cfbc1911d920142
+191:34 1087 0 a92ddb16462deb00
+192:6 888 0 b1527e2ffba206c0
+192:20 888 0 b1527e2ffba206c0
+192:22 9 0 68b8636d7f72405b
+196:7 0 0 e3b0c44298fc1c14
+199:4 1087 0 32a3d53d1aff7ccc
+199:56 1087 0 dcda807dff43cadc
+200:6 888 0 5cdfbb86aa651b00
+200:15 888 0 5cdfbb86aa651b00
+200:17 61 0 d105463ba53d09b9
+200:21 61 0 4ea600c8753ff43c
+201:6 888 0 9960cfc228667820
+201:12 888 0 9960cfc228667820
+201:14 183 0 8e5876de4eb099f1
+201:64 0 0 e3b0c44298fc1c14
+202:6 888 0 8653a05326c6d050
+202:18 888 0 8653a05326c6d050
+202:20 52 0 827e0a90c8e519b1
+202:23 52 0 3f7e22942f216a37
+203:6 888 0 20bd31976a204cd6
+203:17 888 0 20bd31976a204cd6
+203:19 20 0 0dae035447825729
+203:22 20 0 0dae035447825729
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Bounds.svelte	completion.txt
+
+=== 787 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.base.svelte	completion.txt
+291:3 402 0 beec1d5f618a21dc
+292:4 1087 0 9a6c26b0402a7fd1
+292:32 1087 0 6b4f658e0f25eb21
+293:6 888 0 57c458f7bce63dd1
+293:20 888 0 57c458f7bce63dd1
+293:22 5 0 6ef540c5dd108117
+293:64 0 0 e3b0c44298fc1c14
+296:4 1087 0 4126bbbd03860c7e
+296:36 1087 0 74af63941ad46925
+297:6 888 0 b39c8d743a9a2cb2
+297:18 888 0 b39c8d743a9a2cb2
+297:20 3 0 bb223025282c067f
+301:7 0 0 e3b0c44298fc1c14
+302:6 888 0 ef6fd74a5e73b98e
+302:20 888 0 ef6fd74a5e73b98e
+302:22 5 0 b2fe620a0ea8cb41
+302:64 0 0 e3b0c44298fc1c14
+305:4 1087 0 e50fc97b1de3d19f
+305:40 1087 0 ba724c1eb7a19e91
+306:6 888 0 e4687b146a42d81b
+306:18 888 0 e4687b146a42d81b
+306:20 10 0 c263dd299365a35c
+306:24 0 0 e3b0c44298fc1c14
+307:6 888 0 298a381e09b23bd9
+307:20 888 0 298a381e09b23bd9
+307:22 5 0 afcc929917eaacc6
+307:64 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svg.svelte	completion.txt
+
+=== 1100 packages/layerchart/src/lib/components/Brush/Brush.base.svelte	completion.txt
+191:3 402 0 f84423517871108d
+197:4 1087 0 95b3b7564bbaeeac
+197:35 1087 0 c2ba40a94c95a2cf
+198:4 199 0 7638824017a20bd1
+198:40 199 0 7638824017a20bd1
+199:4 199 0 a0ae39040e65a514
+199:37 199 0 a0ae39040e65a514
+200:6 888 0 c99c9a115fdc697e
+200:18 888 0 c99c9a115fdc697e
+200:20 15 0 f4ee0c61c56f88b5
+200:24 15 0 f4ee0c61c56f88b5
+203:4 1087 0 a60eb2e9be119f20
+203:40 1087 0 bdaf1aaf51a58124
+204:6 888 0 402fb04fe73c8283
+204:10 888 0 402fb04fe73c8283
+204:12 182 0 ebf9478c30654782
+204:92 0 0 e3b0c44298fc1c14
+207:4 1087 0 679329c8f831d163
+207:37 1087 0 222dccce3a984528
+208:6 888 0 fb64ca64aaccc143
+208:10 888 0 fb64ca64aaccc143
+208:12 182 0 1a4e0ac437ef3245
+208:23 182 0 1a4e0ac437ef3245
+216:4 1087 0 fedce986f0a0c47f
+216:51 1087 0 d3560669c4b14622
+217:4 199 0 c0b0bd0090e1a5d9
+217:53 199 0 c0b0bd0090e1a5d9
+218:6 888 0 430ad857c9541cfd
+218:16 888 0 430ad857c9541cfd
+218:18 265 0 6e8697fcbb4a714c
+218:29 265 0 6e8697fcbb4a714c
+221:4 1087 0 2450954a57ae2863
+221:56 1087 0 b888cff3f6958e33
+222:6 888 0 c503318bb7cc5cc0
+222:16 888 0 c503318bb7cc5cc0
+222:18 265 0 f044d55534c13795
+222:98 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.svg.svelte	completion.txt
+
+=== 2326 packages/layerchart/src/lib/components/BrushContext.svelte	completion.txt
+358:3 402 0 cdc929e47611da98
+359:4 1087 0 22065fbcda26a5b4
+359:29 1087 0 1a61b4b679e885d8
+360:6 888 0 1357f5caee2b9cf6
+360:14 888 0 1357f5caee2b9cf6
+360:16 13 0 366ad46ba39a049f
+360:24 13 0 366ad46ba39a049f
+361:6 888 0 89641adb50edcd52
+361:18 888 0 89641adb50edcd52
+361:20 15 0 4567fb6584fc4dde
+361:24 15 0 4567fb6584fc4dde
+364:4 1087 0 3a4e340b885fa456
+364:31 1087 0 9f687640d48db2ec
+365:6 888 0 203d80e956c3fe36
+365:14 888 0 203d80e956c3fe36
+365:16 13 0 e55643a886679267
+365:24 13 0 e55643a886679267
+368:4 1087 0 aab61732b6aef5ef
+368:27 1087 0 b4feb87423981f8c
+369:6 888 0 3233fa00c473bbb5
+369:14 888 0 3233fa00c473bbb5
+369:16 13 0 cd13744d943ecabb
+369:24 13 0 cd13744d943ecabb
+372:4 1087 0 e1fa41cf00ff04b2
+372:27 1087 0 744104ec85b03575
+373:6 888 0 02d55f55367a32fe
+373:14 888 0 02d55f55367a32fe
+373:16 13 0 c5e2d41721416f99
+373:24 13 0 c5e2d41721416f99
+374:6 888 0 ea8cc3098cc48e3d
+374:12 888 0 ea8cc3098cc48e3d
+374:14 50 0 36db5d42b5ae6887
+374:18 50 0 36db5d42b5ae6887
+375:6 888 0 b916d15f929cd436
+375:17 888 0 b916d15f929cd436
+375:19 11 0 7202a9cb12dd9da1
+375:23 11 0 7202a9cb12dd9da1
+376:6 888 0 749e01300a97aa99
+376:13 888 0 749e01300a97aa99
+376:15 7 0 7fb39e9d7dd9f7f0
+376:17 7 0 7fb39e9d7dd9f7f0
+377:6 888 0 881c01d1b6d46f0d
+377:16 888 0 881c01d1b6d46f0d
+377:18 265 0 b6a79faa074e05c9
+377:98 0 0 e3b0c44298fc1c14
+380:4 1087 0 3fb46fcfe7e1efe8
+380:28 1087 0 a0fc06ac992d28b7
+381:6 888 0 aa5093e3aa700d7f
+381:14 888 0 aa5093e3aa700d7f
+381:16 13 0 cd4f96542d2b0263
+381:24 13 0 cd4f96542d2b0263
+382:6 888 0 7afc6ed68a6c4a2a
+382:17 888 0 7afc6ed68a6c4a2a
+382:19 11 0 7ab7b2117a26364e
+382:23 11 0 7ab7b2117a26364e
+383:6 888 0 06cb0687b19f5c1c
+383:13 888 0 06cb0687b19f5c1c
+383:15 7 0 6cc68a8c1b43a52f
+383:17 7 0 6cc68a8c1b43a52f
+385:6 1087 0 fec4881d7601e30e
+385:7 1087 0 579694869df5c557
+385:28 1087 0 0f2f69389ec61f33
+386:6 199 0 508f5dd8210955c7
+386:7 199 0 53b559abe00c0936
+386:31 199 0 8d198dc53ad99ed8
+387:8 888 0 83a534e072d3d896
+387:14 888 0 83a534e072d3d896
+387:16 50 0 daad7f5d4532e0ec
+387:25 50 0 daad7f5d4532e0ec
+390:6 1087 0 9a32c16baa6a6a33
+390:7 1087 0 c7f732b10f34bee0
+390:29 1087 0 cce605f869cb890e
+391:6 199 0 a11cb2c6d988c6ab
+391:7 199 0 52bb3436cfb4626b
+391:30 199 0 a344510aaa7acf51
+392:8 888 0 31e74d3dcb0c252a
+392:14 888 0 31e74d3dcb0c252a
+392:16 50 0 5e290496a5180cd3
+392:25 50 0 5e290496a5180cd3
+
+=== 382 packages/layerchart/src/lib/components/Calendar/Calendar.base.svelte	completion.txt
+113:3 402 0 cad2a36e9e782e50
+114:4 1087 0 a5f8f9d7da7958aa
+114:38 1087 0 b53fbed8b132619e
+115:6 888 0 4bb612ec6b696812
+115:20 888 0 4bb612ec6b696812
+115:22 1 0 89c1d2d6e08c7ebb
+119:7 0 0 e3b0c44298fc1c14
+122:4 1087 0 90a60c99b5e263bf
+122:45 1087 0 4abcaca1c36920d4
+123:6 888 0 7bcc0d8c5f2030f0
+123:15 888 0 7bcc0d8c5f2030f0
+123:17 61 0 5b4127dbfe9c2a2a
+123:21 61 0 47fcc1291afc20bf
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.svg.svelte	completion.txt
+
+=== 553 packages/layerchart/src/lib/components/Chart/Chart.base.svelte	completion.txt
+592:2 378 0 c470da49731fe7f2
+592:20 377 0 ec47024b0c096a9e
+593:2 378 0 24829984674f21e4
+593:21 378 0 1ee69d697063f94f
+593:31 378 0 1ee69d697063f94f
+594:4 888 0 b20789cd4aa1be7f
+594:14 888 0 b20789cd4aa1be7f
+594:16 8 0 bba62ec06d47a055
+594:26 8 0 bba62ec06d47a055
+607:2 378 0 9ee50d06c2fef855
+607:20 377 0 4795a1eb68ab7e0a
+608:4 888 0 edcca320edd496c2
+608:23 888 0 edcca320edd496c2
+608:25 9 0 18d7b2caf5a46d7b
+608:52 0 0 e3b0c44298fc1c14
+609:4 888 0 a300aaf6b884d7de
+609:15 888 0 a300aaf6b884d7de
+609:17 11 0 763252796c73f771
+609:44 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/ChartCore.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartGroup.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.canvas.svelte	completion.txt
+
+=== 825 packages/layerchart/src/lib/components/Circle/Circle.html.svelte	completion.txt
+84:3 402 0 4d419ae41724cc51
+85:4 1087 0 c11c6359db4bf891
+85:31 1087 0 d809793d8e586546
+86:6 888 0 a6a0c278e61951ce
+86:18 888 0 a6a0c278e61951ce
+86:20 2 0 f07b59feaaa945d9
+86:62 0 0 e3b0c44298fc1c14
+87:6 888 0 74cf93fcad82cbb7
+87:20 888 0 74cf93fcad82cbb7
+87:22 2 0 ec86c99911d2a9d7
+87:29 0 0 e3b0c44298fc1c14
+91:4 1087 0 52aeba8d42a80224
+91:47 1087 0 99a6d8f5b716cda5
+93:6 888 0 20fda635284c4d84
+93:16 888 0 20fda635284c4d84
+93:18 10 0 c8088accefceecdd
+93:28 10 0 c8088accefceecdd
+95:4 1087 0 603e9e4f83b13605
+95:65 1087 0 fdf67f20b88e78f7
+96:6 888 0 bcbe770f2354648f
+96:16 888 0 bcbe770f2354648f
+96:18 267 0 26cde8ab9b0d7d10
+96:35 0 0 e3b0c44298fc1c14
+98:4 1087 0 7420b66538771124
+98:67 1087 0 22c0b9fb584cec97
+99:6 888 0 58c73f8ad503da6c
+99:18 888 0 58c73f8ad503da6c
+99:20 182 0 c9677dcdbf0c7d5e
+99:39 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.svelte	completion.txt
+
+=== 653 packages/layerchart/src/lib/components/Circle/Circle.svg.svelte	completion.txt
+66:3 402 0 2b4299d6db5cc90b
+67:4 1087 0 beb2b0f242cb1d81
+67:31 1087 0 7f71eca04c559e60
+68:6 888 0 cdbaaa2983f08e10
+68:18 888 0 cdbaaa2983f08e10
+68:20 2 0 650e707f0d4ca56c
+68:62 0 0 e3b0c44298fc1c14
+69:6 888 0 3fd3ec3f7c4aa516
+69:20 888 0 3fd3ec3f7c4aa516
+69:22 2 0 87972c795e5a4666
+69:29 0 0 e3b0c44298fc1c14
+73:4 1087 0 15f4c3f2f0aa82cf
+73:73 1087 0 e6c588a2b69a3c63
+74:6 888 0 f3ffe43f6f4e5f19
+74:10 888 0 f3ffe43f6f4e5f19
+74:12 184 0 aefc583febaf740a
+74:29 0 0 e3b0c44298fc1c14
+76:4 1087 0 e2e3d2d6e0431d74
+76:75 1087 0 17096ca7df404e5b
+77:6 888 0 a20f071579957f31
+77:12 888 0 a20f071579957f31
+77:14 184 0 a1f5c156fac0403c
+77:33 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svg.svelte	completion.txt
+
+=== 2358 packages/layerchart/src/lib/components/CircleLegend.svelte	completion.txt
+311:3 402 0 6a1620d7aa65e51a
+312:4 1087 0 6ae4c48c1fa493ea
+312:39 1087 0 76f0ec0c391f72d0
+313:6 888 0 3a263250f75aa3d6
+313:13 888 0 3a263250f75aa3d6
+313:15 54 0 55e18f8ca7bda5c7
+313:27 54 0 55e18f8ca7bda5c7
+314:6 888 0 6c4f5f67791ad1dc
+314:13 888 0 6c4f5f67791ad1dc
+314:15 7 0 596121490f9876e6
+314:16 7 0 596121490f9876e6
+316:6 1087 0 87a1010c51adbf46
+316:7 1087 0 dff5eedceff8c291
+316:23 1087 0 fee41732bae8f162
+317:8 888 0 17d206e2c4f3873d
+317:16 888 0 17d206e2c4f3873d
+317:18 13 0 05ba4fbd24bd9eba
+317:26 13 0 05ba4fbd24bd9eba
+320:6 1087 0 390e819eb4b4f188
+320:7 1087 0 130db9798f67be6d
+320:34 1087 0 16d360531e87c2e9
+321:8 888 0 9e335b3b338866e5
+321:11 888 0 9e335b3b338866e5
+321:13 52 0 5bf1aa7c821b8bfc
+321:14 52 0 5bf1aa7c821b8bfc
+322:8 888 0 3698998600cb17e9
+322:12 888 0 3698998600cb17e9
+322:14 52 0 f98b833064526e5d
+322:15 52 0 f98b833064526e5d
+324:6 1087 0 68505773c8dc225a
+324:7 1087 0 afd66876576ea5b9
+324:29 1087 0 3eba88b64c42c91c
+325:8 888 0 e5dab0d30637bbf5
+325:11 888 0 e5dab0d30637bbf5
+325:13 52 0 9b320502e2e42d56
+325:14 52 0 9b320502e2e42d56
+326:8 888 0 acbe33b3049fb2fd
+326:12 888 0 acbe33b3049fb2fd
+326:14 52 0 e790cc8d66f5e236
+326:17 52 0 ecc2fc2b3b8dfa9b
+327:8 888 0 1126d565bca38a9c
+327:17 888 0 1126d565bca38a9c
+327:19 28 0 5ee0356341a68f2b
+327:35 0 0 e3b0c44298fc1c14
+329:6 1087 0 f1376f50b84225e8
+329:7 1087 0 68679de4d53ad132
+329:35 1087 0 f4ad6cbc3708f452
+330:8 888 0 67dfacae362017ba
+330:11 888 0 67dfacae362017ba
+330:13 52 0 9a75acbab5af462d
+330:14 52 0 9a75acbab5af462d
+331:8 888 0 d0e7c3553d5f0b38
+331:13 888 0 d0e7c3553d5f0b38
+331:15 52 0 7733837ac4bc2888
+331:16 52 0 7733837ac4bc2888
+333:6 1087 0 cd7c63cc4e6eebaa
+333:7 1087 0 14e6aa99796063eb
+333:30 1087 0 919fee45cb3d1ab6
+334:8 888 0 33c4771ec59a231f
+334:11 888 0 33c4771ec59a231f
+334:13 52 0 67917183a04ecc0c
+334:16 52 0 5df3eed3cd6cacd2
+335:8 888 0 7b1588bb225371d9
+335:12 888 0 7b1588bb225371d9
+335:14 52 0 2eacfcd3e4ae1449
+335:15 52 0 2eacfcd3e4ae1449
+336:8 888 0 817a028473f1c620
+336:17 888 0 817a028473f1c620
+336:19 28 0 3b1afddb8e5beb1e
+336:35 0 0 e3b0c44298fc1c14
+338:6 1087 0 eeb0e8437bf46fa9
+338:7 1087 0 f3ce099aad7ab472
+338:32 1087 0 dbf967ca243dca36
+339:8 888 0 d33618ae2650efae
+339:11 888 0 d33618ae2650efae
+339:13 52 0 598cc57d7f2c06bc
+339:16 52 0 ef6106ef85d79e39
+340:8 888 0 84371dfe4162dd3d
+340:12 888 0 84371dfe4162dd3d
+340:14 52 0 60d9c8f18c7edcac
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/ColorRamp.svelte	completion.txt
+
+=== 200 packages/layerchart/src/lib/components/ComputedStyles.svelte	completion.txt
+29:3 402 0 97a1cc23a732b4bd
+30:4 1087 0 d1354a1381321106
+30:40 1087 0 ba01b0945309a55b
+31:6 888 0 afd30892ae1072f3
+31:13 888 0 afd30892ae1072f3
+31:15 54 0 f435464968e89b6d
+31:19 54 0 f435464968e89b6d
+
+=== 205 packages/layerchart/src/lib/components/Contour/Contour.base.svelte	completion.txt
+242:3 402 0 0e93246fb304d8bb
+243:4 1087 0 7867616103a0cc40
+243:37 1087 0 ccb014a4e2b8e2aa
+244:6 888 0 88711c95be91cc9e
+244:20 888 0 88711c95be91cc9e
+244:22 1 0 2ea636053f768859
+244:26 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.svg.svelte	completion.txt
+
+=== 205 packages/layerchart/src/lib/components/Density/Density.base.svelte	completion.txt
+125:3 402 0 57398fd04dad9668
+126:4 1087 0 61b97c7ceedd9b20
+126:40 1087 0 c85040ada1f9e704
+127:6 888 0 76c052865445eb08
+127:20 888 0 76c052865445eb08
+127:22 1 0 5a31df86bde08b4c
+127:26 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Dodge/Dodge.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.canvas.svelte	completion.txt
+
+=== 825 packages/layerchart/src/lib/components/Ellipse/Ellipse.html.svelte	completion.txt
+72:3 402 0 71ffa9c8bbe2aef0
+73:4 1087 0 2cc254dcae0f1e77
+73:32 1087 0 197f9fd9277e1a95
+74:6 888 0 1f373cfdd45f48c3
+74:18 888 0 1f373cfdd45f48c3
+74:20 2 0 c251ad08d87a01f0
+74:62 0 0 e3b0c44298fc1c14
+75:6 888 0 74a9f969ce6a60c8
+75:20 888 0 74a9f969ce6a60c8
+75:22 2 0 0f0449cb419a21b3
+75:29 0 0 e3b0c44298fc1c14
+78:4 1087 0 2cb9d0176e3b6fbc
+78:48 1087 0 7e3ae42640f5a298
+79:6 888 0 676a5fb8e7c7f826
+79:16 888 0 676a5fb8e7c7f826
+79:18 10 0 886809f481ae1a06
+79:28 10 0 886809f481ae1a06
+81:4 1087 0 dee2671cdb6a52ec
+81:66 1087 0 a20f6ab945574a36
+82:6 888 0 752f7e93dc71470e
+82:16 888 0 752f7e93dc71470e
+82:18 267 0 7f5d880a7973b507
+82:35 0 0 e3b0c44298fc1c14
+84:4 1087 0 1f7929240a971c25
+84:68 1087 0 76b77bcd94f4969b
+85:6 888 0 fe351dffee8aafc5
+85:18 888 0 fe351dffee8aafc5
+85:20 182 0 dfa90f50b92bed21
+85:39 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.svelte	completion.txt
+
+=== 653 packages/layerchart/src/lib/components/Ellipse/Ellipse.svg.svelte	completion.txt
+75:3 402 0 bccbba77270857f0
+76:4 1087 0 14632196c09ab852
+76:32 1087 0 fe6c9dbc0024f7ef
+77:6 888 0 0df9105639e29e08
+77:18 888 0 0df9105639e29e08
+77:20 2 0 e8b425c67d2d74e3
+77:62 0 0 e3b0c44298fc1c14
+78:6 888 0 ae4a293d16a4ab03
+78:20 888 0 ae4a293d16a4ab03
+78:22 2 0 fdd830887fe85563
+78:29 0 0 e3b0c44298fc1c14
+82:4 1087 0 847dfa7c35064e63
+82:75 1087 0 163264f9993d102a
+83:6 888 0 8e880f7670dc0031
+83:10 888 0 8e880f7670dc0031
+83:12 184 0 b1710d75a714085d
+83:29 0 0 e3b0c44298fc1c14
+85:4 1087 0 2452e6e4336a26f9
+85:77 1087 0 88280b92aeb2b820
+86:6 888 0 5699fc20fb6d4e76
+86:12 888 0 5699fc20fb6d4e76
+86:14 184 0 3e6f81c4607110ca
+86:33 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Facet.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/FacetAxis.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/FacetPanel.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.svg.svelte	completion.txt
+
+=== 495 packages/layerchart/src/lib/components/Grid/Grid.base.svelte	completion.txt
+197:3 402 0 ea9fffa8952c3f4d
+198:4 1087 0 907dcade406ebd28
+207:5 1087 0 11101b03b0ffaa1b
+208:6 888 0 1742b3c2da50dd15
+208:20 888 0 1742b3c2da50dd15
+208:22 10 0 41c978ad361cf1a6
+212:7 0 0 e3b0c44298fc1c14
+215:4 1087 0 06ecf681574c5e69
+215:45 1087 0 022b77d11921f228
+216:6 888 0 1108d85e01bbfd6d
+216:18 888 0 1108d85e01bbfd6d
+216:20 2 0 4c4223057f4c11f8
+216:24 0 0 e3b0c44298fc1c14
+217:6 888 0 19d6bac9309eec80
+217:20 888 0 19d6bac9309eec80
+217:22 10 0 49ae53103606ecc3
+221:7 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.canvas.svelte	completion.txt
+
+=== 200 packages/layerchart/src/lib/components/Group/Group.html.svelte	completion.txt
+94:3 402 0 4b122c713440cc3b
+95:4 1087 0 bcfa412f3021ab60
+95:25 1087 0 fee9cd1abe75a922
+96:6 888 0 8f831568b1789d0a
+96:14 888 0 8f831568b1789d0a
+96:16 13 0 ff4cd0bce536188c
+96:24 13 0 ff4cd0bce536188c
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.svg.svelte	completion.txt
+
+=== 1434 packages/layerchart/src/lib/components/Highlight/Highlight.base.svelte	completion.txt
+171:3 402 0 f69def276392dea6
+172:4 1087 0 c11d846a26515bfc
+172:39 1087 0 01956001995e4752
+173:6 888 0 983a73aa74699b9d
+173:18 888 0 983a73aa74699b9d
+173:20 5 0 8d574df5cb125b2a
+173:99 0 0 e3b0c44298fc1c14
+176:4 1087 0 6dac3fb70ab2bbcf
+176:38 1087 0 b2948daca6787afa
+177:6 888 0 23c9fe984f73694c
+177:18 888 0 23c9fe984f73694c
+177:20 11 0 43179bf27d640927
+177:54 0 0 e3b0c44298fc1c14
+180:4 1087 0 ae3d981147720899
+180:39 1087 0 9a282640c6103ee0
+181:6 888 0 89a3a5e954e26b28
+181:20 888 0 89a3a5e954e26b28
+181:22 3 0 c1c7bfc9214195ab
+185:7 0 0 e3b0c44298fc1c14
+186:6 888 0 0da34c5198b112cd
+186:18 888 0 0da34c5198b112cd
+186:20 53 0 e53da7ecd4975e6d
+186:21 53 0 264fa4230353ceb2
+187:6 888 0 602f816c4f2f4f98
+187:22 888 0 602f816c4f2f4f98
+187:24 54 0 100c37720f36032a
+187:27 54 0 65c98ae0f82972c3
+188:6 888 0 df211d70c2117dc1
+188:20 888 0 df211d70c2117dc1
+188:22 17 0 7585e9d033ba0662
+188:26 17 0 7585e9d033ba0662
+191:4 1087 0 5eebc28117774cba
+191:40 1087 0 4e4ab999261517b4
+192:6 888 0 b1527e2ffba206c0
+192:20 888 0 b1527e2ffba206c0
+192:22 10 0 8ef97ffeff4ed892
+192:27 0 0 e3b0c44298fc1c14
+193:6 888 0 5294b7a139ea2156
+193:18 888 0 5294b7a139ea2156
+193:20 11 0 53998e31f571745c
+193:54 0 0 e3b0c44298fc1c14
+194:6 888 0 ced2a89682a68fda
+194:17 888 0 ced2a89682a68fda
+194:19 12 0 dfe2dd588b1fdde1
+194:25 12 0 dfe2dd588b1fdde1
+195:6 888 0 4d9016100d9b9c64
+195:12 888 0 4d9016100d9b9c64
+195:14 20 0 d0f548e132d783aa
+195:77 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.svg.svelte	completion.txt
+
+=== 209 packages/layerchart/src/lib/components/Hull/Hull.base.svelte	completion.txt
+115:3 402 0 667688925b481ae5
+116:4 1087 0 ab5e4ecac335e4c7
+116:53 1087 0 64df37e6c50a5dc3
+117:6 888 0 e9f69ff8a89e104a
+117:10 888 0 e9f69ff8a89e104a
+117:12 182 0 2d8939b271178e15
+117:23 182 0 2d8939b271178e15
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.svg.svelte	completion.txt
+
+=== 1372 packages/layerchart/src/lib/components/Labels/Labels.base.svelte	completion.txt
+132:3 402 0 34ad77aeb2bab636
+133:4 1087 0 d8e95f44268dbba2
+133:36 1087 0 c39f9545cdeeb442
+135:6 888 0 50a417645ac9b00c
+135:15 888 0 50a417645ac9b00c
+135:17 62 0 48eb236cb36d54cd
+135:46 0 0 e3b0c44298fc1c14
+137:6 888 0 3af0fb2e72bd8325
+137:18 888 0 3af0fb2e72bd8325
+137:20 7 0 003d245ef6a18dc7
+137:62 0 0 e3b0c44298fc1c14
+138:6 888 0 28c448871b39a108
+138:20 888 0 28c448871b39a108
+138:22 5 0 912efe453cf5bd00
+138:72 0 0 e3b0c44298fc1c14
+140:6 1087 0 928d9ebd441cd18a
+140:7 1087 0 988da8082c78633f
+140:32 1087 0 2904c6e345fcc04b
+141:6 199 0 25e2605287ed19cc
+141:7 199 0 183307d50582fbe6
+141:32 199 0 98998ff5693eaf3e
+142:8 888 0 85b9cbc887ab67b8
+142:20 888 0 85b9cbc887ab67b8
+142:22 5 0 adf8aa48f9967a5d
+142:72 0 0 e3b0c44298fc1c14
+143:8 888 0 ab783828b0c4c695
+143:22 888 0 ab783828b0c4c695
+143:24 9 0 ab075c3f82f7daa6
+143:66 0 0 e3b0c44298fc1c14
+147:4 1087 0 a1b1c36f4cbf147c
+147:36 1087 0 8450c9147702c855
+148:6 888 0 9fe9b1665186f9cf
+148:20 888 0 9fe9b1665186f9cf
+148:22 9 0 81a0e4f2a14d30b0
+148:64 0 0 e3b0c44298fc1c14
+149:6 888 0 f1e9c14bfabcb2af
+149:10 888 0 f1e9c14bfabcb2af
+149:12 184 0 76a9528634e1f47c
+149:16 184 0 76a9528634e1f47c
+150:6 888 0 debff26ceceb6a55
+150:13 888 0 debff26ceceb6a55
+150:15 8 0 72a0e10ffa2bbcad
+150:18 8 0 72a0e10ffa2bbcad
+151:6 888 0 10231f498803c16e
+151:20 888 0 10231f498803c16e
+151:22 17 0 2e3f9d928699c5e0
+151:26 17 0 2e3f9d928699c5e0
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.svg.svelte	completion.txt
+
+=== 2358 packages/layerchart/src/lib/components/Legend.svelte	completion.txt
+535:3 402 0 f5fd708dca459905
+536:4 1087 0 1b12345fcc79f982
+536:32 1087 0 8001f7e32aa0bab8
+537:6 888 0 95de143db30cc645
+537:13 888 0 95de143db30cc645
+537:15 54 0 a4db7ac638f17823
+537:27 54 0 a4db7ac638f17823
+538:6 888 0 425037644870e67c
+538:13 888 0 425037644870e67c
+538:15 7 0 1fa24752775a30a7
+538:16 7 0 1fa24752775a30a7
+540:6 1087 0 e78c563c00e4ce39
+540:7 1087 0 02be55b52b623a37
+540:23 1087 0 485bec22d8a7a642
+541:8 888 0 98db7b92f2f9e884
+541:16 888 0 98db7b92f2f9e884
+541:18 13 0 582dbab5852f764d
+541:26 13 0 582dbab5852f764d
+544:6 1087 0 ef7ddbce0775fe7c
+544:7 1087 0 980f244da4631524
+544:34 1087 0 d69911646d687ace
+545:8 888 0 9e3e0c39e076a8d5
+545:11 888 0 9e3e0c39e076a8d5
+545:13 52 0 6fddf18f75ec103f
+545:14 52 0 6fddf18f75ec103f
+546:8 888 0 3ca84fa8e0eb9f57
+546:12 888 0 3ca84fa8e0eb9f57
+546:14 52 0 87672ef9b4e6910f
+546:15 52 0 87672ef9b4e6910f
+548:6 1087 0 be78b220f196f89c
+548:7 1087 0 b0d57a8507c3359a
+548:29 1087 0 111130f0d58584a5
+549:8 888 0 05e9dfe4ca758d7c
+549:11 888 0 05e9dfe4ca758d7c
+549:13 52 0 fcb1ba7b1c574638
+549:14 52 0 fcb1ba7b1c574638
+550:8 888 0 b334e1f88cd47b6e
+550:12 888 0 b334e1f88cd47b6e
+550:14 52 0 6bd882a7ea1e47ed
+550:17 52 0 9fbaa271653fb8c6
+551:8 888 0 6dc2466f7c2f806c
+551:17 888 0 6dc2466f7c2f806c
+551:19 28 0 8e7a47d27b6e7349
+551:35 0 0 e3b0c44298fc1c14
+553:6 1087 0 59109e28db821cce
+553:7 1087 0 1a406bca19877062
+553:35 1087 0 c9c631f6e5b8d012
+554:8 888 0 ce7b467bd5bd14ca
+554:11 888 0 ce7b467bd5bd14ca
+554:13 52 0 df72ac7d46665d60
+554:14 52 0 df72ac7d46665d60
+555:8 888 0 0e01085c18a05da6
+555:13 888 0 0e01085c18a05da6
+555:15 52 0 4cff4b84c1d77a69
+555:16 52 0 4cff4b84c1d77a69
+557:6 1087 0 5d2ce9239dcb0680
+557:7 1087 0 983ec4ef047243fc
+557:30 1087 0 0e357be1e71cbbea
+558:8 888 0 5160b6af0ab895b3
+558:11 888 0 5160b6af0ab895b3
+558:13 52 0 8f81991a5ec31f6a
+558:16 52 0 9a2b84f0d632a465
+559:8 888 0 d20b2c5634b3bff6
+559:12 888 0 d20b2c5634b3bff6
+559:14 52 0 7b3ca99262020f36
+559:15 52 0 7b3ca99262020f36
+560:8 888 0 10df9359248c187f
+560:17 888 0 10df9359248c187f
+560:19 28 0 cc1648d7a9c961ff
+560:35 0 0 e3b0c44298fc1c14
+562:6 1087 0 ba73c44a688215e8
+562:7 1087 0 7c9ee044d197d260
+562:32 1087 0 529a17e8d9bd05b7
+563:8 888 0 d265342aaaf19fa4
+563:11 888 0 d265342aaaf19fa4
+563:13 52 0 266d20cf6510e9d1
+563:16 52 0 a0932d5be1bb341c
+564:8 888 0 7152768460c819a7
+564:12 888 0 7152768460c819a7
+564:14 52 0 499416679051a29f
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.canvas.svelte	completion.txt
+
+=== 370 packages/layerchart/src/lib/components/Line/Line.html.svelte	completion.txt
+74:3 402 0 d3aa109012df55e5
+75:4 1087 0 32bd552c0ced54cf
+75:29 1087 0 464c0be5836ff8e1
+76:6 888 0 24183d1f11fed8ab
+76:20 888 0 24183d1f11fed8ab
+76:22 1 0 80913bce96b12064
+76:64 0 0 e3b0c44298fc1c14
+80:4 1087 0 578a1bc08f65419e
+80:69 1087 0 55e018bb21524418
+81:6 888 0 4071b8f2c252dffc
+81:22 888 0 4071b8f2c252dffc
+81:24 181 0 660b99345969642d
+81:43 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.svelte	completion.txt
+
+=== 383 packages/layerchart/src/lib/components/Line/Line.svg.svelte	completion.txt
+107:3 402 0 c1311d6b5a95b375
+108:4 1087 0 5625be6a4ed0bd40
+108:29 1087 0 418b56015d59e2c5
+109:6 888 0 e57e1ec8b1500435
+109:20 888 0 e57e1ec8b1500435
+109:22 1 0 ca0b2d818b85c388
+109:64 0 0 e3b0c44298fc1c14
+113:4 1087 0 131de04af1c3aeb7
+113:71 1087 0 f1146b88b0ac2ef9
+114:6 888 0 635bf8aaf708fa93
+114:12 888 0 635bf8aaf708fa93
+114:14 183 0 b5102eac745645b1
+114:33 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.svg.svelte	completion.txt
+
+=== 2008 packages/layerchart/src/lib/components/Marker.svelte	completion.txt
+134:3 402 0 6e499f001c89ceb9
+135:4 1087 0 df8ceeb79493bc5a
+135:31 1087 0 981908c3378576ab
+136:6 888 0 caddf098abb92fa5
+136:14 888 0 caddf098abb92fa5
+136:16 11 0 7b1f9da55191ad16
+136:23 11 0 7b1f9da55191ad16
+138:6 1087 0 edca3b6e8e2409ae
+138:7 1087 0 e674e2f913c50a46
+138:26 1087 0 296d747fb10bea94
+139:6 199 0 f2d46cd569a8ed78
+139:7 199 0 faf45d6d52100675
+139:34 199 0 9c84c1e15669b35d
+140:6 199 0 5d236fbf762fa28e
+140:7 199 0 3d160a4d50829c7c
+140:34 199 0 f21fb7c7779ee7ee
+141:6 199 0 25e2605287ed19cc
+141:7 199 0 183307d50582fbe6
+141:25 199 0 05ce1122dd61081e
+142:8 888 0 37f3d1232f0857f0
+142:12 888 0 37f3d1232f0857f0
+142:14 182 0 be7faabb767a0685
+142:18 182 0 be7faabb767a0685
+143:8 888 0 35d18d211977f10a
+143:14 888 0 35d18d211977f10a
+143:16 182 0 c2813126d637ea44
+143:30 182 0 c2813126d637ea44
+144:8 888 0 ae9a599b219248b4
+144:22 888 0 ae9a599b219248b4
+144:24 9 0 50f68f3daea33f3a
+144:29 9 0 50f68f3daea33f3a
+145:8 888 0 4a2e716152883c9e
+145:23 888 0 4a2e716152883c9e
+145:25 9 0 1253d446ee6121f3
+145:30 9 0 1253d446ee6121f3
+148:6 1087 0 00e496136f2f3d71
+148:7 1087 0 9a15aecfe1d38cf7
+148:27 1087 0 a03aac861ea2cb7e
+149:8 888 0 e8a220399dd7ccf7
+149:14 888 0 e8a220399dd7ccf7
+149:16 182 0 d803e229e74879c8
+149:66 0 0 e3b0c44298fc1c14
+152:6 1087 0 5c0f6bfd23a5e861
+152:7 1087 0 ba8cfa74472edfb6
+152:29 1087 0 bfd892b53d20f036
+153:6 199 0 e76c54ee8fc42508
+153:7 199 0 1446cdb2a3c4ad4e
+153:24 199 0 7050ac31e1e67936
+154:6 199 0 d86c11a06ee0d6fd
+154:7 199 0 c6a1b879657726d8
+154:27 199 0 734bb26f7fe6293f
+155:6 199 0 10364c09d7873eaa
+155:7 199 0 2baa6c13254ed89e
+155:27 199 0 fb645fa3a75b5f76
+156:8 888 0 97e3cc3102f852fc
+156:12 888 0 97e3cc3102f852fc
+156:14 182 0 237e16bd70f87119
+156:28 182 0 237e16bd70f87119
+159:6 1087 0 1e49d5d89909c8c3
+159:7 1087 0 0d5e50b767898c81
+159:34 1087 0 83eaede0d7204e85
+160:6 199 0 d3c1f5ad59e2f804
+160:7 199 0 c4e398459343466d
+160:34 199 0 0358faf7cdef0324
+161:8 888 0 0395cf0f8009a845
+161:12 888 0 0395cf0f8009a845
+161:14 182 0 998bf0b5aba9cb6e
+161:64 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/MarkerWrapper.svelte	completion.txt
+
+=== 1145 packages/layerchart/src/lib/components/Month/Month.base.svelte	completion.txt
+168:3 402 0 c2d8d3caf4f5d23f
+169:4 1087 0 b3d69715818f9002
+169:35 1087 0 fa89282d2d74f4a5
+170:6 888 0 442710a2ce6bd02b
+170:18 888 0 442710a2ce6bd02b
+170:20 52 0 c52e919ca4c2b503
+170:21 52 0 6f756a633b85f69f
+171:6 888 0 f85d2143ec7b71f7
+171:20 888 0 f85d2143ec7b71f7
+171:22 1 0 0601d7ba09f45026
+175:7 0 0 e3b0c44298fc1c14
+178:4 1087 0 76565e3f682bc5d1
+178:41 1087 0 a7e006adc2fc2a9a
+179:6 888 0 65331307465186fe
+179:15 888 0 65331307465186fe
+179:17 61 0 61c6a8cbbaf82f6d
+179:21 61 0 0534cfc338065daf
+180:6 888 0 9c49468b6b59352f
+180:20 888 0 9c49468b6b59352f
+180:22 16 0 25e853b3c94abd9d
+180:26 16 0 25e853b3c94abd9d
+181:6 888 0 50466209ab714ac8
+181:12 888 0 50466209ab714ac8
+181:14 183 0 c3e7151fd7d00451
+181:64 0 0 e3b0c44298fc1c14
+182:6 888 0 d783cefc3134ac0e
+182:18 888 0 d783cefc3134ac0e
+182:20 52 0 64f4b924956b64e2
+182:23 52 0 00438d2376174e93
+183:6 888 0 63d591fd65ec26a4
+183:17 888 0 63d591fd65ec26a4
+183:19 20 0 109efa9d8c3d31f9
+183:22 20 0 109efa9d8c3d31f9
+186:4 1087 0 5537ba9f5b9f0527
+186:42 1087 0 4a98094db8dcfb2b
+187:6 888 0 6e5e26626430d6ca
+187:15 888 0 6e5e26626430d6ca
+187:17 61 0 f8e537abf54d95b2
+187:21 61 0 8631271042c8aa7b
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.svg.svelte	completion.txt
+
+=== 197 packages/layerchart/src/lib/components/MonthPath.svelte	completion.txt
+81:3 402 0 7a0e8721d9caff45
+82:4 1087 0 9523fc7a4bc3feac
+82:35 1087 0 3294803b4d4aeff0
+83:6 888 0 030852c4ba1612f9
+83:20 888 0 030852c4ba1612f9
+83:22 1 0 1e867b3d90e461d2
+87:7 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/MotionPath.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Path/Path.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Path/Path.svelte	completion.txt
+
+=== 676 packages/layerchart/src/lib/components/Path/Path.svg.svelte	completion.txt
+174:3 402 0 71c877178ff3d696
+175:4 1087 0 7abff5c4ce48d70a
+175:29 1087 0 7c93c83bb505f39d
+176:6 888 0 79e3fbb86ae6c36d
+176:18 888 0 79e3fbb86ae6c36d
+176:20 2 0 726bdba4eae85bd4
+176:31 0 0 e3b0c44298fc1c14
+177:6 888 0 4dfa8e649030705e
+177:20 888 0 4dfa8e649030705e
+177:22 2 0 d1fbf551ff64660d
+177:64 0 0 e3b0c44298fc1c14
+180:4 1087 0 f140feaac7921910
+180:69 1087 0 def21df10f9b67e3
+181:6 888 0 86db00c67a0f1eeb
+181:10 888 0 86db00c67a0f1eeb
+181:12 184 0 871c8abc53ca2c58
+181:29 0 0 e3b0c44298fc1c14
+183:4 1087 0 66c894a41ed4608c
+183:71 1087 0 57037fa152303314
+184:6 888 0 829596425ea6379d
+184:12 888 0 829596425ea6379d
+184:14 184 0 58449b40a83b5c2a
+184:33 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Point.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Polygon/Polygon.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Polygon/Polygon.svelte	completion.txt
+
+=== 653 packages/layerchart/src/lib/components/Polygon/Polygon.svg.svelte	completion.txt
+61:3 402 0 c887aef548bcb40d
+62:4 1087 0 a92a2446eb278f77
+62:32 1087 0 0d276668bd696b45
+63:6 888 0 a32b59e9021b52e1
+63:18 888 0 a32b59e9021b52e1
+63:20 2 0 7b3bfde2cfddaefc
+63:62 0 0 e3b0c44298fc1c14
+64:6 888 0 2039d01438fc7ae4
+64:20 888 0 2039d01438fc7ae4
+64:22 2 0 d55d9fe974454ff5
+64:29 0 0 e3b0c44298fc1c14
+68:4 1087 0 1b5f8ca9860dbe41
+68:75 1087 0 c78a26522147f2ca
+69:6 888 0 a8d397bc7d1ff631
+69:10 888 0 a8d397bc7d1ff631
+69:12 184 0 da3f16726d40f38b
+69:29 0 0 e3b0c44298fc1c14
+71:4 1087 0 ede787e3f3b3e271
+71:77 1087 0 b5c3b1f3b330d66c
+72:6 888 0 2c98d432f62c41c1
+72:12 888 0 2c98d432f62c41c1
+72:14 184 0 dc3b7237cf71a882
+72:33 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.canvas.svelte	completion.txt
+
+=== 825 packages/layerchart/src/lib/components/Rect/Rect.html.svelte	completion.txt
+85:3 402 0 51a31b62158a02f6
+86:4 1087 0 8f67259a5494b3f0
+86:29 1087 0 634306fe1dc53059
+87:6 888 0 8865cc06bfb72428
+87:18 888 0 8865cc06bfb72428
+87:20 2 0 c9ea148a917efe83
+87:62 0 0 e3b0c44298fc1c14
+88:6 888 0 3888d2f9ab1c30cd
+88:20 888 0 3888d2f9ab1c30cd
+88:22 2 0 c53c9c73bef8c638
+88:29 0 0 e3b0c44298fc1c14
+92:4 1087 0 10bf258ad5eda0a5
+92:45 1087 0 6a49e3f74ee7e164
+93:6 888 0 20fda635284c4d84
+93:16 888 0 20fda635284c4d84
+93:18 10 0 c8088accefceecdd
+93:28 10 0 c8088accefceecdd
+95:4 1087 0 dbc46ab95c68a052
+95:63 1087 0 eadac0b889fecd81
+96:6 888 0 bcbe770f2354648f
+96:16 888 0 bcbe770f2354648f
+96:18 267 0 26cde8ab9b0d7d10
+96:35 0 0 e3b0c44298fc1c14
+98:4 1087 0 029714916ea92355
+98:65 1087 0 5ecd2e74f035f579
+99:6 888 0 58c73f8ad503da6c
+99:18 888 0 58c73f8ad503da6c
+99:20 182 0 c9677dcdbf0c7d5e
+99:39 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.svelte	completion.txt
+
+=== 676 packages/layerchart/src/lib/components/Rect/Rect.svg.svelte	completion.txt
+136:3 402 0 3f24eb539f59b20c
+137:4 1087 0 909ebe142cfc2c9b
+137:29 1087 0 39658e7d12185ba4
+138:6 888 0 827c5b132764e8dc
+138:18 888 0 827c5b132764e8dc
+138:20 2 0 09f341fd553b5515
+138:62 0 0 e3b0c44298fc1c14
+139:6 888 0 ad4663a3bd29a2dc
+139:20 888 0 ad4663a3bd29a2dc
+139:22 2 0 fca070458df4001b
+139:29 0 0 e3b0c44298fc1c14
+143:4 1087 0 cb1ff589285f34f7
+143:69 1087 0 f54fcc5f90d8d223
+144:6 888 0 3cd96432ea98b0ef
+144:10 888 0 3cd96432ea98b0ef
+144:12 184 0 8f2d22e6d25864bb
+144:29 0 0 e3b0c44298fc1c14
+146:4 1087 0 939952e31b6df64e
+146:71 1087 0 6795426b463a13c0
+147:6 888 0 e83c0b074f57a18b
+147:12 888 0 e83c0b074f57a18b
+147:14 184 0 6774f4b42bfa6bbd
+147:33 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svg.svelte	completion.txt
+
+=== 373 packages/layerchart/src/lib/components/Rule/Rule.base.svelte	completion.txt
+85:3 402 0 51a31b62158a02f6
+88:4 1087 0 e422d13ebd598fe9
+95:5 1087 0 88476ea98b8ce3d7
+96:6 888 0 44282edf2af6dd96
+96:20 888 0 44282edf2af6dd96
+96:22 2 0 2288f09691ed5921
+100:7 0 0 e3b0c44298fc1c14
+103:4 1087 0 da3acca9bbb7f978
+103:45 1087 0 50c89ade73929b30
+104:6 888 0 71550f9f469874db
+104:18 888 0 71550f9f469874db
+104:20 2 0 e2f45446cf2c4631
+104:24 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.html.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.canvas.svelte	completion.txt
+
+=== 839 packages/layerchart/src/lib/components/Text/Text.html.svelte	completion.txt
+89:3 402 0 385bb2b188b1a0e6
+90:4 1087 0 aa7928d06620118f
+90:29 1087 0 b9cbdc92d167a099
+91:6 888 0 3e6f8aba8b3a20f0
+91:18 888 0 3e6f8aba8b3a20f0
+91:20 2 0 4382cc2f3fa551d1
+91:62 0 0 e3b0c44298fc1c14
+92:6 888 0 d31b4a10b32952bf
+92:20 888 0 d31b4a10b32952bf
+92:22 2 0 27ead5be768407f5
+92:29 0 0 e3b0c44298fc1c14
+96:4 1087 0 548ae9067837a99c
+96:45 1087 0 5cc47a2d0d07d799
+101:6 888 0 b44c32afa784262e
+101:14 888 0 b44c32afa784262e
+101:16 8 0 bcd70bc8c144921a
+101:40 8 0 94377c9ed972f049
+103:4 1087 0 f80bfb07fa014c13
+103:69 1087 0 92b141f467ff9ee9
+104:6 888 0 69f7903a06e34c00
+104:11 888 0 69f7903a06e34c00
+104:13 182 0 284d6f2643d609b8
+104:30 0 0 e3b0c44298fc1c14
+106:4 1087 0 8159cd4ef9c0f04a
+106:65 1087 0 7ac43fa08f5dcd72
+107:6 888 0 45749e98c1f63d04
+107:18 888 0 45749e98c1f63d04
+107:20 182 0 41db27e1bb0be0f2
+107:39 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.svelte	completion.txt
+
+=== 1090 packages/layerchart/src/lib/components/Text/Text.svg.svelte	completion.txt
+162:3 402 0 5179ffe272f16e63
+163:4 1087 0 55a3ca47029aa2d4
+163:29 1087 0 d1ce1b8d1f8d0774
+164:6 888 0 f21946b8aebb5070
+164:18 888 0 f21946b8aebb5070
+164:20 2 0 e7525e399123e1ad
+164:62 0 0 e3b0c44298fc1c14
+165:6 888 0 1b67b5be4fe201c5
+165:20 888 0 1b67b5be4fe201c5
+165:22 2 0 dde01478e630a916
+165:29 0 0 e3b0c44298fc1c14
+168:4 1087 0 551a85663ac751fb
+168:33 1087 0 a7ca3f16210690d4
+169:6 888 0 efe151d58423d910
+169:14 888 0 efe151d58423d910
+169:16 13 0 a4547ed7578c192a
+169:23 13 0 a4547ed7578c192a
+170:6 888 0 6d81e3892a1e5e7c
+170:17 888 0 6d81e3892a1e5e7c
+170:19 12 0 a962a71a3f568555
+170:25 12 0 a962a71a3f568555
+174:4 1087 0 c0d16ecc4b976538
+174:69 1087 0 63d8487b5552f67a
+175:6 888 0 f1c25eb9b0b92029
+175:11 888 0 f1c25eb9b0b92029
+175:13 182 0 e77f9f4c56c233f0
+175:30 0 0 e3b0c44298fc1c14
+176:6 888 0 a1face4ad86b0862
+176:10 888 0 a1face4ad86b0862
+176:12 184 0 30c084604b3c8521
+176:24 184 0 30c084604b3c8521
+178:4 1087 0 3b696cde447c1944
+178:71 1087 0 d378ea63ee930753
+179:6 888 0 b4b0bc299316a8f3
+179:12 888 0 b4b0bc299316a8f3
+179:14 184 0 3e372f5847f750f6
+179:33 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.svg.svelte	completion.txt
+
+=== 383 packages/layerchart/src/lib/components/Trail/Trail.base.svelte	completion.txt
+154:3 402 0 2ef37ebbab39d050
+155:4 1087 0 890e81ba50d0d4e4
+155:30 1087 0 3e4347339a640a6c
+156:6 888 0 2506670ee03be322
+156:18 888 0 2506670ee03be322
+156:20 1 0 bafba532f8a0a35a
+156:62 0 0 e3b0c44298fc1c14
+159:4 1087 0 9d884ed6b139463f
+159:71 1087 0 216e953fade7213b
+160:6 888 0 81c67fa9585ab3e0
+160:10 888 0 81c67fa9585ab3e0
+160:12 183 0 d4580694563ae244
+160:29 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.svg.svelte	completion.txt
+
+=== 207 packages/layerchart/src/lib/components/TransformContext.svelte	completion.txt
+239:3 402 0 4f72a945ec62e16d
+240:4 1087 0 bcbcf598dcdefbb1
+240:33 1087 0 73bc7937e0c19aaf
+241:6 888 0 6e5590aec8449133
+241:12 888 0 6e5590aec8449133
+241:14 55 0 eba459bda83e1539
+241:18 55 0 b062fb7e0e538bb4
+
+=== 1036 packages/layerchart/src/lib/components/Vector/Vector.base.svelte	completion.txt
+241:3 402 0 31696ab046a07130
+242:4 1087 0 bd39000ce50c3d73
+242:31 1087 0 e6f900ae53c27e6b
+243:6 888 0 73a2f5cc2f6fa0a4
+243:20 888 0 73a2f5cc2f6fa0a4
+243:22 9 0 06113699a694de13
+243:27 9 0 06113699a694de13
+244:6 888 0 10fbc057cc013ecb
+244:21 888 0 10fbc057cc013ecb
+244:23 9 0 7b46d70729e5073e
+244:28 9 0 7b46d70729e5073e
+247:4 1087 0 e9d9f572b5df1c3e
+247:91 1087 0 aae2ec192361ca05
+248:6 888 0 03e06a8e1e783b26
+248:12 888 0 03e06a8e1e783b26
+248:14 182 0 97b37d241877a3b3
+248:56 0 0 e3b0c44298fc1c14
+250:4 1087 0 95e453ee6eb9179e
+250:89 1087 0 1f27813bbd4396ea
+251:6 888 0 6fc9299fa99ab17d
+251:10 888 0 6fc9299fa99ab17d
+251:12 182 0 45feef55a2e3edf3
+251:16 182 0 45feef55a2e3edf3
+254:4 1087 0 c91879e674b7df25
+254:87 1087 0 a6195e417982a4a6
+255:6 888 0 84466d739738e672
+255:10 888 0 84466d739738e672
+255:12 182 0 e118bf389f5d985a
+255:54 0 0 e3b0c44298fc1c14
+257:4 1087 0 dac3f18693a4dc95
+257:89 1087 0 e80647b1d09264e3
+258:6 888 0 a8905be263107e1b
+258:12 888 0 a8905be263107e1b
+258:14 182 0 348b68730bd6e843
+258:18 182 0 348b68730bd6e843
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.svg.svelte	completion.txt
+
+=== 495 packages/layerchart/src/lib/components/Violin/Violin.base.svelte	completion.txt
+237:3 402 0 112eee7489b535d9
+238:4 1087 0 96f3909ee9fd550b
+238:31 1087 0 a54d39003a81557a
+239:6 888 0 3edce48aed3ab57a
+239:20 888 0 3edce48aed3ab57a
+239:22 5 0 26a8202a436b683a
+239:64 0 0 e3b0c44298fc1c14
+242:4 1087 0 7426fc8814fe4e17
+242:36 1087 0 dba7ba25547fade2
+243:6 888 0 ba634bb7bde6aa71
+243:18 888 0 ba634bb7bde6aa71
+243:20 2 0 0c9bdd96bec1b05a
+247:7 0 0 e3b0c44298fc1c14
+248:6 888 0 1d5c5d1a4cac6256
+248:20 888 0 1d5c5d1a4cac6256
+248:22 5 0 8216a51ccf64c969
+248:64 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.svg.svelte	completion.txt
+
+=== 328 packages/layerchart/src/lib/components/Voronoi/Voronoi.base.svelte	completion.txt
+206:3 402 0 749d22723a63e57d
+207:4 1087 0 17ba87bb10af1a5f
+207:59 1087 0 834af04164eeefbe
+208:6 888 0 fb64ca64aaccc143
+208:10 888 0 fb64ca64aaccc143
+208:12 182 0 1a4e0ac437ef3245
+208:23 182 0 1a4e0ac437ef3245
+209:6 888 0 1fa62835e568aaae
+209:12 888 0 1fa62835e568aaae
+209:14 182 0 3c0022295328ef43
+209:25 182 0 3c0022295328ef43
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.svg.svelte	completion.txt
+
+=== 320 packages/layerchart/src/lib/components/Waffle/Waffle.svelte	completion.txt
+141:3 402 0 711d5095b2ce2cf6
+142:4 1087 0 6878127cde6f3a8e
+142:36 1087 0 5d8ec7d2b0ba2754
+143:6 888 0 4b1cc3a243be971b
+143:18 888 0 4b1cc3a243be971b
+143:20 2 0 b5bb6bda5eb9140e
+143:54 0 0 e3b0c44298fc1c14
+144:6 888 0 d405013d56a26619
+144:20 888 0 d405013d56a26619
+144:22 2 0 fae9e1a2cc09c653
+144:26 0 0 e3b0c44298fc1c14
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChartFixedWidthTest.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ChartAnnotations.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/DefaultTooltip.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/__fixtures__/ArcChartTooltip.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/__fixtures__/LineChartCustomMarks.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/force/ForceSimulation.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svg.svelte	completion.txt
+
+=== 2358 packages/layerchart/src/lib/components/geo/GeoLegend/GeoLegend.svelte	completion.txt
+359:3 402 0 b796ffa39262b2ac
+360:4 1087 0 770f815f849ba16c
+360:36 1087 0 f289733c73f1507a
+361:6 888 0 4769c7ecb5cd154d
+361:13 888 0 4769c7ecb5cd154d
+361:15 54 0 678b7d43c564dd44
+361:27 54 0 678b7d43c564dd44
+362:6 888 0 acbd9fcc544e4741
+362:13 888 0 acbd9fcc544e4741
+362:15 7 0 4e8ea737f2e23e6d
+362:16 7 0 4e8ea737f2e23e6d
+364:6 1087 0 50225607cc579261
+364:7 1087 0 1e868aac1c83df9a
+364:23 1087 0 a6860d7b2cef2aeb
+365:8 888 0 9f4fea84086cb449
+365:16 888 0 9f4fea84086cb449
+365:18 13 0 303576bddccffe45
+365:26 13 0 303576bddccffe45
+368:6 1087 0 0a3bb8eaf62ccf1f
+368:7 1087 0 e5e71847c25adfcb
+368:34 1087 0 061e34cff3dd77b6
+369:8 888 0 c94dfc3637224740
+369:11 888 0 c94dfc3637224740
+369:13 52 0 a64cb6300b297ac9
+369:14 52 0 a64cb6300b297ac9
+370:8 888 0 c158b07d9dd97e8e
+370:12 888 0 c158b07d9dd97e8e
+370:14 52 0 816694698f5293bb
+370:15 52 0 816694698f5293bb
+372:6 1087 0 9a3cb9f1b3fbb06b
+372:7 1087 0 932cfcc0ebbb5695
+372:29 1087 0 0a9b84e2db3173f0
+373:8 888 0 1e17982283f281cd
+373:11 888 0 1e17982283f281cd
+373:13 52 0 a7d048a07c10db99
+373:14 52 0 a7d048a07c10db99
+374:8 888 0 010c7e571e6cc020
+374:12 888 0 010c7e571e6cc020
+374:14 52 0 a0c9e9d6e819404e
+374:17 52 0 7e4a7926cd2bf658
+375:8 888 0 91a899e2748f42ef
+375:17 888 0 91a899e2748f42ef
+375:19 28 0 751cee4ec07c6b71
+375:35 0 0 e3b0c44298fc1c14
+377:6 1087 0 4f3649b8d2ba8909
+377:7 1087 0 781380e844992a73
+377:35 1087 0 16ccc90ea47f5baa
+378:8 888 0 9c700150f51c9e6f
+378:11 888 0 9c700150f51c9e6f
+378:13 52 0 0d404ffccc1e6cab
+378:14 52 0 0d404ffccc1e6cab
+379:8 888 0 beb67ae3fa378cca
+379:13 888 0 beb67ae3fa378cca
+379:15 52 0 8d5d300b229c7f03
+379:16 52 0 8d5d300b229c7f03
+381:6 1087 0 18e6f974bd304074
+381:7 1087 0 a74af6b7644d9e92
+381:30 1087 0 76dd60a7926f36a4
+382:8 888 0 9367243daea438ad
+382:11 888 0 9367243daea438ad
+382:13 52 0 8cde28b17d692fe4
+382:16 52 0 9767750aa3a6a878
+383:8 888 0 e3071e4d44eb901f
+383:12 888 0 e3071e4d44eb901f
+383:14 52 0 0ee760a2b601f8d7
+383:15 52 0 0ee760a2b601f8d7
+384:8 888 0 a6e2034b3f91c1da
+384:17 888 0 a6e2034b3f91c1da
+384:19 28 0 60528a9c6a2d6b3a
+384:35 0 0 e3b0c44298fc1c14
+386:6 1087 0 051c78729ac586f2
+386:7 1087 0 62bf8f8f8bfbc3ce
+386:32 1087 0 a92697da41eca7b9
+387:8 888 0 f0006ed1ebee939b
+387:11 888 0 f0006ed1ebee939b
+387:13 52 0 d446d74acabcb82a
+387:16 52 0 b3e2b100bd827edc
+388:8 888 0 5cb587d09868a82c
+388:12 888 0 5cb587d09868a82c
+388:14 52 0 94a8ff87a4129203
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoProjection/GeoProjection.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoRaster/GeoRaster.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoVisible/GeoVisible.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svg.svelte	completion.txt
+
+=== 736 packages/layerchart/src/lib/components/geo/TileImage/TileImage.base.svelte	completion.txt
+112:3 402 0 22cc84bb8b41d2e2
+113:4 1087 0 f57035b65447da69
+113:46 1087 0 fe7f0256fcda3ea3
+114:6 888 0 0da1376d336c32c1
+114:10 888 0 0da1376d336c32c1
+114:12 183 0 fb74b5ddda9f15e4
+114:16 183 0 fb74b5ddda9f15e4
+115:6 888 0 4191e8edec4cfb33
+115:12 888 0 4191e8edec4cfb33
+115:14 183 0 6668f1d62b57d6d2
+115:38 0 0 e3b0c44298fc1c14
+118:4 1087 0 9f928ffb7d71ec77
+118:46 1087 0 ada728e97e0de587
+119:6 888 0 6daacd03cff3a153
+119:18 888 0 6daacd03cff3a153
+119:20 1 0 b6a0f6c0daf957c5
+119:44 0 0 e3b0c44298fc1c14
+120:6 888 0 1a79905d4398ac10
+120:15 888 0 1a79905d4398ac10
+120:17 61 0 b3e1ab9750295a80
+120:21 61 0 7e9ff4981eb78d76
+121:6 888 0 df34652df6902bd2
+121:17 888 0 df34652df6902bd2
+121:19 20 0 02a7bf00d98c7c21
+121:22 20 0 02a7bf00d98c7c21
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Chord.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Dagre.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.base.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.canvas.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svg.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Sankey.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Pack.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Partition.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Tree.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Treemap.svelte	completion.txt
+
+=== 1495 packages/layerchart/src/lib/components/layers/Canvas.svelte	completion.txt
+490:3 402 0 4ad7a68bce8450bb
+491:4 1087 0 36da4f9e102efdca
+491:29 1087 0 fd451521ae8bba79
+492:6 888 0 ca259053b7e8efb1
+492:14 888 0 ca259053b7e8efb1
+492:16 13 0 0cf4b8d78b4fa632
+492:24 13 0 0cf4b8d78b4fa632
+493:6 888 0 e523a625a6e6fd2f
+493:11 888 0 e523a625a6e6fd2f
+493:13 6 0 b60e6adc7dc03391
+493:14 6 0 b60e6adc7dc03391
+495:6 1087 0 1a9685d723c5fc99
+495:7 1087 0 16ab16e31637f167
+495:28 1087 0 2ac173b5a34363b8
+496:8 888 0 833182b7cca10941
+496:22 888 0 833182b7cca10941
+496:24 15 0 90ee83ac0bed76d9
+496:28 15 0 90ee83ac0bed76d9
+500:4 1087 0 9c2cf9781580419b
+500:26 1087 0 2917e6eac7b9ae9e
+501:6 888 0 acce5e1973979d4c
+501:14 888 0 acce5e1973979d4c
+501:16 13 0 f90ff66f27f4c108
+501:24 13 0 f90ff66f27f4c108
+502:6 888 0 c1e75e2294becfc4
+502:11 888 0 c1e75e2294becfc4
+502:13 6 0 15768e1c7469ad62
+502:14 6 0 15768e1c7469ad62
+503:6 888 0 1c7f35e1fd6c0575
+503:20 888 0 1c7f35e1fd6c0575
+503:22 15 0 021b296f3e229a72
+503:26 15 0 021b296f3e229a72
+504:6 888 0 9b28664d371b17b3
+504:21 888 0 9b28664d371b17b3
+504:23 12 0 7dc2d09e653e1bdd
+504:32 12 0 7dc2d09e653e1bdd
+506:6 888 0 67761e2a42ed7de5
+506:13 888 0 67761e2a42ed7de5
+506:15 6 0 8fefb6c53552ad7b
+506:16 6 0 8fefb6c53552ad7b
+507:6 1087 0 15adcd2a69abfac6
+507:7 1087 0 1d9e47100710d4df
+507:13 1087 0 4d7342db084d9269
+508:8 888 0 6da071e4b34ba264
+508:14 888 0 6da071e4b34ba264
+508:16 236 0 6fe966d22bee39dd
+508:50 0 0 e3b0c44298fc1c14
+509:8 888 0 564d818b3fbb387f
+509:15 888 0 564d818b3fbb387f
+509:17 6 0 327a006461a57247
+509:18 6 0 327a006461a57247
+
+=== 738 packages/layerchart/src/lib/components/layers/Html.svelte	completion.txt
+124:3 402 0 7f71e98f3e684ae3
+125:4 1087 0 dcdc839657f4757e
+125:27 1087 0 15a7ca732293a224
+126:6 888 0 888177d0d2b74b9a
+126:14 888 0 888177d0d2b74b9a
+126:16 13 0 15535fb3b0223cc6
+126:24 13 0 15535fb3b0223cc6
+127:6 888 0 ffaf54a51ef24d6e
+127:11 888 0 ffaf54a51ef24d6e
+127:13 6 0 6d8cb348f90f5f81
+127:14 6 0 6d8cb348f90f5f81
+129:6 1087 0 62b9f22f83d7e93c
+129:7 1087 0 a9b4d8e1e2ac0ac3
+129:28 1087 0 c525c51b34f434cc
+130:8 888 0 cffb1c8b85e6844b
+130:22 888 0 cffb1c8b85e6844b
+130:24 15 0 a0ad7ddd08512b6f
+130:28 15 0 a0ad7ddd08512b6f
+133:6 1087 0 a3bb15a1d53d2e98
+133:7 1087 0 cfef570b5bde4ca2
+133:12 1087 0 d0d410d7f5de225d
+134:8 888 0 e4160cc0320c006b
+134:16 888 0 e4160cc0320c006b
+134:18 11 0 a4592fc7f87a7fd7
+134:24 11 0 a4592fc7f87a7fd7
+
+=== 198 packages/layerchart/src/lib/components/layers/Layer.svelte	completion.txt
+79:3 402 0 3d6155436df2354c
+80:4 1087 0 df13bab55a108c0a
+80:36 1087 0 d13073dc69b4ebce
+81:6 888 0 1d15f8f18757dd9a
+81:18 888 0 1d15f8f18757dd9a
+81:20 1 0 8639015062832ce6
+81:77 0 0 e3b0c44298fc1c14
+
+=== 855 packages/layerchart/src/lib/components/layers/Svg.svelte	completion.txt
+164:3 402 0 45acbcfa7099d200
+165:4 1087 0 30baa59fd6a65b6b
+165:26 1087 0 eacf100726020fec
+166:6 888 0 64e2c78d68383deb
+166:14 888 0 64e2c78d68383deb
+166:16 13 0 cba4b8dcad762627
+166:24 13 0 cba4b8dcad762627
+167:6 888 0 5ad66c6ef6c8c224
+167:11 888 0 5ad66c6ef6c8c224
+167:13 6 0 b23069a2d12665cb
+167:14 6 0 b23069a2d12665cb
+168:6 888 0 4f8d6f1a3cb2eb50
+168:14 888 0 4f8d6f1a3cb2eb50
+168:16 11 0 4efa1410a566b344
+168:23 11 0 4efa1410a566b344
+170:6 1087 0 c9ebf9277cd2956b
+170:7 1087 0 be0d4b56ba6acaee
+170:28 1087 0 9939249f23c28d32
+171:8 888 0 1d0adbbdc0b7667d
+171:22 888 0 1d0adbbdc0b7667d
+171:24 15 0 02004755203368dd
+171:28 15 0 02004755203368dd
+174:6 1087 0 692a3d4ac1ed31d7
+174:7 1087 0 a00aeab09ac38dfa
+174:12 1087 0 2702913d6f6dd1a1
+175:8 888 0 c27e4ff0d1067d39
+175:16 888 0 c27e4ff0d1067d39
+175:18 11 0 d05bcb01241371e6
+175:24 11 0 d05bcb01241371e6
+
+=== 530 packages/layerchart/src/lib/components/layers/WebGL.svelte	completion.txt
+144:3 402 0 9adc7ab82bb159c1
+145:4 1087 0 a087c54c4b75a17f
+145:28 1087 0 207345151b00bbd7
+146:6 888 0 2a5b97a764a8d342
+146:14 888 0 2a5b97a764a8d342
+146:16 13 0 082ac2241a5aaea0
+146:24 13 0 082ac2241a5aaea0
+147:6 888 0 2f7b2db3f313f387
+147:11 888 0 2f7b2db3f313f387
+147:13 6 0 2226efd3cf3a5ab2
+147:14 6 0 2226efd3cf3a5ab2
+149:6 1087 0 4813ac3f33fe33bb
+149:7 1087 0 fa79658676636440
+149:28 1087 0 dae80e04c14ff6f1
+150:8 888 0 6b1071edb855be49
+150:22 888 0 6b1071edb855be49
+150:24 15 0 51b41656414b52e5
+150:28 15 0 51b41656414b52e5
+
+=== 0 packages/layerchart/src/lib/components/tests/BarsStackTestHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushContextAccessHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushMarkHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushTestHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartCoreTestHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartGroupTestHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartWithMarkSeries.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/MixedMarksHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TestHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TooltipTestHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TransformTestHarness.svelte	completion.txt
+
+=== 2360 packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	completion.txt
+559:3 402 0 f60aa4b8f3e2244a
+560:4 1087 0 35486f465c3553df
+560:28 1087 0 32ae35720f90555e
+561:6 888 0 0c400b4571135801
+561:14 888 0 0c400b4571135801
+561:16 13 0 aae99c0b10421412
+561:24 13 0 aae99c0b10421412
+562:6 888 0 0c698f65e809bea4
+562:13 888 0 0c698f65e809bea4
+562:15 7 0 796b5ea2af4667f4
+562:17 7 0 796b5ea2af4667f4
+563:6 888 0 3d66ba87d53f910e
+563:17 888 0 3d66ba87d53f910e
+563:19 11 0 f2a4e33176a6417d
+563:23 11 0 f2a4e33176a6417d
+565:6 1087 0 0eda34b3e0e2bf5f
+565:7 1087 0 16b77a2ccb19b2e1
+565:16 1087 0 19c9d99f0c474201
+566:8 888 0 c9e9245127f87b84
+566:16 888 0 c9e9245127f87b84
+566:18 13 0 7be9dccc83c27637
+566:23 13 0 7be9dccc83c27637
+569:6 1087 0 c5cf5c2c3557904e
+569:7 1087 0 bfbdca7201f8dcfe
+569:28 1087 0 a642300228b58859
+570:8 888 0 9dd4bd235cbd284b
+570:22 888 0 9dd4bd235cbd284b
+570:24 15 0 098d1dca1aed5ddb
+570:28 15 0 098d1dca1aed5ddb
+574:4 1087 0 902efcbeef32efb7
+574:33 1087 0 f2368beaeb3b8244
+575:6 1087 0 a6ac51a3fb007fcf
+575:7 1087 0 b2a39d99be87ca42
+575:34 1087 0 3cf8901a1004acc4
+576:8 888 0 581c0bce658d5f92
+576:17 888 0 581c0bce658d5f92
+576:19 60 0 647e6c97caf46271
+576:27 60 0 c5e8d0450812317a
+577:8 888 0 859c29a3fbe8806a
+577:19 888 0 859c29a3fbe8806a
+577:21 52 0 b31065b95a620dd9
+577:28 52 0 a89418f3db9495e1
+578:8 888 0 a7cfa5e53deea102
+578:15 888 0 a7cfa5e53deea102
+578:17 51 0 d6aee29475452340
+578:24 51 0 ec47e647d535f3a8
+579:8 888 0 956955db8f3c0607
+579:14 888 0 956955db8f3c0607
+579:16 55 0 d084073a4fe94a51
+579:20 55 0 5faba3263b6e4419
+580:8 888 0 4bfe59e97485d879
+580:21 888 0 4bfe59e97485d879
+580:23 51 0 4f68c47b6aa6cb31
+580:30 51 0 ebe32e6806bdfc85
+581:8 888 0 b9d198215e6a3b24
+581:18 888 0 b9d198215e6a3b24
+586:8 888 0 764900c034d549dc
+586:23 888 0 764900c034d549dc
+586:25 6 0 46e8d422bcd4146b
+586:34 0 0 e3b0c44298fc1c14
+589:6 1087 0 e7c2c499b8450d5b
+589:7 1087 0 8761ec592c8d31be
+589:31 1087 0 84a47a1b5ee6cf00
+590:8 888 0 07cdddff48085844
+590:13 888 0 07cdddff48085844
+590:15 183 0 d26da36294c8cfd6
+590:57 0 0 e3b0c44298fc1c14
+591:8 888 0 88bbcdf82da865ed
+591:24 888 0 88bbcdf82da865ed
+591:26 183 0 afd1f4c7e114f089
+595:9 0 0 e3b0c44298fc1c14
+597:8 1087 0 b76f2bbda24f4093
+597:25 1087 0 b1fd6b0e5f29653e
+598:10 888 0 8b931d5f965dbcd3
+598:15 888 0 8b931d5f965dbcd3
+598:17 183 0 a1618433a748fdaf
+598:97 0 0 e3b0c44298fc1c14
+602:6 1087 0 342a0c9de0556afa
+602:7 1087 0 c68078ba6277b3b1
+602:30 1087 0 8f07f5549539f81d
+
+=== 2222 packages/layerchart/src/lib/components/tooltip/TooltipContext.svelte	completion.txt
+942:3 402 0 4d960b308120a4af
+943:4 1087 0 1c88008185d616bc
+943:41 1087 0 ee56470305adbc32
+944:6 888 0 8fdcfdbcdd8bedc5
+944:14 888 0 8fdcfdbcdd8bedc5
+944:16 13 0 32008d386a3fb640
+944:24 13 0 32008d386a3fb640
+947:4 1087 0 341712d719ec1f83
+947:31 1087 0 e29774a0c8c0e9a2
+948:6 888 0 d0c50576158c1bca
+948:14 888 0 d0c50576158c1bca
+948:16 13 0 1c328fab41b507bc
+948:24 13 0 1c328fab41b507bc
+949:6 888 0 6ad095d3f0fb9939
+949:18 888 0 6ad095d3f0fb9939
+949:20 15 0 669b070859eefddc
+949:39 0 0 e3b0c44298fc1c14
+951:6 1087 0 db0348dc5b14339f
+951:7 1087 0 0154fc0340b6dd5d
+951:13 1087 0 b90ca239e35b7206
+952:8 888 0 3d7a9a6f341ec929
+952:15 888 0 3d7a9a6f341ec929
+952:17 238 0 7f9d219c6da506cb
+952:46 0 0 e3b0c44298fc1c14
+953:8 888 0 baa315fc2594e766
+953:24 888 0 baa315fc2594e766
+953:26 180 0 810ed8a1e9d5ff9b
+953:83 0 0 e3b0c44298fc1c14
+957:4 1087 0 e4d9d8d61a4c48f3
+957:45 1087 0 2e945645bac8155b
+958:6 1087 0 ba43ad562a89cf59
+958:7 1087 0 9970b37eb7c047ae
+958:13 1087 0 03e15ff563dc1802
+959:8 888 0 5a03da8733788927
+959:14 888 0 5a03da8733788927
+959:16 182 0 b3d275c5b1e31365
+959:35 0 0 e3b0c44298fc1c14
+960:8 888 0 b70a7e7b397df88d
+960:12 888 0 b70a7e7b397df88d
+960:14 182 0 c6e18485a7eaedd7
+960:71 0 0 e3b0c44298fc1c14
+964:4 1087 0 26b94d8a3f03cf53
+964:28 1087 0 a5041f25e04cdf9a
+965:6 888 0 59b540649ea47738
+965:10 888 0 59b540649ea47738
+965:12 182 0 d544dca9bebdd9a1
+965:23 182 0 d544dca9bebdd9a1
+967:6 1087 0 6827165ac674df5c
+967:7 1087 0 663e30bb825448e3
+967:13 1087 0 ba2dcff0cbcfea0c
+968:8 888 0 5c01c6393b4ff47d
+968:14 888 0 5c01c6393b4ff47d
+968:16 182 0 417754950bf370d8
+968:35 0 0 e3b0c44298fc1c14
+969:8 888 0 8ac72abeb59b7423
+969:12 888 0 8ac72abeb59b7423
+969:14 182 0 b23b6aa416832ede
+969:71 0 0 e3b0c44298fc1c14
+973:4 1087 0 7b9dc7e7e8053c24
+973:37 1087 0 818e85a231764a8f
+974:6 888 0 958979c6e9d8eae5
+974:10 888 0 958979c6e9d8eae5
+974:12 182 0 2968f92b18208486
+974:23 182 0 2968f92b18208486
+976:6 1087 0 fbf3e770b6e59898
+976:7 1087 0 fdd5c270e11eb14f
+976:13 1087 0 acbc3ace1f3dc254
+977:8 888 0 691849a09fabfa1c
+977:14 888 0 691849a09fabfa1c
+977:16 182 0 f9ccb2f651e3cf09
+977:35 0 0 e3b0c44298fc1c14
+978:8 888 0 9e3e8bedd174dbe9
+978:12 888 0 9e3e8bedd174dbe9
+978:14 182 0 3aa0225c5f0eb412
+978:71 0 0 e3b0c44298fc1c14
+
+=== 1782 packages/layerchart/src/lib/components/tooltip/TooltipHeader.svelte	completion.txt
+110:3 402 0 e064c18a78cbb1bc
+111:4 1087 0 38235f0e2765a005
+111:30 1087 0 06319f2d254b0831
+112:6 888 0 7542e689d5c2e35f
+112:17 888 0 7542e689d5c2e35f
+112:19 19 0 15c58abfadefbde6
+112:22 19 0 15c58abfadefbde6
+113:6 888 0 0b64a815c61a8caf
+113:17 888 0 0b64a815c61a8caf
+113:19 6 0 2ebf66bd05403bf3
+113:25 6 0 2ebf66bd05403bf3
+114:6 888 0 498ff30cad026075
+114:19 888 0 498ff30cad026075
+114:21 236 0 302dec8ae2236065
+115:88 0 0 e3b0c44298fc1c14
+116:6 888 0 4317244ab4310035
+116:19 888 0 4317244ab4310035
+116:21 52 0 0c1dabf925bb03a7
+116:24 52 0 650a73d75d82be65
+117:6 888 0 12f66d0255cd30da
+117:20 888 0 12f66d0255cd30da
+117:22 51 0 e1134b21fcbb3976
+117:25 51 0 7023800f358510e5
+118:6 888 0 7ea2d4d0a6150388
+118:13 888 0 7ea2d4d0a6150388
+118:15 54 0 591f463250c682be
+118:19 54 0 591f463250c682be
+119:6 888 0 ed86da799a964432
+119:17 888 0 ed86da799a964432
+119:19 21 0 c47f185de74d72ab
+119:25 21 0 c47f185de74d72ab
+120:6 888 0 4ea27a48d7d9a93d
+120:9 888 0 4ea27a48d7d9a93d
+120:11 6 0 a913f3554047f0e6
+120:14 6 0 a913f3554047f0e6
+123:4 1087 0 cf457cafdf29c533
+123:36 1087 0 de038b874b64c1e3
+124:6 888 0 e2eba03ef69fe544
+124:13 888 0 e2eba03ef69fe544
+124:15 54 0 c3fdd3b6fa5ffa24
+124:27 54 0 c3fdd3b6fa5ffa24
+125:6 888 0 0222b76aa2503d95
+125:11 888 0 0222b76aa2503d95
+125:13 55 0 73a453dc511c5464
+125:16 55 0 f5066b08cb99ac5d
+126:6 888 0 63d176fb57481a4e
+126:12 888 0 63d176fb57481a4e
+126:14 55 0 18b9b97a2ab162b6
+126:17 55 0 7d52919bd876b9cd
+127:6 888 0 11ff853ee2f06a8a
+127:19 888 0 11ff853ee2f06a8a
+127:21 51 0 6cd98acb9ecb0dd0
+127:27 51 0 c37ca2bb7a246e15
+128:6 888 0 98bce249c4389d29
+128:22 888 0 98bce249c4389d29
+128:24 180 0 433768e966b11d47
+128:36 0 0 e3b0c44298fc1c14
+129:6 888 0 8ad9fdac09a7f74a
+129:17 888 0 8ad9fdac09a7f74a
+129:19 6 0 d7d1b4d67363561c
+129:20 6 0 d7d1b4d67363561c
+
+=== 2352 packages/layerchart/src/lib/components/tooltip/TooltipItem.svelte	completion.txt
+170:3 402 0 96ef96554db2f604
+171:4 1087 0 cc8192b33caf7333
+171:33 1087 0 899c14441412eace
+172:6 888 0 948dacf0ca416deb
+172:13 888 0 948dacf0ca416deb
+172:15 54 0 ff4dfe16ba6d5d32
+172:23 54 0 ff4dfe16ba6d5d32
+175:4 1087 0 432d359376aa3416
+176:8 1087 0 d701fa31172ce861
+176:62 1087 0 64f8ed3e0dd1de43
+177:6 888 0 d75c4bbc6c4bfa32
+177:13 888 0 d75c4bbc6c4bfa32
+177:15 6 0 6d0fdc11bd4d4898
+177:16 6 0 6d0fdc11bd4d4898
+178:6 888 0 293b638d42e32789
+178:16 888 0 293b638d42e32789
+178:18 43 0 7ab026e480ac1ded
+178:36 43 0 ad98da7177fd232e
+181:4 1087 0 9500f776dfbdc1f2
+182:8 1087 0 e5519a254ad713ed
+182:62 1087 0 067eaece1b0e5a9c
+183:6 888 0 749a59377a40977b
+183:13 888 0 749a59377a40977b
+183:15 6 0 023aafbfc14eb259
+183:18 6 0 023aafbfc14eb259
+186:4 1087 0 34e03214afedcf84
+186:34 1087 0 71c2bd8b267f10f0
+187:6 888 0 fa1fbfee94e8173c
+187:13 888 0 fa1fbfee94e8173c
+187:15 54 0 a01117e02c445207
+187:27 54 0 a01117e02c445207
+188:6 888 0 db86f4e11831c84f
+188:11 888 0 db86f4e11831c84f
+188:13 55 0 bff45eecd22d9ffa
+188:16 55 0 ee58ca93a965b5ca
+189:6 888 0 5f4cacf4302dc9ef
+189:12 888 0 5f4cacf4302dc9ef
+189:14 55 0 da333eca12a4297d
+189:17 55 0 bdb2e6bf79329fd4
+190:6 888 0 05c40b4dc1383b08
+190:19 888 0 05c40b4dc1383b08
+190:21 51 0 6388732fd6347ed5
+190:27 51 0 f4a2e671b214afd9
+191:6 888 0 fbaae907578f21d4
+191:22 888 0 fbaae907578f21d4
+191:24 180 0 d41006e3d47015ef
+191:36 0 0 e3b0c44298fc1c14
+194:4 1087 0 c6f61a438562bf18
+194:34 1087 0 1ac0b2e5dd67d6ee
+195:6 888 0 7b15e70a804f8bb6
+195:13 888 0 7b15e70a804f8bb6
+195:15 54 0 16f38925d298f9e0
+195:19 54 0 16f38925d298f9e0
+196:6 888 0 341d0d4cb143155f
+196:17 888 0 341d0d4cb143155f
+196:19 21 0 0ce5bed5801887ee
+196:25 21 0 0ce5bed5801887ee
+197:6 888 0 65d388794d0fad1b
+197:9 888 0 65d388794d0fad1b
+197:11 6 0 0a6755abd9c9c882
+197:14 6 0 0a6755abd9c9c882
+198:6 888 0 1f0883cb0b4324df
+198:17 888 0 1f0883cb0b4324df
+198:19 6 0 367a01084f613e03
+198:25 6 0 367a01084f613e03
+201:4 1087 0 b983c866b59f1b1c
+201:34 1087 0 16bd88c858644f2a
+203:6 888 0 e3966f92d105b935
+203:26 888 0 e3966f92d105b935
+203:28 15 0 b30f80f1154375eb
+203:40 15 0 b30f80f1154375eb
+205:6 1087 0 0f66fcab12042a9d
+205:7 1087 0 113ca0010eb49a00
+205:27 1087 0 181efce8efca028e
+206:8 888 0 bdc24e02c9cbd0f0
+206:18 888 0 bdc24e02c9cbd0f0
+206:20 12 0 243d7ca3c45408be
+206:25 12 0 243d7ca3c45408be
+209:6 1087 0 98a4211f790e8754
+209:7 1087 0 c5be54200842c939
+
+=== 536 packages/layerchart/src/lib/components/tooltip/TooltipList.svelte	completion.txt
+37:3 402 0 d0bc89d2a05f75d6
+38:4 1087 0 a149ec0fb937439c
+38:28 1087 0 404a9b840cfa6a63
+39:6 888 0 71974080c6125e7a
+39:13 888 0 71974080c6125e7a
+39:15 54 0 4fe8783630a618ef
+39:19 54 0 4fe8783630a618ef
+40:6 888 0 f2b524dbf2902d48
+40:27 888 0 f2b524dbf2902d48
+40:29 58 0 b66c171921d82636
+40:37 58 0 7056adb9e36691af
+41:6 888 0 ad9e9a61b3923899
+41:9 888 0 ad9e9a61b3923899
+41:11 6 0 2e0633d0eaa8d1f3
+41:18 6 0 864e7f9436cd9fbb
+42:6 888 0 54efc63acf72f0ce
+42:17 888 0 54efc63acf72f0ce
+42:19 21 0 5302b34bdc8548a7
+42:24 21 0 5302b34bdc8548a7
+
+=== 762 packages/layerchart/src/lib/components/tooltip/TooltipSeparator.svelte	completion.txt
+36:3 402 0 a856934e07d5b472
+37:4 1087 0 2a344cb5ab862c19
+37:33 1087 0 0dc536755b9a54f5
+38:6 888 0 5578f0d4a6ee6ac6
+38:12 888 0 5578f0d4a6ee6ac6
+38:14 55 0 b5fb0eec0dceffc1
+38:17 55 0 457c736bf3246939
+39:6 888 0 0a5a5a33a648b904
+39:19 888 0 0a5a5a33a648b904
+39:21 51 0 f16ae5a0079125f8
+39:24 51 0 6592bb0e5be1bcd6
+40:6 888 0 14d2a2a07475deb6
+40:22 888 0 14d2a2a07475deb6
+40:24 180 0 40a78d2b1be6218f
+44:7 0 0 e3b0c44298fc1c14
+45:6 888 0 7cd4d3347e0db31c
+45:16 888 0 7cd4d3347e0db31c
+45:18 52 0 dbe4ea39aca3dce1
+45:21 52 0 827260db9d7c2a93
+46:6 888 0 0f74b28af63db247
+46:19 888 0 0f74b28af63db247
+46:21 52 0 e050948283ecc853
+46:24 52 0 d0265e0d72fba01b
+47:6 888 0 c0506034316c6f69
+47:17 888 0 c0506034316c6f69
+47:19 8 0 82eececf0f05eae4
+47:25 8 0 bbcd7a9a3ec115e8
+
+=== 0 packages/layerchart/src/lib/server/ContextCapture.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/server/ServerChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/server/TestBarChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/server/TestLineChart.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleChild.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleHarness.svelte	completion.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleParent.svelte	completion.txt
+
+=== 0 packages/layerchart/src/routes/+page.svelte	completion.txt
+

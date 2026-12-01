@@ -15,8 +15,8 @@ use rsvelte_stylesheet_syntax::syntax_tree::{
 };
 
 use super::facts;
+use super::reading::{AtRule, Body, at_rule, is_keyframes};
 
-mod places;
 mod preview;
 mod specificity;
 
@@ -59,30 +59,6 @@ pub fn hover(sheet: &StyleSheet, text: &str, offset: u32, markdown: bool) -> Opt
         markdown,
     };
     search.rules(&[], &sheet.rules, Body::Statements, &mut Path::default())
-}
-
-/// What the server's parser reads in a block.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Body {
-    /// The sheet, or the block of an at-rule outside a style rule: rules and at-rules.
-    Statements,
-    /// The block of an at-rule in a style rule, or of `@scope`: declarations too.
-    Nested,
-    /// The block of a style rule or of a descriptor at-rule: declarations, rules, and the
-    /// at-rules a style rule can hold.
-    Declarations,
-    /// The block of `@page`, whose at-rules are its margin boxes.
-    Page,
-}
-
-/// How the server's parser reads an at-rule.
-enum AtRule {
-    /// As its name alone, which the at-rule's documentation describes, and nothing in it.
-    Unknown,
-    /// As a node it shows nothing over, with nothing in it read.
-    Opaque,
-    /// As a block of `body`, which `@media` shows before each selector in it.
-    Block { body: Body, media: bool },
 }
 
 /// Above the offset: the first selector of each style rule, and the media list of each `@media`.
@@ -162,7 +138,7 @@ impl<'s> Search<'s> {
                     let end = if prelude.is_empty() {
                         name.end_offset
                     } else {
-                        without_trailing_comments(prelude, self.sheet).end_offset
+                        super::without_trailing_comments(prelude, self.sheet).end_offset
                     };
                     Span::new(rule.span.start_offset, end)
                 }
@@ -195,7 +171,7 @@ impl<'s> Search<'s> {
     }
 
     fn declaration_span(&self, declaration: &Declaration) -> Span {
-        let end = without_trailing_comments(declaration.span, self.sheet);
+        let end = super::without_trailing_comments(declaration.span, self.sheet);
         Span::new(declaration.span.start_offset, end.end_offset)
     }
 
@@ -206,11 +182,11 @@ impl<'s> Search<'s> {
         }
         // The server's name of a property leaves out the `_` and `+` that end it.
         let name = declaration.property.text(self.text);
-        let entry = facts::property(name.trim_end_matches(['_', '+']))?;
+        let property = facts::property(name.trim_end_matches(['_', '+']))?;
         Some(Hover {
             contents: Contents::Markup {
                 markdown: self.markdown,
-                value: entry.documentation(self.markdown),
+                value: property.entry.documentation(self.markdown)?,
             },
             span: self.declaration_span(declaration),
         })
@@ -248,7 +224,7 @@ impl<'s> Search<'s> {
                     Some(Hover {
                         contents: Contents::Markup {
                             markdown: self.markdown,
-                            value: entry.documentation(self.markdown),
+                            value: entry.documentation(self.markdown)?,
                         },
                         span: Span::new(rule.span.start_offset, name.end_offset),
                     })
@@ -336,48 +312,6 @@ fn end_of_selector_length(selector: &ComplexSelector, text: &str) -> u32 {
     }
 }
 
-fn is_keyframes(name: &str) -> bool {
-    let name = name.to_ascii_lowercase();
-    let name = ["-webkit-", "-ms-", "-moz-", "-o-"]
-        .iter()
-        .find_map(|prefix| name.strip_prefix(prefix))
-        .unwrap_or(&name);
-    name == "keyframes"
-}
-
-/// How the server's parser reads the at-rule `name` in a block it reads as `body`.
-fn at_rule(name: &str, body: Body) -> AtRule {
-    let lower = name.to_ascii_lowercase();
-    // In a style rule's block, and in a block it reads as one, it reads only these.
-    let in_rule = matches!(body, Body::Declarations);
-    // The block of one of these holds declarations where it is in a style rule.
-    let nested = if matches!(body, Body::Declarations | Body::Nested) {
-        Body::Nested
-    } else {
-        Body::Statements
-    };
-    let block = |body| AtRule::Block { body, media: false };
-    match lower.as_str() {
-        _ if body == Body::Page => block(Body::Declarations),
-        "media" => AtRule::Block {
-            body: nested,
-            media: true,
-        },
-        "supports" | "layer" | "container" | "starting-style" => block(nested),
-        "scope" => block(Body::Nested),
-        _ if in_rule => AtRule::Unknown,
-        _ if is_keyframes(&lower) => block(Body::Declarations),
-        "font-face" | "viewport" | "-ms-viewport" | "-o-viewport" | "property" => {
-            block(Body::Declarations)
-        }
-        "page" => block(Body::Page),
-        "-moz-document" => block(Body::Statements),
-        // The server reads `@charset` as no at-rule.
-        "import" | "namespace" | "charset" => AtRule::Opaque,
-        _ => AtRule::Unknown,
-    }
-}
-
 #[derive(Debug)]
 pub(crate) struct StylesheetHovers;
 
@@ -416,7 +350,7 @@ impl Task for StylesheetHovers {
 fn listed(sheet: &StyleSheet, text: &str) -> String {
     let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
     let mut out = String::new();
-    for offset in places::places(sheet) {
+    for offset in super::places::places(sheet, text, false) {
         let Some(Hover { contents, span }) = hover(sheet, text, offset, true) else {
             continue;
         };
@@ -442,29 +376,9 @@ fn listed(sheet: &StyleSheet, text: &str) -> String {
     out
 }
 
-/// `span` to the end of its last token that is not a comment, where the server's node ends.
-fn without_trailing_comments(span: Span, sheet: &StyleSheet) -> Span {
-    let mut end = span.end_offset;
-    let last = sheet.comments.partition_point(|c| c.end_offset <= end);
-    for comment in sheet.comments[..last].iter().rev() {
-        if comment.end_offset != end || comment.start_offset < span.start_offset {
-            break;
-        }
-        end = comment.start_offset;
-        // The whitespace before the comment.
-        if let Ok(space) = sheet
-            .whitespace
-            .binary_search_by_key(&end, |w| w.end_offset)
-        {
-            end = sheet.whitespace[space].start_offset.max(span.start_offset);
-        }
-    }
-    Span::new(span.start_offset, end)
-}
-
 /// `span` without the comments at either end.
 fn without_comments(span: Span, sheet: &StyleSheet) -> Span {
-    without_trailing_comments(super::without_leading_comments(span, sheet), sheet)
+    super::without_trailing_comments(super::without_leading_comments(span, sheet), sheet)
 }
 
 #[cfg(test)]

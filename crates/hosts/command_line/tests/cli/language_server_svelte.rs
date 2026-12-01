@@ -202,5 +202,18 @@ fn an_element_completes_as_the_official_language_server_completes_it() {
     // Each item comes whole, so its resolve is itself.
     let item = items[0].clone();
     assert_eq!(client.request("completionItem/resolve", &item), item);
+    // At `color` in the style sheet: only the CSS part answers, with every property.
+    let offered = complete(&mut client, &app, 13, 2);
+    let items = offered["items"].as_array().expect("items");
+    assert_eq!(items.len(), 888);
+    assert_eq!(items[0]["label"], "additive-symbols");
+    assert_eq!(
+        items[0]["textEdit"],
+        json!({ "range": { "start": { "line": 13, "character": 2 },
+                           "end": { "line": 13, "character": 7 } },
+                "newText": "additive-symbols" }),
+    );
+    let item = items[0].clone();
+    assert_eq!(client.request("completionItem/resolve", &item), item);
     client.exit();
 }

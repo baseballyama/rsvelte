@@ -55,6 +55,8 @@ export interface CompletionItem {
 	textEdit?: { range: { start: Position; end: Position }; newText: string };
 	documentation?: string | { kind: string; value: string };
 	command?: { title: string; command: string };
+	detail?: string;
+	tags?: number[];
 }
 
 interface HtmlPlugin {
@@ -75,6 +77,10 @@ export interface CssPlugin {
 		document: ServerDocument,
 		position: Position,
 	): Hover<string | { kind: string; value: string } | (string | MarkedString)[]> | null;
+	getCompletions(
+		document: ServerDocument,
+		position: Position,
+	): Promise<{ isIncomplete: boolean; items: CompletionItem[] } | null>;
 }
 
 interface Documents {
@@ -137,7 +143,10 @@ function server(): Modules {
 	const config = new LSConfigManager();
 	config.updateClientCapabilities(capabilities);
 	// rsvelte does not expand Emmet abbreviations.
-	config.update({ html: { completions: { emmet: false } } });
+	config.update({
+		html: { completions: { emmet: false } },
+		css: { completions: { emmet: false } },
+	});
 	// Without a Svelte configuration, which the server would look for beside the file.
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
 	const services = createLanguageServices({ clientCapabilities: capabilities });
@@ -160,6 +169,22 @@ export function withDocument<T>(
 	const opened = documents.openClientDocument({ uri, text });
 	try {
 		return read(html, opened, css);
+	} finally {
+		documents.closeDocument(uri);
+	}
+}
+
+/** What `read` resolves to on `text` opened at `filename`, for a feature the server answers later. */
+export async function withDocumentAsync<T>(
+	filename: string,
+	text: string,
+	read: (opened: ServerDocument, css: CssPlugin) => Promise<T>,
+): Promise<T> {
+	const { documents, css } = server();
+	const uri = `file:///${filename}`;
+	const opened = documents.openClientDocument({ uri, text });
+	try {
+		return await read(opened, css);
 	} finally {
 		documents.closeDocument(uri);
 	}

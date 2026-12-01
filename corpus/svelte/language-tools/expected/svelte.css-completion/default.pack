@@ -1,0 +1,1486 @@
+# rsvelte pack 1
+=== 0 packages/language-server/test/plugins/svelte/testfiles/diagnostics-module.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action-rel.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action-ts.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events-usage/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$generic-filter-out-unused/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props-usage/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots-usage/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$bindable-reassign.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-bind/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-control-flow/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-undefined/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-uninitialized/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bind-union/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/Runes.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/RunesGeneric.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/boolean-literal-props/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-js/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-ts/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	completion.txt
+
+=== 61 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	error.txt
+Unexpected character ' '
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-slot-prop-in-snippet.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/custom-types/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/declaration-tag.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/deprecated-unused-hints/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-attributes/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-events/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/exports-map-svelte/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/ValueComponent.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/component-with-getters.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/diagnostics-if-control-flow-imported.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/SnippetParent.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/import-precedence/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/invalid-import/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/js-untyped/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/modulescript-boolean-not-assignable-to-string/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/no-typechecks-for-js/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	completion.txt
+
+=== 95 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	error.txt
+A component can have a single top-level `<style>` element
+https://svelte.dev/e/style_duplicate
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/paths/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/props-untyped/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/script-boolean-not-assignable-to-string/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/slot-typechecks/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-js.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-scope.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-native/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-ts-file/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings-arrow/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/tags-without-attrs/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/transition-options/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ts-ignore-attribute.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/typechecks-js-with-ts-check/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/undeclared-component/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-block/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-else/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-keyed/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/if-block/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$store/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/animation/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/component-handler/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-argument-name-match/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-type-name-match/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/each/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/function-call-in-props/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/property-declaration/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/snippet.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/transition/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/another-ref-format-date.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/call-hierarchy-import.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/outgoing-component.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component2.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component3.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component4.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component5.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	completion.txt
+
+=== 89 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	error.txt
+Cannot use keyword 'await' outside an async function
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	completion.txt
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged1.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged2.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-with-module.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/remove-imports-inline.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/codelens/importing.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/codelens/references.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/ScndImport.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 71 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-event-dispatcher.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-interface.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-completion-rune.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	completion.txt
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/emptytext-importer.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-2nd-import.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions8.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	completion.txt
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/object-member.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/string-completion.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/ts-directive-comment.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/declaration-map/import-from-base64-sourcemap.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/declaration-map/importing.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/definition/definition-rune.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/definition/imported-rune.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/definitions.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics-imported-js-update.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport2.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/document-highlight/document-highlight.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/documentation.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-no-final-newline.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-snippets.v5/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-component-references-child.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent2.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-file-references-parent.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-references-$store-other.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-references-$store.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/hover/hover-$store.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/hover/hover-events-interface.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/hover/hoverinfo.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action-outside-root.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/imports.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/module-specifier-js.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/with-context-module.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes-importer.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-events-importer.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename2.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename4.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename5.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range-import.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/semantic-tokens/jsToken.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/signature-help/signature-help.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/typedefinition/typedefinition.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/update-imports/+page.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/update-imports/updateimports.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/workspace-symbols/workspace-symbols.svelte	completion.txt
+
+=== 0 packages/svelte-check/test-error/Index.svelte	completion.txt
+
+=== 0 packages/svelte-check/test-success/Index.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/action/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/animation/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/bind/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/class-directive/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/component-docs/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/const/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/element-namespace/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/elements/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	completion.txt
+
+=== 73 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	error.txt
+Unexpected block closing tag
+https://svelte.dev/e/block_unexpected_close
+
+=== 0 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/props/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-coffee/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-context-lang/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-type-no-semicolon/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/store/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	completion.txt
+
+=== 54 packages/svelte-vscode/test/grammar/samples/style-less/input.svelte	completion.txt
+1:4 378 0 85cf4372071b26f9
+1:8 377 0 f3d9ab90b754cb13
+
+=== 54 packages/svelte-vscode/test/grammar/samples/style-postcss/input.svelte	completion.txt
+1:4 378 0 77bdaf6ab16e06a7
+1:6 377 0 41ae1e9b08e3f08a
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	completion.txt
+
+=== 77 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 54 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	completion.txt
+1:4 386 0 c976f56d8d4355ee
+1:8 385 0 cda3fce009c72ffe
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	completion.txt
+
+=== 77 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 55 packages/svelte-vscode/test/grammar/samples/style/input.svelte	completion.txt
+1:4 378 0 d08fa0f574775a04
+1:14 377 0 5656c8767ba88aff
+
+=== 0 packages/svelte-vscode/test/grammar/samples/template-pug/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/transition/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/repl/index.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript-runes-generics.v5/src/TestRunes.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript-runes.v5/src/TestRunes2.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript/src/Interfaces.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-data/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-element/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-nullish-coalescing/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-number/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-optional-chaining/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-quoted/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-shorthand/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-text/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-value-escape/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/auto-closing-tag/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-get-set.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-body/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-component/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-self/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/class-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/comment/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-empty/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-multi-slot/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-name-dot/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-no-slots/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-attribute-as-prop.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic-sequence/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-index/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key-else/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-nullish-coalescing/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-optional-chaining/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 106 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	error.txt
+`</div>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-customname/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-modifiers/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-quoted/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/expression-nullish-coalescing-optional-chaining/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/html-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-comma-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block-nested/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-nullish-coalescing/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-optional-chaining/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block-shadowed/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let-shadowed/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-if-else-if-and-each-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-prefetch/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/simple-expression/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/style-directive/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-boundary.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-fragment/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sveltehead-title/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sveltekit-anchor-attrs/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svg-attributes/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-modifiers/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/simple-element/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/slot-let/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	completion.txt
+
+=== 2218 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	completion.txt
+68:1 379 0 12e46ac484d228ea
+68:10 378 0 c75e185f5b7d99da
+69:2 888 0 5967f68a075242c1
+69:10 888 0 5967f68a075242c1
+69:12 13 0 29b07f2c09ef7bb5
+69:20 13 0 29b07f2c09ef7bb5
+70:2 888 0 70d0de560bf8e247
+70:7 888 0 70d0de560bf8e247
+70:9 55 0 d5a2fb1b2316ff9a
+70:13 55 0 a86523d238c496cc
+71:2 888 0 9d73ce2151ef696d
+71:12 888 0 9d73ce2151ef696d
+71:14 12 0 65770f0e0421e122
+71:20 12 0 65770f0e0421e122
+74:1 379 0 fe6b10fac7d00871
+74:4 379 0 fe6b10fac7d00871
+75:2 888 0 e9f3541afe0b2079
+75:18 888 0 e9f3541afe0b2079
+75:20 181 0 2e8963462fc789a9
+75:24 0 0 e3b0c44298fc1c14
+76:2 888 0 4fcd08e43354a0d8
+76:7 888 0 4fcd08e43354a0d8
+76:9 55 0 e73321bf5c265fc8
+76:13 55 0 f123834397310cad
+77:2 888 0 d1b036ffac8c5d1f
+77:8 888 0 d1b036ffac8c5d1f
+77:10 55 0 f36338f30df8d297
+77:14 55 0 b2bbe52b6e01dc52
+80:1 379 0 d0ea9ae9479fbca1
+80:7 379 0 d0ea9ae9479fbca1
+81:2 888 0 3a39c0d2232f1aaa
+81:8 888 0 3a39c0d2232f1aaa
+81:10 184 0 5c37f93b5c206482
+81:15 184 0 5c37f93b5c206482
+84:1 379 0 b0e42bbd9da46dfa
+84:10 378 0 a78beadd929d2d19
+85:2 888 0 406c48ad35a8b093
+85:10 888 0 406c48ad35a8b093
+85:12 13 0 8adc182be36cbba0
+85:20 13 0 8adc182be36cbba0
+86:2 888 0 12fbe7fa0645bf3f
+86:7 888 0 12fbe7fa0645bf3f
+86:9 55 0 b8efa5160b98e9c1
+86:12 55 0 3efabf430eb81ecf
+87:2 888 0 cf14585096ddbacf
+87:5 888 0 cf14585096ddbacf
+87:7 52 0 d68c163f59284459
+87:10 52 0 ca7827b9bb0d5295
+88:2 888 0 851b9b0f7b2c87a6
+88:6 888 0 851b9b0f7b2c87a6
+88:8 52 0 671e9d57e212b848
+88:11 52 0 766a9485cdaa0130
+89:2 888 0 b04615c832a0d56f
+89:11 888 0 b04615c832a0d56f
+89:13 28 0 5b357a913a09ce2c
+89:33 0 0 e3b0c44298fc1c14
+90:2 888 0 ec2fd19939989a24
+90:9 888 0 ec2fd19939989a24
+90:11 51 0 2011b9d35c8a9baf
+90:14 51 0 dbcc868a550ee0e3
+91:2 888 0 58180294493daf56
+91:12 888 0 58180294493daf56
+91:14 12 0 bf0db27397d94c36
+91:20 12 0 bf0db27397d94c36
+92:2 888 0 85b4a46507558f63
+92:18 888 0 85b4a46507558f63
+92:20 181 0 55a9e12f6bf8c926
+92:41 0 0 e3b0c44298fc1c14
+93:2 888 0 127515cdaa199591
+93:15 888 0 127515cdaa199591
+93:17 51 0 3bffc3b43d9abe9e
+93:20 51 0 b39b4d520fd193da
+96:1 379 0 b120f3cf940cb290
+96:6 379 0 b120f3cf940cb290
+96:20 379 0 f9527689d97cf079
+97:2 888 0 c8d179ccb3c7daf8
+97:7 888 0 c8d179ccb3c7daf8
+97:9 55 0 6e57794ef8516bbe
+97:13 55 0 aee16f3ea31ccadf
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-constant/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-dispatcher/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-string-literals/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-type/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-multiple-slots/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-interface/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-type/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-crazy-attributes/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-fallback/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-each/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-with-documentation/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-with-indented-multiline-documentation/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-with-multiline-documentation/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-svelte-element/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events-alias/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-class/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-const-array-destructuring/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-const-object-destructuring/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-list-runes.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-list/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/generics-attribute.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/import-leading-comment/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/import-single-quote/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/imports-module-instance/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/js-jsdoc-before-first-import/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-runes.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-sveltekit-autotypes-runes.v5/+page.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-various.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-not-$props-init.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-spread.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	completion.txt
+
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	error.txt
+Identifier 'count3' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/rewrite-imports/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-best-effort-types.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable-reserved-name.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-looking-like-stores.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-only-export.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-with-slots.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-in-rawhtml/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-inside-head-after-toplevel-script/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-style-like-component/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-tag-in-style-comment-with-real-script/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-with-src/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/self-closing-component/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-2.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-4.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-5.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-6.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-7.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-import/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-property-access/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	completion.txt
+
+=== 165 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	completion.txt
+2:2 378 0 55e95d5abc035fe0
+2:6 377 0 d04bb90e668b7478
+3:6 888 0 24f268d7e69679c1
+3:11 888 0 43cc486fc80697af
+3:13 180 0 eba4c1189a73ea92
+3:17 180 0 eba4c1189a73ea92
+
+=== 163 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute-bare/input.svelte	completion.txt
+1:4 378 0 85cf4372071b26f9
+1:8 377 0 f3d9ab90b754cb13
+2:8 888 0 dbaff01dc51d28a6
+2:17 888 0 dbaff01dc51d28a6
+2:19 60 0 c12a76fbb20e5589
+2:20 60 0 c12a76fbb20e5589
+
+=== 167 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute/input.svelte	completion.txt
+1:4 386 0 c976f56d8d4355ee
+1:8 385 0 cda3fce009c72ffe
+2:8 1108 0 a73e443dbc997104
+2:17 1108 0 beddc8c98acdd3b5
+2:19 102 0 74869f583c65c4b4
+2:20 102 0 74869f583c65c4b4
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/style-in-script/input.svelte	completion.txt
+
+=== 165 packages/svelte2tsx/test/svelte2tsx/samples/style-tag-in-script-comment-with-real-style/input.svelte	completion.txt
+4:7 377 0 73a83bceeba6f5b4
+4:8 377 0 73a83bceeba6f5b4
+4:9 888 0 ad4343d64b33c928
+4:14 888 0 fa1d0af4e9ff5c1c
+4:15 180 0 c2dc7486490f5997
+4:18 180 0 c2dc7486490f5997
+
+=== 163 packages/svelte2tsx/test/svelte2tsx/samples/style/input.svelte	completion.txt
+1:4 378 0 85cf4372071b26f9
+1:8 377 0 f3d9ab90b754cb13
+2:8 888 0 dbaff01dc51d28a6
+2:17 888 0 dbaff01dc51d28a6
+2:19 60 0 c12a76fbb20e5589
+2:20 60 0 c12a76fbb20e5589
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/svelte-element/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune-no-changes.v5/+page.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	completion.txt
+
+=== 80 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	error.txt
+Identifier 'form' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 72 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.txt
+The keyword 'interface' is reserved
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-generics.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-1.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-2.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-4.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-5.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-6.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-7.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-8.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-1.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-10.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-12.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-2.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-3.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-4.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-5.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-6.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-7.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-8.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-9.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-with-slot.v5/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	completion.txt
+
+=== 60 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	error.txt
+`<div>` was left open
+https://svelte.dev/e/element_unclosed
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$property/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-assignment-operators/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-increments/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	completion.txt
+

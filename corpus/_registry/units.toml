@@ -2220,6 +2220,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_empty_declaration_error_span/consecutive_semicolons_span_to_the_following_block_close/6ab50de7e6515fdc.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 reads the empty declaration between two semicolons, which CSS allows, as css_empty_declaration"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads the empty declaration between two semicolons, which CSS allows, as css_empty_declaration"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2227,6 +2228,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2234,6 +2236,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2241,6 +2244,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2248,6 +2252,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/e2a71600612d7577.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.lint" = "upstream bug: svelte 5.57.3 reads `An+B` with a pattern that misses spellings CSS Syntax 3 allows (`-2n-1`, `2N`, `-1`, a comment after it), so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2255,6 +2260,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/a_namespaced_attribute_name_is_rejected_instead_of_emitting_empty_brackets/56850d42c980b1cc.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 does not read the namespace prefix of an attribute selector, which CSS allows"
 "svelte.lint" = "upstream bug: svelte 5.57.3 does not read the namespace prefix of an attribute selector, which CSS allows"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2262,6 +2268,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/a_namespaced_attribute_name_is_rejected_instead_of_emitting_empty_brackets/d1817713cb279f42.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 does not read the namespace prefix of an attribute selector, which CSS allows"
 "svelte.lint" = "upstream bug: svelte 5.57.3 does not read the namespace prefix of an attribute selector, which CSS allows"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2269,6 +2276,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_selector_parse_3404_3405_3406/a_namespaced_attribute_name_is_rejected_instead_of_emitting_empty_brackets/da7b20631d49c91b.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: svelte 5.57.3 does not read the namespace prefix of an attribute selector, which CSS allows"
 "svelte.lint" = "upstream bug: svelte 5.57.3 does not read the namespace prefix of an attribute selector, which CSS allows"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2276,6 +2284,7 @@
 
 ["svelte/rsvelte-tests-core-1/css_trailing_combinator_parse/a_comment_after_a_combinator_is_an_expected_identifier_at_the_comment/6417a3f535e59cc1.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.lint" = "upstream bug: svelte/consistent-selector-style reports a selector after a comment as many columns early as the comment is long"
 "svelte.compile" = "upstream bug: svelte 5.57.3 reads a name where a comment follows the whitespace before a compound selector, which CSS allows, so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2283,6 +2292,7 @@
 
 ["svelte/rsvelte/pattern/issues/3129-comment-between-compounds.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.lint" = "upstream bug: svelte/consistent-selector-style reports a selector after a comment as many columns early as the comment is long"
 "svelte.compile" = "upstream bug: svelte 5.57.3 reads a name where a comment follows the whitespace before a compound selector, which CSS allows, so it reports css_expected_identifier"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2290,6 +2300,7 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/ef7c2ebb965e3245.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#error-semantics"
 "svelte.compile" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
 "svelte.lint" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
@@ -2298,6 +2309,7 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/06a6ed83909b32c0.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#error-semantics"
 "svelte.compile" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
 "svelte.lint" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
@@ -3170,6 +3182,7 @@
 
 ["svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_typescript_script_is_rejected/82c283be6466c763.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.check" = "upstream bug: svelte-check adds the script of a component that does not parse to the project as a global script, so this unit reads a name its broken neighbors declare and its expected output depends on the units beside it"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -3377,6 +3390,7 @@
 
 ["svelte/rsvelte-tests-formatter/markup_cast_head_parens/declaration_name_head_matches_oracle/011aebbaa3dfa3f0.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.format" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.check" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
@@ -3386,6 +3400,7 @@
 
 ["svelte/rsvelte-tests-formatter/markup_cast_head_parens/declaration_name_head_matches_oracle/2d77964ecb1f570d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.format" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.check" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
@@ -3395,6 +3410,7 @@
 
 ["svelte/rsvelte-tests-formatter/markup_cast_head_parens/declaration_name_head_matches_oracle/54557b00a714b2a9.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.format" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.check" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
@@ -3404,6 +3420,7 @@
 
 ["svelte/rsvelte-tests-formatter/markup_cast_head_parens/declaration_name_head_matches_oracle/8d74744ba580b1a1.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.compile" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.format" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
 "svelte.check" = "upstream bug: @sveltejs/acorn-typescript 1.0.13 throws Unexpected token at the type of a valid `async as T` cast, which TypeScript parses"
@@ -3621,6 +3638,7 @@
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/0681114feeabb165.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.check" = "upstream bug: svelte2tsx moves the instance script into a function, so a statement allowed only at the top level (`export default`, `export import`) reports TS's error for its new place"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -3665,18 +3683,21 @@
 
 ["svelte/rsvelte-tests-core-2/import_assert_newline_3198/same_line_assert_is_unchanged/5b4535faac199c0d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.check" = "checker: TS 7 reports 2880 for an import assertion in a JavaScript file where TS 6 reports it only in TypeScript"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3199-grammar-export-assert.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.check" = "checker: TS 7 reports 2880 for an import assertion in a JavaScript file where TS 6 reports it only in TypeScript"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3199-grammar-import-assert.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.check" = "checker: TS 7 reports 2880 for an import assertion in a JavaScript file where TS 6 reports it only in TypeScript"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -4807,6 +4828,7 @@
 
 ["svelte/rsvelte/pattern/issues/3194-strict-annex-b-function.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.lint" = "upstream bug: svelte/no-inner-declarations hands the core rule a proxy node, so getScope skips a declaration's own scope and a top-level function outside a block counts as sloppy code"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -5466,6 +5488,7 @@
 
 ["svelte/rsvelte/pattern/issues/3199-grammar-import-source.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.check" = "checker: TS 6 reads `import source x from` as a malformed `import ... =`, which TS 7 parses"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
@@ -8852,281 +8875,337 @@
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_in_a_parameter_default_is_rejected_in_every_function_form/0c704bb7f1602a97.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_in_a_parameter_default_is_rejected_in_every_function_form/1b66601a2e945c58.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_in_a_parameter_default_is_rejected_in_every_function_form/604c1f95761c6bf7.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_in_a_parameter_default_is_rejected_in_every_function_form/640c425dcf84793e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_in_a_parameter_default_is_rejected_in_every_function_form/ba9c5e7ffc8e2440.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_in_a_parameter_default_is_rejected_in_every_function_form/c5b472a29d250080.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_in_a_parameter_default_is_rejected_in_every_function_form/ecff16920f381ed3.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_is_rejected_wherever_it_sits_in_the_parameter_list/2508994b0924e662.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_is_rejected_wherever_it_sits_in_the_parameter_list/416869e01977133a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_is_rejected_wherever_it_sits_in_the_parameter_list/9611a290fa8836c5.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/await_is_rejected_wherever_it_sits_in_the_parameter_list/dd1f225ccbb5393e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/template_expressions_reject_it_too/52e418cc04b4e2a4.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/template_expressions_reject_it_too/56cd453e3b23962e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_default_is_rejected_in_every_generator_form/860279f3769dce45.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_default_is_rejected_in_every_generator_form/9666fc5ece225cde.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_default_is_rejected_in_every_generator_form/a754d908e95261a2.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/await_yield_in_params_2547/yield_in_a_parameter_default_is_rejected_in_every_generator_form/d3aae2522a0a2145.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/102a420a16c1e5dd.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/2b77ea4d645bdae8.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/377743fb28c45c5e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3de9303e31a4a998.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/6e4ac838e930dea5.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/816552b85fda1ff7.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/91a6890b98038681.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/9f33b40fde461238.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/d9b5f709ac03c140.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/e94b96f240d673e0.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/declaration_tag_keyword_3692/a_keyword_only_declaration_reports_where_acorn_stops/f7e4328ea87ceedc.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/5795cbd2a480629c.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/duplicate_let_function/let_then_function_errors/38b2ebf41a65088d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/duplicate_let_function/let_then_function_errors/b26c8a86fba64e5a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/duplicate_let_function/let_then_function_errors/eb501f3013b08414.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/early_errors_reach_a_typescript_script_too/1f4d960367ca688a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/early_errors_reach_a_typescript_script_too/2718df0aa67c1a5e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/early_errors_reach_a_typescript_script_too/793fb05c6fce67cb.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/early_errors_reach_a_typescript_script_too/b8d40c43a3cca88d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/early_errors_reach_a_typescript_script_too/b98f1c4387fb1305.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/early_errors_reach_a_typescript_script_too/e937bb83ebad1963.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/1460abb441cc532b.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/2ba23b9f4156d07f.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/3ba630ed854a25c4.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/431248422f753a69.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/63f9e43ce6796d46.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/6666113ed04c1e74.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/70503536f6e568d1.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/8130d8ebeb2123aa.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/8766196d6b66b763.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/904f61ad3a4a521e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/9f56706259963e35.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/ab2745230945e20b.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/b2759df92ab12b2e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/c34f10f04f1c4308.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/d1347e76ec8cf4c8.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/e61974d651eb7479.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/effeed03b205cd04.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/early_errors_3243/every_early_error_is_rejected_where_acorn_rejects_it/f91c07a7d1ceda77.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -9144,361 +9223,433 @@
 
 ["svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/a_plain_script_rejects_it_at_the_same_offsets/d111151d353ae717.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-2/module_ts_class_modifier_3538/a_plain_script_rejects_it_at_the_same_offsets/fe69a6c3d709b9e8.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches_the_official_compiler/4a893afa07686248.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/0aa085cf3109da51.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/0ef382be15967668.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/25db616f1d6376d9.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/28919198bcd6263d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/2ac06dba08739a30.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/2ec4329a5b8688a5.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/3bc5f7a6d6e991f6.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/3becdc14f34310b1.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/3ede113f3ed46c53.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/428e2435f4cf6142.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/43cbe15448960c76.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/4b618e7bc9683d97.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/4fffa2aef3344b9a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/57416fcbd4f5678c.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/62ada147d57ce665.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/632afc14ae170f09.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/780bce76ef2f3f9e.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/7de22348c48c5015.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/8e30702adef573a9.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/9b7aa30f2e64028f.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/bb53a3a6fe9e1817.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/ce88246975f954d0.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/e3bfc54e8a1a6843.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/f3b6ca54d84bccdf.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_expression_js_validation_3694_3707/super_and_await_match_the_module_parser_restrictions/86df25dad3bc41be.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_keyword_head_3652/every_reserved_word_head_is_rejected/41baeaa691680b68.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_keyword_head_3652/every_reserved_word_head_is_rejected/991d790f9f16e1c2.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_keyword_head_3652/every_reserved_word_head_is_rejected/abc8b4da29fcf3e6.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_keyword_head_3652/every_reserved_word_head_is_rejected/ce0c342df69204b8.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_keyword_head_3652/every_reserved_word_head_is_rejected/e673829df6c8e226.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/template_keyword_head_3652/every_reserved_word_head_is_rejected/fe4aa4213c7c203a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/235985725da15f4a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/33d4bd944ab1bc70.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/34d19456f953890c.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/48dc2cfbdcfaa9e2.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/615e91cd87024036.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/d9dfe760dc8fd37a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/e7bc34e18c616de9.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_typescript_class_modifier_in_a_plain_script_stops_where_acorn_stops/f83490675e1b705a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/db38e88b8d3b5592.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/abstract_and_override_are_legal_where_acorn_typescript_allows_them/fe5f079353e373ba.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/243b05fbf74f1a17.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/40fa0e6eaf51d18b.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/62d1b27f772fba1f.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/7b89104d6c01accc.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/7b9ceb4ea7a91ee5.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/7f7a0d8ba69cb05d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/d9047970a1d2e3fe.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/acorn_typescript_member_rules_are_enforced_in_a_typescript_script/dd062dc3cabf2aa7.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_decorators_2597/a_decorator_in_a_plain_script_is_still_a_parse_error/1216f88886d4a860.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_duplicate_function_3484/a_second_implementation_is_rejected_where_acorn_rejects_it/1411eed8ced6e5d8.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_duplicate_function_3484/a_second_implementation_is_rejected_where_acorn_rejects_it/1c5b643d30b52853.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_duplicate_function_3484/a_second_implementation_is_rejected_where_acorn_rejects_it/6da02f877271dfb3.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_duplicate_function_3484/the_javascript_side_is_rejected_too/2b929e6f3a913441.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_erasure_visitor_coverage/with_statement_body/19de6e131fb50b10.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_grammar_rule_parser_parity/an_exported_global_augmentation_is_rejected/3ce8f2750a60082d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_grammar_rule_parser_parity/an_exported_global_augmentation_is_rejected/be41a09bcb5d9484.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/038d0dc034da5245.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/1062231930baa241.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/37872848f3467e35.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/5118c23185c51ef2.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/8e90b81fa7f50efb.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/acf469a1e8f68a68.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/be906d3413136b58.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/c583164335ba377b.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/c817ff12bae7e071.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_instance_script_is_rejected/d3aec6e2c66c6e6a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_in_module_script_is_rejected/9f75e28d10575f3a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests-core-3/with_statement_strict_mode/with_statement_nested_in_function_is_rejected/c9f9260320cc37f2.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -9512,36 +9663,43 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_class_rune_scan/matches_official_svelte2tsx/50bd00218c5ee21d.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_class_rune_scan/matches_official_svelte2tsx/ad09375848e26929.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_class_rune_scan/matches_official_svelte2tsx/b6ebc2c3659ad9a5.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_error_message_3135/a_template_error_is_the_bare_sentence_official_throws/a039318f158dc9bc.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/1109071c0910fff2.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/cd272bf75b166723.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/fdeeca859b2c2d5a.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -9579,6 +9737,7 @@
 
 ["svelte/rsvelte/lint/prefer-const/23-redeclared-let.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -9624,91 +9783,109 @@
 
 ["svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-bind-eval.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-delete-local.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-invalid-escape.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-octal-escape.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-octal-number.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-param-clash.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-proto-duplicate.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3194-strict-reserved-word.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3199-grammar-await-using.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3199-grammar-import-defer.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3199-grammar-using.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3201-template-fast-path-escape.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3201-template-fast-path-octal.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3201-template-fast-path-reserved.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3201-template-strict-param-clash.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3201-template-strict-proto.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/rsvelte/pattern/issues/3201-template-strict-with.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -9722,6 +9899,7 @@
 
 ["svelte/rsvelte/pattern/issues/type-import-value-redeclaration.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -10243,11 +10421,13 @@
 
 ["svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-invalid-tag/input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-missing-tag/input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -10341,101 +10521,121 @@
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-output.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
 ["svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this component"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this component"
 
 ["svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 
@@ -11038,3 +11238,4 @@
 
 ["svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
+"svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
