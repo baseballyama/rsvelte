@@ -1,0 +1,3328 @@
+# rsvelte pack 1
+=== 413 apps/docs/scripts/example-template/App.svelte	hover.txt
+12:2 12:2-12:15 marked df05b1e1374b868f
+12:15 12:2-12:15 marked df05b1e1374b868f
+13:4 13:4-13:13 markdown 32217843fc8d8176
+13:10 13:4-13:13 markdown 32217843fc8d8176
+16:2 16:2-16:5 marked 71a44b0552fa651c
+16:5 16:2-16:5 marked 71a44b0552fa651c
+17:4 17:4-17:15 markdown 17e4e10758d72b88
+17:9 17:4-17:15 markdown 17e4e10758d72b88
+18:4 18:4-18:16 markdown 3afd81d167474656
+18:10 18:4-18:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/scripts/example-template/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Button/Button.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Code/CopyCodeButton.svelte	hover.txt
+
+=== 993 apps/docs/src/components/ContactForm/ContactForm.svelte	hover.txt
+103:2 103:2-103:9 marked 0951cc8755c9a057
+103:9 103:2-103:9 marked 0951cc8755c9a057
+104:4 104:4-104:15 markdown 17e4e10758d72b88
+104:9 104:4-104:15 markdown 17e4e10758d72b88
+105:4 105:4-105:16 markdown 3afd81d167474656
+105:10 105:4-105:16 markdown 3afd81d167474656
+106:4 106:4-106:26 markdown 18d3f67b069201b0
+106:10 106:4-106:26 markdown 18d3f67b069201b0
+107:4 107:4-107:32 markdown 5f8609e6a6dfe0b7
+107:23 107:4-107:32 markdown 5f8609e6a6dfe0b7
+108:4 108:4-108:22 markdown 7ce2b98c1401a900
+108:17 108:4-108:22 markdown 7ce2b98c1401a900
+109:4 109:4-109:25 markdown 9c48a48d1ce19a1f
+109:11 109:4-109:25 markdown 9c48a48d1ce19a1f
+110:4 110:4-110:26 markdown 063c8a0c25532c45
+110:14 110:4-110:26 markdown 063c8a0c25532c45
+111:4 111:4-111:42 markdown 11ff9b2a2d5e623e
+111:13 111:4-111:42 markdown 11ff9b2a2d5e623e
+116:6 116:6-116:29 markdown 44cd664ae6669b6b
+116:15 116:6-116:29 markdown 44cd664ae6669b6b
+119:6 119:6-119:31 markdown 44cd664ae6669b6b
+119:15 119:6-119:31 markdown 44cd664ae6669b6b
+
+=== 587 apps/docs/src/components/ContactForm/Form.svelte	hover.txt
+66:2 66:2-66:6 marked 5a920d2f70ecf0dd
+66:6 66:2-66:6 marked 5a920d2f70ecf0dd
+67:4 67:4-67:17 markdown 9c48a48d1ce19a1f
+67:11 67:4-67:17 markdown 9c48a48d1ce19a1f
+68:4 68:4-68:26 markdown acf020595c8fad10
+68:18 68:4-68:26 markdown acf020595c8fad10
+69:4 69:4-69:13 markdown 8f5b6e8f47444608
+69:7 69:4-69:13 markdown 8f5b6e8f47444608
+70:4 70:4-70:14 markdown c5cde87b0f1ea3bd
+70:11 70:4-70:14 markdown c5cde87b0f1ea3bd
+71:4 71:4-71:16 markdown 59cc5244bbbbd2dd
+71:11 71:4-71:16 markdown 59cc5244bbbbd2dd
+72:4 72:4-72:17 markdown 32217843fc8d8176
+72:10 72:4-72:17 markdown 32217843fc8d8176
+
+=== 0 apps/docs/src/components/ContactForm/fields/EmailField.svelte	hover.txt
+
+=== 2535 apps/docs/src/components/ContactForm/fields/Field.svelte	hover.txt
+29:2 29:2-29:5 marked 71a44b0552fa651c
+29:5 29:2-29:5 marked 71a44b0552fa651c
+30:4 30:4-30:27 markdown 4ce119a38252a035
+30:20 30:4-30:27 markdown 4ce119a38252a035
+31:4 31:4-31:17 markdown 6061fd0400350d9e
+31:11 31:4-31:17 markdown 6061fd0400350d9e
+32:4 32:4-32:16 markdown 85274a56b4e7929d
+32:13 32:4-32:16 markdown 85274a56b4e7929d
+33:4 33:4-33:17 markdown 9c48a48d1ce19a1f
+33:11 33:4-33:17 markdown 9c48a48d1ce19a1f
+34:4 34:4-34:28 markdown 14da156d361993c2
+34:13 34:4-34:28 markdown 14da156d361993c2
+35:4 35:4-35:14 markdown 8f5b6e8f47444608
+35:7 35:4-35:14 markdown 8f5b6e8f47444608
+36:4 36:4-36:18 markdown c5cde87b0f1ea3bd
+36:11 36:4-36:18 markdown c5cde87b0f1ea3bd
+37:4 37:4-37:25 markdown 7ce2b98c1401a900
+37:17 37:4-37:25 markdown 7ce2b98c1401a900
+39:2 39:2-39:18 marked 0f1757d0bf6012c2
+39:5 39:2-39:18 marked 0f1757d0bf6012c2
+39:18 39:2-39:18 marked 0f1757d0bf6012c2
+40:4 40:4-40:30 markdown d7ed7b708bc8a5e3
+40:11 40:4-40:30 markdown d7ed7b708bc8a5e3
+43:2 43:2-43:16 marked 1abd069741fea01c
+43:6 43:2-43:16 marked 1abd069741fea01c
+43:16 43:2-43:16 marked 1abd069741fea01c
+44:4 44:4-44:15 markdown 8e6072be2336815a
+44:9 44:4-44:15 markdown 8e6072be2336815a
+46:2 46:2-46:20 marked 1abd069741fea01c
+46:6 46:2-46:20 marked 1abd069741fea01c
+46:20 46:2-46:20 marked 1abd069741fea01c
+47:4 47:4-47:33 markdown 4ce119a38252a035
+47:20 47:4-47:33 markdown 4ce119a38252a035
+48:4 48:4-48:16 markdown 18d3f67b069201b0
+48:10 48:4-48:16 markdown 18d3f67b069201b0
+49:4 49:4-49:15 markdown 17e4e10758d72b88
+49:9 49:4-49:15 markdown 17e4e10758d72b88
+50:4 50:4-50:21 markdown 06d3875bec6ca1a4
+50:15 50:4-50:21 markdown 06d3875bec6ca1a4
+52:2 52:2-52:23 marked 1abd069741fea01c
+52:6 52:2-52:23 marked 1abd069741fea01c
+52:23 52:2-52:23 marked 1abd069741fea01c
+53:4 53:4-53:33 markdown 4ce119a38252a035
+53:20 53:4-53:33 markdown 4ce119a38252a035
+54:4 54:4-54:16 markdown 18d3f67b069201b0
+54:10 54:4-54:16 markdown 18d3f67b069201b0
+56:2 56:2-56:29 marked 1abd069741fea01c
+56:6 56:2-56:29 marked 1abd069741fea01c
+56:29 56:2-56:29 marked 1abd069741fea01c
+57:4 57:4-57:16 markdown 18d3f67b069201b0
+57:10 57:4-57:16 markdown 18d3f67b069201b0
+58:4 58:4-58:23 markdown 9deaeee6e30c2e99
+58:17 58:4-58:23 markdown 9deaeee6e30c2e99
+61:2 61:2-61:6 marked cd8f95fbf96552e9
+61:6 61:2-61:6 marked cd8f95fbf96552e9
+62:4 62:4-62:53 markdown 8e6072be2336815a
+62:9 62:4-62:53 markdown 8e6072be2336815a
+65:2 65:2-65:7 marked 1ab797dd4c71dff0
+65:7 65:2-65:7 marked 1ab797dd4c71dff0
+66:4 66:4-66:22 markdown f5d87eb78f886392
+66:13 66:4-66:22 markdown f5d87eb78f886392
+
+=== 2077 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	hover.txt
+24:2 24:2-24:10 marked 00876d9c9188cb37
+24:10 24:2-24:10 marked 00876d9c9188cb37
+25:4 25:4-25:17 markdown 9c48a48d1ce19a1f
+25:11 25:4-25:17 markdown 9c48a48d1ce19a1f
+26:4 26:4-26:23 markdown 14da156d361993c2
+26:13 26:4-26:23 markdown 14da156d361993c2
+27:4 27:4-27:24 markdown 22bd5b873879e966
+27:15 27:4-27:24 markdown 22bd5b873879e966
+28:4 28:4-28:13 markdown 8f5b6e8f47444608
+28:7 28:4-28:13 markdown 8f5b6e8f47444608
+29:4 29:4-29:13 markdown 32217843fc8d8176
+29:10 29:4-29:13 markdown 32217843fc8d8176
+30:4 30:4-30:14 markdown c5cde87b0f1ea3bd
+30:11 30:4-30:14 markdown c5cde87b0f1ea3bd
+31:4 31:4-31:13 markdown 18d3f67b069201b0
+31:10 31:4-31:13 markdown 18d3f67b069201b0
+34:2 34:2-34:9 marked c2173331a72fa4e0
+34:9 34:2-34:9 marked c2173331a72fa4e0
+35:4 35:4-35:21 markdown c305020c849b0c8b
+35:13 35:4-35:21 markdown c305020c849b0c8b
+38:2 38:2-38:20 marked 3944fe4204c6f92b
+38:10 38:2-38:20 marked 3944fe4204c6f92b
+38:20 38:2-38:20 marked 3944fe4204c6f92b
+39:4 39:4-39:21 markdown c305020c849b0c8b
+39:13 39:4-39:21 markdown c305020c849b0c8b
+42:2 42:2-42:9 marked 6f11ad5a0738fe63
+42:9 42:2-42:9 marked 6f11ad5a0738fe63
+43:4 43:4-43:27 markdown 5d9092f96c57ea16
+43:19 43:4-43:27 markdown 5d9092f96c57ea16
+46:2 46:2-46:8 marked c6515dfdb5620f90
+46:8 46:2-46:8 marked c6515dfdb5620f90
+47:4 47:4-47:31 markdown acf020595c8fad10
+47:18 47:4-47:31 markdown acf020595c8fad10
+50:2 50:2-50:8 marked f22b90f9231cdd34
+50:8 50:2-50:8 marked f22b90f9231cdd34
+51:4 51:4-51:21 markdown 84ea4dcc11995a85
+51:15 51:4-51:21 markdown 84ea4dcc11995a85
+52:4 52:4-52:27 markdown 32217843fc8d8176
+52:10 52:4-52:27 markdown 32217843fc8d8176
+53:4 53:4-53:14 markdown c5cde87b0f1ea3bd
+53:11 53:4-53:14 markdown c5cde87b0f1ea3bd
+57:4 57:4-57:12 marked 16793dd14e4174b6
+57:12 57:4-57:12 marked 16793dd14e4174b6
+58:6 58:6-58:28 markdown acf020595c8fad10
+58:20 58:6-58:28 markdown acf020595c8fad10
+61:4 61:4-61:28 marked b6242223f71a0373
+61:13 61:4-61:28 marked b6242223f71a0373
+61:28 61:4-61:28 marked b6242223f71a0373
+62:6 62:6-62:17 markdown 17e4e10758d72b88
+62:11 62:6-62:17 markdown 17e4e10758d72b88
+
+=== 0 apps/docs/src/components/ContactForm/fields/NumberField.svelte	hover.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	hover.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextField.svelte	hover.txt
+
+=== 1829 apps/docs/src/components/ContactForm/toast/Toast.svelte	hover.txt
+55:2 55:2-55:7 marked 3525082e9320a230
+55:7 55:2-55:7 marked 3525082e9320a230
+59:2 59:2-59:9 marked 4dc5bda8ab3672d0
+59:9 59:2-59:9 marked 4dc5bda8ab3672d0
+60:4 60:4-60:16 markdown 85274a56b4e7929d
+60:13 60:4-60:16 markdown 85274a56b4e7929d
+61:4 61:4-61:18 markdown c5cde87b0f1ea3bd
+61:11 61:4-61:18 markdown c5cde87b0f1ea3bd
+62:4 62:4-62:13 markdown 32217843fc8d8176
+62:10 62:4-62:13 markdown 32217843fc8d8176
+63:4 63:4-63:17 markdown 9c48a48d1ce19a1f
+63:11 63:4-63:17 markdown 9c48a48d1ce19a1f
+64:4 64:4-64:14 markdown 8f5b6e8f47444608
+64:7 64:4-64:14 markdown 8f5b6e8f47444608
+65:4 65:4-65:18 markdown 14da156d361993c2
+65:13 65:4-65:18 markdown 14da156d361993c2
+66:4 66:4-66:23 markdown 22bd5b873879e966
+66:15 66:4-66:23 markdown 22bd5b873879e966
+67:4 67:4-67:34 markdown 5d9092f96c57ea16
+67:19 67:4-67:34 markdown 5d9092f96c57ea16
+70:2 70:2-70:6 marked cd8f95fbf96552e9
+70:6 70:2-70:6 marked cd8f95fbf96552e9
+71:4 71:4-71:17 markdown 9c48a48d1ce19a1f
+71:11 71:4-71:17 markdown 9c48a48d1ce19a1f
+72:4 72:4-72:23 markdown 22bd5b873879e966
+72:15 72:4-72:23 markdown 22bd5b873879e966
+73:4 73:4-73:22 markdown f5d87eb78f886392
+73:13 73:4-73:22 markdown f5d87eb78f886392
+74:4 74:4-74:14 markdown 8f5b6e8f47444608
+74:7 74:4-74:14 markdown 8f5b6e8f47444608
+75:4 75:4-75:27 markdown 6013d60cec2b18aa
+75:17 75:4-75:27 markdown 6013d60cec2b18aa
+78:2 78:2-78:8 marked 06d0bf6f2c98199a
+78:8 78:2-78:8 marked 06d0bf6f2c98199a
+79:4 79:4-79:60 markdown 4ce119a38252a035
+79:20 79:4-79:60 markdown 4ce119a38252a035
+82:2 82:2-82:10 marked 58d3fd16c6648e0f
+82:10 82:2-82:10 marked 58d3fd16c6648e0f
+83:4 83:4-83:61 markdown 4ce119a38252a035
+83:20 83:4-83:61 markdown 4ce119a38252a035
+86:2 86:2-86:7 marked 8e353518e4731125
+86:7 86:2-86:7 marked 8e353518e4731125
+87:4 87:4-87:60 markdown 4ce119a38252a035
+87:20 87:4-87:60 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	hover.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	hover.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	hover.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Example/CodeExplorer.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Example/CodeWrapper.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Example/Directory.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Example/File.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Example/OpenInStackblitz.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Example/SvelteWrapper.svelte	hover.txt
+
+=== 577 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	hover.txt
+9:2 9:2-9:21 marked df05b1e1374b868f
+9:21 9:2-9:21 marked df05b1e1374b868f
+10:4 10:4-10:13 markdown 32217843fc8d8176
+10:10 10:4-10:13 markdown 32217843fc8d8176
+13:2 13:2-13:5 marked 71a44b0552fa651c
+13:5 13:2-13:5 marked 71a44b0552fa651c
+14:4 14:4-14:22 markdown 087030378d355ce5
+14:12 14:4-14:22 markdown 087030378d355ce5
+15:4 15:4-15:16 markdown 3afd81d167474656
+15:10 15:4-15:16 markdown 3afd81d167474656
+16:4 16:4-16:15 markdown 17e4e10758d72b88
+16:9 16:4-16:15 markdown 17e4e10758d72b88
+17:4 17:4-17:29 markdown 4ce119a38252a035
+17:20 17:4-17:29 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/components/Hero/AnimatableCube.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/AnimatableStarField.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/App.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/FadeOut.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/HeroWrapper.svelte	hover.txt
+
+=== 625 apps/docs/src/components/Hero/Intro/Intro.svelte	hover.txt
+128:6 128:6-128:16 markdown 6061fd0400350d9e
+128:13 128:6-128:16 markdown 6061fd0400350d9e
+131:2 131:2-131:10 marked d07494d3629b0122
+131:10 131:2-131:10 marked d07494d3629b0122
+132:4 132:4-132:68 markdown 11ff9b2a2d5e623e
+132:13 132:4-132:68 markdown 11ff9b2a2d5e623e
+134:2 134:2-134:10 marked cb91f0cfd8720eef
+134:10 134:2-134:10 marked cb91f0cfd8720eef
+135:4 135:4-135:73 markdown 11ff9b2a2d5e623e
+135:13 135:4-135:73 markdown 11ff9b2a2d5e623e
+137:2 137:2-137:10 marked 74740fb0ebc3a8af
+137:10 137:2-137:10 marked 74740fb0ebc3a8af
+138:4 138:4-138:73 markdown 11ff9b2a2d5e623e
+138:13 138:4-138:73 markdown 11ff9b2a2d5e623e
+
+=== 0 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/KeyboardControls.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/PostProcessing.svelte	hover.txt
+
+=== 503 apps/docs/src/components/Hero/Reveal.svelte	hover.txt
+24:2 24:2-24:9 marked 8ff47dcc8500aa1e
+24:9 24:2-24:9 marked 8ff47dcc8500aa1e
+27:4 27:4-27:25 markdown 2b46d69effd1c4ff
+27:17 27:4-27:25 markdown 2b46d69effd1c4ff
+28:4 28:4-28:35 markdown 8036feaad6198f1f
+28:27 28:4-28:35 markdown 8036feaad6198f1f
+29:4 29:4-29:35 markdown 4c3ad962bce38178
+29:27 29:4-29:35 markdown 4c3ad962bce38178
+30:4 30:4-30:20 markdown 8d9a57d1eecb5c8e
+30:13 30:4-30:20 markdown 8d9a57d1eecb5c8e
+31:4 31:4-31:83 markdown 7078ba8f8c8b8fdb
+31:14 31:4-31:83 markdown 7078ba8f8c8b8fdb
+
+=== 0 apps/docs/src/components/Hero/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/ScrollSheet.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/StarField/StarField.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/TextEffect.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/Trigger.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	hover.txt
+
+=== 163 apps/docs/src/components/Icons/inline/Discord.svelte	hover.txt
+13:2 13:2-13:5 marked 42cf377e8a32f9ba
+13:5 13:2-13:5 marked 42cf377e8a32f9ba
+14:4 14:4-14:25 markdown 9c48a48d1ce19a1f
+14:11 14:4-14:25 markdown 9c48a48d1ce19a1f
+
+=== 163 apps/docs/src/components/Icons/inline/Github.svelte	hover.txt
+13:2 13:2-13:5 marked 42cf377e8a32f9ba
+13:5 13:2-13:5 marked 42cf377e8a32f9ba
+14:4 14:4-14:25 markdown 9c48a48d1ce19a1f
+14:11 14:4-14:25 markdown 9c48a48d1ce19a1f
+
+=== 0 apps/docs/src/components/Intro/IntroExample.svelte	hover.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	hover.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Menu/BurgerIcon.svelte	hover.txt
+
+=== 455 apps/docs/src/components/Menu/Details.svelte	hover.txt
+68:2 68:2-68:19 marked 07130b28ef66292d
+68:12 68:2-68:19 marked 07130b28ef66292d
+68:19 68:2-68:19 marked 07130b28ef66292d
+69:4 69:4-69:20 markdown 1bbca34993467d86
+69:14 69:4-69:20 markdown 1bbca34993467d86
+71:2 71:2-71:43 marked e2a1348079097744
+71:12 71:2-71:43 marked e2a1348079097744
+71:19 71:2-71:43 marked e2a1348079097744
+71:43 71:2-71:43 marked e2a1348079097744
+72:4 72:4-72:17 markdown 9c48a48d1ce19a1f
+72:11 72:4-72:17 markdown 9c48a48d1ce19a1f
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Menu/MobileDocsNav.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Menu/MobileMainNav.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Menu/MobileNav.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	hover.txt
+
+=== 0 apps/docs/src/components/Search/Search.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:16 markdown 3afd81d167474656
+13:10 13:4-13:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	hover.txt
+15:2 15:2-15:5 marked 71a44b0552fa651c
+15:5 15:2-15:5 marked 71a44b0552fa651c
+16:4 16:4-16:16 markdown 3afd81d167474656
+16:10 16:4-16:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	hover.txt
+16:2 16:2-16:5 marked 71a44b0552fa651c
+16:5 16:2-16:5 marked 71a44b0552fa651c
+17:4 17:4-17:16 markdown 3afd81d167474656
+17:10 17:4-17:16 markdown 3afd81d167474656
+
+=== 163 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	hover.txt
+21:2 21:2-21:5 marked 71a44b0552fa651c
+21:5 21:2-21:5 marked 71a44b0552fa651c
+22:4 22:4-22:16 markdown 3afd81d167474656
+22:10 22:4-22:16 markdown 3afd81d167474656
+
+=== 163 apps/docs/src/examples/animation/transitions/App.svelte	hover.txt
+40:2 40:2-40:5 marked 71a44b0552fa651c
+40:5 40:2-40:5 marked 71a44b0552fa651c
+41:4 41:4-41:16 markdown 3afd81d167474656
+41:10 41:4-41:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/animation/transitions/Character.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/animation/transitions/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/blog/gltf/App.svelte	hover.txt
+71:2 71:2-71:5 marked 71a44b0552fa651c
+71:5 71:2-71:5 marked 71a44b0552fa651c
+72:4 72:4-72:16 markdown 3afd81d167474656
+72:10 72:4-72:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/blog/gltf/Mesh.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/blog/gltf/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/align/App.svelte	hover.txt
+63:2 63:2-63:5 marked 71a44b0552fa651c
+63:5 63:2-63:5 marked 71a44b0552fa651c
+64:4 64:4-64:16 markdown 3afd81d167474656
+64:10 64:4-64:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/align/Scene.svelte	hover.txt
+
+=== 248 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:27 markdown 4ce119a38252a035
+13:20 13:4-13:27 markdown 4ce119a38252a035
+14:4 14:4-14:16 markdown 3afd81d167474656
+14:10 14:4-14:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	hover.txt
+18:2 18:2-18:5 marked 71a44b0552fa651c
+18:5 18:2-18:5 marked 71a44b0552fa651c
+19:4 19:4-19:16 markdown 3afd81d167474656
+19:10 19:4-19:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	hover.txt
+108:2 108:2-108:5 marked 71a44b0552fa651c
+108:5 108:2-108:5 marked 71a44b0552fa651c
+109:4 109:4-109:16 markdown 3afd81d167474656
+109:10 109:4-109:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	hover.txt
+36:2 36:2-36:5 marked 71a44b0552fa651c
+36:5 36:2-36:5 marked 71a44b0552fa651c
+37:4 37:4-37:16 markdown 3afd81d167474656
+37:10 37:4-37:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/backdrop/App.svelte	hover.txt
+51:2 51:2-51:5 marked 71a44b0552fa651c
+51:5 51:2-51:5 marked 71a44b0552fa651c
+52:4 52:4-52:16 markdown 3afd81d167474656
+52:10 52:4-52:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/backdrop/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	hover.txt
+25:2 25:2-25:5 marked 71a44b0552fa651c
+25:5 25:2-25:5 marked 71a44b0552fa651c
+26:4 26:4-26:16 markdown 3afd81d167474656
+26:10 26:4-26:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:16 markdown 3afd81d167474656
+13:10 13:4-13:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/bounds/App.svelte	hover.txt
+72:2 72:2-72:5 marked 71a44b0552fa651c
+72:5 72:2-72:5 marked 71a44b0552fa651c
+73:4 73:4-73:16 markdown 3afd81d167474656
+73:10 73:4-73:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/bounds/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/Scene.svelte	hover.txt
+
+=== 248 apps/docs/src/examples/extras/contact-shadows/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:16 markdown 3afd81d167474656
+13:10 13:4-13:16 markdown 3afd81d167474656
+14:4 14:4-14:44 markdown 4ce119a38252a035
+14:20 14:4-14:44 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/csm/App.svelte	hover.txt
+55:2 55:2-55:5 marked 71a44b0552fa651c
+55:5 55:2-55:5 marked 71a44b0552fa651c
+56:4 56:4-56:16 markdown 3afd81d167474656
+56:10 56:4-56:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/csm/Scene.svelte	hover.txt
+
+=== 169 apps/docs/src/examples/extras/cube-camera/App.svelte	hover.txt
+99:2 99:2-99:5 marked 71a44b0552fa651c
+99:5 99:2-99:5 marked 71a44b0552fa651c
+100:4 100:4-100:16 markdown 3afd81d167474656
+100:10 100:4-100:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/cube-camera/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	hover.txt
+87:2 87:2-87:5 marked 71a44b0552fa651c
+87:5 87:2-87:5 marked 71a44b0552fa651c
+88:4 88:4-88:16 markdown 3afd81d167474656
+88:10 88:4-88:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/decal/App.svelte	hover.txt
+39:2 39:2-39:5 marked 71a44b0552fa651c
+39:5 39:2-39:5 marked 71a44b0552fa651c
+40:4 40:4-40:16 markdown 3afd81d167474656
+40:10 40:4-40:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/decal/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/detailed/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:16 markdown 3afd81d167474656
+13:10 13:4-13:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/detailed/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/edges/Scene.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/environment/basic/App.svelte	hover.txt
+122:2 122:2-122:5 marked 71a44b0552fa651c
+122:5 122:2-122:5 marked 71a44b0552fa651c
+123:4 123:4-123:16 markdown 3afd81d167474656
+123:10 123:4-123:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/environment/basic/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	hover.txt
+25:2 25:2-25:5 marked 71a44b0552fa651c
+25:5 25:2-25:5 marked 71a44b0552fa651c
+26:4 26:4-26:16 markdown 3afd81d167474656
+26:10 26:4-26:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	hover.txt
+48:2 48:2-48:5 marked 71a44b0552fa651c
+48:5 48:2-48:5 marked 71a44b0552fa651c
+49:4 49:4-49:16 markdown 3afd81d167474656
+49:10 49:4-49:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/float/Blob.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/float/Scene.svelte	hover.txt
+
+=== 447 apps/docs/src/examples/extras/gizmo/App.svelte	hover.txt
+128:2 128:2-128:5 marked 71a44b0552fa651c
+128:5 128:2-128:5 marked 71a44b0552fa651c
+129:4 129:4-129:22 markdown 087030378d355ce5
+129:12 129:4-129:22 markdown 087030378d355ce5
+130:4 130:4-130:16 markdown 3afd81d167474656
+130:10 130:4-130:16 markdown 3afd81d167474656
+131:4 131:4-131:15 markdown 17e4e10758d72b88
+131:9 131:4-131:15 markdown 17e4e10758d72b88
+132:4 132:4-132:37 markdown 4ce119a38252a035
+132:20 132:4-132:37 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/gizmo/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/gltf/Scene.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	hover.txt
+195:2 195:2-195:5 marked 71a44b0552fa651c
+195:5 195:2-195:5 marked 71a44b0552fa651c
+196:4 196:4-196:16 markdown 3afd81d167474656
+196:10 196:4-196:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	hover.txt
+194:2 194:2-194:5 marked 71a44b0552fa651c
+194:5 194:2-194:5 marked 71a44b0552fa651c
+195:4 195:4-195:16 markdown 3afd81d167474656
+195:10 195:4-195:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/grid/App.svelte	hover.txt
+273:2 273:2-273:5 marked 71a44b0552fa651c
+273:5 273:2-273:5 marked 71a44b0552fa651c
+274:4 274:4-274:16 markdown 3afd81d167474656
+274:10 274:4-274:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/grid/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/html/basic/App.svelte	hover.txt
+22:2 22:2-22:5 marked 71a44b0552fa651c
+22:5 22:2-22:5 marked 71a44b0552fa651c
+23:4 23:4-23:16 markdown 3afd81d167474656
+23:10 23:4-23:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/html/basic/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/html/phone/Geometries.svelte	hover.txt
+
+=== 505 apps/docs/src/examples/extras/html/phone/Scene.svelte	hover.txt
+79:2 79:2-79:16 marked a43c09d8e37bf27f
+79:16 79:2-79:16 marked a43c09d8e37bf27f
+80:4 80:4-80:17 markdown 3afd81d167474656
+80:10 80:4-80:17 markdown 3afd81d167474656
+81:4 81:4-81:16 markdown 17e4e10758d72b88
+81:9 81:4-81:16 markdown 17e4e10758d72b88
+82:4 82:4-82:23 markdown 7ce2b98c1401a900
+82:17 82:4-82:23 markdown 7ce2b98c1401a900
+83:4 83:4-83:20 markdown 5bc9581680e880f3
+83:12 83:4-83:20 markdown 5bc9581680e880f3
+84:4 84:4-84:40 markdown 18d3f67b069201b0
+84:10 84:4-84:40 markdown 18d3f67b069201b0
+
+=== 0 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/hud/simple/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/instanced-sprite/App.svelte	hover.txt
+33:2 33:2-33:5 marked 71a44b0552fa651c
+33:5 33:2-33:5 marked 71a44b0552fa651c
+34:4 34:4-34:16 markdown 3afd81d167474656
+34:10 34:4-34:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/interactivity/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/mask/App.svelte	hover.txt
+17:2 17:2-17:5 marked 71a44b0552fa651c
+17:5 17:2-17:5 marked 71a44b0552fa651c
+18:4 18:4-18:16 markdown 3afd81d167474656
+18:10 18:4-18:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/mask/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/mesh-bounds/App.svelte	hover.txt
+25:2 25:2-25:5 marked 71a44b0552fa651c
+25:5 25:2-25:5 marked 71a44b0552fa651c
+26:4 26:4-26:16 markdown 3afd81d167474656
+26:10 26:4-26:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/meshline-geometry/App.svelte	hover.txt
+47:2 47:2-47:5 marked 71a44b0552fa651c
+47:5 47:2-47:5 marked 71a44b0552fa651c
+48:4 48:4-48:16 markdown 3afd81d167474656
+48:10 48:4-48:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	hover.txt
+65:2 65:2-65:5 marked 71a44b0552fa651c
+65:5 65:2-65:5 marked 71a44b0552fa651c
+66:4 66:4-66:16 markdown 3afd81d167474656
+66:10 66:4-66:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	hover.txt
+
+=== 417 apps/docs/src/examples/extras/orbit-controls/App.svelte	hover.txt
+43:2 43:2-43:5 marked 71a44b0552fa651c
+43:5 43:2-43:5 marked 71a44b0552fa651c
+44:4 44:4-44:22 markdown 087030378d355ce5
+44:12 44:4-44:22 markdown 087030378d355ce5
+45:4 45:4-45:16 markdown 3afd81d167474656
+45:10 45:4-45:16 markdown 3afd81d167474656
+46:4 46:4-46:15 markdown 17e4e10758d72b88
+46:9 46:4-46:15 markdown 17e4e10758d72b88
+47:4 47:4-47:37 markdown 4ce119a38252a035
+47:20 47:4-47:37 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/outlines/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/perf-monitor/App.svelte	hover.txt
+14:2 14:2-14:5 marked 71a44b0552fa651c
+14:5 14:2-14:5 marked 71a44b0552fa651c
+15:4 15:4-15:16 markdown 3afd81d167474656
+15:10 15:4-15:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/points-material/Scene.svelte	hover.txt
+
+=== 248 apps/docs/src/examples/extras/portals/basic/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:16 markdown 3afd81d167474656
+13:10 13:4-13:16 markdown 3afd81d167474656
+14:4 14:4-14:43 markdown 4ce119a38252a035
+14:20 14:4-14:43 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/portals/basic/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/portals/helper/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Button.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Disc.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	hover.txt
+25:2 25:2-25:5 marked 71a44b0552fa651c
+25:5 25:2-25:5 marked 71a44b0552fa651c
+26:4 26:4-26:16 markdown 3afd81d167474656
+26:10 26:4-26:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/resize/plugin/App.svelte	hover.txt
+34:2 34:2-34:5 marked 71a44b0552fa651c
+34:5 34:2-34:5 marked 71a44b0552fa651c
+35:4 35:4-35:16 markdown 3afd81d167474656
+35:10 35:4-35:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/shadow-alpha/App.svelte	hover.txt
+45:2 45:2-45:5 marked 71a44b0552fa651c
+45:5 45:2-45:5 marked 71a44b0552fa651c
+46:4 46:4-46:16 markdown 3afd81d167474656
+46:10 46:4-46:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/sky/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/sky/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/soft-shadows/App.svelte	hover.txt
+54:2 54:2-54:5 marked 71a44b0552fa651c
+54:5 54:2-54:5 marked 71a44b0552fa651c
+55:4 55:4-55:16 markdown 3afd81d167474656
+55:10 55:4-55:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Sphere.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/stars/App.svelte	hover.txt
+111:2 111:2-111:5 marked 71a44b0552fa651c
+111:5 111:2-111:5 marked 71a44b0552fa651c
+112:4 112:4-112:16 markdown 3afd81d167474656
+112:10 112:4-112:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/stars/Scene.svelte	hover.txt
+
+=== 248 apps/docs/src/examples/extras/suspense/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:16 markdown 3afd81d167474656
+13:10 13:4-13:16 markdown 3afd81d167474656
+14:4 14:4-14:27 markdown 4ce119a38252a035
+14:20 14:4-14:27 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/suspense/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Spaceship.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Star.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/svg/App.svelte	hover.txt
+31:2 31:2-31:5 marked 71a44b0552fa651c
+31:5 31:2-31:5 marked 71a44b0552fa651c
+32:4 32:4-32:16 markdown 3afd81d167474656
+32:10 32:4-32:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/svg/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	hover.txt
+91:2 91:2-91:5 marked 71a44b0552fa651c
+91:5 91:2-91:5 marked 71a44b0552fa651c
+92:4 92:4-92:16 markdown 3afd81d167474656
+92:10 92:4-92:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	hover.txt
+
+=== 266 apps/docs/src/examples/extras/text/App.svelte	hover.txt
+233:2 233:2-233:5 marked 71a44b0552fa651c
+233:5 233:2-233:5 marked 71a44b0552fa651c
+234:4 234:4-234:16 markdown 3afd81d167474656
+234:10 234:4-234:16 markdown 3afd81d167474656
+235:4 235:4-235:41 markdown 4ce119a38252a035
+235:20 235:4-235:41 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/text/Scene.svelte	hover.txt
+
+=== 417 apps/docs/src/examples/extras/trackball-controls/App.svelte	hover.txt
+40:2 40:2-40:5 marked 71a44b0552fa651c
+40:5 40:2-40:5 marked 71a44b0552fa651c
+41:4 41:4-41:22 markdown 087030378d355ce5
+41:12 41:4-41:22 markdown 087030378d355ce5
+42:4 42:4-42:16 markdown 3afd81d167474656
+42:10 42:4-42:16 markdown 3afd81d167474656
+43:4 43:4-43:15 markdown 17e4e10758d72b88
+43:9 43:4-43:15 markdown 17e4e10758d72b88
+44:4 44:4-44:37 markdown 4ce119a38252a035
+44:20 44:4-44:37 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	hover.txt
+
+=== 417 apps/docs/src/examples/extras/transform-controls/App.svelte	hover.txt
+27:2 27:2-27:5 marked 71a44b0552fa651c
+27:5 27:2-27:5 marked 71a44b0552fa651c
+28:4 28:4-28:22 markdown 087030378d355ce5
+28:12 28:4-28:22 markdown 087030378d355ce5
+29:4 29:4-29:16 markdown 3afd81d167474656
+29:10 29:4-29:16 markdown 3afd81d167474656
+30:4 30:4-30:15 markdown 17e4e10758d72b88
+30:9 30:4-30:15 markdown 17e4e10758d72b88
+31:4 31:4-31:37 markdown 4ce119a38252a035
+31:20 31:4-31:37 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Settings.svelte	hover.txt
+
+=== 413 apps/docs/src/examples/extras/transitions/App.svelte	hover.txt
+37:2 37:2-37:15 marked df05b1e1374b868f
+37:15 37:2-37:15 marked df05b1e1374b868f
+38:4 38:4-38:13 markdown 32217843fc8d8176
+38:10 38:4-38:13 markdown 32217843fc8d8176
+41:2 41:2-41:5 marked 71a44b0552fa651c
+41:5 41:2-41:5 marked 71a44b0552fa651c
+42:4 42:4-42:15 markdown 17e4e10758d72b88
+42:9 42:4-42:15 markdown 17e4e10758d72b88
+43:4 43:4-43:16 markdown 3afd81d167474656
+43:10 43:4-43:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/transitions/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/use-cursor/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/use-fbo/Scene.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/use-follow/App.svelte	hover.txt
+312:2 312:2-312:5 marked 71a44b0552fa651c
+312:5 312:2-312:5 marked 71a44b0552fa651c
+313:4 313:4-313:16 markdown 3afd81d167474656
+313:10 313:4-313:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/use-follow/Character.svelte	hover.txt
+
+=== 2779 apps/docs/src/examples/extras/use-follow/Scene.svelte	hover.txt
+280:2 280:2-280:10 marked d9bd2b80c0ce4160
+280:10 280:2-280:10 marked d9bd2b80c0ce4160
+281:4 281:4-281:47 markdown 7c07cbf22aac3117
+281:15 281:4-281:47 markdown 7c07cbf22aac3117
+282:4 282:4-282:16 markdown 8e6072be2336815a
+282:9 282:4-282:16 markdown 8e6072be2336815a
+283:4 283:4-283:22 markdown 5b618f05c79b9be3
+283:14 283:4-283:22 markdown 5b618f05c79b9be3
+284:4 284:4-284:21 markdown 421aaad990739db9
+284:15 284:4-284:21 markdown 421aaad990739db9
+285:4 285:4-285:24 markdown a00d980e7b8c34ac
+285:18 285:4-285:24 markdown a00d980e7b8c34ac
+286:4 286:4-286:16 markdown 17e4e10758d72b88
+286:9 286:4-286:16 markdown 17e4e10758d72b88
+287:4 287:4-287:45 markdown 7a344a8a8e460881
+287:15 287:4-287:45 markdown 7a344a8a8e460881
+290:2 290:2-290:7 marked 29f53db16a20a703
+290:7 290:2-290:7 marked 29f53db16a20a703
+291:4 291:4-291:19 markdown f5d87eb78f886392
+291:13 291:4-291:19 markdown f5d87eb78f886392
+292:4 292:4-292:16 markdown 6061fd0400350d9e
+292:11 292:4-292:16 markdown 6061fd0400350d9e
+293:4 293:4-293:19 markdown 32217843fc8d8176
+293:10 293:4-293:19 markdown 32217843fc8d8176
+296:2 296:2-296:8 marked b1db0da19a1a336c
+296:8 296:2-296:8 marked b1db0da19a1a336c
+297:4 297:4-297:17 markdown 9c48a48d1ce19a1f
+297:11 297:4-297:17 markdown 9c48a48d1ce19a1f
+298:4 298:4-298:23 markdown 22bd5b873879e966
+298:15 298:4-298:23 markdown 22bd5b873879e966
+299:4 299:4-299:27 markdown 5d9092f96c57ea16
+299:19 299:4-299:27 markdown 5d9092f96c57ea16
+300:4 300:4-300:12 markdown 8f5b6e8f47444608
+300:7 300:4-300:12 markdown 8f5b6e8f47444608
+301:4 301:4-301:19 markdown f5d87eb78f886392
+301:13 301:4-301:19 markdown f5d87eb78f886392
+302:4 302:4-302:16 markdown 6061fd0400350d9e
+302:11 302:4-302:16 markdown 6061fd0400350d9e
+305:2 305:2-305:8 marked c3b1a692f412e92a
+305:8 305:2-305:8 marked c3b1a692f412e92a
+306:4 306:4-306:44 markdown 7c07cbf22aac3117
+306:15 306:4-306:44 markdown 7c07cbf22aac3117
+309:2 309:2-309:8 marked 760b3aa028c6a9d8
+309:8 309:2-309:8 marked 760b3aa028c6a9d8
+310:4 310:4-310:25 markdown 9c48a48d1ce19a1f
+310:11 310:4-310:25 markdown 9c48a48d1ce19a1f
+311:4 311:4-311:19 markdown a01e9ee13082d9b0
+311:14 311:4-311:19 markdown a01e9ee13082d9b0
+312:4 312:4-312:19 markdown f5d87eb78f886392
+312:13 312:4-312:19 markdown f5d87eb78f886392
+313:4 313:4-313:21 markdown c5cde87b0f1ea3bd
+313:11 313:4-313:21 markdown c5cde87b0f1ea3bd
+314:4 314:4-314:22 markdown 7ce2b98c1401a900
+314:17 314:4-314:22 markdown 7ce2b98c1401a900
+315:4 315:4-315:20 markdown 84ea4dcc11995a85
+315:15 315:4-315:20 markdown 84ea4dcc11995a85
+316:4 316:4-316:41 markdown 9658abd1483a3653
+316:14 316:4-316:41 markdown 9658abd1483a3653
+319:2 319:2-319:5 marked 3832b70f25dfc426
+319:5 319:2-319:5 marked 3832b70f25dfc426
+320:4 320:4-320:39 markdown 9658abd1483a3653
+320:14 320:4-320:39 markdown 9658abd1483a3653
+
+=== 163 apps/docs/src/examples/extras/use-gamepad/App.svelte	hover.txt
+91:2 91:2-91:5 marked 71a44b0552fa651c
+91:5 91:2-91:5 marked 71a44b0552fa651c
+92:4 92:4-92:16 markdown 3afd81d167474656
+92:10 92:4-92:16 markdown 3afd81d167474656
+
+=== 1797 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	hover.txt
+335:2 335:2-335:9 marked 2306763654538478
+335:9 335:2-335:9 marked 2306763654538478
+336:4 336:4-336:20 markdown 4ec9da596ab7b321
+336:14 336:4-336:20 markdown 4ec9da596ab7b321
+337:4 337:4-337:17 markdown 9c48a48d1ce19a1f
+337:11 337:4-337:17 markdown 9c48a48d1ce19a1f
+338:4 338:4-338:25 markdown 8b6bc66af1d1bfd9
+338:17 338:4-338:25 markdown 8b6bc66af1d1bfd9
+339:4 339:4-339:47 markdown 7c07cbf22aac3117
+339:15 339:4-339:47 markdown 7c07cbf22aac3117
+340:4 340:4-340:21 markdown 421aaad990739db9
+340:15 340:4-340:21 markdown 421aaad990739db9
+341:4 341:4-341:24 markdown a00d980e7b8c34ac
+341:18 341:4-341:24 markdown a00d980e7b8c34ac
+344:2 344:2-344:8 marked 760b3aa028c6a9d8
+344:8 344:2-344:8 marked 760b3aa028c6a9d8
+345:4 345:4-345:15 markdown 7e5a9d2da2c7d328
+345:12 345:4-345:15 markdown 7e5a9d2da2c7d328
+346:4 346:4-346:18 markdown 018c3d56d7baeaf1
+346:15 346:4-346:18 markdown 018c3d56d7baeaf1
+347:4 347:4-347:19 markdown f5d87eb78f886392
+347:13 347:4-347:19 markdown f5d87eb78f886392
+348:4 348:4-348:20 markdown c5cde87b0f1ea3bd
+348:11 348:4-348:20 markdown c5cde87b0f1ea3bd
+349:4 349:4-349:22 markdown 7ce2b98c1401a900
+349:17 349:4-349:22 markdown 7ce2b98c1401a900
+350:4 350:4-350:20 markdown 84ea4dcc11995a85
+350:15 350:4-350:20 markdown 84ea4dcc11995a85
+351:4 351:4-351:16 markdown 8e6072be2336815a
+351:9 351:4-351:16 markdown 8e6072be2336815a
+352:4 352:4-352:23 markdown 05dd9cbfff47936b
+352:15 352:4-352:23 markdown 05dd9cbfff47936b
+355:2 355:2-355:15 marked 764b4f35da23f069
+355:15 355:2-355:15 marked 764b4f35da23f069
+356:4 356:4-356:37 markdown 9658abd1483a3653
+356:14 356:4-356:37 markdown 9658abd1483a3653
+359:2 359:2-359:16 marked ac42f6a77ea3d55d
+359:16 359:2-359:16 marked ac42f6a77ea3d55d
+360:4 360:4-360:37 markdown 9658abd1483a3653
+360:14 360:4-360:37 markdown 9658abd1483a3653
+
+=== 163 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	hover.txt
+56:2 56:2-56:5 marked 71a44b0552fa651c
+56:5 56:2-56:5 marked 71a44b0552fa651c
+57:4 57:4-57:16 markdown 3afd81d167474656
+57:10 57:4-57:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/use-gltf/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/extras/use-input-map/App.svelte	hover.txt
+40:2 40:2-40:5 marked 71a44b0552fa651c
+40:5 40:2-40:5 marked 71a44b0552fa651c
+41:4 41:4-41:16 markdown 3afd81d167474656
+41:10 41:4-41:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/use-input-map/Character.svelte	hover.txt
+
+=== 3038 apps/docs/src/examples/extras/use-input-map/Scene.svelte	hover.txt
+167:2 167:2-167:10 marked d9bd2b80c0ce4160
+167:10 167:2-167:10 marked d9bd2b80c0ce4160
+168:4 168:4-168:47 markdown 7c07cbf22aac3117
+168:15 168:4-168:47 markdown 7c07cbf22aac3117
+169:4 169:4-169:16 markdown 8e6072be2336815a
+169:9 169:4-169:16 markdown 8e6072be2336815a
+170:4 170:4-170:22 markdown 5b618f05c79b9be3
+170:14 170:4-170:22 markdown 5b618f05c79b9be3
+171:4 171:4-171:21 markdown 421aaad990739db9
+171:15 171:4-171:21 markdown 421aaad990739db9
+172:4 172:4-172:24 markdown a00d980e7b8c34ac
+172:18 172:4-172:24 markdown a00d980e7b8c34ac
+173:4 173:4-173:16 markdown 17e4e10758d72b88
+173:9 173:4-173:16 markdown 17e4e10758d72b88
+176:2 176:2-176:7 marked 29f53db16a20a703
+176:7 176:2-176:7 marked 29f53db16a20a703
+177:4 177:4-177:19 markdown f5d87eb78f886392
+177:13 177:4-177:19 markdown f5d87eb78f886392
+178:4 178:4-178:16 markdown 6061fd0400350d9e
+178:11 178:4-178:16 markdown 6061fd0400350d9e
+179:4 179:4-179:19 markdown 32217843fc8d8176
+179:10 179:4-179:19 markdown 32217843fc8d8176
+182:2 182:2-182:7 marked 8e353518e4731125
+182:7 182:2-182:7 marked 8e353518e4731125
+183:4 183:4-183:17 markdown 9c48a48d1ce19a1f
+183:11 183:4-183:17 markdown 9c48a48d1ce19a1f
+184:4 184:4-184:23 markdown 22bd5b873879e966
+184:15 184:4-184:23 markdown 22bd5b873879e966
+185:4 185:4-185:27 markdown 5d9092f96c57ea16
+185:19 185:4-185:27 markdown 5d9092f96c57ea16
+186:4 186:4-186:12 markdown 8f5b6e8f47444608
+186:7 186:4-186:12 markdown 8f5b6e8f47444608
+187:4 187:4-187:19 markdown f5d87eb78f886392
+187:13 187:4-187:19 markdown f5d87eb78f886392
+190:2 190:2-190:8 marked 1d33c970149b04d3
+190:8 190:2-190:8 marked 1d33c970149b04d3
+191:4 191:4-191:16 markdown 6061fd0400350d9e
+191:11 191:4-191:16 markdown 6061fd0400350d9e
+192:4 192:4-192:20 markdown 84ea4dcc11995a85
+192:15 192:4-192:20 markdown 84ea4dcc11995a85
+195:2 195:2-195:8 marked c3b1a692f412e92a
+195:8 195:2-195:8 marked c3b1a692f412e92a
+196:4 196:4-196:44 markdown 7c07cbf22aac3117
+196:15 196:4-196:44 markdown 7c07cbf22aac3117
+199:2 199:2-199:8 marked 760b3aa028c6a9d8
+199:8 199:2-199:8 marked 760b3aa028c6a9d8
+200:4 200:4-200:25 markdown 9c48a48d1ce19a1f
+200:11 200:4-200:25 markdown 9c48a48d1ce19a1f
+201:4 201:4-201:19 markdown a01e9ee13082d9b0
+201:14 201:4-201:19 markdown a01e9ee13082d9b0
+202:4 202:4-202:19 markdown f5d87eb78f886392
+202:13 202:4-202:19 markdown f5d87eb78f886392
+203:4 203:4-203:21 markdown c5cde87b0f1ea3bd
+203:11 203:4-203:21 markdown c5cde87b0f1ea3bd
+204:4 204:4-204:22 markdown 7ce2b98c1401a900
+204:17 204:4-204:22 markdown 7ce2b98c1401a900
+205:4 205:4-205:20 markdown 84ea4dcc11995a85
+205:15 205:4-205:20 markdown 84ea4dcc11995a85
+206:4 206:4-206:41 markdown 9658abd1483a3653
+206:14 206:4-206:41 markdown 9658abd1483a3653
+209:2 209:2-209:9 marked 97850c2ab22fc3dd
+209:9 209:2-209:9 marked 97850c2ab22fc3dd
+210:4 210:4-210:37 markdown 9658abd1483a3653
+210:14 210:4-210:37 markdown 9658abd1483a3653
+213:2 213:2-213:7 marked 38de53f1f77e577a
+213:7 213:2-213:7 marked 38de53f1f77e577a
+214:4 214:4-214:39 markdown 9658abd1483a3653
+214:14 214:4-214:39 markdown 9658abd1483a3653
+
+=== 1797 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	hover.txt
+194:2 194:2-194:9 marked 2306763654538478
+194:9 194:2-194:9 marked 2306763654538478
+195:4 195:4-195:20 markdown 4ec9da596ab7b321
+195:14 195:4-195:20 markdown 4ec9da596ab7b321
+196:4 196:4-196:17 markdown 9c48a48d1ce19a1f
+196:11 196:4-196:17 markdown 9c48a48d1ce19a1f
+197:4 197:4-197:25 markdown 8b6bc66af1d1bfd9
+197:17 197:4-197:25 markdown 8b6bc66af1d1bfd9
+198:4 198:4-198:47 markdown 7c07cbf22aac3117
+198:15 198:4-198:47 markdown 7c07cbf22aac3117
+199:4 199:4-199:21 markdown 421aaad990739db9
+199:15 199:4-199:21 markdown 421aaad990739db9
+200:4 200:4-200:24 markdown a00d980e7b8c34ac
+200:18 200:4-200:24 markdown a00d980e7b8c34ac
+203:2 203:2-203:8 marked 760b3aa028c6a9d8
+203:8 203:2-203:8 marked 760b3aa028c6a9d8
+204:4 204:4-204:15 markdown 7e5a9d2da2c7d328
+204:12 204:4-204:15 markdown 7e5a9d2da2c7d328
+205:4 205:4-205:18 markdown 018c3d56d7baeaf1
+205:15 205:4-205:18 markdown 018c3d56d7baeaf1
+206:4 206:4-206:19 markdown f5d87eb78f886392
+206:13 206:4-206:19 markdown f5d87eb78f886392
+207:4 207:4-207:20 markdown c5cde87b0f1ea3bd
+207:11 207:4-207:20 markdown c5cde87b0f1ea3bd
+208:4 208:4-208:22 markdown 7ce2b98c1401a900
+208:17 208:4-208:22 markdown 7ce2b98c1401a900
+209:4 209:4-209:20 markdown 84ea4dcc11995a85
+209:15 209:4-209:20 markdown 84ea4dcc11995a85
+210:4 210:4-210:16 markdown 8e6072be2336815a
+210:9 210:4-210:16 markdown 8e6072be2336815a
+211:4 211:4-211:23 markdown 05dd9cbfff47936b
+211:15 211:4-211:23 markdown 05dd9cbfff47936b
+214:2 214:2-214:15 marked 764b4f35da23f069
+214:15 214:2-214:15 marked 764b4f35da23f069
+215:4 215:4-215:37 markdown 9658abd1483a3653
+215:14 215:4-215:37 markdown 9658abd1483a3653
+218:2 218:2-218:16 marked ac42f6a77ea3d55d
+218:16 218:2-218:16 marked ac42f6a77ea3d55d
+219:4 219:4-219:37 markdown 9658abd1483a3653
+219:14 219:4-219:37 markdown 9658abd1483a3653
+
+=== 2221 apps/docs/src/examples/extras/use-progress/App.svelte	hover.txt
+43:2 43:2-43:10 marked 6f2a4764ff3d91a0
+43:5 43:2-43:10 marked 6f2a4764ff3d91a0
+43:10 43:2-43:10 marked 6f2a4764ff3d91a0
+44:4 44:4-44:16 markdown 3afd81d167474656
+44:10 44:4-44:16 markdown 3afd81d167474656
+46:2 46:2-46:10 marked 37ae0cf5db35aea9
+46:10 46:2-46:10 marked 37ae0cf5db35aea9
+47:4 47:4-47:22 markdown 087030378d355ce5
+47:12 47:4-47:22 markdown 087030378d355ce5
+48:4 48:4-48:15 markdown 17e4e10758d72b88
+48:9 48:4-48:15 markdown 17e4e10758d72b88
+49:4 49:4-49:16 markdown 3afd81d167474656
+49:10 49:4-49:16 markdown 3afd81d167474656
+50:4 50:4-50:10 markdown 4887be07b242adaa
+50:7 50:4-50:10 markdown 4887be07b242adaa
+51:4 51:4-51:11 markdown c2f1e7ef90f7b85d
+51:8 51:4-51:11 markdown c2f1e7ef90f7b85d
+52:4 52:4-52:27 markdown 4ce119a38252a035
+52:20 52:4-52:27 markdown 4ce119a38252a035
+53:4 53:4-53:17 markdown 9c48a48d1ce19a1f
+53:11 53:4-53:17 markdown 9c48a48d1ce19a1f
+54:4 54:4-54:26 markdown acf020595c8fad10
+54:18 54:4-54:26 markdown acf020595c8fad10
+55:4 55:4-55:16 markdown 8f5b6e8f47444608
+55:7 55:4-55:16 markdown 8f5b6e8f47444608
+56:4 56:4-56:23 markdown 22bd5b873879e966
+56:15 56:4-56:23 markdown 22bd5b873879e966
+57:4 57:4-57:27 markdown 5d9092f96c57ea16
+57:19 57:4-57:27 markdown 5d9092f96c57ea16
+58:4 58:4-58:16 markdown 8e6072be2336815a
+58:9 58:4-58:16 markdown 8e6072be2336815a
+61:2 61:2-61:10 marked 75f39e2369e45dc6
+61:10 61:2-61:10 marked 75f39e2369e45dc6
+62:4 62:4-62:23 markdown f5d87eb78f886392
+62:13 62:4-62:23 markdown f5d87eb78f886392
+63:4 63:4-63:24 markdown 06d3875bec6ca1a4
+63:15 63:4-63:24 markdown 06d3875bec6ca1a4
+66:2 66:2-66:14 marked 65d9d955b1821e88
+66:14 66:2-66:14 marked 65d9d955b1821e88
+67:4 67:4-67:21 markdown 17e4e10758d72b88
+67:9 67:4-67:21 markdown 17e4e10758d72b88
+68:4 68:4-68:16 markdown 3afd81d167474656
+68:10 68:4-68:16 markdown 3afd81d167474656
+69:4 69:4-69:27 markdown 18d3f67b069201b0
+69:10 69:4-69:27 markdown 18d3f67b069201b0
+70:4 70:4-70:22 markdown 087030378d355ce5
+70:12 70:4-70:22 markdown 087030378d355ce5
+73:2 73:2-73:6 marked d490c0c412d4a99d
+73:6 73:2-73:6 marked d490c0c412d4a99d
+74:4 74:4-74:16 markdown 3afd81d167474656
+74:10 74:4-74:16 markdown 3afd81d167474656
+75:4 75:4-75:27 markdown 4ce119a38252a035
+75:20 75:4-75:27 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/use-progress/Scene.svelte	hover.txt
+
+=== 266 apps/docs/src/examples/extras/use-trail-texture/App.svelte	hover.txt
+114:2 114:2-114:5 marked 71a44b0552fa651c
+114:5 114:2-114:5 marked 71a44b0552fa651c
+115:4 115:4-115:16 markdown 3afd81d167474656
+115:10 115:4-115:16 markdown 3afd81d167474656
+116:4 116:4-116:29 markdown 4ce119a38252a035
+116:20 116:4-116:29 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	hover.txt
+
+=== 266 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	hover.txt
+104:2 104:2-104:5 marked 71a44b0552fa651c
+104:5 104:2-104:5 marked 71a44b0552fa651c
+105:4 105:4-105:16 markdown 3afd81d167474656
+105:10 105:4-105:16 markdown 3afd81d167474656
+106:4 106:4-106:35 markdown 4ce119a38252a035
+106:20 106:4-106:35 markdown 4ce119a38252a035
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/use-viewport/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/Scene.svelte	hover.txt
+
+=== 1957 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	hover.txt
+64:2 64:2-64:15 marked c5ab3d020b69073a
+64:5 64:2-64:15 marked c5ab3d020b69073a
+64:15 64:2-64:15 marked c5ab3d020b69073a
+65:4 65:4-65:16 markdown 3afd81d167474656
+65:10 65:4-65:16 markdown 3afd81d167474656
+66:4 66:4-66:21 markdown 9658abd1483a3653
+66:14 66:4-66:21 markdown 9658abd1483a3653
+68:2 68:2-68:13 marked 912bedf7d60ab259
+68:5 68:2-68:13 marked 912bedf7d60ab259
+68:13 68:2-68:13 marked 912bedf7d60ab259
+69:4 69:4-69:22 markdown 087030378d355ce5
+69:12 69:4-69:22 markdown 087030378d355ce5
+70:4 70:4-70:14 markdown 59cc5244bbbbd2dd
+70:11 70:4-70:14 markdown 59cc5244bbbbd2dd
+71:4 71:4-71:16 markdown 3afd81d167474656
+71:10 71:4-71:16 markdown 3afd81d167474656
+72:4 72:4-72:22 markdown 11f91b9e3c5e384f
+72:14 72:4-72:22 markdown 11f91b9e3c5e384f
+74:2 74:2-74:10 marked c976fcf748507ffc
+74:5 74:2-74:10 marked c976fcf748507ffc
+74:10 74:2-74:10 marked c976fcf748507ffc
+75:4 75:4-75:16 markdown 32217843fc8d8176
+75:10 75:4-75:16 markdown 32217843fc8d8176
+76:4 76:4-76:25 markdown 9c48a48d1ce19a1f
+76:11 76:4-76:25 markdown 9c48a48d1ce19a1f
+77:4 77:4-77:17 markdown c5cde87b0f1ea3bd
+77:11 77:4-77:17 markdown c5cde87b0f1ea3bd
+78:4 78:4-82:41 markdown a5301faf44e8d91a
+78:14 78:4-82:41 markdown a5301faf44e8d91a
+84:2 84:2-84:28 marked 1766e44476437168
+84:5 84:2-84:28 marked 1766e44476437168
+84:13 84:2-84:28 marked 1766e44476437168
+84:16 84:2-84:28 marked 1766e44476437168
+84:28 84:2-84:28 marked 1766e44476437168
+85:4 85:4-85:17 markdown 3afd81d167474656
+85:10 85:4-85:17 markdown 3afd81d167474656
+86:4 86:4-86:16 markdown 17e4e10758d72b88
+86:9 86:4-86:16 markdown 17e4e10758d72b88
+88:2 88:2-88:27 marked f394b06906bedb1b
+88:5 88:2-88:27 marked f394b06906bedb1b
+88:13 88:2-88:27 marked f394b06906bedb1b
+88:16 88:2-88:27 marked f394b06906bedb1b
+88:27 88:2-88:27 marked f394b06906bedb1b
+89:4 89:4-89:22 markdown a01e9ee13082d9b0
+89:14 89:4-89:22 markdown a01e9ee13082d9b0
+90:4 90:4-90:15 markdown 8e6072be2336815a
+90:9 90:4-90:15 markdown 8e6072be2336815a
+
+=== 0 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	hover.txt
+
+=== 1005 apps/docs/src/examples/extras/view/shared-scene/App.svelte	hover.txt
+29:2 29:2-29:15 marked c5ab3d020b69073a
+29:5 29:2-29:15 marked c5ab3d020b69073a
+29:15 29:2-29:15 marked c5ab3d020b69073a
+30:4 30:4-30:22 markdown 087030378d355ce5
+30:12 30:4-30:22 markdown 087030378d355ce5
+31:4 31:4-31:16 markdown 3afd81d167474656
+31:10 31:4-31:16 markdown 3afd81d167474656
+34:2 34:2-34:13 marked 960a9daf621b6af3
+34:5 34:2-34:13 marked 960a9daf621b6af3
+34:13 34:2-34:13 marked 960a9daf621b6af3
+35:4 35:4-35:22 markdown 087030378d355ce5
+35:12 35:4-35:22 markdown 087030378d355ce5
+36:4 36:4-36:16 markdown 2430b544c97c32b7
+36:10 36:4-36:16 markdown 2430b544c97c32b7
+37:4 37:4-37:15 markdown 54d427c4395bf48b
+37:9 37:4-37:15 markdown 54d427c4395bf48b
+38:4 38:4-38:14 markdown 17e4e10758d72b88
+38:9 38:4-38:14 markdown 17e4e10758d72b88
+39:4 39:4-39:19 markdown 6badc74a2c429f48
+39:16 39:4-39:19 markdown 6badc74a2c429f48
+40:4 40:4-40:14 markdown 59cc5244bbbbd2dd
+40:11 40:4-40:14 markdown 59cc5244bbbbd2dd
+41:4 41:4-41:26 markdown 18d3f67b069201b0
+41:10 41:4-41:26 markdown 18d3f67b069201b0
+
+=== 0 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	hover.txt
+
+=== 332 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	hover.txt
+25:2 25:2-25:5 marked 71a44b0552fa651c
+25:5 25:2-25:5 marked 71a44b0552fa651c
+26:4 26:4-26:27 markdown 4ce119a38252a035
+26:20 26:4-26:27 markdown 4ce119a38252a035
+27:4 27:4-27:15 markdown 17e4e10758d72b88
+27:9 27:4-27:15 markdown 17e4e10758d72b88
+28:4 28:4-28:16 markdown 3afd81d167474656
+28:10 28:4-28:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	hover.txt
+
+=== 332 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:27 markdown 4ce119a38252a035
+13:20 13:4-13:27 markdown 4ce119a38252a035
+14:4 14:4-14:15 markdown 17e4e10758d72b88
+14:9 14:4-14:15 markdown 17e4e10758d72b88
+15:4 15:4-15:16 markdown 3afd81d167474656
+15:10 15:4-15:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	hover.txt
+
+=== 332 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	hover.txt
+34:2 34:2-34:5 marked 71a44b0552fa651c
+34:5 34:2-34:5 marked 71a44b0552fa651c
+35:4 35:4-35:27 markdown 4ce119a38252a035
+35:20 35:4-35:27 markdown 4ce119a38252a035
+36:4 36:4-36:15 markdown 17e4e10758d72b88
+36:9 36:4-36:15 markdown 17e4e10758d72b88
+37:4 37:4-37:16 markdown 3afd81d167474656
+37:10 37:4-37:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	hover.txt
+
+=== 356 apps/docs/src/examples/extras/wireframe/App.svelte	hover.txt
+114:2 114:2-114:5 marked 71a44b0552fa651c
+114:5 114:2-114:5 marked 71a44b0552fa651c
+115:4 115:4-115:22 markdown 087030378d355ce5
+115:12 115:4-115:22 markdown 087030378d355ce5
+116:4 116:4-116:16 markdown 3afd81d167474656
+116:10 116:4-116:16 markdown 3afd81d167474656
+117:4 117:4-117:15 markdown 17e4e10758d72b88
+117:9 117:4-117:15 markdown 17e4e10758d72b88
+
+=== 0 apps/docs/src/examples/extras/wireframe/Character.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/extras/wireframe/Scene.svelte	hover.txt
+
+=== 175 apps/docs/src/examples/extras/wobble/App.svelte	hover.txt
+205:2 205:2-205:5 marked 71a44b0552fa651c
+205:5 205:2-205:5 marked 71a44b0552fa651c
+206:4 206:4-206:16 markdown 3afd81d167474656
+206:10 206:4-206:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/extras/wobble/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-1/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-2/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-3/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-4/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-5/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-6/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-7/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	hover.txt
+
+=== 2201 apps/docs/src/examples/flex/examples/App.svelte	hover.txt
+93:2 93:2-93:15 marked df05b1e1374b868f
+93:15 93:2-93:15 marked df05b1e1374b868f
+94:4 94:4-94:13 markdown 32217843fc8d8176
+94:10 94:4-94:13 markdown 32217843fc8d8176
+97:2 97:2-97:5 marked 1297b14c6c127d6d
+97:5 97:2-97:5 marked 1297b14c6c127d6d
+98:4 98:4-98:17 markdown c5cde87b0f1ea3bd
+98:11 98:4-98:17 markdown c5cde87b0f1ea3bd
+99:4 99:4-99:22 markdown 087030378d355ce5
+99:12 99:4-99:22 markdown 087030378d355ce5
+102:2 102:2-102:13 marked abb716790c2b566e
+102:13 102:2-102:13 marked abb716790c2b566e
+103:4 103:4-103:16 markdown 17e4e10758d72b88
+103:9 103:4-103:16 markdown 17e4e10758d72b88
+104:4 104:4-104:17 markdown 9c48a48d1ce19a1f
+104:11 104:4-104:17 markdown 9c48a48d1ce19a1f
+105:4 105:4-105:23 markdown acf020595c8fad10
+105:18 105:4-105:23 markdown acf020595c8fad10
+108:2 108:2-108:17 marked 15cb3d23cb79cf35
+108:16 108:2-108:17 marked 15cb3d23cb79cf35
+108:17 108:2-108:17 marked 15cb3d23cb79cf35
+109:4 109:4-109:11 markdown bf2ba88407a9876c
+109:8 109:4-109:11 markdown bf2ba88407a9876c
+112:2 112:2-112:29 marked 09ef953978d454d1
+112:16 112:2-112:29 marked 09ef953978d454d1
+112:29 112:2-112:29 marked 09ef953978d454d1
+113:4 113:4-113:34 markdown a0b141eb9b64695b
+113:15 113:4-113:34 markdown a0b141eb9b64695b
+116:2 116:2-116:15 marked 6c7bab9c5804b582
+116:15 116:2-116:15 marked 6c7bab9c5804b582
+117:4 117:4-117:22 markdown 087030378d355ce5
+117:12 117:4-117:22 markdown 087030378d355ce5
+118:4 118:4-118:10 markdown 4887be07b242adaa
+118:7 118:4-118:10 markdown 4887be07b242adaa
+119:4 119:4-119:17 markdown 3afd81d167474656
+119:10 119:4-119:17 markdown 3afd81d167474656
+122:2 122:2-122:10 marked 3e476a686f7f684b
+122:10 122:2-122:10 marked 3e476a686f7f684b
+123:4 123:4-123:16 markdown 3afd81d167474656
+123:10 123:4-123:16 markdown 3afd81d167474656
+126:2 126:2-126:6 marked 8245aee7d32cb401
+126:6 126:2-126:6 marked 8245aee7d32cb401
+127:4 127:4-127:17 markdown 9c48a48d1ce19a1f
+127:11 127:4-127:17 markdown 9c48a48d1ce19a1f
+128:4 128:4-128:23 markdown acf020595c8fad10
+128:18 128:4-128:23 markdown acf020595c8fad10
+129:4 129:4-129:27 markdown 5d9092f96c57ea16
+129:19 129:4-129:27 markdown 5d9092f96c57ea16
+130:4 130:4-130:23 markdown 22bd5b873879e966
+130:15 130:4-130:23 markdown 22bd5b873879e966
+
+=== 0 apps/docs/src/examples/flex/examples/Gizmo.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/Plane.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/Common.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/flex/intro/App.svelte	hover.txt
+95:2 95:2-95:5 marked 71a44b0552fa651c
+95:5 95:2-95:5 marked 71a44b0552fa651c
+96:4 96:4-96:16 markdown 3afd81d167474656
+96:10 96:4-96:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/flex/intro/Button.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Circle.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Label.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Matcap.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Plane.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Window.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/geometry/physics-terrain/App.svelte	hover.txt
+40:2 40:2-40:5 marked 71a44b0552fa651c
+40:5 40:2-40:5 marked 71a44b0552fa651c
+41:4 41:4-41:16 markdown 3afd81d167474656
+41:10 41:4-41:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/points/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	hover.txt
+38:2 38:2-38:5 marked 71a44b0552fa651c
+38:5 38:2-38:5 marked 71a44b0552fa651c
+39:4 39:4-39:16 markdown 3afd81d167474656
+39:10 39:4-39:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	hover.txt
+35:2 35:2-35:5 marked 71a44b0552fa651c
+35:5 35:2-35:5 marked 71a44b0552fa651c
+36:4 36:4-36:16 markdown 3afd81d167474656
+36:10 36:4-36:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	hover.txt
+28:2 28:2-28:5 marked 71a44b0552fa651c
+28:5 28:2-28:5 marked 71a44b0552fa651c
+29:4 29:4-29:16 markdown 3afd81d167474656
+29:10 29:4-29:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/geometry/terrain/App.svelte	hover.txt
+36:2 36:2-36:5 marked 71a44b0552fa651c
+36:5 36:2-36:5 marked 71a44b0552fa651c
+37:4 37:4-37:16 markdown 3afd81d167474656
+37:10 37:4-37:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/geometry/terrain/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	hover.txt
+39:2 39:2-39:5 marked 71a44b0552fa651c
+39:5 39:2-39:5 marked 71a44b0552fa651c
+40:4 40:4-40:16 markdown 3afd81d167474656
+40:10 40:4-40:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	hover.txt
+67:2 67:2-67:5 marked 71a44b0552fa651c
+67:5 67:2-67:5 marked 71a44b0552fa651c
+68:4 68:4-68:16 markdown 3afd81d167474656
+68:10 68:4-68:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	hover.txt
+
+=== 332 apps/docs/src/examples/meshline/cursor-lines/App.svelte	hover.txt
+12:2 12:2-12:3 marked e4176e62aa86f829
+12:3 12:2-12:3 marked e4176e62aa86f829
+13:4 13:4-13:16 markdown 8e6072be2336815a
+13:9 13:4-13:16 markdown 8e6072be2336815a
+14:4 14:4-14:19 markdown 087030378d355ce5
+14:12 14:4-14:19 markdown 087030378d355ce5
+15:4 15:4-15:19 markdown c5cde87b0f1ea3bd
+15:11 15:4-15:19 markdown c5cde87b0f1ea3bd
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/plugins/lookAt/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	hover.txt
+
+=== 441 apps/docs/src/examples/rapier/attractor/App.svelte	hover.txt
+114:2 114:2-114:5 marked 71a44b0552fa651c
+114:5 114:2-114:5 marked 71a44b0552fa651c
+115:4 115:4-115:16 markdown 3afd81d167474656
+115:10 115:4-115:16 markdown 3afd81d167474656
+118:2 118:2-118:3 marked e4176e62aa86f829
+118:3 118:2-118:3 marked e4176e62aa86f829
+119:4 119:4-119:22 markdown f5d87eb78f886392
+119:13 119:4-119:22 markdown f5d87eb78f886392
+120:4 120:4-120:21 markdown 06d3875bec6ca1a4
+120:15 120:4-120:21 markdown 06d3875bec6ca1a4
+
+=== 0 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/auto-colliders/App.svelte	hover.txt
+52:2 52:2-52:5 marked 71a44b0552fa651c
+52:5 52:2-52:5 marked 71a44b0552fa651c
+53:4 53:4-53:16 markdown 3afd81d167474656
+53:10 53:4-53:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/collider/App.svelte	hover.txt
+61:2 61:2-61:5 marked 71a44b0552fa651c
+61:5 61:2-61:5 marked 71a44b0552fa651c
+62:4 62:4-62:16 markdown 3afd81d167474656
+62:10 62:4-62:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Emitter.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Particle.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Sensor.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/TestBed.svelte	hover.txt
+
+=== 411 apps/docs/src/examples/rapier/collision-groups/App.svelte	hover.txt
+40:2 40:2-40:5 marked 71a44b0552fa651c
+40:5 40:2-40:5 marked 71a44b0552fa651c
+41:4 41:4-41:16 markdown 3afd81d167474656
+41:10 41:4-41:16 markdown 3afd81d167474656
+43:2 43:2-43:3 marked e4176e62aa86f829
+43:3 43:2-43:3 marked e4176e62aa86f829
+44:4 44:4-44:22 markdown f5d87eb78f886392
+44:13 44:4-44:22 markdown f5d87eb78f886392
+45:4 45:4-45:21 markdown 06d3875bec6ca1a4
+45:15 45:4-45:21 markdown 06d3875bec6ca1a4
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/debug/App.svelte	hover.txt
+48:2 48:2-48:5 marked 71a44b0552fa651c
+48:5 48:2-48:5 marked 71a44b0552fa651c
+49:4 49:4-49:16 markdown 3afd81d167474656
+49:10 49:4-49:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/debug/Scene.svelte	hover.txt
+
+=== 751 apps/docs/src/examples/rapier/framerate-debug/App.svelte	hover.txt
+40:2 40:2-40:15 marked df05b1e1374b868f
+40:15 40:2-40:15 marked df05b1e1374b868f
+41:4 41:4-41:13 markdown 32217843fc8d8176
+41:10 41:4-41:13 markdown 32217843fc8d8176
+42:4 42:4-42:14 markdown c5cde87b0f1ea3bd
+42:11 42:4-42:14 markdown c5cde87b0f1ea3bd
+45:2 45:2-45:6 marked 5666fcb334a72a58
+45:6 45:2-45:6 marked 5666fcb334a72a58
+46:4 46:4-46:22 markdown 087030378d355ce5
+46:12 46:4-46:22 markdown 087030378d355ce5
+47:4 47:4-47:10 markdown 4887be07b242adaa
+47:7 47:4-47:10 markdown 4887be07b242adaa
+48:4 48:4-48:11 markdown c2f1e7ef90f7b85d
+48:8 48:4-48:11 markdown c2f1e7ef90f7b85d
+49:4 49:4-49:15 markdown 17e4e10758d72b88
+49:9 49:4-49:15 markdown 17e4e10758d72b88
+50:4 50:4-50:16 markdown 3afd81d167474656
+50:10 50:4-50:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	hover.txt
+
+=== 1292 apps/docs/src/examples/rapier/framerate/App.svelte	hover.txt
+111:2 111:2-111:15 marked df05b1e1374b868f
+111:15 111:2-111:15 marked df05b1e1374b868f
+112:4 112:4-112:13 markdown 32217843fc8d8176
+112:10 112:4-112:13 markdown 32217843fc8d8176
+113:4 113:4-113:14 markdown c5cde87b0f1ea3bd
+113:11 113:4-113:14 markdown c5cde87b0f1ea3bd
+116:2 116:2-116:6 marked 5666fcb334a72a58
+116:6 116:2-116:6 marked 5666fcb334a72a58
+117:4 117:4-117:18 markdown 3afd81d167474656
+117:10 117:4-117:18 markdown 3afd81d167474656
+118:4 118:4-118:22 markdown 087030378d355ce5
+118:12 118:4-118:22 markdown 087030378d355ce5
+121:2 121:2-121:13 marked e164795d4020cfda
+121:5 121:2-121:13 marked e164795d4020cfda
+121:13 121:2-121:13 marked e164795d4020cfda
+122:2 122:2-122:8 marked 19796ad807a01393
+122:8 122:2-122:8 marked 19796ad807a01393
+123:4 123:4-123:22 markdown 087030378d355ce5
+123:12 123:4-123:22 markdown 087030378d355ce5
+124:4 124:4-124:10 markdown 4887be07b242adaa
+124:7 124:4-124:10 markdown 4887be07b242adaa
+125:4 125:4-125:11 markdown c2f1e7ef90f7b85d
+125:8 125:4-125:11 markdown c2f1e7ef90f7b85d
+126:4 126:4-126:15 markdown 17e4e10758d72b88
+126:9 126:4-126:15 markdown 17e4e10758d72b88
+127:4 127:4-127:16 markdown 3afd81d167474656
+127:10 127:4-127:16 markdown 3afd81d167474656
+128:4 128:4-128:24 markdown a00d980e7b8c34ac
+128:18 128:4-128:24 markdown a00d980e7b8c34ac
+
+=== 0 apps/docs/src/examples/rapier/framerate/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	hover.txt
+47:2 47:2-47:5 marked 71a44b0552fa651c
+47:5 47:2-47:5 marked 71a44b0552fa651c
+48:4 48:4-48:16 markdown 3afd81d167474656
+48:10 48:4-48:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	hover.txt
+47:2 47:2-47:5 marked 71a44b0552fa651c
+47:5 47:2-47:5 marked 71a44b0552fa651c
+48:4 48:4-48:16 markdown 3afd81d167474656
+48:10 48:4-48:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	hover.txt
+47:2 47:2-47:5 marked 71a44b0552fa651c
+47:5 47:2-47:5 marked 71a44b0552fa651c
+48:4 48:4-48:16 markdown 3afd81d167474656
+48:10 48:4-48:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	hover.txt
+49:2 49:2-49:5 marked 71a44b0552fa651c
+49:5 49:2-49:5 marked 71a44b0552fa651c
+50:4 50:4-50:16 markdown 3afd81d167474656
+50:10 50:4-50:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	hover.txt
+47:2 47:2-47:5 marked 71a44b0552fa651c
+47:5 47:2-47:5 marked 71a44b0552fa651c
+48:4 48:4-48:16 markdown 3afd81d167474656
+48:10 48:4-48:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	hover.txt
+
+=== 588 apps/docs/src/examples/rapier/pachinko/App.svelte	hover.txt
+57:2 57:2-57:5 marked 71a44b0552fa651c
+57:5 57:2-57:5 marked 71a44b0552fa651c
+58:4 58:4-58:22 markdown 087030378d355ce5
+58:12 58:4-58:22 markdown 087030378d355ce5
+59:4 59:4-59:16 markdown 3afd81d167474656
+59:10 59:4-59:16 markdown 3afd81d167474656
+60:4 60:4-60:75 markdown 9658abd1483a3653
+60:14 60:4-60:75 markdown 9658abd1483a3653
+63:4 63:4-63:22 markdown 5251ead05606ee71
+63:16 63:4-63:22 markdown 5251ead05606ee71
+67:4 67:4-67:21 markdown 421aaad990739db9
+67:15 67:4-67:21 markdown 421aaad990739db9
+68:4 68:4-68:29 markdown ac354c3140bafdf4
+68:23 68:4-68:29 markdown ac354c3140bafdf4
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Ball.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Balls.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	hover.txt
+
+=== 3497 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	hover.txt
+79:2 79:2-79:13 marked e2a30655ceb81a0c
+79:13 79:2-79:13 marked e2a30655ceb81a0c
+80:4 80:4-80:38 markdown 9658abd1483a3653
+80:14 80:4-80:38 markdown 9658abd1483a3653
+81:4 81:4-81:46 markdown 18d3f67b069201b0
+81:10 81:4-81:46 markdown 18d3f67b069201b0
+82:4 82:4-82:22 markdown 7ce2b98c1401a900
+82:17 82:4-82:22 markdown 7ce2b98c1401a900
+83:4 83:4-83:24 markdown c5cde87b0f1ea3bd
+83:11 83:4-83:24 markdown c5cde87b0f1ea3bd
+84:4 84:4-84:18 markdown 8e6072be2336815a
+84:9 84:4-84:18 markdown 8e6072be2336815a
+85:4 85:4-85:63 markdown 7c07cbf22aac3117
+85:15 85:4-85:63 markdown 7c07cbf22aac3117
+86:4 86:4-86:50 markdown a5301faf44e8d91a
+86:14 86:4-86:50 markdown a5301faf44e8d91a
+87:4 87:4-87:16 markdown 17e4e10758d72b88
+87:9 87:4-87:16 markdown 17e4e10758d72b88
+90:2 90:2-90:14 marked 919258c087a33ebe
+90:14 90:2-90:14 marked 919258c087a33ebe
+91:4 91:4-91:21 markdown f5d87eb78f886392
+91:13 91:4-91:21 markdown f5d87eb78f886392
+92:4 92:4-92:29 markdown c796896080e8dd4f
+92:18 92:4-92:29 markdown c796896080e8dd4f
+93:4 93:4-93:26 markdown d2783bb4a2e8ed10
+93:18 93:4-93:26 markdown d2783bb4a2e8ed10
+94:4 94:4-94:18 markdown 8e6072be2336815a
+94:9 94:4-94:18 markdown 8e6072be2336815a
+97:2 97:2-97:14 marked 2353d7d979e2b0cc
+97:14 97:2-97:14 marked 2353d7d979e2b0cc
+98:4 98:4-98:19 markdown f5d87eb78f886392
+98:13 98:4-98:19 markdown f5d87eb78f886392
+99:4 99:4-99:20 markdown 84ea4dcc11995a85
+99:15 99:4-99:20 markdown 84ea4dcc11995a85
+100:4 100:4-100:18 markdown 8e6072be2336815a
+100:9 100:4-100:18 markdown 8e6072be2336815a
+101:4 101:4-101:49 markdown 7a344a8a8e460881
+101:15 101:4-101:49 markdown 7a344a8a8e460881
+102:4 102:4-102:20 markdown 06d3875bec6ca1a4
+102:15 102:4-102:20 markdown 06d3875bec6ca1a4
+105:2 105:2-105:11 marked b5f04f0b8b8e8d46
+105:11 105:2-105:11 marked b5f04f0b8b8e8d46
+106:4 106:4-106:23 markdown a01e9ee13082d9b0
+106:14 106:4-106:23 markdown a01e9ee13082d9b0
+107:4 107:4-107:22 markdown f5d87eb78f886392
+107:13 107:4-107:22 markdown f5d87eb78f886392
+108:4 108:4-108:18 markdown 8e6072be2336815a
+108:9 108:4-108:18 markdown 8e6072be2336815a
+109:4 109:4-109:32 markdown 11ff9b2a2d5e623e
+109:13 109:4-109:32 markdown 11ff9b2a2d5e623e
+112:2 112:2-112:19 marked 6e00b4bad1bb023f
+112:11 112:2-112:19 marked 6e00b4bad1bb023f
+112:19 112:2-112:19 marked 6e00b4bad1bb023f
+113:4 113:4-113:18 markdown 8e6072be2336815a
+113:9 113:4-113:18 markdown 8e6072be2336815a
+114:4 114:4-114:20 markdown 84ea4dcc11995a85
+114:15 114:4-114:20 markdown 84ea4dcc11995a85
+115:4 115:4-115:49 markdown 7a344a8a8e460881
+115:15 115:4-115:49 markdown 7a344a8a8e460881
+118:2 118:2-118:8 marked c585036d09005f44
+118:8 118:2-118:8 marked c585036d09005f44
+119:4 119:4-119:16 markdown 17e4e10758d72b88
+119:9 119:4-119:16 markdown 17e4e10758d72b88
+120:4 120:4-120:38 markdown 9658abd1483a3653
+120:14 120:4-120:38 markdown 9658abd1483a3653
+121:4 121:4-121:46 markdown 18d3f67b069201b0
+121:10 121:4-121:46 markdown 18d3f67b069201b0
+122:4 122:4-122:22 markdown 7ce2b98c1401a900
+122:17 122:4-122:22 markdown 7ce2b98c1401a900
+123:4 123:4-123:27 markdown c5cde87b0f1ea3bd
+123:11 123:4-123:27 markdown c5cde87b0f1ea3bd
+124:4 124:4-124:18 markdown 8e6072be2336815a
+124:9 124:4-124:18 markdown 8e6072be2336815a
+125:4 125:4-125:63 markdown 7c07cbf22aac3117
+125:15 125:4-125:63 markdown 7c07cbf22aac3117
+128:2 128:2-128:14 marked 7fd532e4ff508ebc
+128:14 128:2-128:14 marked 7fd532e4ff508ebc
+129:4 129:4-129:22 markdown f5d87eb78f886392
+129:13 129:4-129:22 markdown f5d87eb78f886392
+130:4 130:4-130:26 markdown b8a696511dba3e3a
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Frame.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	hover.txt
+
+=== 411 apps/docs/src/examples/rapier/rigid-body/App.svelte	hover.txt
+39:2 39:2-39:5 marked 71a44b0552fa651c
+39:5 39:2-39:5 marked 71a44b0552fa651c
+40:4 40:4-40:16 markdown 3afd81d167474656
+40:10 40:4-40:16 markdown 3afd81d167474656
+42:2 42:2-42:3 marked e4176e62aa86f829
+42:3 42:2-42:3 marked e4176e62aa86f829
+43:4 43:4-43:22 markdown f5d87eb78f886392
+43:13 43:4-43:22 markdown f5d87eb78f886392
+44:4 44:4-44:21 markdown 06d3875bec6ca1a4
+44:15 44:4-44:21 markdown 06d3875bec6ca1a4
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	hover.txt
+
+=== 751 apps/docs/src/examples/rapier/rocketry/App.svelte	hover.txt
+21:2 21:2-21:15 marked df05b1e1374b868f
+21:15 21:2-21:15 marked df05b1e1374b868f
+22:4 22:4-22:13 markdown 32217843fc8d8176
+22:10 22:4-22:13 markdown 32217843fc8d8176
+23:4 23:4-23:14 markdown c5cde87b0f1ea3bd
+23:11 23:4-23:14 markdown c5cde87b0f1ea3bd
+26:2 26:2-26:6 marked 5666fcb334a72a58
+26:6 26:2-26:6 marked 5666fcb334a72a58
+27:4 27:4-27:22 markdown 087030378d355ce5
+27:12 27:4-27:22 markdown 087030378d355ce5
+28:4 28:4-28:10 markdown 4887be07b242adaa
+28:7 28:4-28:10 markdown 4887be07b242adaa
+29:4 29:4-29:11 markdown c2f1e7ef90f7b85d
+29:8 29:4-29:11 markdown c2f1e7ef90f7b85d
+30:4 30:4-30:15 markdown 17e4e10758d72b88
+30:9 30:4-30:15 markdown 17e4e10758d72b88
+31:4 31:4-31:16 markdown 3afd81d167474656
+31:10 31:4-31:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Goal.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Level.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Player.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Start.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	hover.txt
+
+=== 625 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	hover.txt
+21:2 21:2-21:10 marked 945109ddce3582fa
+21:5 21:2-21:10 marked 945109ddce3582fa
+21:10 21:2-21:10 marked 945109ddce3582fa
+22:4 22:4-22:16 markdown 3afd81d167474656
+22:10 22:4-22:16 markdown 3afd81d167474656
+24:2 24:2-24:22 marked e0272cad236b62b8
+24:22 24:2-24:22 marked e0272cad236b62b8
+25:4 25:4-25:11 markdown c2f1e7ef90f7b85d
+25:8 25:4-25:11 markdown c2f1e7ef90f7b85d
+26:4 26:4-26:24 markdown a00d980e7b8c34ac
+26:18 26:4-26:24 markdown a00d980e7b8c34ac
+27:4 27:4-27:22 markdown 087030378d355ce5
+27:12 27:4-27:22 markdown 087030378d355ce5
+28:4 28:4-28:10 markdown 4887be07b242adaa
+28:7 28:4-28:10 markdown 4887be07b242adaa
+
+=== 503 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	hover.txt
+16:2 16:2-16:8 marked 0e6fca4d2b5c7919
+16:8 16:2-16:8 marked 0e6fca4d2b5c7919
+17:4 17:4-17:24 markdown d29c9ffd973369cc
+17:15 17:4-17:24 markdown d29c9ffd973369cc
+18:4 18:4-18:26 markdown 7ce2b98c1401a900
+18:17 18:4-18:26 markdown 7ce2b98c1401a900
+19:4 19:4-19:27 markdown c5cde87b0f1ea3bd
+19:11 19:4-19:27 markdown c5cde87b0f1ea3bd
+20:4 20:4-20:24 markdown a00d980e7b8c34ac
+20:18 20:4-20:24 markdown a00d980e7b8c34ac
+22:4 22:4-22:63 markdown 7a07a087b31675fa
+22:20 22:4-22:63 markdown 7a07a087b31675fa
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/renderers/WebGPU/App.svelte	hover.txt
+23:2 23:2-23:5 marked 71a44b0552fa651c
+23:5 23:2-23:5 marked 71a44b0552fa651c
+24:4 24:4-24:16 markdown 3afd81d167474656
+24:10 24:4-24:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	hover.txt
+
+=== 750 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	hover.txt
+24:2 24:2-24:13 marked 90e710113134b96f
+24:5 24:2-24:13 marked 90e710113134b96f
+24:13 24:2-24:13 marked 90e710113134b96f
+25:4 25:4-25:16 markdown 3afd81d167474656
+25:10 25:4-25:16 markdown 3afd81d167474656
+28:2 28:2-28:17 marked b4aaa4ac14408e39
+28:5 28:2-28:17 marked b4aaa4ac14408e39
+28:17 28:2-28:17 marked b4aaa4ac14408e39
+29:4 29:4-29:22 markdown 087030378d355ce5
+29:12 29:4-29:22 markdown 087030378d355ce5
+30:4 30:4-30:16 markdown 2430b544c97c32b7
+30:10 30:4-30:16 markdown 2430b544c97c32b7
+31:4 31:4-31:14 markdown c2f1e7ef90f7b85d
+31:8 31:4-31:14 markdown c2f1e7ef90f7b85d
+32:4 32:4-32:15 markdown 59cc5244bbbbd2dd
+32:11 32:4-32:15 markdown 59cc5244bbbbd2dd
+33:4 33:4-33:18 markdown 8e6072be2336815a
+33:9 33:4-33:18 markdown 8e6072be2336815a
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/shaders/interactiveShader/App.svelte	hover.txt
+13:2 13:2-13:5 marked 71a44b0552fa651c
+13:5 13:2-13:5 marked 71a44b0552fa651c
+14:4 14:4-14:16 markdown 3afd81d167474656
+14:10 14:4-14:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	hover.txt
+
+=== 494 apps/docs/src/examples/shaders/useFboScope/App.svelte	hover.txt
+16:2 16:2-16:4 marked fe617a7081c87e0d
+16:4 16:2-16:4 marked fe617a7081c87e0d
+17:4 17:4-17:22 markdown 087030378d355ce5
+17:12 17:4-17:22 markdown 087030378d355ce5
+18:4 18:4-18:13 markdown 4887be07b242adaa
+18:7 18:4-18:13 markdown 4887be07b242adaa
+19:4 19:4-19:14 markdown c2f1e7ef90f7b85d
+19:8 19:4-19:14 markdown c2f1e7ef90f7b85d
+21:2 21:2-21:5 marked 71a44b0552fa651c
+21:5 21:2-21:5 marked 71a44b0552fa651c
+22:4 22:4-22:16 markdown 3afd81d167474656
+22:10 22:4-22:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	hover.txt
+
+=== 413 apps/docs/src/examples/studio/getting-started/App.svelte	hover.txt
+19:2 19:2-19:15 marked df05b1e1374b868f
+19:15 19:2-19:15 marked df05b1e1374b868f
+20:4 20:4-20:13 markdown 32217843fc8d8176
+20:10 20:4-20:13 markdown 32217843fc8d8176
+23:2 23:2-23:5 marked 71a44b0552fa651c
+23:5 23:2-23:5 marked 71a44b0552fa651c
+24:4 24:4-24:15 markdown 17e4e10758d72b88
+24:9 24:4-24:15 markdown 17e4e10758d72b88
+25:4 25:4-25:16 markdown 3afd81d167474656
+25:10 25:4-25:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/studio/getting-started/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	hover.txt
+
+=== 413 apps/docs/src/examples/studio/static-state-gap/App.svelte	hover.txt
+16:2 16:2-16:15 marked df05b1e1374b868f
+16:15 16:2-16:15 marked df05b1e1374b868f
+17:4 17:4-17:13 markdown 32217843fc8d8176
+17:10 17:4-17:13 markdown 32217843fc8d8176
+20:2 20:2-20:5 marked 71a44b0552fa651c
+20:5 20:2-20:5 marked 71a44b0552fa651c
+21:4 21:4-21:15 markdown 17e4e10758d72b88
+21:9 21:4-21:15 markdown 17e4e10758d72b88
+22:4 22:4-22:16 markdown 3afd81d167474656
+22:10 22:4-22:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Box.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Box.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Sphere.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/template/App.svelte	hover.txt
+24:2 24:2-24:5 marked 71a44b0552fa651c
+24:5 24:2-24:5 marked 71a44b0552fa651c
+25:4 25:4-25:16 markdown 3afd81d167474656
+25:10 25:4-25:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/template/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	hover.txt
+
+=== 836 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	hover.txt
+28:2 28:2-28:5 marked 71a44b0552fa651c
+28:5 28:2-28:5 marked 71a44b0552fa651c
+29:4 29:4-29:16 markdown 3afd81d167474656
+29:10 29:4-29:16 markdown 3afd81d167474656
+30:4 30:4-30:17 markdown 9c48a48d1ce19a1f
+30:11 30:4-30:17 markdown 9c48a48d1ce19a1f
+31:4 31:4-31:23 markdown 43872864845168a9
+31:15 31:4-31:23 markdown 43872864845168a9
+32:4 32:4-32:27 markdown 5d9092f96c57ea16
+32:19 32:4-32:27 markdown 5d9092f96c57ea16
+35:2 35:2-35:8 marked 0e6fca4d2b5c7919
+35:8 35:2-35:8 marked 0e6fca4d2b5c7919
+36:4 36:4-36:27 markdown 4ce119a38252a035
+36:20 36:4-36:27 markdown 4ce119a38252a035
+37:4 37:4-37:19 markdown c5cde87b0f1ea3bd
+37:11 37:4-37:19 markdown c5cde87b0f1ea3bd
+38:4 38:4-38:25 markdown 7ce2b98c1401a900
+38:17 38:4-38:25 markdown 7ce2b98c1401a900
+39:4 39:4-39:23 markdown 3afd81d167474656
+39:10 39:4-39:23 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/theatre/sequence/App.svelte	hover.txt
+45:2 45:2-45:5 marked 71a44b0552fa651c
+45:5 45:2-45:5 marked 71a44b0552fa651c
+46:4 46:4-46:16 markdown 3afd81d167474656
+46:10 46:4-46:16 markdown 3afd81d167474656
+
+=== 1794 apps/docs/src/examples/theatre/sequence/Controller.svelte	hover.txt
+50:2 50:2-50:6 marked 8d520ecc40a4af48
+50:6 50:2-50:6 marked 8d520ecc40a4af48
+51:4 51:4-51:22 markdown 087030378d355ce5
+51:12 51:4-51:22 markdown 087030378d355ce5
+52:4 52:4-52:10 markdown 4887be07b242adaa
+52:7 52:4-52:10 markdown 4887be07b242adaa
+53:4 53:4-53:15 markdown 17e4e10758d72b88
+53:9 53:4-53:15 markdown 17e4e10758d72b88
+54:4 54:4-54:17 markdown 9c48a48d1ce19a1f
+54:11 54:4-54:17 markdown 9c48a48d1ce19a1f
+55:4 55:4-55:18 markdown 14da156d361993c2
+55:13 55:4-55:18 markdown 14da156d361993c2
+56:4 56:4-56:23 markdown 22bd5b873879e966
+56:15 56:4-56:23 markdown 22bd5b873879e966
+57:4 57:4-57:13 markdown 8f5b6e8f47444608
+57:7 57:4-57:13 markdown 8f5b6e8f47444608
+58:4 58:4-58:17 markdown c5cde87b0f1ea3bd
+58:11 58:4-58:17 markdown c5cde87b0f1ea3bd
+59:4 59:4-59:16 markdown 8e6072be2336815a
+59:9 59:4-59:16 markdown 8e6072be2336815a
+60:4 60:4-60:21 markdown 84ea4dcc11995a85
+60:15 60:4-60:21 markdown 84ea4dcc11995a85
+63:2 63:2-63:19 marked 5b96b5f669bf0c9f
+63:7 63:2-63:19 marked 5b96b5f669bf0c9f
+63:19 63:2-63:19 marked 5b96b5f669bf0c9f
+64:4 64:4-64:15 markdown b4dc126f2f707202
+64:8 64:4-64:15 markdown b4dc126f2f707202
+65:4 65:4-65:15 markdown 17e4e10758d72b88
+65:9 65:4-65:15 markdown 17e4e10758d72b88
+66:4 66:4-66:16 markdown 3afd81d167474656
+66:10 66:4-66:16 markdown 3afd81d167474656
+69:2 69:2-69:10 marked 2032a3eefc1e0826
+69:7 69:2-69:10 marked 2032a3eefc1e0826
+69:10 69:2-69:10 marked 2032a3eefc1e0826
+70:4 70:4-70:15 markdown 17e4e10758d72b88
+70:9 70:4-70:15 markdown 17e4e10758d72b88
+71:4 71:4-71:19 markdown ea95b4dbeb6b1ad6
+71:13 71:4-71:19 markdown ea95b4dbeb6b1ad6
+74:2 74:2-74:12 marked 40bb287063d20e9d
+74:7 74:2-74:12 marked 40bb287063d20e9d
+74:12 74:2-74:12 marked 40bb287063d20e9d
+75:4 75:4-75:16 markdown 85274a56b4e7929d
+75:13 75:4-75:16 markdown 85274a56b4e7929d
+
+=== 0 apps/docs/src/examples/theatre/sequence/Scene.svelte	hover.txt
+
+=== 247 apps/docs/src/examples/theatre/sheet-object/App.svelte	hover.txt
+25:2 25:2-25:5 marked 71a44b0552fa651c
+25:5 25:2-25:5 marked 71a44b0552fa651c
+26:4 26:4-26:15 markdown 17e4e10758d72b88
+26:9 26:4-26:15 markdown 17e4e10758d72b88
+27:4 27:4-27:16 markdown 3afd81d167474656
+27:10 27:4-27:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/theatre/use-sequence/App.svelte	hover.txt
+19:2 19:2-19:5 marked 71a44b0552fa651c
+19:5 19:2-19:5 marked 71a44b0552fa651c
+20:4 20:4-20:16 markdown 3afd81d167474656
+20:10 20:4-20:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	hover.txt
+
+=== 247 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	hover.txt
+12:2 12:2-12:5 marked 71a44b0552fa651c
+12:5 12:2-12:5 marked 71a44b0552fa651c
+13:4 13:4-13:15 markdown 17e4e10758d72b88
+13:9 13:4-13:15 markdown 17e4e10758d72b88
+14:4 14:4-14:16 markdown 3afd81d167474656
+14:10 14:4-14:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/xr/ar-button/App.svelte	hover.txt
+14:2 14:2-14:5 marked 71a44b0552fa651c
+14:5 14:2-14:5 marked 71a44b0552fa651c
+15:4 15:4-15:16 markdown 3afd81d167474656
+15:10 15:4-15:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/xr/ar-button/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/ar-button/Stars.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/xr/bonksaber/App.svelte	hover.txt
+17:2 17:2-17:5 marked 71a44b0552fa651c
+17:5 17:2-17:5 marked 71a44b0552fa651c
+18:4 18:4-18:16 markdown 3afd81d167474656
+18:10 18:4-18:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Menu.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/xr/controller/App.svelte	hover.txt
+14:2 14:2-14:5 marked 71a44b0552fa651c
+14:5 14:2-14:5 marked 71a44b0552fa651c
+15:4 15:4-15:16 markdown 3afd81d167474656
+15:10 15:4-15:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/xr/controller/Controller.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/controller/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/hands/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Microphone.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/xr/pointer-controls/App.svelte	hover.txt
+32:2 32:2-32:5 marked 71a44b0552fa651c
+32:5 32:2-32:5 marked 71a44b0552fa651c
+33:4 33:4-33:16 markdown 3afd81d167474656
+33:10 33:4-33:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/xr/teleport-controls/App.svelte	hover.txt
+35:2 35:2-35:5 marked 71a44b0552fa651c
+35:5 35:2-35:5 marked 71a44b0552fa651c
+36:4 36:4-36:16 markdown 3afd81d167474656
+36:10 36:4-36:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	hover.txt
+
+=== 163 apps/docs/src/examples/xr/touch-controls/App.svelte	hover.txt
+32:2 32:2-32:5 marked 71a44b0552fa651c
+32:5 32:2-32:5 marked 71a44b0552fa651c
+33:4 33:4-33:16 markdown 3afd81d167474656
+33:10 33:4-33:16 markdown 3afd81d167474656
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Button.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Random.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/xr-factory/Scene.svelte	hover.txt
+
+=== 1431 apps/docs/src/examples/xr/xr-origin/App.svelte	hover.txt
+20:2 20:2-20:10 marked a52aec31d644dc00
+20:10 20:2-20:10 marked a52aec31d644dc00
+21:4 21:4-21:22 markdown 087030378d355ce5
+21:12 21:4-21:22 markdown 087030378d355ce5
+22:4 22:4-22:16 markdown 3afd81d167474656
+22:10 22:4-22:16 markdown 3afd81d167474656
+25:2 25:2-25:6 marked ccf6a8d54fbbeaff
+25:6 25:2-25:6 marked ccf6a8d54fbbeaff
+26:4 26:4-26:22 markdown 087030378d355ce5
+26:12 26:4-26:22 markdown 087030378d355ce5
+27:4 27:4-27:16 markdown 4887be07b242adaa
+27:7 27:4-27:16 markdown 4887be07b242adaa
+28:4 28:4-28:17 markdown c2f1e7ef90f7b85d
+28:8 28:4-28:17 markdown c2f1e7ef90f7b85d
+29:4 29:4-29:14 markdown 59cc5244bbbbd2dd
+29:11 29:4-29:14 markdown 59cc5244bbbbd2dd
+30:4 30:4-30:20 markdown 9b5b93cc6befd3e1
+30:13 30:4-30:20 markdown 9b5b93cc6befd3e1
+31:4 31:4-31:29 markdown c5cde87b0f1ea3bd
+31:11 31:4-31:29 markdown c5cde87b0f1ea3bd
+32:4 32:4-32:45 markdown 18d3f67b069201b0
+32:10 32:4-32:45 markdown 18d3f67b069201b0
+33:4 33:4-33:26 markdown 7ce2b98c1401a900
+33:17 33:4-33:26 markdown 7ce2b98c1401a900
+34:4 34:4-34:36 markdown 9658abd1483a3653
+34:14 34:4-34:36 markdown 9658abd1483a3653
+35:4 35:4-35:27 markdown 8e6072be2336815a
+35:9 35:4-35:27 markdown 8e6072be2336815a
+36:4 36:4-36:23 markdown f5d87eb78f886392
+36:13 36:4-36:23 markdown f5d87eb78f886392
+37:4 37:4-37:20 markdown 06d3875bec6ca1a4
+37:15 37:4-37:20 markdown 06d3875bec6ca1a4
+38:4 38:4-38:31 markdown 733b90eada2e757e
+38:19 38:4-38:31 markdown 733b90eada2e757e
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Pad.svelte	hover.txt
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Scene.svelte	hover.txt
+
+=== 0 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	hover.txt
+
+=== 834 packages/core/src/lib/Canvas.svelte	hover.txt
+31:2 31:2-31:5 marked 71a44b0552fa651c
+31:5 31:2-31:5 marked 71a44b0552fa651c
+32:4 32:4-32:22 markdown 087030378d355ce5
+32:12 32:4-32:22 markdown 087030378d355ce5
+33:4 33:4-33:15 markdown 17e4e10758d72b88
+33:9 33:4-33:15 markdown 17e4e10758d72b88
+34:4 34:4-34:16 markdown 3afd81d167474656
+34:10 34:4-34:16 markdown 3afd81d167474656
+35:4 35:4-35:20 markdown 5bc9581680e880f3
+35:12 35:4-35:20 markdown 5bc9581680e880f3
+38:2 38:2-38:8 marked 19796ad807a01393
+38:8 38:2-38:8 marked 19796ad807a01393
+39:4 39:4-39:18 markdown 9c48a48d1ce19a1f
+39:11 39:4-39:18 markdown 9c48a48d1ce19a1f
+40:4 40:4-40:22 markdown 087030378d355ce5
+40:12 40:4-40:22 markdown 087030378d355ce5
+41:4 41:4-41:15 markdown 17e4e10758d72b88
+41:9 41:4-41:15 markdown 17e4e10758d72b88
+42:4 42:4-42:16 markdown 3afd81d167474656
+42:10 42:4-42:16 markdown 3afd81d167474656
+
+=== 0 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/Context/Context.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/Camera.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/T.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	hover.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	hover.txt
+
+=== 413 packages/core/src/routes/+page.svelte	hover.txt
+12:2 12:2-12:15 marked df05b1e1374b868f
+12:15 12:2-12:15 marked df05b1e1374b868f
+13:4 13:4-13:13 markdown 32217843fc8d8176
+13:10 13:4-13:13 markdown 32217843fc8d8176
+16:2 16:2-16:6 marked 5666fcb334a72a58
+16:6 16:2-16:6 marked 5666fcb334a72a58
+17:4 17:4-17:18 markdown 3afd81d167474656
+17:10 17:4-17:18 markdown 3afd81d167474656
+18:4 18:4-18:17 markdown 17e4e10758d72b88
+18:9 18:4-18:17 markdown 17e4e10758d72b88
+
+=== 0 packages/core/src/routes/scene.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/audio/Audio/Audio.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Align/Align.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Billboard/Billboard.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Bounds/Bounds.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/CSM/CSM.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Decal/Decal.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Detailed/Detailed.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Edges/Edges.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Float/Float.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/GLTF/GLTF.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Grid/Grid.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/HTML/HTML.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/HUD/HUD.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Api.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Instance.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Mask/Mask.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Outlines/Outlines.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Resize/Resize.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Sky/Sky.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Stars/Stars.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Svg/Svg.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Text/Text.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/View/InnerView.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/View/View.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/Wobble/Wobble.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/environment/Environment/Environment.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/portals/Portal.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/components/portals/PortalTarget.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	hover.txt
+
+=== 0 packages/extras/src/lib/suspense/Suspense.svelte	hover.txt
+
+=== 414 packages/extras/src/routes/+page.svelte	hover.txt
+12:2 12:2-12:6 marked 5666fcb334a72a58
+12:6 12:2-12:6 marked 5666fcb334a72a58
+13:4 13:4-13:17 markdown 3afd81d167474656
+13:10 13:4-13:17 markdown 3afd81d167474656
+16:2 16:2-16:15 marked df05b1e1374b868f
+16:15 16:2-16:15 marked df05b1e1374b868f
+17:4 17:4-17:13 markdown 32217843fc8d8176
+17:10 17:4-17:13 markdown 32217843fc8d8176
+18:4 18:4-18:20 markdown 5bc9581680e880f3
+18:12 18:4-18:20 markdown 5bc9581680e880f3
+
+=== 0 packages/extras/src/routes/Gamepad.svelte	hover.txt
+
+=== 0 packages/extras/src/routes/MountedGamepad.svelte	hover.txt
+
+=== 0 packages/extras/src/routes/Scene.svelte	hover.txt
+
+=== 0 packages/flex/src/lib/Box/Box.svelte	hover.txt
+
+=== 0 packages/flex/src/lib/Flex/Flex.svelte	hover.txt
+
+=== 0 packages/flex/src/lib/Flex/InnerFlex.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/Gizmo.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/01 - basic/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/02 - flex/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/05 - gap/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/07 - auto/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/09 - nested/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	hover.txt
+
+=== 0 packages/flex/src/routes/examples/Common.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/Attractor/Attractor.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/Debug/Debug.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/World/InnerWorld.svelte	hover.txt
+
+=== 0 packages/rapier/src/lib/components/World/World.svelte	hover.txt
+
+=== 1875 packages/rapier/src/routes/+page.svelte	hover.txt
+80:2 80:2-80:15 marked df05b1e1374b868f
+80:15 80:2-80:15 marked df05b1e1374b868f
+81:4 81:4-81:13 markdown 32217843fc8d8176
+81:10 81:4-81:13 markdown 32217843fc8d8176
+82:4 82:4-82:14 markdown c5cde87b0f1ea3bd
+82:11 82:4-82:14 markdown c5cde87b0f1ea3bd
+85:2 85:2-85:6 marked 5666fcb334a72a58
+85:6 85:2-85:6 marked 5666fcb334a72a58
+86:4 86:4-86:18 markdown 3afd81d167474656
+86:10 86:4-86:18 markdown 3afd81d167474656
+87:4 87:4-87:22 markdown 087030378d355ce5
+87:12 87:4-87:22 markdown 087030378d355ce5
+90:2 90:2-90:10 marked 04ca875fb6a1fa42
+90:5 90:2-90:10 marked 04ca875fb6a1fa42
+90:10 90:2-90:10 marked 04ca875fb6a1fa42
+91:4 91:4-91:22 markdown 087030378d355ce5
+91:12 91:4-91:22 markdown 087030378d355ce5
+92:4 92:4-92:13 markdown 4887be07b242adaa
+92:7 92:4-92:13 markdown 4887be07b242adaa
+93:4 93:4-93:14 markdown c2f1e7ef90f7b85d
+93:8 93:4-93:14 markdown c2f1e7ef90f7b85d
+94:4 94:4-94:17 markdown 9c48a48d1ce19a1f
+94:11 94:4-94:17 markdown 9c48a48d1ce19a1f
+95:4 95:4-95:26 markdown acf020595c8fad10
+95:18 95:4-95:26 markdown acf020595c8fad10
+96:4 96:4-96:13 markdown 8f5b6e8f47444608
+96:7 96:4-96:13 markdown 8f5b6e8f47444608
+99:2 99:2-99:13 marked e164795d4020cfda
+99:5 99:2-99:13 marked e164795d4020cfda
+99:13 99:2-99:13 marked e164795d4020cfda
+100:2 100:2-100:8 marked 19796ad807a01393
+100:8 100:2-100:8 marked 19796ad807a01393
+101:4 101:4-101:22 markdown 087030378d355ce5
+101:12 101:4-101:22 markdown 087030378d355ce5
+102:4 102:4-102:10 markdown 4887be07b242adaa
+102:7 102:4-102:10 markdown 4887be07b242adaa
+103:4 103:4-103:11 markdown c2f1e7ef90f7b85d
+103:8 103:4-103:11 markdown c2f1e7ef90f7b85d
+104:4 104:4-104:15 markdown 17e4e10758d72b88
+104:9 104:4-104:15 markdown 17e4e10758d72b88
+105:4 105:4-105:16 markdown 3afd81d167474656
+105:10 105:4-105:16 markdown 3afd81d167474656
+106:4 106:4-106:24 markdown a00d980e7b8c34ac
+106:18 106:4-106:24 markdown a00d980e7b8c34ac
+
+=== 0 packages/rapier/src/routes/ReqAnim.svelte	hover.txt
+
+=== 0 packages/rapier/src/routes/Scene.svelte	hover.txt
+
+=== 1804 packages/studio/src/lib/components/DropDownPane.svelte	hover.txt
+139:2 139:2-139:10 marked c3f965649bf96d06
+139:10 139:2-139:10 marked c3f965649bf96d06
+140:4 140:4-140:17 markdown 9c48a48d1ce19a1f
+140:11 140:4-140:17 markdown 9c48a48d1ce19a1f
+141:4 141:4-141:22 markdown 17e4e10758d72b88
+141:9 141:4-141:22 markdown 17e4e10758d72b88
+142:4 142:4-142:19 markdown 087030378d355ce5
+142:12 142:4-142:19 markdown 087030378d355ce5
+143:4 143:4-143:10 markdown 4887be07b242adaa
+143:7 143:4-143:10 markdown 4887be07b242adaa
+144:4 144:4-144:11 markdown c2f1e7ef90f7b85d
+144:8 144:4-144:11 markdown c2f1e7ef90f7b85d
+145:4 145:4-145:20 markdown 9658abd1483a3653
+145:14 145:4-145:20 markdown 9658abd1483a3653
+146:4 146:4-146:16 markdown 8e6072be2336815a
+146:9 146:4-146:16 markdown 8e6072be2336815a
+147:4 147:4-147:16 markdown c5cde87b0f1ea3bd
+147:11 147:4-147:16 markdown c5cde87b0f1ea3bd
+148:4 148:4-148:22 markdown 7ce2b98c1401a900
+148:17 148:4-148:22 markdown 7ce2b98c1401a900
+149:4 149:4-149:19 markdown f5d87eb78f886392
+149:13 149:4-149:19 markdown f5d87eb78f886392
+150:4 150:4-150:26 markdown 7c07cbf22aac3117
+150:15 150:4-150:26 markdown 7c07cbf22aac3117
+151:4 151:4-151:17 markdown 59cc5244bbbbd2dd
+151:11 151:4-151:17 markdown 59cc5244bbbbd2dd
+153:2 153:2-153:8 marked b8381109935d9ea0
+153:8 153:2-153:8 marked b8381109935d9ea0
+154:4 154:4-154:22 markdown 087030378d355ce5
+154:12 154:4-154:22 markdown 087030378d355ce5
+155:4 155:4-155:20 markdown 9658abd1483a3653
+155:14 155:4-155:20 markdown 9658abd1483a3653
+156:4 156:4-156:14 markdown 17e4e10758d72b88
+156:9 156:4-156:14 markdown 17e4e10758d72b88
+157:4 157:4-157:15 markdown 3afd81d167474656
+157:10 157:4-157:15 markdown 3afd81d167474656
+158:4 158:4-158:28 markdown 44cd664ae6669b6b
+158:13 158:4-158:28 markdown 44cd664ae6669b6b
+159:4 159:4-159:37 markdown 43943c89b115e13f
+159:30 159:4-159:37 markdown 43943c89b115e13f
+
+=== 1120 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	hover.txt
+11:2 11:2-11:5 marked 71a44b0552fa651c
+11:5 11:2-11:5 marked 71a44b0552fa651c
+12:4 12:4-12:17 markdown 9c48a48d1ce19a1f
+12:11 12:4-12:17 markdown 9c48a48d1ce19a1f
+13:4 13:4-13:23 markdown acf020595c8fad10
+13:18 13:4-13:23 markdown acf020595c8fad10
+14:4 14:4-14:12 markdown 8f5b6e8f47444608
+14:7 14:4-14:12 markdown 8f5b6e8f47444608
+17:2 17:2-17:21 marked 1abd069741fea01c
+17:6 17:2-17:21 marked 1abd069741fea01c
+17:21 17:2-17:21 marked 1abd069741fea01c
+18:4 18:4-18:31 markdown 7ce2b98c1401a900
+18:17 18:4-18:31 markdown 7ce2b98c1401a900
+21:2 21:2-21:37 marked 1abd069741fea01c
+21:6 21:2-21:37 marked 1abd069741fea01c
+21:37 21:2-21:37 marked 1abd069741fea01c
+22:4 22:4-22:51 markdown c884f25bf9a14d31
+22:26 22:4-22:51 markdown c884f25bf9a14d31
+23:4 23:4-23:54 markdown 737147c9551083d8
+23:29 23:4-23:54 markdown 737147c9551083d8
+26:2 26:2-26:36 marked 1abd069741fea01c
+26:6 26:2-26:36 marked 1abd069741fea01c
+26:36 26:2-26:36 marked 1abd069741fea01c
+27:4 27:4-27:52 markdown de3bbb8cdceb8771
+27:27 27:4-27:52 markdown de3bbb8cdceb8771
+28:4 28:4-28:55 markdown 43943c89b115e13f
+28:30 28:4-28:55 markdown 43943c89b115e13f
+
+=== 658 packages/studio/src/lib/components/Icon.svelte	hover.txt
+46:2 46:2-46:5 marked 42cf377e8a32f9ba
+46:5 46:2-46:5 marked 42cf377e8a32f9ba
+47:4 47:4-47:71 markdown 44cd664ae6669b6b
+47:13 47:4-47:71 markdown 44cd664ae6669b6b
+50:2 50:2-50:6 marked 7b481eced46d92c9
+50:6 50:2-50:6 marked 7b481eced46d92c9
+51:4 51:4-51:22 markdown b4dc126f2f707202
+51:8 51:4-51:22 markdown b4dc126f2f707202
+56:6 56:6-56:29 markdown 44cd664ae6669b6b
+56:15 56:6-56:29 markdown 44cd664ae6669b6b
+59:6 59:6-59:31 markdown 44cd664ae6669b6b
+59:15 59:6-59:31 markdown 44cd664ae6669b6b
+63:2 63:2-63:7 marked c3f1557cd594fabe
+63:7 63:2-63:7 marked c3f1557cd594fabe
+64:4 64:4-64:38 markdown 11ff9b2a2d5e623e
+64:13 64:4-64:38 markdown 11ff9b2a2d5e623e
+
+=== 3227 packages/studio/src/lib/components/IconButton.svelte	hover.txt
+116:2 116:2-116:8 marked 0e6fca4d2b5c7919
+116:8 116:2-116:8 marked 0e6fca4d2b5c7919
+117:4 117:4-117:17 markdown 9c48a48d1ce19a1f
+117:11 117:4-117:17 markdown 9c48a48d1ce19a1f
+118:4 118:4-118:25 markdown c92b351fbf2e25b6
+118:17 118:4-118:25 markdown c92b351fbf2e25b6
+119:4 119:4-119:17 markdown 17e4e10758d72b88
+119:9 119:4-119:17 markdown 17e4e10758d72b88
+120:4 120:4-120:18 markdown 3afd81d167474656
+120:10 120:4-120:18 markdown 3afd81d167474656
+121:4 121:4-121:13 markdown 18d3f67b069201b0
+121:10 121:4-121:13 markdown 18d3f67b069201b0
+122:4 122:4-122:14 markdown c5cde87b0f1ea3bd
+122:11 122:4-122:14 markdown c5cde87b0f1ea3bd
+123:4 123:4-123:13 markdown 32217843fc8d8176
+123:10 123:4-123:13 markdown 32217843fc8d8176
+124:4 124:4-124:45 markdown 4ce119a38252a035
+124:20 124:4-124:45 markdown 4ce119a38252a035
+125:4 125:4-125:28 markdown 8e6072be2336815a
+125:9 125:4-125:28 markdown 8e6072be2336815a
+126:4 126:4-126:31 markdown 7ce2b98c1401a900
+126:17 126:4-126:31 markdown 7ce2b98c1401a900
+127:4 127:4-127:22 markdown 087030378d355ce5
+127:12 127:4-127:22 markdown 087030378d355ce5
+128:4 128:4-128:19 markdown 731e040c59d9c4eb
+128:10 128:4-128:19 markdown 731e040c59d9c4eb
+131:2 131:2-131:17 marked cbd09c6b7e63119a
+131:8 131:2-131:17 marked cbd09c6b7e63119a
+131:17 131:2-131:17 marked cbd09c6b7e63119a
+132:4 132:4-132:23 markdown 731e040c59d9c4eb
+132:10 132:4-132:23 markdown 731e040c59d9c4eb
+133:4 133:4-133:16 markdown 6061fd0400350d9e
+133:11 133:4-133:16 markdown 6061fd0400350d9e
+136:2 136:2-136:15 marked ee85f8b30fb0df2c
+136:8 136:2-136:15 marked ee85f8b30fb0df2c
+136:15 136:2-136:15 marked ee85f8b30fb0df2c
+137:4 137:4-137:15 markdown 5bfde335f709dfb9
+137:11 137:4-137:15 markdown 5bfde335f709dfb9
+138:4 138:4-138:22 markdown 087030378d355ce5
+138:12 138:4-138:22 markdown 087030378d355ce5
+139:4 139:4-139:13 markdown 4887be07b242adaa
+139:7 139:4-139:13 markdown 4887be07b242adaa
+140:4 140:4-140:15 markdown 54d427c4395bf48b
+140:9 140:4-140:15 markdown 54d427c4395bf48b
+141:4 141:4-141:14 markdown 17e4e10758d72b88
+141:9 141:4-141:14 markdown 17e4e10758d72b88
+142:4 142:4-142:15 markdown 3afd81d167474656
+142:10 142:4-142:15 markdown 3afd81d167474656
+143:4 143:4-143:42 markdown 4ce119a38252a035
+143:20 143:4-143:42 markdown 4ce119a38252a035
+144:4 144:4-144:25 markdown 7ce2b98c1401a900
+144:17 144:4-144:25 markdown 7ce2b98c1401a900
+145:4 145:4-145:14 markdown 59cc5244bbbbd2dd
+145:11 145:4-145:14 markdown 59cc5244bbbbd2dd
+148:2 148:2-148:29 marked 3c849381c9b83a81
+148:8 148:2-148:29 marked 3c849381c9b83a81
+148:23 148:2-148:29 marked 3c849381c9b83a81
+148:29 148:2-148:29 marked 3c849381c9b83a81
+149:4 149:4-149:51 markdown 4ce119a38252a035
+149:20 149:4-149:51 markdown 4ce119a38252a035
+152:2 152:2-152:29 marked 823e20854d0abf44
+152:8 152:2-152:29 marked 823e20854d0abf44
+152:23 152:2-152:29 marked 823e20854d0abf44
+152:29 152:2-152:29 marked 823e20854d0abf44
+153:4 153:4-153:51 markdown 4ce119a38252a035
+153:20 153:4-153:51 markdown 4ce119a38252a035
+156:2 156:2-156:30 marked 36fc23ad56554e3a
+156:8 156:2-156:30 marked 36fc23ad56554e3a
+156:23 156:2-156:30 marked 36fc23ad56554e3a
+156:30 156:2-156:30 marked 36fc23ad56554e3a
+157:4 157:4-157:52 markdown 4ce119a38252a035
+157:20 157:4-157:52 markdown 4ce119a38252a035
+
+=== 0 packages/studio/src/lib/components/NestedComponents.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/components/Portal.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/components/Studio.svelte	hover.txt
+
+=== 2554 packages/studio/src/lib/components/Toolbar.svelte	hover.txt
+28:2 28:2-28:24 marked 969db302a2626d46
+28:24 28:2-28:24 marked 969db302a2626d46
+29:4 29:4-29:17 markdown 9c48a48d1ce19a1f
+29:11 29:4-29:17 markdown 9c48a48d1ce19a1f
+30:4 30:4-30:16 markdown 8f5b6e8f47444608
+30:7 30:4-30:16 markdown 8f5b6e8f47444608
+31:4 31:4-31:24 markdown 22bd5b873879e966
+31:15 31:4-31:24 markdown 22bd5b873879e966
+32:4 32:4-32:34 markdown 5d9092f96c57ea16
+32:19 32:4-32:34 markdown 5d9092f96c57ea16
+33:4 33:4-33:20 markdown c5cde87b0f1ea3bd
+33:11 33:4-33:20 markdown c5cde87b0f1ea3bd
+34:4 34:4-34:20 markdown 56dcff65a79c8d14
+34:14 34:4-34:20 markdown 56dcff65a79c8d14
+35:4 35:4-35:28 markdown 4669a9f26d9f7c13
+35:22 35:4-35:28 markdown 4669a9f26d9f7c13
+36:4 36:4-36:25 markdown daf059db50984691
+36:19 36:4-36:25 markdown daf059db50984691
+40:2 40:2-40:43 marked 4c926f866bbdb65d
+40:24 40:2-40:43 marked 4c926f866bbdb65d
+40:43 40:2-40:43 marked 4c926f866bbdb65d
+41:4 41:4-41:17 markdown 9c48a48d1ce19a1f
+41:11 41:4-41:17 markdown 9c48a48d1ce19a1f
+44:2 44:2-44:33 marked b94184756aacfd85
+44:19 44:2-44:33 marked b94184756aacfd85
+44:33 44:2-44:33 marked b94184756aacfd85
+45:4 45:4-45:29 markdown 9c48a48d1ce19a1f
+45:11 45:4-45:29 markdown 9c48a48d1ce19a1f
+46:4 46:4-46:34 markdown a0b141eb9b64695b
+46:15 46:4-46:34 markdown a0b141eb9b64695b
+47:4 47:4-47:24 markdown 408b020db3c45d32
+47:16 47:4-47:24 markdown 408b020db3c45d32
+48:4 48:4-48:24 markdown d29c9ffd973369cc
+48:15 48:4-48:24 markdown d29c9ffd973369cc
+51:2 51:2-51:46 marked e098de499e7d4ab3
+51:25 51:2-51:46 marked e098de499e7d4ab3
+51:46 51:2-51:46 marked e098de499e7d4ab3
+52:4 52:4-52:27 markdown 5d9092f96c57ea16
+52:19 52:4-52:27 markdown 5d9092f96c57ea16
+55:2 55:2-55:45 marked 000c916c2278f8c7
+55:25 55:2-55:45 marked 000c916c2278f8c7
+55:45 55:2-55:45 marked 000c916c2278f8c7
+56:4 56:4-56:29 markdown 5d9092f96c57ea16
+56:19 56:4-56:29 markdown 5d9092f96c57ea16
+59:2 59:2-59:28 marked 66e553c4ba3b69f2
+59:25 59:2-59:28 marked 66e553c4ba3b69f2
+59:28 59:2-59:28 marked 66e553c4ba3b69f2
+60:4 60:4-60:18 markdown 5c7ca4edc6dcc4f6
+60:15 60:4-60:18 markdown 5c7ca4edc6dcc4f6
+61:4 61:4-61:16 markdown 85274a56b4e7929d
+61:13 61:4-61:16 markdown 85274a56b4e7929d
+62:4 62:4-62:17 markdown 9c48a48d1ce19a1f
+62:11 62:4-62:17 markdown 9c48a48d1ce19a1f
+63:4 63:4-63:16 markdown 8f5b6e8f47444608
+63:7 63:4-63:16 markdown 8f5b6e8f47444608
+64:4 64:4-64:24 markdown 22bd5b873879e966
+64:15 64:4-64:24 markdown 22bd5b873879e966
+68:2 68:2-68:35 marked df05b1e1374b868f
+68:35 68:2-68:35 marked df05b1e1374b868f
+69:4 69:4-69:26 markdown 17e4e10758d72b88
+69:9 69:4-69:26 markdown 17e4e10758d72b88
+
+=== 0 packages/studio/src/lib/components/ToolbarButton.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/components/ToolbarItem.svelte	hover.txt
+
+=== 1599 packages/studio/src/lib/components/Tooltip.svelte	hover.txt
+79:2 79:2-79:10 marked c3f965649bf96d06
+79:10 79:2-79:10 marked c3f965649bf96d06
+80:4 80:4-80:17 markdown 9c48a48d1ce19a1f
+80:11 80:4-80:17 markdown 9c48a48d1ce19a1f
+81:4 81:4-81:22 markdown 17e4e10758d72b88
+81:9 81:4-81:22 markdown 17e4e10758d72b88
+82:4 82:4-82:22 markdown 087030378d355ce5
+82:12 82:4-82:22 markdown 087030378d355ce5
+83:4 83:4-83:10 markdown 4887be07b242adaa
+83:7 83:4-83:10 markdown 4887be07b242adaa
+84:4 84:4-84:11 markdown c2f1e7ef90f7b85d
+84:8 84:4-84:11 markdown c2f1e7ef90f7b85d
+85:4 85:4-85:20 markdown 9658abd1483a3653
+85:14 85:4-85:20 markdown 9658abd1483a3653
+86:4 86:4-86:16 markdown 8e6072be2336815a
+86:9 86:4-86:16 markdown 8e6072be2336815a
+87:4 87:4-87:16 markdown c5cde87b0f1ea3bd
+87:11 87:4-87:16 markdown c5cde87b0f1ea3bd
+88:4 88:4-88:22 markdown 7ce2b98c1401a900
+88:17 88:4-88:22 markdown 7ce2b98c1401a900
+89:4 89:4-89:19 markdown f5d87eb78f886392
+89:13 89:4-89:19 markdown f5d87eb78f886392
+90:4 90:4-90:26 markdown 7c07cbf22aac3117
+90:15 90:4-90:26 markdown 7c07cbf22aac3117
+91:4 91:4-91:17 markdown 59cc5244bbbbd2dd
+91:11 91:4-91:17 markdown 59cc5244bbbbd2dd
+93:2 93:2-93:8 marked b8381109935d9ea0
+93:8 93:2-93:8 marked b8381109935d9ea0
+94:4 94:4-94:22 markdown 087030378d355ce5
+94:12 94:4-94:22 markdown 087030378d355ce5
+95:4 95:4-95:20 markdown 9658abd1483a3653
+95:14 95:4-95:20 markdown 9658abd1483a3653
+96:4 96:4-96:14 markdown 17e4e10758d72b88
+96:9 96:4-96:14 markdown 17e4e10758d72b88
+97:4 97:4-97:15 markdown 3afd81d167474656
+97:10 97:4-97:15 markdown 3afd81d167474656
+98:4 98:4-98:28 markdown 44cd664ae6669b6b
+98:13 98:4-98:28 markdown 44cd664ae6669b6b
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/grid/Grid.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Helpers.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Mounter.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Bindings.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Inspector.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	hover.txt
+
+=== 360 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	hover.txt
+146:2 146:2-146:21 marked df05b1e1374b868f
+146:21 146:2-146:21 marked df05b1e1374b868f
+147:4 147:4-147:29 markdown 18d3f67b069201b0
+147:10 147:4-147:29 markdown 18d3f67b069201b0
+148:4 148:4-148:31 markdown 4ce119a38252a035
+148:20 148:4-148:31 markdown 4ce119a38252a035
+149:4 149:4-149:19 markdown 087030378d355ce5
+149:12 149:4-149:19 markdown 087030378d355ce5
+
+=== 0 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/snapping/Snapping.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/space/Space.svelte	hover.txt
+
+=== 447 packages/studio/src/lib/extensions/static-state/StaticState.svelte	hover.txt
+166:2 166:2-166:5 marked 71a44b0552fa651c
+166:5 166:2-166:5 marked 71a44b0552fa651c
+167:4 167:4-167:24 markdown c5cde87b0f1ea3bd
+167:11 167:4-167:24 markdown c5cde87b0f1ea3bd
+168:4 168:4-168:26 markdown 7c07cbf22aac3117
+168:15 168:4-168:26 markdown 7c07cbf22aac3117
+169:4 169:4-169:19 markdown f5d87eb78f886392
+169:13 169:4-169:19 markdown f5d87eb78f886392
+170:4 170:4-170:24 markdown 8e6072be2336815a
+170:9 170:4-170:24 markdown 8e6072be2336815a
+
+=== 0 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	hover.txt
+
+=== 665 packages/studio/src/lib/extensions/transactions/Changes.svelte	hover.txt
+31:2 31:2-31:5 marked 71a44b0552fa651c
+31:5 31:2-31:5 marked 71a44b0552fa651c
+32:4 32:4-32:24 markdown c5cde87b0f1ea3bd
+32:11 32:4-32:24 markdown c5cde87b0f1ea3bd
+33:4 33:4-33:26 markdown 7c07cbf22aac3117
+33:15 33:4-33:26 markdown 7c07cbf22aac3117
+34:4 34:4-34:19 markdown f5d87eb78f886392
+34:13 34:4-34:19 markdown f5d87eb78f886392
+35:4 35:4-35:24 markdown 8e6072be2336815a
+35:9 35:4-35:24 markdown 8e6072be2336815a
+38:2 38:2-38:4 marked fe617a7081c87e0d
+38:4 38:2-38:4 marked fe617a7081c87e0d
+39:4 39:4-39:19 markdown c5cde87b0f1ea3bd
+39:11 39:4-39:19 markdown c5cde87b0f1ea3bd
+40:4 40:4-40:21 markdown 32217843fc8d8176
+40:10 40:4-40:21 markdown 32217843fc8d8176
+
+=== 0 packages/studio/src/lib/extensions/transactions/Transactions.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	hover.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	hover.txt
+
+=== 498 packages/studio/src/routes/+page.svelte	hover.txt
+16:2 16:2-16:15 marked df05b1e1374b868f
+16:15 16:2-16:15 marked df05b1e1374b868f
+17:4 17:4-17:23 markdown 9658abd1483a3653
+17:14 17:4-17:23 markdown 9658abd1483a3653
+18:4 18:4-18:13 markdown 32217843fc8d8176
+18:10 18:4-18:13 markdown 32217843fc8d8176
+21:2 21:2-21:5 marked 71a44b0552fa651c
+21:5 21:2-21:5 marked 71a44b0552fa651c
+22:4 22:4-22:16 markdown 17e4e10758d72b88
+22:9 22:4-22:16 markdown 17e4e10758d72b88
+23:4 23:4-23:17 markdown 3afd81d167474656
+23:10 23:4-23:17 markdown 3afd81d167474656
+
+=== 0 packages/studio/src/routes/Scene.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/project/Project.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/sheet/Sheet.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/SheetObject.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/studio/InnerStudio.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/studio/Studio.svelte	hover.txt
+
+=== 0 packages/theatre/src/lib/theatre/Theatre.svelte	hover.txt
+
+=== 163 packages/theatre/src/routes/+page.svelte	hover.txt
+15:2 15:2-15:6 marked 5666fcb334a72a58
+15:6 15:2-15:6 marked 5666fcb334a72a58
+16:4 16:4-16:18 markdown 3afd81d167474656
+16:10 16:4-16:18 markdown 3afd81d167474656
+
+=== 0 packages/theatre/src/routes/scene.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/ARButton.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/Controller.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/Hand.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/Headset.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/VRButton.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/XR.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/XRButton.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/XROrigin.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/internal/Cursor.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/internal/PointerCursor.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/internal/ShortRay.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportCursor.svelte	hover.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportRay.svelte	hover.txt
+
+=== 329 packages/xr/src/routes/+page.svelte	hover.txt
+20:2 20:2-20:15 marked df05b1e1374b868f
+20:15 20:2-20:15 marked df05b1e1374b868f
+21:4 21:4-21:13 markdown 32217843fc8d8176
+21:10 21:4-21:13 markdown 32217843fc8d8176
+23:2 23:2-23:6 marked 5666fcb334a72a58
+23:6 23:2-23:6 marked 5666fcb334a72a58
+24:4 24:4-24:18 markdown 3afd81d167474656
+24:10 24:4-24:18 markdown 3afd81d167474656
+
+=== 0 packages/xr/src/routes/Gamepad.svelte	hover.txt
+
+=== 0 packages/xr/src/routes/Teleport.svelte	hover.txt
+
+=== 329 packages/xr/src/routes/pointer-controls/+page.svelte	hover.txt
+32:2 32:2-32:15 marked df05b1e1374b868f
+32:15 32:2-32:15 marked df05b1e1374b868f
+33:4 33:4-33:13 markdown 32217843fc8d8176
+33:10 33:4-33:13 markdown 32217843fc8d8176
+35:2 35:2-35:5 marked 71a44b0552fa651c
+35:5 35:2-35:5 marked 71a44b0552fa651c
+36:4 36:4-36:18 markdown 3afd81d167474656
+36:10 36:4-36:18 markdown 3afd81d167474656
+
+=== 0 packages/xr/src/routes/pointer-controls/Scene.svelte	hover.txt
+
+=== 0 packages/xr/src/routes/scene.svelte	hover.txt
+

@@ -1,0 +1,963 @@
+# rsvelte pack 1
+=== 3588 src/lib/components/AppNavigation.svelte	hover.txt
+270:1 270:1-270:19 marked 670a43e6a42df390
+270:19 270:1-270:19 marked 670a43e6a42df390
+271:2 271:2-271:21 markdown f5d87eb78f886392
+271:11 271:2-271:21 markdown f5d87eb78f886392
+275:1 275:1-275:27 marked 67295682232a0e8e
+275:27 275:1-275:27 marked 67295682232a0e8e
+276:2 276:2-276:36 markdown 4ce119a38252a035
+276:18 276:2-276:36 markdown 4ce119a38252a035
+279:1 279:1-279:42 marked 7f2836a3e97c33e4
+279:16 279:1-279:42 marked 7f2836a3e97c33e4
+279:42 279:1-279:42 marked 7f2836a3e97c33e4
+280:2 280:2-280:33 markdown 4ce119a38252a035
+280:18 280:2-280:33 markdown 4ce119a38252a035
+284:1 284:1-284:16 marked 760fe8e8ec71ae63
+284:16 284:1-284:16 marked 760fe8e8ec71ae63
+285:2 285:2-285:25 markdown 4ce119a38252a035
+285:18 285:2-285:25 markdown 4ce119a38252a035
+286:2 286:2-286:36 markdown 18d3f67b069201b0
+286:8 286:2-286:36 markdown 18d3f67b069201b0
+287:2 287:2-287:21 markdown 7ce2b98c1401a900
+287:15 287:2-287:21 markdown 7ce2b98c1401a900
+288:2 288:2-288:45 markdown a5301faf44e8d91a
+288:12 288:2-288:45 markdown a5301faf44e8d91a
+289:2 289:2-289:15 markdown 9c48a48d1ce19a1f
+289:9 289:2-289:15 markdown 9c48a48d1ce19a1f
+290:2 290:2-290:24 markdown acf020595c8fad10
+290:16 290:2-290:24 markdown acf020595c8fad10
+291:2 291:2-291:14 markdown c5cde87b0f1ea3bd
+291:9 291:2-291:14 markdown c5cde87b0f1ea3bd
+292:2 292:2-292:20 markdown 087030378d355ce5
+292:10 292:2-292:20 markdown 087030378d355ce5
+293:2 293:2-293:23 markdown 4887be07b242adaa
+293:5 293:2-293:23 markdown 4887be07b242adaa
+294:2 294:2-294:21 markdown b751a043ef4f6e67
+294:18 294:2-294:21 markdown b751a043ef4f6e67
+295:2 295:2-295:31 markdown 59cc5244bbbbd2dd
+295:9 295:2-295:31 markdown 59cc5244bbbbd2dd
+296:2 296:2-296:18 markdown ea95b4dbeb6b1ad6
+296:11 296:2-296:18 markdown ea95b4dbeb6b1ad6
+299:1 299:1-299:31 marked 67e9306f9efdb78b
+299:16 299:1-299:31 marked 67e9306f9efdb78b
+299:31 299:1-299:31 marked 67e9306f9efdb78b
+300:2 300:2-300:27 markdown 4ce119a38252a035
+300:18 300:2-300:27 markdown 4ce119a38252a035
+301:2 301:2-301:23 markdown 50163d575291167c
+301:14 301:2-301:23 markdown 50163d575291167c
+304:1 304:1-304:43 marked fe987c2caff46c86
+304:19 304:1-304:43 marked fe987c2caff46c86
+304:28 304:1-304:43 marked fe987c2caff46c86
+304:43 304:1-304:43 marked fe987c2caff46c86
+305:2 305:2-305:15 markdown 9c48a48d1ce19a1f
+305:9 305:2-305:15 markdown 9c48a48d1ce19a1f
+309:1 309:1-309:16 marked 17560cd3a1a1c4fa
+309:16 309:1-309:16 marked 17560cd3a1a1c4fa
+310:2 310:2-310:15 markdown 9c48a48d1ce19a1f
+310:9 310:2-310:15 markdown 9c48a48d1ce19a1f
+311:2 311:2-311:24 markdown acf020595c8fad10
+311:16 311:2-311:24 markdown acf020595c8fad10
+312:2 312:2-312:10 markdown 8f5b6e8f47444608
+312:5 312:2-312:10 markdown 8f5b6e8f47444608
+316:1 316:1-316:15 marked bd02b0e6a9566cc5
+316:15 316:1-316:15 marked bd02b0e6a9566cc5
+317:2 317:2-317:21 markdown 22bd5b873879e966
+317:13 317:2-317:21 markdown 22bd5b873879e966
+318:2 318:2-318:22 markdown 8e6072be2336815a
+318:7 318:2-318:22 markdown 8e6072be2336815a
+319:2 319:2-319:17 markdown 731e040c59d9c4eb
+319:8 319:2-319:17 markdown 731e040c59d9c4eb
+320:2 320:2-320:15 markdown 9c48a48d1ce19a1f
+320:9 320:2-320:15 markdown 9c48a48d1ce19a1f
+321:2 321:2-321:10 markdown 8f5b6e8f47444608
+321:5 321:2-321:10 markdown 8f5b6e8f47444608
+322:2 322:2-322:14 markdown 3afd81d167474656
+322:8 322:2-322:14 markdown 3afd81d167474656
+323:2 323:2-323:16 markdown c5cde87b0f1ea3bd
+323:9 323:2-323:16 markdown c5cde87b0f1ea3bd
+324:2 324:2-324:20 markdown 7ce2b98c1401a900
+324:15 324:2-324:20 markdown 7ce2b98c1401a900
+325:2 325:2-325:23 markdown 10677f3eb6f1efb5
+325:17 325:2-325:23 markdown 10677f3eb6f1efb5
+
+=== 0 src/lib/components/BackToTop.svelte	hover.txt
+
+=== 447 src/lib/components/BaseModal.svelte	hover.txt
+246:2 246:2-246:16 marked bbb2bf1bffe1ea79
+246:16 246:2-246:16 marked bbb2bf1bffe1ea79
+247:4 247:4-247:34 markdown 02009b223a2721f5
+247:14 247:4-247:34 markdown 02009b223a2721f5
+248:4 248:4-248:20 markdown 11f91b9e3c5e384f
+248:14 248:4-248:20 markdown 11f91b9e3c5e384f
+252:4 252:4-252:18 marked be24e68c671b10ef
+252:18 252:4-252:18 marked be24e68c671b10ef
+253:6 253:6-253:36 markdown 02009b223a2721f5
+253:16 253:6-253:36 markdown 02009b223a2721f5
+
+=== 0 src/lib/components/BetaLabel.svelte	hover.txt
+
+=== 3520 src/lib/components/CategoryNavigation.svelte	hover.txt
+423:2 423:2-423:16 marked 13654757adfd2a5d
+423:16 423:2-423:16 marked 13654757adfd2a5d
+424:4 424:4-424:28 markdown 4669a9f26d9f7c13
+424:22 424:4-424:28 markdown 4669a9f26d9f7c13
+425:4 425:4-425:25 markdown daf059db50984691
+425:19 425:4-425:25 markdown daf059db50984691
+429:2 429:2-429:14 marked b74acfc461f2d8d9
+429:14 429:2-429:14 marked b74acfc461f2d8d9
+430:4 430:4-430:56 markdown b2825af07f0ef024
+430:18 430:4-430:56 markdown b2825af07f0ef024
+435:4 435:4-435:16 marked b74acfc461f2d8d9
+435:16 435:4-435:16 marked b74acfc461f2d8d9
+436:6 436:6-436:65 markdown b2825af07f0ef024
+436:20 436:6-436:65 markdown b2825af07f0ef024
+440:2 440:2-440:35 marked fe7adcfe64c38ebc
+440:16 440:2-440:35 marked fe7adcfe64c38ebc
+440:35 440:2-440:35 marked fe7adcfe64c38ebc
+441:4 441:4-441:17 markdown 9c48a48d1ce19a1f
+441:11 441:4-441:17 markdown 9c48a48d1ce19a1f
+444:2 444:2-444:15 marked 017a3703c6aaf251
+444:15 444:2-444:15 marked 017a3703c6aaf251
+445:4 445:4-445:18 markdown 5c7ca4edc6dcc4f6
+445:15 445:4-445:18 markdown 5c7ca4edc6dcc4f6
+446:4 446:4-446:26 markdown ea95b4dbeb6b1ad6
+446:13 446:4-446:26 markdown ea95b4dbeb6b1ad6
+449:2 449:2-449:27 marked 2b3681a47939d71c
+449:15 449:2-449:27 marked 2b3681a47939d71c
+449:27 449:2-449:27 marked 2b3681a47939d71c
+450:4 450:4-450:18 markdown d29c9ffd973369cc
+450:15 450:4-450:18 markdown d29c9ffd973369cc
+453:2 453:2-453:26 marked 1ae685a7d9a1a24c
+453:15 453:2-453:26 marked 1ae685a7d9a1a24c
+453:26 453:2-453:26 marked 1ae685a7d9a1a24c
+454:4 454:4-454:19 markdown 329371e2b106a7fd
+454:16 454:4-454:19 markdown 329371e2b106a7fd
+457:2 457:2-457:17 marked a04b410a270aa68d
+457:17 457:2-457:17 marked a04b410a270aa68d
+458:4 458:4-458:28 markdown 4669a9f26d9f7c13
+458:22 458:4-458:28 markdown 4669a9f26d9f7c13
+459:4 459:4-459:25 markdown daf059db50984691
+459:19 459:4-459:25 markdown daf059db50984691
+462:2 462:2-462:36 marked 0e31bcb6a7eeeb3d
+462:17 462:2-462:36 marked 0e31bcb6a7eeeb3d
+462:36 462:2-462:36 marked 0e31bcb6a7eeeb3d
+463:4 463:4-463:17 markdown 9c48a48d1ce19a1f
+463:11 463:4-463:17 markdown 9c48a48d1ce19a1f
+467:2 467:2-467:23 marked 085c6c2a2774a3cc
+467:23 467:2-467:23 marked 085c6c2a2774a3cc
+468:4 468:4-468:22 markdown 087030378d355ce5
+468:12 468:4-468:22 markdown 087030378d355ce5
+469:4 469:4-469:18 markdown 5c7ca4edc6dcc4f6
+469:15 469:4-469:18 markdown 5c7ca4edc6dcc4f6
+470:4 470:4-470:24 markdown 9c48a48d1ce19a1f
+470:11 470:4-470:24 markdown 9c48a48d1ce19a1f
+471:4 471:4-471:23 markdown 22bd5b873879e966
+471:15 471:4-471:23 markdown 22bd5b873879e966
+472:4 472:4-472:16 markdown 731e040c59d9c4eb
+472:10 472:4-472:16 markdown 731e040c59d9c4eb
+473:4 473:4-473:26 markdown 7ce2b98c1401a900
+473:17 473:4-473:26 markdown 7ce2b98c1401a900
+476:2 476:2-476:30 marked b9e39549eff11745
+476:23 476:2-476:30 marked b9e39549eff11745
+476:30 476:2-476:30 marked b9e39549eff11745
+477:4 477:4-477:20 markdown 731e040c59d9c4eb
+477:10 477:4-477:20 markdown 731e040c59d9c4eb
+481:2 481:2-481:41 marked df05b1e1374b868f
+481:41 481:2-481:41 marked df05b1e1374b868f
+482:2 482:2-482:40 marked df05b1e1374b868f
+482:40 482:2-482:40 marked df05b1e1374b868f
+483:2 483:2-483:36 marked df05b1e1374b868f
+483:36 483:2-483:36 marked df05b1e1374b868f
+484:2 484:2-484:62 marked db069ddfb725323c
+484:23 484:2-484:62 marked db069ddfb725323c
+484:62 484:2-484:62 marked db069ddfb725323c
+485:2 485:2-485:61 marked db069ddfb725323c
+485:23 485:2-485:61 marked db069ddfb725323c
+485:61 485:2-485:61 marked db069ddfb725323c
+486:4 486:4-486:28 markdown d7ed7b708bc8a5e3
+486:11 486:4-486:28 markdown d7ed7b708bc8a5e3
+
+=== 0 src/lib/components/ChaosIndex.svelte	hover.txt
+
+=== 3431 src/lib/components/ClusteringExplainerModal.svelte	hover.txt
+190:12 190:12-190:38 markdown 44cd664ae6669b6b
+190:21 190:12-190:38 markdown 44cd664ae6669b6b
+190:40 190:40-190:52 markdown 6061fd0400350d9e
+190:47 190:40-190:52 markdown 6061fd0400350d9e
+191:13 191:13-191:45 markdown 44cd664ae6669b6b
+191:22 191:13-191:45 markdown 44cd664ae6669b6b
+191:47 191:47-191:57 markdown 6061fd0400350d9e
+191:54 191:47-191:57 markdown 6061fd0400350d9e
+192:14 192:14-192:40 markdown 44cd664ae6669b6b
+192:23 192:14-192:40 markdown 44cd664ae6669b6b
+192:42 192:42-192:54 markdown 6061fd0400350d9e
+192:49 192:42-192:54 markdown 6061fd0400350d9e
+195:12 195:12-195:38 markdown 44cd664ae6669b6b
+195:21 195:12-195:38 markdown 44cd664ae6669b6b
+195:40 195:40-195:52 markdown 6061fd0400350d9e
+195:47 195:40-195:52 markdown 6061fd0400350d9e
+196:13 196:13-196:47 markdown 44cd664ae6669b6b
+196:22 196:13-196:47 markdown 44cd664ae6669b6b
+196:49 196:49-196:59 markdown 6061fd0400350d9e
+196:56 196:49-196:59 markdown 6061fd0400350d9e
+197:14 197:14-197:40 markdown 44cd664ae6669b6b
+197:23 197:14-197:40 markdown 44cd664ae6669b6b
+197:42 197:42-197:54 markdown 6061fd0400350d9e
+197:49 197:42-197:54 markdown 6061fd0400350d9e
+200:12 200:12-200:38 markdown 44cd664ae6669b6b
+200:21 200:12-200:38 markdown 44cd664ae6669b6b
+200:40 200:40-200:52 markdown 6061fd0400350d9e
+200:47 200:40-200:52 markdown 6061fd0400350d9e
+201:13 201:13-201:41 markdown 44cd664ae6669b6b
+201:22 201:13-201:41 markdown 44cd664ae6669b6b
+201:43 201:43-201:53 markdown 6061fd0400350d9e
+201:50 201:43-201:53 markdown 6061fd0400350d9e
+202:14 202:14-202:40 markdown 44cd664ae6669b6b
+202:23 202:14-202:40 markdown 44cd664ae6669b6b
+202:42 202:42-202:54 markdown 6061fd0400350d9e
+202:49 202:42-202:54 markdown 6061fd0400350d9e
+205:12 205:12-205:38 markdown 44cd664ae6669b6b
+205:21 205:12-205:38 markdown 44cd664ae6669b6b
+205:40 205:40-205:52 markdown 6061fd0400350d9e
+205:47 205:40-205:52 markdown 6061fd0400350d9e
+206:13 206:13-206:46 markdown 44cd664ae6669b6b
+206:22 206:13-206:46 markdown 44cd664ae6669b6b
+206:48 206:48-206:60 markdown 6061fd0400350d9e
+206:55 206:48-206:60 markdown 6061fd0400350d9e
+207:14 207:14-207:40 markdown 44cd664ae6669b6b
+207:23 207:14-207:40 markdown 44cd664ae6669b6b
+207:42 207:42-207:54 markdown 6061fd0400350d9e
+207:49 207:42-207:54 markdown 6061fd0400350d9e
+210:12 210:12-210:38 markdown 44cd664ae6669b6b
+210:21 210:12-210:38 markdown 44cd664ae6669b6b
+210:40 210:40-210:52 markdown 6061fd0400350d9e
+210:47 210:40-210:52 markdown 6061fd0400350d9e
+211:13 211:13-211:46 markdown 44cd664ae6669b6b
+211:22 211:13-211:46 markdown 44cd664ae6669b6b
+211:48 211:48-211:60 markdown 6061fd0400350d9e
+211:55 211:48-211:60 markdown 6061fd0400350d9e
+212:14 212:14-212:40 markdown 44cd664ae6669b6b
+212:23 212:14-212:40 markdown 44cd664ae6669b6b
+212:42 212:42-212:54 markdown 6061fd0400350d9e
+212:49 212:42-212:54 markdown 6061fd0400350d9e
+217:12 217:12-217:38 markdown 44cd664ae6669b6b
+217:21 217:12-217:38 markdown 44cd664ae6669b6b
+217:40 217:40-217:52 markdown 6061fd0400350d9e
+217:47 217:40-217:52 markdown 6061fd0400350d9e
+218:13 218:13-218:45 markdown 44cd664ae6669b6b
+218:22 218:13-218:45 markdown 44cd664ae6669b6b
+218:47 218:47-218:57 markdown 6061fd0400350d9e
+218:54 218:47-218:57 markdown 6061fd0400350d9e
+219:14 219:14-219:40 markdown 44cd664ae6669b6b
+219:23 219:14-219:40 markdown 44cd664ae6669b6b
+219:42 219:42-219:54 markdown 6061fd0400350d9e
+219:49 219:42-219:54 markdown 6061fd0400350d9e
+222:12 222:12-222:38 markdown 44cd664ae6669b6b
+
+=== 0 src/lib/components/DataLoader.svelte	hover.txt
+
+=== 0 src/lib/components/Footer.svelte	hover.txt
+
+=== 366 src/lib/components/Header.svelte	hover.txt
+705:2 705:2-705:20 marked bfdea70640e84673
+705:20 705:2-705:20 marked bfdea70640e84673
+706:4 706:4-706:40 markdown 11ff9b2a2d5e623e
+706:13 706:4-706:40 markdown 11ff9b2a2d5e623e
+710:15 710:15-710:25 markdown 6061fd0400350d9e
+710:22 710:15-710:25 markdown 6061fd0400350d9e
+711:10 711:10-711:22 markdown 6061fd0400350d9e
+711:17 711:10-711:22 markdown 6061fd0400350d9e
+
+=== 0 src/lib/components/HistoryManager.svelte	hover.txt
+
+=== 0 src/lib/components/IntroScreen.svelte	hover.txt
+
+=== 0 src/lib/components/KeyboardNavigationHandler.svelte	hover.txt
+
+=== 1804 src/lib/components/KeyboardShortcutsHelp.svelte	hover.txt
+93:1 93:1-93:11 marked 70e3e81bb62e6c52
+93:11 93:1-93:11 marked 70e3e81bb62e6c52
+94:2 94:2-94:38 markdown 7c07cbf22aac3117
+94:13 94:2-94:38 markdown 7c07cbf22aac3117
+95:2 95:2-95:17 markdown f5d87eb78f886392
+95:11 95:2-95:17 markdown f5d87eb78f886392
+96:2 96:2-96:33 markdown 74d43e6aa21d94f0
+96:23 96:2-96:33 markdown 74d43e6aa21d94f0
+97:2 97:2-97:22 markdown 45a07b573bb3e09b
+97:16 97:2-97:22 markdown 45a07b573bb3e09b
+98:2 98:2-98:26 markdown d2783bb4a2e8ed10
+98:16 98:2-98:26 markdown d2783bb4a2e8ed10
+99:2 99:2-99:18 markdown 06d3875bec6ca1a4
+99:13 99:2-99:18 markdown 06d3875bec6ca1a4
+103:1 103:1-103:9 marked a250c63f7e7dea94
+103:9 103:1-103:9 marked a250c63f7e7dea94
+104:2 104:2-104:25 markdown c5cde87b0f1ea3bd
+104:9 104:2-104:25 markdown c5cde87b0f1ea3bd
+105:2 105:2-105:35 markdown 4ce119a38252a035
+105:18 105:2-105:35 markdown 4ce119a38252a035
+106:2 106:2-106:27 markdown 8e6072be2336815a
+106:7 106:2-106:27 markdown 8e6072be2336815a
+107:2 107:2-107:24 markdown 7ce2b98c1401a900
+107:15 107:2-107:24 markdown 7ce2b98c1401a900
+108:2 108:2-108:38 markdown 7c07cbf22aac3117
+108:13 108:2-108:38 markdown 7c07cbf22aac3117
+109:2 109:2-109:16 markdown f5d87eb78f886392
+109:11 109:2-109:16 markdown f5d87eb78f886392
+110:2 110:2-110:18 markdown 84ea4dcc11995a85
+110:13 110:2-110:18 markdown 84ea4dcc11995a85
+111:2 111:2-111:33 markdown 74d43e6aa21d94f0
+111:23 111:2-111:33 markdown 74d43e6aa21d94f0
+112:2 112:2-112:33 markdown 719beddc82f1d81a
+112:25 112:2-112:33 markdown 719beddc82f1d81a
+115:1 115:1-115:24 marked 5a6999e276f20468
+115:16 115:1-115:24 marked 5a6999e276f20468
+115:24 115:1-115:24 marked 5a6999e276f20468
+116:2 116:2-116:38 markdown 4ce119a38252a035
+116:18 116:2-116:38 markdown 4ce119a38252a035
+117:2 117:2-117:24 markdown 8e6072be2336815a
+117:7 117:2-117:24 markdown 8e6072be2336815a
+
+=== 0 src/lib/components/LottieAnimation.svelte	hover.txt
+
+=== 0 src/lib/components/MapView.svelte	hover.txt
+
+=== 0 src/lib/components/OnThisDay.svelte	hover.txt
+
+=== 0 src/lib/components/OnboardingModal.svelte	hover.txt
+
+=== 84 src/lib/components/ReportButton.svelte	hover.txt
+365:2 365:2-365:8 marked 0e6fca4d2b5c7919
+365:8 365:2-365:8 marked 0e6fca4d2b5c7919
+
+=== 1944 src/lib/components/Select.svelte	hover.txt
+768:2 768:2-768:33 marked 829d84cb909c8dd3
+768:7 768:2-768:33 marked 829d84cb909c8dd3
+768:22 768:2-768:33 marked 829d84cb909c8dd3
+768:33 768:2-768:33 marked 829d84cb909c8dd3
+769:4 769:4-769:17 markdown 9c48a48d1ce19a1f
+769:11 769:4-769:17 markdown 9c48a48d1ce19a1f
+770:4 770:4-770:12 markdown 17e4e10758d72b88
+770:9 770:4-770:12 markdown 17e4e10758d72b88
+771:4 771:4-771:13 markdown 3afd81d167474656
+771:10 771:4-771:13 markdown 3afd81d167474656
+773:2 773:2-773:34 marked 68913c6a79fd9dfc
+773:7 773:2-773:34 marked 68913c6a79fd9dfc
+773:22 773:2-773:34 marked 68913c6a79fd9dfc
+773:34 773:2-773:34 marked 68913c6a79fd9dfc
+774:4 774:4-774:17 markdown 9c48a48d1ce19a1f
+774:11 774:4-774:17 markdown 9c48a48d1ce19a1f
+775:4 775:4-775:12 markdown 17e4e10758d72b88
+775:9 775:4-775:12 markdown 17e4e10758d72b88
+776:4 776:4-776:13 markdown 3afd81d167474656
+776:10 776:4-776:13 markdown 3afd81d167474656
+780:2 780:2-780:49 marked 337cf28e51147821
+780:7 780:2-780:49 marked 337cf28e51147821
+780:22 780:2-780:49 marked 337cf28e51147821
+780:49 780:2-780:49 marked 337cf28e51147821
+781:2 781:2-781:52 marked 0ae590612bc9cca6
+781:7 781:2-781:52 marked 0ae590612bc9cca6
+781:22 781:2-781:52 marked 0ae590612bc9cca6
+781:52 781:2-781:52 marked 0ae590612bc9cca6
+782:2 782:2-782:53 marked 9c1ebc2686862064
+782:7 782:2-782:53 marked 9c1ebc2686862064
+782:22 782:2-782:53 marked 9c1ebc2686862064
+782:53 782:2-782:53 marked 9c1ebc2686862064
+783:2 783:2-783:57 marked 5f76c6f793a63e81
+783:7 783:2-783:57 marked 5f76c6f793a63e81
+783:22 783:2-783:57 marked 5f76c6f793a63e81
+783:57 783:2-783:57 marked 5f76c6f793a63e81
+784:4 784:4-784:17 markdown 9c48a48d1ce19a1f
+784:11 784:4-784:17 markdown 9c48a48d1ce19a1f
+788:2 788:2-788:46 marked df05b1e1374b868f
+788:46 788:2-788:46 marked df05b1e1374b868f
+793:2 793:2-793:23 marked df05b1e1374b868f
+793:23 793:2-793:23 marked df05b1e1374b868f
+794:4 794:4-794:20 markdown 5bc9581680e880f3
+794:12 794:4-794:20 markdown 5bc9581680e880f3
+
+=== 0 src/lib/components/Settings.svelte	hover.txt
+
+=== 84 src/lib/components/ShareButton.svelte	hover.txt
+273:2 273:2-273:8 marked 0e6fca4d2b5c7919
+273:8 273:2-273:8 marked 0e6fca4d2b5c7919
+
+=== 0 src/lib/components/SourceOverlay.svelte	hover.txt
+
+=== 0 src/lib/components/SplashScreen.svelte	hover.txt
+
+=== 0 src/lib/components/StoryList.svelte	hover.txt
+
+=== 0 src/lib/components/TemporaryCategoryTooltip.svelte	hover.txt
+
+=== 0 src/lib/components/TimeTravel.svelte	hover.txt
+
+=== 504 src/lib/components/Toast.svelte	hover.txt
+78:2 78:2-78:29 markdown 44cd664ae6669b6b
+78:11 78:2-78:29 markdown 44cd664ae6669b6b
+79:2 79:2-79:12 markdown 6061fd0400350d9e
+79:9 79:2-79:12 markdown 6061fd0400350d9e
+82:2 82:2-82:26 markdown 44cd664ae6669b6b
+82:11 82:2-82:26 markdown 44cd664ae6669b6b
+83:2 83:2-83:12 markdown 6061fd0400350d9e
+83:9 83:2-83:12 markdown 6061fd0400350d9e
+87:0 87:0-87:17 marked 7b955e45b60b805e
+87:17 87:0-87:17 marked 7b955e45b60b805e
+88:1 88:1-88:34 markdown 11ff9b2a2d5e623e
+88:10 88:1-88:34 markdown 11ff9b2a2d5e623e
+
+=== 175 src/lib/components/Tooltip.svelte	hover.txt
+344:2 344:2-344:5 marked 71a44b0552fa651c
+344:5 344:2-344:5 marked 71a44b0552fa651c
+345:4 345:4-345:35 markdown cbdaedf102ff1340
+345:20 345:4-345:35 markdown cbdaedf102ff1340
+
+=== 0 src/lib/components/ViewModeToggle.svelte	hover.txt
+
+=== 0 src/lib/components/WikipediaPopup.svelte	hover.txt
+
+=== 0 src/lib/components/WikipediaTooltip.svelte	hover.txt
+
+=== 0 src/lib/components/__tests__/TestModalWithContent.svelte	hover.txt
+
+=== 882 src/lib/components/common/FaviconImage.svelte	hover.txt
+128:2 128:2-128:5 marked 449e216747a77462
+128:5 128:2-128:5 marked 449e216747a77462
+129:4 129:4-129:39 markdown 76405ffbd7d7428e
+129:14 129:4-129:39 markdown 76405ffbd7d7428e
+132:2 132:2-132:18 marked ee93a47939da483e
+132:5 132:2-132:18 marked ee93a47939da483e
+132:18 132:2-132:18 marked ee93a47939da483e
+134:4 134:4-134:26 markdown ec71819de422c546
+134:10 134:4-134:26 markdown ec71819de422c546
+137:2 137:2-137:18 marked 55df248e72246b22
+137:5 137:2-137:18 marked 55df248e72246b22
+137:18 137:2-137:18 marked 55df248e72246b22
+138:4 138:4-138:40 markdown ec71819de422c546
+138:10 138:4-138:40 markdown ec71819de422c546
+141:2 141:2-141:31 marked edd83c2d7a45540e
+141:5 141:2-141:31 marked edd83c2d7a45540e
+141:18 141:2-141:31 marked edd83c2d7a45540e
+141:31 141:2-141:31 marked edd83c2d7a45540e
+142:4 142:4-142:55 markdown ec71819de422c546
+142:10 142:4-142:55 markdown ec71819de422c546
+
+=== 0 src/lib/components/common/GlobePreview.svelte	hover.txt
+
+=== 0 src/lib/components/contribute/ContributeCategoryStep.svelte	hover.txt
+
+=== 0 src/lib/components/contribute/ContributeFeedStep.svelte	hover.txt
+
+=== 0 src/lib/components/contribute/ContributeHistory.svelte	hover.txt
+
+=== 3468 src/lib/components/contribute/ContributeOnboarding.svelte	hover.txt
+531:1 531:1-531:11 marked 9b9a400b335c5b91
+531:11 531:1-531:11 marked 9b9a400b335c5b91
+532:2 532:2-532:12 markdown 6061fd0400350d9e
+532:9 532:2-532:12 markdown 6061fd0400350d9e
+533:2 533:2-533:29 markdown 44cd664ae6669b6b
+533:11 533:2-533:29 markdown 44cd664ae6669b6b
+534:2 534:2-534:46 markdown 11ff9b2a2d5e623e
+534:11 534:2-534:46 markdown 11ff9b2a2d5e623e
+539:3 539:3-539:13 markdown 6061fd0400350d9e
+539:10 539:3-539:13 markdown 6061fd0400350d9e
+540:3 540:3-540:27 markdown 44cd664ae6669b6b
+540:12 540:3-540:27 markdown 44cd664ae6669b6b
+545:1 545:1-545:16 marked 683599d0924eec78
+545:16 545:1-545:16 marked 683599d0924eec78
+546:2 546:2-546:12 markdown 6061fd0400350d9e
+546:9 546:2-546:12 markdown 6061fd0400350d9e
+547:2 547:2-547:29 markdown 44cd664ae6669b6b
+547:11 547:2-547:29 markdown 44cd664ae6669b6b
+548:2 548:2-550:26 markdown 76405ffbd7d7428e
+548:12 548:2-550:26 markdown 76405ffbd7d7428e
+552:1 552:1-552:34 marked c90d237d49752167
+552:16 552:1-552:34 marked c90d237d49752167
+552:34 552:1-552:34 marked c90d237d49752167
+553:2 553:2-553:12 markdown 6061fd0400350d9e
+553:9 553:2-553:12 markdown 6061fd0400350d9e
+554:2 554:2-554:26 markdown 44cd664ae6669b6b
+554:11 554:2-554:26 markdown 44cd664ae6669b6b
+559:12 559:12-559:38 markdown 44cd664ae6669b6b
+559:21 559:12-559:38 markdown 44cd664ae6669b6b
+559:40 559:40-559:52 markdown 6061fd0400350d9e
+559:47 559:40-559:52 markdown 6061fd0400350d9e
+560:13 560:13-560:45 markdown 44cd664ae6669b6b
+560:22 560:13-560:45 markdown 44cd664ae6669b6b
+560:47 560:47-560:57 markdown 6061fd0400350d9e
+560:54 560:47-560:57 markdown 6061fd0400350d9e
+561:14 561:14-561:40 markdown 44cd664ae6669b6b
+561:23 561:14-561:40 markdown 44cd664ae6669b6b
+561:42 561:42-561:54 markdown 6061fd0400350d9e
+561:49 561:42-561:54 markdown 6061fd0400350d9e
+564:12 564:12-564:38 markdown 44cd664ae6669b6b
+564:21 564:12-564:38 markdown 44cd664ae6669b6b
+564:40 564:40-564:52 markdown 6061fd0400350d9e
+564:47 564:40-564:52 markdown 6061fd0400350d9e
+565:13 565:13-565:47 markdown 44cd664ae6669b6b
+565:22 565:13-565:47 markdown 44cd664ae6669b6b
+565:49 565:49-565:59 markdown 6061fd0400350d9e
+565:56 565:49-565:59 markdown 6061fd0400350d9e
+566:14 566:14-566:40 markdown 44cd664ae6669b6b
+566:23 566:14-566:40 markdown 44cd664ae6669b6b
+566:42 566:42-566:54 markdown 6061fd0400350d9e
+566:49 566:42-566:54 markdown 6061fd0400350d9e
+569:12 569:12-569:38 markdown 44cd664ae6669b6b
+569:21 569:12-569:38 markdown 44cd664ae6669b6b
+569:40 569:40-569:52 markdown 6061fd0400350d9e
+569:47 569:40-569:52 markdown 6061fd0400350d9e
+570:13 570:13-570:41 markdown 44cd664ae6669b6b
+570:22 570:13-570:41 markdown 44cd664ae6669b6b
+570:43 570:43-570:53 markdown 6061fd0400350d9e
+570:50 570:43-570:53 markdown 6061fd0400350d9e
+571:14 571:14-571:40 markdown 44cd664ae6669b6b
+571:23 571:14-571:40 markdown 44cd664ae6669b6b
+571:42 571:42-571:54 markdown 6061fd0400350d9e
+571:49 571:42-571:54 markdown 6061fd0400350d9e
+574:12 574:12-574:38 markdown 44cd664ae6669b6b
+574:21 574:12-574:38 markdown 44cd664ae6669b6b
+574:40 574:40-574:52 markdown 6061fd0400350d9e
+574:47 574:40-574:52 markdown 6061fd0400350d9e
+575:13 575:13-575:46 markdown 44cd664ae6669b6b
+575:22 575:13-575:46 markdown 44cd664ae6669b6b
+575:48 575:48-575:60 markdown 6061fd0400350d9e
+575:55 575:48-575:60 markdown 6061fd0400350d9e
+576:14 576:14-576:40 markdown 44cd664ae6669b6b
+576:23 576:14-576:40 markdown 44cd664ae6669b6b
+576:42 576:42-576:54 markdown 6061fd0400350d9e
+576:49 576:42-576:54 markdown 6061fd0400350d9e
+
+=== 0 src/lib/components/contribute/ContributeSubmitStep.svelte	hover.txt
+
+=== 0 src/lib/components/crypto/CryptoGrid.svelte	hover.txt
+
+=== 0 src/lib/components/crypto/CryptoPrice.svelte	hover.txt
+
+=== 0 src/lib/components/f1/F1Schedule.svelte	hover.txt
+
+=== 0 src/lib/components/f1/F1Standings.svelte	hover.txt
+
+=== 0 src/lib/components/nfl/NFLScores.svelte	hover.txt
+
+=== 0 src/lib/components/nfl/NFLStandings.svelte	hover.txt
+
+=== 0 src/lib/components/nhl/NHLScores.svelte	hover.txt
+
+=== 0 src/lib/components/nhl/NHLStandings.svelte	hover.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepAppearance.svelte	hover.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepCategories.svelte	hover.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepSections.svelte	hover.txt
+
+=== 0 src/lib/components/onthisday/OnThisDayEventTimeline.svelte	hover.txt
+
+=== 0 src/lib/components/onthisday/OnThisDayPeopleCarousel.svelte	hover.txt
+
+=== 207 src/lib/components/onthisday/OnThisDaySkeleton.svelte	hover.txt
+71:2 71:2-71:20 marked fe130696764ec259
+71:12 71:2-71:20 marked fe130696764ec259
+71:20 71:2-71:20 marked fe130696764ec259
+72:4 72:4-72:28 markdown 5bfde335f709dfb9
+72:11 72:4-72:28 markdown 5bfde335f709dfb9
+
+=== 757 src/lib/components/search/SearchInput.svelte	hover.txt
+217:2 217:2-217:32 marked 255b30366633dca3
+217:19 217:2-217:32 marked 255b30366633dca3
+217:25 217:2-217:32 marked 255b30366633dca3
+217:32 217:2-217:32 marked 255b30366633dca3
+218:4 218:4-218:30 markdown 5bfde335f709dfb9
+218:11 218:4-218:30 markdown 5bfde335f709dfb9
+219:4 219:4-219:18 markdown 8e6072be2336815a
+219:9 219:4-219:18 markdown 8e6072be2336815a
+220:4 220:4-220:24 markdown a00d980e7b8c34ac
+220:18 220:4-220:24 markdown a00d980e7b8c34ac
+223:2 223:2-223:38 marked 23335c02a6fb457c
+223:19 223:2-223:38 marked 23335c02a6fb457c
+223:25 223:2-223:38 marked 23335c02a6fb457c
+223:31 223:2-223:38 marked 23335c02a6fb457c
+223:38 223:2-223:38 marked 23335c02a6fb457c
+224:4 224:4-224:16 markdown 6061fd0400350d9e
+224:11 224:4-224:16 markdown 6061fd0400350d9e
+
+=== 0 src/lib/components/search/SearchModal.svelte	hover.txt
+
+=== 1084 src/lib/components/search/SearchResults.svelte	hover.txt
+612:2 612:2-612:15 marked 6b4f62f5a15fd6d4
+612:15 612:2-612:15 marked 6b4f62f5a15fd6d4
+613:4 613:4-613:24 markdown 9c48a48d1ce19a1f
+613:11 613:4-613:24 markdown 9c48a48d1ce19a1f
+614:4 614:4-614:17 markdown b2c65a8b4a95676c
+614:14 614:4-614:17 markdown b2c65a8b4a95676c
+615:4 615:4-615:25 markdown 63c19993c6da6572
+615:22 615:4-615:25 markdown 63c19993c6da6572
+616:4 616:4-616:32 markdown bd50ff072bc2ad5e
+616:22 616:4-616:32 markdown bd50ff072bc2ad5e
+617:4 617:4-617:20 markdown 5bc9581680e880f3
+617:12 617:4-617:20 markdown 5bc9581680e880f3
+622:6 622:6-622:26 markdown 44cd664ae6669b6b
+622:15 622:6-622:26 markdown 44cd664ae6669b6b
+623:6 623:6-623:28 markdown cbdaedf102ff1340
+623:22 623:6-623:28 markdown cbdaedf102ff1340
+626:6 626:6-626:26 markdown 44cd664ae6669b6b
+626:15 626:6-626:26 markdown 44cd664ae6669b6b
+627:6 627:6-627:28 markdown cbdaedf102ff1340
+627:22 627:6-627:28 markdown cbdaedf102ff1340
+631:2 631:2-631:24 marked 3e854ebb84a7702c
+631:24 631:2-631:24 marked 3e854ebb84a7702c
+632:4 632:4-632:38 markdown 11ff9b2a2d5e623e
+632:13 632:4-632:38 markdown 11ff9b2a2d5e623e
+
+=== 0 src/lib/components/settings/ContributeCategoryModal.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsAbout.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsAccount.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsAppearance.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsCategories.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsContentFilter.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsExperimental.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsFilters.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsGeneral.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsImagePreloading.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsLanguage.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsSections.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsStories.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SettingsSyncPrivacy.svelte	hover.txt
+
+=== 0 src/lib/components/settings/SyncSetupModal.svelte	hover.txt
+
+=== 0 src/lib/components/settings/snippets/DataLanguageSelector.svelte	hover.txt
+
+=== 0 src/lib/components/settings/snippets/LanguageSelector.svelte	hover.txt
+
+=== 0 src/lib/components/settings/snippets/SectionsList.svelte	hover.txt
+
+=== 0 src/lib/components/settings/snippets/StoryCountSlider.svelte	hover.txt
+
+=== 0 src/lib/components/settings/snippets/ThemeSelector.svelte	hover.txt
+
+=== 542 src/lib/components/story/CitationItem.svelte	hover.txt
+113:2 113:2-113:15 marked 6b4f62f5a15fd6d4
+113:15 113:2-113:15 marked 6b4f62f5a15fd6d4
+114:4 114:4-114:24 markdown 9c48a48d1ce19a1f
+114:11 114:4-114:24 markdown 9c48a48d1ce19a1f
+115:4 115:4-115:25 markdown 63c19993c6da6572
+115:22 115:4-115:25 markdown 63c19993c6da6572
+116:4 116:4-116:17 markdown b2c65a8b4a95676c
+116:14 116:4-116:17 markdown b2c65a8b4a95676c
+117:4 117:4-117:32 markdown bd50ff072bc2ad5e
+117:22 117:4-117:32 markdown bd50ff072bc2ad5e
+118:4 118:4-118:20 markdown 5bc9581680e880f3
+118:12 118:4-118:20 markdown 5bc9581680e880f3
+
+=== 2236 src/lib/components/story/CitationText.svelte	hover.txt
+646:2 646:2-646:19 marked 8af1ebdbf1079f0f
+646:19 646:2-646:19 marked 8af1ebdbf1079f0f
+647:4 647:4-647:18 markdown 9c48a48d1ce19a1f
+647:11 647:4-647:18 markdown 9c48a48d1ce19a1f
+650:2 650:2-650:49 marked 16eb95193e95e883
+650:19 650:2-650:49 marked 16eb95193e95e883
+650:49 650:2-650:49 marked 16eb95193e95e883
+651:4 651:4-651:19 markdown 9c48a48d1ce19a1f
+651:11 651:4-651:19 markdown 9c48a48d1ce19a1f
+654:2 654:2-654:19 marked e40e09228d6e788f
+654:19 654:2-654:19 marked e40e09228d6e788f
+655:4 655:4-655:18 markdown 9c48a48d1ce19a1f
+655:11 655:4-655:18 markdown 9c48a48d1ce19a1f
+658:2 658:2-658:26 marked a90ee7de48b06fff
+658:19 658:2-658:26 marked a90ee7de48b06fff
+658:26 658:2-658:26 marked a90ee7de48b06fff
+659:4 659:4-659:19 markdown 9c48a48d1ce19a1f
+659:11 659:4-659:19 markdown 9c48a48d1ce19a1f
+662:2 662:2-662:19 marked 04f9d2f4a300ada3
+662:19 662:2-662:19 marked 04f9d2f4a300ada3
+663:4 663:4-663:23 markdown a01e9ee13082d9b0
+663:14 663:4-663:23 markdown a01e9ee13082d9b0
+666:2 666:2-666:18 marked 48cb6d900af8b39e
+666:18 666:2-666:18 marked 48cb6d900af8b39e
+667:4 667:4-667:20 markdown 84ea4dcc11995a85
+667:15 667:4-667:20 markdown 84ea4dcc11995a85
+668:4 668:4-668:13 markdown 32217843fc8d8176
+668:10 668:4-668:13 markdown 32217843fc8d8176
+669:4 669:4-669:22 markdown 329371e2b106a7fd
+669:16 669:4-669:22 markdown 329371e2b106a7fd
+672:2 672:2-672:18 marked 6143d9f94a6b5aa2
+672:18 672:2-672:18 marked 6143d9f94a6b5aa2
+673:4 673:4-675:18 markdown 76405ffbd7d7428e
+673:14 673:4-675:18 markdown 76405ffbd7d7428e
+678:2 678:2-678:16 marked ce092ec29c2b3674
+678:16 678:2-678:16 marked ce092ec29c2b3674
+679:4 679:4-679:26 markdown a0b141eb9b64695b
+679:15 679:4-679:26 markdown a0b141eb9b64695b
+680:4 680:4-680:25 markdown 408b020db3c45d32
+680:16 680:4-680:25 markdown 408b020db3c45d32
+681:4 681:4-681:22 markdown a01e9ee13082d9b0
+681:14 681:4-681:22 markdown a01e9ee13082d9b0
+684:2 684:2-684:16 marked 882ebfcf456ffcf9
+684:16 684:2-684:16 marked 882ebfcf456ffcf9
+685:4 685:4-685:17 markdown 9c48a48d1ce19a1f
+685:11 685:4-685:17 markdown 9c48a48d1ce19a1f
+686:4 686:4-686:23 markdown 22bd5b873879e966
+686:15 686:4-686:23 markdown 22bd5b873879e966
+687:4 687:4-687:26 markdown b8a696511dba3e3a
+687:17 687:4-687:26 markdown b8a696511dba3e3a
+
+=== 0 src/lib/components/story/CitationTooltip.svelte	hover.txt
+
+=== 0 src/lib/components/story/SectionWrapper.svelte	hover.txt
+
+=== 451 src/lib/components/story/SelectableText.svelte	hover.txt
+255:3 255:3-255:26 markdown 44cd664ae6669b6b
+255:12 255:3-255:26 markdown 44cd664ae6669b6b
+258:3 258:3-258:27 markdown 44cd664ae6669b6b
+258:12 258:3-258:27 markdown 44cd664ae6669b6b
+261:3 261:3-261:26 markdown 44cd664ae6669b6b
+261:12 261:3-261:26 markdown 44cd664ae6669b6b
+265:1 265:1-265:16 marked df2fcb2cf8c61115
+265:16 265:1-265:16 marked df2fcb2cf8c61115
+266:2 266:2-266:29 markdown 11ff9b2a2d5e623e
+266:11 266:2-266:29 markdown 11ff9b2a2d5e623e
+
+=== 0 src/lib/components/story/SimplifyButton.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryActionItems.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryActions.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryCard.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryCardSkeleton.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryContentSkeleton.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryDidYouKnow.svelte	hover.txt
+
+=== 3186 src/lib/components/story/StoryHeader.svelte	hover.txt
+454:2 454:2-454:25 marked df05b1e1374b868f
+454:25 454:2-454:25 marked df05b1e1374b868f
+455:4 455:4-455:18 markdown 8e6072be2336815a
+455:9 455:4-455:18 markdown 8e6072be2336815a
+457:2 457:2-457:25 marked df05b1e1374b868f
+457:25 457:2-457:25 marked df05b1e1374b868f
+458:4 458:4-458:18 markdown 8e6072be2336815a
+458:9 458:4-458:18 markdown 8e6072be2336815a
+460:2 460:2-460:25 marked df05b1e1374b868f
+460:25 460:2-460:25 marked df05b1e1374b868f
+461:4 461:4-461:18 markdown 8e6072be2336815a
+461:9 461:4-461:18 markdown 8e6072be2336815a
+463:2 463:2-463:25 marked df05b1e1374b868f
+463:25 463:2-463:25 marked df05b1e1374b868f
+464:4 464:4-464:18 markdown 8e6072be2336815a
+464:9 464:4-464:18 markdown 8e6072be2336815a
+466:2 466:2-466:25 marked df05b1e1374b868f
+466:25 466:2-466:25 marked df05b1e1374b868f
+467:4 467:4-467:18 markdown 8e6072be2336815a
+467:9 467:4-467:18 markdown 8e6072be2336815a
+469:2 469:2-469:25 marked df05b1e1374b868f
+469:25 469:2-469:25 marked df05b1e1374b868f
+470:4 470:4-470:18 markdown 8e6072be2336815a
+470:9 470:4-470:18 markdown 8e6072be2336815a
+472:2 472:2-472:25 marked df05b1e1374b868f
+472:25 472:2-472:25 marked df05b1e1374b868f
+473:4 473:4-473:18 markdown 8e6072be2336815a
+473:9 473:4-473:18 markdown 8e6072be2336815a
+475:2 475:2-475:25 marked df05b1e1374b868f
+475:25 475:2-475:25 marked df05b1e1374b868f
+476:4 476:4-476:18 markdown 8e6072be2336815a
+476:9 476:4-476:18 markdown 8e6072be2336815a
+478:2 478:2-478:25 marked df05b1e1374b868f
+478:25 478:2-478:25 marked df05b1e1374b868f
+479:4 479:4-479:18 markdown 8e6072be2336815a
+479:9 479:4-479:18 markdown 8e6072be2336815a
+483:2 483:2-483:31 marked df05b1e1374b868f
+483:31 483:2-483:31 marked df05b1e1374b868f
+484:4 484:4-484:18 markdown 8e6072be2336815a
+484:9 484:4-484:18 markdown 8e6072be2336815a
+486:2 486:2-486:31 marked df05b1e1374b868f
+486:31 486:2-486:31 marked df05b1e1374b868f
+487:4 487:4-487:18 markdown 8e6072be2336815a
+487:9 487:4-487:18 markdown 8e6072be2336815a
+489:2 489:2-489:31 marked df05b1e1374b868f
+489:31 489:2-489:31 marked df05b1e1374b868f
+490:4 490:4-490:18 markdown 8e6072be2336815a
+490:9 490:4-490:18 markdown 8e6072be2336815a
+492:2 492:2-492:31 marked df05b1e1374b868f
+492:31 492:2-492:31 marked df05b1e1374b868f
+493:4 493:4-493:18 markdown 8e6072be2336815a
+493:9 493:4-493:18 markdown 8e6072be2336815a
+495:2 495:2-495:31 marked df05b1e1374b868f
+495:31 495:2-495:31 marked df05b1e1374b868f
+496:4 496:4-496:18 markdown 8e6072be2336815a
+496:9 496:4-496:18 markdown 8e6072be2336815a
+498:2 498:2-498:31 marked df05b1e1374b868f
+498:31 498:2-498:31 marked df05b1e1374b868f
+499:4 499:4-499:18 markdown 8e6072be2336815a
+499:9 499:4-499:18 markdown 8e6072be2336815a
+501:2 501:2-501:31 marked df05b1e1374b868f
+501:31 501:2-501:31 marked df05b1e1374b868f
+502:4 502:4-502:18 markdown 8e6072be2336815a
+502:9 502:4-502:18 markdown 8e6072be2336815a
+504:2 504:2-504:31 marked df05b1e1374b868f
+504:31 504:2-504:31 marked df05b1e1374b868f
+505:4 505:4-505:18 markdown 8e6072be2336815a
+505:9 505:4-505:18 markdown 8e6072be2336815a
+507:2 507:2-507:31 marked df05b1e1374b868f
+507:31 507:2-507:31 marked df05b1e1374b868f
+508:4 508:4-508:18 markdown 8e6072be2336815a
+508:9 508:4-508:18 markdown 8e6072be2336815a
+
+=== 178 src/lib/components/story/StoryHighlights.svelte	hover.txt
+151:2 151:2-151:49 marked df05b1e1374b868f
+151:49 151:2-151:49 marked df05b1e1374b868f
+152:4 152:4-152:29 markdown c796896080e8dd4f
+152:18 152:4-152:29 markdown c796896080e8dd4f
+
+=== 0 src/lib/components/story/StoryImage.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryInternationalReactions.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryListSection.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryPerspectives.svelte	hover.txt
+
+=== 178 src/lib/components/story/StoryQuote.svelte	hover.txt
+138:2 138:2-138:49 marked df05b1e1374b868f
+138:49 138:2-138:49 marked df05b1e1374b868f
+139:4 139:4-139:29 markdown c796896080e8dd4f
+139:18 139:4-139:29 markdown c796896080e8dd4f
+
+=== 0 src/lib/components/story/StorySectionManager.svelte	hover.txt
+
+=== 0 src/lib/components/story/StorySources.svelte	hover.txt
+
+=== 0 src/lib/components/story/StorySuggestedQnA.svelte	hover.txt
+
+=== 0 src/lib/components/story/StorySummary.svelte	hover.txt
+
+=== 0 src/lib/components/story/StoryTextSection.svelte	hover.txt
+
+=== 3601 src/lib/components/story/StoryTimeline.svelte	hover.txt
+129:2 129:2-129:11 marked a094a00dd04c394b
+129:11 129:2-129:11 marked a094a00dd04c394b
+130:4 130:4-130:22 markdown 087030378d355ce5
+130:12 130:4-130:22 markdown 087030378d355ce5
+131:4 131:4-131:19 markdown 408b020db3c45d32
+131:16 131:4-131:19 markdown 408b020db3c45d32
+134:2 134:2-134:16 marked afa6f92528605e20
+134:16 134:2-134:16 marked afa6f92528605e20
+135:4 135:4-135:22 markdown 087030378d355ce5
+135:12 135:4-135:22 markdown 087030378d355ce5
+136:4 136:4-136:17 markdown 9c48a48d1ce19a1f
+136:11 136:4-136:17 markdown 9c48a48d1ce19a1f
+137:4 137:4-137:24 markdown b2825af07f0ef024
+137:18 137:4-137:24 markdown b2825af07f0ef024
+140:2 140:2-140:27 marked 3829baae1d702826
+140:16 140:2-140:27 marked 3829baae1d702826
+140:27 140:2-140:27 marked 3829baae1d702826
+141:4 141:4-141:21 markdown b2825af07f0ef024
+141:18 141:4-141:21 markdown b2825af07f0ef024
+144:2 144:2-144:18 marked 68ebd003fbbe9124
+144:18 144:2-144:18 marked 68ebd003fbbe9124
+145:4 145:4-145:22 markdown 087030378d355ce5
+145:12 145:4-145:22 markdown 087030378d355ce5
+146:4 146:4-146:18 markdown 5c7ca4edc6dcc4f6
+146:15 146:4-146:18 markdown 5c7ca4edc6dcc4f6
+147:4 147:4-147:15 markdown 17e4e10758d72b88
+147:9 147:4-147:15 markdown 17e4e10758d72b88
+149:4 149:4-149:22 markdown 329371e2b106a7fd
+149:16 149:4-149:22 markdown 329371e2b106a7fd
+151:4 151:4-151:23 markdown 14f0cf1f2bfb2a16
+151:14 151:4-151:23 markdown 14f0cf1f2bfb2a16
+154:2 154:2-154:15 marked 9b4afb2ac5549f9b
+154:15 154:2-154:15 marked 9b4afb2ac5549f9b
+155:4 155:4-155:15 markdown 17e4e10758d72b88
+155:9 155:4-155:15 markdown 17e4e10758d72b88
+156:4 156:4-156:16 markdown 3afd81d167474656
+156:10 156:4-156:16 markdown 3afd81d167474656
+157:4 157:4-157:41 markdown 4ce119a38252a035
+157:20 157:4-157:41 markdown 4ce119a38252a035
+158:4 158:4-158:22 markdown 7ce2b98c1401a900
+158:17 158:4-158:22 markdown 7ce2b98c1401a900
+159:4 159:4-159:22 markdown 087030378d355ce5
+159:12 159:4-159:22 markdown 087030378d355ce5
+160:4 160:4-160:12 markdown 4887be07b242adaa
+160:7 160:4-160:12 markdown 4887be07b242adaa
+161:4 161:4-161:13 markdown c2f1e7ef90f7b85d
+161:8 161:4-161:13 markdown c2f1e7ef90f7b85d
+162:4 162:4-162:17 markdown 9c48a48d1ce19a1f
+162:11 162:4-162:17 markdown 9c48a48d1ce19a1f
+163:4 163:4-163:23 markdown 22bd5b873879e966
+163:15 163:4-163:23 markdown 22bd5b873879e966
+164:4 164:4-164:27 markdown 5d9092f96c57ea16
+164:19 164:4-164:27 markdown 5d9092f96c57ea16
+165:4 165:4-165:19 markdown f5d87eb78f886392
+165:13 165:4-165:19 markdown f5d87eb78f886392
+166:4 166:4-166:20 markdown 84ea4dcc11995a85
+166:15 166:4-166:20 markdown 84ea4dcc11995a85
+167:4 167:4-167:16 markdown 8e6072be2336815a
+167:9 167:4-167:16 markdown 8e6072be2336815a
+169:4 169:4-169:14 markdown 59cc5244bbbbd2dd
+169:11 169:4-169:14 markdown 59cc5244bbbbd2dd
+172:2 172:2-172:25 marked 524aea93d3b7fda5
+172:18 172:2-172:25 marked 524aea93d3b7fda5
+172:25 172:2-172:25 marked 524aea93d3b7fda5
+173:4 173:4-173:15 markdown 5bfde335f709dfb9
+173:11 173:4-173:15 markdown 5bfde335f709dfb9
+174:4 174:4-174:22 markdown 087030378d355ce5
+174:12 174:4-174:22 markdown 087030378d355ce5
+175:4 175:4-175:14 markdown 17e4e10758d72b88
+175:9 175:4-175:14 markdown 17e4e10758d72b88
+177:4 177:4-177:29 markdown 3afd81d167474656
+177:10 177:4-177:29 markdown 3afd81d167474656
+178:4 178:4-178:41 markdown 4ce119a38252a035
+178:20 178:4-178:41 markdown 4ce119a38252a035
+179:4 179:4-179:14 markdown c2f1e7ef90f7b85d
+179:8 179:4-179:14 markdown c2f1e7ef90f7b85d
+180:4 180:4-180:13 markdown 4887be07b242adaa
+180:7 180:4-180:13 markdown 4887be07b242adaa
+183:2 183:2-183:51 marked 67c19536361ab82b
+183:16 183:2-183:51 marked 67c19536361ab82b
+
+=== 0 src/lib/components/weather/Weather.svelte	hover.txt
+
+=== 0 src/routes/+error.svelte	hover.txt
+
+=== 0 src/routes/+layout.svelte	hover.txt
+
+=== 0 src/routes/+page.svelte	hover.txt
+
+=== 0 src/routes/[batchId=batchId]/+page.svelte	hover.txt
+
+=== 0 src/routes/[batchId=batchId]/[categoryId=categoryId]/+page.svelte	hover.txt
+
+=== 0 src/routes/[batchId=batchId]/[categoryId=categoryId]/[storyIndex]/+page.svelte	hover.txt
+
+=== 0 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/+page.svelte	hover.txt
+
+=== 0 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/[slug]/+page.svelte	hover.txt
+
+=== 0 src/routes/[categoryId=categoryId]/latest/+page.svelte	hover.txt
+
+=== 0 src/routes/about/+page.svelte	hover.txt
+
+=== 0 src/routes/contribute/+page.svelte	hover.txt
+
+=== 0 src/routes/latest/+page.svelte	hover.txt
+
+=== 0 src/routes/latest/[categoryId]/+page.svelte	hover.txt
+
+=== 0 src/routes/latest/[categoryId]/[storyIndex]/+page.svelte	hover.txt
+

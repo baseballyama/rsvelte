@@ -1,0 +1,51 @@
+# rsvelte pack 1
+=== 0 src/components/Util/Spacer.svelte	hover.txt
+
+=== 0 src/routes/breakpoints.svelte	hover.txt
+
+=== 0 src/routes/color.svelte	hover.txt
+
+=== 0 src/routes/components/buttons.svelte	hover.txt
+
+=== 0 src/routes/components/cards.svelte	hover.txt
+
+=== 0 src/routes/components/chips.svelte	hover.txt
+
+=== 0 src/routes/components/data-tables.svelte	hover.txt
+
+=== 0 src/routes/components/date-pickers.svelte	hover.txt
+
+=== 0 src/routes/components/dialogs.svelte	hover.txt
+
+=== 0 src/routes/components/images.svelte	hover.txt
+
+=== 0 src/routes/components/index.svelte	hover.txt
+
+=== 0 src/routes/components/lists.svelte	hover.txt
+
+=== 0 src/routes/components/menus.svelte	hover.txt
+
+=== 0 src/routes/components/navigation-drawers.svelte	hover.txt
+
+=== 0 src/routes/components/progress-indicators.svelte	hover.txt
+
+=== 0 src/routes/components/selection-controls.svelte	hover.txt
+
+=== 0 src/routes/components/sliders.svelte	hover.txt
+
+=== 0 src/routes/components/snackbars.svelte	hover.txt
+
+=== 0 src/routes/components/tabs.svelte	hover.txt
+
+=== 0 src/routes/components/text-fields.svelte	hover.txt
+
+=== 0 src/routes/components/tooltips.svelte	hover.txt
+
+=== 0 src/routes/components/treeviews.svelte	hover.txt
+
+=== 0 src/routes/dark-mode.svelte	hover.txt
+
+=== 0 src/routes/index.svelte	hover.txt
+
+=== 0 src/routes/typography.svelte	hover.txt
+

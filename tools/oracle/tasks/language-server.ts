@@ -34,8 +34,14 @@ interface HtmlSymbol {
 	location: { range: { start: Position; end: Position } };
 }
 
-interface Hover {
-	contents: string | { kind: string; value: string };
+/** A string a language marks, as code in it. */
+interface MarkedString {
+	language: string;
+	value: string;
+}
+
+interface Hover<Contents = string | { kind: string; value: string }> {
+	contents: Contents;
 	range: { start: Position; end: Position };
 }
 
@@ -65,6 +71,10 @@ interface HtmlPlugin {
 export interface CssPlugin {
 	getFoldingRanges(document: ServerDocument): FoldingRange[];
 	getDocumentSymbols(document: ServerDocument): HtmlSymbol[];
+	doHover(
+		document: ServerDocument,
+		position: Position,
+	): Hover<string | { kind: string; value: string } | (string | MarkedString)[]> | null;
 }
 
 interface Documents {

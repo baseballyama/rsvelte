@@ -1,0 +1,1607 @@
+# rsvelte pack 1
+=== 0 src/lib/components/base/APITable.svelte	hover.txt
+
+=== 0 src/lib/components/base/ComponentDocPage.svelte	hover.txt
+
+=== 0 src/lib/components/base/InfoPopover.svelte	hover.txt
+
+=== 0 src/lib/components/base/InstallComponent.svelte	hover.txt
+
+=== 0 src/lib/components/base/PackageBadges.svelte	hover.txt
+
+=== 0 src/lib/components/base/TableOfContents.svelte	hover.txt
+
+=== 0 src/lib/components/base/toc/toc.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/github-icon.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/google-icon.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-01.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-02.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-03.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-04.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-05.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-06.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-07.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-08.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/login-09.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/login/logo-icon.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-01.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-02.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-03.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-04.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-05.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-06.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-07.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-09.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-13.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-14.svelte	hover.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-15.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/comparator/comparator-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/contact/contact-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/contact/contact-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/content/content-five.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/content/content-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/content/content-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/content/content-seven.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/content/content-six.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/content/content-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/content/content-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/cta/cta-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/cta/cta-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/cta/cta-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/faq/faq-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/faq/faq-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/faq/faq-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/faq/faq-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/card-decorator.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-card.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-eight.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-eleven.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-five.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-fourteen.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-nine.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-seven.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-six.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-ten.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-thirteen.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-twelve.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/feature/feature-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/footer/footer-five.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/footer/footer-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/footer/footer-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/footer/footer-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/footer/footer-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/forgot-password/forgot-password-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/forgot-password/forgot-password-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-eight.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-nine.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-seven.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-eight.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-five.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-nine.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-seven.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-six.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/hero/hero-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-card.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv2.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv4.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv5.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv7.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv8.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-eight.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-five.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-seven.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-six.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/integration/integration-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/login/login-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/login/login-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/login/login-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logos/Gemini.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logos/GooglePaLM.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logos/MagicUI.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logos/MediaWiki.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logos/Replit.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/logos/VSCodium.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-five.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/signup/signup-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/signup/signup-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/signup/signup-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/stats/stats-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/stats/stats-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/stats/stats-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/stats/stats-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/team/team-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/team/team-two.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-five.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-four.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-one.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-six.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-three.svelte	hover.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-two.svelte	hover.txt
+
+=== 0 src/lib/components/icons/code.svelte	hover.txt
+
+=== 0 src/lib/components/icons/css.svelte	hover.txt
+
+=== 0 src/lib/components/icons/github.svelte	hover.txt
+
+=== 0 src/lib/components/icons/linkedin.svelte	hover.txt
+
+=== 0 src/lib/components/icons/markdown.svelte	hover.txt
+
+=== 0 src/lib/components/icons/mcp.svelte	hover.txt
+
+=== 0 src/lib/components/icons/svelte.svelte	hover.txt
+
+=== 0 src/lib/components/icons/terminal.svelte	hover.txt
+
+=== 0 src/lib/components/icons/twitter.svelte	hover.txt
+
+=== 0 src/lib/components/icons/typescript.svelte	hover.txt
+
+=== 0 src/lib/components/icons/youtube.svelte	hover.txt
+
+=== 0 src/lib/components/layout/DocsPageShell.svelte	hover.txt
+
+=== 0 src/lib/components/layout/DocsSidebar.svelte	hover.txt
+
+=== 0 src/lib/components/layout/nav-main.svelte	hover.txt
+
+=== 0 src/lib/components/layout/nav-projects.svelte	hover.txt
+
+=== 0 src/lib/components/layout/nav-secondary.svelte	hover.txt
+
+=== 0 src/lib/components/layout/nav-user.svelte	hover.txt
+
+=== 0 src/lib/components/logos/azure-devops.svelte	hover.txt
+
+=== 0 src/lib/components/logos/bitbucket.svelte	hover.txt
+
+=== 0 src/lib/components/logos/bun.svelte	hover.txt
+
+=== 0 src/lib/components/logos/github.svelte	hover.txt
+
+=== 0 src/lib/components/logos/gitlab.svelte	hover.txt
+
+=== 0 src/lib/components/logos/npm.svelte	hover.txt
+
+=== 0 src/lib/components/logos/pnpm.svelte	hover.txt
+
+=== 0 src/lib/components/logos/registry-kit.svelte	hover.txt
+
+=== 0 src/lib/components/logos/yarn.svelte	hover.txt
+
+=== 0 src/lib/components/magic/CompareImgBlock.svelte	hover.txt
+
+=== 672 src/lib/components/magic/Marquee.svelte	hover.txt
+50:3 50:3-50:28 markdown 44cd664ae6669b6b
+50:12 50:3-50:28 markdown 44cd664ae6669b6b
+53:3 53:3-53:31 markdown 44cd664ae6669b6b
+53:12 53:3-53:31 markdown 44cd664ae6669b6b
+59:3 59:3-59:28 markdown 44cd664ae6669b6b
+59:12 59:3-59:28 markdown 44cd664ae6669b6b
+62:3 62:3-62:31 markdown 44cd664ae6669b6b
+62:12 62:3-62:31 markdown 44cd664ae6669b6b
+66:1 66:1-66:17 marked 0558633331149463
+66:17 66:1-66:17 marked 0558633331149463
+67:2 67:2-67:52 markdown 11ff9b2a2d5e623e
+67:11 67:2-67:52 markdown 11ff9b2a2d5e623e
+70:1 70:1-70:26 marked f49de21adc6eff3a
+70:26 70:1-70:26 marked f49de21adc6eff3a
+71:2 71:2-71:61 markdown 11ff9b2a2d5e623e
+71:11 71:2-71:61 markdown 11ff9b2a2d5e623e
+
+=== 0 src/lib/components/magic/ProgressiveBlur.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Blockquote.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Divider.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/H1.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/H2.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/H3.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Link.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/ListItem.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/OrderedList.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Paragraph.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Step.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Steps.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Strong.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Table.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Tbody.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Td.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Th.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Thead.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/Tr.svelte	hover.txt
+
+=== 0 src/lib/components/markdown/UnorderedList.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcomparator/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcontact/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcontent/four.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcontent/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcontent/three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcontent/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcta/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcta/three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mcta/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/eight.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/eleven.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/feature-table.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/five.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/four.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/nine.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/seven.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/six.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/ten.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfeature/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfooter/four.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfooter/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfooter/three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mfooter/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mforgot-password/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/five/hero-five.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/four/header.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/four/hero-four.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/one/header.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/one/hero-one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/six/hero-six.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/three/hero-three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/two/header.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mhero/two/hero-two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mintegration/integration-card.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mintegration/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mintegration/three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mintegration/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mlogin/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mlogocloud/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mlogocloud/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mpricing/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mpricing/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/msignup/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mstats/four.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mstats/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mstats/three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mstats/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mteam/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mteam/two.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mtestimonial/five.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mtestimonial/four.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mtestimonial/one.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mtestimonial/three.svelte	hover.txt
+
+=== 0 src/lib/components/mist/mtestimonial/two.svelte	hover.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-agent-logo.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-agent-option.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-copy-init.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-docs-link.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-registry-option.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-group-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-provider.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add-registry-logo.svelte	hover.txt
+
+=== 0 src/lib/components/ui/add/add.svelte	hover.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	hover.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	hover.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	hover.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	hover.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	hover.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	hover.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	hover.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	hover.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb.svelte	hover.txt
+
+=== 0 src/lib/components/ui/button/animated-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/card/card-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/card/card-description.svelte	hover.txt
+
+=== 0 src/lib/components/ui/card/card-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/card/card-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/card/card-title.svelte	hover.txt
+
+=== 0 src/lib/components/ui/card/card.svelte	hover.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	hover.txt
+
+=== 0 src/lib/components/ui/code/code-copy-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/code/code-overflow.svelte	hover.txt
+
+=== 2839 src/lib/components/ui/code/code.svelte	hover.txt
+36:1 36:1-36:15 marked df05b1e1374b868f
+36:15 36:1-36:15 marked df05b1e1374b868f
+37:2 37:2-37:30 marked 6c66d01494cb9f95
+37:30 37:2-37:30 marked 6c66d01494cb9f95
+38:3 38:3-38:38 markdown 8e6072be2336815a
+38:8 38:3-38:38 markdown 8e6072be2336815a
+39:3 39:3-39:54 markdown 6c3c80e0efa9d724
+39:13 39:3-39:54 markdown 6c3c80e0efa9d724
+40:3 40:3-40:56 markdown 84ea4dcc11995a85
+40:14 40:3-40:56 markdown 84ea4dcc11995a85
+41:3 41:3-41:64 markdown 10677f3eb6f1efb5
+41:18 41:3-41:64 markdown 10677f3eb6f1efb5
+46:1 46:1-46:49 marked df05b1e1374b868f
+46:49 46:1-46:49 marked df05b1e1374b868f
+47:2 47:2-47:37 markdown 8e6072be2336815a
+47:7 47:2-47:37 markdown 8e6072be2336815a
+48:2 48:2-48:53 markdown 6c3c80e0efa9d724
+48:12 48:2-48:53 markdown 6c3c80e0efa9d724
+49:2 49:2-49:55 markdown 84ea4dcc11995a85
+49:13 49:2-49:55 markdown 84ea4dcc11995a85
+50:2 50:2-50:63 markdown 10677f3eb6f1efb5
+50:17 50:2-50:63 markdown 10677f3eb6f1efb5
+53:1 53:1-53:19 marked df05b1e1374b868f
+53:19 53:1-53:19 marked df05b1e1374b868f
+55:2 55:2-55:26 markdown 4669a9f26d9f7c13
+55:20 55:2-55:26 markdown 4669a9f26d9f7c13
+56:2 56:2-56:23 markdown daf059db50984691
+56:17 56:2-56:23 markdown daf059db50984691
+59:1 59:1-59:73 marked df05b1e1374b868f
+59:73 59:1-59:73 marked df05b1e1374b868f
+61:2 61:2-61:30 markdown 02009b223a2721f5
+61:12 61:2-61:30 markdown 02009b223a2721f5
+64:1 64:1-64:24 marked df05b1e1374b868f
+64:24 64:1-64:24 marked df05b1e1374b868f
+66:2 66:2-66:21 markdown 88bb89388fe33743
+66:15 66:2-66:21 markdown 88bb89388fe33743
+67:2 67:2-67:29 markdown 559a4d1c3831820f
+67:22 67:2-67:29 markdown 559a4d1c3831820f
+70:1 70:1-70:26 marked df05b1e1374b868f
+70:26 70:1-70:26 marked df05b1e1374b868f
+71:2 71:2-71:21 markdown 88bb89388fe33743
+71:15 71:2-71:21 markdown 88bb89388fe33743
+72:2 72:2-72:27 markdown d3bc5fc754578386
+72:19 72:2-72:27 markdown d3bc5fc754578386
+75:1 75:1-75:40 marked df05b1e1374b868f
+75:40 75:1-75:40 marked df05b1e1374b868f
+76:2 76:2-76:24 markdown 5bfde335f709dfb9
+76:9 76:2-76:24 markdown 5bfde335f709dfb9
+77:2 77:2-77:25 markdown d3bc5fc754578386
+77:19 77:2-77:25 markdown d3bc5fc754578386
+78:2 78:2-78:23 markdown 9c48a48d1ce19a1f
+78:9 78:2-78:23 markdown 9c48a48d1ce19a1f
+79:2 79:2-79:15 markdown 17e4e10758d72b88
+79:7 79:2-79:15 markdown 17e4e10758d72b88
+80:2 80:2-80:22 markdown 329371e2b106a7fd
+80:14 80:2-80:22 markdown 329371e2b106a7fd
+81:2 81:2-81:19 markdown 5b618f05c79b9be3
+81:12 81:2-81:19 markdown 5b618f05c79b9be3
+84:1 84:1-84:40 marked df05b1e1374b868f
+84:40 84:1-84:40 marked df05b1e1374b868f
+88:1 88:1-88:37 marked df05b1e1374b868f
+88:37 88:1-88:37 marked df05b1e1374b868f
+92:1 92:1-92:42 marked df05b1e1374b868f
+92:42 92:1-92:42 marked df05b1e1374b868f
+96:1 96:1-96:19 marked df05b1e1374b868f
+96:19 96:1-96:19 marked df05b1e1374b868f
+100:1 100:1-100:32 marked df05b1e1374b868f
+100:32 100:1-100:32 marked df05b1e1374b868f
+
+=== 0 src/lib/components/ui/code/multiple-code.svelte	hover.txt
+
+=== 0 src/lib/components/ui/code/single-code-filename.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	hover.txt
+
+=== 0 src/lib/components/ui/copy-button/copy-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/frame/frame-description.svelte	hover.txt
+
+=== 0 src/lib/components/ui/frame/frame-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/frame/frame-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/frame/frame-panel.svelte	hover.txt
+
+=== 0 src/lib/components/ui/frame/frame-title.svelte	hover.txt
+
+=== 0 src/lib/components/ui/frame/frame.svelte	hover.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	hover.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	hover.txt
+
+=== 0 src/lib/components/ui/mist/button/button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/mist/card/card-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/mist/card/card-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/mist/card/card.svelte	hover.txt
+
+=== 0 src/lib/components/ui/mist/textarea/textarea.svelte	hover.txt
+
+=== 251 src/lib/components/ui/pm-command/pm-command.svelte	hover.txt
+88:1 88:1-88:14 marked c068b0020ce38af2
+88:14 88:1-88:14 marked c068b0020ce38af2
+89:2 89:2-89:26 markdown 4669a9f26d9f7c13
+89:20 89:2-89:26 markdown 4669a9f26d9f7c13
+90:2 90:2-90:23 markdown daf059db50984691
+90:17 90:2-90:23 markdown daf059db50984691
+
+=== 0 src/lib/components/ui/preview-component/preview-component.svelte	hover.txt
+
+=== 0 src/lib/components/ui/preview-component/preview-frame.svelte	hover.txt
+
+=== 0 src/lib/components/ui/progress/progress.svelte	hover.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	hover.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	hover.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table-body.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table-caption.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table-cell.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table-head.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table-row.svelte	hover.txt
+
+=== 0 src/lib/components/ui/table/table.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/toggle/toggle.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-provider.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip.svelte	hover.txt
+
+=== 0 src/lib/components/ui/veil/button/button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/veil/card/card-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/veil/card/card.svelte	hover.txt
+
+=== 0 src/lib/components/ui/veil/input/input.svelte	hover.txt
+
+=== 0 src/lib/components/ui/veil/textarea/textarea.svelte	hover.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-four.svelte	hover.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/contact/contact-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/contact/contact-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/content/content-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/content/content-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/content/content-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-four.svelte	hover.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/features/features-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/features/features-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/features/features-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/footer-five.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/footer-four.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/footer-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/footer-six.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/footer-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/footer-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/social-media-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/footer/theme-switcher.svelte	hover.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/header/header-four.svelte	hover.txt
+
+=== 0 src/lib/components/veil/header/header-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/header/header-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/hero/hero-five.svelte	hover.txt
+
+=== 0 src/lib/components/veil/hero/hero-four.svelte	hover.txt
+
+=== 0 src/lib/components/veil/hero/hero-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/hero/hero-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/hero/hero-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/integration/integration-illustration-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/integration/integration-illustration.svelte	hover.txt
+
+=== 0 src/lib/components/veil/integration/integration-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/integration/integration-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/login/login-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/login/login-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/login/login-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/logo-cloud/logo-cloud-one.svelte	hover.txt
+
+=== 674 src/lib/components/veil/logo-cloud/logo-cloud-two.svelte	hover.txt
+79:1 79:1-79:11 marked fb2994bea8b68eb5
+79:11 79:1-79:11 marked fb2994bea8b68eb5
+80:2 80:2-80:65 markdown 11ff9b2a2d5e623e
+80:11 80:2-80:65 markdown 11ff9b2a2d5e623e
+85:3 85:3-85:13 markdown 6061fd0400350d9e
+85:10 85:3-85:13 markdown 6061fd0400350d9e
+86:3 86:3-86:30 markdown 44cd664ae6669b6b
+86:12 86:3-86:30 markdown 44cd664ae6669b6b
+87:3 87:3-87:20 markdown ec71819de422c546
+87:9 87:3-87:20 markdown ec71819de422c546
+91:3 91:3-91:13 markdown 6061fd0400350d9e
+91:10 91:3-91:13 markdown 6061fd0400350d9e
+92:3 92:3-92:27 markdown 44cd664ae6669b6b
+92:12 92:3-92:27 markdown 44cd664ae6669b6b
+93:3 93:3-93:18 markdown ec71819de422c546
+93:9 93:3-93:18 markdown ec71819de422c546
+
+=== 0 src/lib/components/veil/pricing/pricing-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/pricing/pricing-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/pricing/pricing-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/signup/signup-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/signup/signup-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/signup/signup-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/stats/stats-four.svelte	hover.txt
+
+=== 0 src/lib/components/veil/stats/stats-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/stats/stats-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/stats/stats-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/team/team-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/team/team-two.svelte	hover.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-four.svelte	hover.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-one.svelte	hover.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-three.svelte	hover.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-two.svelte	hover.txt
+
+=== 0 src/lib/components/web/BlockPreview.svelte	hover.txt
+
+=== 0 src/lib/components/web/CodeEditor.svelte	hover.txt
+
+=== 0 src/lib/components/web/Logo.svelte	hover.txt
+
+=== 0 src/lib/components/web/MistBlockPreview.svelte	hover.txt
+
+=== 0 src/lib/components/web/PreviewInstallAdd.svelte	hover.txt
+
+=== 0 src/lib/seo/SEO.svelte	hover.txt
+
+=== 0 src/lib/svgs/beacon.svelte	hover.txt
+
+=== 0 src/lib/svgs/bolt.svelte	hover.txt
+
+=== 0 src/lib/svgs/cisco.svelte	hover.txt
+
+=== 0 src/lib/svgs/claude.svelte	hover.txt
+
+=== 0 src/lib/svgs/clerk.svelte	hover.txt
+
+=== 0 src/lib/svgs/figma.svelte	hover.txt
+
+=== 0 src/lib/svgs/firebase-full.svelte	hover.txt
+
+=== 0 src/lib/svgs/firebase.svelte	hover.txt
+
+=== 0 src/lib/svgs/hulu.svelte	hover.txt
+
+=== 0 src/lib/svgs/linear.svelte	hover.txt
+
+=== 0 src/lib/svgs/send-feedback.svelte	hover.txt
+
+=== 0 src/lib/svgs/slack.svelte	hover.txt
+
+=== 0 src/lib/svgs/sponsor-project.svelte	hover.txt
+
+=== 0 src/lib/svgs/spotify.svelte	hover.txt
+
+=== 0 src/lib/svgs/supabase-full.svelte	hover.txt
+
+=== 0 src/lib/svgs/supabase.svelte	hover.txt
+
+=== 0 src/lib/svgs/svelte.svelte	hover.txt
+
+=== 0 src/lib/svgs/twilio.svelte	hover.txt
+
+=== 0 src/lib/svgs/vercel-full.svelte	hover.txt
+
+=== 0 src/lib/svgs/vercel.svelte	hover.txt
+
+=== 0 src/lib/web/docs/DocsCodeBlock.svelte	hover.txt
+
+=== 0 src/lib/web/docs/Sidebar.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/BlocksCards.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/CategoryNavigation.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/FeatureSection.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/FeatureSectionTwo.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/Header.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/Logo.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/MCPDialog.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/MistCategoryNav.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/SearchComponent.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/SiteFooter.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/SiteHero.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/ThemeToggle.svelte	hover.txt
+
+=== 0 src/lib/web/layouts/VeilCategoryNav.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/+layout.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/comparator/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/contact/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/content/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/cta/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/faq/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/feature/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/footer/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/forgot-password/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/hero/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/integration/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/login/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/logocloud/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/pricing/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/signup/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/stats/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/team/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/(comps)/testimonial/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/+layout.svelte	hover.txt
+
+=== 0 src/routes/(app)/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/docs/+layout.svelte	hover.txt
+
+=== 0 src/routes/(app)/docs/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/docs/installation/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/docs/mcp/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/docs/sponsors/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/+layout.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/comparator/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/contact/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/content/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/cta/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/feature/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/footer/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/forgot-password/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/hero/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/integrations/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/login/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/logocloud/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/pricing/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/signup/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/stats/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/team/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/mist/testimonials/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/templates/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/v2-docs/+layout.svelte	hover.txt
+
+=== 0 src/routes/(app)/v2-docs/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/v2-docs/installation/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/v2-docs/mcp/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/v2-docs/mist-theme/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/v2-docs/sponsors/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/v2-docs/veil-theme/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/+layout.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/call-to-action/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/comparator/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/contact/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/content/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/faqs/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/features/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/footer/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/forgot-password/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/header/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/hero/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/integration/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/login/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/logo-cloud/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/pricing/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/signup/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/stats/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/team/+page.svelte	hover.txt
+
+=== 0 src/routes/(app)/veil/testimonial/+page.svelte	hover.txt
+
+=== 0 src/routes/+layout.svelte	hover.txt
+
+=== 0 src/routes/preview/+layout.svelte	hover.txt
+
+=== 0 src/routes/preview/comparator/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/contact/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/contact/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/content/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/content/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/content/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/content/seven/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/content/six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/content/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/content/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/cta/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/cta/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/cta/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/faq/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/faq/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/faq/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/faq/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/eight/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/eleven/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/fourteen/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/nine/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/seven/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/ten/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/thirteen/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/twelve/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/feature/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/footer/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/footer/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/footer/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/footer/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/footer/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/forgot-password/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/forgot-password/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/eight/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/nine/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/seven/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/hero/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/eight/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/seven/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/integration/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/login/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/login/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/login/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/logocloud/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/logocloud/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/logocloud/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/comparator/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/contact/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/content/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/content/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/content/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/content/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/cta/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/cta/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/cta/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/eight/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/eleven/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/nine/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/seven/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/ten/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/feature/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/footer/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/footer/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/footer/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/footer/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/forgot-password/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/hero/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/hero/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/hero/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/hero/six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/hero/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/hero/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/integration/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/integration/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/integration/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/login/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/logocloud/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/logocloud/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/pricing/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/pricing/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/signup/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/stats/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/stats/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/stats/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/stats/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/team/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/team/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/testimonial/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/testimonial/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/testimonial/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/testimonial/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/mist/testimonial/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/pricing/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/pricing/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/pricing/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/pricing/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/pricing/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/signup/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/signup/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/signup/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/stats/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/stats/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/stats/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/stats/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/team/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/team/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/testimonial/five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/testimonial/four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/testimonial/one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/testimonial/six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/testimonial/three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/testimonial/two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/contact/contact-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/contact/contact-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/content/content-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/content/content-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/content/content-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/features/features-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/features/features-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/features/features-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/footer/footer-five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/footer/footer-four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/footer/footer-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/footer/footer-six/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/footer/footer-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/footer/footer-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/header/header-four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/header/header-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/header/header-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/header/header-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/hero/hero-five/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/hero/hero-four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/hero/hero-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/hero/hero-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/hero/hero-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/integration/integration-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/integration/integration-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/login/login-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/login/login-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/login/login-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/logo-cloud/logo-cloud-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/logo-cloud/logo-cloud-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/signup/signup-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/signup/signup-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/signup/signup-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/stats/stats-four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/stats/stats-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/stats/stats-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/stats/stats-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/team/team-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/team/team-two/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-four/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-one/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-three/+page.svelte	hover.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-two/+page.svelte	hover.txt
+
