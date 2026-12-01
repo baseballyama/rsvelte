@@ -7,7 +7,7 @@
 
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
-use rsvelte_stylesheet_syntax::language_service::{self, Kind as Token};
+use rsvelte_stylesheet_syntax::language_service::{self, Kind as Token, Token as Scanned};
 use rsvelte_stylesheet_syntax::syntax_tree::{
     Combinator, ComplexSelector, Declaration, Rule, RuleKind, Simple,
 };
@@ -15,6 +15,7 @@ use rsvelte_stylesheet_syntax::syntax_tree::{
 use super::reading::{AtRule, Body, at_rule, is_keyframes};
 
 mod expression;
+mod media;
 mod supports;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -39,6 +40,8 @@ pub(crate) enum Kind {
     /// A compound selector.
     SimpleSelector,
     ElementName,
+    /// `svg|` before an element name.
+    NamespacePrefix,
     Class,
     Id,
     Attribute,
@@ -65,6 +68,11 @@ pub(crate) enum Kind {
     FunctionArgument,
     Prio,
     Media,
+    MediaQuery,
+    MediaCondition,
+    MediaFeature,
+    /// A ratio such as `16/9` in a media feature.
+    RatioValue,
     Supports,
     SupportsCondition,
     Keyframe,
@@ -301,17 +309,32 @@ impl Builder<'_> {
             } else {
                 super::without_trailing_comments(prelude, self.sheet).end_offset
             };
-            Span::new(start, end)
+            // The parser reads these three to their `;`.
+            let to_semicolon = ["charset", "namespace", "layer"]
+                .iter()
+                .any(|own| name_text.eq_ignore_ascii_case(own));
+            let semicolon =
+                (language_service::tokens(self.text, Span::new(end, rule.span.end_offset)))
+                    .first()
+                    .filter(|token| to_semicolon && token.kind == Token::Semicolon)
+                    .map(|token| token.span.end_offset);
+            Span::new(start, semicolon.unwrap_or(end))
         };
         match at_rule(name_text, body) {
             AtRule::Unknown => {
-                let span = block.map_or_else(without_block, |b| Span::new(start, b.end_offset));
+                // The parser skips the rest without a node, so the at-rule ends at its name.
+                let span = Span::new(start, name.end_offset);
                 let node = self.nodes.add(parent, Kind::UnknownAtRule, Some(span));
-                self.nodes
-                    .add(node, Kind::Node, Some(Span::new(start, name.end_offset)));
+                self.nodes.add(node, Kind::Node, Some(span));
             }
             AtRule::Opaque => {
-                self.nodes.add(parent, Kind::AtRule, Some(without_block()));
+                let node = self.nodes.add(parent, Kind::AtRule, Some(without_block()));
+                if name_text.eq_ignore_ascii_case("namespace") {
+                    let tokens = language_service::tokens(self.text, prelude);
+                    if let Some(first) = tokens.first().filter(|token| token.kind == Token::Ident) {
+                        self.nodes.add(node, Kind::Identifier, Some(first.span));
+                    }
+                }
             }
             AtRule::Block { body, media } => {
                 let keyframes = is_keyframes(name_text);
@@ -332,6 +355,13 @@ impl Builder<'_> {
                     if kind == Kind::Supports {
                         let tokens = language_service::tokens(self.text, prelude);
                         supports::condition(self.nodes, node, &tokens, self.text);
+                    } else if name_text.eq_ignore_ascii_case("container") {
+                        let tokens = language_service::tokens(self.text, prelude);
+                        media::containers(self.nodes, node, &tokens, self.text);
+                    } else if kind == Kind::Media && name_text.eq_ignore_ascii_case("media") {
+                        let list = self.nodes.add(node, Kind::Node, Some(prelude));
+                        let tokens = language_service::tokens(self.text, prelude);
+                        media::queries(self.nodes, list, &tokens, self.text);
                     } else {
                         let kind = if kind == Kind::Keyframe {
                             Kind::Identifier
@@ -392,8 +422,27 @@ impl Builder<'_> {
             }
         };
         let node = self.nodes.add(parent, kind, Some(simple.span()));
+        if let Simple::NamespacedType { span, name } = simple {
+            let prefix = Span::new(span.start_offset, name.start_offset);
+            let prefix_node = self.nodes.add(node, Kind::NamespacePrefix, Some(prefix));
+            // The prefix without its `|`, which `*` and an empty prefix leave out.
+            let tokens = language_service::tokens(self.text, prefix);
+            if let Some(first) = tokens.first().filter(|token| token.kind == Token::Ident) {
+                self.nodes
+                    .add(prefix_node, Kind::Identifier, Some(first.span));
+            }
+        }
         if let Some(name) = name {
             self.nodes.add(node, Kind::Identifier, Some(name));
+        }
+        match simple {
+            Simple::Attribute { span, name, .. } => self.attribute(node, *span, *name),
+            Simple::PseudoClass {
+                arguments: Some(arguments),
+                selectors,
+                ..
+            } if selectors.is_empty() => self.arguments(node, *arguments),
+            _ => {}
         }
         if let Simple::PseudoClass { selectors, .. } | Simple::PseudoElement { selectors, .. } =
             simple
@@ -403,6 +452,51 @@ impl Builder<'_> {
             let list = self.nodes.add(node, Kind::Node, Some(span));
             for selector in selectors {
                 self.selector(list, selector);
+            }
+        }
+    }
+
+    /// The name, the operator and the value of the attribute selector `node`.
+    fn attribute(&mut self, node: NodeId, span: Span, name: Span) {
+        self.nodes.add(node, Kind::Identifier, Some(name));
+        let rest = Span::new(name.end_offset, span.end_offset);
+        let tokens = language_service::tokens(self.text, rest);
+        let mut at = 0;
+        if let Some(operator) = expression::operator(self.nodes, &tokens, self.text, &mut at) {
+            self.nodes.attach(node, operator);
+            if let Some(value) = expression::binary(self.nodes, &tokens, self.text, &mut at) {
+                self.nodes.attach(node, value);
+            }
+        }
+    }
+
+    /// The arguments of a pseudo-class the compiler reads no selectors in, such as `2n + 1` or
+    /// `en`: names alone the parser reads as selectors, anything else as terms.
+    fn arguments(&mut self, node: NodeId, arguments: Span) {
+        let tokens = language_service::tokens(self.text, arguments);
+        let names = (tokens.iter()).all(|token| matches!(token.kind, Token::Ident | Token::Comma));
+        if !names {
+            for read in expression::nth(self.nodes, &tokens, self.text) {
+                self.nodes.attach(node, read);
+            }
+            return;
+        }
+        let spanning = |tokens: &[Scanned]| Some(tokens.first()?.span.to(tokens.last()?.span));
+        let Some(all) = spanning(&tokens) else {
+            return;
+        };
+        let list = self.nodes.add(node, Kind::Node, Some(all));
+        for group in tokens.split(|token| token.kind == Token::Comma) {
+            let Some(span) = spanning(group) else {
+                continue;
+            };
+            let selector = self.nodes.add(list, Kind::Selector, Some(span));
+            for name in group {
+                let compound = self
+                    .nodes
+                    .add(selector, Kind::SimpleSelector, Some(name.span));
+                let element = self.nodes.add(compound, Kind::ElementName, Some(name.span));
+                self.nodes.add(element, Kind::Identifier, Some(name.span));
             }
         }
     }
@@ -433,8 +527,15 @@ impl Builder<'_> {
         self.nodes
             .add(property_node, Kind::Identifier, Some(property));
         let tokens = language_service::tokens(self.text, declaration.value);
-        let end = expression::value(self.nodes, node, &tokens, self.text, custom, semicolon)
-            .unwrap_or(colon + 1);
+        let end = expression::value(
+            self.nodes,
+            node,
+            &tokens,
+            self.text,
+            custom,
+            semicolon.is_some(),
+        )
+        .unwrap_or(colon + 1);
         self.nodes.nodes[node.0 as usize].span = Some(Span::new(property.start_offset, end));
     }
 }
