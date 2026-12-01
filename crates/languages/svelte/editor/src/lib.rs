@@ -10,6 +10,7 @@ pub mod folding;
 pub mod hover;
 pub mod markup;
 mod outline;
+pub mod selection;
 pub mod stylesheet;
 pub mod symbols;
 
@@ -35,6 +36,7 @@ pub fn register(registry: &mut Registry) {
     registry.task(stylesheet::symbols::StylesheetSymbols);
     registry.task(folding::Folding);
     registry.task(hover::Hovers);
+    registry.task(selection::Selections);
     registry.task(symbols::Symbols);
 }
 

@@ -2516,10 +2516,14 @@ dependencies = [
 name = "rsvelte_svelte_editor"
 version = "0.7.6"
 dependencies = [
+ "oxc_ast",
+ "oxc_ast_visit",
+ "oxc_span",
  "oxc_syntax",
  "rsvelte_kernel",
  "rsvelte_stylesheet_syntax",
  "rsvelte_svelte_syntax",
+ "rsvelte_typescript_tree",
  "sha2",
 ]
 
