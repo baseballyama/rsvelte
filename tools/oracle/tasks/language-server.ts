@@ -81,6 +81,25 @@ export interface CssPlugin {
 		document: ServerDocument,
 		position: Position,
 	): Promise<{ isIncomplete: boolean; items: CompletionItem[] } | null>;
+	getDocumentColors(document: ServerDocument): { color: Color; range: Range }[];
+	getColorPresentations(
+		document: ServerDocument,
+		range: Range,
+		color: Color,
+	): { label: string; textEdit?: { range: Range; newText: string } }[];
+}
+
+/** A color as the server gives it, each part from 0 to 1. */
+interface Color {
+	red: number;
+	green: number;
+	blue: number;
+	alpha: number;
+}
+
+interface Range {
+	start: Position;
+	end: Position;
 }
 
 interface Documents {

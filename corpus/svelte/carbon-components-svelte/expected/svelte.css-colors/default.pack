@@ -1,0 +1,1300 @@
+# rsvelte pack 1
+=== 0 docs/src/App.svelte	colors.txt
+
+=== 0 docs/src/components/ComponentTocLabel.svelte	colors.txt
+
+=== 0 docs/src/components/HomePageActions.svelte	colors.txt
+
+=== 0 docs/src/pages/[...404].svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Accordion/BatchDisableAccordion.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Accordion/ExpandableAccordion.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/BadgeIndicator/FormattedCount.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Breadcrumbs/Breadcrumbs.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/Breakpoint.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/BreakpointObserver.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Button/AdjacentIconOnlyButtons.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Button/ProgrammaticFocus.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Button/SelectedIconOnlyButton.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxGroupReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Checkbox/MultipleCheckboxes.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ClickableTile/ReactiveClickableTile.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetAsync.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetCustomText.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetDisabledMulti.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetExpanded.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetFeedback.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideButtons.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideCopyButton.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideShowMore.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetInModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetMultiLine.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetOverride.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetPortalTooltip.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetRowCounts.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetSyntaxHighlight.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipAlignment.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipPosition.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetWrapText.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/HiddenCodeSnippet.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/AllowCustomValue.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ClearFilterOnOpen.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxClear.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxHighlightMatch.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxPortalMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxSlot.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBox.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBoxCustomLabel.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ReactiveComboBox.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ScrollEndComboBox.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadComboBox.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadCustomFilter.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeItemHeight.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeOverscan.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeThreshold.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherConditional.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuNested.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuOptionProps.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuPreventDefault.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuRadioGroupNested.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuSelectableNested.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTarget.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTargets.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonAsync.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonInModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonOverride.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonPortalTooltip.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputAsync.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputInModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputPortalTooltip.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableAppendColumns.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableColumnVisibility.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableCustomCellRowState.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCells.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCellsRefreshCells.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandIcon.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandableZebra.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExport.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFilterMode.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFooter.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableHeaderWidth.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonExpandableRows.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonSelectableRows.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTablePagination.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableRowClass.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortPreventDefault.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortProp.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/StickyHeaderMaxHeight.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeMaxVisibleRows.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeOverscan.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeRowHeight.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizedDataTable.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerAllowInput.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCalendarInstance.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCloseOnSelect.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCustomFormat.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDialog.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDisableAnimation.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerFlatpickrProps.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerLocale.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMinMax.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonth.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthCustomFormat.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthProgrammatic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerNonEnglishLocale.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerPopover.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerProgrammatic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerRange.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerSingle.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYear.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYearProgrammatic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dialog/Dialog.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogCloseTriggers.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogPreventOutsideClick.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dialog/ModalDialog.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Disclosure/ReactiveDisclosure.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dropdown/DropdownPortalMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dropdown/DropdownSlot.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dropdown/ScrollToSelected.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeItemHeight.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeOverscan.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeThreshold.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ExpandableTile/ExpandableTileReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderClearFiles.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderDropContainerValidation.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderMaxFileSize.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesCustom.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesPrepend.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPerFileStatus.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPreventDuplicate.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderProgrammaticInputAccess.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalBasic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDialog.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDirection.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicAlign.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicWidth.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalOverflow.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalPopover.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalSlotDirection.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/FluidForm/FluidFormModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/AspectRatioColumns.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/CondensedGrid.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/FullWidthGrid.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/Grid.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/NarrowGrid.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/OffsetColumns.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/PaddedGrid.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Grid/ResponsiveGrid.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ImageLoader/ProgrammaticImageLoader.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/InlineNotification/InlineNotificationReusable.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Loading/Loading.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuBasic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuDirection.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicAlign.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicWidth.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDanger.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDividers.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemIcons.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemNested.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemShortcuts.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuScrollable.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeLarge.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeMedium.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonKeepOpen.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonRadioGroup.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonScrollable.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonComposedModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalHideCloseButton.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPreventClose.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPrimaryButtonLoading.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerComposedModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthComposedModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/Modal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalButtonWithIcon.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalCustomFocus.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalExtraSmall.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalHideCloseButton.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalLarge.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalMultiple.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventClose.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventOutsideClick.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPrimaryButtonLoading.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalScrollingContent.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalSmall.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithDropdowns.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithForm.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/PassiveModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Modal/ProgressModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectFuzzyFilter.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectHighlightMatch.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectPortalMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSelectAll.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSlot.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSortedItems.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeItemHeight.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeOverscan.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeThreshold.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueBasic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueDeduplication.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueMax.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueOffsets.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePersistent.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePosition.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueRemove.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueUpdate.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputDecimal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputEmpty.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputStepperEvents.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuCancelableClose.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPortalMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPreventDefault.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuScrollable.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Pagination/PageWindow.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/PaginationNav/PaginationNavReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/PasswordInput/ResetPasswordModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputBindable.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputProgrammatic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputUx.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Popover/WithButton.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Portal/BasicPortal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Portal/ComposedModalPortal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTagPortal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTargetPortal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Portal/ModalPortal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Portal/MultiplePortals.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ProgressIndicator/ProgrammaticProgressIndicator.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonStandalone.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactiveOneWay.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveList.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListExpressive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListFlatArray.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrdered.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrderedNative.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListStableKeys.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Search/SearchExpandableReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Search/SearchReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFilter.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFuzzyOptions.svelte	colors.txt
+
+=== 471 docs/src/pages/framed/SearchMenu/CustomHighlight.svelte	colors.txt
+48:16-48:23 0.9450980392156862 0.7607843137254902 0.10588235294117647 1	rgb(241, 194, 27)	#f1c21b	hsl(47, 88%, 53%)	hwb(47 11% 5%)	lab(80.38% 3.13 78.51)	lch(80.38% 78.57 87.71)	oklab(83.212% -0.00129 0.16547)	oklch(83.212% 0.16547 90.445)
+49:11-49:18 0.08627450980392157 0.08627450980392157 0.08627450980392157 1	rgb(22, 22, 22)	#161616	hsl(0, 0%, 9%)	hwb(0 9% 91%)	lab(7.25% 0 0)	lch(7.25% 0 296.81)	oklab(20.019000000000002% 0 -0.00002)	oklch(20.019% 0.00002 271.152)
+
+=== 0 docs/src/pages/framed/SearchMenu/DefaultSearchMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/DisabledItems.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/GroupedResults.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/RecentSearches.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SearchInputSkeleton.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeDecoupled.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraLarge.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraSmall.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeLarge.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeSmall.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SkeletonState.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Select/SelectReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactiveOneWay.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/SessionStorage/SessionStorageObject.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Stack/StackHorizontalGap.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Stack/StackVerticalGap.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/StructuredList/StructuredListMultiSelect.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsConditional.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissible.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleContainer.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleIcons.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsNavigation.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflow.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowContainer.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowDismissible.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowIconOnly.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowTall.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsVerticalOverflow.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagIconReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetCustomOverflowTooltip.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetDismissible.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetGap.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMaxVisible.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMultiline.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetOverflow.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/Theme.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdown.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdownCustom.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemePersist.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelect.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelectCustom.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggle.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggleCustom.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeTokens.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/ToastNotification/ToastNotificationReusable.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Toggle/ToggleReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchClear.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionEvents.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconReactive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeView.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewActive.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewAutoCollapse.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckbox.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxCompact.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxIndependent.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseAll.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseNodes.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCompact.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewEvents.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandAll.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandNodes.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpanded.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterById.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterNodes.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewIcons.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewInlineEditing.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLazyLoad.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLinks.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectDeep.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectNode.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectShallow.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewPerformance.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNode.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNodeOptions.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewSlot.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewVirtualizeLazy.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/Header.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderMultipleSwitcher.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNav.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavClassic.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavCustomBreakpoint.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavExternalLinks.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavFixed.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavRail.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSearchMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSideNavItems.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSwitcher.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderUtilities.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithModal.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithToast.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/PersistedHamburgerMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenu.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuDefaultAvatar.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuSimple.svelte	colors.txt
+
+=== 0 docs/src/pages/framed/UserAvatar/UserAvatarModal.svelte	colors.txt
+
+=== 0 docs/src/pages/index.svelte	colors.txt
+
+=== 0 e2e/fixtures/AccordionFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/AccordionNestedFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/BreadcrumbFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/BreakpointFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ButtonFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/CheckboxFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/CheckboxGroupFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ClickableTileFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ComboBoxFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ComboButtonFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ComposedModalFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ContainedListFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ContentSwitcherFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ContextMenuFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/CopyButtonFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/DataTableFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/DataTableOverflowMenuFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/DataTableVirtualFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/DatePickerFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/DatePickerTopLayerFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/DialogFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/DropdownFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ExpandableTileFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/FileUploaderAdvancedFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/FileUploaderFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/FloatingPortalDialogFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/FloatingPortalFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/FloatingPortalIntrinsicFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/FloatingPortalPopoverFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/InlineNotificationFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ItemsResyncFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/LinkFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/LocalStorageFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/MenuButtonFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ModalFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ModalWithDropdownsFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/MultiSelectFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/NotificationQueueFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/NumberInputFixture.svelte	colors.txt
+
+=== 226 e2e/fixtures/OverflowMenuFixture.svelte	colors.txt
+30:16-30:23 0.8784313725490196 0.8784313725490196 0.8784313725490196 1	rgb(224, 224, 224)	#e0e0e0	hsl(0, 0%, 88%)	hwb(0 88% 12%)	lab(89.18% 0 -0.01)	lch(89.18% 0.01 296.81)	oklab(90.67% 0 -0.0001)	oklch(90.67% 0.0001 271.152)
+
+=== 0 e2e/fixtures/PaginationFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/PaginationNavFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/PasswordInputFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/PinCodeInputFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/PopoverFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/PortalFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ProgressIndicatorFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/RadioButtonGroupFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/RadioTileFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/RangeSliderFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/SearchFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/SearchMenuFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/SelectFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/SelectableTileFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/SessionStorageFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/SliderFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/StructuredListFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TabsFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TabsOverflowFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TagFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TextAreaFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TextInputFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ThemeFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TimePickerFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ToastNotificationFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/ToggleFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionModalFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TooltipFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TooltipIconFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TooltipIconModalFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TooltipIconReactiveFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TooltipNarrowContainerFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TreeViewFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TreeViewMultiselectFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/TreeViewVirtualizeFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/UIShellFixture.svelte	colors.txt
+
+=== 0 e2e/fixtures/UserAvatarGroupFixture.svelte	colors.txt
+
+=== 0 examples/rollup/src/App.svelte	colors.txt
+
+=== 0 examples/sveltekit/src/routes/+layout.svelte	colors.txt
+
+=== 0 examples/sveltekit/src/routes/+page.svelte	colors.txt
+
+=== 0 examples/vite/src/App.svelte	colors.txt
+
+=== 0 src/ContextMenu/ContextMenuDivider.svelte	colors.txt
+
+=== 0 src/UIShell/HeaderPanelDivider.svelte	colors.txt
+
+=== 0 src/UIShell/HeaderPanelLinks.svelte	colors.txt
+
+=== 0 src/UIShell/HeaderUtilities.svelte	colors.txt
+
+=== 0 src/UIShell/ProfileMenuDivider.svelte	colors.txt
+
+=== 0 src/UIShell/SideNavItems.svelte	colors.txt
+
+=== 0 tests/Accordion/Accordion.disabled.test.svelte	colors.txt
+
+=== 0 tests/Accordion/Accordion.programmatic.test.svelte	colors.txt
+
+=== 0 tests/Accordion/Accordion.single.test.svelte	colors.txt
+
+=== 0 tests/AspectRatio/AspectRatio.test.svelte	colors.txt
+
+=== 0 tests/BadgeIndicator/BadgeIndicator.test.svelte	colors.txt
+
+=== 0 tests/Box/Box.test.svelte	colors.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.ariaCurrent.test.svelte	colors.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.labelText.test.svelte	colors.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.noTrailingSlash.test.svelte	colors.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.size.test.svelte	colors.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton-sm.test.svelte	colors.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton.test.svelte	colors.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.test.svelte	colors.txt
+
+=== 0 tests/Breakpoint/Breakpoints.test.svelte	colors.txt
+
+=== 0 tests/Button/Button.test.svelte	colors.txt
+
+=== 0 tests/Button/ButtonPortalAdjacent.test.svelte	colors.txt
+
+=== 0 tests/Button/HeaderGlobalActionPortal.test.svelte	colors.txt
+
+=== 0 tests/Checkbox/Checkbox.skeleton.test.svelte	colors.txt
+
+=== 0 tests/Checkbox/Checkbox.slot.test.svelte	colors.txt
+
+=== 0 tests/Checkbox/CheckboxGroupStaticSelected.test.svelte	colors.txt
+
+=== 0 tests/Checkbox/CheckboxReadonlyChange.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCopyButton.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCustomEvents.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandable.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandedByDefault.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetInline.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetMultiline.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsButton.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSingle.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSpan.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithCustomCopyText.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithHideShowMore.test.svelte	colors.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithWrapText.test.svelte	colors.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/ComboBox/ComboBox.slot.test.svelte	colors.txt
+
+=== 0 tests/ComboBox/ComboBoxDuplicateIds.test.svelte	colors.txt
+
+=== 0 tests/ComboBox/ComboBoxGenerics.test.svelte	colors.txt
+
+=== 0 tests/ComboBox/ComboBoxIconSlots.test.svelte	colors.txt
+
+=== 0 tests/ComboBox/ComboBoxItemIcon.test.svelte	colors.txt
+
+=== 0 tests/ComboButton/ComboButton.slot.test.svelte	colors.txt
+
+=== 0 tests/ComposedModal/ComposedModalFocusReturn.test.svelte	colors.txt
+
+=== 0 tests/ComposedModal/ComposedModalStacked.test.svelte	colors.txt
+
+=== 0 tests/ContainedList/ContainedList.labelChildren.test.svelte	colors.txt
+
+=== 0 tests/ContainedList/ContainedListItem.action.test.svelte	colors.txt
+
+=== 0 tests/ContainedList/ContainedListItem.href.test.svelte	colors.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.custom.test.svelte	colors.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.disabled.test.svelte	colors.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.iconOnlyMixed.test.svelte	colors.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrast.test.svelte	colors.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrastIconOnly.test.svelte	colors.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.nested.test.svelte	colors.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.size.test.svelte	colors.txt
+
+=== 0 tests/ContextMenu/ContextMenu.target.test.svelte	colors.txt
+
+=== 0 tests/ContextMenu/ContextMenuOption.slot.test.svelte	colors.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableCustomBoth.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableCustomDescription.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableCustomSlots.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableDeepNesting.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableExpandIcon.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableExpandableDuplicateIds.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableExplicitGenerics.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableHiddenColumnSearch.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableRefilterOnRowsChange.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DataTableSkeleton.test.svelte	colors.txt
+
+=== 0 tests/DataTable/DuplicateDataTables.test.svelte	colors.txt
+
+=== 0 tests/DataTable/ToolbarSearchGenerics.test.svelte	colors.txt
+
+=== 0 tests/DatePicker/DatePicker.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/DatePicker/DatePickerInput.slot.test.svelte	colors.txt
+
+=== 0 tests/Disclosure/DisclosureSummaryProp.test.svelte	colors.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/Dropdown/Dropdown.slot.test.svelte	colors.txt
+
+=== 0 tests/Dropdown/DropdownDuplicateIds.test.svelte	colors.txt
+
+=== 0 tests/Dropdown/DropdownGenerics.test.svelte	colors.txt
+
+=== 0 tests/Dropdown/DropdownIconSlots.test.svelte	colors.txt
+
+=== 0 tests/Dropdown/DropdownItemIcon.test.svelte	colors.txt
+
+=== 0 tests/FileUploader/FileUploaderButton.slot.test.svelte	colors.txt
+
+=== 0 tests/FileUploader/FileUploaderDropContainer.slot.test.svelte	colors.txt
+
+=== 0 tests/Heading/Heading.test.svelte	colors.txt
+
+=== 0 tests/IconIndicator/IconIndicator.test.svelte	colors.txt
+
+=== 0 tests/InlineLoading/InlineLoading.test.svelte	colors.txt
+
+=== 0 tests/InlineNotification/InlineNotificationActionHref.test.svelte	colors.txt
+
+=== 0 tests/InlineNotification/InlineNotificationCustom.test.svelte	colors.txt
+
+=== 0 tests/InlineNotification/InlineNotificationSubtitleSlot.test.svelte	colors.txt
+
+=== 0 tests/InlineNotification/InlineNotificationTitleSlot.test.svelte	colors.txt
+
+=== 0 tests/Link/Link.test.svelte	colors.txt
+
+=== 0 tests/Link/OutboundLink.test.svelte	colors.txt
+
+=== 0 tests/Loading/Loading.test.svelte	colors.txt
+
+=== 0 tests/LocalStorage/LocalStorage.test.svelte	colors.txt
+
+=== 0 tests/Menu/MenuItem.slot.test.svelte	colors.txt
+
+=== 0 tests/Menu/MenuItem.test.svelte	colors.txt
+
+=== 0 tests/MenuButton/MenuButton.slot.test.svelte	colors.txt
+
+=== 0 tests/Modal/ModalFocusReturn.test.svelte	colors.txt
+
+=== 0 tests/Modal/ModalStacked.test.svelte	colors.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/MultiSelect/MultiSelect.slot.test.svelte	colors.txt
+
+=== 0 tests/MultiSelect/MultiSelectDuplicateIds.test.svelte	colors.txt
+
+=== 0 tests/MultiSelect/MultiSelectGenerics.test.svelte	colors.txt
+
+=== 0 tests/MultiSelect/MultiSelectItemToStringId.test.svelte	colors.txt
+
+=== 0 tests/NumberInput/NumberInput.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/NumberInput/NumberInputCustom.test.svelte	colors.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.allDisabled.test.svelte	colors.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabled.test.svelte	colors.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabledLink.test.svelte	colors.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.preventDefault.test.svelte	colors.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuItem.icons.test.svelte	colors.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuPrimaryFocus.test.svelte	colors.txt
+
+=== 0 tests/PasswordInput/PasswordInput.slot.test.svelte	colors.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/Portal/Portal.multiple.test.svelte	colors.txt
+
+=== 0 tests/ProgressBar/ProgressBar.slot.test.svelte	colors.txt
+
+=== 0 tests/ProgressBar/ProgressBar.test.svelte	colors.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepIconSlot.test.svelte	colors.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepStandalone.test.svelte	colors.txt
+
+=== 0 tests/RadioButton/RadioButtonCustom.test.svelte	colors.txt
+
+=== 0 tests/RadioButton/RadioButtonReadonlyChange.test.svelte	colors.txt
+
+=== 0 tests/RadioTile/RadioTile.group.test.svelte	colors.txt
+
+=== 0 tests/RadioTile/RadioTile.single.test.svelte	colors.txt
+
+=== 0 tests/RadioTile/RadioTileCustom.test.svelte	colors.txt
+
+=== 0 tests/RecursiveList/RecursiveList.hierarchy.test.svelte	colors.txt
+
+=== 0 tests/RecursiveList/RecursiveList.test.svelte	colors.txt
+
+=== 0 tests/Search/Search.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/Search/Search.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/Search/Search.slot.test.svelte	colors.txt
+
+=== 0 tests/Search/SearchSkeleton.test.svelte	colors.txt
+
+=== 0 tests/SearchMenu/SearchMenuSkeleton.test.svelte	colors.txt
+
+=== 0 tests/Select/Select.falsy.test.svelte	colors.txt
+
+=== 0 tests/Select/Select.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/Select/Select.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/Select/Select.skeleton.test.svelte	colors.txt
+
+=== 0 tests/Select/Select.slot.test.svelte	colors.txt
+
+=== 0 tests/SessionStorage/SessionStorage.test.svelte	colors.txt
+
+=== 0 tests/ShapeIndicator/ShapeIndicator.test.svelte	colors.txt
+
+=== 0 tests/Snippets/Snippets.test.svelte	colors.txt
+
+=== 0 tests/Stack/Stack.test.svelte	colors.txt
+
+=== 0 tests/StructuredList/StructuredListCustom.test.svelte	colors.txt
+
+=== 0 tests/StructuredList/StructuredListCustomIcon.test.svelte	colors.txt
+
+=== 0 tests/StructuredList/StructuredListInputStandalone.test.svelte	colors.txt
+
+=== 0 tests/Tabs/TabIconSecondaryLabel.test.svelte	colors.txt
+
+=== 0 tests/Tabs/TabSecondaryLabel.test.svelte	colors.txt
+
+=== 0 tests/Tabs/TabsAllDisabled.test.svelte	colors.txt
+
+=== 0 tests/Tag/SelectableTag.test.svelte	colors.txt
+
+=== 0 tests/Tag/Tag.test.svelte	colors.txt
+
+=== 0 tests/TagSet/TagSet.customTooltip.test.svelte	colors.txt
+
+=== 0 tests/Text/Text.test.svelte	colors.txt
+
+=== 0 tests/TextArea/TextArea.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/TextArea/TextArea.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/TextArea/TextAreaCustom.test.svelte	colors.txt
+
+=== 0 tests/TextInput/TextInput.fluidSkeleton.test.svelte	colors.txt
+
+=== 0 tests/TextInput/TextInputCustom.test.svelte	colors.txt
+
+=== 0 tests/TextInput/TextInputInlineLabelChildren.test.svelte	colors.txt
+
+=== 0 tests/Theme/ThemeDropdown.test.svelte	colors.txt
+
+=== 0 tests/Theme/ThemeDropdownCustom.test.svelte	colors.txt
+
+=== 0 tests/Theme/ThemeSelect.test.svelte	colors.txt
+
+=== 0 tests/Theme/ThemeSelectCustom.test.svelte	colors.txt
+
+=== 0 tests/Theme/ThemeSelectExported.svelte	colors.txt
+
+=== 0 tests/Theme/ThemeToggle.test.svelte	colors.txt
+
+=== 0 tests/Theme/ThemeToggleCustom.test.svelte	colors.txt
+
+=== 0 tests/Tile/RadioTileStandalone.test.svelte	colors.txt
+
+=== 0 tests/Tile/SelectableTileGroup.slot.test.svelte	colors.txt
+
+=== 0 tests/Tile/SelectableTileStandalone.test.svelte	colors.txt
+
+=== 0 tests/Tile/Tile.test.svelte	colors.txt
+
+=== 0 tests/Tile/TileGroup.slot.test.svelte	colors.txt
+
+=== 0 tests/TimePicker/TimePicker.fluidForm.test.svelte	colors.txt
+
+=== 0 tests/TimePicker/TimePickerSelect.slot.test.svelte	colors.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCaptionSlot.test.svelte	colors.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCustom.test.svelte	colors.txt
+
+=== 0 tests/ToastNotification/ToastNotificationSubtitleSlot.test.svelte	colors.txt
+
+=== 0 tests/ToastNotification/ToastNotificationTitleSlot.test.svelte	colors.txt
+
+=== 0 tests/Toggle/ToggleSkeleton.slot.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipAlignments.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipCustomContent.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipCustomIcon.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipDefault.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipDirections.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipEvents.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipFooterFocus.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipFooterStandalone.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipHideIcon.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipNoLabel.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipOpen.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipPortalDirections.test.svelte	colors.txt
+
+=== 0 tests/Tooltip/TooltipTwoInstancesFocus.test.svelte	colors.txt
+
+=== 0 tests/TooltipDefinition/TooltipDefinitionPortal.test.svelte	colors.txt
+
+=== 0 tests/TooltipIcon/TooltipIconPortal.test.svelte	colors.txt
+
+=== 0 tests/TreeView/TreeView.getNode.test.svelte	colors.txt
+
+=== 0 tests/TreeView/TreeView.showNode.idEscape.test.svelte	colors.txt
+
+=== 0 tests/TreeView/TreeView.slot.test.svelte	colors.txt
+
+=== 0 tests/TreeView/TreeViewDuplicateIds.test.svelte	colors.txt
+
+=== 0 tests/UIShell/Header.slot.test.svelte	colors.txt
+
+=== 0 tests/UIShell/HeaderAction.slot.test.svelte	colors.txt
+
+=== 0 tests/UIShell/HeaderGlobalAction.badge.test.svelte	colors.txt
+
+=== 0 tests/UIShell/HeaderNavItemIcon.test.svelte	colors.txt
+
+=== 0 tests/UIShell/HeaderNavKeyboard.test.svelte	colors.txt
+
+=== 0 tests/UIShell/HeaderSearchIcon.test.svelte	colors.txt
+
+=== 0 tests/UIShell/HeaderSwitcher.test.svelte	colors.txt
+
+=== 0 tests/UIShell/HeaderUtilities.test.svelte	colors.txt
+
+=== 0 tests/UIShell/ProfileMenuHeader.test.svelte	colors.txt
+
+=== 0 tests/UIShell/ProfileMenuItem.test.svelte	colors.txt
+
+=== 0 tests/UIShell/ProfileMenuList.test.svelte	colors.txt
+
+=== 0 tests/UserAvatar/UserAvatar.test.svelte	colors.txt
+
+=== 0 tests/UserAvatarGroup/UserAvatarGroup.test.svelte	colors.txt
+

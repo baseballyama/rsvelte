@@ -1,0 +1,43 @@
+# rsvelte pack 1
+=== 0 examples/basic-routing/src/App.svelte	colors.txt
+
+=== 0 examples/basic-routing/src/routes/Home.svelte	colors.txt
+
+=== 0 examples/basic-routing/src/routes/Name.svelte	colors.txt
+
+=== 0 examples/basic-routing/src/routes/NotFound.svelte	colors.txt
+
+=== 0 examples/basic-routing/src/routes/Wild.svelte	colors.txt
+
+=== 0 examples/dynamic-imports/src/App.svelte	colors.txt
+
+=== 0 examples/dynamic-imports/src/routes/Home.svelte	colors.txt
+
+=== 0 examples/dynamic-imports/src/routes/Loading.svelte	colors.txt
+
+=== 0 examples/dynamic-imports/src/routes/Wild.svelte	colors.txt
+
+=== 0 src/Router.svelte	colors.txt
+
+=== 0 test/app/src/App.svelte	colors.txt
+
+=== 0 test/app/src/routes/Catalog.svelte	colors.txt
+
+=== 0 test/app/src/routes/Foo.svelte	colors.txt
+
+=== 0 test/app/src/routes/Home.svelte	colors.txt
+
+=== 0 test/app/src/routes/Loading.svelte	colors.txt
+
+=== 0 test/app/src/routes/Lucky.svelte	colors.txt
+
+=== 0 test/app/src/routes/Name.svelte	colors.txt
+
+=== 0 test/app/src/routes/Nested.svelte	colors.txt
+
+=== 0 test/app/src/routes/NotFound.svelte	colors.txt
+
+=== 0 test/app/src/routes/Regex.svelte	colors.txt
+
+=== 0 test/app/src/routes/Wild.svelte	colors.txt
+

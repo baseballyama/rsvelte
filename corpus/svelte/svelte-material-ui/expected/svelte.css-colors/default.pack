@@ -1,0 +1,944 @@
+# rsvelte pack 1
+=== 0 packages/accordion/src/Accordion.svelte	colors.txt
+
+=== 0 packages/accordion/src/Header.svelte	colors.txt
+
+=== 0 packages/accordion/src/Panel.svelte	colors.txt
+
+=== 0 packages/autocomplete/src/Autocomplete.svelte	colors.txt
+
+=== 0 packages/badge/src/Badge.svelte	colors.txt
+
+=== 0 packages/banner/src/Banner.svelte	colors.txt
+
+=== 0 packages/banner/src/Fixed.svelte	colors.txt
+
+=== 0 packages/bottom-app-bar/src/AutoAdjust.svelte	colors.txt
+
+=== 0 packages/bottom-app-bar/src/BottomAppBar.svelte	colors.txt
+
+=== 0 packages/bottom-app-bar/src/Section.svelte	colors.txt
+
+=== 0 packages/button/src/Button.svelte	colors.txt
+
+=== 0 packages/button/src/Group.svelte	colors.txt
+
+=== 0 packages/card/src/ActionButtons.svelte	colors.txt
+
+=== 0 packages/card/src/ActionIcons.svelte	colors.txt
+
+=== 0 packages/card/src/Actions.svelte	colors.txt
+
+=== 0 packages/card/src/Card.svelte	colors.txt
+
+=== 0 packages/card/src/Content.svelte	colors.txt
+
+=== 0 packages/card/src/Media.svelte	colors.txt
+
+=== 0 packages/card/src/MediaContent.svelte	colors.txt
+
+=== 0 packages/card/src/PrimaryAction.svelte	colors.txt
+
+=== 0 packages/checkbox/src/Checkbox.svelte	colors.txt
+
+=== 0 packages/chip-input/src/ChipInput.svelte	colors.txt
+
+=== 0 packages/chips/src/Checkmark.svelte	colors.txt
+
+=== 0 packages/chips/src/Chip.svelte	colors.txt
+
+=== 0 packages/chips/src/ChipSet.svelte	colors.txt
+
+=== 0 packages/chips/src/LeadingIcon.svelte	colors.txt
+
+=== 0 packages/chips/src/Text.svelte	colors.txt
+
+=== 0 packages/chips/src/TrailingAction.svelte	colors.txt
+
+=== 0 packages/chips/src/TrailingIcon.svelte	colors.txt
+
+=== 0 packages/circular-progress/src/CircularProgress.svelte	colors.txt
+
+=== 0 packages/common/src/CommonIcon.svelte	colors.txt
+
+=== 0 packages/common/src/CommonLabel.svelte	colors.txt
+
+=== 0 packages/common/src/ContextFragment.svelte	colors.txt
+
+=== 0 packages/common/src/SmuiElement.svelte	colors.txt
+
+=== 0 packages/common/src/Svg.svelte	colors.txt
+
+=== 0 packages/common/src/classadder/ClassAdder.svelte	colors.txt
+
+=== 0 packages/data-table/src/Body.svelte	colors.txt
+
+=== 0 packages/data-table/src/Cell.svelte	colors.txt
+
+=== 0 packages/data-table/src/DataTable.svelte	colors.txt
+
+=== 0 packages/data-table/src/Head.svelte	colors.txt
+
+=== 0 packages/data-table/src/Pagination.svelte	colors.txt
+
+=== 0 packages/data-table/src/Row.svelte	colors.txt
+
+=== 0 packages/dialog/src/Actions.svelte	colors.txt
+
+=== 0 packages/dialog/src/CloseTooltipWrapper.svelte	colors.txt
+
+=== 0 packages/dialog/src/Content.svelte	colors.txt
+
+=== 0 packages/dialog/src/Dialog.svelte	colors.txt
+
+=== 0 packages/dialog/src/Header.svelte	colors.txt
+
+=== 0 packages/dialog/src/Title.svelte	colors.txt
+
+=== 0 packages/drawer/src/AppContent.svelte	colors.txt
+
+=== 0 packages/drawer/src/Content.svelte	colors.txt
+
+=== 0 packages/drawer/src/Drawer.svelte	colors.txt
+
+=== 0 packages/drawer/src/Header.svelte	colors.txt
+
+=== 0 packages/drawer/src/Scrim.svelte	colors.txt
+
+=== 0 packages/drawer/src/Subtitle.svelte	colors.txt
+
+=== 0 packages/drawer/src/Title.svelte	colors.txt
+
+=== 0 packages/fab/src/Fab.svelte	colors.txt
+
+=== 0 packages/floating-label/src/FloatingLabel.svelte	colors.txt
+
+=== 0 packages/form-field/src/FormField.svelte	colors.txt
+
+=== 0 packages/icon-button/src/IconButton.svelte	colors.txt
+
+=== 0 packages/image-list/src/Image.svelte	colors.txt
+
+=== 0 packages/image-list/src/ImageAspectContainer.svelte	colors.txt
+
+=== 0 packages/image-list/src/ImageList.svelte	colors.txt
+
+=== 0 packages/image-list/src/Item.svelte	colors.txt
+
+=== 0 packages/image-list/src/Supporting.svelte	colors.txt
+
+=== 0 packages/layout-grid/src/Cell.svelte	colors.txt
+
+=== 0 packages/layout-grid/src/InnerGrid.svelte	colors.txt
+
+=== 0 packages/layout-grid/src/LayoutGrid.svelte	colors.txt
+
+=== 0 packages/line-ripple/src/LineRipple.svelte	colors.txt
+
+=== 0 packages/linear-progress/src/LinearProgress.svelte	colors.txt
+
+=== 0 packages/list/src/Graphic.svelte	colors.txt
+
+=== 0 packages/list/src/Group.svelte	colors.txt
+
+=== 0 packages/list/src/Item.svelte	colors.txt
+
+=== 0 packages/list/src/Label.svelte	colors.txt
+
+=== 0 packages/list/src/List.svelte	colors.txt
+
+=== 0 packages/list/src/Meta.svelte	colors.txt
+
+=== 0 packages/list/src/PrimaryText.svelte	colors.txt
+
+=== 0 packages/list/src/SecondaryText.svelte	colors.txt
+
+=== 0 packages/list/src/Separator.svelte	colors.txt
+
+=== 0 packages/list/src/Subheader.svelte	colors.txt
+
+=== 0 packages/list/src/Text.svelte	colors.txt
+
+=== 0 packages/menu-surface/src/MenuSurface.svelte	colors.txt
+
+=== 0 packages/menu/src/Menu.svelte	colors.txt
+
+=== 0 packages/menu/src/SelectionGroup.svelte	colors.txt
+
+=== 0 packages/menu/src/SelectionGroupIcon.svelte	colors.txt
+
+=== 0 packages/notched-outline/src/NotchedOutline.svelte	colors.txt
+
+=== 0 packages/paper/src/Content.svelte	colors.txt
+
+=== 0 packages/paper/src/Paper.svelte	colors.txt
+
+=== 0 packages/paper/src/Subtitle.svelte	colors.txt
+
+=== 0 packages/paper/src/Title.svelte	colors.txt
+
+=== 0 packages/radio/src/Radio.svelte	colors.txt
+
+=== 0 packages/segmented-button/src/Segment.svelte	colors.txt
+
+=== 0 packages/segmented-button/src/SegmentedButton.svelte	colors.txt
+
+=== 0 packages/select/src/Option.svelte	colors.txt
+
+=== 0 packages/select/src/Select.svelte	colors.txt
+
+=== 0 packages/select/src/helper-text/HelperText.svelte	colors.txt
+
+=== 0 packages/select/src/icon/Icon.svelte	colors.txt
+
+=== 1117 packages/site/src/lib/Demo.svelte	colors.txt
+162:16-162:23 0.12941176470588237 0.12941176470588237 0.12941176470588237 1	rgb(33, 33, 33)	#212121	hsl(0, 0%, 13%)	hwb(0 13% 87%)	lab(12.74% 0 0)	lch(12.74% 0 296.81)	oklab(24.776% 0 -0.00003)	oklch(24.776% 0.00003 271.152)
+163:11-163:18 0.9333333333333333 1 1 1	rgb(238, 255, 255)	#eeffff	hsl(180, 100%, 97%)	hwb(180 93% 0%)	lab(98.8% -5.52 -1.92)	lch(98.8% 5.84 199.15)	oklab(98.753% -0.01702 -0.00527)	oklch(98.753% 0.01782 197.217)
+165:22-165:29 0.38823529411764707 0.38823529411764707 0.38823529411764707 1	rgb(99, 99, 99)	#636363	hsl(0, 0%, 39%)	hwb(0 39% 61%)	lab(41.96% 0 -0.01)	lch(41.96% 0.01 296.81)	oklab(49.97% 0 -0.00006)	oklch(49.97% 0.00006 271.152)
+184:16-184:23 0.2196078431372549 0.2196078431372549 0.2196078431372549 1	rgb(56, 56, 56)	#383838	hsl(0, 0%, 22%)	hwb(0 22% 78%)	lab(23.52% 0 0)	lch(23.52% 0 296.81)	oklab(34.07% 0 -0.00004)	oklch(34.07% 0.00004 271.152)
+186:26-186:33 0.38823529411764707 0.38823529411764707 0.38823529411764707 1	rgb(99, 99, 99)	#636363	hsl(0, 0%, 39%)	hwb(0 39% 61%)	lab(41.96% 0 -0.01)	lch(41.96% 0.01 296.81)	oklab(49.97% 0 -0.00006)	oklch(49.97% 0.00006 271.152)
+
+=== 0 packages/site/src/lib/LoremIpsum.svelte	colors.txt
+
+=== 0 packages/site/src/routes/+layout.svelte	colors.txt
+
+=== 0 packages/site/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/INSTALL.md/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/MIGRATING.md/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/REPL.md/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/SVELTEKIT.md/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/THEMING.md/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/TYPOGRAPHY.md/+page.svelte	colors.txt
+
+=== 232 packages/site/src/routes/demo/accordion/+page.svelte	colors.txt
+81:50-81:57 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+
+=== 0 packages/site/src/routes/demo/accordion/_Complex.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_Description.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_DisabledNonInteractive.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_Extend.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_Icon.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_Multiple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_Nested.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_PaperProps.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_PrimaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_SecondaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/accordion/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_AddEntries.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_AddToList.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_Async.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_Combobox.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_CustomDisplay.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_FullWidth.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_Manual.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_Objects.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_Prefilled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/autocomplete/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/badge/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/badge/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/badge/_PositionAlign.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/badge/_SecondaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/badge/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/badge/_Square.svelte	colors.txt
+
+=== 342 packages/site/src/routes/demo/banner/+page.svelte	colors.txt
+40:47-40:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+42:50-42:54 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 packages/site/src/routes/demo/banner/_DisableAutoClose.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/banner/_Fixed.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/banner/_General.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/banner/_Icon.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/bottom-app-bar/+page.svelte	colors.txt
+
+=== 346 packages/site/src/routes/demo/bottom-app-bar/_Fab.svelte	colors.txt
+107:47-107:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+109:50-109:54 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 169 packages/site/src/routes/demo/bottom-app-bar/_InsetFab.svelte	colors.txt
+25:47-25:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 169 packages/site/src/routes/demo/bottom-app-bar/_Snackbar.svelte	colors.txt
+16:47-16:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 342 packages/site/src/routes/demo/bottom-app-bar/_Static.svelte	colors.txt
+91:47-91:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+93:50-93:54 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 169 packages/site/src/routes/demo/bottom-app-bar/_Variants.svelte	colors.txt
+25:47-25:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 packages/site/src/routes/demo/bottom-app-bar/iframe/fixed/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/bottom-app-bar/iframe/inset-fab-right/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/bottom-app-bar/iframe/inset-fab/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/bottom-app-bar/iframe/snackbar/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/bottom-app-bar/iframe/standard/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_CustomTag.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Groups.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Icons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Link.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Notched.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Round.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_SecondaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_SplitButtons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Touch.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/button/_Variants.svelte	colors.txt
+
+=== 401 packages/site/src/routes/demo/card/+page.svelte	colors.txt
+49:50-49:57 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+51:47-51:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 packages/site/src/routes/demo/card/_Actions.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/card/_Complex.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/card/_List.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/card/_Media.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/card/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/checkbox/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/checkbox/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/checkbox/_Group.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/checkbox/_Indeterminate.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/checkbox/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/checkbox/_Touch.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_AddChipKeys.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_Async.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_Autocomplete.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_AutocompleteObjects.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_Disabled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_Objects.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_SvgRemoveIcons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chip-input/_Validity.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/_Choice.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/_Filter.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/_FilterIcons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/_Input.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/_Keyed.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/_NonInteractive.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/chips/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/circular-progress/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/circular-progress/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/circular-progress/_FourColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/circular-progress/_Indeterminate.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/circular-progress/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_Announce.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_ClassAdder.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_ClassAdderComponent.svelte	colors.txt
+
+=== 589 packages/site/src/routes/demo/common/_ClassMap.svelte	colors.txt
+47:11-47:14 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+50:11-50:15 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+53:11-53:16 0 0.5019607843137255 0 1	rgb(0, 128, 0)	#008000	hsl(120, 100%, 25%)	hwb(120 0% 50%)	lab(46.23% -51.7 49.9)	lch(46.23% 71.85 136.02)	oklab(51.976% -0.14032 0.10763)	oklch(51.976% 0.17685 142.511)
+
+=== 0 packages/site/src/routes/demo/common/_CommonLabelIcon.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_Dispatch.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_ExcludeAndPrefixFilter.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_ExcludeAndPrefixFilterComponent.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_SmuiElement.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_Svg.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_UseActions.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/common/_UseActionsComponent.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/data-table/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/data-table/_Pagination.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/data-table/_ProgressIndicator.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/data-table/_RowSelection.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/data-table/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/data-table/_Sortable.svelte	colors.txt
+
+=== 169 packages/site/src/routes/demo/data-table/_StickyHeader.svelte	colors.txt
+12:47-12:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 packages/site/src/routes/demo/data-table/iframe/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_DefaultFocus.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_Event.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_Fullscreen.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_LargeScroll.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_List.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_Mandatory.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_ManyActions.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_NonCloseButton.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_OverFullscreen.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_Selection.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_Sheet.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/dialog/_Sliders.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/drawer/+page.svelte	colors.txt
+
+=== 169 packages/site/src/routes/demo/drawer/_Dismissible.svelte	colors.txt
+86:47-86:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 171 packages/site/src/routes/demo/drawer/_Modal.svelte	colors.txt
+119:47-119:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 169 packages/site/src/routes/demo/drawer/_Permanent.svelte	colors.txt
+63:47-63:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 packages/site/src/routes/demo/elevation/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/elevation/_Elevation.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/elevation/_TransitionsAndColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_Exited.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_Extended.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_Link.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_Mini.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_NoRipple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_PrimaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/fab/_Svg.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/form-field/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/form-field/_Checkbox.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/form-field/_EndAlignment.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/form-field/_Radio.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/form-field/_Switch.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/icon-button/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/icon-button/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/icon-button/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/icon-button/_Sizes.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/icon-button/_Svgs.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/icon-button/_Toggle.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/icon-button/_Touch.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/image-list/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/image-list/_EnforceAspectRatio.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/image-list/_FourByFive.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/image-list/_Masonry.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/image-list/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/layout-grid/+page.svelte	colors.txt
+
+=== 348 packages/site/src/routes/demo/layout-grid/_Align.svelte	colors.txt
+28:49-28:53 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+29:41-29:45 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 348 packages/site/src/routes/demo/layout-grid/_FixedColumnWidth.svelte	colors.txt
+18:49-18:53 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+19:41-19:45 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 348 packages/site/src/routes/demo/layout-grid/_Nested.svelte	colors.txt
+24:49-24:53 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+25:41-25:45 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 348 packages/site/src/routes/demo/layout-grid/_Order.svelte	colors.txt
+18:49-18:53 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+19:41-19:45 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 348 packages/site/src/routes/demo/layout-grid/_Simple.svelte	colors.txt
+18:49-18:53 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+19:41-19:45 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 348 packages/site/src/routes/demo/layout-grid/_Span.svelte	colors.txt
+44:49-44:53 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+45:41-45:45 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 packages/site/src/routes/demo/linear-progress/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/linear-progress/_Buffered.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/linear-progress/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/linear-progress/_Indeterminate.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/linear-progress/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/_Check.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/_GraphicsDense.svelte	colors.txt
+
+=== 169 packages/site/src/routes/demo/list/_Groups.svelte	colors.txt
+53:47-53:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 packages/site/src/routes/demo/list/_MultiLevel.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/_NonInteractive.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/_Radio.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/_ThreeLine.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/list/_TwoLineSelection.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu-surface/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu-surface/_Anchored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu-surface/_ManualAnchor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu-surface/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu-surface/_Static.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu/_Anchored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu/_Portal.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu/_SelectionGroup.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu/_Static.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/menu/_TwoLineManunalAnchor.svelte	colors.txt
+
+=== 232 packages/site/src/routes/demo/paper/+page.svelte	colors.txt
+54:50-54:57 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+
+=== 0 packages/site/src/routes/demo/paper/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/paper/_ElevationTransition.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/paper/_PrimaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/paper/_SecondaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/paper/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/paper/_Square.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/quick-guide/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/quick-guide/_EventsAndModifiers.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/quick-guide/_InnerElementProps.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/quick-guide/_TargetingClasses.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/radio/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/radio/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/radio/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/radio/_Touch.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/ripple/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/ripple/_KeyboardActivation.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/ripple/_PrimaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/ripple/_SecondaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/ripple/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/ripple/_Unbounded.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/segmented-button/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/segmented-button/_GroupSelection.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/segmented-button/_IconsKeys.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/segmented-button/_ManualSelection.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/segmented-button/_SingleSelection.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/segmented-button/_Touch.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_ConditionalIcon.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Disabled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Filled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Forms.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Invalid.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Keys.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Outlined.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Required.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_ShapedFilled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_ShapedOutlined.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Showcase.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/select/_Standard.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_Continuous.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_Disabled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_Discrete.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_DiscreteRange.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_MinRange.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_Range.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/slider/_TickMarks.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/_Colors.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/_DynamicText.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/_Kitchen.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/_KitchenSvg.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/_LeadingWithAction.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/snackbar/_StackedWithAction.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/switch/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/switch/_Colored.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/switch/_Events.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/switch/_Group.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/switch/_NoIcons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/switch/_SecondaryColor.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/switch/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/_HrefAnchors.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/_IconIndicators.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/_Icons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/_KeyedIconsAboveRestrictedIndicatorsFadeTransition.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/_MinWidth.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/_ScrollingNoInitialActive.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tabs/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_BothIcons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_CharacterCount.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_ConditionalIcons.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_DifferentTypes.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Disabled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_ElementsInLabel.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Filled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_FixedSizeTextarea.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_FullWidth.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_FullWidthTextarea.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_HelperTextCharacterCount.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_ManualSetup.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_NoLabelOrHelperText.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_NullAndUndefined.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Outlined.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_PersistentHelperText.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Prefixed.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Required.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_ShapedFilled.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_ShapedOutlined.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Showcase.svelte	colors.txt
+
+=== 647 packages/site/src/routes/demo/textfield/_Solo.svelte	colors.txt
+45:50-45:57 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+47:47-47:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+70:39-70:43 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+73:39-73:43 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 packages/site/src/routes/demo/textfield/_Standard.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Suffixed.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_Textarea.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/textfield/_TextareaCharacterCount.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tooltip/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tooltip/_Delayed.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tooltip/_Disappearing.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tooltip/_Positioning.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tooltip/_Rich.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/tooltip/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/top-app-bar/+page.svelte	colors.txt
+
+=== 346 packages/site/src/routes/demo/top-app-bar/_Static.svelte	colors.txt
+115:47-115:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+117:50-117:54 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 169 packages/site/src/routes/demo/top-app-bar/_Variants.svelte	colors.txt
+61:47-61:65 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 packages/site/src/routes/demo/top-app-bar/iframe/dense/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/top-app-bar/iframe/fixed/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/top-app-bar/iframe/prominent/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/top-app-bar/iframe/short-closed/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/top-app-bar/iframe/short/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/top-app-bar/iframe/standard/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/touch-target/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/touch-target/_Simple.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/typography/+page.svelte	colors.txt
+
+=== 0 packages/site/src/routes/demo/typography/_Typography.svelte	colors.txt
+
+=== 0 packages/slider/src/Slider.svelte	colors.txt
+
+=== 0 packages/snackbar/src/Actions.svelte	colors.txt
+
+=== 0 packages/snackbar/src/Snackbar.svelte	colors.txt
+
+=== 0 packages/snackbar/src/kitchen/Kitchen.svelte	colors.txt
+
+=== 0 packages/switch/src/Switch.svelte	colors.txt
+
+=== 0 packages/tab-bar/src/TabBar.svelte	colors.txt
+
+=== 0 packages/tab-indicator/src/TabIndicator.svelte	colors.txt
+
+=== 0 packages/tab-scroller/src/TabScroller.svelte	colors.txt
+
+=== 0 packages/tab/src/Tab.svelte	colors.txt
+
+=== 0 packages/textfield/src/HelperLine.svelte	colors.txt
+
+=== 0 packages/textfield/src/Input.svelte	colors.txt
+
+=== 0 packages/textfield/src/Prefix.svelte	colors.txt
+
+=== 0 packages/textfield/src/Suffix.svelte	colors.txt
+
+=== 0 packages/textfield/src/Textarea.svelte	colors.txt
+
+=== 0 packages/textfield/src/Textfield.svelte	colors.txt
+
+=== 0 packages/textfield/src/character-counter/CharacterCounter.svelte	colors.txt
+
+=== 0 packages/textfield/src/helper-text/HelperText.svelte	colors.txt
+
+=== 0 packages/textfield/src/icon/Icon.svelte	colors.txt
+
+=== 0 packages/tooltip/src/Content.svelte	colors.txt
+
+=== 0 packages/tooltip/src/Link.svelte	colors.txt
+
+=== 0 packages/tooltip/src/RichActions.svelte	colors.txt
+
+=== 0 packages/tooltip/src/Title.svelte	colors.txt
+
+=== 0 packages/tooltip/src/Tooltip.svelte	colors.txt
+
+=== 0 packages/tooltip/src/Wrapper.svelte	colors.txt
+
+=== 0 packages/top-app-bar/src/AutoAdjust.svelte	colors.txt
+
+=== 0 packages/top-app-bar/src/Row.svelte	colors.txt
+
+=== 0 packages/top-app-bar/src/Section.svelte	colors.txt
+
+=== 0 packages/top-app-bar/src/Title.svelte	colors.txt
+
+=== 0 packages/top-app-bar/src/TopAppBar.svelte	colors.txt
+
+=== 0 packages/touch-target/src/Wrapper.svelte	colors.txt
+

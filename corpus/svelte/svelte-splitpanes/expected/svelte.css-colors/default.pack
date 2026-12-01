@@ -1,0 +1,94 @@
+# rsvelte pack 1
+=== 0 example/src/routes/+page.svelte	colors.txt
+
+=== 0 src/lib/Splitpanes.svelte	colors.txt
+
+=== 0 src/lib/internal/GatheringRound.svelte	colors.txt
+
+=== 1906 src/routes/+layout.svelte	colors.txt
+84:11-84:30 0.4549019607843137 0.403921568627451 0.403921568627451 1	rgb(116, 103, 103)	#746767	hsl(0, 6%, 43%)	hwb(0 40% 55%)	lab(44.79% 5.14 1.87)	lch(44.79% 5.47 20.03)	oklab(52.601% 0.01577 0.00497)	oklch(52.601% 0.01653 17.492)
+87:21-87:39 0 0 0 0.3	rgba(0, 0, 0, 0.3)	#0000004d	hsla(0, 0%, 0%, 0.3)	hwb(0 0% 100% / 0.3)	lab(0% 0 0 / 0.3)	lch(0% 0 0 / 0.3)	oklab(0% 0 0 / 0.3)	oklch(0% 0 0 / 0.3)
+91:11-91:15 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+95:11-95:15 0.6 0.6 0.6 1	rgb(153, 153, 153)	#999999	hsl(0, 0%, 60%)	hwb(0 60% 40%)	lab(63.22% 0 -0.01)	lch(63.22% 0.01 296.81)	oklab(68.29499999999999% 0 -0.00008)	oklch(68.295% 0.00008 271.152)
+105:11-105:35 0.41568627450980394 0.41568627450980394 0.41568627450980394 0.6	rgba(106, 106, 106, 0.6)	#6a6a6a99	hsla(0, 0%, 42%, 0.6)	hwb(0 42% 58% / 0.6)	lab(44.82% 0 -0.01 / 0.6)	lch(44.82% 0.01 296.81 / 0.6)	oklab(52.431000000000004% 0 -0.00006 / 0.6)	oklch(52.431% 0.00006 271.152 / 0.6)
+115:11-115:15 0.7333333333333333 0.7333333333333333 0.7333333333333333 1	rgb(187, 187, 187)	#bbbbbb	hsl(0, 0%, 73%)	hwb(0 73% 27%)	lab(75.88% 0 -0.01)	lch(75.88% 0.01 296.81)	oklab(79.208% 0 -0.00009)	oklch(79.208% 0.00009 271.152)
+153:16-153:34 0.9686274509803922 0.9803921568627451 0.9921568627450981 1	rgb(247, 250, 253)	#f7fafd	hsl(210, 60%, 98%)	hwb(210 97% 1%)	lab(98.13% -0.45 -1.79)	lch(98.13% 1.85 255.95)	oklab(98.369% -0.00193 -0.00486)	oklch(98.369% 0.00522 248.368)
+154:11-154:26 0.2549019607843137 0.2549019607843137 0.2823529411764706 1	rgb(65, 65, 72)	#414148	hsl(240, 5%, 27%)	hwb(240 25% 72%)	lab(27.77% 1.63 -4.24)	lch(27.77% 4.54 291.07)	oklab(37.793% 0.00322 -0.01141)	oklch(37.793% 0.01186 285.774)
+195:23-195:41 0 0 0 0.3	rgba(0, 0, 0, 0.3)	#0000004d	hsla(0, 0%, 0%, 0.3)	hwb(0 0% 100% / 0.3)	lab(0% 0 0 / 0.3)	lch(0% 0 0 / 0.3)	oklab(0% 0 0 / 0.3)	oklch(0% 0 0 / 0.3)
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/add-remove-panes/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/change-orientation/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/change-orientation/code.svelte	colors.txt
+
+=== 0 src/routes/examples/default-size/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/default-size/code.svelte	colors.txt
+
+=== 0 src/routes/examples/disable-dbl-click/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/disable-dbl-click/code.svelte	colors.txt
+
+=== 0 src/routes/examples/listen-to-events/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/listen-to-events/code.svelte	colors.txt
+
+=== 0 src/routes/examples/lock-layout/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/lock-layout/code.svelte	colors.txt
+
+=== 0 src/routes/examples/min-max/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/min-max/code.svelte	colors.txt
+
+=== 0 src/routes/examples/prog-resize/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/prog-resize/code.svelte	colors.txt
+
+=== 0 src/routes/examples/push-other-panes/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/push-other-panes/code.svelte	colors.txt
+
+=== 0 src/routes/examples/reordering-panes/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/reordering-panes/code.svelte	colors.txt
+
+=== 0 src/routes/examples/snap/middle/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/snap/middle/code.svelte	colors.txt
+
+=== 0 src/routes/examples/snap/min-max/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/snap/min-max/code.svelte	colors.txt
+
+=== 0 src/routes/examples/snap/simple/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/snap/simple/code.svelte	colors.txt
+
+=== 0 src/routes/examples/styling/app-layout/+page.svelte	colors.txt
+
+=== 1097 src/routes/examples/styling/app-layout/code.svelte	colors.txt
+40:24-40:31 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+43:24-43:28 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+52:26-52:33 0.17647058823529413 0.7254901960784313 0.8235294117647058 1	rgb(45, 185, 210)	#2db9d2	hsl(189, 65%, 50%)	hwb(189 18% 18%)	lab(69.4% -27.45 -22.94)	lch(69.4% 35.77 219.89)	oklab(72.54% -0.09854 -0.06407)	oklch(72.54% 0.11753 213.032)
+81:24-81:31 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+84:24-84:28 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+
+=== 0 src/routes/examples/styling/splitters/+page.svelte	colors.txt
+
+=== 652 src/routes/examples/styling/splitters/code.svelte	colors.txt
+31:24-31:31 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+34:24-34:28 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+42:26-42:46 1 0 0 0.3	rgba(255, 0, 0, 0.3)	#ff00004d	hsla(0, 100%, 50%, 0.3)	hwb(0 0% 0% / 0.3)	lab(53.23% 80.11 67.22 / 0.3)	lch(53.23% 104.58 40 / 0.3)	oklab(62.793% 0.22489 0.1258 / 0.3)	oklch(62.793% 0.25768 29.223 / 0.3)
+
+=== 0 src/routes/examples/toggle-panes/+page.svelte	colors.txt
+
+=== 0 src/routes/examples/toggle-panes/code.svelte	colors.txt
+
+=== 0 src/routes/minified-size/+page.svelte	colors.txt
+
+=== 0 src/routes/test/+page.svelte	colors.txt
+

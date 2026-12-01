@@ -1,0 +1,37 @@
+# rsvelte pack 1
+=== 0 src/lib/common/Stores.svelte	colors.txt
+
+=== 0 src/lib/common/apiFunctions.svelte	colors.txt
+
+=== 0 src/lib/common/nav.svelte	colors.txt
+
+=== 0 src/lib/common/searching.svelte	colors.txt
+
+=== 0 src/lib/common/sorting.svelte	colors.txt
+
+=== 0 src/lib/devices/DeviceCard/DeviceRoutes/DeviceRouteAPI.svelte	colors.txt
+
+=== 0 src/lib/devices/SortDevices.svelte	colors.txt
+
+=== 0 src/lib/settings/DevSettings.svelte	colors.txt
+
+=== 0 src/lib/settings/ServerSettings.svelte	colors.txt
+
+=== 0 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	colors.txt
+
+=== 0 src/lib/settings/ThemeSettings.svelte	colors.txt
+
+=== 0 src/lib/users/SortUsers.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/devices.html/+page.svelte	colors.txt
+
+=== 0 src/routes/groups.html/+page.svelte	colors.txt
+
+=== 0 src/routes/settings.html/+page.svelte	colors.txt
+
+=== 0 src/routes/users.html/+page.svelte	colors.txt
+

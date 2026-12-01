@@ -7,6 +7,7 @@ import svelteCompile from './tasks/svelte-compile.ts';
 import svelteCompileModule from './tasks/svelte-compile-module.ts';
 import svelteCompileSourcemap from './tasks/svelte-compile-sourcemap.ts';
 import svelteCompletion from './tasks/svelte-completion.ts';
+import svelteCssColors from './tasks/svelte-css-colors.ts';
 import svelteCssFolding from './tasks/svelte-css-folding.ts';
 import svelteCssCompletion from './tasks/svelte-css-completion.ts';
 import svelteCssHover from './tasks/svelte-css-hover.ts';
@@ -32,6 +33,7 @@ export const TASKS: Task[] = [
 	svelteCompileModule,
 	svelteCompileSourcemap,
 	svelteCompletion,
+	svelteCssColors,
 	svelteCssFolding,
 	svelteCssCompletion,
 	svelteCssHover,
