@@ -123,4 +123,9 @@ export async function run(): Promise<void> {
 	);
 	await apply(format, edits);
 	assert.equal(format.getText(), '<script>\n  let a = 1;\n</script>\n\n<p class="x">{a}</p>\n');
+
+	// Typing a start tag's `>` writes its end tag after the cursor.
+	const end = format.positionAt(format.getText().length);
+	await apply(format, [vscode.TextEdit.insert(end, '<b>')]);
+	await until('the end tag', () => (format.getText().endsWith('<b></b>') ? true : undefined));
 }

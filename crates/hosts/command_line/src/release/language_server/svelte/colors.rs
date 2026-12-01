@@ -28,6 +28,7 @@ pub(in crate::release) fn service() -> (Renaming, ClientSocket) {
     let (service, socket) = LspService::build(|_| Svelte::default())
         .custom_method(RENAMED[0].1, Svelte::exact_colors)
         .custom_method(RENAMED[1].1, Svelte::exact_presentations)
+        .custom_method(super::tag_close::METHOD, Svelte::tag_close)
         .finish();
     let rename: fn(Request) -> Request = renamed;
     (service.map_request(rename), socket)
