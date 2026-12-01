@@ -76,6 +76,7 @@ oxc_diagnostics = { git = "https://github.com/baseballyama/oxc", rev = "d643b116
 oxc_formatter = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
 oxc_formatter_core = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
 oxc_formatter_css = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
+oxc_formatter_json = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
 oxc_parser = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
 oxc_semantic = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }
 oxc_span = { git = "https://github.com/baseballyama/oxc", rev = "d643b1162b8fc10ac1e370ba9fac7d3e17d0f3d9" }

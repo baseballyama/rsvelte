@@ -2532,6 +2532,7 @@ dependencies = [
  "oxc_formatter",
  "oxc_formatter_core",
  "oxc_formatter_css",
+ "oxc_formatter_json",
  "oxc_parser",
  "oxc_span",
  "oxc_syntax",

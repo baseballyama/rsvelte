@@ -213,9 +213,6 @@
 
 <p>{loose}</p>
 
-=== 11 characters/bom/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/bom/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -903,9 +900,6 @@ let   loose =  1
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/en-quad/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 62 characters/en-quad/expression-tag-ts.svelte	svelte
 <script lang="ts">
@@ -1595,9 +1589,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/ff/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/ff/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -2285,9 +2276,6 @@ let   loose =  1
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/hair/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 62 characters/hair/expression-tag-ts.svelte	svelte
 <script lang="ts">
@@ -2977,9 +2965,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/ideographic/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/ideographic/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -3667,9 +3652,6 @@ let   loose =  1
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/ls/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 62 characters/ls/expression-tag-ts.svelte	svelte
 <script lang="ts">
@@ -4373,9 +4355,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/mmsp/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/mmsp/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -5063,9 +5042,6 @@ let   loose =  1
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/mvs/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 174 characters/mvs/expression-tag-ts.svelte	error.txt
 Unexpected character '᠎'
@@ -5763,9 +5739,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/nbsp/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/nbsp/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -6453,9 +6426,6 @@ https://svelte.dev/e/js_parse_error
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/nel/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 172 characters/nel/expression-tag-ts.svelte	error.txt
 Unexpected character ''
@@ -7153,9 +7123,6 @@ https://svelte.dev/e/js_parse_error
 
 <p>{loose}</p>
 
-=== 11 characters/nnbsp/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/nnbsp/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -7844,9 +7811,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/ogham/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/ogham/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -8534,9 +8498,6 @@ let   loose =  1
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/ps/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 62 characters/ps/expression-tag-ts.svelte	svelte
 <script lang="ts">
@@ -9240,9 +9201,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/tab/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/tab/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -9931,9 +9889,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/vt/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 62 characters/vt/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -10621,9 +10576,6 @@ let   loose =  1
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/wj/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 174 characters/wj/expression-tag-ts.svelte	error.txt
 Unexpected character '⁠'
@@ -11321,9 +11273,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/zwj/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 65 characters/zwj/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -12012,9 +11961,6 @@ let   loose =  1
 
 <p>{loose}</p>
 
-=== 11 characters/zwnj/expression-tag-comment.svelte	svelte
-<p>{a}</p>
-
 === 65 characters/zwnj/expression-tag-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -12702,9 +12648,6 @@ https://svelte.dev/e/js_parse_error
 </script>
 
 <p>{loose}</p>
-
-=== 11 characters/zwsp/expression-tag-comment.svelte	svelte
-<p>{a}</p>
 
 === 174 characters/zwsp/expression-tag-ts.svelte	error.txt
 Unexpected character '​'
@@ -14416,38 +14359,6 @@ https://svelte.dev/e/js_parse_error
 
 <p>{loose}</p>
 
-=== 100 shapes/generic-arrow/head.svelte	svelte
-<svelte:head>
-  <script>
-    let g = <T,>(t: T) => t;
-    let loose = 1;
-  </script>
-</svelte:head>
-
-=== 89 shapes/generic-arrow/if.svelte	svelte
-{#if loose}
-  <script>
-    let g = <T,>(t: T) => t;
-    let loose = 1;
-  </script>
-{/if}
-
-=== 86 shapes/generic-arrow/module.svelte	svelte
-<script module>
-  let g = <T,>(t: T) => t;
-  let loose = 1;
-</script>
-
-<p>{loose}</p>
-
-=== 79 shapes/generic-arrow/script.svelte	svelte
-<script>
-  let g = <T,>(t: T) => t;
-  let loose = 1;
-</script>
-
-<p>{loose}</p>
-
 === 105 shapes/generic-arrow/template-ts.svelte	svelte
 <script lang="ts">
   let loose = 1;
@@ -14469,14 +14380,6 @@ https://svelte.dev/e/js_parse_error
   5 | <p>{(() => {
   6 | let g = <T,>(t: T) => t;
   7 | })()}</p>
-
-=== 89 shapes/generic-arrow/ts.svelte	svelte
-<script lang="ts">
-  let g = <T,>(t: T) => t;
-  let loose = 1;
-</script>
-
-<p>{loose}</p>
 
 === 97 shapes/html-comment/head.svelte	svelte
 <svelte:head>

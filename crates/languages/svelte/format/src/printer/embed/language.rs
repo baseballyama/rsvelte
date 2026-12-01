@@ -1,31 +1,17 @@
 //! Which printer a script or style body goes to, by the language its tag names.
 
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
-use rsvelte_svelte_syntax::syntax_tree::decode_attribute;
+use rsvelte_typescript_format::options::ObjectWrap;
 use rsvelte_typescript_tree::ProgramIdentifier;
 
 use super::super::javascript::{Adjust, Part as JavaScriptPart};
+use super::super::tag_language;
 use super::{Cow, LayoutInstructionIdentifier, Printer, R, Span, TagAttributes, Unsupported};
 
 impl Printer<'_, '_, '_> {
-    /// The plugin's `getLangAttribute`: the decoded text of `lang`, else `type`, without a
-    /// `text/` prefix, with the attribute's name.
+    /// [`tag_language`].
     pub(super) fn language(&self, attributes: &[TagAttributes]) -> Option<(Span, Cow<'_, str>)> {
-        let value = |name: &str| {
-            attributes
-                .iter()
-                .find(|(n, _)| n.text(self.source_text) == name)
-                .and_then(|&(n, v)| Some((n, decode_attribute(v?.text(self.source_text)))))
-                .filter(|(_, v)| !v.is_empty())
-        };
-        let (at, language) = value("lang").or_else(|| value("type"))?;
-        Some((
-            at,
-            match language {
-                Cow::Borrowed(l) => Cow::Borrowed(l.strip_prefix("text/").unwrap_or(l)),
-                Cow::Owned(l) => Cow::Owned(l.strip_prefix("text/").unwrap_or(&l).to_owned()),
-            },
-        ))
+        tag_language(attributes, self.source_text)
     }
 
     /// The plugin's `isNodeSupportedLanguage`: it keeps the body of these as it is.
@@ -39,9 +25,9 @@ impl Printer<'_, '_, '_> {
     }
 
     /// The plugin's `embedScript` sends a body whose language ends in `json` or `importmap` to
-    /// Prettier's JSON printer, and any other to Babel, which formats what Svelte parsed as
+    /// Prettier's JSON parser, and any other to Babel, which formats what Svelte parsed as
     /// JavaScript at the top level. A nested `<script>` Svelte does not parse, so the body Babel
-    /// may reject is refused, as is JSON; a blank body is never printed.
+    /// may reject is refused; a blank body is never printed.
     pub(super) fn refuse_script_language(
         &self,
         attributes: &[TagAttributes],
@@ -60,7 +46,7 @@ impl Printer<'_, '_, '_> {
             &*lang,
             "ts" | "typescript" | "js" | "javascript" | "module" | "application/javascript"
         );
-        if blank || (!json && (top_level || script)) {
+        if blank || json || top_level || script {
             Ok(())
         } else {
             Err(Unsupported::at(
@@ -68,6 +54,40 @@ impl Printer<'_, '_, '_> {
                 at,
             ))
         }
+    }
+
+    /// `formatBodyContent` with Prettier's `json` parser, which keeps the body as it is where
+    /// that parser throws.
+    pub(super) fn json_body(&mut self, content: Span) -> LayoutInstructionIdentifier {
+        let text = content.text(self.source_text);
+        if text.trim_matches(is_ecmascript_whitespace).is_empty() {
+            return if text.is_empty() {
+                self.d().nil()
+            } else {
+                self.d().hardline()
+            };
+        }
+        let core = &self.embedder.options;
+        let options = oxc_formatter_json::JsonFormatOptions {
+            indent_style: core.indent_style,
+            indent_width: core.indent_width,
+            line_width: core.line_width,
+            line_ending: core.line_ending,
+            bracket_spacing: self.options.bracket_spacing.into(),
+            expand: match self.options.object_wrap {
+                ObjectWrap::Preserve => oxc_formatter_json::Expand::Auto,
+                ObjectWrap::Collapse => oxc_formatter_json::Expand::Never,
+            },
+            ..oxc_formatter_json::JsonFormatOptions::default()
+        };
+        let Ok(ir) =
+            oxc_formatter_json::format_to_ir(self.embedder.embedding.session(), text, options)
+        else {
+            return self.preformatted(content);
+        };
+        self.embedder.kept.push(content);
+        let body = self.keep(ir.ir);
+        self.indented_body(body)
     }
 
     /// `formatBodyContent` around the script's program; `program` is the component's parse of

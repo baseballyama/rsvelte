@@ -357,6 +357,16 @@ fn whitespace(text: &str, irregular: &[oxc_span::Span], shift: u32) -> Option<St
     })
 }
 
+/// Whether `text`, read as one module of `source_type`, holds whitespace between tokens that
+/// ECMAScript does not allow, for a host that has no tree of it.
+#[must_use]
+pub fn holds_non_ecmascript_whitespace(text: &str, source_type: oxc_span::SourceType) -> bool {
+    let allocator = oxc_allocator::Allocator::default();
+    let parsed = oxc_parser::Parser::new(&allocator, text, source_type.with_module(true)).parse();
+    (parsed.irregular_whitespaces.iter())
+        .any(|&span| non_ecmascript_whitespace(text, span).is_some())
+}
+
 /// Why ECMAScript does not allow the whitespace at `span`, one oxc lists in `text`, as tsc reads
 /// it: U+0085 and U+200B, which Babel and acorn reject.
 pub(crate) fn non_ecmascript_whitespace(text: &str, span: oxc_span::Span) -> Option<Rejection> {

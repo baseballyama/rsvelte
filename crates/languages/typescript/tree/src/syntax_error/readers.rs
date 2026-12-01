@@ -25,7 +25,9 @@ pub enum Reader {
 
 /// tsc's codes of errors oxc or the analysis reports, and whether `babel-ts` throws on each, as
 /// Prettier 3.10.1 does. Where that depends on a pair of modifiers, the pair is in source order.
-const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 65] = [
+const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 73] = [
+    (1002, None, true),
+    (1010, None, true),
     (1015, None, false),
     (1016, None, false),
     (1024, None, true),
@@ -50,6 +52,7 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 65] = [
     (1107, None, false),
     (1108, None, false),
     (1111, None, false),
+    (1113, None, true),
     (1114, None, true),
     (1117, None, true),
     (1121, None, false),
@@ -83,14 +86,19 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 65] = [
     (1488, None, false),
     (2335, None, true),
     (2337, None, true),
+    (2357, None, true),
+    (2364, None, true),
     (2368, None, false),
     (2392, None, false),
+    (2406, None, true),
+    (2487, None, true),
     (2523, None, true),
     (2524, None, true),
     (2681, None, false),
     (18010, None, true),
     (18011, None, true),
     (18037, None, true),
+    (18058, None, true),
 ];
 
 /// Whether `babel-ts` throws on an error of `code`, whatever the modifiers; `None` where that is
@@ -238,13 +246,6 @@ fn arguments_in_class(program: &Program<'_>, at: u32) -> bool {
 }
 
 impl Reader {
-    /// Whether it throws on whitespace between tokens that ECMAScript does not allow, as Babel
-    /// does; typescript-estree reads it as tsc does.
-    #[must_use]
-    pub const fn throws_on_non_ecmascript_whitespace(self) -> bool {
-        matches!(self, Self::BabelTypescript)
-    }
-
     /// Whether it throws on `error`, which oxc reports in `program` without tsc's code; `None`
     /// where that is not known. Babel throws on an async function as a statement's body and on
     /// `arguments` in a class; typescript-estree throws on neither.
