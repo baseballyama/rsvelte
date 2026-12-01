@@ -405,11 +405,11 @@ impl<'a> Parser<'a, '_> {
         reason = "Svelte branch tags contain braces"
     )]
     fn await_block(&mut self, start_offset: usize) -> ParseResult<TemplateNodeIdentifier> {
-        let expression = self.expression()?;
+        let mut expression = self.read_expression()?;
         self.skip_ws();
         let (mut value, mut error) = (None, None);
         let (mut pending, mut then, mut catch) = (Range::ABSENT, Range::ABSENT, Range::ABSENT);
-        let first = if self.eat_word(TokenType::BlockKeyword, "then") {
+        let mut first = if self.eat_word(TokenType::BlockKeyword, "then") {
             value = self.optional_pattern()?;
             1
         } else if self.eat_word(TokenType::BlockKeyword, "catch") {
@@ -418,6 +418,27 @@ impl<'a> Parser<'a, '_> {
         } else {
             0
         };
+        // The loose parser reads a `then` or a `catch` the expression took, as in
+        // `{#await a. then b}`, as the clause, and the expression before it as unread.
+        if self.loose() && self.peek() != Some(b'}') {
+            let read = &self.source_text[..self.position];
+            let clause = [(1, " then "), (2, " catch ")]
+                .into_iter()
+                .find(|(_, word)| read.ends_with(word));
+            if let Some((clause, word)) = clause {
+                let end = (self.position - word.len()) as u32;
+                let pattern = Some(self.pattern()?);
+                if clause == 1 {
+                    value = pattern;
+                } else {
+                    error = pattern;
+                }
+                first = clause;
+                let span = oxc_span::Span::new(expression.span().start, end);
+                expression = Expression::new_identifier(span, "", &self.builder.nodes());
+            }
+        }
+        let expression = self.builder.keep_expression(expression);
         self.close_mustache()?;
         let body = self.fragment(End::Block {
             start: start_offset as u32,

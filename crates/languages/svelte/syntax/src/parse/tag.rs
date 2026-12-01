@@ -76,8 +76,15 @@ impl Parser<'_, '_> {
             Statement::VariableDeclaration(declaration) => declaration,
             // `{type}` is an expression. Upstream rejects `{let}` as a statement; oxc leaves that
             // reserved word to its checker, which reports it in the expression read instead,
-            // before any later error.
+            // before any later error. The loose parser reads what upstream rejects as unread.
             Statement::ExpressionStatement(_) => {
+                // Only the word `let` itself, and not a name such as `let$x` it starts.
+                let name = &self.source_text[start_offset as usize..];
+                if super::identifier::identifier_len(name) == "let".len()
+                    && let Some(unread) = self.unread_declaration(start_offset, mark)
+                {
+                    return Ok(Some(unread));
+                }
                 self.builder.rewind(mark);
                 return Ok(None);
             }

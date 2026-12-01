@@ -15,7 +15,7 @@ use oxc_estree::ESTree;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::{LineBreaks, LineColumn, LineIndex, Span};
 use rsvelte_svelte_syntax::syntax_tree::{
-    Component, Range, Script, TemplateNode, decode_attribute,
+    Component, Range, Script, TemplateNode, decode_attribute, tag_attribute_end,
 };
 
 /// The modern AST of `source`, as JSON, read by the loose parser for an editor when `loose`.
@@ -227,11 +227,7 @@ impl<'a> Printer<'a> {
         for &(name, value) in attributes {
             self.out.element().object();
             self.out.key("type").string("Attribute");
-            let end = value.map_or(name.end_offset, |value| {
-                let after = value.end_offset as usize;
-                let quoted = matches!(self.source.as_bytes().get(after), Some(b'"' | b'\''));
-                value.end_offset + u32::from(quoted)
-            });
+            let end = tag_attribute_end(self.source, (name, value));
             self.span(Span::new(name.start_offset, end));
             self.out.key("name").string(name.text(self.source));
             self.name_location(name);

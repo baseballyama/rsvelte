@@ -306,28 +306,22 @@ impl Parser<'_, '_> {
             let at = self.position as u32;
             self.eat_token(TokenType::AttributeText, 1);
             self.component.parts.push(Part::Text(Span::new(at, at + 1)));
+        } else if let Some(q @ (b'"' | b'\'')) = self.peek() {
+            attribute.quoted = true;
+            let quote = quote_token(q);
+            self.eat_token(quote, 1);
+            self.sequence(Some(q))
+                .map_err(|e| self.unclosed_before_tag_end(e, q))?;
+            if self.component.parts.len() == start {
+                let at = self.position as u32;
+                self.component.parts.push(Part::Text(Span::new(at, at)));
+            }
+            self.eat_token(quote, 1);
         } else {
-            match self.peek() {
-                Some(q @ (b'"' | b'\'')) => {
-                    attribute.quoted = true;
-                    let quote = quote_token(q);
-                    self.eat_token(quote, 1);
-                    self.sequence(Some(q))
-                        .map_err(|e| self.unclosed_before_tag_end(e, q))?;
-                    if self.component.parts.len() == start {
-                        let at = self.position as u32;
-                        self.component.parts.push(Part::Text(Span::new(at, at)));
-                    }
-                    self.eat_token(quote, 1);
-                }
-                Some(_) => {
-                    self.sequence(None)
-                        .map_err(|e| self.unclosed_before_tag_end(e, b'}'))?;
-                    if self.component.parts.len() == start {
-                        return self.err("expected_attribute_value", "Expected attribute value");
-                    }
-                }
-                None => return self.err("expected_attribute_value", "Expected attribute value"),
+            self.sequence(None)
+                .map_err(|e| self.unclosed_before_tag_end(e, b'}'))?;
+            if self.component.parts.len() == start {
+                return self.err("expected_attribute_value", "Expected attribute value");
             }
         }
         attribute.value = AttributeValue::Parts(self.parts_since(start));
