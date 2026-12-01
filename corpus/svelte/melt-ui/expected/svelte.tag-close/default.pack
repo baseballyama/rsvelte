@@ -1,0 +1,583 @@
+# rsvelte pack 1
+=== 35 docs/src/components/motion.svelte	tag-close.txt
+0:25 $0</script>
+71:58 $0</script>
+
+=== 287 docs/src/components/preview.svelte	tag-close.txt
+0:18 $0</script>
+61:1 $0</div>
+62:47 $0</div>
+64:3 div>
+75:4 div>
+84:3 $0</div>
+85:50 $0</div>
+86:60 $0</p>
+86:67 div>
+93:6 div>
+94:5 div>
+98:41 $0</div>
+101:79 $0</label>
+109:8 $0</select>
+111:32 $0</option>
+111:42 select>
+113:9 label>
+139:7 div>
+141:5 div>
+142:4 div>
+146:7 $0</style>
+
+=== 51 docs/src/components/transition.svelte	tag-close.txt
+0:35 $0</script>
+60:18 $0</script>
+284:41 $0</div>
+
+=== 319 docs/src/previews/SpatialMenu.svelte	tag-close.txt
+0:18 $0</script>
+47:9 $0</Preview>
+51:2 $0</div>
+52:91 $0</label>
+59:4 div>
+62:92 $0</div>
+66:5 $0</div>
+95:8 $0</div>
+103:11 div>
+118:9 div>
+125:11 $0</span>
+125:26 div>
+127:8 div>
+129:6 div>
+130:5 div>
+133:73 $0</div>
+134:49 $0</div>
+134:66 div>
+135:51 $0</div>
+135:84 div>
+136:5 div>
+138:3 Preview>
+141:7 $0</style>
+
+=== 213 docs/src/previews/accordion.svelte	tag-close.txt
+0:18 $0</script>
+47:9 $0</Preview>
+48:97 $0</div>
+54:69 $0</div>
+55:48 $0</h2>
+63:8 h2>
+74:6 $0</button>
+76:7 h2>
+77:6 div>
+84:6 $0</div>
+85:23 $0</div>
+87:8 div>
+88:7 div>
+90:5 div>
+92:3 Preview>
+95:7 $0</style>
+
+=== 218 docs/src/previews/avatar.svelte	tag-close.txt
+0:18 $0</script>
+47:9 $0</Preview>
+48:41 $0</div>
+49:61 $0</div>
+52:4 $0</div>
+66:6 $0</span>
+66:18 div>
+68:5 div>
+69:4 div>
+70:31 $0</label>
+70:50 div>
+78:5 div>
+84:3 $0</span>
+86:4 div>
+87:3 Preview>
+90:7 $0</style>
+
+=== 267 docs/src/previews/collapsible.svelte	tag-close.txt
+0:18 $0</script>
+17:9 $0</Preview>
+18:28 $0</Collapsible>
+20:58 $0</div>
+29:5 $0</button>
+30:11 $0</span>
+30:51 button>
+36:6 div>
+43:6 $0</div>
+44:12 $0</span>
+44:29 div>
+46:12 $0</span>
+46:29 div>
+48:12 $0</span>
+48:26 div>
+49:7 div>
+51:5 Collapsible>
+53:3 Preview>
+
+=== 302 docs/src/previews/combobox.svelte	tag-close.txt
+0:18 $0</script>
+84:9 $0</Preview>
+85:52 $0</div>
+86:29 $0</label>
+86:49 div>
+87:78 $0</div>
+100:4 $0</button>
+102:5 div>
+103:4 div>
+109:3 $0</span>
+111:4 div>
+116:3 $0</div>
+125:5 $0</div>
+126:11 $0</span>
+126:21 div>
+130:6 div>
+132:44 $0</span>
+132:62 div>
+134:4 div>
+135:3 Preview>
+138:7 $0</style>
+
+=== 931 docs/src/previews/dialog.svelte	tag-close.txt
+0:18 $0</script>
+62:93 $0</div>
+66:3 $0</div>
+67:6 $0</p>
+67:22 div>
+68:4 div>
+78:64 $0</p>
+83:9 $0</Preview>
+91:2 $0</button>
+93:51 $0</p>
+93:65 button>
+94:3 Preview>
+96:28 Preview>
+103:2 $0</dialog>
+105:95 $0</div>
+107:33 $0</div>
+119:8 div>
+136:8 div>
+137:7 div>
+145:6 $0</button>
+148:7 $0</div>
+152:8 $0</div>
+153:11 $0</p>
+153:14 div>
+154:9 div>
+155:8 button>
+156:69 $0</p>
+156:78 button>
+157:7 div>
+159:5 dialog>
+162:33 dialog>
+169:3 $0</dialog>
+170:55 $0</div>
+171:71 $0</h2>
+171:85 div>
+179:6 div>
+180:5 dialog>
+194:41 $0</label>
+195:72 $0</span>
+195:78 label>
+207:6 form>
+208:45 $0</div>
+218:7 div>
+225:6 $0</button>
+227:7 div>
+228:6 form>
+229:5 dialog>
+230:4 dialog>
+232:35 dialog>
+239:3 $0</dialog>
+240:55 $0</div>
+241:71 $0</h2>
+241:84 div>
+249:6 div>
+250:5 dialog>
+252:47 $0</p>
+253:64 $0</span>
+253:91 p>
+255:5 dialog>
+256:44 $0</div>
+266:6 div>
+283:6 div>
+284:5 dialog>
+285:4 dialog>
+286:3 Preview>
+289:7 $0</style>
+
+=== 417 docs/src/previews/file-upload.svelte	tag-close.txt
+0:18 $0</script>
+56:9 $0</Preview>
+57:47 $0</div>
+67:3 $0</div>
+69:43 $0</p>
+69:60 div>
+71:70 $0</div>
+74:57 $0</p>
+75:64 $0</span>
+75:81 p>
+77:7 div>
+78:57 $0</p>
+81:13 $0</span>
+81:57 p>
+83:7 div>
+84:6 div>
+86:4 div>
+89:85 $0</ul>
+91:62 $0</li>
+92:74 $0</div>
+93:35 $0</div>
+94:78 $0</p>
+96:10 div>
+97:69 $0</p>
+97:82 div>
+98:9 div>
+99:75 $0</div>
+101:9 div>
+102:8 li>
+111:8 li>
+112:7 ul>
+114:5 div>
+116:3 Preview>
+
+=== 64 docs/src/previews/pin-input.svelte	tag-close.txt
+0:18 $0</script>
+48:9 $0</Preview>
+49:82 $0</div>
+58:3 Preview>
+
+=== 376 docs/src/previews/popover-multiple-triggers.svelte	tag-close.txt
+0:18 $0</script>
+56:9 $0</Preview>
+57:47 $0</div>
+58:26 $0</div>
+69:11 $0</span>
+69:24 button>
+71:6 div>
+73:4 div>
+75:54 $0</p>
+77:4 div>
+78:3 Preview>
+83:2 $0</div>
+86:45 $0</div>
+87:26 $0</span>
+87:61 div>
+88:38 $0</h3>
+88:52 div>
+89:5 div>
+90:60 $0</p>
+92:5 div>
+93:36 $0</div>
+97:6 $0</button>
+99:7 div>
+101:5 div>
+103:59 $0</p>
+105:5 div>
+107:3 Preview>
+110:7 $0</style>
+
+=== 285 docs/src/previews/popover.svelte	tag-close.txt
+0:18 $0</script>
+19:9 $0</Preview>
+26:2 $0</button>
+28:3 Preview>
+33:2 $0</div>
+35:55 div>
+37:39 $0</p>
+37:65 div>
+39:59 $0</div>
+40:34 $0</PopoverComponent>
+45:6 $0</button>
+47:7 PopoverComponent>
+52:6 $0</div>
+54:7 PopoverComponent>
+56:5 div>
+57:4 div>
+58:3 Preview>
+61:7 $0</style>
+
+=== 125 docs/src/previews/progress.svelte	tag-close.txt
+0:18 $0</script>
+67:38 $0</Preview>
+68:64 $0</div>
+69:98 $0</span>
+71:4 div>
+76:3 $0</div>
+80:6 div>
+81:4 div>
+82:3 Preview>
+
+=== 202 docs/src/previews/radio-group.svelte	tag-close.txt
+0:18 $0</script>
+47:9 $0</Preview>
+48:64 $0</div>
+49:46 $0</label>
+49:54 div>
+50:67 $0</div>
+57:5 $0</div>
+67:6 $0</div>
+72:10 div>
+74:7 div>
+76:90 $0</span>
+78:7 div>
+79:6 div>
+81:4 div>
+83:3 Preview>
+
+=== 265 docs/src/previews/select.svelte	tag-close.txt
+0:18 $0</script>
+39:9 $0</Preview>
+40:52 $0</div>
+41:27 $0</label>
+41:34 div>
+48:3 $0</button>
+49:63 $0</div>
+51:27 $0</span>
+51:72 div>
+52:5 button>
+54:4 div>
+59:3 $0</div>
+68:5 $0</div>
+69:11 $0</span>
+69:27 div>
+73:6 div>
+75:4 div>
+76:3 Preview>
+79:7 $0</style>
+
+=== 107 docs/src/previews/slider.svelte	tag-close.txt
+0:18 $0</script>
+24:9 $0</Preview>
+29:2 $0</div>
+35:3 $0</div>
+39:6 div>
+40:4 div>
+49:5 div>
+50:3 Preview>
+
+=== 445 docs/src/previews/tabs.svelte	tag-close.txt
+0:18 $0</script>
+71:9 $0</Preview>
+78:2 $0</div>
+86:3 $0</div>
+92:5 $0</button>
+98:6 $0</div>
+100:7 button>
+101:6 div>
+103:4 div>
+106:38 $0</div>
+111:5 $0</p>
+113:6 div>
+114:5 div>
+121:3 $0</div>
+122:40 $0</div>
+132:6 $0</Transition>
+133:57 $0</div>
+135:32 $0</div>
+140:10 div>
+142:32 $0</div>
+147:10 div>
+149:31 $0</div>
+154:10 div>
+156:32 $0</div>
+161:10 div>
+163:8 Transition>
+164:7 div>
+166:5 div>
+167:4 div>
+168:3 Preview>
+171:7 $0</style>
+
+=== 318 docs/src/previews/toaster.svelte	tag-close.txt
+0:18 $0</script>
+60:29 $0</Preview>
+67:2 $0</button>
+69:3 Preview>
+75:2 $0</div>
+83:4 $0</div>
+84:71 $0</h3>
+86:6 div>
+89:82 $0</div>
+91:7 div>
+98:5 $0</button>
+100:6 div>
+103:90 $0</div>
+104:41 $0</Progress>
+109:9 $0</div>
+116:12 div>
+117:10 Progress>
+119:8 div>
+120:7 div>
+122:5 div>
+124:3 Preview>
+127:7 $0</style>
+
+=== 91 docs/src/previews/toggle.svelte	tag-close.txt
+0:18 $0</script>
+27:9 $0</Preview>
+28:34 $0</div>
+36:3 $0</button>
+44:4 div>
+45:3 Preview>
+
+=== 160 docs/src/previews/tooltip.svelte	tag-close.txt
+0:18 $0</script>
+47:9 $0</Preview>
+54:2 $0</button>
+55:37 button>
+56:3 Preview>
+58:86 $0</div>
+59:54 div>
+60:53 $0</p>
+60:67 div>
+61:3 Preview>
+64:7 $0</style>
+
+=== 253 docs/src/previews/tree.svelte	tag-close.txt
+0:18 $0</script>
+126:3 $0</li>
+127:64 $0</div>
+135:5 $0</div>
+137:31 $0</span>
+139:7 div>
+140:6 div>
+141:5 li>
+161:5 $0</Motion>
+165:8 Motion>
+167:6 li>
+179:26 $0</button>
+183:23 $0</Preview>
+184:53 $0</div>
+187:3 Preview>
+188:71 $0</ul>
+190:3 Preview>
+
+=== 118 packages/melt/src/lib/builders/tests/ComboboxTest.svelte	tag-close.txt
+0:18 $0</script>
+15:32 $0</label>
+17:30 $0</button>
+19:27 $0</div>
+21:55 $0</div>
+22:9 $0</span>
+22:23 div>
+26:4 div>
+
+=== 148 packages/melt/src/lib/builders/tests/SelectTest.svelte	tag-close.txt
+0:18 $0</script>
+16:32 $0</label>
+17:28 $0</button>
+18:24 $0</span>
+18:68 button>
+21:25 $0</div>
+23:53 $0</div>
+24:9 $0</span>
+24:23 div>
+28:4 div>
+
+=== 277 packages/melt/src/lib/builders/tests/SpatialMenuDisabledTest.svelte	tag-close.txt
+0:18 $0</script>
+51:77 $0</div>
+52:5 $0</h2>
+52:33 div>
+60:25 $0</div>
+73:4 $0</div>
+74:28 $0</span>
+74:41 div>
+75:26 $0</span>
+75:38 div>
+77:34 $0</span>
+77:44 div>
+79:5 div>
+81:3 div>
+84:57 $0</div>
+86:4 div>
+89:62 $0</div>
+91:3 div>
+93:53 $0</div>
+95:3 div>
+98:7 $0</style>
+
+=== 73 packages/melt/src/lib/builders/tests/SpatialMenuNavTest.svelte	tag-close.txt
+0:18 $0</script>
+49:99 $0</div>
+53:51 $0</div>
+55:5 div>
+60:7 $0</style>
+
+=== 255 packages/melt/src/lib/builders/tests/SpatialMenuTest.svelte	tag-close.txt
+0:18 $0</script>
+70:77 $0</div>
+71:5 $0</h2>
+71:24 div>
+79:25 $0</div>
+89:4 $0</div>
+90:28 $0</span>
+90:41 div>
+91:26 $0</span>
+91:38 div>
+92:5 div>
+94:3 div>
+97:57 $0</div>
+99:4 div>
+102:62 $0</div>
+104:3 div>
+106:53 $0</div>
+108:3 div>
+111:7 $0</style>
+
+=== 155 packages/melt/src/lib/builders/tests/ToastTest.svelte	tag-close.txt
+0:25 $0</script>
+12:18 $0</script>
+16:23 $0</div>
+18:26 $0</div>
+19:24 $0</h3>
+19:44 div>
+20:31 $0</div>
+20:57 div>
+21:55 $0</button>
+21:58 div>
+22:4 div>
+
+=== 17 packages/melt/src/lib/components/Accordion.svelte	tag-close.txt
+0:62 $0</script>
+
+=== 17 packages/melt/src/lib/components/Avatar.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Collapsible.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Combobox.svelte	tag-close.txt
+0:57 $0</script>
+
+=== 17 packages/melt/src/lib/components/FileUpload.svelte	tag-close.txt
+0:54 $0</script>
+
+=== 17 packages/melt/src/lib/components/PinInput.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Popover.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Progress.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/RadioGroup.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Select.svelte	tag-close.txt
+0:58 $0</script>
+
+=== 17 packages/melt/src/lib/components/Slider.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/SpatialMenu.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Tabs.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Toggle.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/melt/src/lib/components/Tooltip.svelte	tag-close.txt
+0:18 $0</script>
+

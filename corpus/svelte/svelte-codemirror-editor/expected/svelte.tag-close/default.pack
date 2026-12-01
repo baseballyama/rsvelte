@@ -1,0 +1,167 @@
+# rsvelte pack 1
+=== 162 src/lib/CodeMirror.svelte	tag-close.txt
+0:25 $0</script>
+99:18 $0</script>
+355:42 $0</div>
+356:54 $0</div>
+357:48 div>
+358:41 $0</p>
+358:60 div>
+359:10 div>
+361:39 $0</pre>
+361:48 div>
+365:7 $0</style>
+
+=== 278 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+15:13 $0</svelte:head>
+16:11 $0</title>
+16:37 svelte:head>
+19:24 $0</section>
+20:27 $0</header>
+21:12 $0</h1>
+21:35 $0</a>
+21:61 h1>
+21:65 header>
+22:6 section>
+24:22 $0</nav>
+26:130 $0</a>
+28:14 nav>
+30:6 section>
+32:10 $0</main>
+34:6 section>
+37:7 $0</style>
+
+=== 1711 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+80:18 $0</div>
+83:23 $0</div>
+84:12 $0</h5>
+84:25 div>
+85:35 $0</div>
+86:32 $0</div>
+88:35 $0</label>
+88:55 div>
+89:14 div>
+90:32 $0</div>
+92:38 $0</label>
+92:48 div>
+93:14 div>
+94:32 $0</div>
+96:38 $0</label>
+96:49 div>
+97:14 div>
+98:32 $0</div>
+100:42 $0</label>
+100:57 div>
+101:14 div>
+102:32 $0</div>
+104:40 $0</label>
+104:53 div>
+105:14 div>
+106:10 div>
+107:35 $0</div>
+108:32 $0</div>
+110:35 $0</label>
+110:54 div>
+111:14 div>
+112:32 $0</div>
+114:38 $0</label>
+114:47 div>
+115:14 div>
+116:32 $0</div>
+118:38 $0</label>
+118:51 div>
+119:14 div>
+120:32 $0</div>
+122:42 $0</label>
+122:58 div>
+123:14 div>
+124:32 $0</div>
+126:40 $0</label>
+126:53 div>
+127:14 div>
+128:10 div>
+129:35 $0</div>
+130:32 $0</div>
+132:35 $0</label>
+132:52 div>
+133:14 div>
+134:32 $0</div>
+136:38 $0</label>
+136:59 div>
+137:14 div>
+138:32 $0</div>
+140:38 $0</label>
+140:56 div>
+141:14 div>
+142:32 $0</div>
+144:42 $0</label>
+144:58 div>
+145:14 div>
+146:32 $0</div>
+148:40 $0</label>
+148:56 div>
+149:14 div>
+150:10 div>
+151:35 $0</div>
+152:32 $0</div>
+154:35 $0</label>
+154:58 div>
+155:14 div>
+156:32 $0</div>
+158:38 $0</label>
+158:56 div>
+159:14 div>
+160:10 div>
+162:12 $0</h5>
+162:17 div>
+163:35 $0</div>
+164:32 $0</div>
+166:36 $0</label>
+166:48 div>
+167:14 div>
+168:31 $0</div>
+169:37 $0</label>
+169:47 div>
+171:14 div>
+172:10 div>
+174:12 $0</h5>
+174:22 div>
+175:35 $0</div>
+176:31 $0</div>
+177:38 $0</label>
+177:48 div>
+178:90 $0</select>
+180:32 $0</option>
+180:40 select>
+182:18 div>
+183:14 div>
+184:10 div>
+186:12 $0</h5>
+186:19 div>
+187:35 $0</div>
+188:31 $0</div>
+189:35 $0</label>
+189:42 div>
+190:81 $0</select>
+192:32 $0</option>
+192:39 select>
+194:18 div>
+195:14 div>
+196:10 div>
+197:6 div>
+200:7 $0</style>
+
+=== 17 src/routes/css/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/html/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/javascript/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/typescript/+page.svelte	tag-close.txt
+0:18 $0</script>
+

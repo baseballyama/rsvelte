@@ -1,0 +1,223 @@
+# rsvelte pack 1
+=== 157 packages/logo/src/routes/+page.svelte	tag-close.txt
+2:8 $0</script>
+9:13 $0</svelte:head>
+18:6 $0</main>
+19:34 $0</div>
+36:11 div>
+37:6 main>
+39:22 $0</div>
+41:12 $0</h1>
+41:20 div>
+42:6 main>
+45:7 $0</style>
+
+=== 16 packages/test-site/src/invalid.svelte	tag-close.txt
+3:8 $0</script>
+
+=== 287 packages/test-site/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</ol>
+5:8 $0</li>
+5:42 $0</a>
+5:55 li>
+5:59 ol>
+6:8 $0</li>
+6:38 $0</a>
+6:57 li>
+6:61 ol>
+7:8 $0</li>
+7:47 $0</a>
+7:65 li>
+7:69 ol>
+8:8 $0</li>
+9:51 $0</a>
+9:78 li>
+10:6 ol>
+11:8 $0</li>
+12:48 $0</a>
+12:74 li>
+13:6 ol>
+14:8 $0</li>
+14:37 $0</a>
+14:55 li>
+14:59 ol>
+
+=== 112 packages/test-site/src/routes/hello-world/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</ul>
+5:8 $0</li>
+5:48 $0</a>
+5:55 li>
+5:59 ul>
+6:8 $0</li>
+6:49 $0</a>
+6:57 li>
+6:61 ul>
+
+=== 72 packages/test-site/src/routes/hello-world/webgl/+page.svelte	tag-close.txt
+2:8 $0</script>
+21:1 $0</WebGlShader>
+22:26 $0</div>
+22:68 WebGlShader>
+
+=== 74 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	tag-close.txt
+2:8 $0</script>
+23:1 $0</WebGpuShader>
+24:26 $0</div>
+24:69 WebGpuShader>
+
+=== 112 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</ul>
+5:8 $0</li>
+5:57 $0</a>
+5:64 li>
+5:68 ul>
+6:8 $0</li>
+6:58 $0</a>
+6:66 li>
+6:70 ul>
+
+=== 132 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	tag-close.txt
+2:8 $0</script>
+20:5 $0</svelte:head>
+28:6 $0</main>
+29:34 $0</div>
+55:11 div>
+56:6 main>
+58:44 $0</h1>
+58:52 main>
+61:7 $0</style>
+
+=== 132 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	tag-close.txt
+2:8 $0</script>
+20:5 $0</svelte:head>
+28:6 $0</main>
+29:34 $0</div>
+54:11 div>
+55:6 main>
+57:44 $0</h1>
+57:52 main>
+60:7 $0</style>
+
+=== 112 packages/test-site/src/routes/landing-page-halo/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</ul>
+5:8 $0</li>
+5:54 $0</a>
+5:61 li>
+5:65 ul>
+6:8 $0</li>
+6:55 $0</a>
+6:63 li>
+6:67 ul>
+
+=== 131 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	tag-close.txt
+2:8 $0</script>
+8:13 $0</svelte:head>
+17:6 $0</main>
+18:34 $0</div>
+31:11 div>
+32:6 main>
+34:8 $0</h1>
+34:16 main>
+37:7 $0</style>
+
+=== 131 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	tag-close.txt
+2:8 $0</script>
+8:13 $0</svelte:head>
+17:6 $0</main>
+18:34 $0</div>
+33:11 div>
+34:6 main>
+36:8 $0</h1>
+36:16 main>
+39:7 $0</style>
+
+=== 112 packages/test-site/src/routes/oversized-canvas/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</ul>
+5:8 $0</li>
+5:53 $0</a>
+5:60 li>
+5:64 ul>
+6:8 $0</li>
+6:54 $0</a>
+6:62 li>
+6:66 ul>
+
+=== 72 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	tag-close.txt
+2:8 $0</script>
+21:1 $0</WebGlShader>
+22:26 $0</div>
+22:68 WebGlShader>
+
+=== 74 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	tag-close.txt
+2:8 $0</script>
+23:1 $0</WebGpuShader>
+24:26 $0</div>
+24:69 WebGpuShader>
+
+=== 112 packages/test-site/src/routes/remount/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</ul>
+5:8 $0</li>
+5:44 $0</a>
+5:51 li>
+5:55 ul>
+6:8 $0</li>
+6:45 $0</a>
+6:53 li>
+6:57 ul>
+
+=== 88 packages/test-site/src/routes/remount/webgl/+page.svelte	tag-close.txt
+2:8 $0</script>
+9:18 $0</label>
+26:5 $0</WebGlShader>
+27:30 $0</div>
+27:72 WebGlShader>
+
+=== 90 packages/test-site/src/routes/remount/webgpu/+page.svelte	tag-close.txt
+2:8 $0</script>
+9:18 $0</label>
+28:5 $0</WebGpuShader>
+29:30 $0</div>
+29:73 WebGpuShader>
+
+=== 112 packages/test-site/src/routes/slider/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</ul>
+5:8 $0</li>
+5:43 $0</a>
+5:50 li>
+5:54 ul>
+6:8 $0</li>
+6:44 $0</a>
+6:52 li>
+6:56 ul>
+
+=== 136 packages/test-site/src/routes/slider/webgl/+page.svelte	tag-close.txt
+2:8 $0</script>
+9:6 $0</main>
+10:8 $0</h1>
+10:18 main>
+12:10 $0</span>
+13:38 $0</div>
+35:15 div>
+36:10 span>
+38:6 main>
+41:7 $0</style>
+
+=== 136 packages/test-site/src/routes/slider/webgpu/+page.svelte	tag-close.txt
+2:8 $0</script>
+9:6 $0</main>
+10:8 $0</h1>
+10:18 main>
+12:10 $0</span>
+13:38 $0</div>
+38:15 div>
+39:10 span>
+41:6 main>
+44:7 $0</style>
+

@@ -1,0 +1,1501 @@
+# rsvelte pack 1
+=== 88 demos/plaintext-editor/src/App.svelte	tag-close.txt
+0:8 $0</script>
+4:6 $0</main>
+6:5 $0</p>
+8:57 $0</a>
+10:6 p>
+11:4 main>
+16:7 $0</style>
+
+=== 142 demos/plaintext-editor/src/PlainTextComposer.svelte	tag-close.txt
+0:8 $0</script>
+20:26 $0</Composer>
+21:43 $0</div>
+22:34 $0</div>
+23:35 $0</div>
+24:28 $0</div>
+26:10 div>
+27:8 div>
+32:6 div>
+33:4 Composer>
+
+=== 271 demos/playground-lite/src/App.svelte	tag-close.txt
+0:18 $0</script>
+14:6 $0</main>
+15:32 $0</div>
+17:4 main>
+23:5 $0</p>
+25:57 $0</a>
+27:6 p>
+28:12 $0</strong>
+28:25 p>
+29:4 main>
+30:5 $0</p>
+32:12 $0</strong>
+32:37 p>
+34:12 $0</strong>
+34:19 p>
+36:4 main>
+37:5 $0</p>
+40:4 main>
+46:33 $0</div>
+49:4 main>
+52:7 $0</style>
+
+=== 203 demos/playground-lite/src/InsertImageDialog.svelte	tag-close.txt
+9:18 $0</script>
+68:28 $0</ModalDialog>
+72:23 $0</div>
+73:31 $0</h2>
+73:45 div>
+74:34 $0</div>
+75:54 $0</div>
+93:12 div>
+99:12 div>
+105:12 div>
+106:10 div>
+107:8 div>
+108:6 ModalDialog>
+116:7 $0</style>
+
+=== 224 demos/playground-lite/src/RichTextComposer.svelte	tag-close.txt
+0:18 $0</script>
+140:26 $0</Composer>
+141:28 $0</div>
+145:44 $0</div>
+146:35 $0</div>
+147:50 $0</div>
+149:23 $0</PlaceHolder>
+149:42 div>
+150:10 div>
+151:8 div>
+173:21 $0</ImagePlugin>
+180:10 div>
+205:6 div>
+209:4 Composer>
+
+=== 166 demos/playground-lite/src/ToolbarPlayground.svelte	tag-close.txt
+2:18 $0</script>
+55:9 $0</Toolbar>
+62:27 $0</BlockFormatDropDown>
+72:8 Toolbar>
+89:26 $0</MoreStylesDropDown>
+94:8 Toolbar>
+97:24 $0</InsertDropDown>
+105:10 Toolbar>
+
+=== 49 demos/playground-lite/src/settings/Settings.svelte	tag-close.txt
+0:18 $0</script>
+24:24 $0</div>
+109:7 $0</style>
+
+=== 118 demos/playground-lite/src/ui/Switch.svelte	tag-close.txt
+0:18 $0</script>
+13:25 $0</div>
+14:24 $0</label>
+14:32 div>
+20:14 $0</button>
+21:12 button>
+22:4 div>
+25:7 $0</style>
+
+=== 194 demos/playground/src/App.svelte	tag-close.txt
+0:18 $0</script>
+14:6 $0</main>
+15:32 $0</div>
+17:4 main>
+23:5 $0</p>
+24:70 $0</a>
+26:6 p>
+27:12 $0</strong>
+27:25 p>
+28:4 main>
+29:5 $0</p>
+32:4 main>
+38:33 $0</div>
+41:4 main>
+44:7 $0</style>
+
+=== 224 demos/playground/src/RichTextComposer.svelte	tag-close.txt
+0:18 $0</script>
+141:26 $0</Composer>
+142:28 $0</div>
+146:44 $0</div>
+147:35 $0</div>
+148:50 $0</div>
+150:23 $0</PlaceHolder>
+150:42 div>
+151:10 div>
+152:8 div>
+174:21 $0</ImagePlugin>
+181:10 div>
+210:6 div>
+214:4 Composer>
+
+=== 167 demos/playground/src/ToolbarPlayground.svelte	tag-close.txt
+2:18 $0</script>
+56:9 $0</Toolbar>
+63:27 $0</BlockFormatDropDown>
+73:8 Toolbar>
+93:26 $0</MoreStylesDropDown>
+98:8 Toolbar>
+101:24 $0</InsertDropDown>
+109:10 Toolbar>
+
+=== 49 demos/playground/src/settings/Settings.svelte	tag-close.txt
+0:18 $0</script>
+24:24 $0</div>
+116:7 $0</style>
+
+=== 212 demos/qalam/src/App.svelte	tag-close.txt
+0:18 $0</script>
+11:17 $0</div>
+13:26 $0</main>
+20:27 $0</div>
+21:37 $0</div>
+22:36 $0</div>
+22:39 div>
+23:14 $0</h1>
+23:21 div>
+24:13 $0</p>
+24:66 div>
+27:12 div>
+28:10 div>
+29:8 main>
+31:4 div>
+34:7 $0</style>
+
+=== 297 demos/qalam/src/lib/Editor.svelte	tag-close.txt
+0:18 $0</script>
+224:28 $0</div>
+225:25 $0</div>
+235:35 $0</span>
+235:44 div>
+237:4 div>
+239:52 $0</Composer>
+240:45 $0</div>
+242:35 $0</div>
+243:50 $0</div>
+246:23 $0</PlaceHolder>
+246:39 div>
+257:23 $0</ImagePlugin>
+259:12 div>
+274:10 div>
+275:8 div>
+276:6 Composer>
+277:4 div>
+280:7 $0</style>
+
+=== 447 demos/qalam/src/lib/InsertImageDialog.svelte	tag-close.txt
+8:18 $0</script>
+123:28 $0</ModalDialog>
+126:21 $0</div>
+127:29 $0</h2>
+127:43 div>
+128:32 $0</div>
+129:34 $0</div>
+130:59 $0</label>
+130:71 div>
+146:32 $0</button>
+148:12 div>
+150:8 div>
+151:34 $0</div>
+152:58 $0</label>
+152:69 div>
+169:12 div>
+171:8 div>
+172:34 $0</div>
+173:58 $0</label>
+173:68 div>
+181:8 div>
+183:67 $0</div>
+185:10 div>
+187:33 $0</div>
+193:28 $0</button>
+195:10 div>
+196:8 div>
+197:6 div>
+198:4 ModalDialog>
+201:7 $0</style>
+
+=== 243 demos/qalam/src/lib/Settings.svelte	tag-close.txt
+0:18 $0</script>
+33:37 $0</div>
+34:31 $0</div>
+35:30 $0</h2>
+35:40 div>
+36:69 $0</button>
+38:8 div>
+39:6 div>
+40:29 $0</div>
+41:50 $0</label>
+41:66 div>
+42:28 $0</div>
+48:52 $0</button>
+50:10 div>
+51:8 div>
+52:6 div>
+53:4 div>
+56:7 $0</style>
+
+=== 321 demos/qalam/src/lib/Sidebar.svelte	tag-close.txt
+0:18 $0</script>
+51:23 $0</aside>
+52:30 $0</div>
+53:27 $0</span>
+53:34 div>
+54:32 $0</div>
+60:8 div>
+66:8 div>
+67:6 div>
+68:4 aside>
+70:26 $0</div>
+72:33 $0</div>
+72:49 div>
+74:33 $0</div>
+78:8 div>
+88:41 $0</div>
+109:16 div>
+111:36 $0</span>
+111:66 div>
+112:12 div>
+119:12 div>
+120:10 div>
+123:4 aside>
+130:7 $0</style>
+
+=== 166 demos/qalam/src/lib/Toolbar.svelte	tag-close.txt
+2:18 $0</script>
+52:9 $0</Toolbar>
+59:27 $0</BlockFormatDropDown>
+69:8 Toolbar>
+87:26 $0</MoreStylesDropDown>
+92:8 Toolbar>
+95:24 $0</InsertDropDown>
+103:10 Toolbar>
+
+=== 113 demos/richtext-editor/src/App.svelte	tag-close.txt
+0:8 $0</script>
+5:6 $0</main>
+6:22 $0</div>
+8:7 $0</p>
+10:59 $0</a>
+12:8 p>
+13:6 div>
+14:4 main>
+19:7 $0</style>
+
+=== 142 demos/sveltekit/src/RichTextComposer.svelte	tag-close.txt
+0:8 $0</script>
+61:26 $0</Composer>
+62:43 $0</div>
+64:34 $0</div>
+65:35 $0</div>
+66:28 $0</div>
+68:10 div>
+69:8 div>
+78:6 div>
+79:4 Composer>
+
+=== 136 demos/sveltekit/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:6 $0</main>
+7:5 $0</p>
+8:69 $0</a>
+10:6 p>
+12:37 $0</a>
+12:48 p>
+13:4 main>
+14:33 $0</div>
+16:4 main>
+19:7 $0</style>
+
+=== 31 packages/svelte-lexical/src/lib/components/actionbar/ActionBar.svelte	tag-close.txt
+0:18 $0</script>
+6:21 $0</div>
+
+=== 31 packages/svelte-lexical/src/lib/components/actionbar/ExportButton.svelte	tag-close.txt
+0:18 $0</script>
+18:22 button>
+
+=== 31 packages/svelte-lexical/src/lib/components/actionbar/ImportButton.svelte	tag-close.txt
+0:18 $0</script>
+14:22 button>
+
+=== 31 packages/svelte-lexical/src/lib/components/actionbar/ReadonlyButton.svelte	tag-close.txt
+0:18 $0</script>
+16:48 button>
+
+=== 48 packages/svelte-lexical/src/lib/components/generic/button/CloseCircleButton.svelte	tag-close.txt
+0:18 $0</script>
+10:46 $0</svg>
+16:7 $0</style>
+
+=== 252 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	tag-close.txt
+2:18 $0</script>
+82:26 $0</div>
+84:40 $0</div>
+96:8 div>
+98:4 div>
+102:32 $0</MoveWrapper>
+105:111 $0</div>
+106:6 MoveWrapper>
+107:4 div>
+108:65 $0</MoveWrapper>
+112:50 $0</div>
+113:6 MoveWrapper>
+114:4 div>
+115:76 $0</div>
+116:4 div>
+119:7 $0</style>
+
+=== 123 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	tag-close.txt
+0:18 $0</script>
+43:28 $0</ModalDialog>
+46:21 $0</div>
+47:29 $0</h2>
+47:38 div>
+48:32 $0</div>
+50:6 div>
+51:4 ModalDialog>
+
+=== 37 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDropDown.svelte	tag-close.txt
+0:18 $0</script>
+34:25 $0</DropDown>
+
+=== 48 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	tag-close.txt
+0:18 $0</script>
+68:76 $0</div>
+72:7 $0</style>
+
+=== 17 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	tag-close.txt
+0:56 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	tag-close.txt
+2:56 $0</script>
+
+=== 61 packages/svelte-lexical/src/lib/components/generic/dialog/ModalDialog.svelte	tag-close.txt
+0:18 $0</script>
+48:38 $0</div>
+50:6 dialog>
+54:7 $0</style>
+
+=== 131 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDown.svelte	tag-close.txt
+0:18 $0</script>
+85:40 button>
+89:44 $0</span>
+89:59 button>
+92:28 button>
+96:19 $0</Portal>
+97:58 $0</DropDownItems>
+99:6 Portal>
+
+=== 35 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+39:25 $0</button>
+
+=== 32 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	tag-close.txt
+0:18 $0</script>
+63:28 $0</div>
+
+=== 60 packages/svelte-lexical/src/lib/components/generic/input/FileInput.svelte	tag-close.txt
+0:18 $0</script>
+18:28 $0</div>
+19:39 $0</label>
+19:48 div>
+
+=== 60 packages/svelte-lexical/src/lib/components/generic/input/NumberInput.svelte	tag-close.txt
+0:18 $0</script>
+22:28 $0</div>
+23:39 $0</label>
+23:48 div>
+
+=== 60 packages/svelte-lexical/src/lib/components/generic/input/TextInput.svelte	tag-close.txt
+0:18 $0</script>
+22:28 $0</div>
+23:39 $0</label>
+23:48 div>
+
+=== 32 packages/svelte-lexical/src/lib/components/generic/portal/Portal.svelte	tag-close.txt
+0:18 $0</script>
+28:27 $0</div>
+
+=== 17 packages/svelte-lexical/src/lib/components/generic/theme/ThemeImage.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 452 packages/svelte-lexical/src/lib/components/generic/theme/ThemeSelector.svelte	tag-close.txt
+0:18 $0</script>
+36:13 $0</svelte:head>
+37:10 $0</script>
+49:4 svelte:head>
+63:54 $0</svg>
+80:28 $0</svg>
+81:36 svg>
+82:42 svg>
+83:44 svg>
+84:52 svg>
+85:56 svg>
+86:42 svg>
+87:44 svg>
+88:54 svg>
+89:54 svg>
+103:28 $0</svg>
+104:64 svg>
+108:28 $0</div>
+114:25 $0</button>
+125:4 div>
+128:32 $0</div>
+133:14 $0</span>
+133:22 button>
+134:8 div>
+140:14 $0</span>
+140:21 button>
+141:8 div>
+147:14 $0</span>
+147:20 button>
+148:8 div>
+149:6 div>
+153:7 $0</style>
+
+=== 210 packages/svelte-lexical/src/lib/components/richtext/RichTextComposer.svelte	tag-close.txt
+2:18 $0</script>
+52:47 $0</Composer>
+53:43 $0</div>
+55:34 $0</div>
+56:35 $0</div>
+57:28 $0</div>
+59:23 $0</PlaceHolder>
+59:43 div>
+60:10 div>
+61:8 div>
+68:19 $0</ImagePlugin>
+70:8 div>
+73:6 div>
+74:4 Composer>
+
+=== 120 packages/svelte-lexical/src/lib/components/richtext/ToolbarRichText.svelte	tag-close.txt
+0:18 $0</script>
+26:9 $0</Toolbar>
+32:27 $0</BlockFormatDropDown>
+41:8 Toolbar>
+53:20 $0</InsertDropDown>
+56:6 Toolbar>
+
+=== 37 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	tag-close.txt
+0:18 $0</script>
+22:54 $0</DropDown>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	tag-close.txt
+0:18 $0</script>
+18:35 $0</div>
+19:34 div>
+20:23 $0</span>
+20:36 div>
+21:4 DropDownItem>
+22:25 $0</span>
+22:50 DropDownItem>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	tag-close.txt
+0:18 $0</script>
+18:35 $0</div>
+19:33 div>
+20:23 $0</span>
+20:35 div>
+21:4 DropDownItem>
+22:25 $0</span>
+22:49 DropDownItem>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	tag-close.txt
+0:18 $0</script>
+18:35 $0</div>
+19:27 div>
+20:23 $0</span>
+20:35 div>
+21:4 DropDownItem>
+22:25 $0</span>
+22:49 DropDownItem>
+
+=== 124 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+25:35 $0</div>
+26:36 div>
+27:23 $0</span>
+27:56 div>
+28:4 DropDownItem>
+29:25 $0</span>
+31:4 DropDownItem>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	tag-close.txt
+0:18 $0</script>
+18:35 $0</div>
+19:36 div>
+20:23 $0</span>
+20:38 div>
+21:4 DropDownItem>
+22:25 $0</span>
+22:52 DropDownItem>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+18:35 $0</div>
+19:32 div>
+20:23 $0</span>
+20:31 div>
+21:4 DropDownItem>
+22:25 $0</span>
+22:45 DropDownItem>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	tag-close.txt
+0:18 $0</script>
+18:35 $0</div>
+19:28 div>
+20:23 $0</span>
+20:30 div>
+21:4 DropDownItem>
+22:25 $0</span>
+22:44 DropDownItem>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	tag-close.txt
+0:18 $0</script>
+22:27 button>
+
+=== 88 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	tag-close.txt
+0:18 $0</script>
+50:36 $0</DropDown>
+58:25 $0</span>
+58:33 DropDownItem>
+59:6 DropDown>
+
+=== 88 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	tag-close.txt
+0:18 $0</script>
+61:36 $0</DropDown>
+69:25 $0</span>
+69:33 DropDownItem>
+70:6 DropDown>
+
+=== 0 packages/svelte-lexical/src/lib/components/toolbar/Divider.svelte	tag-close.txt
+
+=== 775 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	tag-close.txt
+0:18 $0</script>
+24:58 $0</DropDown>
+30:37 $0</div>
+31:35 div>
+32:25 $0</span>
+32:37 div>
+33:6 DropDownItem>
+34:27 $0</span>
+34:51 DropDownItem>
+35:4 DropDown>
+41:37 $0</div>
+42:37 div>
+43:25 $0</span>
+43:39 div>
+44:6 DropDownItem>
+45:27 $0</span>
+45:53 DropDownItem>
+46:4 DropDown>
+52:37 $0</div>
+53:36 div>
+54:25 $0</span>
+54:38 div>
+55:6 DropDownItem>
+56:27 $0</span>
+56:52 DropDownItem>
+57:4 DropDown>
+63:37 $0</div>
+64:38 div>
+65:25 $0</span>
+65:40 div>
+66:6 DropDownItem>
+67:27 $0</span>
+67:54 DropDownItem>
+68:4 DropDown>
+75:37 $0</div>
+76:61 div>
+77:25 $0</span>
+77:34 div>
+78:6 DropDownItem>
+79:27 $0</span>
+79:48 DropDownItem>
+80:4 DropDown>
+86:37 $0</div>
+87:61 div>
+88:25 $0</span>
+88:33 div>
+89:6 DropDownItem>
+90:27 $0</span>
+90:47 DropDownItem>
+91:4 DropDown>
+
+=== 17 packages/svelte-lexical/src/lib/components/toolbar/DropDownBackColorPicker.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/components/toolbar/DropDownTextColorPicker.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 88 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	tag-close.txt
+0:18 $0</script>
+42:20 $0</DropDown>
+48:25 $0</span>
+48:33 DropDownItem>
+49:6 DropDown>
+
+=== 88 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	tag-close.txt
+0:18 $0</script>
+50:20 $0</DropDown>
+58:25 $0</span>
+58:33 DropDownItem>
+59:6 DropDown>
+
+=== 61 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	tag-close.txt
+0:18 $0</script>
+59:36 button>
+81:34 button>
+84:7 $0</style>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	tag-close.txt
+0:18 $0</script>
+21:27 button>
+
+=== 93 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertBlueskyDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+7:80 $0</DropDownItem>
+8:28 DropDownItem>
+9:21 $0</span>
+9:35 DropDownItem>
+
+=== 93 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertColumnLayoutDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+7:80 $0</DropDownItem>
+8:28 DropDownItem>
+9:21 $0</span>
+9:37 DropDownItem>
+
+=== 37 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertDropDown.svelte	tag-close.txt
+0:18 $0</script>
+17:34 $0</DropDown>
+
+=== 73 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertHRDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+13:36 DropDownItem>
+14:21 $0</span>
+14:38 DropDownItem>
+
+=== 96 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertImageDropDownItem.svelte	tag-close.txt
+2:18 $0</script>
+9:78 $0</DropDownItem>
+10:26 DropDownItem>
+11:21 $0</span>
+11:28 DropDownItem>
+
+=== 93 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTableDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+7:78 $0</DropDownItem>
+8:26 DropDownItem>
+9:21 $0</span>
+9:28 DropDownItem>
+
+=== 93 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertTweetDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+7:78 $0</DropDownItem>
+8:22 DropDownItem>
+9:21 $0</span>
+9:32 DropDownItem>
+
+=== 93 packages/svelte-lexical/src/lib/components/toolbar/InsertDropDown/InsertYoutubeDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+7:80 $0</DropDownItem>
+8:28 DropDownItem>
+9:21 $0</span>
+9:36 DropDownItem>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	tag-close.txt
+0:18 $0</script>
+19:27 button>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	tag-close.txt
+0:18 $0</script>
+22:29 button>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+14:35 $0</div>
+15:28 div>
+16:23 $0</span>
+16:41 div>
+17:4 DropDownItem>
+18:25 $0</span>
+18:55 DropDownItem>
+
+=== 37 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/MoreStylesDropDown.svelte	tag-close.txt
+0:18 $0</script>
+17:43 $0</DropDown>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+21:35 $0</div>
+22:36 div>
+23:23 $0</span>
+23:38 div>
+24:4 DropDownItem>
+25:25 $0</span>
+25:52 DropDownItem>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+20:35 $0</div>
+21:32 div>
+22:23 $0</span>
+22:34 div>
+23:4 DropDownItem>
+24:25 $0</span>
+24:48 DropDownItem>
+
+=== 125 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	tag-close.txt
+0:18 $0</script>
+20:35 $0</div>
+21:32 div>
+22:23 $0</span>
+22:36 div>
+23:4 DropDownItem>
+24:25 $0</span>
+24:50 DropDownItem>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/RedoButton.svelte	tag-close.txt
+0:18 $0</script>
+39:27 button>
+
+=== 17 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	tag-close.txt
+0:18 $0</script>
+22:36 button>
+
+=== 32 packages/svelte-lexical/src/lib/components/toolbar/Toolbar.svelte	tag-close.txt
+0:18 $0</script>
+45:21 $0</div>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	tag-close.txt
+0:18 $0</script>
+22:32 button>
+
+=== 31 packages/svelte-lexical/src/lib/components/toolbar/UndoButton.svelte	tag-close.txt
+0:18 $0</script>
+39:27 button>
+
+=== 205 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	tag-close.txt
+8:18 $0</script>
+111:28 $0</ModalDialog>
+113:21 $0</div>
+114:29 $0</h2>
+114:49 div>
+115:32 $0</div>
+121:33 $0</div>
+128:34 $0</button>
+130:10 div>
+131:8 div>
+132:6 div>
+133:4 ModalDialog>
+136:7 $0</style>
+
+=== 257 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	tag-close.txt
+8:18 $0</script>
+54:52 $0</ModalDialog>
+57:42 $0</div>
+58:29 $0</h2>
+58:52 div>
+59:32 $0</div>
+65:26 $0</DropDown>
+73:31 $0</span>
+73:47 DropDownItem>
+74:12 DropDown>
+76:8 div>
+78:33 $0</div>
+88:10 div>
+89:8 div>
+90:6 div>
+91:4 ModalDialog>
+94:7 $0</style>
+
+=== 40 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	tag-close.txt
+9:18 $0</script>
+33:28 $0</ModalDialog>
+
+=== 133 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUploadedDialogBody.svelte	tag-close.txt
+0:18 $0</script>
+31:19 $0</div>
+32:27 $0</h2>
+32:41 div>
+33:30 $0</div>
+44:31 $0</div>
+55:8 div>
+56:6 div>
+57:4 div>
+60:7 $0</style>
+
+=== 133 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageUriDialogBody.svelte	tag-close.txt
+0:18 $0</script>
+17:19 $0</div>
+18:27 $0</h2>
+18:41 div>
+19:30 $0</div>
+32:31 $0</div>
+43:8 div>
+44:6 div>
+45:4 div>
+48:7 $0</style>
+
+=== 193 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	tag-close.txt
+8:18 $0</script>
+51:28 $0</ModalDialog>
+53:21 $0</div>
+54:29 $0</h2>
+54:43 div>
+55:32 $0</div>
+66:75 $0</div>
+72:28 $0</button>
+74:10 div>
+75:8 div>
+76:6 div>
+77:4 ModalDialog>
+80:7 $0</style>
+
+=== 193 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	tag-close.txt
+8:18 $0</script>
+51:28 $0</ModalDialog>
+53:21 $0</div>
+54:29 $0</h2>
+54:42 div>
+55:32 $0</div>
+61:33 $0</div>
+68:29 $0</button>
+70:10 div>
+71:8 div>
+72:6 div>
+73:4 ModalDialog>
+76:7 $0</style>
+
+=== 193 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	tag-close.txt
+8:18 $0</script>
+49:28 $0</ModalDialog>
+51:21 $0</div>
+52:29 $0</h2>
+52:50 div>
+53:32 $0</div>
+59:33 $0</div>
+66:32 $0</button>
+68:10 div>
+69:8 div>
+70:6 div>
+71:4 ModalDialog>
+74:7 $0</style>
+
+=== 35 packages/svelte-lexical/src/lib/core/Composer.svelte	tag-close.txt
+0:25 $0</script>
+20:18 $0</script>
+
+=== 33 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	tag-close.txt
+0:18 $0</script>
+104:22 $0</div>
+
+=== 17 packages/svelte-lexical/src/lib/core/Decorator.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/NestedComposer.svelte	tag-close.txt
+2:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	tag-close.txt
+2:18 $0</script>
+102:49 $0</div>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 78 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	tag-close.txt
+0:18 $0</script>
+157:55 $0</div>
+158:41 $0</div>
+158:61 div>
+166:7 $0</style>
+
+=== 63 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	tag-close.txt
+0:18 $0</script>
+55:80 $0</button>
+57:32 button>
+59:29 button>
+
+=== 137 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	tag-close.txt
+0:18 $0</script>
+95:30 $0</div>
+102:26 $0</button>
+104:41 button>
+106:35 button>
+108:4 div>
+110:33 $0</pre>
+110:48 div>
+114:7 $0</style>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightShikiPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 67 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	tag-close.txt
+0:18 $0</script>
+30:12 $0</li>
+31:27 li>
+32:21 $0</span>
+32:37 li>
+
+=== 91 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	tag-close.txt
+21:18 $0</script>
+85:38 $0</Portal>
+86:74 $0</div>
+87:12 $0</ul>
+101:10 div>
+102:8 Portal>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	tag-close.txt
+2:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	tag-close.txt
+2:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 175 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	tag-close.txt
+2:25 $0</script>
+9:18 $0</script>
+328:17 $0</div>
+330:7 $0</p>
+330:25 div>
+363:39 $0</div>
+364:66 $0</NestedComposer>
+379:54 $0</PlaceHolder>
+381:8 NestedComposer>
+383:6 div>
+
+=== 35 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	tag-close.txt
+0:25 $0</script>
+13:18 $0</script>
+
+=== 132 packages/svelte-lexical/src/lib/core/plugins/Image/ImageResizer.svelte	tag-close.txt
+2:18 $0</script>
+256:35 $0</div>
+266:6 div>
+275:4 div>
+283:4 div>
+291:4 div>
+299:4 div>
+307:4 div>
+315:4 div>
+323:4 div>
+331:4 div>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/MarkdownShortcut/MarkdownShortcutPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 48 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	tag-close.txt
+0:18 $0</script>
+40:25 $0</div>
+45:7 $0</style>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	tag-close.txt
+6:18 $0</script>
+
+=== 1004 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenu.svelte	tag-close.txt
+2:18 $0</script>
+444:8 $0</Portal>
+461:29 $0</span>
+461:42 button>
+462:10 div>
+469:29 $0</span>
+469:44 button>
+470:10 div>
+481:25 $0</span>
+481:43 button>
+482:6 div>
+488:25 $0</span>
+488:46 button>
+489:6 div>
+493:66 $0</DropDown>
+499:41 $0</div>
+500:41 div>
+501:29 $0</span>
+501:40 div>
+502:10 DropDownItem>
+503:8 DropDown>
+509:41 $0</div>
+510:44 div>
+511:29 $0</span>
+511:43 div>
+512:10 DropDownItem>
+513:8 DropDown>
+519:41 $0</div>
+520:44 div>
+521:29 $0</span>
+521:43 div>
+522:10 DropDownItem>
+523:8 DropDown>
+524:6 div>
+530:25 $0</span>
+530:50 button>
+531:6 div>
+537:25 $0</span>
+537:53 button>
+538:6 div>
+545:25 $0</span>
+549:8 button>
+550:6 div>
+556:25 $0</span>
+560:8 button>
+561:6 div>
+568:25 $0</span>
+574:8 button>
+575:6 div>
+581:25 $0</span>
+587:8 button>
+588:6 div>
+595:25 $0</span>
+595:40 button>
+596:6 div>
+602:25 $0</span>
+602:37 button>
+603:6 div>
+609:25 $0</span>
+609:39 button>
+610:6 div>
+617:25 $0</span>
+623:8 button>
+624:6 div>
+630:25 $0</span>
+636:8 button>
+637:6 div>
+638:4 Portal>
+
+=== 59 packages/svelte-lexical/src/lib/core/plugins/Table/TableActionMenuPlugin.svelte	tag-close.txt
+2:18 $0</script>
+230:76 $0</div>
+241:34 button>
+242:8 div>
+
+=== 136 packages/svelte-lexical/src/lib/core/plugins/Table/TableCellResizerPlugin.svelte	tag-close.txt
+0:18 $0</script>
+409:8 $0</Portal>
+410:30 $0</div>
+419:46 $0</div>
+420:8 div>
+428:47 $0</div>
+429:8 div>
+431:4 Portal>
+434:7 $0</style>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/Table/TablePlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 215 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	tag-close.txt
+0:18 $0</script>
+660:27 $0</div>
+662:31 $0</div>
+663:39 $0</span>
+665:8 div>
+684:8 div>
+685:6 div>
+693:6 div>
+709:6 div>
+712:36 $0</pre>
+712:47 div>
+715:42 $0</div>
+726:8 div>
+766:8 div>
+767:6 div>
+771:7 $0</style>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeViewPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	tag-close.txt
+0:25 $0</script>
+10:18 $0</script>
+
+=== 201 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	tag-close.txt
+0:18 $0</script>
+22:59 $0</BlockWithAlignableContents>
+23:51 $0</div>
+25:9 $0</p>
+25:21 div>
+29:11 $0</p>
+29:25 div>
+31:50 $0</bluesky-post>
+34:10 div>
+37:4 BlockWithAlignableContents>
+40:7 $0</style>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	tag-close.txt
+2:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	tag-close.txt
+2:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsFocusTracking.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsHistory.svelte	tag-close.txt
+2:18 $0</script>
+
+=== 177 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	tag-close.txt
+0:18 $0</script>
+258:47 $0</div>
+268:11 $0</div>
+278:10 div>
+285:41 $0</div>
+286:10 div>
+287:8 div>
+289:29 $0</div>
+293:36 $0</a>
+295:10 div>
+308:10 div>
+318:10 div>
+319:8 div>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 103 packages/svelte-lexical/src/lib/core/plugins/twitter/TweetComponent.svelte	tag-close.txt
+0:18 $0</script>
+77:59 $0</BlockWithAlignableContents>
+81:76 $0</div>
+82:4 BlockWithAlignableContents>
+
+=== 34 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	tag-close.txt
+0:25 $0</script>
+6:18 $0</script>
+
+=== 106 packages/svelte-lexical/src/lib/core/plugins/youtube/YouTubeComponent.svelte	tag-close.txt
+0:18 $0</script>
+17:59 $0</BlockWithAlignableContents>
+25:26 $0</iframe>
+26:4 BlockWithAlignableContents>
+
+=== 34 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	tag-close.txt
+0:25 $0</script>
+6:18 $0</script>
+
+=== 308 packages/svelte-lexical/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+11:6 $0</main>
+12:32 $0</div>
+14:4 main>
+20:50 $0</p>
+21:36 $0</span>
+21:52 p>
+23:29 $0</span>
+23:37 p>
+25:29 $0</span>
+25:40 p>
+27:4 main>
+28:31 $0</div>
+31:4 main>
+32:33 $0</div>
+34:4 main>
+35:65 $0</footer>
+37:23 $0</a>
+37:34 footer>
+39:28 $0</a>
+39:41 footer>
+41:4 main>
+44:7 $0</style>
+
+=== 68 packages/svelte-lexical/src/routes/GitHubButton.svelte	tag-close.txt
+0:18 $0</script>
+4:79 $0</a>
+10:24 $0</svg>
+15:4 a>
+19:7 $0</style>
+
+=== 67 packages/svelte-lexical/src/routes/PlaygroundButton.svelte	tag-close.txt
+0:18 $0</script>
+4:68 $0</a>
+8:33 $0</svg>
+48:4 a>
+52:7 $0</style>
+
+=== 152 packages/svelte-lexical/src/routes/RichTextComposer.svelte	tag-close.txt
+0:18 $0</script>
+130:26 $0</Composer>
+131:43 $0</div>
+133:44 $0</div>
+134:35 $0</div>
+135:50 $0</div>
+137:10 div>
+138:8 div>
+176:6 div>
+178:4 Composer>
+
+=== 165 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	tag-close.txt
+2:18 $0</script>
+51:9 $0</Toolbar>
+58:27 $0</BlockFormatDropDown>
+68:8 Toolbar>
+84:26 $0</MoreStylesDropDown>
+89:8 Toolbar>
+93:22 $0</InsertDropDown>
+101:8 Toolbar>
+
+=== 1059 packages/svelte-lexical/src/routes/examples/+page.svelte	tag-close.txt
+0:8 $0</script>
+9:6 $0</main>
+11:5 $0</p>
+12:69 $0</a>
+14:6 p>
+16:37 $0</a>
+16:48 p>
+17:4 main>
+18:33 $0</div>
+19:9 $0</div>
+20:33 $0</div>
+21:12 $0</h1>
+21:34 div>
+22:13 $0</div>
+23:13 $0</p>
+23:53 div>
+24:13 $0</p>
+27:12 div>
+28:10 div>
+29:8 div>
+31:6 div>
+32:9 $0</div>
+33:33 $0</div>
+34:12 $0</h1>
+34:41 div>
+35:13 $0</div>
+35:54 div>
+36:8 div>
+38:6 div>
+39:9 $0</div>
+40:33 $0</div>
+41:12 $0</h1>
+41:44 div>
+42:13 $0</div>
+43:13 $0</p>
+43:59 div>
+44:14 $0</ul>
+45:16 $0</li>
+45:25 ul>
+46:16 $0</li>
+46:22 ul>
+47:16 $0</li>
+47:27 ul>
+48:16 $0</li>
+48:32 ul>
+49:16 $0</li>
+49:23 ul>
+50:16 $0</li>
+50:40 ul>
+51:12 div>
+53:13 $0</p>
+56:12 div>
+57:10 div>
+58:8 div>
+60:6 div>
+61:9 $0</div>
+62:33 $0</div>
+63:12 $0</h1>
+63:49 div>
+64:13 $0</div>
+65:13 $0</p>
+68:12 div>
+69:13 $0</p>
+69:70 div>
+70:10 div>
+71:8 div>
+73:6 div>
+74:9 $0</div>
+75:33 $0</div>
+76:12 $0</h1>
+76:50 div>
+77:13 $0</div>
+78:13 $0</p>
+82:12 div>
+83:13 $0</p>
+83:70 div>
+84:13 $0</p>
+87:12 div>
+88:13 $0</p>
+90:12 div>
+91:10 div>
+92:8 div>
+94:6 div>
+95:4 main>
+96:34 main>
+99:7 $0</style>
+
+=== 143 packages/svelte-lexical/src/routes/examples/Composer1PlainText.svelte	tag-close.txt
+0:18 $0</script>
+21:26 $0</Composer>
+22:43 $0</div>
+24:34 $0</div>
+25:35 $0</div>
+26:28 $0</div>
+28:10 div>
+29:8 div>
+34:6 div>
+35:4 Composer>
+
+=== 34 packages/svelte-lexical/src/routes/examples/Composer1Toolbar.svelte	tag-close.txt
+2:18 $0</script>
+6:9 $0</Toolbar>
+
+=== 143 packages/svelte-lexical/src/routes/examples/Composer2RichTextBasic.svelte	tag-close.txt
+0:18 $0</script>
+42:26 $0</Composer>
+43:43 $0</div>
+45:34 $0</div>
+46:35 $0</div>
+47:28 $0</div>
+49:10 div>
+50:8 div>
+53:6 div>
+54:4 Composer>
+
+=== 35 packages/svelte-lexical/src/routes/examples/Composer2Toolbar.svelte	tag-close.txt
+2:18 $0</script>
+15:9 $0</Toolbar>
+
+=== 143 packages/svelte-lexical/src/routes/examples/Composer3RichTextAdv.svelte	tag-close.txt
+0:18 $0</script>
+68:26 $0</Composer>
+69:43 $0</div>
+71:34 $0</div>
+72:35 $0</div>
+73:28 $0</div>
+75:10 div>
+76:8 div>
+93:6 div>
+94:4 Composer>
+
+=== 120 packages/svelte-lexical/src/routes/examples/Composer3Toolbar.svelte	tag-close.txt
+2:18 $0</script>
+30:9 $0</Toolbar>
+36:27 $0</BlockFormatDropDown>
+45:8 Toolbar>
+59:20 $0</InsertDropDown>
+62:6 Toolbar>
+
+=== 151 packages/svelte-lexical/src/routes/examples/Composer4RTLinks.svelte	tag-close.txt
+0:18 $0</script>
+99:26 $0</Composer>
+100:43 $0</div>
+102:34 $0</div>
+103:35 $0</div>
+104:50 $0</div>
+106:10 div>
+107:8 div>
+130:6 div>
+131:4 Composer>
+
+=== 120 packages/svelte-lexical/src/routes/examples/Composer4Toolbar.svelte	tag-close.txt
+2:18 $0</script>
+30:9 $0</Toolbar>
+36:27 $0</BlockFormatDropDown>
+45:8 Toolbar>
+60:20 $0</InsertDropDown>
+63:6 Toolbar>
+
+=== 152 packages/svelte-lexical/src/routes/examples/Composer5Code.svelte	tag-close.txt
+0:18 $0</script>
+105:26 $0</Composer>
+106:43 $0</div>
+108:34 $0</div>
+109:35 $0</div>
+110:50 $0</div>
+112:10 div>
+113:8 div>
+138:6 div>
+139:4 Composer>
+
+=== 120 packages/svelte-lexical/src/routes/examples/Composer5Toolbar.svelte	tag-close.txt
+2:18 $0</script>
+35:9 $0</Toolbar>
+41:27 $0</BlockFormatDropDown>
+51:8 Toolbar>
+69:22 $0</InsertDropDown>
+72:8 Toolbar>
+
+=== 111 packages/svelte-lexical/src/routes/examples/html/+page.svelte	tag-close.txt
+2:18 $0</script>
+23:25 $0</div>
+24:6 $0</h2>
+24:19 div>
+29:25 $0</div>
+30:6 $0</h2>
+30:17 div>
+35:7 $0</style>
+
+=== 152 packages/svelte-lexical/src/routes/examples/html/RichTextComposer.svelte	tag-close.txt
+0:18 $0</script>
+130:47 $0</Composer>
+131:43 $0</div>
+133:44 $0</div>
+134:35 $0</div>
+135:50 $0</div>
+137:10 div>
+138:8 div>
+175:6 div>
+177:4 Composer>
+

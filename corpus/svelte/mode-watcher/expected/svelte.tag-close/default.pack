@@ -1,0 +1,75 @@
+# rsvelte pack 1
+=== 31 docs/src/lib/components/logos/mode-watcher-dark.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</svg>
+
+=== 31 docs/src/lib/components/logos/mode-watcher-light.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</svg>
+
+=== 72 docs/src/routes/(docs)/+layout.svelte	tag-close.txt
+0:18 $0</script>
+9:25 $0</DocsLayout>
+13:24 $0</span>
+13:35 DocsLayout>
+
+=== 17 docs/src/routes/(docs)/docs/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 43 docs/src/routes/(landing)/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:3 $0</p>
+1:47 $0</a>
+1:68 p>
+
+=== 17 docs/src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 40 packages/mode-watcher/src/lib/components/mode-watcher-full.svelte	tag-close.txt
+0:18 $0</script>
+15:13 $0</svelte:head>
+
+=== 17 packages/mode-watcher/src/lib/components/mode-watcher-lite.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/mode-watcher/src/lib/components/mode-watcher.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/mode-watcher/src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 258 packages/mode-watcher/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+32:39 $0</div>
+33:4 $0</p>
+33:50 div>
+34:4 $0</p>
+34:54 div>
+35:4 $0</p>
+35:34 div>
+36:4 $0</p>
+36:59 div>
+39:7 $0</pre>
+39:22 div>
+42:7 $0</pre>
+42:28 div>
+48:2 $0</button>
+50:3 div>
+56:3 div>
+62:3 div>
+68:3 div>
+72:2 $0</button>
+74:3 div>
+
+=== 99 packages/mode-watcher/src/tests/Mode.svelte	tag-close.txt
+2:18 $0</script>
+20:37 $0</span>
+21:38 $0</span>
+22:25 $0</span>
+23:26 $0</span>
+24:50 $0</button>
+
+=== 34 packages/mode-watcher/src/tests/StealthMode.svelte	tag-close.txt
+2:18 $0</script>
+9:50 $0</button>
+

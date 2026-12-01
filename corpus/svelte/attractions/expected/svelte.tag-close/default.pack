@@ -1,0 +1,129 @@
+# rsvelte pack 1
+=== 14 attractions/autocomplete/more-horizontal.svelte	tag-close.txt
+11:1 $0</svg>
+
+=== 14 attractions/date-picker/chevron-left.svelte	tag-close.txt
+11:1 $0</svg>
+
+=== 14 attractions/date-picker/chevron-right.svelte	tag-close.txt
+11:1 $0</svg>
+
+=== 14 attractions/dialog/x.svelte	tag-close.txt
+11:1 $0</svg>
+
+=== 30 attractions/file-input/paperclip.svelte	tag-close.txt
+1:8 $0</script>
+20:1 $0</svg>
+
+=== 30 attractions/file-input/plus.svelte	tag-close.txt
+1:8 $0</script>
+20:1 $0</svg>
+
+=== 14 attractions/file-input/trash-2.svelte	tag-close.txt
+11:1 $0</svg>
+
+=== 47 attractions/loading/loading.svelte	tag-close.txt
+1:8 $0</script>
+9:40 $0</div>
+15:28 $0</style>
+
+=== 14 attractions/star-rating/star.svelte	tag-close.txt
+10:1 $0</svg>
+
+=== 14 attractions/time-picker/clock.svelte	tag-close.txt
+11:1 $0</svg>
+
+=== 147 docs/src/containers/docs/showcase.svelte	tag-close.txt
+0:8 $0</script>
+5:26 $0</section>
+6:9 $0</Label>
+6:19 section>
+8:22 $0</Label>
+8:30 section>
+9:16 $0</CopyableCode>
+11:4 section>
+14:63 $0</style>
+
+=== 48 docs/src/containers/home/info-tiles.svelte	tag-close.txt
+0:8 $0</script>
+20:24 $0</div>
+57:65 $0</style>
+
+=== 17 docs/src/mdsvex/layout-no-head.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 28 docs/src/mdsvex/li.svelte	tag-close.txt
+0:4 $0</li>
+4:45 $0</style>
+
+=== 30 docs/src/mdsvex/mark.svelte	tag-close.txt
+0:6 $0</mark>
+2:47 $0</style>
+
+=== 27 docs/src/mdsvex/p.svelte	tag-close.txt
+0:3 $0</p>
+4:44 $0</style>
+
+=== 31 docs/src/mdsvex/table.svelte	tag-close.txt
+0:7 $0</table>
+4:48 $0</style>
+
+=== 28 docs/src/mdsvex/td.svelte	tag-close.txt
+0:4 $0</td>
+4:45 $0</style>
+
+=== 68 docs/src/mdsvex/th.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</th>
+5:9 $0</Label>
+7:4 th>
+10:45 $0</style>
+
+=== 28 docs/src/mdsvex/tr.svelte	tag-close.txt
+0:4 $0</tr>
+4:45 $0</style>
+
+=== 28 docs/src/mdsvex/ul.svelte	tag-close.txt
+0:4 $0</ul>
+4:45 $0</style>
+
+=== 509 docs/src/routes/index.svelte	tag-close.txt
+0:8 $0</script>
+6:13 $0</svelte:head>
+7:9 $0</title>
+7:22 svelte:head>
+11:6 $0</main>
+12:8 $0</Card>
+13:12 $0</header>
+15:10 $0</H1>
+15:23 header>
+16:73 $0</a>
+18:8 header>
+19:6 Card>
+20:7 $0</p>
+21:14 $0</mark>
+21:27 p>
+22:35 $0</a>
+22:43 p>
+23:6 Card>
+24:25 $0</div>
+25:35 $0</Button>
+28:8 div>
+29:80 $0</Button>
+32:8 div>
+33:6 Card>
+34:4 main>
+37:10 $0</footer>
+38:7 $0</p>
+40:45 $0</a>
+40:57 p>
+42:44 $0</a>
+42:55 p>
+43:6 footer>
+44:7 $0</p>
+47:49 $0</a>
+47:76 p>
+48:6 footer>
+49:4 main>
+52:48 $0</style>
+

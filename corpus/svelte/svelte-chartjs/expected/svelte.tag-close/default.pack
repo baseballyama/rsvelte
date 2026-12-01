@@ -1,0 +1,218 @@
+# rsvelte pack 1
+=== 30 sandboxes/bar/App.svelte	tag-close.txt
+0:8 $0</script>
+4:6 $0</main>
+
+=== 16 sandboxes/bar/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/bubble/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/doughnut/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/events/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/line/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/pie/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/polar/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/radar/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/ref/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sandboxes/scatter/components/Chart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 344 sites/docs/src/lib/components/Header.svelte	tag-close.txt
+0:8 $0</script>
+6:8 $0</header>
+7:20 $0</div>
+8:80 $0</button>
+9:66 $0</svg>
+16:8 button>
+17:6 div>
+18:38 $0</a>
+25:12 $0</span>
+25:28 a>
+26:6 div>
+27:4 header>
+28:7 $0</nav>
+34:5 $0</a>
+35:74 $0</svg>
+39:8 a>
+40:31 $0</span>
+40:39 a>
+41:6 nav>
+47:5 $0</a>
+48:74 $0</svg>
+52:8 a>
+53:31 $0</span>
+53:36 a>
+54:6 nav>
+56:4 header>
+59:7 $0</style>
+
+=== 291 sites/docs/src/lib/components/Sidebar.svelte	tag-close.txt
+0:8 $0</script>
+43:18 $0</aside>
+44:7 $0</nav>
+48:30 $0</a>
+48:36 nav>
+51:8 $0</h4>
+51:16 nav>
+56:32 $0</a>
+56:41 nav>
+60:8 $0</h4>
+60:18 nav>
+65:32 $0</a>
+65:41 nav>
+69:8 $0</h4>
+69:16 nav>
+74:32 $0</a>
+74:41 nav>
+78:8 $0</h4>
+78:19 nav>
+82:30 $0</a>
+82:35 nav>
+84:4 aside>
+87:7 $0</style>
+
+=== 142 sites/docs/src/lib/components/TableOfContents.svelte	tag-close.txt
+0:8 $0</script>
+44:50 $0</nav>
+45:26 $0</h4>
+45:40 nav>
+46:8 $0</ul>
+48:47 $0</li>
+49:73 $0</a>
+51:12 li>
+52:10 ul>
+54:6 nav>
+58:7 $0</style>
+
+=== 104 sites/docs/src/lib/components/ThemeToggle.svelte	tag-close.txt
+0:8 $0</script>
+30:72 $0</button>
+41:5 $0</svg>
+51:6 button>
+62:5 $0</svg>
+64:6 button>
+68:7 $0</style>
+
+=== 16 sites/docs/src/lib/demos/BarDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/BubbleDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/DoughnutDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 45 sites/docs/src/lib/demos/EventsDemo.svelte	tag-close.txt
+0:8 $0</script>
+96:24 $0</p>
+98:7 $0</style>
+
+=== 16 sites/docs/src/lib/demos/GradientDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/HorizontalBarDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/LineDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/MultitypeDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/PieDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/PolarDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/RadarDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 204 sites/docs/src/lib/demos/ReactiveDemo.svelte	tag-close.txt
+0:8 $0</script>
+125:22 $0</div>
+126:33 $0</button>
+126:43 div>
+127:36 $0</button>
+127:49 div>
+128:34 $0</button>
+128:45 div>
+129:31 $0</button>
+129:44 div>
+130:34 $0</button>
+130:50 div>
+135:7 $0</style>
+
+=== 16 sites/docs/src/lib/demos/RefDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/ScatterDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/lib/demos/StackedBarDemo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 192 sites/docs/src/lib/layouts/DocPage.svelte	tag-close.txt
+0:8 $0</script>
+15:13 $0</svelte:head>
+16:9 $0</title>
+16:67 svelte:head>
+22:24 $0</div>
+23:33 $0</article>
+26:30 $0</footer>
+28:9 $0</a>
+28:35 footer>
+30:6 article>
+31:4 div>
+38:7 $0</style>
+
+=== 72 sites/docs/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+14:19 $0</div>
+16:8 $0</main>
+18:4 div>
+21:7 $0</style>
+
+=== 17 src/Bar.svelte	tag-close.txt
+0:79 $0</script>
+
+=== 16 src/Bubble.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 16 src/Chart.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 16 src/Doughnut.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 17 src/Line.svelte	tag-close.txt
+0:80 $0</script>
+
+=== 17 src/Pie.svelte	tag-close.txt
+0:79 $0</script>
+
+=== 16 src/PolarArea.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 16 src/Radar.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 16 src/Scatter.svelte	tag-close.txt
+3:1 $0</script>
+

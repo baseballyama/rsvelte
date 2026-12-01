@@ -71,6 +71,7 @@ interface HtmlPlugin {
 		document: ServerDocument,
 		position: Position,
 	): { ranges: Range[]; wordPattern: string } | null;
+	doTagComplete(document: ServerDocument, position: Position): string | null;
 }
 
 /** The plugin that reads a component's markup with the Svelte compiler. */

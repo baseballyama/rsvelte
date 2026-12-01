@@ -1,0 +1,8 @@
+# rsvelte pack 1
+=== 92 src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+7:13 $0</svelte:head>
+9:83 svelte:head>
+10:12 $0</script>
+17:6 svelte:head>
+

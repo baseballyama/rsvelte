@@ -1,0 +1,41 @@
+# rsvelte pack 1
+=== 47 src/routes/__layout.svelte	tag-close.txt
+0:8 $0</script>
+6:23 $0</div>
+10:19 $0</style>
+
+=== 237 src/routes/_index.svelte	tag-close.txt
+0:18 $0</script>
+59:18 $0</div>
+60:18 $0</div>
+61:11 $0</article>
+62:6 $0</p>
+64:6 $0</code>
+64:9 $0</i>
+64:18 code>
+65:7 $0</u>
+69:13 code>
+70:8 p>
+72:5 article>
+74:4 div>
+75:3 div>
+76:18 $0</div>
+77:11 $0</article>
+85:4 div>
+86:3 div>
+
+=== 189 src/routes/index.svelte	tag-close.txt
+0:18 $0</script>
+54:18 $0</div>
+55:18 $0</div>
+56:11 $0</article>
+57:11 $0</hgroup>
+58:8 $0</h1>
+58:17 hgroup>
+59:8 $0</h2>
+59:55 hgroup>
+60:5 article>
+62:4 div>
+63:3 div>
+66:19 $0</style>
+

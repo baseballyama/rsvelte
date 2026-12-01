@@ -1,0 +1,2688 @@
+# rsvelte pack 1
+=== 12 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 28 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 11 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 40 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+6:3 $0</p>
+
+=== 29 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:48 $0</a>
+
+=== 28 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 40 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h1>
+8:5 $0</h2>
+
+=== 28 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 72 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	tag-close.txt
+0:5 $0</nav>
+1:13 $0</a>
+1:19 nav>
+2:18 $0</a>
+2:25 nav>
+7:7 $0</style>
+
+=== 12 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 39 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:3 $0</b>
+
+=== 135 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:5 $0</nav>
+3:24 $0</a>
+3:37 nav>
+4:16 $0</a>
+4:21 nav>
+5:22 $0</a>
+5:35 nav>
+6:24 $0</a>
+6:37 nav>
+7:30 $0</a>
+7:43 nav>
+
+=== 53 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+5:14 $0</p>
+6:13 $0</p>
+
+=== 41 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+5:20 $0</p>
+
+=== 41 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+5:20 $0</p>
+
+=== 29 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+
+=== 41 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+5:18 $0</p>
+
+=== 47 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:5 $0</nav>
+3:14 $0</a>
+3:29 nav>
+
+=== 11 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 49 packages/enhanced-img/test/Input.svelte	tag-close.txt
+0:18 $0</script>
+17:5 $0</div>
+55:9 $0</picture>
+
+=== 299 packages/enhanced-img/test/Output.svelte	tag-close.txt
+0:18 $0</script>
+17:9 $0</picture>
+19:5 $0</div>
+20:10 $0</picture>
+20:232 div>
+23:9 $0</picture>
+25:9 $0</picture>
+27:9 $0</picture>
+29:9 $0</picture>
+31:9 $0</picture>
+33:9 $0</picture>
+35:9 $0</picture>
+37:9 $0</picture>
+47:10 $0</picture>
+64:10 $0</picture>
+82:10 $0</picture>
+91:9 $0</picture>
+
+=== 16 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	tag-close.txt
+
+=== 12 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 0 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	tag-close.txt
+
+=== 39 packages/kit/src/runtime/components/error.svelte	tag-close.txt
+2:8 $0</script>
+6:4 $0</h1>
+7:3 $0</p>
+
+=== 16 packages/kit/src/runtime/components/layout.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 101 packages/kit/src/runtime/components/root.svelte	tag-close.txt
+0:18 $0</script>
+29:92 $0</svelte:boundary>
+32:79 $0</Component>
+34:5 svelte:boundary>
+50:2 $0</div>
+
+=== 148 packages/kit/test/apps/async/src/routes/+error.svelte	tag-close.txt
+0:8 $0</script>
+6:13 $0</svelte:head>
+7:8 $0</title>
+7:44 svelte:head>
+10:4 $0</h1>
+12:16 $0</p>
+12:59 $0</b>
+12:76 p>
+14:28 $0</a>
+16:7 $0</style>
+
+=== 17 packages/kit/test/apps/async/src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 83 packages/kit/test/apps/async/src/routes/+page.svelte	tag-close.txt
+0:25 $0</script>
+4:4 $0</h3>
+5:35 $0</ul>
+7:6 $0</li>
+8:22 $0</a>
+8:34 li>
+9:4 ul>
+
+=== 28 packages/kit/test/apps/async/src/routes/fork/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:18 $0</a>
+
+=== 27 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 47 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	tag-close.txt
+0:8 $0</script>
+17:35 $0</button>
+18:15 $0</p>
+
+=== 29 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:77 $0</a>
+
+=== 30 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:18 $0</div>
+
+=== 230 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	tag-close.txt
+0:18 $0</script>
+7:29 $0</form>
+16:72 $0</select>
+17:10 $0</option>
+17:17 select>
+18:10 $0</option>
+18:18 select>
+19:10 $0</option>
+19:18 select>
+20:3 form>
+27:3 $0</label>
+29:3 form>
+30:52 $0</button>
+30:60 form>
+33:7 $0</style>
+
+=== 147 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:48 $0</form>
+6:4 $0</p>
+6:13 form>
+8:4 $0</p>
+8:13 form>
+10:30 $0</label>
+13:3 form>
+16:9 $0</button>
+16:17 form>
+19:5 $0</pre>
+
+=== 58 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:14 $0</p>
+13:35 $0</button>
+13:43 form>
+
+=== 177 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	tag-close.txt
+0:18 $0</script>
+13:41 $0</form>
+14:8 $0</label>
+15:8 $0</span>
+15:17 label>
+18:3 form>
+20:15 $0</p>
+22:3 form>
+23:15 $0</p>
+23:53 form>
+34:3 form>
+35:9 $0</button>
+35:17 form>
+
+=== 229 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	tag-close.txt
+0:8 $0</script>
+17:19 $0</div>
+18:17 $0</div>
+19:16 $0</div>
+20:23 $0</div>
+21:29 $0</div>
+24:52 $0</form>
+26:23 $0</button>
+26:31 form>
+29:53 $0</form>
+31:23 $0</button>
+31:31 form>
+34:65 $0</form>
+36:23 $0</button>
+36:31 form>
+
+=== 123 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	tag-close.txt
+0:8 $0</script>
+14:3 $0</p>
+16:35 $0</form>
+18:5 $0</p>
+18:22 form>
+22:9 $0</button>
+22:17 form>
+25:30 $0</p>
+26:29 $0</p>
+
+=== 158 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	tag-close.txt
+0:8 $0</script>
+28:58 $0</form>
+30:9 $0</button>
+30:25 form>
+32:24 $0</p>
+33:23 $0</p>
+37:58 $0</form>
+39:9 $0</button>
+39:25 form>
+41:24 $0</p>
+43:23 $0</p>
+
+=== 118 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:78 $0</form>
+5:23 $0</button>
+5:37 form>
+8:60 $0</form>
+9:23 $0</button>
+9:36 form>
+12:68 $0</form>
+
+=== 12 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 71 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:18 $0</form>
+5:31 $0</button>
+5:39 form>
+8:20 $0</p>
+
+=== 115 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:20 $0</form>
+6:9 $0</button>
+6:17 form>
+7:22 $0</button>
+7:29 form>
+11:18 $0</p>
+15:18 $0</div>
+
+=== 132 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:22 $0</form>
+5:74 $0</button>
+5:82 form>
+6:78 $0</button>
+6:88 form>
+9:17 $0</div>
+17:29 $0</button>
+17:55 form>
+
+=== 180 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:18 $0</form>
+7:48 $0</select>
+8:10 $0</option>
+8:15 select>
+9:10 $0</option>
+9:15 select>
+10:10 $0</option>
+10:17 select>
+11:3 form>
+13:9 $0</button>
+13:17 form>
+
+=== 76 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	tag-close.txt
+0:8 $0</script>
+8:22 $0</div>
+10:16 $0</form>
+12:23 $0</button>
+12:31 form>
+
+=== 75 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	tag-close.txt
+0:18 $0</script>
+12:7 $0</label>
+23:9 $0</button>
+23:17 form>
+26:16 $0</p>
+
+=== 130 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	tag-close.txt
+0:18 $0</script>
+26:9 $0</button>
+26:17 form>
+29:19 $0</form>
+30:9 $0</button>
+30:18 form>
+33:15 $0</p>
+34:17 $0</p>
+35:13 $0</p>
+
+=== 162 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	tag-close.txt
+0:18 $0</script>
+12:48 $0</a>
+14:19 $0</form>
+15:63 $0</button>
+15:66 form>
+16:64 $0</button>
+16:67 form>
+17:37 $0</button>
+17:47 form>
+20:17 $0</p>
+21:15 $0</p>
+
+=== 89 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</form>
+14:35 $0</button>
+14:43 form>
+17:17 $0</p>
+18:15 $0</p>
+
+=== 71 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:19 $0</form>
+5:61 $0</button>
+5:69 form>
+8:15 $0</p>
+
+=== 27 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 59 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:23 $0</form>
+8:63 $0</button>
+8:76 form>
+
+=== 140 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:21 $0</p>
+5:20 $0</p>
+11:24 $0</form>
+12:8 $0</label>
+15:3 form>
+17:8 $0</label>
+20:3 form>
+22:37 $0</button>
+22:44 form>
+
+=== 88 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:20 $0</form>
+8:9 $0</button>
+8:17 form>
+11:5 $0</pre>
+13:7 $0</style>
+
+=== 309 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	tag-close.txt
+0:8 $0</script>
+26:5 $0</p>
+26:22 form>
+32:5 $0</p>
+32:22 form>
+37:68 $0</button>
+37:78 form>
+40:5 $0</p>
+40:22 form>
+43:62 $0</button>
+45:3 form>
+51:48 $0</form>
+55:3 form>
+56:21 $0</pre>
+56:75 form>
+71:5 $0</p>
+71:22 form>
+76:15 $0</p>
+76:59 form>
+78:9 $0</button>
+78:17 form>
+82:69 $0</form>
+102:22 $0</p>
+
+=== 317 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:18 $0</form>
+7:8 $0</label>
+10:3 form>
+12:8 $0</label>
+15:3 form>
+17:8 $0</label>
+20:3 form>
+21:8 $0</label>
+24:3 form>
+26:8 $0</label>
+29:3 form>
+30:8 $0</label>
+33:3 form>
+35:9 $0</button>
+35:17 form>
+38:4 $0</h2>
+39:21 $0</pre>
+41:4 $0</h2>
+42:23 $0</pre>
+44:4 $0</h2>
+45:22 $0</pre>
+
+=== 87 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:3 $0</p>
+7:37 $0</span>
+7:51 p>
+25:3 $0</p>
+25:29 $0</span>
+25:46 p>
+
+=== 30 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:21 $0</div>
+
+=== 28 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	tag-close.txt
+0:8 $0</script>
+8:19 $0</p>
+
+=== 99 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	tag-close.txt
+0:8 $0</script>
+15:63 $0</button>
+17:14 $0</p>
+18:14 $0</p>
+21:18 $0</p>
+22:13 $0</p>
+23:20 $0</p>
+
+=== 13 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	tag-close.txt
+0:25 $0</h1>
+
+=== 206 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	tag-close.txt
+0:18 $0</script>
+95:48 $0</button>
+95:77 form>
+98:43 $0</button>
+103:18 $0</p>
+105:20 $0</p>
+107:55 $0</button>
+108:24 $0</p>
+109:25 $0</p>
+111:57 $0</button>
+112:19 $0</p>
+113:55 $0</button>
+114:22 $0</p>
+
+=== 41 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	tag-close.txt
+0:18 $0</script>
+8:39 $0</a>
+9:43 $0</a>
+
+=== 28 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:25 $0</p>
+
+=== 28 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:15 $0</p>
+
+=== 23 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	tag-close.txt
+1:79 $0</a>
+3:2 $0</a>
+
+=== 11 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 12 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	tag-close.txt
+0:19 $0</p>
+
+=== 43 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	tag-close.txt
+0:18 $0</script>
+13:15 $0</p>
+14:15 $0</p>
+
+=== 47 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	tag-close.txt
+0:8 $0</script>
+17:35 $0</button>
+18:15 $0</p>
+
+=== 44 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:16 $0</div>
+8:16 $0</div>
+
+=== 48 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	tag-close.txt
+0:18 $0</script>
+13:24 $0</p>
+15:40 $0</button>
+
+=== 72 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:15 $0</p>
+8:32 $0</form>
+10:9 $0</button>
+10:17 form>
+
+=== 27 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 42 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	tag-close.txt
+0:8 $0</script>
+22:16 $0</p>
+24:15 $0</p>
+
+=== 29 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	tag-close.txt
+0:18 $0</script>
+33:3 $0</p>
+
+=== 52 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	tag-close.txt
+0:8 $0</script>
+4:24 $0</div>
+5:5 $0</h2>
+5:20 div>
+
+=== 28 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 28 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:36 $0</p>
+
+=== 30 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	tag-close.txt
+0:8 $0</script>
+6:26 $0</div>
+
+=== 12 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 28 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	tag-close.txt
+0:8 $0</script>
+6:29 $0</p>
+
+=== 28 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 134 packages/kit/test/apps/basics/src/routes/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:13 $0</svelte:head>
+5:8 $0</title>
+5:50 svelte:head>
+8:4 $0</h1>
+10:16 $0</p>
+10:59 $0</b>
+10:82 p>
+12:7 $0</style>
+
+=== 117 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	tag-close.txt
+0:8 $0</button>
+2:5 $0</nav>
+3:28 $0</a>
+3:31 nav>
+4:28 $0</a>
+4:31 nav>
+5:38 $0</a>
+5:51 nav>
+6:38 $0</a>
+6:51 nav>
+
+=== 67 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	tag-close.txt
+0:13 $0</svelte:head>
+1:8 $0</title>
+1:11 svelte:head>
+4:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	tag-close.txt
+5:12 $0</a>
+
+=== 129 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:13 $0</svelte:head>
+5:8 $0</title>
+5:11 svelte:head>
+8:4 $0</h1>
+10:32 $0</form>
+11:21 $0</button>
+11:29 form>
+
+=== 67 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	tag-close.txt
+0:13 $0</svelte:head>
+1:8 $0</title>
+1:11 svelte:head>
+4:4 $0</h1>
+
+=== 24 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:64 $0</a>
+
+=== 42 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	tag-close.txt
+0:8 $0</script>
+11:4 $0</h1>
+13:54 $0</a>
+
+=== 129 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:13 $0</svelte:head>
+5:8 $0</title>
+5:11 svelte:head>
+8:4 $0</h1>
+10:32 $0</form>
+11:21 $0</button>
+11:29 form>
+
+=== 29 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:30 $0</h1>
+
+=== 13 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	tag-close.txt
+0:23 $0</h1>
+
+=== 59 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:19 $0</h1>
+15:32 $0</button>
+15:40 form>
+
+=== 39 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:3 $0</p>
+
+=== 148 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:85 $0</form>
+5:22 $0</button>
+5:30 form>
+8:95 $0</form>
+9:22 $0</button>
+9:30 form>
+12:96 $0</form>
+13:23 $0</button>
+13:31 form>
+
+=== 59 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:32 $0</form>
+6:23 $0</button>
+6:31 form>
+
+=== 30 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:23 $0</pre>
+
+=== 59 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:32 $0</form>
+5:23 $0</button>
+5:31 form>
+
+=== 58 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:32 $0</form>
+5:9 $0</button>
+5:17 form>
+
+=== 39 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:66 $0</a>
+3:7 $0</style>
+
+=== 95 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	tag-close.txt
+0:8 $0</script>
+9:55 $0</div>
+10:52 $0</div>
+11:23 $0</p>
+11:50 div>
+13:64 $0</p>
+16:76 $0</a>
+
+=== 83 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	tag-close.txt
+0:8 $0</script>
+10:55 $0</div>
+11:52 $0</div>
+12:23 $0</p>
+12:50 div>
+14:64 $0</p>
+
+=== 191 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:44 $0</a>
+2:61 $0</a>
+3:59 $0</a>
+4:57 $0</a>
+5:5 $0</div>
+6:58 $0</a>
+7:5 $0</div>
+8:43 $0</a>
+9:5 $0</div>
+10:56 $0</a>
+11:44 $0</a>
+12:51 $0</a>
+13:61 $0</a>
+15:7 $0</style>
+
+=== 174 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	tag-close.txt
+0:55 $0</div>
+1:52 $0</div>
+2:23 $0</p>
+2:50 div>
+4:54 $0</div>
+5:23 $0</p>
+5:50 div>
+7:56 $0</div>
+8:42 $0</p>
+8:69 div>
+10:57 $0</div>
+11:56 $0</p>
+11:83 div>
+13:47 $0</a>
+
+=== 28 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 332 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	tag-close.txt
+0:8 $0</script>
+9:4 $0</h1>
+11:28 $0</section>
+12:5 $0</h2>
+12:13 section>
+13:6 $0</pre>
+13:21 section>
+16:28 $0</section>
+17:5 $0</h2>
+17:13 section>
+18:6 $0</pre>
+18:20 section>
+21:33 $0</section>
+22:5 $0</h2>
+22:18 section>
+23:6 $0</pre>
+23:26 section>
+26:31 $0</section>
+27:5 $0</h2>
+27:16 section>
+28:6 $0</pre>
+28:20 section>
+
+=== 16 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 43 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:7 $0</style>
+
+=== 12 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 27 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	tag-close.txt
+0:8 $0</script>
+26:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	tag-close.txt
+0:8 $0</script>
+20:3 $0</p>
+
+=== 103 packages/kit/test/apps/basics/src/routes/css/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:20 $0</div>
+9:25 $0</div>
+11:24 $0</div>
+13:17 $0</div>
+15:21 $0</a>
+17:7 $0</style>
+
+=== 16 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 26 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	tag-close.txt
+0:3 $0</p>
+2:7 $0</style>
+
+=== 27 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:7 $0</style>
+
+=== 12 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 16 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 48 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	tag-close.txt
+1:2 $0</a>
+9:40 $0</a>
+12:2 $0</a>
+14:93 $0</a>
+
+=== 123 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:83 $0</a>
+6:33 $0</div>
+7:56 $0</a>
+7:61 div>
+9:3 $0</a>
+9:10 div>
+13:89 $0</a>
+19:35 $0</a>
+23:2 $0</a>
+
+=== 24 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	tag-close.txt
+0:91 $0</a>
+6:29 $0</a>
+
+=== 11 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 114 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	tag-close.txt
+0:8 $0</script>
+6:4 $0</ul>
+7:5 $0</li>
+7:72 $0</a>
+7:78 li>
+7:82 ul>
+8:5 $0</li>
+12:39 $0</a>
+12:47 li>
+14:3 ul>
+
+=== 11 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 70 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	tag-close.txt
+0:71 $0</a>
+2:27 $0</div>
+3:50 $0</a>
+3:55 div>
+4:82 $0</a>
+4:89 div>
+
+=== 24 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	tag-close.txt
+0:41 $0</a>
+2:42 $0</a>
+
+=== 11 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 69 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	tag-close.txt
+0:83 $0</a>
+2:33 $0</div>
+3:56 $0</a>
+3:61 div>
+4:94 $0</a>
+6:3 div>
+
+=== 70 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	tag-close.txt
+2:77 $0</a>
+4:34 $0</div>
+5:49 $0</a>
+5:54 div>
+6:72 $0</a>
+6:79 div>
+
+=== 12 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	tag-close.txt
+2:4 $0</h1>
+
+=== 47 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	tag-close.txt
+0:8 $0</script>
+14:34 $0</button>
+17:5 $0</h1>
+
+=== 108 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	tag-close.txt
+0:22 $0</a>
+1:22 $0</a>
+2:22 $0</a>
+3:28 $0</a>
+4:27 $0</a>
+5:31 $0</a>
+6:31 $0</a>
+7:27 $0</a>
+8:23 $0</a>
+
+=== 28 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 142 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+7:40 $0</a>
+8:40 $0</a>
+9:40 $0</a>
+10:40 $0</a>
+11:38 $0</a>
+12:38 $0</a>
+13:40 $0</a>
+14:39 $0</a>
+15:40 $0</a>
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	tag-close.txt
+
+=== 52 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h1>
+8:4 $0</h2>
+9:4 $0</h3>
+
+=== 12 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/env/+page.svelte	tag-close.txt
+0:24 $0</a>
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	tag-close.txt
+
+=== 16 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 12 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 16 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	tag-close.txt
+
+=== 24 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	tag-close.txt
+0:32 $0</a>
+1:34 $0</a>
+
+=== 29 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+
+=== 17 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 67 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:28 $0</p>
+6:29 $0</p>
+8:7 $0</style>
+
+=== 12 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	tag-close.txt
+0:41 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 29 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</pre>
+
+=== 110 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	tag-close.txt
+0:63 $0</a>
+1:63 $0</a>
+3:65 $0</form>
+4:42 $0</button>
+4:59 form>
+7:65 $0</form>
+8:42 $0</button>
+8:59 form>
+
+=== 12 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 16 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 28 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	tag-close.txt
+0:42 $0</a>
+
+=== 28 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 70 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:20 $0</form>
+8:9 $0</button>
+8:17 form>
+
+=== 28 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	tag-close.txt
+0:8 $0</script>
+16:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	tag-close.txt
+0:8 $0</script>
+16:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	tag-close.txt
+0:4 $0</h3>
+
+=== 39 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h3>
+5:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	tag-close.txt
+0:4 $0</h3>
+
+=== 12 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	tag-close.txt
+0:33 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	tag-close.txt
+
+=== 11 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 39 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+6:31 $0</a>
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	tag-close.txt
+
+=== 77 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	tag-close.txt
+0:8 $0</script>
+9:26 $0</button>
+12:21 $0</a>
+14:26 $0</button>
+17:21 $0</a>
+
+=== 16 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 24 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	tag-close.txt
+0:43 $0</a>
+1:46 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	tag-close.txt
+0:30 $0</a>
+
+=== 27 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	tag-close.txt
+0:14 $0</p>
+2:7 $0</style>
+
+=== 36 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	tag-close.txt
+0:46 $0</a>
+2:49 $0</a>
+4:40 $0</a>
+
+=== 47 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	tag-close.txt
+0:8 $0</script>
+13:4 $0</h1>
+14:25 $0</button>
+
+=== 28 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 93 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</nav>
+6:70 $0</a>
+6:73 nav>
+7:70 $0</a>
+7:73 nav>
+14:3 nav>
+21:3 nav>
+
+=== 28 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:24 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	tag-close.txt
+0:8 $0</script>
+26:3 $0</p>
+
+=== 47 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	tag-close.txt
+0:8 $0</script>
+10:44 $0</button>
+11:26 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	tag-close.txt
+0:4 $0</h2>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	tag-close.txt
+0:4 $0</h2>
+
+=== 11 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 47 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	tag-close.txt
+0:8 $0</script>
+15:4 $0</h1>
+16:27 $0</button>
+
+=== 24 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	tag-close.txt
+0:33 $0</a>
+1:33 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 41 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:5 $0</pre>
+
+=== 36 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	tag-close.txt
+0:34 $0</a>
+1:32 $0</a>
+2:36 $0</a>
+
+=== 39 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h1>
+6:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h1>
+
+=== 24 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	tag-close.txt
+0:47 $0</a>
+1:44 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	tag-close.txt
+0:37 $0</a>
+
+=== 76 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:3 $0</p>
+8:55 $0</a>
+9:55 $0</a>
+11:54 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 29 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	tag-close.txt
+0:8 $0</script>
+12:4 $0</h1>
+
+=== 41 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	tag-close.txt
+0:8 $0</script>
+12:3 $0</p>
+17:36 $0</a>
+
+=== 109 packages/kit/test/apps/basics/src/routes/match/+page.svelte	tag-close.txt
+0:8 $0</script>
+18:4 $0</h1>
+20:25 $0</div>
+22:39 $0</div>
+24:4 div>
+28:25 $0</div>
+30:39 $0</div>
+32:4 div>
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	tag-close.txt
+
+=== 16 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 55 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	tag-close.txt
+0:8 $0</script>
+15:4 $0</h1>
+16:66 $0</a>
+17:66 $0</a>
+
+=== 74 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:5 $0</div>
+3:59 $0</span>
+3:66 div>
+5:66 $0</a>
+6:66 $0</a>
+
+=== 42 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	tag-close.txt
+0:8 $0</script>
+15:4 $0</h1>
+16:49 $0</a>
+
+=== 42 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	tag-close.txt
+0:8 $0</script>
+15:4 $0</h1>
+16:49 $0</a>
+
+=== 29 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	tag-close.txt
+0:8 $0</script>
+10:57 $0</a>
+
+=== 42 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	tag-close.txt
+0:8 $0</script>
+14:56 $0</a>
+15:56 $0</a>
+
+=== 42 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	tag-close.txt
+0:8 $0</script>
+10:4 $0</h1>
+11:13 $0</a>
+
+=== 121 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	tag-close.txt
+0:8 $0</script>
+17:4 $0</h1>
+18:50 $0</a>
+19:57 $0</a>
+20:71 $0</a>
+21:62 $0</a>
+22:28 $0</a>
+24:20 $0</a>
+25:5 $0</pre>
+
+=== 42 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	tag-close.txt
+0:8 $0</script>
+29:4 $0</h1>
+32:46 $0</a>
+
+=== 42 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	tag-close.txt
+0:8 $0</script>
+37:4 $0</h1>
+41:57 $0</a>
+
+=== 42 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	tag-close.txt
+0:8 $0</script>
+37:4 $0</h1>
+41:57 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	tag-close.txt
+1:15 $0</p>
+
+=== 47 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:5 $0</div>
+3:32 $0</a>
+3:39 div>
+
+=== 12 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	tag-close.txt
+1:19 $0</p>
+
+=== 67 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:28 $0</p>
+6:29 $0</p>
+8:7 $0</style>
+
+=== 12 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	tag-close.txt
+1:19 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	tag-close.txt
+0:12 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	tag-close.txt
+0:4 $0</h2>
+
+=== 39 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:24 $0</a>
+4:7 $0</style>
+
+=== 28 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	tag-close.txt
+0:8 $0</script>
+12:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	tag-close.txt
+0:25 $0</script>
+6:3 $0</p>
+
+=== 63 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	tag-close.txt
+0:23 $0</div>
+1:7 $0</span>
+1:44 div>
+2:23 div>
+5:7 $0</style>
+
+=== 28 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	tag-close.txt
+0:25 $0</script>
+6:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 40 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	tag-close.txt
+0:8 $0</script>
+4:27 $0</a>
+5:27 $0</a>
+
+=== 27 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	tag-close.txt
+0:8 $0</script>
+6:4 $0</h1>
+
+=== 24 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	tag-close.txt
+0:40 $0</a>
+1:36 $0</a>
+
+=== 28 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h2>
+
+=== 12 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	tag-close.txt
+0:4 $0</h2>
+
+=== 28 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	tag-close.txt
+0:8 $0</script>
+12:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 23 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	tag-close.txt
+0:62 $0</a>
+
+=== 57 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	tag-close.txt
+0:8 $0</script>
+8:14 $0</pre>
+9:14 $0</pre>
+11:28 $0</a>
+
+=== 23 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:3 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 110 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:22 $0</a>
+2:22 $0</a>
+4:28 $0</a>
+5:28 $0</a>
+7:37 $0</a>
+8:37 $0</a>
+10:36 $0</a>
+11:39 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 23 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	tag-close.txt
+0:27 $0</a>
+2:2 $0</a>
+
+=== 36 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	tag-close.txt
+0:4 $0</h1>
+0:40 $0</code>
+0:58 h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	tag-close.txt
+0:27 $0</a>
+
+=== 36 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	tag-close.txt
+0:4 $0</h1>
+0:40 $0</code>
+0:58 h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 36 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	tag-close.txt
+0:4 $0</h1>
+0:40 $0</code>
+0:73 h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 24 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	tag-close.txt
+0:65 $0</a>
+1:65 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 35 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:7 $0</code>
+2:55 h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 24 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	tag-close.txt
+0:38 $0</a>
+1:63 $0</a>
+
+=== 48 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	tag-close.txt
+0:8 $0</script>
+14:26 $0</button>
+17:6 $0</pre>
+
+=== 12 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	tag-close.txt
+0:46 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 17 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	tag-close.txt
+0:33 $0</button>
+
+=== 115 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:21 $0</a>
+7:52 $0</a>
+8:30 $0</a>
+9:32 $0</a>
+10:63 $0</a>
+11:23 $0</a>
+13:43 $0</a>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 24 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	tag-close.txt
+2:34 $0</a>
+3:34 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 14 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	tag-close.txt
+0:6 $0</form>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 13 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	tag-close.txt
+0:16 $0</h1>
+
+=== 24 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:32 $0</a>
+
+=== 24 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:14 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	tag-close.txt
+0:29 $0</a>
+
+=== 61 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	tag-close.txt
+0:8 $0</button>
+1:8 $0</button>
+2:10 $0</p>
+3:21 $0</button>
+
+=== 100 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	tag-close.txt
+0:8 $0</script>
+11:4 $0</h1>
+12:4 $0</h2>
+13:4 $0</h3>
+15:6 $0</form>
+17:46 $0</button>
+17:54 form>
+
+=== 59 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	tag-close.txt
+0:22 $0</form>
+1:9 $0</button>
+1:22 form>
+6:43 $0</button>
+
+=== 73 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	tag-close.txt
+0:21 $0</h1>
+1:23 $0</a>
+2:28 $0</a>
+3:53 $0</a>
+5:56 $0</a>
+6:47 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 22 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	tag-close.txt
+0:13 $0</svelte:head>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	tag-close.txt
+0:49 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	tag-close.txt
+0:10 $0</p>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	tag-close.txt
+0:19 $0</a>
+
+=== 85 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	tag-close.txt
+0:8 $0</script>
+16:21 $0</h1>
+17:23 $0</h1>
+19:18 $0</a>
+20:36 $0</a>
+21:17 $0</div>
+
+=== 174 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	tag-close.txt
+0:4 $0</ol>
+1:5 $0</li>
+1:19 $0</a>
+1:36 li>
+1:40 ol>
+2:5 $0</li>
+2:19 $0</a>
+2:37 li>
+2:41 ol>
+5:25 $0</p>
+6:25 $0</p>
+8:4 $0</li>
+8:12 $0</button>
+8:32 li>
+10:7 $0</style>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:19 $0</a>
+
+=== 48 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	tag-close.txt
+0:29 $0</a>
+1:29 $0</a>
+2:29 $0</a>
+3:43 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 29 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	tag-close.txt
+0:8 $0</script>
+11:23 $0</a>
+
+=== 11 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	tag-close.txt
+0:8 $0</script>
+21:3 $0</p>
+
+=== 41 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	tag-close.txt
+0:8 $0</script>
+29:4 $0</h1>
+30:3 $0</p>
+
+=== 105 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h1>
+8:4 $0</h2>
+10:37 $0</a>
+11:32 $0</a>
+12:36 $0</a>
+13:40 $0</a>
+14:24 $0</a>
+
+=== 66 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h1>
+8:4 $0</h2>
+10:61 $0</a>
+11:32 $0</a>
+
+=== 60 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	tag-close.txt
+0:4 $0</h1>
+4:47 $0</a>
+5:48 $0</a>
+6:53 $0</a>
+7:54 $0</a>
+
+=== 28 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h2>
+
+=== 60 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	tag-close.txt
+0:33 $0</a>
+1:33 $0</a>
+2:35 $0</a>
+3:34 $0</a>
+4:34 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	tag-close.txt
+0:32 $0</a>
+
+=== 40 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h1>
+8:4 $0</h2>
+
+=== 57 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	tag-close.txt
+0:8 $0</script>
+15:22 $0</div>
+16:19 $0</div>
+16:32 div>
+
+=== 64 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:20 $0</a>
+5:21 $0</a>
+6:28 $0</a>
+7:75 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	tag-close.txt
+0:38 $0</a>
+
+=== 40 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:4 $0</h2>
+
+=== 12 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 226 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	tag-close.txt
+0:8 $0</script>
+6:4 $0</ul>
+7:5 $0</li>
+7:53 $0</a>
+7:62 li>
+7:66 ul>
+8:5 $0</li>
+8:53 $0</a>
+8:62 li>
+8:66 ul>
+9:5 $0</li>
+9:54 $0</a>
+9:64 li>
+9:68 ul>
+10:5 $0</li>
+10:53 $0</a>
+10:62 li>
+10:66 ul>
+13:33 $0</p>
+14:32 $0</p>
+
+=== 167 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	tag-close.txt
+0:8 $0</script>
+4:40 $0</ul>
+5:5 $0</li>
+5:46 $0</a>
+5:55 li>
+5:59 ul>
+6:5 $0</li>
+6:47 $0</a>
+6:57 li>
+6:61 ul>
+7:5 $0</li>
+7:46 $0</a>
+7:55 li>
+7:59 ul>
+10:3 $0</p>
+
+=== 24 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	tag-close.txt
+0:4 $0</h1>
+4:57 $0</a>
+
+=== 24 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:35 $0</a>
+
+=== 58 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	tag-close.txt
+0:8 $0</script>
+9:49 $0</a>
+12:4 $0</p>
+15:64 $0</button>
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	tag-close.txt
+
+=== 62 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	tag-close.txt
+2:3 $0</p>
+2:15 $0</a>
+2:18 p>
+3:3 $0</p>
+3:18 $0</a>
+3:24 p>
+
+=== 57 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	tag-close.txt
+0:5 $0</nav>
+0:28 $0</a>
+0:31 nav>
+0:57 $0</a>
+0:60 nav>
+
+=== 41 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:4 $0</h1>
+7:37 $0</a>
+
+=== 29 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:4 $0</h1>
+
+=== 86 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:32 $0</form>
+7:23 $0</button>
+7:31 form>
+11:5 $0</h1>
+14:31 $0</a>
+
+=== 85 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:20 $0</form>
+5:23 $0</button>
+5:31 form>
+8:4 $0</h1>
+10:31 $0</a>
+
+=== 246 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	tag-close.txt
+0:27 $0</a>
+1:33 $0</a>
+2:45 $0</a>
+3:56 $0</a>
+4:30 $0</a>
+5:27 $0</a>
+6:32 $0</a>
+7:32 $0</a>
+8:34 $0</a>
+10:53 $0</form>
+11:42 $0</button>
+11:52 form>
+14:65 $0</form>
+15:54 $0</button>
+15:64 form>
+18:80 $0</form>
+20:39 $0</button>
+20:46 form>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 40 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h1>
+8:4 $0</h2>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 42 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	tag-close.txt
+0:20 $0</form>
+1:9 $0</button>
+1:19 form>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	tag-close.txt
+0:31 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	tag-close.txt
+0:46 $0</a>
+
+=== 55 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	tag-close.txt
+0:8 $0</script>
+51:38 $0</a>
+52:40 $0</a>
+53:40 $0</a>
+
+=== 198 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	tag-close.txt
+0:8 $0</script>
+28:4 $0</h1>
+30:36 $0</button>
+31:36 $0</button>
+32:42 $0</button>
+69:47 $0</button>
+70:50 $0</div>
+73:20 div>
+77:91 div>
+81:3 $0</p>
+82:24 $0</span>
+87:25 $0</span>
+88:20 $0</span>
+
+=== 12 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 54 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h1>
+7:3 $0</p>
+8:24 $0</span>
+
+=== 39 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:3 $0</p>
+
+=== 29 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	tag-close.txt
+0:18 $0</script>
+10:3 $0</p>
+
+=== 42 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	tag-close.txt
+0:8 $0</script>
+24:21 $0</p>
+25:23 $0</p>
+
+=== 74 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	tag-close.txt
+0:8 $0</script>
+11:4 $0</h1>
+13:46 $0</button>
+22:3 $0</p>
+23:6 $0</span>
+
+=== 55 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	tag-close.txt
+0:8 $0</script>
+39:41 $0</a>
+40:43 $0</a>
+41:43 $0</a>
+
+=== 93 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	tag-close.txt
+0:8 $0</script>
+17:4 $0</h1>
+19:36 $0</button>
+20:36 $0</button>
+33:3 $0</p>
+34:24 $0</span>
+
+=== 39 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:3 $0</p>
+
+=== 29 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	tag-close.txt
+0:18 $0</script>
+10:3 $0</p>
+
+=== 36 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	tag-close.txt
+0:22 $0</a>
+1:22 $0</a>
+2:44 $0</a>
+
+=== 16 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 32 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	tag-close.txt
+0:8 $0</script>
+14:7 $0</label>
+
+=== 87 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	tag-close.txt
+0:8 $0</script>
+35:7 $0</label>
+40:7 $0</label>
+48:29 $0</a>
+50:27 $0</p>
+51:23 $0</p>
+
+=== 24 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:27 $0</a>
+
+=== 29 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	tag-close.txt
+0:8 $0</script>
+19:23 $0</p>
+
+=== 16 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 12 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	tag-close.txt
+0:28 $0</a>
+
+=== 29 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	tag-close.txt
+0:8 $0</script>
+12:28 $0</a>
+
+=== 28 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:4 $0</h1>
+
+=== 16 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 163 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	tag-close.txt
+0:8 $0</script>
+4:21 $0</div>
+5:22 $0</div>
+6:19 $0</div>
+8:5 $0</nav>
+9:27 $0</a>
+9:32 nav>
+9:61 $0</a>
+9:66 nav>
+10:27 $0</a>
+10:32 nav>
+10:61 $0</a>
+10:66 nav>
+
+=== 54 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	tag-close.txt
+0:8 $0</script>
+16:3 $0</p>
+17:37 $0</a>
+18:37 $0</a>
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	tag-close.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	tag-close.txt
+
+=== 157 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</nav>
+5:31 $0</a>
+5:34 nav>
+6:31 $0</a>
+6:34 nav>
+7:31 $0</a>
+7:34 nav>
+10:21 $0</div>
+13:21 $0</p>
+15:4 div>
+17:25 $0</p>
+17:51 div>
+
+=== 11 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 28 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	tag-close.txt
+0:8 $0</script>
+17:3 $0</p>
+
+=== 48 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	tag-close.txt
+0:31 $0</a>
+1:28 $0</a>
+2:34 $0</a>
+3:46 $0</a>
+
+=== 12 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 38 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+7:3 $0</p>
+
+=== 38 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+5:3 $0</p>
+
+=== 39 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	tag-close.txt
+0:4 $0</h1>
+1:39 $0</a>
+3:7 $0</style>
+
+=== 88 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	tag-close.txt
+0:8 $0</script>
+11:5 $0</div>
+12:52 $0</div>
+13:20 $0</label>
+13:29 div>
+16:52 $0</div>
+
+=== 29 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:13 $0</h1>
+
+=== 11 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 44 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	tag-close.txt
+0:8 $0</script>
+8:14 $0</pre>
+9:14 $0</pre>
+
+=== 29 packages/kit/test/apps/dev-only/src/routes/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</pre>
+
+=== 16 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 41 packages/kit/test/apps/dev-only/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+10:3 $0</p>
+12:25 $0</a>
+
+=== 16 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 27 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	tag-close.txt
+0:8 $0</script>
+8:3 $0</p>
+
+=== 27 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	tag-close.txt
+0:8 $0</script>
+8:3 $0</p>
+
+=== 27 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</p>
+
+=== 31 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	tag-close.txt
+0:18 $0</script>
+25:5 $0</pre>
+
+=== 29 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:20 $0</h2>
+
+=== 29 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:20 $0</h2>
+
+=== 119 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+9:12 $0</a>
+10:15 $0</a>
+11:15 $0</a>
+12:17 $0</a>
+13:19 $0</a>
+14:19 $0</a>
+15:23 $0</a>
+16:23 $0</a>
+
+=== 25 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	tag-close.txt
+0:3 $0</p>
+1:12 $0</div>
+
+=== 24 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	tag-close.txt
+0:16 $0</a>
+2:13 $0</p>
+
+=== 41 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:13 $0</p>
+11:13 $0</p>
+
+=== 12 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	tag-close.txt
+0:22 $0</a>
+
+=== 11 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 29 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:23 $0</a>
+
+=== 31 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	tag-close.txt
+1:8 $0</footer>
+3:7 $0</style>
+
+=== 28 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:22 $0</a>
+
+=== 12 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 11 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 26 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	tag-close.txt
+0:3 $0</p>
+2:7 $0</style>
+
+=== 26 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	tag-close.txt
+0:3 $0</p>
+2:7 $0</style>
+
+=== 53 packages/kit/test/apps/options-2/src/routes/+error.svelte	tag-close.txt
+0:8 $0</script>
+5:31 $0</h1>
+7:22 $0</p>
+8:24 $0</p>
+
+=== 80 packages/kit/test/apps/options-2/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:22 $0</p>
+7:24 $0</p>
+9:47 $0</a>
+11:7 $0</style>
+
+=== 27 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:7 $0</style>
+
+=== 11 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 67 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:22 $0</p>
+7:24 $0</p>
+9:7 $0</style>
+
+=== 79 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	tag-close.txt
+0:8 $0</script>
+8:24 $0</p>
+9:25 $0</p>
+10:33 $0</p>
+11:32 $0</p>
+12:43 $0</p>
+
+=== 44 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:18 $0</pre>
+7:17 $0</pre>
+
+=== 11 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 28 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h1>
+
+=== 12 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 27 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	tag-close.txt
+0:4 $0</h1>
+2:7 $0</style>
+
+=== 71 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	tag-close.txt
+0:18 $0</script>
+7:14 $0</p>
+20:9 $0</button>
+20:17 form>
+27:20 $0</p>
+
+=== 27 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:2 $0</a>
+
+=== 28 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h2>
+
+=== 31 packages/kit/test/apps/options-3/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+8:7 $0</style>
+
+=== 29 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</pre>
+
+=== 27 packages/kit/test/apps/options/source/components/Message.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 26 packages/kit/test/apps/options/source/components/SharedCSS.svelte	tag-close.txt
+0:3 $0</p>
+4:7 $0</style>
+
+=== 15 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	tag-close.txt
+2:7 $0</style>
+
+=== 28 packages/kit/test/apps/options/source/pages/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h2>
+
+=== 40 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h2>
+9:30 $0</a>
+
+=== 11 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 56 packages/kit/test/apps/options/source/pages/csp/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:13 $0</svelte:head>
+5:81 svelte:head>
+
+=== 33 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	tag-close.txt
+0:8 $0</script>
+10:8 $0</footer>
+
+=== 12 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	tag-close.txt
+0:4 $0</h2>
+
+=== 0 packages/kit/test/apps/options/source/pages/error/+page.svelte	tag-close.txt
+
+=== 40 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:27 $0</p>
+6:32 $0</p>
+
+=== 231 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h2>
+7:4 $0</dl>
+9:6 $0</dt>
+9:28 dl>
+10:44 $0</dd>
+10:56 dl>
+14:4 $0</h2>
+15:4 $0</dl>
+17:6 $0</dt>
+17:33 dl>
+18:46 $0</dd>
+18:63 dl>
+22:4 $0</h2>
+23:4 $0</dl>
+25:6 $0</dt>
+25:33 dl>
+26:46 $0</dd>
+26:63 dl>
+
+=== 43 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</p>
+12:7 $0</style>
+
+=== 45 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	tag-close.txt
+0:8 $0</script>
+6:16 $0</h1>
+14:7 $0</style>
+
+=== 27 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	tag-close.txt
+0:22 $0</p>
+2:7 $0</style>
+
+=== 26 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	tag-close.txt
+0:3 $0</p>
+2:7 $0</style>
+
+=== 28 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	tag-close.txt
+0:5 $0</div>
+2:7 $0</style>
+
+=== 26 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	tag-close.txt
+2:3 $0</p>
+7:7 $0</style>
+
+=== 26 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	tag-close.txt
+0:3 $0</p>
+2:7 $0</style>
+
+=== 121 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	tag-close.txt
+0:8 $0</script>
+19:4 $0</ul>
+20:5 $0</li>
+20:41 $0</a>
+20:44 li>
+20:48 ul>
+21:5 $0</li>
+21:41 $0</a>
+21:44 li>
+21:48 ul>
+
+=== 12 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 27 packages/kit/test/apps/options/source/pages/performance/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 24 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	tag-close.txt
+0:70 $0</a>
+1:65 $0</a>
+
+=== 12 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 28 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h2>
+
+=== 28 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h2>
+
+=== 40 packages/kit/test/apps/options/source/pages/slash/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h2>
+7:54 $0</a>
+
+=== 11 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 16 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 11 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 62 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	tag-close.txt
+0:25 $0</script>
+8:8 $0</script>
+19:4 $0</h1>
+21:13 $0</span>
+
+=== 12 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 38 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</p>
+7:4 $0</p>
+
+=== 12 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 13 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	tag-close.txt
+0:5 $0</div>
+
+=== 16 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 12 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	tag-close.txt
+0:22 $0</a>
+
+=== 13 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	tag-close.txt
+0:16 $0</h1>
+
+=== 12 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	tag-close.txt
+0:15 $0</a>
+
+=== 28 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 16 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 27 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</p>
+
+=== 27 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</p>
+
+=== 27 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+8:3 $0</p>
+
+=== 0 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	tag-close.txt
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	tag-close.txt
+0:40 $0</a>
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 28 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 34 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	tag-close.txt
+0:17 $0</h2>
+1:20 $0</a>
+1:29 h2>
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	tag-close.txt
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 24 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	tag-close.txt
+0:22 $0</a>
+1:15 $0</a>
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	tag-close.txt
+0:38 $0</a>
+
+=== 40 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	tag-close.txt
+0:8 $0</script>
+7:4 $0</h1>
+8:4 $0</h2>
+
+=== 28 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:10 $0</a>
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 28 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:62 $0</a>
+
+=== 12 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 11 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 24 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	tag-close.txt
+0:4 $0</h1>
+4:56 $0</a>
+
+=== 22 packages/kit/test/prerendering/options/src/routes/+layout.svelte	tag-close.txt
+0:13 $0</svelte:head>
+
+=== 12 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 12 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 57 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	tag-close.txt
+0:5 $0</div>
+1:5 $0</h1>
+1:16 div>
+2:18 $0</a>
+2:31 div>
+
+=== 12 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	tag-close.txt
+0:16 $0</a>
+
+=== 12 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	tag-close.txt
+0:16 $0</a>
+
+=== 16 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 27 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 16 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 30 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</pre>
+
+=== 30 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	tag-close.txt
+0:18 $0</script>
+7:5 $0</pre>
+
+=== 17 packages/package/test/watch/expected/post-error.svelte	tag-close.txt
+0:23 $0</button>
+
+=== 29 playgrounds/basic/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+3:4 $0</h1>
+
