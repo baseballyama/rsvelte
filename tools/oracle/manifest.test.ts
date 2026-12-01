@@ -22,8 +22,9 @@ test("a pack keeps a skipped unit's entries while a reader of it applies", () =>
 	assert.equal(writes(compile, 'client', unit({})), true);
 });
 
+const madeFor = (tasks: string[]) => ({ table: { skip: {} }, tasks }) as unknown as Unit;
+
 test('a source made for some tasks takes no other task', () => {
-	const only = (tasks: string[]) => ({ table: { skip: {} }, tasks }) as unknown as Unit;
-	assert.equal(writes(compile, 'client', only(['svelte.format'])), false);
-	assert.equal(writes(compile, 'server', only(['svelte.compile'])), true);
+	assert.equal(writes(compile, 'client', madeFor(['svelte.format'])), false);
+	assert.equal(writes(compile, 'server', madeFor(['svelte.compile'])), true);
 });

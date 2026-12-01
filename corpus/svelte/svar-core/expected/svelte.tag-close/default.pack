@@ -1,0 +1,2115 @@
+# rsvelte pack 1
+=== 434 site/src/Demo.svelte	tag-close.txt
+0:8 $0</script>
+52:1 $0</div>
+53:9 $0</Locale>
+54:11 $0</Globals>
+55:23 $0</div>
+57:33 $0</div>
+58:27 $0</div>
+64:8 $0</Button>
+65:38 $0</div>
+67:15 $0</span>
+67:40 div>
+68:10 Button>
+69:9 div>
+70:8 div>
+71:10 $0</h1>
+71:48 div>
+72:7 div>
+74:32 $0</div>
+75:32 $0</div>
+81:7 $0</Segmented>
+85:14 $0</span>
+85:30 Segmented>
+87:8 div>
+88:7 div>
+89:6 div>
+90:5 Globals>
+91:45 $0</div>
+93:5 Globals>
+94:4 Locale>
+95:3 div>
+98:7 $0</style>
+
+=== 95 site/src/Main.svelte	tag-close.txt
+0:8 $0</script>
+8:18 $0</div>
+9:22 $0</div>
+11:23 $0</div>
+16:4 div>
+17:3 div>
+20:7 $0</style>
+
+=== 203 site/src/ThemeSelect.svelte	tag-close.txt
+0:8 $0</script>
+22:26 $0</div>
+23:40 $0</RichSelect>
+25:37 $0</div>
+26:64 $0</div>
+27:60 div>
+28:61 div>
+29:6 div>
+30:10 $0</span>
+30:26 div>
+31:5 RichSelect>
+32:10 $0</style>
+49:5 RichSelect>
+51:3 div>
+
+=== 46 site/src/components/CalendarUploader.svelte	tag-close.txt
+0:8 $0</script>
+4:20 $0</div>
+12:7 $0</style>
+
+=== 47 site/src/components/CustomThemeSelect.svelte	tag-close.txt
+0:8 $0</script>
+28:78 $0</div>
+32:7 $0</style>
+
+=== 551 site/src/components/Form.svelte	tag-close.txt
+0:8 $0</script>
+18:20 $0</div>
+19:24 $0</div>
+20:51 $0</Segmented>
+23:37 Segmented>
+25:24 $0</span>
+27:7 Segmented>
+29:25 $0</span>
+29:40 Segmented>
+31:4 div>
+32:3 div>
+33:19 $0</div>
+35:44 $0</Field>
+39:5 div>
+40:43 $0</Field>
+44:5 div>
+45:27 $0</Field>
+53:5 div>
+54:42 $0</Field>
+55:45 $0</RichSelect>
+59:6 Field>
+60:5 div>
+61:42 $0</Field>
+62:46 $0</RichSelect>
+66:6 Field>
+67:5 div>
+69:42 $0</Field>
+73:5 div>
+74:46 $0</Field>
+78:5 div>
+79:24 $0</Field>
+83:5 div>
+84:50 $0</Field>
+94:5 div>
+95:46 $0</Field>
+105:5 div>
+108:3 div>
+111:7 $0</style>
+
+=== 14 site/src/components/Icons/LockIcon.svelte	tag-close.txt
+0:48 $0</svg>
+
+=== 72 site/src/components/RadioCheckboxes.svelte	tag-close.txt
+0:8 $0</script>
+13:20 $0</div>
+17:29 $0</div>
+19:3 div>
+22:7 $0</style>
+
+=== 251 site/src/components/SearchList.svelte	tag-close.txt
+0:8 $0</script>
+19:20 $0</div>
+26:19 $0</div>
+28:21 $0</div>
+29:24 $0</div>
+33:30 $0</div>
+34:13 $0</span>
+34:38 div>
+35:8 div>
+37:6 div>
+38:22 $0</div>
+40:7 $0</span>
+40:49 div>
+43:7 $0</span>
+44:15 div>
+46:6 div>
+47:5 div>
+49:3 div>
+52:7 $0</style>
+
+=== 252 site/src/components/Topbar.svelte	tag-close.txt
+0:8 $0</script>
+14:20 $0</div>
+16:20 $0</div>
+17:42 $0</div>
+22:4 $0</Combo>
+26:5 div>
+27:4 div>
+28:44 $0</div>
+30:4 div>
+31:43 $0</div>
+32:45 $0</Button>
+32:53 div>
+33:4 div>
+34:47 $0</div>
+36:4 div>
+37:42 $0</div>
+39:4 div>
+40:3 div>
+43:7 $0</style>
+
+=== 13 site/src/icons/Logo.svelte	tag-close.txt
+6:1 $0</svg>
+
+=== 13 site/src/icons/Willow.svelte	tag-close.txt
+5:1 $0</svg>
+
+=== 13 site/src/icons/WillowDark.svelte	tag-close.txt
+5:1 $0</svg>
+
+=== 224 svelte/demos/cases/Area.svelte	tag-close.txt
+0:8 $0</script>
+5:22 $0</div>
+6:5 $0</h3>
+6:28 div>
+7:31 $0</Field>
+9:3 div>
+10:32 $0</Field>
+12:3 div>
+13:32 $0</Field>
+15:3 div>
+16:35 $0</Field>
+24:3 div>
+27:22 $0</div>
+28:5 $0</h3>
+28:29 div>
+29:47 $0</Field>
+31:3 div>
+
+=== 905 svelte/demos/cases/Avatar.svelte	tag-close.txt
+0:8 $0</script>
+84:22 $0</div>
+85:5 $0</h3>
+85:21 div>
+86:33 $0</div>
+87:34 $0</div>
+88:35 $0</div>
+90:5 div>
+91:9 $0</span>
+91:16 div>
+92:4 div>
+93:34 $0</div>
+94:35 $0</div>
+96:5 div>
+97:9 $0</span>
+97:29 div>
+98:4 div>
+99:34 $0</div>
+100:35 $0</div>
+102:5 div>
+103:9 $0</span>
+103:27 div>
+104:4 div>
+105:34 $0</div>
+106:35 $0</div>
+108:5 div>
+109:9 $0</span>
+109:20 div>
+110:4 div>
+111:34 $0</div>
+112:35 $0</div>
+114:5 div>
+115:9 $0</span>
+115:25 div>
+116:4 div>
+117:3 div>
+120:22 $0</div>
+121:5 $0</h3>
+121:19 div>
+122:20 $0</div>
+130:3 div>
+133:22 $0</div>
+134:5 $0</h3>
+134:36 div>
+138:22 $0</div>
+139:5 $0</h3>
+139:46 div>
+143:22 $0</div>
+144:5 $0</h3>
+144:57 div>
+145:4 $0</p>
+145:62 div>
+146:31 $0</div>
+148:3 div>
+151:22 $0</div>
+152:5 $0</h3>
+152:32 div>
+153:4 $0</p>
+153:63 div>
+154:31 $0</div>
+156:3 div>
+159:22 $0</div>
+160:5 $0</h3>
+160:25 div>
+161:20 $0</div>
+165:3 div>
+168:7 $0</style>
+
+=== 255 svelte/demos/cases/Basic.svelte	tag-close.txt
+0:8 $0</script>
+13:22 $0</div>
+14:5 $0</h3>
+14:14 div>
+15:34 $0</Button>
+15:43 div>
+16:36 $0</Button>
+16:47 div>
+17:33 $0</Button>
+17:41 div>
+20:22 $0</div>
+21:5 $0</h3>
+21:16 div>
+29:4 div>
+32:22 $0</div>
+33:5 $0</h3>
+33:15 div>
+34:28 $0</div>
+36:3 div>
+
+=== 1049 svelte/demos/cases/Buttons.svelte	tag-close.txt
+0:8 $0</script>
+13:22 $0</div>
+14:5 $0</h3>
+14:21 div>
+15:58 $0</Button>
+15:68 div>
+16:35 $0</Button>
+16:45 div>
+19:22 $0</div>
+20:5 $0</h3>
+20:21 div>
+21:34 $0</Button>
+21:44 div>
+22:50 $0</Button>
+22:60 div>
+25:22 $0</div>
+26:5 $0</h3>
+26:23 div>
+27:36 $0</Button>
+27:46 div>
+28:52 $0</Button>
+28:62 div>
+31:22 $0</div>
+32:5 $0</h3>
+32:20 div>
+33:33 $0</Button>
+33:43 div>
+34:49 $0</Button>
+34:59 div>
+37:22 $0</div>
+38:5 $0</h3>
+38:18 div>
+39:4 $0</p>
+40:49 $0</Button>
+40:59 p>
+41:3 div>
+42:4 $0</p>
+43:32 $0</Button>
+43:42 p>
+44:3 div>
+45:4 $0</p>
+46:48 $0</Button>
+46:58 p>
+47:3 div>
+50:22 $0</div>
+51:5 $0</h3>
+51:20 div>
+52:4 $0</p>
+53:31 $0</Button>
+53:41 p>
+54:3 div>
+55:4 $0</p>
+56:33 $0</Button>
+56:43 p>
+57:3 div>
+58:28 $0</div>
+59:33 $0</Button>
+59:43 div>
+61:31 $0</Button>
+61:41 div>
+62:3 div>
+65:22 $0</div>
+66:5 $0</h3>
+66:19 div>
+67:23 $0</div>
+68:27 $0</Button>
+68:38 div>
+69:42 $0</Button>
+69:53 div>
+70:44 $0</Button>
+70:55 div>
+76:3 div>
+79:22 $0</div>
+80:5 $0</h3>
+80:24 div>
+81:4 $0</p>
+82:25 $0</Button>
+82:52 p>
+83:3 div>
+
+=== 356 svelte/demos/cases/Calendar.svelte	tag-close.txt
+0:8 $0</script>
+15:22 $0</div>
+16:5 $0</h3>
+16:15 div>
+17:24 $0</div>
+21:3 div>
+24:22 $0</div>
+25:5 $0</h3>
+25:38 div>
+26:24 $0</div>
+27:21 $0</Locale>
+29:4 div>
+30:21 $0</Locale>
+32:4 div>
+42:3 $0</Locale>
+44:4 div>
+45:3 div>
+48:23 $0</div>
+49:23 $0</div>
+50:6 $0</h3>
+50:32 div>
+52:3 div>
+53:62 $0</div>
+54:6 $0</h3>
+54:39 div>
+56:3 div>
+59:7 $0</style>
+
+=== 417 svelte/demos/cases/Checkbox.svelte	tag-close.txt
+0:8 $0</script>
+24:22 $0</div>
+25:5 $0</h3>
+25:15 div>
+28:4 $0</p>
+30:3 div>
+33:4 $0</p>
+35:3 div>
+38:22 $0</div>
+39:5 $0</h3>
+39:33 div>
+40:57 $0</Field>
+42:3 div>
+43:57 $0</Field>
+45:3 div>
+46:57 $0</Field>
+48:3 div>
+51:22 $0</div>
+52:5 $0</h3>
+52:43 div>
+53:60 $0</Field>
+55:3 div>
+58:22 $0</div>
+59:5 $0</h3>
+59:50 div>
+60:60 $0</Field>
+62:3 div>
+65:22 $0</div>
+66:5 $0</h3>
+66:48 div>
+67:60 $0</Field>
+69:3 div>
+
+=== 272 svelte/demos/cases/ColorPicker.svelte	tag-close.txt
+0:8 $0</script>
+7:22 $0</div>
+8:5 $0</h3>
+8:39 div>
+9:41 $0</div>
+11:3 div>
+12:5 $0</h3>
+12:53 div>
+13:41 $0</div>
+15:3 div>
+18:22 $0</div>
+19:5 $0</h3>
+19:33 div>
+20:43 $0</Field>
+22:3 div>
+23:41 $0</Field>
+25:3 div>
+26:44 $0</Field>
+28:3 div>
+29:45 $0</Field>
+31:3 div>
+
+=== 264 svelte/demos/cases/ColorSelect.svelte	tag-close.txt
+0:8 $0</script>
+6:22 $0</div>
+7:5 $0</h3>
+7:47 div>
+8:31 $0</Field>
+10:3 div>
+13:22 $0</div>
+14:5 $0</h3>
+14:20 div>
+15:43 $0</Field>
+20:3 div>
+21:41 $0</Field>
+28:3 div>
+29:44 $0</Field>
+35:3 div>
+38:22 $0</div>
+39:5 $0</h3>
+39:17 div>
+40:31 $0</Field>
+42:3 div>
+
+=== 938 svelte/demos/cases/Combo.svelte	tag-close.txt
+0:8 $0</script>
+28:22 $0</div>
+29:5 $0</h3>
+29:31 div>
+30:8 $0</Field>
+32:3 div>
+33:25 $0</Field>
+35:3 div>
+36:28 $0</Field>
+38:3 div>
+40:22 $0</div>
+41:5 $0</h3>
+41:33 div>
+43:31 $0</Button>
+43:49 div>
+44:8 $0</Field>
+46:3 div>
+49:22 $0</div>
+50:5 $0</h3>
+50:30 div>
+51:38 $0</Field>
+53:3 div>
+56:22 $0</div>
+57:5 $0</h3>
+57:28 div>
+58:8 $0</Field>
+59:37 $0</Combo>
+63:4 Field>
+64:3 div>
+67:22 $0</div>
+68:5 $0</h3>
+68:38 div>
+69:8 $0</Field>
+71:3 div>
+74:22 $0</div>
+75:5 $0</h3>
+75:28 div>
+76:8 $0</Field>
+78:3 div>
+81:22 $0</div>
+82:5 $0</h3>
+82:47 div>
+83:8 $0</Field>
+85:3 div>
+88:22 $0</div>
+89:5 $0</h3>
+89:28 div>
+90:8 $0</Field>
+92:3 div>
+95:22 $0</div>
+96:5 $0</h3>
+96:30 div>
+97:8 $0</Field>
+99:3 div>
+102:22 $0</div>
+103:5 $0</h3>
+103:32 div>
+104:8 $0</Field>
+111:3 div>
+114:22 $0</div>
+115:5 $0</h3>
+115:33 div>
+116:8 $0</Field>
+121:3 $0</Combo>
+125:4 Field>
+126:3 div>
+127:5 $0</h3>
+127:40 div>
+128:8 $0</Field>
+135:3 div>
+
+=== 328 svelte/demos/cases/Counter.svelte	tag-close.txt
+0:8 $0</script>
+12:22 $0</div>
+13:33 $0</Field>
+15:3 div>
+17:30 $0</Field>
+19:7 $0</div>
+19:27 Field>
+20:3 div>
+22:28 $0</Field>
+24:3 div>
+26:38 $0</Field>
+28:3 div>
+30:57 $0</Field>
+32:3 div>
+34:38 $0</Field>
+36:7 $0</div>
+36:27 Field>
+37:3 div>
+39:25 $0</Field>
+41:3 div>
+43:25 $0</Field>
+45:3 div>
+47:22 $0</Field>
+49:3 div>
+
+=== 406 svelte/demos/cases/DatePicker.svelte	tag-close.txt
+0:8 $0</script>
+16:22 $0</div>
+17:5 $0</h3>
+17:17 div>
+18:21 $0</Field>
+20:3 div>
+21:27 $0</Field>
+23:3 div>
+24:25 $0</Field>
+26:3 div>
+27:38 $0</Field>
+29:3 div>
+30:50 $0</Field>
+32:3 div>
+33:35 $0</Field>
+35:3 div>
+36:32 $0</Field>
+38:3 div>
+39:39 $0</Field>
+41:3 div>
+42:31 $0</Field>
+44:3 div>
+45:30 $0</Field>
+47:3 div>
+48:37 $0</Field>
+50:3 div>
+51:32 $0</Field>
+53:3 div>
+54:43 $0</Field>
+56:3 div>
+
+=== 325 svelte/demos/cases/DateRangePicker.svelte	tag-close.txt
+0:8 $0</script>
+22:22 $0</div>
+23:5 $0</h3>
+23:22 div>
+24:27 $0</Field>
+26:3 div>
+27:53 $0</Field>
+29:3 div>
+30:25 $0</Field>
+32:3 div>
+33:38 $0</Field>
+35:3 div>
+36:62 $0</Field>
+38:3 div>
+39:28 $0</Field>
+41:3 div>
+43:30 $0</Field>
+45:3 div>
+46:37 $0</Field>
+48:3 div>
+49:29 $0</Field>
+51:3 div>
+52:29 $0</Field>
+54:3 div>
+
+=== 174 svelte/demos/cases/Dropdown.svelte	tag-close.txt
+0:8 $0</script>
+23:22 $0</div>
+24:20 $0</div>
+24:46 div>
+27:20 $0</div>
+27:43 div>
+30:27 $0</div>
+31:9 $0</Field>
+34:5 Field>
+44:6 Field>
+46:4 div>
+47:3 div>
+50:7 $0</style>
+
+=== 347 svelte/demos/cases/DropdownScroll.svelte	tag-close.txt
+0:8 $0</script>
+4:22 $0</div>
+5:5 $0</h3>
+5:44 div>
+6:4 $0</p>
+7:45 $0</b>
+7:58 p>
+9:3 div>
+10:4 $0</p>
+11:9 $0</Field>
+12:64 $0</div>
+13:42 $0</div>
+15:6 div>
+16:5 Field>
+17:4 p>
+18:3 div>
+19:4 $0</p>
+20:5 $0</b>
+20:13 p>
+21:3 div>
+22:4 $0</p>
+23:9 $0</Field>
+24:64 $0</div>
+25:42 $0</div>
+27:6 div>
+28:5 Field>
+29:4 p>
+30:3 div>
+33:7 $0</style>
+
+=== 376 svelte/demos/cases/Field.svelte	tag-close.txt
+0:8 $0</script>
+6:22 $0</div>
+7:5 $0</h3>
+7:17 div>
+8:21 $0</Field>
+10:3 div>
+11:28 $0</Field>
+13:3 div>
+14:34 $0</Field>
+16:3 div>
+18:22 $0</div>
+19:5 $0</h3>
+19:17 div>
+20:37 $0</Field>
+22:3 div>
+23:44 $0</Field>
+25:3 div>
+26:50 $0</Field>
+28:3 div>
+30:22 $0</div>
+31:5 $0</h3>
+31:28 div>
+32:72 $0</Field>
+33:44 $0</Field>
+35:4 Field>
+36:43 $0</Field>
+38:4 Field>
+39:3 div>
+
+=== 533 svelte/demos/cases/Fullscreen.svelte	tag-close.txt
+0:8 $0</script>
+7:29 $0</div>
+8:35 $0</Fullscreen>
+9:24 $0</div>
+10:7 $0</h3>
+10:19 div>
+11:6 $0</p>
+11:67 div>
+12:29 $0</div>
+16:5 div>
+17:4 Fullscreen>
+18:3 div>
+19:35 $0</Fullscreen>
+20:24 $0</div>
+21:7 $0</h3>
+21:19 div>
+22:6 $0</p>
+25:5 div>
+26:6 $0</p>
+26:67 div>
+27:29 $0</div>
+31:5 div>
+32:4 Fullscreen>
+33:3 div>
+34:39 $0</Fullscreen>
+35:24 $0</div>
+36:7 $0</h3>
+36:38 div>
+37:6 $0</p>
+39:5 div>
+40:29 $0</div>
+44:5 div>
+45:4 Fullscreen>
+47:28 $0</div>
+48:22 $0</Button>
+50:6 div>
+51:5 Fullscreen>
+53:3 div>
+56:7 $0</style>
+
+=== 79 svelte/demos/cases/Icon.svelte	tag-close.txt
+0:8 $0</script>
+11:22 $0</div>
+12:5 $0</h3>
+12:12 div>
+14:7 $0</div>
+18:4 div>
+
+=== 220 svelte/demos/cases/Locales.svelte	tag-close.txt
+0:8 $0</script>
+37:22 $0</div>
+38:27 $0</div>
+39:7 $0</div>
+41:4 div>
+42:3 div>
+45:43 $0</div>
+47:33 $0</Locale>
+48:25 $0</div>
+50:5 Locale>
+52:20 $0</div>
+53:22 $0</div>
+55:6 div>
+57:5 Locale>
+58:4 div>
+62:7 $0</style>
+
+=== 500 svelte/demos/cases/Messages.svelte	tag-close.txt
+0:8 $0</script>
+40:22 $0</div>
+41:5 $0</h3>
+41:13 div>
+42:23 $0</div>
+43:65 div>
+44:52 div>
+45:58 div>
+46:58 div>
+47:56 div>
+53:4 div>
+54:3 div>
+57:22 $0</div>
+58:5 $0</h3>
+58:22 div>
+59:42 $0</Button>
+59:56 div>
+60:25 $0</Button>
+60:37 div>
+63:22 $0</div>
+64:5 $0</h3>
+64:20 div>
+67:3 div>
+69:10 $0</Portal>
+70:71 $0</Modal>
+72:5 Portal>
+73:4 div>
+76:59 div>
+78:9 $0</Modal>
+82:35 $0</div>
+83:31 $0</Button>
+83:36 div>
+84:31 $0</Button>
+84:35 div>
+85:31 $0</Button>
+85:38 div>
+86:6 Modal>
+88:4 div>
+
+=== 253 svelte/demos/cases/ModalArea.svelte	tag-close.txt
+0:8 $0</script>
+5:22 $0</div>
+6:5 $0</h3>
+6:17 div>
+7:4 $0</p>
+7:41 div>
+8:50 div>
+10:13 $0</ModalArea>
+11:22 $0</div>
+12:25 $0</Field>
+14:6 div>
+15:5 ModalArea>
+16:29 $0</div>
+17:7 $0</p>
+17:51 div>
+18:50 div>
+19:5 ModalArea>
+20:4 div>
+24:7 $0</style>
+
+=== 210 svelte/demos/cases/Month.svelte	tag-close.txt
+0:8 $0</script>
+20:22 $0</div>
+21:5 $0</h3>
+21:17 div>
+22:18 $0</div>
+23:20 $0</div>
+25:4 div>
+26:20 $0</div>
+28:4 div>
+29:20 $0</div>
+31:4 div>
+32:3 div>
+35:29 $0</div>
+36:5 $0</h3>
+36:36 div>
+40:7 $0</style>
+
+=== 774 svelte/demos/cases/MultiCombo.svelte	tag-close.txt
+0:8 $0</script>
+22:22 $0</div>
+23:5 $0</h3>
+23:36 div>
+24:22 $0</Field>
+26:3 div>
+28:22 $0</div>
+29:5 $0</h3>
+29:33 div>
+30:22 $0</Field>
+32:3 div>
+35:22 $0</div>
+36:5 $0</h3>
+36:35 div>
+37:52 $0</Field>
+39:3 div>
+40:55 $0</Field>
+42:3 div>
+43:58 $0</Field>
+50:3 div>
+53:22 $0</div>
+54:5 $0</h3>
+54:33 div>
+55:22 $0</Field>
+56:44 $0</MultiCombo>
+60:4 Field>
+61:3 div>
+64:22 $0</div>
+65:5 $0</h3>
+65:43 div>
+66:22 $0</Field>
+68:3 div>
+71:22 $0</div>
+72:5 $0</h3>
+72:33 div>
+73:22 $0</Field>
+75:3 div>
+78:22 $0</div>
+79:5 $0</h3>
+79:33 div>
+80:22 $0</Field>
+82:3 div>
+85:22 $0</div>
+86:5 $0</h3>
+86:37 div>
+87:22 $0</Field>
+89:3 div>
+92:22 $0</div>
+93:22 $0</Field>
+94:6 $0</h3>
+94:32 Field>
+96:3 div>
+99:22 $0</div>
+100:5 $0</h3>
+100:33 div>
+105:2 $0</MultiCombo>
+109:3 div>
+
+=== 52 svelte/demos/cases/Pager.svelte	tag-close.txt
+0:8 $0</script>
+6:22 $0</div>
+7:5 $0</h3>
+7:58 div>
+
+=== 321 svelte/demos/cases/Popup.svelte	tag-close.txt
+0:8 $0</script>
+30:22 $0</div>
+31:5 $0</h3>
+31:20 div>
+32:23 $0</div>
+33:27 $0</Button>
+33:45 div>
+34:24 $0</div>
+35:30 $0</Button>
+35:51 div>
+36:4 div>
+37:31 $0</Button>
+37:47 div>
+38:3 div>
+42:59 $0</Popup>
+43:21 $0</div>
+44:6 $0</p>
+44:32 div>
+45:6 $0</p>
+45:32 div>
+46:6 $0</p>
+46:32 div>
+48:4 Popup>
+52:7 $0</style>
+
+=== 426 svelte/demos/cases/Radio.svelte	tag-close.txt
+0:8 $0</script>
+14:22 $0</div>
+15:5 $0</h3>
+15:18 div>
+16:8 $0</Field>
+19:3 div>
+22:22 $0</div>
+23:5 $0</h3>
+23:34 div>
+24:56 $0</Field>
+26:3 div>
+27:56 $0</Field>
+29:3 div>
+30:57 $0</Field>
+32:3 div>
+33:56 $0</Field>
+35:3 div>
+38:22 $0</div>
+39:5 $0</h3>
+39:36 div>
+40:60 $0</Field>
+42:3 div>
+45:22 $0</div>
+46:5 $0</h3>
+46:32 div>
+47:60 $0</Field>
+49:3 div>
+52:22 $0</div>
+53:5 $0</h3>
+53:30 div>
+54:60 $0</Field>
+56:3 div>
+
+=== 268 svelte/demos/cases/RangeCalendar.svelte	tag-close.txt
+0:8 $0</script>
+4:22 $0</div>
+5:5 $0</h3>
+5:21 div>
+6:27 $0</div>
+11:3 div>
+12:27 $0</div>
+17:3 div>
+20:22 $0</div>
+21:5 $0</h3>
+21:37 div>
+22:27 $0</div>
+24:3 div>
+27:22 $0</div>
+28:5 $0</h3>
+28:38 div>
+29:27 $0</div>
+31:3 div>
+34:43 $0</div>
+35:5 $0</h3>
+35:19 div>
+
+=== 795 svelte/demos/cases/RichSelect.svelte	tag-close.txt
+0:8 $0</script>
+22:22 $0</div>
+23:5 $0</h3>
+23:36 div>
+24:8 $0</Field>
+26:3 div>
+29:22 $0</div>
+30:5 $0</h3>
+30:35 div>
+31:38 $0</Field>
+33:3 div>
+34:41 $0</Field>
+36:3 div>
+37:44 $0</Field>
+39:3 div>
+42:22 $0</div>
+43:5 $0</h3>
+43:26 div>
+44:22 $0</Field>
+47:42 $0</RichSelect>
+51:4 Field>
+52:3 div>
+55:22 $0</div>
+56:5 $0</h3>
+56:33 div>
+57:8 $0</Field>
+58:42 $0</RichSelect>
+62:4 Field>
+63:3 div>
+66:22 $0</div>
+67:5 $0</h3>
+67:43 div>
+68:8 $0</Field>
+70:3 div>
+73:22 $0</div>
+74:5 $0</h3>
+74:33 div>
+75:8 $0</Field>
+77:3 div>
+80:22 $0</div>
+81:5 $0</h3>
+81:33 div>
+82:8 $0</Field>
+84:3 div>
+87:22 $0</div>
+88:5 $0</h3>
+88:35 div>
+89:8 $0</Field>
+91:3 div>
+94:22 $0</div>
+95:5 $0</h3>
+95:37 div>
+96:8 $0</Field>
+98:3 div>
+101:22 $0</div>
+102:5 $0</h3>
+102:33 div>
+103:8 $0</Field>
+109:3 div>
+
+=== 383 svelte/demos/cases/Segmented.svelte	tag-close.txt
+0:8 $0</script>
+25:22 $0</div>
+26:5 $0</h3>
+26:24 div>
+28:5 $0</h4>
+28:23 div>
+31:5 $0</h4>
+31:34 div>
+34:5 $0</h4>
+34:44 div>
+38:22 $0</div>
+39:5 $0</h3>
+39:23 div>
+41:5 $0</h4>
+41:23 div>
+44:5 $0</h4>
+44:34 div>
+45:32 $0</Segmented>
+47:35 Segmented>
+49:3 div>
+51:5 $0</h4>
+51:44 div>
+52:32 $0</Segmented>
+54:35 Segmented>
+55:24 $0</span>
+55:40 Segmented>
+57:3 div>
+60:7 $0</style>
+
+=== 199 svelte/demos/cases/Select.svelte	tag-close.txt
+0:8 $0</script>
+8:22 $0</div>
+9:5 $0</h3>
+9:30 div>
+10:24 $0</Field>
+12:3 div>
+15:22 $0</div>
+16:5 $0</h3>
+16:31 div>
+17:40 $0</Field>
+19:3 div>
+20:41 $0</Field>
+22:3 div>
+23:44 $0</Field>
+25:3 div>
+
+=== 190 svelte/demos/cases/SideArea.svelte	tag-close.txt
+0:8 $0</script>
+5:22 $0</div>
+6:5 $0</h3>
+6:16 div>
+7:4 $0</p>
+7:40 div>
+8:50 div>
+11:22 $0</div>
+12:8 $0</h3>
+12:22 div>
+13:25 $0</Field>
+15:6 div>
+16:5 SideArea>
+17:4 div>
+21:7 $0</style>
+
+=== 189 svelte/demos/cases/Slider.svelte	tag-close.txt
+0:8 $0</script>
+21:22 $0</div>
+22:5 $0</h3>
+22:13 div>
+23:67 $0</Field>
+25:3 div>
+30:2 $0</Field>
+32:3 div>
+33:74 $0</Field>
+39:3 div>
+40:55 $0</Field>
+42:3 div>
+43:58 $0</Field>
+45:3 div>
+
+=== 170 svelte/demos/cases/Switch.svelte	tag-close.txt
+0:8 $0</script>
+7:22 $0</div>
+8:5 $0</h3>
+8:20 div>
+9:8 $0</Field>
+11:3 div>
+14:22 $0</div>
+15:5 $0</h3>
+15:38 div>
+16:59 $0</Field>
+18:3 div>
+19:55 $0</Field>
+21:3 div>
+
+=== 198 svelte/demos/cases/Tabs.svelte	tag-close.txt
+0:8 $0</script>
+24:22 $0</div>
+25:5 $0</h3>
+25:11 div>
+27:21 $0</div>
+30:21 $0</div>
+30:27 div>
+32:21 $0</div>
+32:28 div>
+34:21 $0</div>
+34:28 div>
+37:3 div>
+39:5 $0</h3>
+39:15 div>
+43:7 $0</style>
+
+=== 678 svelte/demos/cases/Text.svelte	tag-close.txt
+0:8 $0</script>
+7:22 $0</div>
+8:5 $0</h3>
+8:28 div>
+9:27 $0</Field>
+11:3 div>
+12:26 $0</Field>
+14:3 div>
+15:26 $0</Field>
+17:3 div>
+18:32 $0</Field>
+25:3 div>
+28:22 $0</div>
+29:5 $0</h3>
+29:29 div>
+30:43 $0</Field>
+32:3 div>
+33:42 $0</Field>
+35:3 div>
+38:22 $0</div>
+39:5 $0</h3>
+39:37 div>
+40:39 $0</Field>
+42:3 div>
+45:22 $0</div>
+46:5 $0</h3>
+46:39 div>
+47:41 $0</Field>
+49:3 div>
+52:22 $0</div>
+53:5 $0</h3>
+53:38 div>
+54:42 $0</Field>
+56:3 div>
+57:40 $0</Field>
+59:3 div>
+62:22 $0</div>
+63:5 $0</h3>
+63:37 div>
+64:42 $0</Field>
+66:3 div>
+67:38 $0</Field>
+69:3 div>
+70:47 $0</Field>
+72:3 div>
+73:52 $0</Field>
+75:3 div>
+76:40 $0</Field>
+78:3 div>
+79:42 $0</Field>
+81:3 div>
+
+=== 225 svelte/demos/cases/TextArea.svelte	tag-close.txt
+0:8 $0</script>
+6:22 $0</div>
+7:5 $0</h3>
+7:28 div>
+8:24 $0</Field>
+10:3 div>
+11:25 $0</Field>
+13:3 div>
+14:25 $0</Field>
+16:3 div>
+17:28 $0</Field>
+24:3 div>
+27:22 $0</div>
+28:5 $0</h3>
+28:29 div>
+29:40 $0</Field>
+31:3 div>
+
+=== 482 svelte/demos/cases/TimePicker.svelte	tag-close.txt
+0:8 $0</script>
+7:22 $0</div>
+8:5 $0</h3>
+8:17 div>
+9:46 $0</Field>
+11:3 div>
+12:46 $0</Field>
+14:3 div>
+17:22 $0</div>
+18:5 $0</h3>
+18:35 div>
+19:37 $0</Field>
+21:3 div>
+22:41 $0</Field>
+24:3 div>
+25:44 $0</Field>
+27:3 div>
+30:22 $0</div>
+31:5 $0</h3>
+31:62 div>
+32:37 $0</Field>
+34:3 div>
+37:22 $0</div>
+38:5 $0</h3>
+38:25 div>
+44:2 $0</Locale>
+45:9 $0</Field>
+47:4 Locale>
+48:3 div>
+51:22 $0</div>
+52:5 $0</h3>
+52:16 div>
+53:20 $0</Locale>
+54:9 $0</Field>
+56:4 Locale>
+57:3 div>
+
+=== 1217 svelte/demos/cases/Tooltips.svelte	tag-close.txt
+0:8 $0</script>
+44:33 $0</div>
+45:5 $0</h3>
+45:25 div>
+46:21 $0</Field>
+48:3 div>
+49:22 $0</Field>
+51:3 div>
+52:22 $0</Field>
+60:3 div>
+61:61 $0</div>
+62:47 div>
+63:65 div>
+64:58 div>
+65:3 div>
+68:22 $0</div>
+69:5 $0</h3>
+69:19 div>
+70:50 $0</Tooltip>
+71:66 $0</div>
+73:4 Tooltip>
+74:3 div>
+77:22 $0</div>
+78:5 $0</h3>
+78:28 div>
+79:50 $0</Tooltip>
+80:24 $0</div>
+81:8 $0</div>
+82:51 $0</Button>
+82:59 div>
+84:5 div>
+89:5 $0</Button>
+89:33 div>
+91:4 Tooltip>
+92:3 div>
+95:22 $0</div>
+96:5 $0</h3>
+96:25 div>
+97:58 div>
+100:30 $0</div>
+101:8 $0</h3>
+101:23 div>
+102:7 $0</p>
+102:40 div>
+103:53 $0</Tooltip>
+107:6 $0</div>
+109:7 Tooltip>
+110:6 div>
+111:5 Modal>
+112:4 div>
+116:22 $0</div>
+117:5 $0</h3>
+117:42 div>
+134:20 $0</div>
+135:30 $0</div>
+135:34 div>
+136:30 $0</div>
+136:34 div>
+137:30 $0</div>
+137:34 div>
+138:30 $0</div>
+138:34 div>
+139:30 $0</div>
+139:34 div>
+140:30 $0</div>
+140:34 div>
+141:30 $0</div>
+141:34 div>
+142:30 $0</div>
+142:34 div>
+143:30 $0</div>
+143:34 div>
+144:4 Tooltip>
+145:3 div>
+148:22 $0</div>
+149:5 $0</h3>
+149:22 div>
+150:39 $0</Tooltip>
+151:54 $0</div>
+152:37 $0</div>
+152:52 div>
+153:43 $0</Tooltip>
+158:5 $0</div>
+160:6 Tooltip>
+161:5 div>
+162:4 Tooltip>
+163:3 div>
+166:7 $0</style>
+
+=== 800 svelte/demos/cases/TwoState.svelte	tag-close.txt
+0:8 $0</script>
+13:22 $0</div>
+14:5 $0</h3>
+14:30 div>
+16:22 $0</span>
+16:34 div>
+18:30 $0</TwoState>
+18:40 div>
+19:37 $0</TwoState>
+19:47 div>
+22:22 $0</div>
+23:5 $0</h3>
+23:30 div>
+24:36 $0</TwoState>
+24:46 div>
+25:52 $0</TwoState>
+25:62 div>
+28:22 $0</div>
+29:5 $0</h3>
+29:32 div>
+30:38 $0</TwoState>
+30:48 div>
+31:54 $0</TwoState>
+31:64 div>
+34:22 $0</div>
+35:5 $0</h3>
+35:29 div>
+36:35 $0</TwoState>
+36:45 div>
+37:51 $0</TwoState>
+37:61 div>
+40:22 $0</div>
+41:5 $0</h3>
+41:28 div>
+42:23 $0</div>
+43:29 $0</TwoState>
+43:40 div>
+44:67 $0</TwoState>
+46:4 div>
+47:46 $0</TwoState>
+47:57 div>
+53:3 div>
+56:22 $0</div>
+57:5 $0</h3>
+57:15 div>
+58:4 $0</p>
+59:49 $0</TwoState>
+59:61 p>
+60:36 $0</TwoState>
+60:49 p>
+61:3 div>
+62:4 $0</p>
+68:3 $0</TwoState>
+70:4 p>
+71:38 $0</TwoState>
+71:53 p>
+72:3 div>
+
+=== 861 svelte/demos/common/Index.svelte	tag-close.txt
+0:8 $0</script>
+64:68 $0</div>
+68:58 $0</div>
+69:31 $0</div>
+70:31 $0</div>
+71:27 $0</div>
+76:6 $0</a>
+81:10 div>
+83:30 div>
+88:7 $0</a>
+88:25 $0</h1>
+88:46 a>
+88:51 div>
+90:6 div>
+92:25 $0</div>
+99:6 div>
+100:5 div>
+101:26 $0</div>
+109:5 div>
+110:4 div>
+111:3 div>
+112:27 $0</div>
+113:27 $0</div>
+115:33 $0</div>
+116:26 $0</div>
+122:7 $0</Button>
+124:8 div>
+125:7 div>
+126:6 div>
+128:36 $0</div>
+129:34 $0</div>
+131:27 $0</div>
+138:8 div>
+140:23 $0</div>
+140:32 div>
+141:6 div>
+142:42 $0</div>
+143:32 $0</div>
+149:7 $0</Segmented>
+155:11 $0</span>
+155:27 Segmented>
+159:8 div>
+160:7 div>
+161:26 $0</div>
+166:7 $0</a>
+167:58 $0</Button>
+168:13 $0</div>
+173:10 Button>
+175:15 $0</span>
+175:35 Button>
+177:9 a>
+178:8 div>
+179:7 div>
+180:6 div>
+181:5 div>
+182:4 div>
+184:71 $0</div>
+185:13 $0</Globals>
+187:6 div>
+188:5 div>
+189:4 div>
+190:3 div>
+193:7 $0</style>
+
+=== 32 svelte/demos/common/Link.svelte	tag-close.txt
+0:8 $0</script>
+19:7 $0</style>
+
+=== 16 svelte/demos/common/Router.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 162 svelte/demos/custom/MyTooltipContent.svelte	tag-close.txt
+0:8 $0</script>
+4:44 $0</div>
+5:6 $0</div>
+5:9 $0</b>
+5:16 div>
+5:29 div>
+6:6 $0</div>
+6:9 $0</b>
+6:12 div>
+6:21 div>
+7:6 $0</div>
+7:9 $0</b>
+7:12 div>
+7:21 div>
+
+=== 170 svelte/demos/custom/UserOption.svelte	tag-close.txt
+0:8 $0</script>
+4:18 $0</div>
+5:21 $0</div>
+6:27 $0</div>
+10:4 div>
+11:3 div>
+12:6 $0</div>
+13:20 $0</div>
+13:34 div>
+14:20 $0</div>
+14:40 div>
+15:3 div>
+18:7 $0</style>
+
+=== 16 svelte/src/Locale.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 140 svelte/src/components/Avatar.svelte	tag-close.txt
+0:8 $0</script>
+83:58 $0</div>
+85:31 $0</div>
+96:12 $0</span>
+96:38 div>
+100:8 $0</span>
+100:26 div>
+103:6 div>
+105:4 div>
+109:7 $0</style>
+
+=== 63 svelte/src/components/Button.svelte	tag-close.txt
+0:8 $0</script>
+36:1 $0</button>
+37:29 button>
+41:7 $0</style>
+
+=== 33 svelte/src/components/Calendar.svelte	tag-close.txt
+0:8 $0</script>
+32:8 $0</Locale>
+
+=== 116 svelte/src/components/Checkbox.svelte	tag-close.txt
+0:8 $0</script>
+21:31 $0</div>
+30:22 $0</label>
+31:10 label>
+32:19 $0</span>
+32:28 label>
+33:3 div>
+36:7 $0</style>
+
+=== 72 svelte/src/components/CheckboxGroup.svelte	tag-close.txt
+0:8 $0</script>
+21:59 $0</div>
+23:23 $0</div>
+30:4 div>
+34:7 $0</style>
+
+=== 193 svelte/src/components/ColorBoard.svelte	tag-close.txt
+0:8 $0</script>
+168:33 $0</div>
+174:2 $0</div>
+183:5 div>
+184:3 div>
+189:2 $0</div>
+198:5 div>
+199:3 div>
+200:32 $0</div>
+201:54 div>
+208:3 div>
+210:50 $0</Button>
+210:65 div>
+214:7 $0</style>
+
+=== 78 svelte/src/components/ColorPicker.svelte	tag-close.txt
+0:8 $0</script>
+49:1 $0</div>
+60:53 div>
+63:49 div>
+69:4 div>
+73:7 $0</style>
+
+=== 140 svelte/src/components/ColorSelect.svelte	tag-close.txt
+0:8 $0</script>
+55:1 $0</div>
+70:58 div>
+77:5 div>
+79:38 div>
+84:26 $0</div>
+87:64 div>
+95:8 div>
+97:5 Dropdown>
+98:4 div>
+102:7 $0</style>
+
+=== 99 svelte/src/components/Combo.svelte	tag-close.txt
+0:8 $0</script>
+126:1 $0</div>
+142:54 div>
+143:44 div>
+151:3 $0</List>
+157:4 div>
+161:7 $0</style>
+
+=== 156 svelte/src/components/Counter.svelte	tag-close.txt
+0:8 $0</script>
+51:1 $0</div>
+52:75 $0</button>
+60:3 $0</svg>
+62:4 button>
+63:3 div>
+75:75 $0</button>
+83:3 $0</svg>
+88:4 button>
+89:3 div>
+92:7 $0</style>
+
+=== 65 svelte/src/components/DatePicker.svelte	tag-close.txt
+0:8 $0</script>
+101:53 $0</Dropdown>
+103:4 div>
+107:7 $0</style>
+
+=== 65 svelte/src/components/DateRangePicker.svelte	tag-close.txt
+0:8 $0</script>
+116:53 $0</Dropdown>
+125:4 div>
+129:7 $0</style>
+
+=== 63 svelte/src/components/Dropdown.svelte	tag-close.txt
+0:8 $0</script>
+32:9 $0</Portal>
+33:62 Portal>
+39:7 $0</style>
+
+=== 125 svelte/src/components/Field.svelte	tag-close.txt
+0:8 $0</script>
+24:1 $0</div>
+27:41 $0</label>
+27:50 div>
+29:25 $0</div>
+29:34 div>
+32:41 $0</div>
+34:3 div>
+37:7 $0</style>
+
+=== 102 svelte/src/components/Fullscreen.svelte	tag-close.txt
+0:8 $0</script>
+44:58 $0</div>
+49:64 $0</Button>
+50:43 $0</i>
+50:46 Button>
+51:4 div>
+55:7 $0</style>
+
+=== 32 svelte/src/components/Globals.svelte	tag-close.txt
+0:8 $0</script>
+50:2 $0</Modal>
+
+=== 44 svelte/src/components/Icon.svelte	tag-close.txt
+0:8 $0</script>
+14:2 $0</i>
+24:7 $0</style>
+
+=== 181 svelte/src/components/Modal.svelte	tag-close.txt
+0:8 $0</script>
+56:1 $0</div>
+57:24 $0</div>
+61:26 $0</div>
+61:35 div>
+63:7 $0</div>
+65:4 div>
+69:27 $0</div>
+71:28 $0</div>
+79:8 div>
+80:7 div>
+82:5 div>
+84:3 div>
+87:7 $0</style>
+
+=== 69 svelte/src/components/ModalArea.svelte	tag-close.txt
+0:8 $0</script>
+6:58 $0</div>
+7:24 $0</div>
+9:3 div>
+12:7 $0</style>
+
+=== 32 svelte/src/components/Month.svelte	tag-close.txt
+0:8 $0</script>
+7:8 $0</Locale>
+
+=== 188 svelte/src/components/MultiCombo.svelte	tag-close.txt
+0:8 $0</script>
+93:25 $0</div>
+94:23 $0</div>
+96:24 $0</div>
+106:9 div>
+108:6 div>
+110:4 div>
+111:25 $0</div>
+123:39 div>
+124:4 div>
+125:3 div>
+136:3 $0</List>
+142:4 div>
+146:7 $0</style>
+
+=== 108 svelte/src/components/Notice.svelte	tag-close.txt
+0:8 $0</script>
+14:1 $0</div>
+15:22 $0</div>
+15:37 div>
+16:24 $0</div>
+19:44 div>
+20:3 div>
+23:7 $0</style>
+
+=== 46 svelte/src/components/Notices.svelte	tag-close.txt
+0:8 $0</script>
+6:24 $0</div>
+12:7 $0</style>
+
+=== 192 svelte/src/components/Pager.svelte	tag-close.txt
+0:8 $0</script>
+57:28 $0</div>
+58:22 $0</div>
+59:8 $0</span>
+59:32 div>
+66:3 div>
+68:24 $0</div>
+75:5 div>
+82:5 div>
+90:5 div>
+97:5 div>
+98:3 div>
+100:23 $0</div>
+100:56 div>
+103:7 $0</style>
+
+=== 32 svelte/src/components/Popup.svelte	tag-close.txt
+0:8 $0</script>
+85:7 $0</style>
+
+=== 72 svelte/src/components/Portal.svelte	tag-close.txt
+0:8 $0</script>
+34:23 $0</div>
+35:50 $0</div>
+37:3 div>
+40:7 $0</style>
+
+=== 116 svelte/src/components/RadioButton.svelte	tag-close.txt
+0:8 $0</script>
+22:28 $0</div>
+32:22 $0</label>
+33:10 label>
+34:19 $0</span>
+34:28 label>
+35:3 div>
+38:7 $0</style>
+
+=== 72 svelte/src/components/RadioButtonGroup.svelte	tag-close.txt
+0:8 $0</script>
+22:56 $0</div>
+24:23 $0</div>
+32:4 div>
+36:7 $0</style>
+
+=== 132 svelte/src/components/RangeCalendar.svelte	tag-close.txt
+0:8 $0</script>
+86:8 $0</Locale>
+98:38 $0</div>
+99:24 $0</div>
+109:5 div>
+110:24 $0</div>
+120:5 div>
+121:4 Locale>
+125:7 $0</style>
+
+=== 132 svelte/src/components/RichSelect.svelte	tag-close.txt
+0:8 $0</script>
+64:23 $0</div>
+68:32 $0</span>
+68:47 div>
+70:3 div>
+75:52 div>
+76:44 div>
+79:72 $0</List>
+83:4 div>
+87:7 $0</style>
+
+=== 100 svelte/src/components/Segmented.svelte	tag-close.txt
+0:8 $0</script>
+15:35 $0</div>
+30:8 button>
+32:45 $0</span>
+32:61 button>
+35:4 div>
+39:7 $0</style>
+
+=== 154 svelte/src/components/Select.svelte	tag-close.txt
+0:8 $0</script>
+30:57 $0</div>
+38:2 $0</select>
+40:29 $0</option>
+40:50 select>
+42:3 div>
+44:30 $0</div>
+44:45 div>
+50:52 div>
+51:44 div>
+54:7 $0</style>
+
+=== 32 svelte/src/components/SideArea.svelte	tag-close.txt
+0:8 $0</script>
+15:7 $0</style>
+
+=== 98 svelte/src/components/Slider.svelte	tag-close.txt
+0:8 $0</script>
+47:1 $0</div>
+48:28 $0</label>
+48:37 div>
+49:6 $0</div>
+62:3 div>
+65:7 $0</style>
+
+=== 61 svelte/src/components/Switch.svelte	tag-close.txt
+0:8 $0</script>
+19:31 $0</label>
+27:9 label>
+30:7 $0</style>
+
+=== 100 svelte/src/components/Tabs.svelte	tag-close.txt
+0:8 $0</script>
+10:37 $0</div>
+26:7 button>
+28:44 $0</span>
+28:60 button>
+29:4 div>
+33:7 $0</style>
+
+=== 83 svelte/src/components/Text.svelte	tag-close.txt
+0:8 $0</script>
+57:1 $0</div>
+101:54 div>
+102:47 div>
+103:44 div>
+106:7 $0</style>
+
+=== 32 svelte/src/components/TextArea.svelte	tag-close.txt
+0:8 $0</script>
+33:7 $0</style>
+
+=== 325 svelte/src/components/TimePicker.svelte	tag-close.txt
+0:8 $0</script>
+129:1 $0</div>
+143:53 $0</Dropdown>
+144:27 $0</div>
+145:26 $0</div>
+153:31 $0</div>
+153:34 div>
+162:46 $0</TwoState>
+163:13 $0</span>
+163:17 TwoState>
+165:14 $0</span>
+165:18 TwoState>
+167:8 div>
+169:6 div>
+170:27 $0</Field>
+178:6 div>
+179:27 $0</Field>
+187:6 div>
+188:5 Dropdown>
+189:4 div>
+193:7 $0</style>
+
+=== 216 svelte/src/components/Tooltip.svelte	tag-close.txt
+0:8 $0</script>
+253:1 $0</div>
+255:10 $0</Portal>
+271:4 $0</div>
+272:36 $0</div>
+273:35 $0</div>
+278:37 $0</div>
+280:10 div>
+285:36 $0</div>
+287:9 div>
+289:7 div>
+290:6 div>
+291:5 Portal>
+292:4 div>
+298:7 $0</style>
+
+=== 50 svelte/src/components/TwoState.svelte	tag-close.txt
+0:8 $0</script>
+42:2 $0</Button>
+55:2 $0</Button>
+
+=== 48 svelte/src/components/calendar/Button.svelte	tag-close.txt
+0:8 $0</script>
+4:18 $0</button>
+8:7 $0</style>
+
+=== 115 svelte/src/components/calendar/Duodecade.svelte	tag-close.txt
+0:8 $0</script>
+53:54 $0</div>
+61:3 $0</div>
+63:4 div>
+66:24 $0</div>
+67:24 $0</Button>
+67:34 div>
+70:7 $0</style>
+
+=== 116 svelte/src/components/calendar/Header.svelte	tag-close.txt
+0:8 $0</script>
+28:23 $0</div>
+35:5 div>
+36:34 div>
+39:45 $0</span>
+39:54 div>
+46:5 div>
+47:34 div>
+50:7 $0</style>
+
+=== 157 svelte/src/components/calendar/Month.svelte	tag-close.txt
+0:8 $0</script>
+106:28 $0</div>
+107:26 $0</div>
+109:27 $0</div>
+109:34 div>
+111:3 div>
+112:54 $0</div>
+118:4 $0</div>
+120:5 div>
+122:3 div>
+125:7 $0</style>
+
+=== 156 svelte/src/components/calendar/Panel.svelte	tag-close.txt
+0:8 $0</script>
+69:1 $0</div>
+70:22 $0</div>
+72:7 $0</div>
+84:28 $0</div>
+86:34 $0</div>
+92:9 div>
+93:8 div>
+95:6 div>
+97:4 div>
+98:3 div>
+101:7 $0</style>
+
+=== 116 svelte/src/components/calendar/Year.svelte	tag-close.txt
+0:8 $0</script>
+47:56 $0</div>
+49:70 $0</div>
+51:4 div>
+54:24 $0</div>
+55:24 $0</Button>
+55:39 div>
+58:7 $0</style>
+
+=== 193 svelte/src/components/colorboard/Layout.svelte	tag-close.txt
+0:8 $0</script>
+154:27 $0</div>
+160:2 $0</div>
+169:5 div>
+170:3 div>
+175:2 $0</div>
+184:5 div>
+185:3 div>
+186:32 $0</div>
+187:54 div>
+189:3 div>
+191:50 $0</Button>
+191:65 div>
+195:7 $0</style>
+
+=== 64 svelte/src/components/datepicker/Layout.svelte	tag-close.txt
+0:8 $0</script>
+98:57 $0</Dropdown>
+100:4 div>
+104:7 $0</style>
+
+=== 65 svelte/src/components/daterangepicker/Layout.svelte	tag-close.txt
+0:8 $0</script>
+112:57 $0</Dropdown>
+121:4 div>
+125:7 $0</style>
+
+=== 46 svelte/src/components/helpers/InlineDropdown.svelte	tag-close.txt
+0:8 $0</script>
+40:1 $0</div>
+44:7 $0</style>
+
+=== 174 svelte/src/components/helpers/SuggestDropdown.svelte	tag-close.txt
+0:8 $0</script>
+192:4 $0</div>
+200:4 $0</div>
+218:4 $0</div>
+224:7 $0</div>
+228:8 $0</div>
+230:9 div>
+231:8 div>
+236:29 $0</div>
+236:45 div>
+238:5 Dropdown>
+243:7 $0</style>
+
+=== 111 svelte/src/components/helpers/suggestDropdown/Layout.svelte	tag-close.txt
+0:8 $0</script>
+36:3 $0</div>
+43:6 $0</div>
+47:7 div>
+50:28 $0</div>
+50:44 div>
+52:4 Dropdown>
+56:7 $0</style>
+
+=== 181 svelte/src/components/modal/Layout.svelte	tag-close.txt
+0:8 $0</script>
+54:1 $0</div>
+55:24 $0</div>
+59:26 $0</div>
+59:35 div>
+61:7 $0</div>
+63:4 div>
+67:27 $0</div>
+69:28 $0</div>
+77:8 div>
+78:7 div>
+80:5 div>
+82:3 div>
+85:7 $0</style>
+
+=== 190 svelte/src/components/pager/Layout.svelte	tag-close.txt
+0:8 $0</script>
+55:22 $0</div>
+56:22 $0</div>
+57:8 $0</span>
+57:32 div>
+64:3 div>
+66:24 $0</div>
+73:5 div>
+80:5 div>
+88:5 div>
+95:5 div>
+96:3 div>
+98:23 $0</div>
+98:56 div>
+101:7 $0</style>
+
+=== 325 svelte/src/components/timepicker/Layout.svelte	tag-close.txt
+0:8 $0</script>
+121:1 $0</div>
+135:39 $0</Dropdown>
+136:27 $0</div>
+137:26 $0</div>
+145:31 $0</div>
+145:34 div>
+154:46 $0</TwoState>
+155:13 $0</span>
+155:17 TwoState>
+157:14 $0</span>
+157:18 TwoState>
+159:8 div>
+161:6 div>
+162:27 $0</Field>
+170:6 div>
+171:27 $0</Field>
+179:6 div>
+180:5 Dropdown>
+181:4 div>
+185:7 $0</style>
+
+=== 0 svelte/src/themes/FontOpenSans.svelte	tag-close.txt
+
+=== 0 svelte/src/themes/FonttRoboto.svelte	tag-close.txt
+
+=== 69 svelte/src/themes/Material.svelte	tag-close.txt
+0:8 $0</script>
+9:52 $0</div>
+14:13 $0</svelte:head>
+25:7 $0</style>
+
+=== 69 svelte/src/themes/Willow.svelte	tag-close.txt
+0:8 $0</script>
+9:59 $0</div>
+14:13 $0</svelte:head>
+25:7 $0</style>
+
+=== 69 svelte/src/themes/WillowDark.svelte	tag-close.txt
+0:8 $0</script>
+9:64 $0</div>
+14:13 $0</svelte:head>
+25:7 $0</style>
+
+=== 76 svelte/tests/Index.svelte	tag-close.txt
+0:8 $0</script>
+50:56 $0</div>
+51:10 $0</Globals>
+53:3 div>
+56:7 $0</style>
+

@@ -1,0 +1,1358 @@
+# rsvelte pack 1
+=== 457 src/lib/components/AiSettingsView.svelte	tag-close.txt
+0:18 $0</script>
+77:51 $0</div>
+78:24 $0</div>
+79:34 $0</h3>
+79:55 div>
+80:43 $0</div>
+82:55 $0</label>
+82:77 div>
+83:4 div>
+84:3 div>
+86:24 $0</div>
+87:34 $0</h3>
+87:43 div>
+88:43 $0</p>
+90:4 div>
+91:39 $0</div>
+98:56 $0</Button>
+98:63 div>
+100:4 div>
+101:3 div>
+103:24 $0</div>
+104:34 $0</h3>
+104:54 div>
+105:43 $0</p>
+107:4 div>
+108:60 $0</div>
+110:38 $0</span>
+110:54 div>
+119:4 div>
+120:3 div>
+121:31 $0</div>
+122:33 $0</Button>
+122:51 div>
+123:3 div>
+
+=== 157 src/lib/components/AppList.svelte	tag-close.txt
+0:18 $0</script>
+57:64 $0</div>
+63:4 button>
+64:29 $0</div>
+65:29 $0</span>
+65:41 div>
+66:47 $0</span>
+66:82 div>
+67:4 button>
+68:72 $0</span>
+68:84 button>
+
+=== 69 src/lib/components/BaseList.svelte	tag-close.txt
+0:63 $0</script>
+82:44 $0</div>
+91:40 $0</div>
+97:5 VList>
+99:3 div>
+
+=== 170 src/lib/components/Calculator.svelte	tag-close.txt
+0:18 $0</script>
+66:2 $0</button>
+67:50 $0</div>
+67:62 button>
+69:54 $0</div>
+70:70 $0</div>
+70:79 div>
+71:85 $0</div>
+73:6 div>
+74:5 button>
+76:85 $0</div>
+80:4 button>
+
+=== 869 src/lib/components/ClipboardHistoryView.svelte	tag-close.txt
+0:18 $0</script>
+229:12 $0</MainLayout>
+231:51 $0</Header>
+239:51 $0</Select.Root>
+240:34 $0</Select.Trigger>
+244:7 Select.Root>
+245:21 $0</Select.Content>
+246:31 $0</Select.Item>
+246:42 Select.Content>
+247:32 $0</Select.Item>
+247:38 Select.Content>
+248:33 $0</Select.Item>
+248:41 Select.Content>
+249:32 $0</Select.Item>
+249:39 Select.Content>
+250:33 $0</Select.Item>
+250:41 Select.Content>
+251:7 Select.Root>
+252:6 Header>
+254:4 MainLayout>
+257:89 $0</div>
+258:79 $0</div>
+267:90 $0</h3>
+269:9 BaseList>
+272:52 $0</button>
+278:9 BaseList>
+281:6 div>
+283:78 $0</div>
+285:7 div>
+287:5 div>
+288:48 $0</div>
+290:57 $0</div>
+294:8 $0</div>
+296:9 div>
+301:74 $0</div>
+305:12 div>
+306:38 $0</p>
+306:61 div>
+307:10 div>
+315:46 $0</div>
+316:40 $0</VList>
+318:39 $0</div>
+318:47 VList>
+320:11 div>
+321:10 div>
+323:83 $0</div>
+325:10 div>
+328:7 div>
+346:5 div>
+347:4 MainLayout>
+
+=== 537 src/lib/components/CommandDeeplinkConfirm.svelte	tag-close.txt
+0:18 $0</script>
+19:36 $0</AlertDialog.Content>
+20:55 $0</AlertDialog.Header>
+22:52 $0</AlertDialog.Title>
+24:5 AlertDialog.Header>
+25:56 $0</AlertDialog.Description>
+28:5 AlertDialog.Header>
+29:4 AlertDialog.Content>
+30:51 $0</AlertDialog.Footer>
+31:23 $0</AlertDialog.Action>
+33:79 $0</Button>
+35:7 AlertDialog.Action>
+37:5 AlertDialog.Footer>
+39:86 $0</Button>
+41:5 AlertDialog.Footer>
+42:23 $0</AlertDialog.Cancel>
+44:75 $0</Button>
+44:83 AlertDialog.Cancel>
+46:5 AlertDialog.Footer>
+47:4 AlertDialog.Content>
+48:3 AlertDialog.Root>
+
+=== 92 src/lib/components/Extensions.svelte	tag-close.txt
+0:18 $0</script>
+267:12 $0</MainLayout>
+287:4 MainLayout>
+300:66 $0</div>
+307:5 MainLayout>
+
+=== 344 src/lib/components/FileSearchView.svelte	tag-close.txt
+0:18 $0</script>
+134:12 $0</MainLayout>
+136:51 $0</Header>
+144:4 MainLayout>
+147:89 $0</div>
+148:51 $0</div>
+150:80 $0</div>
+152:7 div>
+160:49 $0</button>
+167:8 BaseList>
+169:6 div>
+170:5 div>
+171:48 $0</div>
+173:71 $0</div>
+174:24 $0</div>
+180:8 div>
+181:39 $0</p>
+181:60 div>
+182:47 $0</p>
+182:68 div>
+183:7 div>
+197:5 div>
+198:4 MainLayout>
+
+=== 17 src/lib/components/HeaderInput.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 59 src/lib/components/Icon.svelte	tag-close.txt
+0:18 $0</script>
+54:67 $0</svg>
+55:41 svg>
+69:43 $0</span>
+
+=== 533 src/lib/components/ImportSnippets.svelte	tag-close.txt
+0:18 $0</script>
+82:52 $0</div>
+83:44 $0</header>
+84:90 $0</Button>
+86:4 header>
+87:3 div>
+89:90 $0</div>
+90:72 $0</div>
+94:4 $0</div>
+96:5 div>
+97:4 div>
+98:38 $0</h1>
+98:55 div>
+101:41 $0</p>
+104:52 $0</a>
+104:58 p>
+106:5 div>
+108:41 $0</p>
+108:64 div>
+112:49 $0</div>
+113:41 $0</div>
+115:11 $0</span>
+115:50 div>
+116:6 div>
+118:42 $0</div>
+120:12 $0</span>
+120:59 div>
+121:7 div>
+123:5 div>
+127:41 $0</p>
+127:50 div>
+129:3 div>
+131:55 $0</ActionBar>
+142:6 ActionBar>
+156:6 ActionBar>
+162:5 $0</Button>
+167:6 ActionBar>
+170:3 div>
+
+=== 161 src/lib/components/InfoList.svelte	tag-close.txt
+0:18 $0</script>
+14:61 $0</div>
+15:72 $0</h3>
+15:81 div>
+16:42 $0</div>
+18:37 $0</div>
+19:40 $0</span>
+19:54 div>
+20:10 $0</span>
+20:24 div>
+21:5 div>
+23:3 div>
+
+=== 57 src/lib/components/KeyboardShortcut.svelte	tag-close.txt
+0:18 $0</script>
+46:26 $0</div>
+48:7 $0</Kbd>
+48:17 div>
+
+=== 17 src/lib/components/LoadingIndicator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 src/lib/components/NodeRenderer.svelte	tag-close.txt
+0:18 $0</script>
+22:39 $0</div>
+
+=== 402 src/lib/components/OAuthView.svelte	tag-close.txt
+0:18 $0</script>
+31:64 $0</div>
+32:39 $0</header>
+33:90 $0</Button>
+35:4 header>
+36:3 div>
+38:59 $0</div>
+39:72 $0</div>
+42:4 $0</div>
+47:6 $0</div>
+49:7 div>
+51:5 div>
+53:48 $0</div>
+55:6 div>
+57:4 div>
+59:44 $0</h1>
+59:60 div>
+62:36 $0</p>
+62:78 div>
+64:36 $0</p>
+64:51 div>
+70:23 $0</Button>
+70:52 div>
+73:3 div>
+76:36 $0</footer>
+77:39 $0</span>
+79:87 $0</button>
+85:6 span>
+86:5 footer>
+87:4 div>
+
+=== 42 src/lib/components/PasswordInput.svelte	tag-close.txt
+0:18 $0</script>
+15:22 $0</div>
+30:3 div>
+
+=== 88 src/lib/components/PluginRunner.svelte	tag-close.txt
+0:18 $0</script>
+81:13 $0</MainLayout>
+87:4 $0</Header>
+97:25 Header>
+107:5 MainLayout>
+
+=== 806 src/lib/components/QuicklinkForm.svelte	tag-close.txt
+0:18 $0</script>
+72:12 $0</MainLayout>
+74:51 $0</Header>
+75:48 $0</div>
+77:36 $0</h1>
+77:89 div>
+78:5 Header>
+79:4 MainLayout>
+82:40 $0</div>
+83:43 $0</div>
+84:63 $0</div>
+85:64 $0</label>
+85:70 div>
+87:6 div>
+89:62 $0</div>
+90:69 $0</label>
+90:75 div>
+91:10 $0</div>
+97:52 $0</p>
+98:55 $0</span>
+98:71 p>
+100:8 div>
+101:7 div>
+102:6 div>
+104:63 $0</div>
+105:69 $0</label>
+105:80 div>
+106:57 $0</Select.Root>
+107:52 $0</Select.Trigger>
+110:8 Select.Root>
+111:22 $0</Select.Content>
+112:36 $0</Select.Item>
+112:45 Select.Content>
+114:38 $0</Select.Item>
+114:50 Select.Content>
+116:8 Select.Root>
+117:7 div>
+118:6 div>
+120:63 $0</div>
+121:64 $0</label>
+121:70 div>
+123:6 div>
+126:41 $0</p>
+126:50 div>
+128:5 div>
+129:4 MainLayout>
+132:59 $0</ActionBar>
+134:44 $0</Button>
+134:89 ActionBar>
+136:4 MainLayout>
+
+=== 326 src/lib/components/SearchSnippets.svelte	tag-close.txt
+0:18 $0</script>
+162:12 $0</MainLayout>
+164:51 $0</Header>
+171:4 MainLayout>
+174:89 $0</div>
+175:51 $0</div>
+177:80 $0</div>
+179:7 div>
+189:91 $0</h3>
+191:10 BaseList>
+194:63 $0</button>
+201:10 BaseList>
+204:7 div>
+206:5 div>
+207:48 $0</div>
+209:57 $0</div>
+210:57 $0</div>
+210:81 div>
+211:7 div>
+223:5 div>
+224:4 MainLayout>
+
+=== 1614 src/lib/components/SettingsView.svelte	tag-close.txt
+0:18 $0</script>
+172:53 $0</main>
+173:55 $0</Tabs.Root>
+174:29 $0</Tabs.List>
+175:36 $0</Tabs.Trigger>
+175:48 Tabs.List>
+176:28 $0</Tabs.Trigger>
+176:32 Tabs.List>
+177:4 Tabs.Root>
+178:27 $0</Tabs.Content>
+180:4 Tabs.Root>
+181:55 $0</Tabs.Content>
+182:44 $0</div>
+183:66 $0</header>
+184:71 $0</button>
+186:7 header>
+192:6 div>
+194:40 $0</div>
+198:29 $0</div>
+206:9 $0</button>
+207:71 $0</div>
+209:11 button>
+210:44 $0</div>
+211:53 $0</span>
+213:12 div>
+214:63 $0</span>
+216:12 div>
+217:11 button>
+218:10 div>
+219:9 BaseList>
+221:7 div>
+222:6 div>
+223:5 Tabs.Content>
+225:65 $0</div>
+227:10 $0</div>
+228:57 $0</div>
+229:12 $0</div>
+230:40 $0</h2>
+234:10 div>
+235:54 $0</p>
+239:10 div>
+240:9 div>
+242:36 $0</Button>
+242:42 div>
+243:8 div>
+245:39 $0</div>
+248:33 $0</div>
+250:45 $0</div>
+252:59 $0</span>
+252:62 div>
+253:14 div>
+256:53 $0</p>
+256:73 div>
+258:50 $0</label>
+263:34 $0</span>
+263:48 label>
+264:13 div>
+265:12 div>
+267:33 $0</div>
+268:44 $0</div>
+270:58 $0</span>
+270:61 div>
+271:13 div>
+274:53 $0</p>
+274:73 div>
+305:14 $0</Select.Trigger>
+310:15 Select.Root>
+311:29 $0</Select.Content>
+313:49 $0</Select.Item>
+313:65 Select.Content>
+315:15 Select.Root>
+316:14 div>
+323:44 $0</Select.Trigger>
+328:15 Select.Root>
+329:29 $0</Select.Content>
+331:45 $0</Select.Item>
+331:57 Select.Content>
+333:15 Select.Root>
+334:14 div>
+336:49 $0</div>
+352:15 div>
+353:14 div>
+355:12 div>
+358:9 div>
+360:60 $0</div>
+361:33 $0</div>
+362:42 $0</p>
+362:72 div>
+363:10 div>
+364:9 div>
+366:7 div>
+368:65 $0</div>
+369:31 $0</div>
+370:40 $0</p>
+370:82 div>
+371:8 div>
+372:7 div>
+374:5 Tabs.Content>
+375:4 Tabs.Root>
+376:3 main>
+
+=== 578 src/lib/components/SnippetForm.svelte	tag-close.txt
+0:18 $0</script>
+169:12 $0</MainLayout>
+171:51 $0</Header>
+172:48 $0</div>
+174:36 $0</h1>
+174:52 div>
+175:5 Header>
+176:4 MainLayout>
+179:40 $0</div>
+180:43 $0</div>
+181:63 $0</div>
+182:64 $0</label>
+182:70 div>
+184:6 div>
+185:63 $0</div>
+186:67 $0</label>
+186:76 div>
+188:6 div>
+190:62 $0</div>
+191:72 $0</label>
+191:81 div>
+192:30 $0</div>
+196:7 $0</div>
+203:9 $0</span>
+205:10 div>
+207:13 $0</span>
+207:16 div>
+208:8 div>
+216:7 div>
+217:6 div>
+220:41 $0</p>
+220:50 div>
+222:5 div>
+223:4 MainLayout>
+236:3 $0</ActionBar>
+238:44 $0</Button>
+238:89 ActionBar>
+240:4 MainLayout>
+
+=== 17 src/lib/components/command-palette/ActionBar.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 534 src/lib/components/command-palette/CommandPalette.svelte	tag-close.txt
+0:18 $0</script>
+118:12 $0</MainLayout>
+120:10 $0</Header>
+121:50 $0</div>
+135:6 $0</div>
+137:8 $0</span>
+137:59 div>
+139:26 div>
+140:39 $0</div>
+141:45 $0</div>
+145:9 $0</span>
+147:10 div>
+156:9 div>
+157:8 div>
+158:7 div>
+160:5 Header>
+161:4 MainLayout>
+165:74 $0</div>
+190:7 $0</ListItemBase>
+192:78 $0</span>
+194:10 ListItemBase>
+196:8 BaseList>
+204:7 $0</ListItemBase>
+206:78 $0</span>
+208:10 ListItemBase>
+210:8 BaseList>
+218:7 $0</ListItemBase>
+220:78 $0</span>
+222:10 ListItemBase>
+224:8 BaseList>
+227:5 div>
+228:4 MainLayout>
+
+=== 325 src/lib/components/extensions/CategoryFilter.svelte	tag-close.txt
+0:18 $0</script>
+20:46 $0</Popover.Root>
+21:18 $0</Popover.Trigger>
+29:4 $0</Button>
+32:5 Popover.Trigger>
+34:3 Popover.Root>
+35:35 $0</Popover.Content>
+36:16 $0</Command.Root>
+38:18 $0</Command.Empty>
+38:38 Command.Root>
+39:17 $0</Command.List>
+53:7 Command.List>
+55:5 Command.Root>
+56:4 Popover.Content>
+57:3 Popover.Root>
+
+=== 1761 src/lib/components/extensions/ExtensionDetailView.svelte	tag-close.txt
+0:18 $0</script>
+116:76 $0</div>
+117:38 $0</div>
+124:7 $0</div>
+125:33 $0</h1>
+125:52 div>
+126:45 $0</div>
+127:49 $0</div>
+134:11 $0</span>
+134:36 div>
+135:6 div>
+137:49 $0</div>
+139:11 $0</span>
+139:65 div>
+140:6 div>
+143:72 $0</div>
+147:9 div>
+149:12 $0</span>
+149:26 div>
+150:7 div>
+152:5 div>
+153:4 div>
+155:86 $0</div>
+162:5 div>
+164:3 div>
+169:17 $0</Carousel.Root>
+170:21 $0</Carousel.Content>
+172:46 $0</Carousel.Item>
+180:8 Carousel.Item>
+181:7 Carousel.Content>
+183:5 Carousel.Root>
+186:4 div>
+191:52 $0</div>
+192:35 $0</div>
+193:8 $0</div>
+194:73 $0</h2>
+194:86 div>
+195:7 $0</p>
+195:32 div>
+196:5 div>
+200:8 $0</div>
+201:73 $0</h2>
+201:83 div>
+202:37 $0</div>
+210:42 $0</div>
+211:12 $0</div>
+212:70 $0</div>
+214:15 $0</span>
+214:32 div>
+215:10 div>
+216:49 $0</p>
+216:72 div>
+217:9 div>
+218:8 div>
+220:6 div>
+221:5 div>
+222:4 div>
+226:25 $0</div>
+228:9 $0</div>
+229:74 $0</h2>
+229:82 div>
+240:7 div>
+241:6 div>
+243:8 $0</div>
+244:73 $0</h3>
+244:87 div>
+245:7 $0</p>
+245:46 div>
+246:5 div>
+247:8 $0</div>
+248:73 $0</h3>
+248:87 div>
+249:38 $0</div>
+256:7 $0</a>
+263:8 div>
+265:6 div>
+266:5 div>
+268:9 $0</div>
+269:74 $0</h3>
+269:86 div>
+270:41 $0</div>
+274:8 $0</span>
+276:9 div>
+278:7 div>
+279:6 div>
+282:9 $0</div>
+283:74 $0</h3>
+283:87 div>
+294:7 div>
+295:6 div>
+297:4 div>
+298:3 div>
+307:1 $0</ActionBar>
+310:49 $0</Popover.Root>
+311:21 $0</Popover.Trigger>
+313:43 $0</Button>
+316:8 Popover.Trigger>
+318:6 Popover.Root>
+319:63 $0</Popover.Content>
+320:19 $0</Command.Root>
+322:21 $0</Command.Empty>
+322:34 Command.Root>
+323:20 $0</Command.List>
+338:46 $0</div>
+343:16 $0</span>
+343:33 div>
+344:11 Command.Item>
+345:10 Command.List>
+347:8 Command.Root>
+348:7 Popover.Content>
+349:6 Popover.Root>
+350:5 ActionBar>
+352:66 $0</Button>
+355:5 ActionBar>
+
+=== 748 src/lib/components/extensions/ExtensionInstallConfirm.svelte	tag-close.txt
+0:18 $0</script>
+25:22 $0</AlertDialog.Content>
+26:22 $0</AlertDialog.Header>
+27:61 $0</div>
+29:23 $0</AlertDialog.Title>
+29:59 div>
+30:5 AlertDialog.Header>
+31:48 $0</AlertDialog.Description>
+34:56 $0</Accordion.Root>
+35:37 $0</Accordion.Item>
+36:25 $0</Accordion.Trigger>
+36:44 Accordion.Item>
+37:25 $0</Accordion.Content>
+38:62 $0</ul>
+40:13 $0</li>
+41:18 $0</strong>
+41:44 li>
+43:11 ul>
+46:13 $0</li>
+46:56 ul>
+48:9 Accordion.Content>
+49:8 Accordion.Item>
+50:7 Accordion.Root>
+51:6 AlertDialog.Description>
+52:5 AlertDialog.Header>
+53:4 AlertDialog.Content>
+54:22 $0</AlertDialog.Footer>
+55:58 AlertDialog.Footer>
+56:23 $0</AlertDialog.Action>
+58:68 AlertDialog.Action>
+60:5 AlertDialog.Footer>
+61:4 AlertDialog.Content>
+62:3 AlertDialog.Root>
+
+=== 110 src/lib/components/extensions/ExtensionListItem.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</ListItemBase>
+24:47 $0</span>
+24:70 ListItemBase>
+26:69 $0</div>
+29:4 ListItemBase>
+
+=== 91 src/lib/components/extensions/ExtensionListView.svelte	tag-close.txt
+0:18 $0</script>
+24:67 $0</div>
+29:77 $0</div>
+48:87 $0</h3>
+50:6 BaseList>
+59:74 $0</div>
+
+=== 58 src/lib/components/extensions/ImageLightbox.svelte	tag-close.txt
+0:18 $0</script>
+26:1 $0</div>
+33:2 $0</Button>
+35:3 div>
+
+=== 81 src/lib/components/layout/Content.svelte	tag-close.txt
+0:18 $0</script>
+27:1 $0</div>
+28:37 $0</div>
+40:3 div>
+42:31 $0</div>
+46:4 div>
+
+=== 122 src/lib/components/layout/Header.svelte	tag-close.txt
+0:18 $0</script>
+42:81 $0</header>
+44:77 $0</Button>
+46:4 header>
+49:42 $0</div>
+51:3 header>
+54:38 $0</div>
+56:4 header>
+
+=== 33 src/lib/components/layout/MainLayout.svelte	tag-close.txt
+0:18 $0</script>
+11:67 $0</main>
+
+=== 170 src/lib/components/nodes/Grid.svelte	tag-close.txt
+0:18 $0</script>
+42:34 $0</div>
+43:40 $0</div>
+47:56 $0</div>
+49:5 div>
+59:24 VList>
+67:7 $0</div>
+70:37 $0</div>
+79:10 div>
+81:8 VList>
+83:78 VList>
+86:5 div>
+88:3 div>
+
+=== 80 src/lib/components/nodes/GridEmptyView.svelte	tag-close.txt
+0:18 $0</script>
+22:85 $0</div>
+28:34 $0</h2>
+28:58 div>
+30:53 $0</p>
+32:5 div>
+
+=== 186 src/lib/components/nodes/GridItem.svelte	tag-close.txt
+0:18 $0</script>
+46:1 $0</button>
+54:2 $0</div>
+63:63 div>
+70:3 button>
+73:45 $0</span>
+73:60 button>
+76:55 $0</span>
+76:73 button>
+82:3 $0</div>
+87:27 $0</span>
+87:51 div>
+89:4 button>
+
+=== 80 src/lib/components/nodes/GridSection.svelte	tag-close.txt
+0:18 $0</script>
+10:75 $0</div>
+11:59 $0</h3>
+13:3 div>
+15:52 $0</p>
+15:70 div>
+
+=== 67 src/lib/components/nodes/List.svelte	tag-close.txt
+0:18 $0</script>
+34:34 $0</div>
+35:24 $0</div>
+49:4 div>
+50:3 div>
+
+=== 125 src/lib/components/nodes/ListItem.svelte	tag-close.txt
+0:18 $0</script>
+40:1 $0</ListItemBase>
+50:5 $0</div>
+73:7 $0</span>
+75:8 div>
+82:36 $0</span>
+82:49 div>
+84:6 ListItemBase>
+
+=== 31 src/lib/components/nodes/ListSection.svelte	tag-close.txt
+0:18 $0</script>
+10:75 $0</h3>
+
+=== 111 src/lib/components/nodes/detail/Detail.svelte	tag-close.txt
+0:18 $0</script>
+27:2 $0</div>
+32:3 $0</main>
+36:5 $0</article>
+38:6 main>
+40:4 div>
+48:4 $0</aside>
+50:5 div>
+
+=== 32 src/lib/components/nodes/detail/Metadata.svelte	tag-close.txt
+0:18 $0</script>
+18:34 $0</div>
+
+=== 108 src/lib/components/nodes/detail/MetadataLabel.svelte	tag-close.txt
+0:18 $0</script>
+28:6 $0</div>
+29:61 $0</h3>
+29:85 div>
+30:39 $0</div>
+35:50 $0</span>
+35:63 div>
+37:4 div>
+
+=== 66 src/lib/components/nodes/detail/MetadataLink.svelte	tag-close.txt
+0:18 $0</script>
+23:6 $0</div>
+24:61 $0</h3>
+24:85 div>
+37:4 div>
+
+=== 17 src/lib/components/nodes/detail/MetadataSeparator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 81 src/lib/components/nodes/detail/MetadataTagList.svelte	tag-close.txt
+0:18 $0</script>
+22:6 $0</div>
+23:63 $0</h3>
+23:87 div>
+24:51 $0</div>
+28:4 div>
+
+=== 63 src/lib/components/nodes/detail/MetadataTagListItem.svelte	tag-close.txt
+0:18 $0</script>
+34:2 $0</button>
+39:9 $0</span>
+39:32 button>
+
+=== 80 src/lib/components/nodes/form/Description.svelte	tag-close.txt
+0:18 $0</script>
+17:25 $0</div>
+19:73 $0</h3>
+21:5 div>
+23:60 $0</p>
+23:83 div>
+
+=== 453 src/lib/components/nodes/form/Dropdown.svelte	tag-close.txt
+0:18 $0</script>
+111:25 $0</div>
+115:3 $0</label>
+117:4 div>
+118:22 $0</div>
+119:27 $0</Popover.Root>
+120:43 $0</Popover.Trigger>
+128:7 $0</Button>
+131:8 Popover.Trigger>
+133:6 Popover.Root>
+134:40 $0</Popover.Content>
+135:19 $0</Command.Root>
+139:20 $0</Command.List>
+140:22 $0</Command.Empty>
+140:40 Command.List>
+144:8 Command.Root>
+145:7 Popover.Content>
+146:6 Popover.Root>
+147:5 div>
+149:41 $0</p>
+149:65 div>
+152:42 $0</p>
+152:65 div>
+154:4 div>
+
+=== 57 src/lib/components/nodes/form/Form.svelte	tag-close.txt
+0:18 $0</script>
+19:39 $0</div>
+20:35 $0</div>
+24:4 div>
+
+=== 34 src/lib/components/nodes/form/LinkAccessory.svelte	tag-close.txt
+0:18 $0</script>
+29:2 $0</Button>
+
+=== 131 src/lib/components/nodes/form/TextArea.svelte	tag-close.txt
+0:18 $0</script>
+67:25 $0</div>
+71:3 $0</label>
+73:4 div>
+74:22 $0</div>
+85:41 $0</p>
+85:65 div>
+88:42 $0</p>
+88:65 div>
+90:4 div>
+
+=== 131 src/lib/components/nodes/form/TextField.svelte	tag-close.txt
+0:18 $0</script>
+67:25 $0</div>
+71:3 $0</label>
+73:4 div>
+74:22 $0</div>
+85:41 $0</p>
+85:65 div>
+88:42 $0</p>
+88:65 div>
+90:4 div>
+
+=== 17 src/lib/components/nodes/list/ItemDetail.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 402 src/lib/components/nodes/shared/AccessoryDropdown.svelte	tag-close.txt
+0:18 $0</script>
+94:25 $0</Popover.Root>
+95:41 $0</Popover.Trigger>
+104:5 $0</Button>
+105:42 $0</div>
+107:74 $0</div>
+109:9 div>
+111:39 $0</span>
+113:8 div>
+114:7 Button>
+118:6 Popover.Trigger>
+120:4 Popover.Root>
+121:46 $0</Popover.Content>
+122:17 $0</Command.Root>
+124:31 $0</Command.List>
+125:20 $0</Command.Empty>
+125:37 Command.List>
+134:6 Command.Root>
+135:5 Popover.Content>
+136:4 Popover.Root>
+
+=== 460 src/lib/components/nodes/shared/ActionBar.svelte	tag-close.txt
+0:18 $0</script>
+66:70 $0</footer>
+70:54 $0</div>
+76:58 $0</span>
+76:67 div>
+81:4 footer>
+84:40 $0</div>
+88:29 $0</div>
+95:5 $0</Button>
+99:6 div>
+100:5 div>
+103:29 $0</div>
+104:16 $0</ActionMenu>
+112:7 $0</DropdownMenu.Item>
+118:31 $0</DropdownMenu.Shortcut>
+120:10 DropdownMenu.Item>
+122:31 $0</DropdownMenu.Shortcut>
+124:10 DropdownMenu.Item>
+126:31 $0</DropdownMenu.Shortcut>
+128:10 DropdownMenu.Item>
+130:8 ActionMenu>
+132:6 div>
+133:5 div>
+141:3 footer>
+
+=== 203 src/lib/components/nodes/shared/ActionMenu.svelte	tag-close.txt
+0:18 $0</script>
+33:29 $0</DropdownMenu.Root>
+34:57 $0</DropdownMenu.Trigger>
+36:52 $0</Button>
+39:5 DropdownMenu.Trigger>
+41:3 DropdownMenu.Root>
+42:36 $0</DropdownMenu.Content>
+44:3 DropdownMenu.Root>
+
+=== 17 src/lib/components/nodes/shared/DropdownItem.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 42 src/lib/components/nodes/shared/DropdownSection.svelte	tag-close.txt
+0:18 $0</script>
+26:57 $0</Command.Group>
+
+=== 152 src/lib/components/nodes/shared/ListItemBase.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</button>
+29:29 button>
+32:66 $0</div>
+33:31 $0</p>
+33:40 div>
+35:45 $0</p>
+35:57 div>
+37:3 button>
+40:56 $0</div>
+42:4 button>
+
+=== 481 src/lib/components/nodes/shared/Toast.svelte	tag-close.txt
+0:18 $0</script>
+70:29 $0</DropdownMenu.Root>
+71:23 $0</DropdownMenu.Trigger>
+73:53 $0</div>
+74:57 $0</div>
+78:9 div>
+80:83 div>
+82:79 div>
+84:6 div>
+85:9 $0</div>
+86:11 $0</span>
+86:26 div>
+87:49 $0</span>
+87:66 div>
+88:6 div>
+92:5 DropdownMenu.Trigger>
+94:3 DropdownMenu.Root>
+95:61 $0</DropdownMenu.Content>
+96:22 $0</DropdownMenu.Label>
+96:37 DropdownMenu.Content>
+102:28 $0</DropdownMenu.Shortcut>
+104:7 DropdownMenu.Item>
+106:5 DropdownMenu.Content>
+108:3 DropdownMenu.Root>
+
+=== 102 src/lib/components/ui/accordion/accordion-content.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</AccordionPrimitive.Content>
+18:41 $0</div>
+20:3 AccordionPrimitive.Content>
+
+=== 17 src/lib/components/ui/accordion/accordion-item.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 86 src/lib/components/ui/accordion/accordion-trigger.svelte	tag-close.txt
+0:18 $0</script>
+16:48 $0</AccordionPrimitive.Header>
+30:3 AccordionPrimitive.Header>
+
+=== 17 src/lib/components/ui/accordion/accordion.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 56 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	tag-close.txt
+0:18 $0</script>
+15:46 $0</AlertDialogPrimitive.Portal>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</div>
+
+=== 31 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</div>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 64 src/lib/components/ui/button/button.svelte	tag-close.txt
+0:25 $0</script>
+42:18 $0</script>
+66:2 $0</a>
+77:2 $0</button>
+
+=== 55 src/lib/components/ui/carousel/carousel-content.svelte	tag-close.txt
+0:18 $0</script>
+29:1 $0</div>
+39:2 $0</div>
+41:3 div>
+
+=== 31 src/lib/components/ui/carousel/carousel-item.svelte	tag-close.txt
+0:18 $0</script>
+27:1 $0</div>
+
+=== 64 src/lib/components/ui/carousel/carousel-next.svelte	tag-close.txt
+0:18 $0</script>
+34:1 $0</Button>
+36:23 $0</span>
+36:35 Button>
+
+=== 64 src/lib/components/ui/carousel/carousel-previous.svelte	tag-close.txt
+0:18 $0</script>
+34:1 $0</Button>
+36:23 $0</span>
+36:39 Button>
+
+=== 31 src/lib/components/ui/carousel/carousel.svelte	tag-close.txt
+0:18 $0</script>
+90:1 $0</div>
+
+=== 94 src/lib/components/ui/checkbox/checkbox.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</CheckboxPrimitive.Root>
+27:75 $0</div>
+33:4 CheckboxPrimitive.Root>
+
+=== 223 src/lib/components/ui/command/command-dialog.svelte	tag-close.txt
+0:18 $0</script>
+25:38 $0</Dialog.Root>
+26:32 $0</Dialog.Header>
+27:16 $0</Dialog.Title>
+27:25 Dialog.Header>
+28:22 $0</Dialog.Description>
+28:37 Dialog.Header>
+29:3 Dialog.Root>
+30:59 $0</Dialog.Content>
+38:3 Dialog.Root>
+
+=== 17 src/lib/components/ui/command/command-empty.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 120 src/lib/components/ui/command/command-group.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</CommandPrimitive.Group>
+24:95 $0</CommandPrimitive.GroupHeading>
+26:4 CommandPrimitive.Group>
+
+=== 32 src/lib/components/ui/command/command-input.svelte	tag-close.txt
+0:18 $0</script>
+12:94 $0</div>
+
+=== 17 src/lib/components/ui/command/command-item.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/command/command-link-item.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/command/command-list.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/command/command-separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 src/lib/components/ui/command/command-shortcut.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</span>
+
+=== 17 src/lib/components/ui/command/command.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/dialog/dialog-close.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 203 src/lib/components/ui/dialog/dialog-content.svelte	tag-close.txt
+0:18 $0</script>
+21:32 $0</Dialog.Portal>
+31:2 $0</DialogPrimitive.Content>
+36:4 $0</DialogPrimitive.Close>
+38:26 $0</span>
+38:33 DialogPrimitive.Close>
+39:5 DialogPrimitive.Content>
+41:3 Dialog.Portal>
+
+=== 17 src/lib/components/ui/dialog/dialog-description.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 src/lib/components/ui/dialog/dialog-footer.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</div>
+
+=== 31 src/lib/components/ui/dialog/dialog-header.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</div>
+
+=== 17 src/lib/components/ui/dialog/dialog-overlay.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/dialog/dialog-title.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/dialog/dialog-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 119 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	tag-close.txt
+0:18 $0</script>
+29:1 $0</DropdownMenuPrimitive.CheckboxItem>
+31:94 $0</span>
+37:4 DropdownMenuPrimitive.CheckboxItem>
+
+=== 57 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	tag-close.txt
+0:18 $0</script>
+15:47 $0</DropdownMenuPrimitive.Portal>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</div>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 113 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</DropdownMenuPrimitive.RadioItem>
+23:94 $0</span>
+27:4 DropdownMenuPrimitive.RadioItem>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</span>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 60 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</DropdownMenuPrimitive.SubTrigger>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/input/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 50 src/lib/components/ui/kbd/kbd.svelte	tag-close.txt
+0:25 $0</script>
+33:18 $0</script>
+45:69 $0</kbd>
+
+=== 17 src/lib/components/ui/label/label.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 52 src/lib/components/ui/popover/popover-content.svelte	tag-close.txt
+0:18 $0</script>
+16:42 $0</PopoverPrimitive.Portal>
+
+=== 17 src/lib/components/ui/popover/popover-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 179 src/lib/components/ui/select/select-content.svelte	tag-close.txt
+0:18 $0</script>
+18:41 $0</SelectPrimitive.Portal>
+28:2 $0</SelectPrimitive.Content>
+34:3 $0</SelectPrimitive.Viewport>
+36:4 SelectPrimitive.Content>
+38:3 SelectPrimitive.Portal>
+
+=== 56 src/lib/components/ui/select/select-group-heading.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</SelectPrimitive.GroupHeading>
+
+=== 17 src/lib/components/ui/select/select-group.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 91 src/lib/components/ui/select/select-item.svelte	tag-close.txt
+0:18 $0</script>
+24:1 $0</SelectPrimitive.Item>
+26:75 $0</span>
+30:4 SelectPrimitive.Item>
+
+=== 31 src/lib/components/ui/select/select-label.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</div>
+
+=== 60 src/lib/components/ui/select/select-scroll-down-button.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</SelectPrimitive.ScrollDownButton>
+
+=== 58 src/lib/components/ui/select/select-scroll-up-button.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</SelectPrimitive.ScrollUpButton>
+
+=== 17 src/lib/components/ui/select/select-separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 51 src/lib/components/ui/select/select-trigger.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</SelectPrimitive.Trigger>
+
+=== 17 src/lib/components/ui/separator/separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 48 src/lib/components/ui/switch/switch.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</SwitchPrimitive.Root>
+
+=== 17 src/lib/components/ui/tabs/tabs-content.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/tabs/tabs-list.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/tabs/tabs-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/tabs/tabs.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/textarea/textarea.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 72 src/routes/hud/+page.svelte	tag-close.txt
+0:18 $0</script>
+30:70 $0</div>
+35:3 $0</div>
+37:4 div>
+41:7 $0</style>
+

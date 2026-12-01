@@ -1,0 +1,508 @@
+# rsvelte pack 1
+=== 0 src/_components/Annotations.html.svelte	colors.txt
+
+=== 0 src/_components/AnnotationsData.html.svelte	colors.txt
+
+=== 0 src/_components/Area-D3.svelte	colors.txt
+
+=== 0 src/_components/Area.svelte	colors.txt
+
+=== 0 src/_components/AreaStacked.svelte	colors.txt
+
+=== 0 src/_components/ArrowheadMarker.svelte	colors.txt
+
+=== 125 src/_components/Arrows.svelte	colors.txt
+135:10-135:14 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/_components/AxisRadial.svelte	colors.txt
+
+=== 882 src/_components/AxisX.percent-range.html.svelte	colors.txt
+111:26-111:30 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+115:25-115:29 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+118:24-118:28 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+122:9-122:13 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 418 src/_components/AxisX.svelte	colors.txt
+102:10-102:14 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+107:8-107:12 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 882 src/_components/AxisXTop.percent-range.html.svelte	colors.txt
+111:26-111:30 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+115:25-115:29 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+118:24-118:28 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+122:9-122:13 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 418 src/_components/AxisXTop.svelte	colors.txt
+102:10-102:14 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+107:8-107:12 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 650 src/_components/AxisY.percent-range.html.svelte	colors.txt
+130:25-130:29 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+133:24-133:28 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+141:9-141:13 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 418 src/_components/AxisY.svelte	colors.txt
+105:10-105:14 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+112:8-112:12 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 650 src/_components/AxisYRight.percent-range.html.svelte	colors.txt
+137:25-137:29 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+140:24-140:28 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+148:9-148:13 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 418 src/_components/AxisYRight.svelte	colors.txt
+111:10-111:14 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+118:8-118:12 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+
+=== 0 src/_components/Bar.svelte	colors.txt
+
+=== 0 src/_components/BarStacked.svelte	colors.txt
+
+=== 0 src/_components/Beeswarm.html.svelte	colors.txt
+
+=== 0 src/_components/Beeswarm.svelte	colors.txt
+
+=== 0 src/_components/BeeswarmForce.html.svelte	colors.txt
+
+=== 0 src/_components/BeeswarmForce.svelte	colors.txt
+
+=== 362 src/_components/Brush.html.svelte	colors.txt
+140:20-140:29 0.8 0.8 0.8 0.5647058823529412	rgba(204, 204, 204, 0.5647058823529412)	#cccccc90	hsla(0, 0%, 80%, 0.5647058823529412)	hwb(0 80% 20% / 0.5647058823529412)	lab(82.05% 0 -0.01 / 0.5647058823529412)	lch(82.05% 0.01 296.81 / 0.5647058823529412)	oklab(84.52199999999999% 0 -0.0001 / 0.5647058823529412)	oklch(84.522% 0.0001 271.152 / 0.5647058823529412)
+
+=== 295 src/_components/CalendarMonth.svelte	colors.txt
+86:10-86:14 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+88:8-88:12 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 620 src/_components/CirclePack.html.svelte	colors.txt
+138:14-138:18 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+139:20-139:24 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+148:9-148:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+151:16-151:20 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/_components/CirclePackForce.svelte	colors.txt
+
+=== 369 src/_components/ClevelandDotPlot.percent-range.html.svelte	colors.txt
+53:27-53:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+58:20-58:24 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+59:10-59:14 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 246 src/_components/ClevelandDotPlot.svelte	colors.txt
+42:10-42:14 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+45:10-45:14 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/_components/Column.svelte	colors.txt
+
+=== 0 src/_components/ColumnStacked.svelte	colors.txt
+
+=== 0 src/_components/GroupLabels.html.svelte	colors.txt
+
+=== 692 src/_components/Key.html.svelte	colors.txt
+74:15-74:19 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+75:14-75:18 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+76:14-76:18 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+77:13-77:17 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/_components/Labels.html.svelte	colors.txt
+
+=== 0 src/_components/Line-D3.svelte	colors.txt
+
+=== 0 src/_components/Line.svelte	colors.txt
+
+=== 0 src/_components/Map.canvas.svelte	colors.txt
+
+=== 123 src/_components/Map.svg.svelte	colors.txt
+78:10-78:14 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 174 src/_components/MapLabels.html.svelte	colors.txt
+52:9-52:13 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+
+=== 174 src/_components/MapLabels.svg.svelte	colors.txt
+38:9-38:13 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+
+=== 0 src/_components/MapPoints.canvas.svelte	colors.txt
+
+=== 0 src/_components/MapPoints.html.svelte	colors.txt
+
+=== 0 src/_components/MapPoints.svelte	colors.txt
+
+=== 0 src/_components/MultiLine.svelte	colors.txt
+
+=== 0 src/_components/QuadTree.html.svelte	colors.txt
+
+=== 0 src/_components/QuadTree.percent-range.html.svelte	colors.txt
+
+=== 0 src/_components/Radar.svelte	colors.txt
+
+=== 0 src/_components/Sankey.svelte	colors.txt
+
+=== 0 src/_components/Scatter.canvas.svelte	colors.txt
+
+=== 0 src/_components/Scatter.html.svelte	colors.txt
+
+=== 0 src/_components/Scatter.svg.svelte	colors.txt
+
+=== 0 src/_components/Scatter.webgl.svelte	colors.txt
+
+=== 803 src/_components/SharedTooltip.html.svelte	colors.txt
+85:20-85:24 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+86:14-86:39 1 1 1 0.85	rgba(255, 255, 255, 0.85)	#ffffffd9	hsla(0, 0%, 100%, 0.85)	hwb(0 100% 0% / 0.85)	lab(100% 0.01 -0.01 / 0.85)	lch(100% 0.01 296.81 / 0.85)	oklab(100% 0 -0.00011 / 0.85)	oklch(100% 0.00011 271.152 / 0.85)
+97:26-97:30 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+110:9-110:13 0.6 0.6 0.6 1	rgb(153, 153, 153)	#999999	hsl(0, 0%, 60%)	hwb(0 60% 40%)	lab(63.22% 0 -0.01)	lch(63.22% 0.01 296.81)	oklab(68.29499999999999% 0 -0.00008)	oklch(68.295% 0.00008 271.152)
+
+=== 803 src/_components/SharedTooltip.percent-range.html.svelte	colors.txt
+85:20-85:24 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+86:14-86:39 1 1 1 0.85	rgba(255, 255, 255, 0.85)	#ffffffd9	hsla(0, 0%, 100%, 0.85)	hwb(0 100% 0% / 0.85)	lab(100% 0.01 -0.01 / 0.85)	lch(100% 0.01 296.81 / 0.85)	oklab(100% 0 -0.00011 / 0.85)	oklch(100% 0.00011 271.152 / 0.85)
+96:26-96:30 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+109:9-109:13 0.6 0.6 0.6 1	rgb(153, 153, 153)	#999999	hsl(0, 0%, 60%)	hwb(0 60% 40%)	lab(63.22% 0 -0.01)	lch(63.22% 0.01 296.81)	oklab(68.29499999999999% 0 -0.00008)	oklch(68.295% 0.00008 271.152)
+
+=== 0 src/_components/SmallMultipleWrapper.percent-range.svelte	colors.txt
+
+=== 0 src/_components/SmallMultipleWrapper.svelte	colors.txt
+
+=== 0 src/_components/SyncedBrushWrapper.percent-range.svelte	colors.txt
+
+=== 0 src/_components/SyncedBrushWrapper.svelte	colors.txt
+
+=== 421 src/_components/Tooltip.html.svelte	colors.txt
+32:20-32:24 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+34:14-34:39 1 1 1 0.85	rgba(255, 255, 255, 0.85)	#ffffffd9	hsla(0, 0%, 100%, 0.85)	hwb(0 100% 0% / 0.85)	lab(100% 0.01 -0.01 / 0.85)	lch(100% 0.01 296.81 / 0.85)	oklab(100% 0 -0.00011 / 0.85)	oklch(100% 0.00011 271.152 / 0.85)
+
+=== 175 src/_components/Voronoi.svelte	colors.txt
+67:10-67:14 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+
+=== 0 src/lib/layouts/Canvas.svelte	colors.txt
+
+=== 0 src/lib/layouts/Html.svelte	colors.txt
+
+=== 0 src/lib/layouts/ScaledSvg.svelte	colors.txt
+
+=== 0 src/lib/layouts/Svg.svelte	colors.txt
+
+=== 0 src/lib/layouts/Webgl.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 781 src/routes/+page.svelte	colors.txt
+162:20-162:25 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+233:9-233:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+250:9-250:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+265:25-265:29 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+
+=== 0 src/routes/_components/Annotations.html.svelte	colors.txt
+
+=== 0 src/routes/_components/AnnotationsData.html.svelte	colors.txt
+
+=== 0 src/routes/_components/Area-D3.svelte	colors.txt
+
+=== 0 src/routes/_components/Area.svelte	colors.txt
+
+=== 0 src/routes/_components/AreaStacked.svelte	colors.txt
+
+=== 0 src/routes/_components/Arrows.svelte	colors.txt
+
+=== 0 src/routes/_components/AxisRadial.svelte	colors.txt
+
+=== 0 src/routes/_components/AxisX.svelte	colors.txt
+
+=== 0 src/routes/_components/AxisXTop.svelte	colors.txt
+
+=== 0 src/routes/_components/AxisY.svelte	colors.txt
+
+=== 0 src/routes/_components/AxisYRight.svelte	colors.txt
+
+=== 0 src/routes/_components/Bar.svelte	colors.txt
+
+=== 0 src/routes/_components/BarStacked.svelte	colors.txt
+
+=== 0 src/routes/_components/Beeswarm.html.svelte	colors.txt
+
+=== 0 src/routes/_components/Beeswarm.svelte	colors.txt
+
+=== 0 src/routes/_components/BeeswarmForce.html.svelte	colors.txt
+
+=== 0 src/routes/_components/BeeswarmForce.svelte	colors.txt
+
+=== 0 src/routes/_components/Brush.svelte	colors.txt
+
+=== 0 src/routes/_components/Calendar.svelte	colors.txt
+
+=== 0 src/routes/_components/CirclePack.svelte	colors.txt
+
+=== 0 src/routes/_components/CirclePackForce.svelte	colors.txt
+
+=== 0 src/routes/_components/ClevelandDotPlot.html.svelte	colors.txt
+
+=== 0 src/routes/_components/ClevelandDotPlot.svelte	colors.txt
+
+=== 0 src/routes/_components/Column.svelte	colors.txt
+
+=== 0 src/routes/_components/ColumnStacked.svelte	colors.txt
+
+=== 0 src/routes/_components/GroupLabels.html.svelte	colors.txt
+
+=== 0 src/routes/_components/Labels.html.svelte	colors.txt
+
+=== 0 src/routes/_components/Line-D3.svelte	colors.txt
+
+=== 0 src/routes/_components/Line.svelte	colors.txt
+
+=== 0 src/routes/_components/Map.canvas.svelte	colors.txt
+
+=== 0 src/routes/_components/Map.svg.svelte	colors.txt
+
+=== 0 src/routes/_components/MapLabels.html.svelte	colors.txt
+
+=== 0 src/routes/_components/MapLabels.svelte	colors.txt
+
+=== 0 src/routes/_components/MapPoints.canvas.svelte	colors.txt
+
+=== 0 src/routes/_components/MapPoints.html.svelte	colors.txt
+
+=== 0 src/routes/_components/MapPoints.svelte	colors.txt
+
+=== 0 src/routes/_components/MultiLine.svelte	colors.txt
+
+=== 228 src/routes/_components/QuadTree.html.svelte	colors.txt
+56:20-56:37 0.6705882352941176 0 0.8392156862745098 1	rgb(171, 0, 214)	#ab00d6	hsl(288, 100%, 42%)	hwb(288 0% 16%)	lab(43.53% 79.77 -65.51)	lch(43.53% 103.22 320.6)	oklab(54.993% 0.19491 -0.18531)	oklch(54.993% 0.26895 316.446)
+
+=== 0 src/routes/_components/Radar.svelte	colors.txt
+
+=== 0 src/routes/_components/Sankey.svelte	colors.txt
+
+=== 0 src/routes/_components/Scatter.canvas.svelte	colors.txt
+
+=== 0 src/routes/_components/Scatter.svg.svelte	colors.txt
+
+=== 0 src/routes/_components/ScatterWebgl.svelte	colors.txt
+
+=== 0 src/routes/_components/SharedTooltip.html.svelte	colors.txt
+
+=== 0 src/routes/_components/Tooltip.html.svelte	colors.txt
+
+=== 0 src/routes/_components/Voronoi.svelte	colors.txt
+
+=== 0 src/routes/_components_ssr/AxisX.html.svelte	colors.txt
+
+=== 0 src/routes/_components_ssr/AxisXTop.html.svelte	colors.txt
+
+=== 0 src/routes/_components_ssr/AxisY.html.svelte	colors.txt
+
+=== 0 src/routes/_components_ssr/AxisYRight.html.svelte	colors.txt
+
+=== 0 src/routes/_components_ssr/Key.html.svelte	colors.txt
+
+=== 228 src/routes/_components_ssr/QuadTree.percent-range.html.svelte	colors.txt
+57:20-57:37 0.6705882352941176 0 0.8392156862745098 1	rgb(171, 0, 214)	#ab00d6	hsl(288, 100%, 42%)	hwb(288 0% 16%)	lab(43.53% 79.77 -65.51)	lch(43.53% 103.22 320.6)	oklab(54.993% 0.19491 -0.18531)	oklch(54.993% 0.26895 316.446)
+
+=== 0 src/routes/_components_ssr/Scatter.html.svelte	colors.txt
+
+=== 0 src/routes/_components_ssr/SharedTooltip.percent-range.html.svelte	colors.txt
+
+=== 192 src/routes/_error.svelte	colors.txt
+23:14-23:18 1 0 0.8 1	rgb(255, 0, 204)	#ff00cc	hsl(312, 100%, 50%)	hwb(312 0% 0%)	lab(57.67% 91.74 -36.33)	lch(57.67% 98.67 338.4)	oklab(67.446% 0.2756 -0.0984)	oklch(67.446% 0.29264 340.351)
+
+=== 0 src/routes/_examples/AreaStacked.svelte	colors.txt
+
+=== 0 src/routes/_examples/Bar.svelte	colors.txt
+
+=== 0 src/routes/_examples/BarStacked.svelte	colors.txt
+
+=== 0 src/routes/_examples/Beeswarm.svelte	colors.txt
+
+=== 0 src/routes/_examples/BeeswarmForce.svelte	colors.txt
+
+=== 0 src/routes/_examples/Brush.svelte	colors.txt
+
+=== 0 src/routes/_examples/Calendar.svelte	colors.txt
+
+=== 0 src/routes/_examples/CirclePack.svelte	colors.txt
+
+=== 0 src/routes/_examples/CirclePackForce.svelte	colors.txt
+
+=== 0 src/routes/_examples/CirclePackNested.svelte	colors.txt
+
+=== 0 src/routes/_examples/ClevelandDotPlot.svelte	colors.txt
+
+=== 0 src/routes/_examples/Column.svelte	colors.txt
+
+=== 0 src/routes/_examples/ColumnStacked.svelte	colors.txt
+
+=== 0 src/routes/_examples/Histogram.svelte	colors.txt
+
+=== 0 src/routes/_examples/Line.svelte	colors.txt
+
+=== 0 src/routes/_examples/MapLayered.svelte	colors.txt
+
+=== 0 src/routes/_examples/MapSvg.svelte	colors.txt
+
+=== 0 src/routes/_examples/MultiLine.svelte	colors.txt
+
+=== 0 src/routes/_examples/Radar.svelte	colors.txt
+
+=== 0 src/routes/_examples/Sankey.svelte	colors.txt
+
+=== 0 src/routes/_examples/Scatter.svelte	colors.txt
+
+=== 228 src/routes/_examples/ScatterWebgl.svelte	colors.txt
+63:20-63:37 0.6705882352941176 0 0.8392156862745098 1	rgb(171, 0, 214)	#ab00d6	hsl(288, 100%, 42%)	hwb(288 0% 16%)	lab(43.53% 79.77 -65.51)	lch(43.53% 103.22 320.6)	oklab(54.993% 0.19491 -0.18531)	oklch(54.993% 0.26895 316.446)
+
+=== 0 src/routes/_examples/SmallMultiples.svelte	colors.txt
+
+=== 0 src/routes/_examples/SyncedBrush.svelte	colors.txt
+
+=== 0 src/routes/_examples/Timeplot.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/AreaStacked.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Bar.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/BarStacked.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Brush.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Calendar.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/ClevelandDotPlot.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Column.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/ColumnStacked.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Histogram.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Line.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/MapLayered.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/MapSvg.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/MultiLine.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Scatter.svelte	colors.txt
+
+=== 228 src/routes/_examples_ssr/ScatterWebgl.svelte	colors.txt
+79:20-79:37 0.6705882352941176 0 0.8392156862745098 1	rgb(171, 0, 214)	#ab00d6	hsl(288, 100%, 42%)	hwb(288 0% 16%)	lab(43.53% 79.77 -65.51)	lch(43.53% 103.22 320.6)	oklab(54.993% 0.19491 -0.18531)	oklch(54.993% 0.26895 316.446)
+
+=== 0 src/routes/_examples_ssr/SmallMultiples.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/SyncedBrush.svelte	colors.txt
+
+=== 0 src/routes/_examples_ssr/Timeplot.svelte	colors.txt
+
+=== 295 src/routes/_site-components/CopyBtn.svelte	colors.txt
+71:20-71:24 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+73:9-73:13 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/routes/_site-components/CopyIcon.svelte	colors.txt
+
+=== 124 src/routes/_site-components/DownloadBtn.svelte	colors.txt
+174:9-174:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 124 src/routes/_site-components/DownloadComponentBtn.svelte	colors.txt
+135:9-135:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 606 src/routes/_site-components/GuideContents.svelte	colors.txt
+68:9-68:13 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+77:9-77:16 0.4470588235294118 0.4470588235294118 0.4470588235294118 1	rgb(114, 114, 114)	#727272	hsl(0, 0%, 45%)	hwb(0 45% 55%)	lab(48.04% 0 -0.01)	lch(48.04% 0.01 296.81)	oklab(55.208% 0 -0.00006)	oklch(55.208% 0.00006 271.152)
+87:9-87:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+
+=== 2037 src/routes/_site-components/Nav.svelte	colors.txt
+143:20-143:25 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+168:20-168:24 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+169:9-169:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+170:27-170:48 0.6666666666666666 0.11764705882352941 0.11764705882352941 0.1	rgba(170, 30, 30, 0.1)	#aa1e1e1a	hsla(0, 70%, 39%, 0.1)	hwb(0 12% 33% / 0.1)	lab(37.06% 54.54 37.3 / 0.1)	lch(37.06% 66.07 34.37 / 0.1)	oklab(47.849000000000004% 0.15613 0.07957 / 0.1)	oklch(47.849% 0.17524 27.005 / 0.1)
+195:9-195:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+206:20-206:25 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+209:26-209:30 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+229:9-229:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+236:9-236:13 0.6 0.6 0.6 1	rgb(153, 153, 153)	#999999	hsl(0, 0%, 60%)	hwb(0 60% 40%)	lab(63.22% 0 -0.01)	lch(63.22% 0.01 296.81)	oklab(68.29499999999999% 0 -0.00008)	oklch(68.295% 0.00008 271.152)
+252:9-252:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+316:24-316:28 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+417:10-417:17 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+
+=== 3351 src/routes/components/+page.svelte	colors.txt
+222:20-222:24 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+243:9-243:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+263:9-263:16 0.4470588235294118 0.4470588235294118 0.4470588235294118 1	rgb(114, 114, 114)	#727272	hsl(0, 0%, 45%)	hwb(0 45% 55%)	lab(48.04% 0 -0.01)	lch(48.04% 0.01 296.81)	oklab(55.208% 0 -0.00006)	oklch(55.208% 0.00006 271.152)
+272:9-272:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+322:20-322:24 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+323:23-323:27 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+324:20-324:24 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+379:9-379:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+396:20-396:24 1 0 0.8 1	rgb(255, 0, 204)	#ff00cc	hsl(312, 100%, 50%)	hwb(312 0% 0%)	lab(57.67% 91.74 -36.33)	lch(57.67% 98.67 338.4)	oklab(67.446% 0.2756 -0.0984)	oklch(67.446% 0.29264 340.351)
+397:9-397:13 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+401:20-401:24 1 0.8 0 1	rgb(255, 204, 0)	#ffcc00	hsl(48, 100%, 50%)	hwb(48 0% 0%)	lab(84.2% 3.68 85.22)	lch(84.2% 85.3 87.53)	oklab(86.52% -0.00119 0.17676)	oklch(86.52% 0.17676 90.387)
+402:9-402:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+406:20-406:24 0 0.8 1 1	rgb(0, 204, 255)	#00ccff	hsl(192, 100%, 50%)	hwb(192 0% 0%)	lab(76.32% -24.34 -36.68)	lch(76.32% 44.03 236.43)	oklab(78.55799999999999% -0.10588 -0.10333)	oklch(78.558% 0.14794 224.301)
+407:9-407:13 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+412:20-412:24 0.8 0 1 1	rgb(204, 0, 255)	#cc00ff	hsl(288, 100%, 50%)	hwb(288 0% 0%)	lab(51.9% 91.01 -74.85)	lch(51.9% 117.84 320.57)	oklab(62.733000000000004% 0.22217 -0.21174)	oklch(62.733% 0.30691 316.377)
+413:9-413:13 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+417:20-417:24 0.8 1 0 1	rgb(204, 255, 0)	#ccff00	hsl(72, 100%, 50%)	hwb(72 0% 0%)	lab(93.61% -41.95 90.28)	lch(93.61% 99.55 114.92)	oklab(93.071% -0.12483 0.19143)	oklch(93.071% 0.22853 123.107)
+418:9-418:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 2582 src/routes/components/[slug]/+page.svelte	colors.txt
+213:20-213:25 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+232:9-232:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+258:9-258:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+269:25-269:29 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+290:9-290:13 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+294:27-294:31 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+299:9-299:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+301:27-301:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+313:9-313:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+346:14-346:21 0.9647058823529412 0.9725490196078431 0.9803921568627451 1	rgb(246, 248, 250)	#f6f8fa	hsl(210, 29%, 97%)	hwb(210 96% 2%)	lab(97.48% -0.3 -1.2)	lch(97.48% 1.24 255.97)	oklab(97.81800000000001% -0.00129 -0.00328)	oklch(97.818% 0.00352 248.58)
+360:20-360:24 0.8666666666666667 0.8666666666666667 0.8666666666666667 1	rgb(221, 221, 221)	#dddddd	hsl(0, 0%, 87%)	hwb(0 87% 13%)	lab(88.12% 0 -0.01)	lch(88.12% 0.01 296.81)	oklab(89.755% 0 -0.0001)	oklch(89.755% 0.0001 271.152)
+364:20-364:24 0.8666666666666667 0.8666666666666667 0.8666666666666667 1	rgb(221, 221, 221)	#dddddd	hsl(0, 0%, 87%)	hwb(0 87% 13%)	lab(88.12% 0 -0.01)	lch(88.12% 0.01 296.81)	oklab(89.755% 0 -0.0001)	oklch(89.755% 0.0001 271.152)
+368:9-368:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+
+=== 2064 src/routes/example-ssr/[slug]/+page.svelte	colors.txt
+121:20-121:25 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+156:9-156:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+177:9-177:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+191:25-191:29 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+212:9-212:13 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+216:27-216:31 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+221:9-221:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+223:27-223:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+231:9-231:27 0 0 0 0.5	rgba(0, 0, 0, 0.5)	#00000080	hsla(0, 0%, 0%, 0.5)	hwb(0 0% 100% / 0.5)	lab(0% 0 0 / 0.5)	lch(0% 0 0 / 0.5)	oklab(0% 0 0 / 0.5)	oklch(0% 0 0 / 0.5)
+232:20-232:27 0.9411764705882353 0.9411764705882353 0.9411764705882353 1	rgb(240, 240, 240)	#f0f0f0	hsl(0, 0%, 94%)	hwb(0 94% 6%)	lab(94.8% 0.01 -0.01)	lch(94.8% 0.01 296.81)	oklab(95.514% 0 -0.00011)	oklch(95.514% 0.00011 271.152)
+243:9-243:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+
+=== 2064 src/routes/example/[slug]/+page.svelte	colors.txt
+119:20-119:25 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+142:9-142:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+167:9-167:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+177:25-177:29 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+198:9-198:13 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+202:27-202:31 0.6666666666666666 0.6666666666666666 0.6666666666666666 1	rgb(170, 170, 170)	#aaaaaa	hsl(0, 0%, 67%)	hwb(0 67% 33%)	lab(69.61% 0 -0.01)	lch(69.61% 0.01 296.81)	oklab(73.802% 0 -0.00008)	oklch(73.802% 0.00008 271.152)
+207:9-207:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+209:27-209:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+217:9-217:27 0 0 0 0.5	rgba(0, 0, 0, 0.5)	#00000080	hsla(0, 0%, 0%, 0.5)	hwb(0 0% 100% / 0.5)	lab(0% 0 0 / 0.5)	lch(0% 0 0 / 0.5)	oklab(0% 0 0 / 0.5)	oklch(0% 0 0 / 0.5)
+218:20-218:27 0.9411764705882353 0.9411764705882353 0.9411764705882353 1	rgb(240, 240, 240)	#f0f0f0	hsl(0, 0%, 94%)	hwb(0 94% 6%)	lab(94.8% 0.01 -0.01)	lch(94.8% 0.01 296.81)	oklab(95.514% 0 -0.00011)	oklch(95.514% 0.00011 271.152)
+229:9-229:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+
+=== 4567 src/routes/guide/+page.svelte	colors.txt
+103:20-103:24 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+139:9-139:13 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+145:27-145:45 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+147:9-147:27 0 0 0 0.5	rgba(0, 0, 0, 0.5)	#00000080	hsla(0, 0%, 0%, 0.5)	hwb(0 0% 100% / 0.5)	lab(0% 0 0 / 0.5)	lch(0% 0 0 / 0.5)	oklab(0% 0 0 / 0.5)	oklch(0% 0 0 / 0.5)
+155:14-155:21 0.9764705882352941 0.9764705882352941 0.9764705882352941 1	rgb(249, 249, 249)	#f9f9f9	hsl(0, 0%, 98%)	hwb(0 98% 2%)	lab(97.93% 0.01 -0.01)	lch(97.93% 0.01 296.81)	oklab(98.212% 0 -0.00011)	oklch(98.212% 0.00011 271.152)
+161:25-161:29 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+162:26-162:30 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+164:24-164:28 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+210:9-210:16 0.09411764705882353 0.09411764705882353 0.09411764705882353 1	rgb(24, 24, 24)	#181818	hsl(0, 0%, 9%)	hwb(0 9% 91%)	lab(8.25% 0 0)	lch(8.25% 0 296.81)	oklab(20.904% 0 -0.00002)	oklch(20.904% 0.00002 271.152)
+222:9-222:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+236:20-236:27 0.9764705882352941 0.9764705882352941 0.9764705882352941 1	rgb(249, 249, 249)	#f9f9f9	hsl(0, 0%, 98%)	hwb(0 98% 2%)	lab(97.93% 0.01 -0.01)	lch(97.93% 0.01 296.81)	oklab(98.212% 0 -0.00011)	oklch(98.212% 0.00011 271.152)
+242:9-242:16 1 0.24313725490196078 0 1	rgb(255, 62, 0)	#ff3e00	hsl(15, 100%, 50%)	hwb(15 0% 0%)	lab(56.79% 69.99 68.62)	lch(56.79% 98.01 44.43)	oklab(65.429% 0.19368 0.13155)	oklch(65.429% 0.23413 34.185)
+257:27-257:31 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+269:20-269:27 0.9764705882352941 0.9764705882352941 0.9764705882352941 1	rgb(249, 249, 249)	#f9f9f9	hsl(0, 0%, 98%)	hwb(0 98% 2%)	lab(97.93% 0.01 -0.01)	lch(97.93% 0.01 296.81)	oklab(98.212% 0 -0.00011)	oklch(98.212% 0.00011 271.152)
+270:24-270:28 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+271:25-271:29 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+297:9-297:13 0.6 0.6 0.6 1	rgb(153, 153, 153)	#999999	hsl(0, 0%, 60%)	hwb(0 60% 40%)	lab(63.22% 0 -0.01)	lch(63.22% 0.01 296.81)	oklab(68.29499999999999% 0 -0.00008)	oklch(68.295% 0.00008 271.152)
+301:24-301:28 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+302:27-302:31 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+306:9-306:13 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+338:27-338:31 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+
+=== 0 src/scripts/svelte-app/src/routes/+layout.svelte	colors.txt
+

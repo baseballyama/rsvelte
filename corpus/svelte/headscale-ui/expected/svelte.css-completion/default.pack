@@ -1,0 +1,60 @@
+# rsvelte pack 1
+=== 0 src/lib/common/Stores.svelte	completion.txt
+
+=== 0 src/lib/common/apiFunctions.svelte	completion.txt
+
+=== 647 src/lib/common/nav.svelte	completion.txt
+83:1 380 0 389e33b25eb52750
+83:13 379 0 de8ac149b7702712
+84:2 888 0 e7ac15e705769f70
+84:12 888 0 e7ac15e705769f70
+84:14 43 0 fe51250643179106
+84:28 43 0 e08dd5e07ca121df
+85:2 888 0 f5bfe42e4dbda7b7
+85:7 888 0 f5bfe42e4dbda7b7
+85:9 55 0 34c69f2c33fba27a
+85:14 55 0 96c63b949bff84bf
+88:1 380 0 5ec18d721dba8aa5
+88:14 379 0 51fc34bef1debe92
+89:2 888 0 493feb915cd6e3db
+89:12 888 0 493feb915cd6e3db
+89:14 43 0 df5ea7de87ace824
+89:28 43 0 6712a0ea3cd03a2b
+90:2 888 0 68e21eb940b2357b
+90:7 888 0 68e21eb940b2357b
+90:9 55 0 375c8ccc6bc673c8
+90:13 55 0 da0666aa00b88146
+93:1 380 0 891e96547b915fff
+93:10 379 0 4ff1379752baf923
+94:3 888 0 fcbcbc881caa4896
+
+=== 0 src/lib/common/searching.svelte	completion.txt
+
+=== 0 src/lib/common/sorting.svelte	completion.txt
+
+=== 0 src/lib/devices/DeviceCard/DeviceRoutes/DeviceRouteAPI.svelte	completion.txt
+
+=== 0 src/lib/devices/SortDevices.svelte	completion.txt
+
+=== 0 src/lib/settings/DevSettings.svelte	completion.txt
+
+=== 0 src/lib/settings/ServerSettings.svelte	completion.txt
+
+=== 0 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	completion.txt
+
+=== 0 src/lib/settings/ThemeSettings.svelte	completion.txt
+
+=== 0 src/lib/users/SortUsers.svelte	completion.txt
+
+=== 0 src/routes/+layout.svelte	completion.txt
+
+=== 0 src/routes/+page.svelte	completion.txt
+
+=== 0 src/routes/devices.html/+page.svelte	completion.txt
+
+=== 0 src/routes/groups.html/+page.svelte	completion.txt
+
+=== 0 src/routes/settings.html/+page.svelte	completion.txt
+
+=== 0 src/routes/users.html/+page.svelte	completion.txt
+

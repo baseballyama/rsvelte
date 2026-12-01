@@ -1,0 +1,178 @@
+# rsvelte pack 1
+=== 17 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 85 src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+5:13 $0</svelte:head>
+6:9 $0</title>
+6:60 svelte:head>
+9:28 $0</div>
+
+=== 181 src/routes/components/sections/additional-styling.svelte	tag-close.txt
+0:8 $0</script>
+21:40 $0</div>
+34:40 $0</div>
+35:7 $0</div>
+37:4 div>
+38:7 $0</div>
+40:4 div>
+41:7 $0</div>
+43:4 div>
+44:7 $0</div>
+46:4 div>
+47:7 $0</div>
+49:4 div>
+54:40 $0</div>
+
+=== 31 src/routes/components/sections/animating-icons.svelte	tag-close.txt
+0:8 $0</script>
+17:40 $0</div>
+
+=== 134 src/routes/components/sections/basic-use.svelte	tag-close.txt
+0:8 $0</script>
+11:40 $0</div>
+15:40 $0</div>
+18:20 $0</a>
+18:42 div>
+22:58 $0</a>
+22:77 div>
+24:40 $0</div>
+26:45 $0</div>
+28:4 div>
+
+=== 16 src/routes/components/sections/duotone-icons.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 237 src/routes/components/sections/installation.svelte	tag-close.txt
+0:8 $0</script>
+9:40 $0</div>
+12:20 $0</a>
+12:39 div>
+16:40 $0</div>
+17:10 $0</strong>
+17:74 $0</a>
+17:82 strong>
+17:92 div>
+21:40 $0</div>
+23:5 $0</strong>
+23:66 $0</a>
+23:77 strong>
+25:22 $0</a>
+25:28 strong>
+26:13 div>
+30:40 $0</div>
+
+=== 327 src/routes/components/sections/layering-and-text.svelte	tag-close.txt
+0:8 $0</script>
+25:40 $0</div>
+26:52 $0</FaLayers>
+29:4 div>
+30:52 $0</FaLayers>
+33:4 div>
+34:52 $0</FaLayers>
+39:4 div>
+40:52 $0</FaLayers>
+42:87 $0</FaLayersText>
+44:6 FaLayers>
+45:4 div>
+46:52 $0</FaLayers>
+48:83 $0</FaLayersText>
+50:6 FaLayers>
+51:4 div>
+52:52 $0</FaLayers>
+60:5 $0</FaLayersText>
+62:6 FaLayers>
+63:4 div>
+
+=== 61 src/routes/components/sections/power-transforms.svelte	tag-close.txt
+0:8 $0</script>
+12:40 $0</div>
+20:40 $0</div>
+30:40 $0</div>
+
+=== 30 src/routes/docs.svelte	tag-close.txt
+0:8 $0</script>
+10:5 $0</div>
+
+=== 1042 src/routes/showcase.svelte	tag-close.txt
+0:18 $0</script>
+47:42 $0</div>
+48:19 $0</div>
+49:24 $0</div>
+50:22 $0</h1>
+51:16 $0</strong>
+51:78 $0</a>
+51:89 strong>
+51:93 h1>
+52:8 div>
+53:9 $0</p>
+54:74 $0</a>
+56:10 p>
+57:78 $0</a>
+59:10 p>
+60:90 $0</a>
+62:10 p>
+63:74 $0</a>
+65:10 p>
+66:70 $0</a>
+71:10 p>
+72:8 div>
+73:27 $0</p>
+74:76 $0</a>
+74:89 p>
+75:80 $0</a>
+75:88 p>
+76:8 div>
+77:37 $0</form>
+78:30 $0</div>
+79:69 $0</label>
+79:81 div>
+80:36 $0</div>
+81:39 $0</div>
+91:14 div>
+92:34 $0</div>
+93:52 $0</div>
+95:16 div>
+96:14 div>
+97:12 div>
+98:10 form>
+99:30 $0</div>
+100:48 $0</span>
+100:62 div>
+101:32 $0</div>
+102:75 $0</div>
+114:18 div>
+116:14 div>
+117:12 div>
+118:10 form>
+119:30 $0</div>
+120:48 $0</span>
+120:54 div>
+121:32 $0</div>
+122:75 $0</div>
+134:18 div>
+136:14 div>
+137:12 div>
+138:10 form>
+139:30 $0</div>
+140:67 $0</label>
+140:75 div>
+141:36 $0</div>
+142:39 $0</div>
+152:14 div>
+153:34 $0</div>
+154:52 $0</div>
+156:16 div>
+157:14 div>
+158:12 div>
+159:10 form>
+160:8 div>
+161:6 div>
+162:28 $0</div>
+164:41 $0</div>
+173:10 div>
+175:6 div>
+176:4 div>
+179:7 $0</style>
+

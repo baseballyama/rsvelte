@@ -12734,6 +12734,64 @@ let   loose =  1
 
 <p>{loose}</p>
 
+=== 125 shapes/arguments-computed-key/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 114 shapes/arguments-computed-key/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+</script>
+{/if}
+
+=== 119 shapes/arguments-computed-key/module.svelte	svelte	runes	rejected
+<script module>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 112 shapes/arguments-computed-key/script.svelte	svelte	runes	rejected
+<script>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 130 shapes/arguments-computed-key/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f() { class A { x = class { [arguments]() {} } } }
+})()}</p>
+
+=== 120 shapes/arguments-computed-key/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f() { class A { x = class { [arguments]() {} } } }
+})()}</p>
+
+=== 122 shapes/arguments-computed-key/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
 === 91 shapes/arguments-field/head.svelte	svelte	runes	neutral
 <svelte:head>
 <script>
@@ -12787,6 +12845,296 @@ class A { x = arguments }
 === 88 shapes/arguments-field/ts.svelte	svelte	runes	rejected
 <script lang="ts">
 class A { x = arguments }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 115 shapes/arguments-function-expression-static-block/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+class A { static { (function arguments() {}); } }
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 104 shapes/arguments-function-expression-static-block/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+class A { static { (function arguments() {}); } }
+let   loose =  1
+</script>
+{/if}
+
+=== 109 shapes/arguments-function-expression-static-block/module.svelte	svelte	runes	rejected
+<script module>
+class A { static { (function arguments() {}); } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 102 shapes/arguments-function-expression-static-block/script.svelte	svelte	runes	rejected
+<script>
+class A { static { (function arguments() {}); } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 120 shapes/arguments-function-expression-static-block/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { (function arguments() {}); } }
+})()}</p>
+
+=== 110 shapes/arguments-function-expression-static-block/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { (function arguments() {}); } }
+})()}</p>
+
+=== 112 shapes/arguments-function-expression-static-block/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+class A { static { (function arguments() {}); } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 105 shapes/arguments-function-field/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+class A { x = function arguments() {} }
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 94 shapes/arguments-function-field/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+class A { x = function arguments() {} }
+let   loose =  1
+</script>
+{/if}
+
+=== 99 shapes/arguments-function-field/module.svelte	svelte	runes	rejected
+<script module>
+class A { x = function arguments() {} }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 92 shapes/arguments-function-field/script.svelte	svelte	runes	rejected
+<script>
+class A { x = function arguments() {} }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 110 shapes/arguments-function-field/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { x = function arguments() {} }
+})()}</p>
+
+=== 100 shapes/arguments-function-field/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { x = function arguments() {} }
+})()}</p>
+
+=== 102 shapes/arguments-function-field/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+class A { x = function arguments() {} }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 112 shapes/arguments-function-static-block/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+class A { static { function arguments() {} } }
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 101 shapes/arguments-function-static-block/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+class A { static { function arguments() {} } }
+let   loose =  1
+</script>
+{/if}
+
+=== 106 shapes/arguments-function-static-block/module.svelte	svelte	runes	rejected
+<script module>
+class A { static { function arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 99 shapes/arguments-function-static-block/script.svelte	svelte	runes	rejected
+<script>
+class A { static { function arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 117 shapes/arguments-function-static-block/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { function arguments() {} } }
+})()}</p>
+
+=== 107 shapes/arguments-function-static-block/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { function arguments() {} } }
+})()}</p>
+
+=== 109 shapes/arguments-function-static-block/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+class A { static { function arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 113 shapes/arguments-generator-static-block/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+class A { static { function* arguments() {} } }
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 102 shapes/arguments-generator-static-block/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+class A { static { function* arguments() {} } }
+let   loose =  1
+</script>
+{/if}
+
+=== 107 shapes/arguments-generator-static-block/module.svelte	svelte	runes	rejected
+<script module>
+class A { static { function* arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 100 shapes/arguments-generator-static-block/script.svelte	svelte	runes	rejected
+<script>
+class A { static { function* arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 118 shapes/arguments-generator-static-block/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { function* arguments() {} } }
+})()}</p>
+
+=== 108 shapes/arguments-generator-static-block/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { function* arguments() {} } }
+})()}</p>
+
+=== 110 shapes/arguments-generator-static-block/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+class A { static { function* arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 117 shapes/arguments-parameter-static-block/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+class A { static { function g(a = arguments) {} } }
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 106 shapes/arguments-parameter-static-block/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+class A { static { function g(a = arguments) {} } }
+let   loose =  1
+</script>
+{/if}
+
+=== 111 shapes/arguments-parameter-static-block/module.svelte	svelte	runes	neutral
+<script module>
+class A { static { function g(a = arguments) {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 104 shapes/arguments-parameter-static-block/script.svelte	svelte	runes	neutral
+<script>
+class A { static { function g(a = arguments) {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 122 shapes/arguments-parameter-static-block/template-ts.svelte	svelte	runes	neutral
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { function g(a = arguments) {} } }
+})()}</p>
+
+=== 112 shapes/arguments-parameter-static-block/template.svelte	svelte	runes	neutral
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+class A { static { function g(a = arguments) {} } }
+})()}</p>
+
+=== 114 shapes/arguments-parameter-static-block/ts.svelte	svelte	runes	neutral
+<script lang="ts">
+class A { static { function g(a = arguments) {} } }
 let   loose =  1
 </script>
 

@@ -15,8 +15,9 @@
 //! the files of the project they check, as its checker selects them from the tsconfig.
 //! `rsvelte-dev benchmark <dir> [--task <identifier>]... [rounds=N] [json=<file>]` measures the
 //! pipeline (see `commands/benchmark.rs`).
-//! `rsvelte-dev performance <dir>... [--task <identifier>]... [rounds=N] [every=N] [json=<file>]`
-//! prints the deterministic counters CI ratchets (see `commands/performance.rs`).
+//! `rsvelte-dev performance <dir>... [--task <identifier>]... [rounds=N] [every=N]
+//! [without=<source>]... [json=<file>]` prints the deterministic counters CI ratchets (see
+//! `commands/performance.rs`).
 //!
 //! Each plugin reads its own options: the configuration file's `plugins.<plugin>`, replaced by
 //! `--options <plugin> <json>`, whose relative paths are relative to the current directory. A
@@ -39,7 +40,7 @@ use std::process::ExitCode;
 use commands::corpus::corpus;
 use commands::run::{run_file, run_files, run_project};
 use commands::{benchmark, format, lint, performance};
-pub use release::{release, release_with};
+pub use release::{format_document, lint_document, release, release_with};
 use rsvelte_configuration_loading::LoadedConfiguration;
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_plugin_interface::{Extension, Selection};

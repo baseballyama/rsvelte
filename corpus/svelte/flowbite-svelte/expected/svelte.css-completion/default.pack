@@ -1,0 +1,2529 @@
+# rsvelte pack 1
+=== 0 src/lib/accordion/Accordion.svelte	completion.txt
+
+=== 0 src/lib/accordion/AccordionItem.svelte	completion.txt
+
+=== 0 src/lib/alert/Alert.svelte	completion.txt
+
+=== 0 src/lib/avatar/Avatar.svelte	completion.txt
+
+=== 0 src/lib/badge/Badge.svelte	completion.txt
+
+=== 0 src/lib/banner/Banner.svelte	completion.txt
+
+=== 0 src/lib/bottom-navigation/BottomNav.svelte	completion.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavHeader.svelte	completion.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavHeaderItem.svelte	completion.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavItem.svelte	completion.txt
+
+=== 0 src/lib/breadcrumb/Breadcrumb.svelte	completion.txt
+
+=== 0 src/lib/breadcrumb/BreadcrumbItem.svelte	completion.txt
+
+=== 0 src/lib/button-group/ButtonGroup.svelte	completion.txt
+
+=== 0 src/lib/buttons/Button.svelte	completion.txt
+
+=== 0 src/lib/buttons/GradientButton.svelte	completion.txt
+
+=== 0 src/lib/card/Card.svelte	completion.txt
+
+=== 0 src/lib/carousel/Carousel.svelte	completion.txt
+
+=== 0 src/lib/carousel/CarouselIndicators.svelte	completion.txt
+
+=== 0 src/lib/carousel/ControlButton.svelte	completion.txt
+
+=== 0 src/lib/carousel/Controls.svelte	completion.txt
+
+=== 0 src/lib/carousel/Slide.svelte	completion.txt
+
+=== 0 src/lib/carousel/Thumbnail.svelte	completion.txt
+
+=== 0 src/lib/carousel/Thumbnails.svelte	completion.txt
+
+=== 0 src/lib/clipboard-manager/ClipboardManager.svelte	completion.txt
+
+=== 0 src/lib/clipboard/Clipboard.svelte	completion.txt
+
+=== 0 src/lib/command-palette/CommandPalette.svelte	completion.txt
+
+=== 0 src/lib/darkmode/DarkMode.svelte	completion.txt
+
+=== 0 src/lib/datepicker/Datepicker.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/Android.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/DefaultMockup.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/Desktop.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/DeviceMockup.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/Ios.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/Laptop.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/Smartwatch.svelte	completion.txt
+
+=== 0 src/lib/device-mockups/Tablet.svelte	completion.txt
+
+=== 0 src/lib/dialog/Dialog.svelte	completion.txt
+
+=== 0 src/lib/drawer/Drawer.svelte	completion.txt
+
+=== 0 src/lib/drawer/DrawerHandle.svelte	completion.txt
+
+=== 0 src/lib/drawer/Drawerhead.svelte	completion.txt
+
+=== 0 src/lib/dropdown/Dropdown.svelte	completion.txt
+
+=== 0 src/lib/dropdown/DropdownDivider.svelte	completion.txt
+
+=== 0 src/lib/dropdown/DropdownGroup.svelte	completion.txt
+
+=== 0 src/lib/dropdown/DropdownHeader.svelte	completion.txt
+
+=== 0 src/lib/dropdown/DropdownItem.svelte	completion.txt
+
+=== 0 src/lib/footer/Footer.svelte	completion.txt
+
+=== 0 src/lib/footer/FooterBrand.svelte	completion.txt
+
+=== 0 src/lib/footer/FooterCopyright.svelte	completion.txt
+
+=== 0 src/lib/footer/FooterIcon.svelte	completion.txt
+
+=== 0 src/lib/footer/FooterLink.svelte	completion.txt
+
+=== 0 src/lib/footer/FooterLinkGroup.svelte	completion.txt
+
+=== 0 src/lib/forms/button-toggle/ButtonToggle.svelte	completion.txt
+
+=== 0 src/lib/forms/button-toggle/ButtonToggleGroup.svelte	completion.txt
+
+=== 0 src/lib/forms/button-toggle/CheckIcon.svelte	completion.txt
+
+=== 0 src/lib/forms/checkbox/Checkbox.svelte	completion.txt
+
+=== 0 src/lib/forms/checkbox/CheckboxButton.svelte	completion.txt
+
+=== 0 src/lib/forms/dropzone/Dropzone.svelte	completion.txt
+
+=== 0 src/lib/forms/fileupload/Fileupload.svelte	completion.txt
+
+=== 0 src/lib/forms/floating-label/FloatingLabelInput.svelte	completion.txt
+
+=== 0 src/lib/forms/helper/Helper.svelte	completion.txt
+
+=== 0 src/lib/forms/input-addon/InputAddon.svelte	completion.txt
+
+=== 0 src/lib/forms/input-field/Input.svelte	completion.txt
+
+=== 0 src/lib/forms/label/Label.svelte	completion.txt
+
+=== 0 src/lib/forms/phoneinput/PhoneInput.svelte	completion.txt
+
+=== 0 src/lib/forms/radio/Radio.svelte	completion.txt
+
+=== 0 src/lib/forms/radio/RadioButton.svelte	completion.txt
+
+=== 0 src/lib/forms/range/Range.svelte	completion.txt
+
+=== 0 src/lib/forms/search/Search.svelte	completion.txt
+
+=== 0 src/lib/forms/select/MultiSelect.svelte	completion.txt
+
+=== 0 src/lib/forms/select/Select.svelte	completion.txt
+
+=== 0 src/lib/forms/tags/Tags.svelte	completion.txt
+
+=== 0 src/lib/forms/textarea/Textarea.svelte	completion.txt
+
+=== 0 src/lib/forms/timepicker/Timepicker.svelte	completion.txt
+
+=== 0 src/lib/forms/toggle/Toggle.svelte	completion.txt
+
+=== 0 src/lib/gallery/Gallery.svelte	completion.txt
+
+=== 0 src/lib/indicator/Indicator.svelte	completion.txt
+
+=== 0 src/lib/kanban/KanbanBoard.svelte	completion.txt
+
+=== 0 src/lib/kanban/KanbanCard.svelte	completion.txt
+
+=== 0 src/lib/kbd/Kbd.svelte	completion.txt
+
+=== 0 src/lib/list-group/Listgroup.svelte	completion.txt
+
+=== 0 src/lib/list-group/ListgroupItem.svelte	completion.txt
+
+=== 0 src/lib/mega-menu/MegaMenu.svelte	completion.txt
+
+=== 0 src/lib/modal/Modal.svelte	completion.txt
+
+=== 0 src/lib/navbar/Menu.svelte	completion.txt
+
+=== 0 src/lib/navbar/NavBrand.svelte	completion.txt
+
+=== 0 src/lib/navbar/NavContainer.svelte	completion.txt
+
+=== 0 src/lib/navbar/NavHamburger.svelte	completion.txt
+
+=== 0 src/lib/navbar/NavLi.svelte	completion.txt
+
+=== 0 src/lib/navbar/NavUl.svelte	completion.txt
+
+=== 0 src/lib/navbar/Navbar.svelte	completion.txt
+
+=== 0 src/lib/pagination/Pagination.svelte	completion.txt
+
+=== 0 src/lib/pagination/PaginationButton.svelte	completion.txt
+
+=== 0 src/lib/pagination/PaginationItem.svelte	completion.txt
+
+=== 0 src/lib/pagination/PaginationNav.svelte	completion.txt
+
+=== 0 src/lib/popover/Popover.svelte	completion.txt
+
+=== 0 src/lib/progress/Progressbar.svelte	completion.txt
+
+=== 0 src/lib/progress/Progressradial.svelte	completion.txt
+
+=== 0 src/lib/rating/AdvancedRating.svelte	completion.txt
+
+=== 0 src/lib/rating/CustomIcon.svelte	completion.txt
+
+=== 0 src/lib/rating/Heart.svelte	completion.txt
+
+=== 0 src/lib/rating/Rating.svelte	completion.txt
+
+=== 0 src/lib/rating/RatingComment.svelte	completion.txt
+
+=== 0 src/lib/rating/Review.svelte	completion.txt
+
+=== 0 src/lib/rating/ScoreRating.svelte	completion.txt
+
+=== 0 src/lib/rating/Star.svelte	completion.txt
+
+=== 0 src/lib/rating/Thumbup.svelte	completion.txt
+
+=== 0 src/lib/scroll-spy/ScrollSpy.svelte	completion.txt
+
+=== 0 src/lib/sidebar/Sidebar.svelte	completion.txt
+
+=== 0 src/lib/sidebar/SidebarBrand.svelte	completion.txt
+
+=== 0 src/lib/sidebar/SidebarButton.svelte	completion.txt
+
+=== 0 src/lib/sidebar/SidebarCta.svelte	completion.txt
+
+=== 0 src/lib/sidebar/SidebarDropdownWrapper.svelte	completion.txt
+
+=== 0 src/lib/sidebar/SidebarGroup.svelte	completion.txt
+
+=== 0 src/lib/sidebar/SidebarItem.svelte	completion.txt
+
+=== 0 src/lib/sidebar/SidebarWrapper.svelte	completion.txt
+
+=== 0 src/lib/skeleton/CardPlaceholder.svelte	completion.txt
+
+=== 0 src/lib/skeleton/ImagePlaceholder.svelte	completion.txt
+
+=== 0 src/lib/skeleton/ListPlaceholder.svelte	completion.txt
+
+=== 0 src/lib/skeleton/Skeleton.svelte	completion.txt
+
+=== 0 src/lib/skeleton/TestimonialPlaceholder.svelte	completion.txt
+
+=== 0 src/lib/skeleton/TextPlaceholder.svelte	completion.txt
+
+=== 0 src/lib/skeleton/VideoPlaceholder.svelte	completion.txt
+
+=== 0 src/lib/skeleton/WidgetPlaceholder.svelte	completion.txt
+
+=== 0 src/lib/speed-dial/SpeedDial.svelte	completion.txt
+
+=== 0 src/lib/speed-dial/SpeedDialButton.svelte	completion.txt
+
+=== 0 src/lib/speed-dial/SpeedDialTrigger.svelte	completion.txt
+
+=== 0 src/lib/spinner/Spinner.svelte	completion.txt
+
+=== 0 src/lib/split-pane/Divider.svelte	completion.txt
+
+=== 0 src/lib/split-pane/Pane.svelte	completion.txt
+
+=== 0 src/lib/split-pane/SplitPane.svelte	completion.txt
+
+=== 0 src/lib/step-indicator/StepIndicator.svelte	completion.txt
+
+=== 0 src/lib/stepper/BreadcrumbStepper.svelte	completion.txt
+
+=== 0 src/lib/stepper/CheckmarkIcon.svelte	completion.txt
+
+=== 0 src/lib/stepper/DetailedStepper.svelte	completion.txt
+
+=== 0 src/lib/stepper/DoubleArrowIcon.svelte	completion.txt
+
+=== 0 src/lib/stepper/ProfileCardIcon.svelte	completion.txt
+
+=== 0 src/lib/stepper/ProgressStepper.svelte	completion.txt
+
+=== 0 src/lib/stepper/Stepper.svelte	completion.txt
+
+=== 0 src/lib/stepper/TimelineStepper.svelte	completion.txt
+
+=== 0 src/lib/stepper/VerticalStepper.svelte	completion.txt
+
+=== 0 src/lib/table/Table.svelte	completion.txt
+
+=== 0 src/lib/table/TableBody.svelte	completion.txt
+
+=== 0 src/lib/table/TableBodyCell.svelte	completion.txt
+
+=== 0 src/lib/table/TableBodyRow.svelte	completion.txt
+
+=== 0 src/lib/table/TableHead.svelte	completion.txt
+
+=== 0 src/lib/table/TableHeadCell.svelte	completion.txt
+
+=== 0 src/lib/table/TableSearch.svelte	completion.txt
+
+=== 0 src/lib/tabs/TabItem.svelte	completion.txt
+
+=== 0 src/lib/tabs/Tabs.svelte	completion.txt
+
+=== 0 src/lib/theme/ThemeProvider.svelte	completion.txt
+
+=== 0 src/lib/timeline/Activity.svelte	completion.txt
+
+=== 0 src/lib/timeline/ActivityItem.svelte	completion.txt
+
+=== 0 src/lib/timeline/Group.svelte	completion.txt
+
+=== 0 src/lib/timeline/GroupItem.svelte	completion.txt
+
+=== 0 src/lib/timeline/Timeline.svelte	completion.txt
+
+=== 0 src/lib/timeline/TimelineItem.svelte	completion.txt
+
+=== 0 src/lib/toast/Toast.svelte	completion.txt
+
+=== 0 src/lib/toast/ToastContainer.svelte	completion.txt
+
+=== 0 src/lib/toolbar/Toolbar.svelte	completion.txt
+
+=== 0 src/lib/toolbar/ToolbarButton.svelte	completion.txt
+
+=== 0 src/lib/toolbar/ToolbarGroup.svelte	completion.txt
+
+=== 0 src/lib/tooltip/Tooltip.svelte	completion.txt
+
+=== 0 src/lib/tour/Tour.svelte	completion.txt
+
+=== 0 src/lib/typography/a/A.svelte	completion.txt
+
+=== 0 src/lib/typography/blockquote/Blockquote.svelte	completion.txt
+
+=== 0 src/lib/typography/descriptionlist/DescriptionList.svelte	completion.txt
+
+=== 0 src/lib/typography/heading/Heading.svelte	completion.txt
+
+=== 0 src/lib/typography/hr/Hr.svelte	completion.txt
+
+=== 0 src/lib/typography/img/Img.svelte	completion.txt
+
+=== 0 src/lib/typography/layout/Layout.svelte	completion.txt
+
+=== 0 src/lib/typography/list/Li.svelte	completion.txt
+
+=== 0 src/lib/typography/list/List.svelte	completion.txt
+
+=== 0 src/lib/typography/mark/Mark.svelte	completion.txt
+
+=== 0 src/lib/typography/paragraph/P.svelte	completion.txt
+
+=== 0 src/lib/typography/secondary/Secondary.svelte	completion.txt
+
+=== 0 src/lib/typography/span/Span.svelte	completion.txt
+
+=== 169 src/lib/utils/Arrow.svelte	completion.txt
+59:2 377 0 d776fab8046a71f1
+59:16 377 0 d776fab8046a71f1
+60:4 888 0 842026df49cac525
+60:13 888 0 842026df49cac525
+60:15 16 0 eaa45cac4e74f27f
+60:64 0 0 e3b0c44298fc1c14
+
+=== 0 src/lib/utils/CloseButton.svelte	completion.txt
+
+=== 0 src/lib/utils/Popper.svelte	completion.txt
+
+=== 0 src/lib/utils/responsive.svelte	completion.txt
+
+=== 0 src/lib/video/Video.svelte	completion.txt
+
+=== 0 src/lib/virtual-masonry/VirtualMasonry.svelte	completion.txt
+
+=== 0 src/lib/virtuallist/VirtualList.svelte	completion.txt
+
+=== 0 src/routes/+error.svelte	completion.txt
+
+=== 0 src/routes/+layout.svelte	completion.txt
+
+=== 0 src/routes/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-layout)/pages/pricing/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/+layout.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/Footer.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/layouts/stacked/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/404.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/500.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/[slug]/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/maintenance.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/playground/stacked/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/playground/stacked/Playground.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/+layout.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Footer.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Frame.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Navbar.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Sidebar.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/[slug]/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/productdrawer/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/productdrawer/examples/Example1.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/crud/products/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/crud/users/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/dashboard/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/layouts/sidebar/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/playground/sidebar/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/quickstart/+layout.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/quickstart/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/settings/+page.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/+error.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/+layout.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/authentication/forgot-password.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/authentication/profile-lock.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/authentication/reset-password.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/authentication/sign-in.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/authentication/sign-up.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/CodeWrapper.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/CompoAttributesViewer.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/HighlightCompo.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/JSONView.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/MetaTag.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Chat.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Dashboard.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Insights.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Message.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Transactions.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/settings/PasswordInfo.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/settings/SocialAccounts.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/widgets/AppsMenu.svelte	completion.txt
+
+=== 0 src/routes/admin-dashboard/utils/widgets/CardOld.svelte	completion.txt
+
+=== 0 src/routes/blocks/+layout.svelte	completion.txt
+
+=== 0 src/routes/blocks/+page.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/CompoAttributesViewer.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/CompoCard.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/CompoDescription.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/DocBadge.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/ExampleDarkMode.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/ExampleHelper.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/ExampleRTL.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/ExampleWrapper.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/Footer.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/GitHubSource.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/GitHubSourceList.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/MetaTag.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/Newsletter.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/PageHeadSection.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/Paging.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/Section.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/SectionHeader.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/Sectioncompo.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/TableDefaultRow.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/TableProp.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/Toc.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/ToolbarLink.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/api-check/H1.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/api-check/H2.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/api-check/HighlightCompo.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Airbnb.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/ArrowLeft.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/ArrowRight.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Discord.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Facebook.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/GitHub.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/GitHubHome.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Google.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Instagram.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Mail.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Mailchimp.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Mashable.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Microsoft.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/ProductHunt.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Reddit.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Spotify.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Twitter.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/Youtube.svelte	completion.txt
+
+=== 0 src/routes/blocks/utils/icons/YoutubeHome.svelte	completion.txt
+
+=== 0 src/routes/builder/+layout.svelte	completion.txt
+
+=== 0 src/routes/builder/alert/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/avatar/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/badge/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/banner/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/blockquote/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/button-group/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/button/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/card/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/checkbox/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/device-mockup/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/drawer/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/dropdown/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/file-input/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/floating-label/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/heading/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/hr/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/image/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/indicators/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/input-field/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/label/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/layout/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/layoutExamples/OneColumn.svelte	completion.txt
+
+=== 0 src/routes/builder/layoutExamples/ThreeColumnsEven.svelte	completion.txt
+
+=== 0 src/routes/builder/layoutExamples/TwoColumnsEven.svelte	completion.txt
+
+=== 0 src/routes/builder/layoutExamples/TwoColumnsUneven.svelte	completion.txt
+
+=== 0 src/routes/builder/link/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/list/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/modal/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/paragraph/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/popover/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/progress/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/radio/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/range/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/select/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/skeleton/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/span/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/spinner/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/tab/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/table/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/textarea/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/toast/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/toggle/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/tooltip/+page.svelte	completion.txt
+
+=== 0 src/routes/builder/utils/DynamicCodeBlockHighlight.svelte	completion.txt
+
+=== 0 src/routes/builder/utils/DynamicCodeBlockStyle.svelte	completion.txt
+
+=== 0 src/routes/builder/utils/H1.svelte	completion.txt
+
+=== 0 src/routes/builder/utils/H2.svelte	completion.txt
+
+=== 0 src/routes/builder/utils/HighlightCompo.svelte	completion.txt
+
+=== 0 src/routes/builder/video/+page.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/ArrowStyle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpAdvanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpBasic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpComplex.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpObject.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpRange.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Color.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Flush.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/MultipleMode.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/MultipleMode2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Nesting.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Open.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/OpenMultiple.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Snapshot.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/TransitionNone.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Transitions.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/AdditionalContent.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/AlertWithList.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/BorderAccent.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/Bordered.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/CustomColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/Dismissable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/alert/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/AvatarText.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/AvatarWithTooltip.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Bordered.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/CustomDot.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/DotIndicator.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Placeholder.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/PlaceholderInitial.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Stacked.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/avatar/UserDropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/BadgeLocalStorage.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Bordered.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/ButtonBadge.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable3.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dynamic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/IconOnly.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Large.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Links.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Notification.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Opening.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/badge/Pills.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/banner/Bottom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/banner/Cta.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/banner/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/banner/Informational.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/banner/Newsletter.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/banner/Onclose.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/banner/Transition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/ActiveLink.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Application.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Border.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Bottom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Card.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/IconColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Links.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Pagination.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Class.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Icons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Solid.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Icons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Links.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/More.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Outline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/button-group/OutlineIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Colored.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Duotone.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Events.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/GradientOutline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/IconButton.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Label.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Link.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Loader.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Loading.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Monochrome.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Outline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Pills.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Action.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Call.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Form.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Horizontal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Image.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Link.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/List.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Pricing.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Profile.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Size.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/card/Testimonial.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Basic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Caption.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Controls.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Indicators.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Thumbnails.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Transition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/ApiKeys.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Contact.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/CopyButton.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Input.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/InputGroup.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Modal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Source.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Textarea.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Url.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/darkmode/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/darkmode/Switcher.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Action.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/ActionSlot.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Color.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/ElementRef.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/First.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Format.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Inline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/InputProps.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Local.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Localization.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Range.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Required.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Restricting.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Title.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Usage.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Desktop.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Iphone.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Laptop.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Pixel.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Smartwatch.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Tablet.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Bottom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Contact.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/DisablingOutside.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Enabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Form.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Left.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Navigation.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/NonModal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/OnlyOutside.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Placement.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Position.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Right.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Scrolling.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/SwipeableEdge.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Top.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Active.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Avatar.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Checkbox.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/CheckboxBackground.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/CheckboxHelper.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Divider.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Double.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Events.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Header.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Links.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Menu.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Multilevel.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Navbar.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Notification.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Onclose.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Ontoggle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Placement.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Programatic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Radio.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/RadioBackground.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/RadioHelper.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Scrolling.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Search.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Toggle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Transition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/User.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/footer/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/footer/Logo.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/footer/Sitemap.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/footer/Social.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/footer/Sticky.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Addon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Checkbox.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/File.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Helper.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/MultiSelect.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Radio.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Select.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Textarea.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Toggle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/forms/Validation.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Custom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Featured.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Filters.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Heterogeneous.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Masonry.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Quad.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Badge.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Count.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Legend.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Position.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Status.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Stepper.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Arrow.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Function.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Letter.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Number.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Table.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Text.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Buttons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Group.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Icons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Links.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Tooltip.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Cta.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Icons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Image.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Transition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Countdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Crypto.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Events.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Focus.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Form.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Full.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/NoForm.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/NonModal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Outside.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Placement.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Popup.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Scrolling.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/modal/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Active.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/ActiveClass.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Breakpoint.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Close.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Cta.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Fade.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Fly.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Scale.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Search.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Solid.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Sticky.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/navbar/User.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/ActiveClass.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Default2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Icons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Icons2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNext.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNext2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNextIcons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNextIcons2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableData.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableData2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableDataIcons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableDataIcons2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Animation.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Company.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Description.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/DisableArrow.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/External.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Image.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Offset.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Password.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Placement.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Progress.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/Triggering.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/popover/User.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/Animation.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/CustomColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/CustomStyle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/LabelInside.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/LabelOutside.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/Progressradial.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/progress/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Comment.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Count.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Different.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/IconAndSize.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/IconAndSize2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Review.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Score.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Stars.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/rating/Text.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/AllOpen.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/AlwaysOpen.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Branding.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/BrandingUsingChildren.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/CloseButton.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Cta.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/LinksAndActive.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/LinksAndActive2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/MultiLevel.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/MultiLevel2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/ObjectEx.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/OnClickHandler.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Separator.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Single.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Static.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Transition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Card.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Image.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/List.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Testimonial.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Text.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Video.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Widget.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Alignment.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Alternative.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Custom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Square.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/TextInside.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/TextOutside.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Transition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Triggering.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Alignment.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Buttons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Type.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Breadcrumb.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbBasic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbOverride.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultBasic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultOverride.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Detailed.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedBasic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedOverride.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Form.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Progress.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressBasic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressOverride.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Timeline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineBasic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineOverride.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Vertical.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalBasic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalOverride.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Caption.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Checkbox.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Colors1.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Colors2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Data.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/DoubleClick.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Dynamic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Foot.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Head.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Hover.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Scrolling.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Search.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Shadow.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/Striped.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/StripedColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/table/WithoutBorder.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/ActiveClass.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/BindSelected.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/CompoIn.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Full.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Icons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Pills.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Snapshot.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Underline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Activity.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Grouped.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Horizontal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/timeline/TimelineColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Vertical.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Autohide.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Blur.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Events.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Fly.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Icons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Interactive.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Positioning.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Push.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Simple.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/StackVertical.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Toast.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/ToastContainerEx.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Transitions.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/toast/Undo.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Animations.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Custom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Default2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/DisableArrow.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/External.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Placement.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/TooltipTypes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Triggering.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/typography/FontSize.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/typography/FontWeight.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/typography/LineHeight.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/typography/ListPosition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/typography/Lists.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/typography/TextDecoration.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/video/Autoplay.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/video/Custom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/video/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/video/Height.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/video/Muted.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/video/Responsive.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/components/video/Width.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/ButtonColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Ctx.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Custom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/GroupColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/InitialValue.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/RoundedSize.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/+page.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/BlogReader.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/CodeEditor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/CustomEmptyState.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/DocumentationSite.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/EmailClient.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/EnableSelectionMenu.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/Interactive.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/MultipleContent.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/NoManualInput.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/SaveToStorage.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/TargetSpecific.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/WithModal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/command-palette/+page.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/ApiIntegration.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/LocalStorage.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/UsingModal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Animation.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Radius.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Size.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/StartingPosition.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Thickness.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/scroll-spy/+page.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/split-pane/+page.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Clickable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/ClickableForm.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Glow.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/HideLabel.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/NonClickable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/tags/AdditionalProps.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/tags/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/tags/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/tags/InputProps.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/tour/+page.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/ClassOverride.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/CustomStyling.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/InteractiveItems.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/Jump.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/LargeDataset.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/LoadingState.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/NoContainment.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/OptinContainment.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/VariableHeights.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-masonry/+page.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-masonry/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Alternative.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Bordered.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/CheckboxButton.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Group.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/HelperText.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Horizontal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Inline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Inline2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Link.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/ListGroup.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/ListGroup2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Clearable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Dropzone.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/ElementRef.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/HelperText.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Clearable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Combobox.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/ElementRef.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/HelperText.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Validation.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Clearable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Combobox.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/ComboboxIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/ElementRef.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/EventHandlers.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Group.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/HelperText.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/IconClickHandler.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Number.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Search.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Snapshot.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Validation.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Control.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/ControlIcon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Counter.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Phone.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Zip.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Authentication.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Classes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/CountryCode.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Floating.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Select.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Verification.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/AlternativeSyntax.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Bordered.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/HelperText.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Horizontal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Inline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Inline2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Link.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/ListGroup.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/RadioButton.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/radio/RadioButtonStyle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/range/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/range/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/range/MinAndMax.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/range/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/range/Steps.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Clearable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/ElementRef.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Example.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Location.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Voice.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Clearable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Custom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Customization.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/ElementRef.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Multi.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/MultiDisabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/MultiOption.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Placeholder.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Preselect.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/select/Underline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Chatroom.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Clearable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Comment.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Editor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/ElementRef.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Event.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Snapshot.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/CustomProps.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Drawer.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Dropdown.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Inline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Modal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Range.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Select.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/StateAndBind.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Timerange.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Toggle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Colors.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Disabled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Label.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/Theme1.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/Theme2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/ThemeReactive.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Center.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Large.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Paragraph.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Review.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Right.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Small.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Solid.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Testimonial.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Badge.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Breadcrumb.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Gradient.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H1.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H2.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H3.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H4.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H5.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H6.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Highlighted.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Mark.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/SecondLevel.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Secondary.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Underline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Gradient.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Shape.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Text.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Trimmed.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Alignments.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Blur.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/BorderRadius.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Caption.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Card.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Center.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Effects.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Enhanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/FullCircle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/FullWidth.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Grayscale.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Large.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Left.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Medium.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Retina.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Right.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/RoundedCorners.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Shadow.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Sizes.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/image/Small.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Button.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Card.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Cta.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Image.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Onclick.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/link/Paragraph.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/Advanced.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/Description.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/Horizontal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/Icon.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/Ordered.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/OrderedNested.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/Unordered.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedIcons.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedNested.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedUnstyled.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Alignments.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Bold.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Center.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/ContentEditable.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/FirstLetter.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Italic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Layout.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Leading.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Left.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Link.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/OneColumn.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Popover.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Right.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/ThreeEvenColumns.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/TwoEvenColumns.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/TwoUnevenColumns.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Underline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Center.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontSize.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontStyle.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontWeight.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Italic.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingLoose.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingNormal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingRelaxed.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Left.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/LetterSpacing.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/LineHeight.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/LineThrough.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Normal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Right.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextAlign.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextColor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextDecoration.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextJustify.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Underline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Uppercase.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/Whitespace.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespaceNormal.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespaceNowrap.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespacePreline.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/utilities/close-button/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/utilities/label/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Colored.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/CommentBox.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Default.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Editor.svelte	completion.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Groups.svelte	completion.txt
+
+=== 0 src/routes/docs/+layout.svelte	completion.txt
+
+=== 0 src/routes/docs/examples/snapshot-example/+page.svelte	completion.txt
+
+=== 0 src/routes/docs/extend/CheckCircle.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/CustomGroup.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/AndSearch.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Callback.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/CustomCellRenderer.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/DefaultDatatable.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Export.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/FilteringData.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Scrolly.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/SelectingRows.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Simple.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Slots.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/SortingData.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/TablePagination.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/TableSearch.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Alignment.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Appcss copy.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Autofocus.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/BubbleMenu.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/BubbleMenu2.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CharacterCount.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CustomEditor.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CustomGroup.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Details.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/DragHandle.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/EditableButton.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Emoji.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Export.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Filehandler.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FloatingMenu.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FloatingMenu2.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Fonts.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Format.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FullFeaturedTexteditor.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/GetSetContent.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Heading.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Images.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Installcommand copy.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Invisible.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Layouts.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Lists.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Math.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Mention.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Placeholder.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/SourceAndHtml.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Tables.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Tasklist.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Toc.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/UndoRedo.svelte	completion.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Youtube.svelte	completion.txt
+
+=== 0 src/routes/icons/+layout.svelte	completion.txt
+
+=== 0 src/routes/icons/utils/IconOutline.svelte	completion.txt
+
+=== 0 src/routes/icons/utils/IconSolid.svelte	completion.txt
+
+=== 0 src/routes/illustrations/+layout.svelte	completion.txt
+
+=== 0 src/routes/illustrations/utils/DynamicCodeBlockHighlight.svelte	completion.txt
+
+=== 0 src/routes/illustrations/utils/IllustPage.svelte	completion.txt
+
+=== 0 src/routes/landing/CTA.svelte	completion.txt
+
+=== 0 src/routes/landing/Components.svelte	completion.txt
+
+=== 0 src/routes/landing/Contributors.svelte	completion.txt
+
+=== 0 src/routes/landing/DesignFigma.svelte	completion.txt
+
+=== 0 src/routes/landing/Featured.svelte	completion.txt
+
+=== 0 src/routes/landing/GetStarted.svelte	completion.txt
+
+=== 0 src/routes/landing/Hero.svelte	completion.txt
+
+=== 0 src/routes/landing/SocialProof.svelte	completion.txt
+
+=== 0 src/routes/landing/utils/A.svelte	completion.txt
+
+=== 0 src/routes/landing/utils/H2.svelte	completion.txt
+
+=== 0 src/routes/landing/utils/Row.svelte	completion.txt
+
+=== 0 src/routes/landing/utils/Section.svelte	completion.txt
+
+=== 0 src/routes/layouts/ComponentsLayout.svelte	completion.txt
+
+=== 0 src/routes/layouts/FlowbiteSvelteLayout.svelte	completion.txt
+
+=== 0 src/routes/layouts/component/+page.svelte	completion.txt
+
+=== 0 src/routes/layouts/component/Anchor.svelte	completion.txt
+
+=== 0 src/routes/layouts/component/code.svelte	completion.txt
+
+=== 0 src/routes/layouts/component/h2.svelte	completion.txt
+
+=== 0 src/routes/layouts/component/h3.svelte	completion.txt
+
+=== 0 src/routes/snapshots/+page.svelte	completion.txt
+
+=== 0 src/routes/theme-context-test/+page.svelte	completion.txt
+
+=== 0 src/routes/utils/AlgoliaSearch.svelte	completion.txt
+
+=== 0 src/routes/utils/CarbonAds.svelte	completion.txt
+
+=== 0 src/routes/utils/CodeWrapper.svelte	completion.txt
+
+=== 0 src/routes/utils/CompoAttributesViewer.svelte	completion.txt
+
+=== 0 src/routes/utils/CompoCard.svelte	completion.txt
+
+=== 0 src/routes/utils/CopyCliboardInput.svelte	completion.txt
+
+=== 0 src/routes/utils/ExampleDarkMode.svelte	completion.txt
+
+=== 0 src/routes/utils/ExampleRTL.svelte	completion.txt
+
+=== 0 src/routes/utils/ExampleWrapper.svelte	completion.txt
+
+=== 0 src/routes/utils/FathomAnalytics.svelte	completion.txt
+
+=== 0 src/routes/utils/Footer.svelte	completion.txt
+
+=== 0 src/routes/utils/GitHubCompoLinks.svelte	completion.txt
+
+=== 0 src/routes/utils/GitHubSource.svelte	completion.txt
+
+=== 0 src/routes/utils/GitHubSourceList.svelte	completion.txt
+
+=== 0 src/routes/utils/JSONView.svelte	completion.txt
+
+=== 0 src/routes/utils/LlmLink.svelte	completion.txt
+
+=== 0 src/routes/utils/MetaTag.svelte	completion.txt
+
+=== 0 src/routes/utils/Newsletter.svelte	completion.txt
+
+=== 0 src/routes/utils/PageHeadSection.svelte	completion.txt
+
+=== 0 src/routes/utils/Paging.svelte	completion.txt
+
+=== 0 src/routes/utils/PlusPlaceholder.svelte	completion.txt
+
+=== 0 src/routes/utils/Seealso.svelte	completion.txt
+
+=== 0 src/routes/utils/TableDefaultRow.svelte	completion.txt
+
+=== 0 src/routes/utils/TableProp.svelte	completion.txt
+
+=== 0 src/routes/utils/Toc.svelte	completion.txt
+
+=== 0 src/routes/utils/ToolbarLink.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Angular.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/ArrowLeft.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/ArrowRight.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Check.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/China.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Clipboard.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/CoinbaseWallet.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Combinator.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Community.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Dev.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Dribble.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/ExternalLink.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Figma.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/FlowbiteLogo.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Fortmatic.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Germany.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/GitHub.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Hunt.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Italy.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Mail.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/MetaMask.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Moon.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Npm.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/OperaWallet.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Quote.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/React.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Reddit.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Sun.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Usa.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/Vue.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/WalletConnect.svelte	completion.txt
+
+=== 0 src/routes/utils/icons/YouTubeFull.svelte	completion.txt
+
+=== 0 src/tests/button/basic-button.test.svelte	completion.txt
+
+=== 0 src/tests/button/label-button.test.svelte	completion.txt
+
+=== 0 src/tests/button/link-button.test.svelte	completion.txt
+
+=== 0 src/tests/button/submit-button.test.svelte	completion.txt
+
+=== 0 src/tests/clipboard-manager/clipboard-manager.test.svelte	completion.txt
+
+=== 0 src/tests/clipboard/basic-clipboard.test.svelte	completion.txt
+
+=== 0 src/tests/clipboard/clipboard-copy.test.svelte	completion.txt
+
+=== 0 src/tests/clipboard/clipboard-custom-handler.test.svelte	completion.txt
+
+=== 0 src/tests/clipboard/clipboard-embedded.test.svelte	completion.txt
+
+=== 0 src/tests/clipboard/clipboard-empty.test.svelte	completion.txt
+
+=== 0 src/tests/clipboard/clipboard-hex.test.svelte	completion.txt
+
+=== 0 src/tests/forms/radio/check-radio-button.test.svelte	completion.txt
+

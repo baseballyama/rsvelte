@@ -1,0 +1,27 @@
+# rsvelte pack 1
+=== 0 docs/src/lib/components/logos/mode-watcher-dark.svelte	selection.txt
+
+=== 0 docs/src/lib/components/logos/mode-watcher-light.svelte	selection.txt
+
+=== 0 docs/src/routes/(docs)/+layout.svelte	selection.txt
+
+=== 0 docs/src/routes/(docs)/docs/+page.svelte	selection.txt
+
+=== 0 docs/src/routes/(landing)/+page.svelte	selection.txt
+
+=== 0 docs/src/routes/+layout.svelte	selection.txt
+
+=== 0 packages/mode-watcher/src/lib/components/mode-watcher-full.svelte	selection.txt
+
+=== 0 packages/mode-watcher/src/lib/components/mode-watcher-lite.svelte	selection.txt
+
+=== 0 packages/mode-watcher/src/lib/components/mode-watcher.svelte	selection.txt
+
+=== 0 packages/mode-watcher/src/routes/+layout.svelte	selection.txt
+
+=== 0 packages/mode-watcher/src/routes/+page.svelte	selection.txt
+
+=== 0 packages/mode-watcher/src/tests/Mode.svelte	selection.txt
+
+=== 0 packages/mode-watcher/src/tests/StealthMode.svelte	selection.txt
+

@@ -1,0 +1,2567 @@
+# rsvelte pack 1
+=== 5274 explorer-v2/src/lib/Header.svelte	selection.txt
+38:1 38:1-38:8 38:1-42:2 38:1-66:2
+38:8 38:2-38:8 38:1-38:8 38:1-42:2 38:1-66:2
+39:2 39:2-39:8 39:2-39:14 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+39:8 39:2-39:8 39:2-39:14 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+39:10 39:10-39:14 39:2-39:14 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+39:14 39:10-39:14 39:2-39:14 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+40:2 40:2-40:9 40:2-40:15 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+40:9 40:2-40:9 40:2-40:15 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+40:11 40:11-40:15 40:2-40:15 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+40:15 40:11-40:15 40:2-40:15 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+41:2 41:2-41:15 41:2-41:31 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+41:15 41:2-41:15 41:2-41:31 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+41:17 41:17-41:20 41:17-41:31 41:2-41:31 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+41:31 41:26-41:31 41:17-41:31 41:2-41:31 38:10-42:1 38:9-42:2 38:1-42:2 38:1-66:2
+43:1 43:1-43:7 43:1-48:2 38:1-66:2
+43:7 43:2-43:7 43:1-43:7 43:1-48:2 38:1-66:2
+44:2 44:2-44:11 44:2-44:17 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+44:11 44:2-44:11 44:2-44:17 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+44:13 44:13-44:17 44:2-44:17 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+44:17 44:13-44:17 44:2-44:17 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+45:2 45:2-45:9 45:2-45:15 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+45:9 45:2-45:9 45:2-45:15 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+45:11 45:11-45:15 45:2-45:15 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+45:15 45:11-45:15 45:2-45:15 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+46:2 46:2-46:13 46:2-46:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+46:13 46:2-46:13 46:2-46:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+46:15 46:15-46:21 46:2-46:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+46:21 46:15-46:21 46:2-46:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+47:2 47:2-47:15 47:2-47:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+47:15 47:2-47:15 47:2-47:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+47:17 47:17-47:21 47:2-47:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+47:21 47:17-47:21 47:2-47:21 43:9-48:1 43:8-48:2 43:1-48:2 38:1-66:2
+49:1 49:1-49:6 49:1-55:2 38:1-66:2
+49:6 49:2-49:6 49:1-49:6 49:1-55:2 38:1-66:2
+50:2 50:2-50:9 50:2-50:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+50:9 50:2-50:9 50:2-50:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+50:11 50:11-50:14 50:11-50:19 50:2-50:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+50:19 50:15-50:19 50:11-50:19 50:2-50:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+51:2 51:2-51:15 51:2-51:28 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+51:15 51:2-51:15 51:2-51:28 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+51:17 51:17-51:20 51:17-51:28 51:2-51:28 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+51:28 51:27-51:28 51:17-51:28 51:2-51:28 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+52:2 52:2-52:14 52:2-52:42 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+52:14 52:2-52:14 52:2-52:42 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+52:16 52:16-52:20 52:16-52:42 52:2-52:42 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+52:42 52:38-52:42 52:16-52:42 52:2-52:42 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+53:2 53:2-53:14 53:2-53:21 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+53:14 53:2-53:14 53:2-53:21 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+53:16 53:16-53:21 53:2-53:21 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+53:21 53:16-53:21 53:2-53:21 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+54:2 54:2-54:14 54:2-54:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+54:14 54:2-54:14 54:2-54:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+54:16 54:16-54:19 54:2-54:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+54:19 54:16-54:19 54:2-54:19 49:8-55:1 49:7-55:2 49:1-55:2 38:1-66:2
+56:1 56:1-56:6 56:1-56:13 56:1-59:2 38:1-66:2
+56:6 56:6-56:13 56:1-56:13 56:1-59:2 38:1-66:2
+56:13 56:7-56:13 56:6-56:13 56:1-56:13 56:1-59:2 38:1-66:2
+57:2 57:2-57:15 57:2-57:21 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+57:15 57:2-57:15 57:2-57:21 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+57:17 57:17-57:21 57:2-57:21 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+57:21 57:17-57:21 57:2-57:21 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+58:2 58:2-58:15 58:2-58:34 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+58:15 58:2-58:15 58:2-58:34 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+58:17 58:17-58:20 58:17-58:34 58:2-58:34 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+58:34 58:27-58:34 58:17-58:34 58:2-58:34 56:15-59:1 56:14-59:2 56:1-59:2 38:1-66:2
+60:1 60:1-60:13 60:1-63:2 38:1-66:2
+60:13 60:2-60:13 60:1-60:13 60:1-63:2 38:1-66:2
+61:2 61:2-61:9 61:2-61:15 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+61:9 61:2-61:9 61:2-61:15 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+61:11 61:11-61:15 61:2-61:15 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+61:15 61:11-61:15 61:2-61:15 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+62:2 62:2-62:13 62:2-62:21 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+62:13 62:2-62:13 62:2-62:21 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+62:15 62:15-62:21 62:2-62:21 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+62:21 62:15-62:21 62:2-62:21 60:15-63:1 60:14-63:2 60:1-63:2 38:1-66:2
+64:1 64:1-64:7 64:1-66:2 38:1-66:2
+64:7 64:2-64:7 64:1-64:7 64:1-66:2 38:1-66:2
+65:2 65:2-65:9 65:2-65:15 64:9-66:1 64:8-66:2 64:1-66:2 38:1-66:2
+65:9 65:2-65:9 65:2-65:15 64:9-66:1 64:8-66:2 64:1-66:2 38:1-66:2
+65:11 65:11-65:15 65:2-65:15 64:9-66:1 64:8-66:2 64:1-66:2 38:1-66:2
+
+=== 2949 explorer-v2/src/lib/SnsBar.svelte	selection.txt
+46:1 46:1-46:9 46:1-51:2 46:1-61:2
+46:9 46:2-46:9 46:1-46:9 46:1-51:2 46:1-61:2
+47:2 47:2-47:9 47:2-47:15 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+47:9 47:2-47:9 47:2-47:15 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+47:11 47:11-47:15 47:2-47:15 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+47:15 47:11-47:15 47:2-47:15 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+48:2 48:2-48:13 48:2-48:23 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+48:13 48:2-48:13 48:2-48:23 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+48:15 48:15-48:23 48:2-48:23 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+48:23 48:15-48:23 48:2-48:23 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+49:2 49:2-49:14 49:2-49:19 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+49:14 49:2-49:14 49:2-49:19 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+49:16 49:16-49:19 49:2-49:19 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+49:19 49:16-49:19 49:2-49:19 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+50:2 50:2-50:15 50:2-50:20 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+50:15 50:2-50:15 50:2-50:20 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+50:17 50:17-50:20 50:2-50:20 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+50:20 50:17-50:20 50:2-50:20 46:11-51:1 46:10-51:2 46:1-51:2 46:1-61:2
+52:1 52:1-52:9 52:1-52:14 52:1-55:2 46:1-61:2
+52:10 52:10-52:14 52:1-52:14 52:1-55:2 46:1-61:2
+52:14 52:11-52:14 52:10-52:14 52:1-52:14 52:1-55:2 46:1-61:2
+53:2 53:2-53:9 53:2-53:15 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+53:9 53:2-53:9 53:2-53:15 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+53:11 53:11-53:15 53:2-53:15 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+53:15 53:11-53:15 53:2-53:15 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+54:2 54:2-54:13 54:2-54:25 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+54:13 54:2-54:13 54:2-54:25 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+54:15 54:15-54:25 54:2-54:25 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+54:25 54:15-54:25 54:2-54:25 52:16-55:1 52:15-55:2 52:1-55:2 46:1-61:2
+57:1 57:1-57:9 57:1-57:18 57:1-61:2 46:1-61:2
+57:10 57:10-57:14 57:1-57:18 57:1-61:2 46:1-61:2
+57:17 57:17-57:18 57:1-57:18 57:1-61:2 46:1-61:2
+57:18 57:17-57:18 57:1-57:18 57:1-61:2 46:1-61:2
+58:2 58:2-58:16 58:2-58:32 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+58:16 58:2-58:16 58:2-58:32 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+58:18 58:18-58:21 58:2-58:32 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+58:32 58:22-58:32 58:2-58:32 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+59:2 59:2-59:13 59:2-59:18 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+59:13 59:2-59:13 59:2-59:18 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+59:15 59:15-59:18 59:2-59:18 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+59:18 59:15-59:18 59:2-59:18 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+60:2 60:2-60:8 60:2-60:25 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+60:8 60:2-60:8 60:2-60:25 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+60:10 60:10-60:14 60:2-60:25 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+60:25 60:15-60:25 60:2-60:25 57:20-61:1 57:19-61:2 57:1-61:2 46:1-61:2
+
+=== 1610 explorer-v2/src/routes/+layout.svelte	selection.txt
+17:1 17:1-17:6 17:1-20:2 17:1-25:2
+17:6 17:2-17:6 17:1-17:6 17:1-20:2 17:1-25:2
+18:2 18:2-18:10 18:2-18:20 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+18:10 18:2-18:10 18:2-18:20 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+18:12 18:12-18:20 18:2-18:20 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+18:20 18:12-18:20 18:2-18:20 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+19:2 19:2-19:8 19:2-19:28 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+19:8 19:2-19:8 19:2-19:28 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+19:10 19:10-19:14 19:10-19:28 19:2-19:28 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+19:28 19:10-19:28 19:2-19:28 17:8-20:1 17:7-20:2 17:1-20:2 17:1-25:2
+21:1 21:1-21:6 21:1-21:19 21:1-25:2 17:1-25:2
+21:9 21:9-21:19 21:1-21:19 21:1-25:2 17:1-25:2
+21:19 21:9-21:19 21:1-21:19 21:1-25:2 17:1-25:2
+22:2 22:2-22:10 22:2-22:20 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+22:10 22:2-22:10 22:2-22:20 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+22:12 22:12-22:20 22:2-22:20 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+22:20 22:12-22:20 22:2-22:20 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+23:2 23:2-23:7 23:2-23:13 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+23:7 23:2-23:7 23:2-23:13 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+23:9 23:9-23:13 23:2-23:13 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+23:13 23:9-23:13 23:2-23:13 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+24:2 24:2-24:8 24:2-24:14 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+24:8 24:2-24:8 24:2-24:14 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+24:10 24:10-24:14 24:2-24:14 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+24:14 24:10-24:14 24:2-24:14 21:21-25:1 21:20-25:2 21:1-25:2 17:1-25:2
+
+=== 0 explorer-v2/src/routes/+page.svelte	selection.txt
+
+=== 0 explorer-v2/src/routes/playground/+page.svelte	selection.txt
+
+=== 0 explorer-v2/src/routes/scope/+page.svelte	selection.txt
+
+=== 0 explorer-v2/src/routes/virtual-script-code/+page.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/prettier-plugin/x-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/snippet-scope/snippet-shadow-scope-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/snippet-scope/ts-snippet-hoist-scope-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/type-info-tests/$derived-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/type-info-tests/$derived2-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/type-info-tests/$props-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/type-info-tests/await-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/type-info-tests/await-with-same-id-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/type-info-tests/i18n-input.svelte	selection.txt
+
+=== 0 tests/fixtures/integrations/type-info-tests/plugin-issue254-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/$$slots-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/$var-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/at-const01-within-component-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/at-html01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/attr01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/await01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/await02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/await03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/await04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/blog/write-less-code01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/class-directive01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/comments01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/components01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/components02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/components03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/components04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/directive-on-with-expr-like-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/directive-use-with-expr-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/component-format/01-script/01-export-creates-a-component-prop/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/component-format/01-script/01-export-creates-a-component-prop/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/component-format/01-script/02-assignments-are-reactive/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/component-format/01-script/04-prefix-stores-with-$-to-access-their-values/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/component-format/02-script-context-module/01-input.svelte	selection.txt
+
+=== 223 tests/fixtures/parser/ast/docs/component-format/03-style/01-input.svelte	selection.txt
+1:1 1:1-1:2 1:1-4:2
+1:2 1:1-1:2 1:1-4:2
+3:2 3:2-3:7 3:2-3:18 1:4-4:1 1:3-4:2 1:1-4:2
+3:7 3:2-3:7 3:2-3:18 1:4-4:1 1:3-4:2 1:1-4:2
+3:9 3:9-3:18 3:2-3:18 1:4-4:1 1:3-4:2 1:1-4:2
+3:18 3:9-3:18 3:2-3:18 1:4-4:1 1:3-4:2 1:1-4:2
+
+=== 670 tests/fixtures/parser/ast/docs/component-format/03-style/02-input.svelte	selection.txt
+1:1 1:1-1:14 1:1-4:2 1:1-11:2
+1:14 1:1-1:14 1:1-4:2 1:1-11:2
+3:2 3:2-3:8 3:2-3:11 1:16-4:1 1:15-4:2 1:1-4:2 1:1-11:2
+3:8 3:2-3:8 3:2-3:11 1:16-4:1 1:15-4:2 1:1-4:2 1:1-11:2
+3:10 3:10-3:11 3:2-3:11 1:16-4:1 1:15-4:2 1:1-4:2 1:1-11:2
+3:11 3:10-3:11 3:2-3:11 1:16-4:1 1:15-4:2 1:1-4:2 1:1-11:2
+6:1 6:1-6:4 6:1-6:20 6:1-11:2 1:1-11:2
+6:5 6:5-6:20 6:1-6:20 6:1-11:2 1:1-11:2
+6:20 6:5-6:20 6:1-6:20 6:1-11:2 1:1-11:2
+10:2 10:2-10:7 10:2-10:18 6:22-11:1 6:21-11:2 6:1-11:2 1:1-11:2
+10:7 10:2-10:7 10:2-10:18 6:22-11:1 6:21-11:2 6:1-11:2 1:1-11:2
+10:9 10:9-10:18 10:2-10:18 6:22-11:1 6:21-11:2 6:1-11:2 1:1-11:2
+10:18 10:9-10:18 10:2-10:18 6:22-11:1 6:21-11:2 6:1-11:2 1:1-11:2
+
+=== 21 tests/fixtures/parser/ast/docs/component-format/03-style/03-input.svelte	selection.txt
+1:2 1:1-1:11 1:1-2:2
+
+=== 0 tests/fixtures/parser/ast/docs/component-format/03-style/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/06-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/07-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/08-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/02-attributes-and-props/09-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/03-text-expressions/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/03-text-expressions/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/04-comments/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/04-comments/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/05-hash-if/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/05-hash-if/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/06-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/07-hash-await/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/07-hash-await/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/07-hash-await/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/07-hash-await/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/07-hash-await/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/08-hash-key/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/08-hash-key/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/09-at-html/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/09-at-html/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/10-at-debug/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/10-at-debug/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/10-at-debug/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/10.1-at-const/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/01-on-eventname/06-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/06-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/07-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/08-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/09-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/10-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/02-bind-property/11-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/03-bind-group/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/04-bind-this/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/04-bind-this/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/05-class-name/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/05-class-name/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/05.1-style-property/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/05.1-style-property/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/05.1-style-property/02.1-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/05.1-style-property/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/06-use-action/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/06-use-action/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/07-transition-fn/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/07-transition-fn/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/07-transition-fn/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/07-transition-fn/06-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/07-transition-fn/07-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/08-in-fn-out-fn/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/08-in-fn-out-fn/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/09-animate-fn/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/01-on-eventname/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/01-on-eventname/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/01-on-eventname/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/02-input.svelte	selection.txt
+
+=== 259 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/02-style-props/03-input.svelte	selection.txt
+2:1 2:1-2:20 2:1-4:2
+2:20 2:2-2:20 2:1-2:20 2:1-4:2
+3:3 3:3-3:19 3:3-3:68 2:22-4:1 2:21-4:2 2:1-4:2
+3:19 3:3-3:19 3:3-3:68 2:22-4:1 2:21-4:2 2:1-4:2
+3:21 3:21-3:24 3:21-3:68 3:3-3:68 2:22-4:1 2:21-4:2 2:1-4:2
+3:68 3:21-3:68 3:3-3:68 2:22-4:1 2:21-4:2 2:1-4:2
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/03-bind-property/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/04-bind-this/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/12-component-directives/04-bind-this/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/13-slot/00/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/13-slot/00/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/13-slot/01-slot-name-name/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/13-slot/01-slot-name-name/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/13-slot/02-$$slots/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/13-slot/03-slot-let-name-value/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/13-slot/03-slot-let-name-value/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/15_1-svelte-component/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/15_1-svelte-component/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/15_2-svelte-element/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/16_1-svelte-window/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/16_2-svelte-document/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/16_2-svelte-document/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/17-svelte-body/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/17-svelte-body/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/18-svelte-head/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/18-svelte-head/02-input.svelte	selection.txt
+
+=== 100 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/01-input.svelte	error.txt
+`<svelte:options>` unknown attribute 'option'
+https://svelte.dev/e/svelte_options_unknown_attribute
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-input.svelte	selection.txt
+
+=== 110 tests/fixtures/parser/ast/docs/template-syntax/19-svelte-options/02-old-input.svelte	error.txt
+"tag" option is deprecated — use "customElement" instead
+https://svelte.dev/e/svelte_options_deprecated_tag
+
+=== 0 tests/fixtures/parser/ast/docs/template-syntax/20-svelte-fragment/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/each-with-comment-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/empty-elements01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/hello/hello-world01-input.svelte	selection.txt
+
+=== 621 tests/fixtures/parser/ast/hello/hello-world02-input.svelte	selection.txt
+5:1 5:1-5:2 5:1-9:2
+5:2 5:1-5:2 5:1-9:2
+6:2 6:2-6:7 6:2-6:15 5:4-9:1 5:3-9:2 5:1-9:2
+6:7 6:2-6:7 6:2-6:15 5:4-9:1 5:3-9:2 5:1-9:2
+6:9 6:9-6:15 6:2-6:15 5:4-9:1 5:3-9:2 5:1-9:2
+6:15 6:9-6:15 6:2-6:15 5:4-9:1 5:3-9:2 5:1-9:2
+7:2 7:2-7:13 7:2-7:39 5:4-9:1 5:3-9:2 5:1-9:2
+7:13 7:2-7:13 7:2-7:39 5:4-9:1 5:3-9:2 5:1-9:2
+7:15 7:15-7:30 7:15-7:39 7:2-7:39 5:4-9:1 5:3-9:2 5:1-9:2
+7:39 7:32-7:39 7:15-7:39 7:2-7:39 5:4-9:1 5:3-9:2 5:1-9:2
+8:2 8:2-8:11 8:2-8:16 5:4-9:1 5:3-9:2 5:1-9:2
+8:11 8:2-8:11 8:2-8:16 5:4-9:1 5:3-9:2 5:1-9:2
+8:13 8:13-8:16 8:2-8:16 5:4-9:1 5:3-9:2 5:1-9:2
+8:16 8:13-8:16 8:2-8:16 5:4-9:1 5:3-9:2 5:1-9:2
+
+=== 0 tests/fixtures/parser/ast/hello/hello-world03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/hello/hello-world04-input.svelte	selection.txt
+
+=== 5124 tests/fixtures/parser/ast/hello/hello-world05-input.svelte	selection.txt
+10:1 10:1-10:4 10:1-13:2 10:1-40:2
+10:4 10:1-10:4 10:1-13:2 10:1-40:2
+11:2 11:2-11:7 11:2-11:13 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+11:7 11:2-11:7 11:2-11:13 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+11:9 11:9-11:13 11:2-11:13 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+11:13 11:9-11:13 11:2-11:13 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+12:2 12:2-12:8 12:2-12:14 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+12:8 12:2-12:8 12:2-12:14 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+12:10 12:10-12:14 12:2-12:14 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+12:14 12:10-12:14 12:2-12:14 10:6-13:1 10:5-13:2 10:1-13:2 10:1-40:2
+15:1 15:1-15:5 15:1-18:2 10:1-40:2
+15:5 15:1-15:5 15:1-18:2 10:1-40:2
+16:2 16:2-16:6 16:2-16:13 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+16:6 16:2-16:6 16:2-16:13 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+16:8 16:8-16:13 16:2-16:13 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+16:13 16:8-16:13 16:2-16:13 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+17:2 17:2-17:9 17:2-17:12 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+17:9 17:2-17:9 17:2-17:12 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+17:11 17:11-17:12 17:2-17:12 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+17:12 17:11-17:12 17:2-17:12 15:7-18:1 15:6-18:2 15:1-18:2 10:1-40:2
+20:1 20:1-20:6 20:1-24:2 10:1-40:2
+20:6 20:1-20:6 20:1-24:2 10:1-40:2
+21:2 21:2-21:10 21:2-21:20 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+21:10 21:2-21:10 21:2-21:20 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+21:12 21:12-21:20 21:2-21:20 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+21:20 21:12-21:20 21:2-21:20 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+22:2 22:2-22:5 22:2-22:10 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+22:5 22:2-22:5 22:2-22:10 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+22:7 22:7-22:10 22:2-22:10 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+22:10 22:7-22:10 22:2-22:10 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+23:2 23:2-23:6 23:2-23:11 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+23:6 23:2-23:6 23:2-23:11 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+23:8 23:8-23:11 23:2-23:11 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+23:11 23:8-23:11 23:2-23:11 20:8-24:1 20:7-24:2 20:1-24:2 10:1-40:2
+26:1 26:1-26:10 26:1-36:2 10:1-40:2
+26:10 26:2-26:10 26:1-26:10 26:1-36:2 10:1-40:2
+27:2 27:2-27:11 27:2-27:17 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+27:11 27:2-27:11 27:2-27:17 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+27:13 27:13-27:17 27:2-27:17 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+27:17 27:13-27:17 27:2-27:17 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+28:2 28:2-28:10 28:2-28:20 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+28:10 28:2-28:10 28:2-28:20 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+28:12 28:12-28:20 28:2-28:20 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+28:20 28:12-28:20 28:2-28:20 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+29:2 29:2-29:6 29:2-29:11 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+29:6 29:2-29:6 29:2-29:11 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+29:8 29:8-29:11 29:2-29:11 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+29:11 29:8-29:11 29:2-29:11 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+30:2 30:2-30:5 30:2-30:10 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+30:5 30:2-30:5 30:2-30:10 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+30:7 30:7-30:10 30:2-30:10 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+30:10 30:7-30:10 30:2-30:10 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+31:2 31:2-31:11 31:2-31:33 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+31:11 31:2-31:11 31:2-31:33 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+31:13 31:13-31:22 31:13-31:33 31:2-31:33 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+31:33 31:13-31:33 31:2-31:33 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+32:2 32:2-32:13 32:2-32:25 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+32:13 32:2-32:13 32:2-32:25 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+32:15 32:15-32:25 32:2-32:25 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+32:25 32:15-32:25 32:2-32:25 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+33:2 33:2-33:16 33:2-33:24 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+33:16 33:2-33:16 33:2-33:24 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+33:18 33:18-33:24 33:2-33:24 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+33:24 33:18-33:24 33:2-33:24 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+34:2 34:2-34:7 34:2-34:16 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+34:7 34:2-34:7 34:2-34:16 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+34:9 34:9-34:16 34:2-34:16 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+34:16 34:9-34:16 34:2-34:16 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+35:2 35:2-35:13 35:2-35:18 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+35:13 35:2-35:13 35:2-35:18 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+35:15 35:15-35:18 35:2-35:18 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+35:18 35:15-35:18 35:2-35:18 26:12-36:1 26:11-36:2 26:1-36:2 10:1-40:2
+38:1 38:1-38:10 38:1-38:15 38:1-40:2 10:1-40:2
+38:11 38:11-38:15 38:1-38:15 38:1-40:2 10:1-40:2
+38:15 38:11-38:15 38:1-38:15 38:1-40:2 10:1-40:2
+39:2 39:2-39:13 39:2-39:21 38:17-40:1 38:16-40:2 38:1-40:2 10:1-40:2
+39:13 39:2-39:13 39:2-39:21 38:17-40:1 38:16-40:2 38:1-40:2 10:1-40:2
+39:15 39:15-39:21 39:2-39:21 38:17-40:1 38:16-40:2 38:1-40:2 10:1-40:2
+39:21 39:15-39:21 39:2-39:21 38:17-40:1 38:16-40:2 38:1-40:2 10:1-40:2
+
+=== 0 tests/fixtures/parser/ast/html-comments01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/i18n-test-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/i18n-test-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/if-block01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/illegal/dot-in-bind01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/issue327-eslint-plugin-svelte-input.svelte	selection.txt
+
+=== 4516 tests/fixtures/parser/ast/kit-demo-home-input.svelte	selection.txt
+32:1 32:1-32:8 32:1-38:2 32:1-57:2
+32:8 32:1-32:8 32:1-38:2 32:1-57:2
+33:2 33:2-33:9 33:2-33:15 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+33:9 33:2-33:9 33:2-33:15 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+33:11 33:11-33:15 33:2-33:15 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+33:15 33:11-33:15 33:2-33:15 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+34:2 34:2-34:16 34:2-34:24 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+34:16 34:2-34:16 34:2-34:24 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+34:18 34:18-34:24 34:2-34:24 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+34:24 34:18-34:24 34:2-34:24 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+35:2 35:2-35:17 35:2-35:25 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+35:17 35:2-35:17 35:2-35:25 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+35:19 35:19-35:25 35:2-35:25 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+35:25 35:19-35:25 35:2-35:25 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+36:2 36:2-36:13 36:2-36:21 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+36:13 36:2-36:13 36:2-36:21 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+36:15 36:15-36:21 36:2-36:21 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+36:21 36:15-36:21 36:2-36:21 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+37:2 37:2-37:6 37:2-37:9 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+37:6 37:2-37:6 37:2-37:9 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+37:8 37:8-37:9 37:2-37:9 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+37:9 37:8-37:9 37:2-37:9 32:10-38:1 32:9-38:2 32:1-38:2 32:1-57:2
+40:1 40:1-40:3 40:1-42:2 32:1-57:2
+40:3 40:1-40:3 40:1-42:2 32:1-57:2
+41:2 41:2-41:7 41:2-41:13 40:5-42:1 40:4-42:2 40:1-42:2 32:1-57:2
+41:7 41:2-41:7 41:2-41:13 40:5-42:1 40:4-42:2 40:1-42:2 32:1-57:2
+41:9 41:9-41:13 41:2-41:13 40:5-42:1 40:4-42:2 40:1-42:2 32:1-57:2
+41:13 41:9-41:13 41:2-41:13 40:5-42:1 40:4-42:2 40:1-42:2 32:1-57:2
+44:1 44:1-44:9 44:1-49:2 32:1-57:2
+44:9 44:2-44:9 44:1-44:9 44:1-49:2 32:1-57:2
+45:2 45:2-45:10 45:2-45:20 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+45:10 45:2-45:10 45:2-45:20 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+45:12 45:12-45:20 45:2-45:20 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+45:20 45:12-45:20 45:2-45:20 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+46:2 46:2-46:7 46:2-46:13 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+46:7 46:2-46:7 46:2-46:13 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+46:9 46:9-46:13 46:2-46:13 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+46:13 46:9-46:13 46:2-46:13 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+47:2 47:2-47:8 47:2-47:11 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+47:8 47:2-47:8 47:2-47:11 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+47:10 47:10-47:11 47:2-47:11 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+47:11 47:10-47:11 47:2-47:11 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+48:2 48:2-48:9 48:2-48:40 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+48:9 48:2-48:9 48:2-48:40 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+48:11 48:11-48:12 48:11-48:40 48:2-48:40 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+48:40 48:39-48:40 48:11-48:40 48:2-48:40 44:11-49:1 44:10-49:2 44:1-49:2 32:1-57:2
+51:1 51:1-51:9 51:1-51:13 51:1-57:2 32:1-57:2
+51:10 51:10-51:13 51:1-51:13 51:1-57:2 32:1-57:2
+51:13 51:10-51:13 51:1-51:13 51:1-57:2 32:1-57:2
+52:2 52:2-52:10 52:2-52:20 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+52:10 52:2-52:10 52:2-52:20 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+52:12 52:12-52:20 52:2-52:20 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+52:20 52:12-52:20 52:2-52:20 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+53:2 53:2-53:7 53:2-53:13 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+53:7 53:2-53:7 53:2-53:13 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+53:9 53:9-53:13 53:2-53:13 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+53:13 53:9-53:13 53:2-53:13 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+54:2 54:2-54:8 54:2-54:14 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+54:8 54:2-54:8 54:2-54:14 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+54:10 54:10-54:14 54:2-54:14 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+54:14 54:10-54:14 54:2-54:14 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+55:2 55:2-55:5 55:2-55:8 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+55:5 55:2-55:5 55:2-55:8 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+55:7 55:7-55:8 55:2-55:8 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+55:8 55:7-55:8 55:2-55:8 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+56:2 56:2-56:9 56:2-56:16 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+56:9 56:2-56:9 56:2-56:16 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+56:11 56:11-56:16 56:2-56:16 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+56:16 56:11-56:16 56:2-56:16 51:15-57:1 51:14-57:2 51:1-57:2 32:1-57:2
+
+=== 0 tests/fixtures/parser/ast/let-directive01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/let-directive02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/let-directive03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/mustache-with-comment-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/nesting-script-tag01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/newline-in-blocks-input.svelte	selection.txt
+
+=== 418 tests/fixtures/parser/ast/postcss-input.svelte	selection.txt
+1:2 1:2-1:6 1:2-4:3
+1:6 1:2-1:6 1:2-4:3
+2:4 2:4-2:10 2:4-2:17 1:8-4:2 1:7-4:3 1:2-4:3
+2:10 2:4-2:10 2:4-2:17 1:8-4:2 1:7-4:3 1:2-4:3
+2:12 2:12-2:17 2:4-2:17 1:8-4:2 1:7-4:3 1:2-4:3
+2:17 2:12-2:17 2:4-2:17 1:8-4:2 1:7-4:3 1:2-4:3
+3:4 3:4-3:21 3:4-3:27 1:8-4:2 1:7-4:3 1:2-4:3
+3:21 3:4-3:21 3:4-3:27 1:8-4:2 1:7-4:3 1:2-4:3
+3:23 3:23-3:27 3:4-3:27 1:8-4:2 1:7-4:3 1:2-4:3
+3:27 3:23-3:27 3:4-3:27 1:8-4:2 1:7-4:3 1:2-4:3
+
+=== 0 tests/fixtures/parser/ast/props03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/props04-input.svelte	selection.txt
+
+=== 53 tests/fixtures/parser/ast/pug/each/each01-input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 tests/fixtures/parser/ast/pug/each/self-closing-template-input.svelte	selection.txt
+
+=== 77 tests/fixtures/parser/ast/sass-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 229 tests/fixtures/parser/ast/script-in-style-input.svelte	selection.txt
+1:0 1:0-1:1 1:0-3:1
+1:1 1:0-1:1 1:0-3:1
+2:4 2:4-2:11 2:4-2:33 1:3-3:0 1:2-3:1 1:0-3:1
+2:11 2:4-2:11 2:4-2:33 1:3-3:0 1:2-3:1 1:0-3:1
+2:13 2:13-2:33 2:4-2:33 1:3-3:0 1:2-3:1 1:0-3:1
+2:33 2:13-2:33 2:4-2:33 1:3-3:0 1:2-3:1 1:0-3:1
+
+=== 0 tests/fixtures/parser/ast/script-tag-input.svelte	selection.txt
+
+=== 53 tests/fixtures/parser/ast/self-closing-style01-input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 0 tests/fixtures/parser/ast/space-in-blocks-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/store-bindings-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/style-directive01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/style-directive02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/style-directive03-input.svelte	selection.txt
+
+=== 226 tests/fixtures/parser/ast/style-global01-input.svelte	selection.txt
+3:0 3:0-3:3 3:0-5:1
+3:3 3:0-3:3 3:0-5:1
+4:4 4:4-4:9 4:4-4:14 3:5-5:0 3:4-5:1 3:0-5:1
+4:9 4:4-4:9 4:4-4:14 3:5-5:0 3:4-5:1 3:0-5:1
+4:11 4:11-4:14 4:4-4:14 3:5-5:0 3:4-5:1 3:0-5:1
+4:14 4:11-4:14 4:4-4:14 3:5-5:0 3:4-5:1 3:0-5:1
+
+=== 489 tests/fixtures/parser/ast/style-global02-input.svelte	selection.txt
+3:0 3:0-3:3 3:0-7:1
+3:3 3:0-3:3 3:0-7:1
+4:4 4:4-4:5 4:4-4:9 4:4-6:5 3:5-7:0 3:4-7:1 3:0-7:1
+4:6 4:6-4:9 4:4-4:9 4:4-6:5 3:5-7:0 3:4-7:1 3:0-7:1
+4:9 4:6-4:9 4:4-4:9 4:4-6:5 3:5-7:0 3:4-7:1 3:0-7:1
+5:8 5:8-5:13 5:8-5:18 4:11-6:4 4:10-6:5 4:4-6:5 3:5-7:0 3:4-7:1 3:0-7:1
+5:13 5:8-5:13 5:8-5:18 4:11-6:4 4:10-6:5 4:4-6:5 3:5-7:0 3:4-7:1 3:0-7:1
+5:15 5:15-5:18 5:8-5:18 4:11-6:4 4:10-6:5 4:4-6:5 3:5-7:0 3:4-7:1 3:0-7:1
+5:18 5:15-5:18 5:8-5:18 4:11-6:4 4:10-6:5 4:4-6:5 3:5-7:0 3:4-7:1 3:0-7:1
+
+=== 223 tests/fixtures/parser/ast/style01-input.svelte	selection.txt
+1:0 1:0-1:3 1:0-3:1
+1:3 1:0-1:3 1:0-3:1
+2:2 2:2-2:7 2:2-2:12 1:5-3:0 1:4-3:1 1:0-3:1
+2:7 2:2-2:7 2:2-2:12 1:5-3:0 1:4-3:1 1:0-3:1
+2:9 2:9-2:12 2:2-2:12 1:5-3:0 1:4-3:1 1:0-3:1
+2:12 2:9-2:12 2:2-2:12 1:5-3:0 1:4-3:1 1:0-3:1
+
+=== 77 tests/fixtures/parser/ast/style02-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 tests/fixtures/parser/ast/svelte5/$bindable-used-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/$derived-in-template-with-ts01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/$derived-in-template-without-ts01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/$props-without-destructuring-runes-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/$props-without-destructuring-without-runes-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/$props-without-runes01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/async/boundaries-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach-ts-01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach-ts-02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach-ts-03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/attach04-ts-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/comments-in-tags01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/declaration-tag-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/fine-grained-reactivity/example01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/functions/01-untrack-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/01-counter-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/02-tracking-dependencies-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/03-untracking-dependencies-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/04-simple-component-props-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/05-advanced-component-props-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/old-vs-new/06-autoscroll-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-frozen-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/01-$state-is-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/02-$derived-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/02-2-$derived-by-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/03-1-$effect-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/03-2-$effect-tracking-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/04-$effect-pre-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/05-$props-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/06-$props-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/07-$props-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/08-$props-id-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/08-$props-id-ts-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/08-$props-ts-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/08-2-$bindable-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/08-3-$bindable-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/08-4-$bindable-ts-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/09-how-to-opt-in-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/10-$effect-root-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/11-1-$inspect-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/11-1-$inspect-ts-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/11-2-$inspect-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/11-2-$inspect-ts-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/11-3-$inspect-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/11-3-$inspect-ts-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/12-$inspect-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/runes/13-$inspect-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/03-snippet-scope-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/04-snippet-scope-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/05-snippet-scope-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/06-passing-snippets-to-components-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/07-passing-snippets-to-components-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/08-passing-snippets-to-components-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/09-passing-snippets-to-components-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/10-typing-snippets-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/10-typing-snippets-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/11-typing-snippets-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/snippets/11-typing-snippets-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/svelte-boundary/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/svelte-boundary/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/svelte-boundary/03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/svelte-boundary/04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/svelte-boundary/05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/template-syntax/03-each/01-each-blocks-without-an-item-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/template-syntax/03-each/02-each-blocks-without-an-item-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/template-syntax/03-each/03-each-blocks-without-an-item-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/template-syntax/11-bind/function-bindings/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/template-syntax/11-bind/function-bindings/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/universal-reactivity/01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/docs/universal-reactivity/02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/function-binding-with-comment01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/function-binding-with-comment02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/generics01-snippets-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/generics01-snippets-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/non-function-binding01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/non-function-binding02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/render01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/render02-optional-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/snippet01-hoist-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/snippet02-nesting-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/svelte-options/svelte-options01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/svelte-options/svelte-options02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$derived-by01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$derived-by01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$derived01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$derived01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$effect01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$effect01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$effectpre01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$effectpre01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$props01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$props01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$props02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$props02-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$state-flozen01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$state01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-$state01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-derived-in-snippet-declaration-tag-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event02-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event03-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event04-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event05-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event06-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event06-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event07-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event08-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-event08-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-snippet01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-snippet01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/svelte5/ts-snippet03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/template-curly-spacing-test-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/this-attr01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/this-attr02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/this-attr03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/this-attr04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/this-attr05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/trailing-comment01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots02-no-slot-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots02-no-slot-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots03-named-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots03-named-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots04-named-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-$$slots04-named-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-await-non-promise01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-await-non-promise01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-each01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-each01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event02-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event03-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event04-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event05-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event05-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event06-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event06-sveltev4-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-event06-type-output.svelte	selection.txt
+
+=== 53 tests/fixtures/parser/ast/ts-generics06-complex-type-output.svelte	error.txt
+Expected token =
+https://svelte.dev/e/expected_token
+
+=== 0 tests/fixtures/parser/ast/ts-let/ts-let01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-let/ts-let01-sveltev4-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-let/ts-let01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-promise01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-promise01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-promise02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-promise02-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-shorthand-attr01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-shorthand-attr01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-slot-binding01-input-child.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-slot-binding01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-slot-binding01-sveltev4-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-slot-binding01-sveltev4-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-slot-binding01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-store01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-store01-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-store02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-store02-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-store03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-store03-type-output.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-tokens-bug-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-use01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/ts-use01-type-output.svelte	selection.txt
+
+=== 2408 tests/fixtures/parser/ast/tutorial/actions-input.svelte	selection.txt
+28:1 28:1-28:5 28:1-39:2
+28:5 28:2-28:5 28:1-28:5 28:1-39:2
+29:2 29:2-29:9 29:2-29:16 28:7-39:1 28:6-39:2 28:1-39:2
+29:9 29:2-29:9 29:2-29:16 28:7-39:1 28:6-39:2 28:1-39:2
+29:11 29:11-29:16 29:2-29:16 28:7-39:1 28:6-39:2 28:1-39:2
+29:16 29:11-29:16 29:2-29:16 28:7-39:1 28:6-39:2 28:1-39:2
+30:2 30:2-30:10 30:2-30:17 28:7-39:1 28:6-39:2 28:1-39:2
+30:10 30:2-30:10 30:2-30:17 28:7-39:1 28:6-39:2 28:1-39:2
+30:12 30:12-30:17 30:2-30:17 28:7-39:1 28:6-39:2 28:1-39:2
+30:17 30:12-30:17 30:2-30:17 28:7-39:1 28:6-39:2 28:1-39:2
+31:2 31:2-31:10 31:2-31:20 28:7-39:1 28:6-39:2 28:1-39:2
+31:10 31:2-31:10 31:2-31:20 28:7-39:1 28:6-39:2 28:1-39:2
+31:12 31:12-31:20 31:2-31:20 28:7-39:1 28:6-39:2 28:1-39:2
+31:20 31:12-31:20 31:2-31:20 28:7-39:1 28:6-39:2 28:1-39:2
+32:2 32:2-32:7 32:2-32:21 28:7-39:1 28:6-39:2 28:1-39:2
+32:7 32:2-32:7 32:2-32:21 28:7-39:1 28:6-39:2 28:1-39:2
+32:9 32:9-32:12 32:9-32:21 32:2-32:21 28:7-39:1 28:6-39:2 28:1-39:2
+32:21 32:9-32:21 32:2-32:21 28:7-39:1 28:6-39:2 28:1-39:2
+33:2 33:2-33:8 33:2-33:23 28:7-39:1 28:6-39:2 28:1-39:2
+33:8 33:2-33:8 33:2-33:23 28:7-39:1 28:6-39:2 28:1-39:2
+33:10 33:10-33:13 33:10-33:23 33:2-33:23 28:7-39:1 28:6-39:2 28:1-39:2
+33:23 33:10-33:23 33:2-33:23 28:7-39:1 28:6-39:2 28:1-39:2
+34:2 34:2-34:6 34:2-34:36 28:7-39:1 28:6-39:2 28:1-39:2
+34:6 34:2-34:6 34:2-34:36 28:7-39:1 28:6-39:2 28:1-39:2
+34:8 34:8-34:12 34:8-34:36 34:2-34:36 28:7-39:1 28:6-39:2 28:1-39:2
+34:36 34:8-34:36 34:2-34:36 28:7-39:1 28:6-39:2 28:1-39:2
+35:2 35:2-35:5 35:2-35:36 28:7-39:1 28:6-39:2 28:1-39:2
+35:5 35:2-35:5 35:2-35:36 28:7-39:1 28:6-39:2 28:1-39:2
+35:7 35:7-35:11 35:7-35:36 35:2-35:36 28:7-39:1 28:6-39:2 28:1-39:2
+35:36 35:7-35:36 35:2-35:36 28:7-39:1 28:6-39:2 28:1-39:2
+36:2 36:2-36:15 36:2-36:20 28:7-39:1 28:6-39:2 28:1-39:2
+36:15 36:2-36:15 36:2-36:20 28:7-39:1 28:6-39:2 28:1-39:2
+36:17 36:17-36:20 36:2-36:20 28:7-39:1 28:6-39:2 28:1-39:2
+36:20 36:17-36:20 36:2-36:20 28:7-39:1 28:6-39:2 28:1-39:2
+37:2 37:2-37:18 37:2-37:27 28:7-39:1 28:6-39:2 28:1-39:2
+37:18 37:2-37:18 37:2-37:27 28:7-39:1 28:6-39:2 28:1-39:2
+37:20 37:20-37:27 37:2-37:27 28:7-39:1 28:6-39:2 28:1-39:2
+37:27 37:20-37:27 37:2-37:27 28:7-39:1 28:6-39:2 28:1-39:2
+38:2 38:2-38:8 38:2-38:14 28:7-39:1 28:6-39:2 28:1-39:2
+38:8 38:2-38:8 38:2-38:14 28:7-39:1 28:6-39:2 28:1-39:2
+38:10 38:10-38:14 38:2-38:14 28:7-39:1 28:6-39:2 28:1-39:2
+38:14 38:10-38:14 38:2-38:14 28:7-39:1 28:6-39:2 28:1-39:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/adding-parameters-to-actions-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/adding-parameters-to-transitions-input.svelte	selection.txt
+
+=== 6149 tests/fixtures/parser/ast/tutorial/animate-input.svelte	selection.txt
+95:1 95:1-95:7 95:1-101:2 95:1-156:2
+95:7 95:2-95:7 95:1-95:7 95:1-101:2 95:1-156:2
+96:2 96:2-96:9 96:2-96:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+96:9 96:2-96:9 96:2-96:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+96:11 96:11-96:15 96:2-96:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+96:15 96:11-96:15 96:2-96:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+97:2 97:2-97:23 97:2-97:32 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+97:23 97:2-97:23 97:2-97:32 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+97:25 97:25-97:28 97:25-97:32 97:2-97:32 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+97:32 97:29-97:32 97:25-97:32 97:2-97:32 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+98:2 98:2-98:10 98:2-98:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+98:10 98:2-98:10 98:2-98:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+98:12 98:12-98:15 98:2-98:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+98:15 98:12-98:15 98:2-98:15 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+99:2 99:2-99:11 99:2-99:17 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+99:11 99:2-99:11 99:2-99:17 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+99:13 99:13-99:17 99:2-99:17 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+99:17 99:13-99:17 99:2-99:17 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+100:2 100:2-100:8 100:2-100:16 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+100:8 100:2-100:8 100:2-100:16 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+100:10 100:10-100:11 100:10-100:16 100:2-100:16 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+100:16 100:12-100:16 100:10-100:16 100:2-100:16 95:9-101:1 95:8-101:2 95:1-101:2 95:1-156:2
+103:1 103:1-103:7 103:1-103:15 103:1-106:2 95:1-156:2
+103:10 103:10-103:15 103:1-103:15 103:1-106:2 95:1-156:2
+103:15 103:10-103:15 103:1-103:15 103:1-106:2 95:1-156:2
+104:2 104:2-104:11 104:2-104:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+104:11 104:2-104:11 104:2-104:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+104:13 104:13-104:18 104:2-104:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+104:18 104:13-104:18 104:2-104:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+105:2 105:2-105:13 105:2-105:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+105:13 105:2-105:13 105:2-105:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+105:15 105:15-105:16 105:15-105:18 105:2-105:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+105:18 105:17-105:18 105:15-105:18 105:2-105:18 103:17-106:1 103:16-106:2 103:1-106:2 95:1-156:2
+108:1 108:1-108:3 108:1-113:2 95:1-156:2
+108:3 108:1-108:3 108:1-113:2 95:1-156:2
+109:2 109:2-109:11 109:2-109:16 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+109:11 109:2-109:11 109:2-109:16 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+109:13 109:13-109:16 109:2-109:16 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+109:16 109:13-109:16 109:2-109:16 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+110:2 110:2-110:13 110:2-110:18 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+110:13 110:2-110:13 110:2-110:18 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+110:15 110:15-110:18 110:2-110:18 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+110:18 110:15-110:18 110:2-110:18 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+111:2 111:2-111:13 111:2-111:19 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+111:13 111:2-111:13 111:2-111:19 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+111:15 111:15-111:19 111:2-111:19 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+111:19 111:15-111:19 111:2-111:19 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+112:2 112:2-112:8 112:2-112:21 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+112:8 112:2-112:8 112:2-112:21 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+112:10 112:10-112:11 112:10-112:21 112:2-112:21 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+112:21 112:20-112:21 112:10-112:21 112:2-112:21 108:5-113:1 108:4-113:2 108:1-113:2 95:1-156:2
+115:1 115:1-115:6 115:1-125:2 95:1-156:2
+115:6 115:1-115:6 115:1-125:2 95:1-156:2
+116:2 116:2-116:10 116:2-116:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+116:10 116:2-116:10 116:2-116:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+116:12 116:12-116:20 116:2-116:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+116:20 116:12-116:20 116:2-116:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+117:2 117:2-117:13 117:2-117:18 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+117:13 117:2-117:13 117:2-117:18 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+117:15 117:15-117:18 117:2-117:18 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+117:18 117:15-117:18 117:2-117:18 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+118:2 118:2-118:9 118:2-118:32 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+118:9 118:2-118:9 118:2-118:32 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+118:11 118:11-118:16 118:11-118:32 118:2-118:32 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+118:32 118:29-118:32 118:11-118:32 118:2-118:32 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+119:2 119:2-119:8 119:2-119:21 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+119:8 119:2-119:8 119:2-119:21 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+119:10 119:10-119:11 119:10-119:21 119:2-119:21 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+119:21 119:20-119:21 119:10-119:21 119:2-119:21 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+120:2 120:2-120:15 120:2-120:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+120:15 120:2-120:15 120:2-120:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+120:17 120:17-120:20 120:2-120:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+120:20 120:17-120:20 120:2-120:20 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+121:2 121:2-121:13 121:2-121:19 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+121:13 121:2-121:13 121:2-121:19 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+121:15 121:15-121:19 121:2-121:19 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+121:19 121:15-121:19 121:2-121:19 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+122:2 122:2-122:8 122:2-122:37 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+122:8 122:2-122:8 122:2-122:37 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+122:10 122:10-122:13 122:10-122:37 122:2-122:37 115:8-125:1 115:7-125:2 115:1-125:2 95:1-156:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/auto-subscriptions01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/await-blocks-input.svelte	selection.txt
+
+=== 1247 tests/fixtures/parser/ast/tutorial/bind-this-input.svelte	selection.txt
+39:1 39:1-39:7 39:1-45:2
+39:7 39:1-39:7 39:1-45:2
+40:2 40:2-40:7 40:2-40:13 39:9-45:1 39:8-45:2 39:1-45:2
+40:7 40:2-40:7 40:2-40:13 39:9-45:1 39:8-45:2 39:1-45:2
+40:9 40:9-40:13 40:2-40:13 39:9-45:1 39:8-45:2 39:1-45:2
+40:13 40:9-40:13 40:2-40:13 39:9-45:1 39:8-45:2 39:1-45:2
+41:2 41:2-41:8 41:2-41:14 39:9-45:1 39:8-45:2 39:1-45:2
+41:8 41:2-41:8 41:2-41:14 39:9-45:1 39:8-45:2 39:1-45:2
+41:10 41:10-41:14 41:2-41:14 39:9-45:1 39:8-45:2 39:1-45:2
+41:14 41:10-41:14 41:2-41:14 39:9-45:1 39:8-45:2 39:1-45:2
+42:2 42:2-42:18 42:2-42:24 39:9-45:1 39:8-45:2 39:1-45:2
+42:18 42:2-42:18 42:2-42:24 39:9-45:1 39:8-45:2 39:1-45:2
+42:20 42:20-42:24 42:2-42:24 39:9-45:1 39:8-45:2 39:1-45:2
+42:24 42:20-42:24 42:2-42:24 39:9-45:1 39:8-45:2 39:1-45:2
+43:2 43:2-43:14 43:2-43:59 39:9-45:1 39:8-45:2 39:1-45:2
+43:14 43:2-43:14 43:2-43:59 39:9-45:1 39:8-45:2 39:1-45:2
+43:16 43:16-43:41 43:16-43:59 43:2-43:59 39:9-45:1 39:8-45:2 39:1-45:2
+43:59 43:50-43:59 43:16-43:59 43:2-43:59 39:9-45:1 39:8-45:2 39:1-45:2
+44:2 44:2-44:6 44:2-44:51 39:9-45:1 39:8-45:2 39:1-45:2
+44:6 44:2-44:6 44:2-44:51 39:9-45:1 39:8-45:2 39:1-45:2
+44:8 44:8-44:33 44:8-44:51 44:2-44:51 39:9-45:1 39:8-45:2 39:1-45:2
+44:51 44:42-44:51 44:8-44:51 44:2-44:51 39:9-45:1 39:8-45:2 39:1-45:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/checkbox-inputs-input.svelte	selection.txt
+
+=== 237 tests/fixtures/parser/ast/tutorial/class-shorthand-input.svelte	selection.txt
+5:1 5:1-5:5 5:1-7:2
+5:5 5:2-5:5 5:1-5:5 5:1-7:2
+6:2 6:2-6:11 6:2-6:16 5:7-7:1 5:6-7:2 5:1-7:2
+6:11 6:2-6:11 6:2-6:16 5:7-7:1 5:6-7:2 5:1-7:2
+6:13 6:13-6:16 6:2-6:16 5:7-7:1 5:6-7:2 5:1-7:2
+6:16 6:13-6:16 6:2-6:16 5:7-7:1 5:6-7:2 5:1-7:2
+
+=== 876 tests/fixtures/parser/ast/tutorial/classes-input.svelte	selection.txt
+5:1 5:1-5:7 5:1-7:2 5:1-12:2
+5:7 5:1-5:7 5:1-7:2 5:1-12:2
+6:2 6:2-6:9 6:2-6:16 5:9-7:1 5:8-7:2 5:1-7:2 5:1-12:2
+6:9 6:2-6:9 6:2-6:16 5:9-7:1 5:8-7:2 5:1-7:2 5:1-12:2
+6:11 6:11-6:16 6:2-6:16 5:9-7:1 5:8-7:2 5:1-7:2 5:1-12:2
+6:16 6:11-6:16 6:2-6:16 5:9-7:1 5:8-7:2 5:1-7:2 5:1-12:2
+9:1 9:1-9:10 9:1-12:2 5:1-12:2
+9:10 9:2-9:10 9:1-9:10 9:1-12:2 5:1-12:2
+10:2 10:2-10:18 10:2-10:27 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+10:18 10:2-10:18 10:2-10:27 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+10:20 10:20-10:27 10:2-10:27 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+10:27 10:20-10:27 10:2-10:27 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+11:2 11:2-11:7 11:2-11:14 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+11:7 11:2-11:7 11:2-11:14 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+11:9 11:9-11:14 11:2-11:14 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+11:14 11:9-11:14 11:2-11:14 9:12-12:1 9:11-12:2 9:1-12:2 5:1-12:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/component-events01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/component-events02-input.svelte	selection.txt
+
+=== 970 tests/fixtures/parser/ast/tutorial/congratulations-input.svelte	selection.txt
+36:1 36:1-36:14 36:1-38:2 36:1-43:2
+36:14 36:1-36:14 36:1-38:2 36:1-43:2
+37:2 37:2-37:10 37:2-37:18 36:16-38:1 36:15-38:2 36:1-38:2 36:1-43:2
+37:10 37:2-37:10 37:2-37:18 36:16-38:1 36:15-38:2 36:1-38:2 36:1-43:2
+37:12 37:12-37:18 37:2-37:18 36:16-38:1 36:15-38:2 36:1-38:2 36:1-43:2
+37:18 37:12-37:18 37:2-37:18 36:16-38:1 36:15-38:2 36:1-38:2 36:1-43:2
+40:1 40:1-40:5 40:1-43:2 36:1-43:2
+40:5 40:1-40:5 40:1-43:2 36:1-43:2
+41:2 41:2-41:10 41:2-41:20 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+41:10 41:2-41:10 41:2-41:20 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+41:12 41:12-41:20 41:2-41:20 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+41:20 41:12-41:20 41:2-41:20 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+42:2 42:2-42:11 42:2-42:16 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+42:11 42:2-42:11 42:2-42:16 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+42:13 42:13-42:16 42:2-42:16 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+42:16 42:13-42:16 42:2-42:16 40:7-43:1 40:6-43:2 40:1-43:2 36:1-43:2
+
+=== 750 tests/fixtures/parser/ast/tutorial/contenteditable-bindings-input.svelte	selection.txt
+9:1 9:1-9:18 9:1-13:2
+9:18 9:1-9:18 9:1-13:2
+10:2 10:2-10:9 10:2-10:16 9:20-13:1 9:19-13:2 9:1-13:2
+10:9 10:2-10:9 10:2-10:16 9:20-13:1 9:19-13:2 9:1-13:2
+10:11 10:11-10:16 10:2-10:16 9:20-13:1 9:19-13:2 9:1-13:2
+10:16 10:11-10:16 10:2-10:16 9:20-13:1 9:19-13:2 9:1-13:2
+11:2 11:2-11:8 11:2-11:24 9:20-13:1 9:19-13:2 9:1-13:2
+11:8 11:2-11:8 11:2-11:24 9:20-13:1 9:19-13:2 9:1-13:2
+11:10 11:10-11:13 11:10-11:24 11:2-11:24 9:20-13:1 9:19-13:2 9:1-13:2
+11:24 11:20-11:24 11:10-11:24 11:2-11:24 9:20-13:1 9:19-13:2 9:1-13:2
+12:2 12:2-12:15 12:2-12:20 9:20-13:1 9:19-13:2 9:1-13:2
+12:15 12:2-12:15 12:2-12:20 9:20-13:1 9:19-13:2 9:1-13:2
+12:17 12:17-12:20 12:2-12:20 9:20-13:1 9:19-13:2 9:1-13:2
+12:20 12:17-12:20 12:2-12:20 9:20-13:1 9:19-13:2 9:1-13:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/context-api01-input.svelte	selection.txt
+
+=== 2109 tests/fixtures/parser/ast/tutorial/custom-css-transitions01-input.svelte	selection.txt
+25:1 25:1-25:10 25:1-30:2 25:1-36:2
+25:10 25:2-25:10 25:1-25:10 25:1-30:2 25:1-36:2
+26:2 26:2-26:10 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+26:10 26:2-26:10 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+26:12 26:12-26:20 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+26:20 26:12-26:20 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:2 27:2-27:6 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:6 27:2-27:6 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:8 27:8-27:11 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:11 27:8-27:11 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:2 28:2-28:5 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:5 28:2-28:5 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:7 28:7-28:10 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:10 28:7-28:10 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:2 29:2-29:11 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:11 29:2-29:11 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:13 29:13-29:22 29:13-29:33 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:33 29:13-29:33 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+32:1 32:1-32:5 32:1-36:2 25:1-36:2
+32:5 32:1-32:5 32:1-36:2 25:1-36:2
+33:2 33:2-33:10 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+33:10 33:2-33:10 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+33:12 33:12-33:20 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+33:20 33:12-33:20 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:2 34:2-34:11 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:11 34:2-34:11 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:13 34:13-34:22 34:13-34:33 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:33 34:13-34:33 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:2 35:2-35:11 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:11 35:2-35:11 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:13 35:13-35:16 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:16 35:13-35:16 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+
+=== 2109 tests/fixtures/parser/ast/tutorial/custom-css-transitions02-input.svelte	selection.txt
+25:1 25:1-25:10 25:1-30:2 25:1-36:2
+25:10 25:2-25:10 25:1-25:10 25:1-30:2 25:1-36:2
+26:2 26:2-26:10 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+26:10 26:2-26:10 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+26:12 26:12-26:20 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+26:20 26:12-26:20 26:2-26:20 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:2 27:2-27:6 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:6 27:2-27:6 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:8 27:8-27:11 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+27:11 27:8-27:11 27:2-27:11 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:2 28:2-28:5 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:5 28:2-28:5 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:7 28:7-28:10 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+28:10 28:7-28:10 28:2-28:10 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:2 29:2-29:11 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:11 29:2-29:11 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:13 29:13-29:22 29:13-29:33 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+29:33 29:13-29:33 29:2-29:33 25:12-30:1 25:11-30:2 25:1-30:2 25:1-36:2
+32:1 32:1-32:5 32:1-36:2 25:1-36:2
+32:5 32:1-32:5 32:1-36:2 25:1-36:2
+33:2 33:2-33:10 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+33:10 33:2-33:10 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+33:12 33:12-33:20 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+33:20 33:12-33:20 33:2-33:20 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:2 34:2-34:11 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:11 34:2-34:11 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:13 34:13-34:22 34:13-34:33 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+34:33 34:13-34:33 34:2-34:33 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:2 35:2-35:11 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:11 35:2-35:11 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:13 35:13-35:16 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+35:16 35:13-35:16 35:2-35:16 32:7-36:1 32:6-36:2 32:1-36:2 25:1-36:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/custom-js-transitions-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/custom-stores-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/debug01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/debug02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/declaring-props01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/default-values01-input.svelte	selection.txt
+
+=== 6001 tests/fixtures/parser/ast/tutorial/deferred-transitions-input.svelte	selection.txt
+90:1 90:1-90:7 90:1-96:2 90:1-151:2
+90:7 90:2-90:7 90:1-90:7 90:1-96:2 90:1-151:2
+91:2 91:2-91:9 91:2-91:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+91:9 91:2-91:9 91:2-91:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+91:11 91:11-91:15 91:2-91:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+91:15 91:11-91:15 91:2-91:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+92:2 92:2-92:23 92:2-92:32 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+92:23 92:2-92:23 92:2-92:32 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+92:25 92:25-92:28 92:25-92:32 92:2-92:32 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+92:32 92:29-92:32 92:25-92:32 92:2-92:32 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+93:2 93:2-93:10 93:2-93:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+93:10 93:2-93:10 93:2-93:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+93:12 93:12-93:15 93:2-93:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+93:15 93:12-93:15 93:2-93:15 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+94:2 94:2-94:11 94:2-94:17 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+94:11 94:2-94:11 94:2-94:17 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+94:13 94:13-94:17 94:2-94:17 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+94:17 94:13-94:17 94:2-94:17 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+95:2 95:2-95:8 95:2-95:16 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+95:8 95:2-95:8 95:2-95:16 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+95:10 95:10-95:11 95:10-95:16 95:2-95:16 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+95:16 95:12-95:16 95:10-95:16 95:2-95:16 90:9-96:1 90:8-96:2 90:1-96:2 90:1-151:2
+98:1 98:1-98:7 98:1-98:15 98:1-101:2 90:1-151:2
+98:10 98:10-98:15 98:1-98:15 98:1-101:2 90:1-151:2
+98:15 98:10-98:15 98:1-98:15 98:1-101:2 90:1-151:2
+99:2 99:2-99:11 99:2-99:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+99:11 99:2-99:11 99:2-99:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+99:13 99:13-99:18 99:2-99:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+99:18 99:13-99:18 99:2-99:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+100:2 100:2-100:13 100:2-100:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+100:13 100:2-100:13 100:2-100:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+100:15 100:15-100:16 100:15-100:18 100:2-100:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+100:18 100:17-100:18 100:15-100:18 100:2-100:18 98:17-101:1 98:16-101:2 98:1-101:2 90:1-151:2
+103:1 103:1-103:3 103:1-108:2 90:1-151:2
+103:3 103:1-103:3 103:1-108:2 90:1-151:2
+104:2 104:2-104:11 104:2-104:16 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+104:11 104:2-104:11 104:2-104:16 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+104:13 104:13-104:16 104:2-104:16 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+104:16 104:13-104:16 104:2-104:16 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+105:2 105:2-105:13 105:2-105:18 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+105:13 105:2-105:13 105:2-105:18 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+105:15 105:15-105:18 105:2-105:18 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+105:18 105:15-105:18 105:2-105:18 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+106:2 106:2-106:13 106:2-106:19 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+106:13 106:2-106:13 106:2-106:19 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+106:15 106:15-106:19 106:2-106:19 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+106:19 106:15-106:19 106:2-106:19 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+107:2 107:2-107:8 107:2-107:21 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+107:8 107:2-107:8 107:2-107:21 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+107:10 107:10-107:11 107:10-107:21 107:2-107:21 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+107:21 107:20-107:21 107:10-107:21 107:2-107:21 103:5-108:1 103:4-108:2 103:1-108:2 90:1-151:2
+110:1 110:1-110:6 110:1-120:2 90:1-151:2
+110:6 110:1-110:6 110:1-120:2 90:1-151:2
+111:2 111:2-111:10 111:2-111:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+111:10 111:2-111:10 111:2-111:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+111:12 111:12-111:20 111:2-111:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+111:20 111:12-111:20 111:2-111:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+112:2 112:2-112:13 112:2-112:18 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+112:13 112:2-112:13 112:2-112:18 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+112:15 112:15-112:18 112:2-112:18 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+112:18 112:15-112:18 112:2-112:18 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+113:2 113:2-113:9 113:2-113:32 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+113:9 113:2-113:9 113:2-113:32 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+113:11 113:11-113:16 113:11-113:32 113:2-113:32 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+113:32 113:29-113:32 113:11-113:32 113:2-113:32 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+114:2 114:2-114:8 114:2-114:21 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+114:8 114:2-114:8 114:2-114:21 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+114:10 114:10-114:11 114:10-114:21 114:2-114:21 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+114:21 114:20-114:21 114:10-114:21 114:2-114:21 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+115:2 115:2-115:15 115:2-115:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+115:15 115:2-115:15 115:2-115:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+115:17 115:17-115:20 115:2-115:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+115:20 115:17-115:20 115:2-115:20 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+116:2 116:2-116:13 116:2-116:19 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+116:13 116:2-116:13 116:2-116:19 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+116:15 116:15-116:19 116:2-116:19 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+116:19 116:15-116:19 116:2-116:19 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+117:2 117:2-117:8 117:2-117:37 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+117:8 117:2-117:8 117:2-117:37 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+117:10 117:10-117:13 117:10-117:37 117:2-117:37 110:8-120:1 110:7-120:2 110:1-120:2 90:1-151:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/derived-stores-input.svelte	selection.txt
+
+=== 963 tests/fixtures/parser/ast/tutorial/dimensions-input.svelte	selection.txt
+8:1 8:1-8:6 8:1-8:26 8:1-10:32
+8:6 8:1-8:6 8:1-8:26 8:1-10:32
+8:9 8:9-8:16 8:9-8:23 8:8-8:25 8:7-8:26 8:1-8:26 8:1-10:32
+8:16 8:9-8:16 8:9-8:23 8:8-8:25 8:7-8:26 8:1-8:26 8:1-10:32
+8:18 8:18-8:23 8:9-8:23 8:8-8:25 8:7-8:26 8:1-8:26 8:1-10:32
+8:23 8:18-8:23 8:9-8:23 8:8-8:25 8:7-8:26 8:1-8:26 8:1-10:32
+9:1 9:1-9:4 9:1-9:31 8:1-10:32
+9:4 9:1-9:4 9:1-9:31 8:1-10:32
+9:7 9:7-9:14 9:7-9:28 9:6-9:30 9:5-9:31 9:1-9:31 8:1-10:32
+9:14 9:7-9:14 9:7-9:28 9:6-9:30 9:5-9:31 9:1-9:31 8:1-10:32
+9:16 9:16-9:28 9:7-9:28 9:6-9:30 9:5-9:31 9:1-9:31 8:1-10:32
+9:28 9:16-9:28 9:7-9:28 9:6-9:30 9:5-9:31 9:1-9:31 8:1-10:32
+10:1 10:1-10:5 10:1-10:32 8:1-10:32
+10:5 10:1-10:5 10:1-10:32 8:1-10:32
+10:8 10:8-10:18 10:8-10:29 10:7-10:31 10:6-10:32 10:1-10:32 8:1-10:32
+10:18 10:8-10:18 10:8-10:29 10:7-10:31 10:6-10:32 10:1-10:32 8:1-10:32
+10:20 10:20-10:29 10:8-10:29 10:7-10:31 10:6-10:32 10:1-10:32 8:1-10:32
+10:29 10:20-10:29 10:8-10:29 10:7-10:31 10:6-10:32 10:1-10:32 8:1-10:32
+
+=== 0 tests/fixtures/parser/ast/tutorial/dom-event-forwarding01-input.svelte	selection.txt
+
+=== 3186 tests/fixtures/parser/ast/tutorial/dom-event-forwarding02-input.svelte	selection.txt
+1:1 1:1-1:7 1:1-12:2 1:1-16:2
+1:7 1:1-1:7 1:1-12:2 1:1-16:2
+2:2 2:2-2:8 2:2-2:14 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+2:8 2:2-2:8 2:2-2:14 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+2:10 2:10-2:14 2:2-2:14 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+2:14 2:10-2:14 2:2-2:14 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+3:2 3:2-3:7 3:2-3:13 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+3:7 3:2-3:7 3:2-3:13 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+3:9 3:9-3:13 3:2-3:13 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+3:13 3:9-3:13 3:2-3:13 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+4:2 4:2-4:18 4:2-4:24 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+4:18 4:2-4:18 4:2-4:24 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+4:20 4:20-4:24 4:2-4:24 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+4:24 4:20-4:24 4:2-4:24 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+5:2 5:2-5:14 5:2-5:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+5:14 5:2-5:14 5:2-5:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+5:16 5:16-5:23 5:2-5:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+5:23 5:16-5:23 5:2-5:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+6:2 6:2-6:7 6:2-6:16 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+6:7 6:2-6:7 6:2-6:16 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+6:9 6:9-6:16 6:2-6:16 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+6:16 6:9-6:16 6:2-6:16 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+7:2 7:2-7:11 7:2-7:20 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+7:11 7:2-7:11 7:2-7:20 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+7:13 7:13-7:20 7:2-7:20 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+7:20 7:13-7:20 7:2-7:20 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+8:2 8:2-8:18 8:2-8:72 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+8:18 8:2-8:18 8:2-8:72 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+8:20 8:20-8:35 8:20-8:72 8:2-8:72 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+8:72 8:20-8:72 8:2-8:72 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+9:2 9:2-9:21 9:2-9:27 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+9:21 9:2-9:21 9:2-9:27 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+9:23 9:23-9:27 9:2-9:27 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+9:27 9:23-9:27 9:2-9:27 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+10:2 10:2-10:17 10:2-10:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+10:17 10:2-10:17 10:2-10:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+10:19 10:19-10:23 10:2-10:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+10:23 10:19-10:23 10:2-10:23 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+11:2 11:2-11:12 11:2-11:42 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+11:12 11:2-11:12 11:2-11:42 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+11:14 11:14-11:24 11:14-11:42 11:2-11:42 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+11:42 11:31-11:42 11:14-11:42 11:2-11:42 1:9-12:1 1:8-12:2 1:1-12:2 1:1-16:2
+13:1 13:1-13:7 13:1-13:13 13:1-16:2 1:1-16:2
+13:7 13:7-13:13 13:1-13:13 13:1-16:2 1:1-16:2
+13:13 13:8-13:13 13:7-13:13 13:1-13:13 13:1-16:2 1:1-16:2
+14:2 14:2-14:21 14:2-14:24 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+14:21 14:2-14:21 14:2-14:24 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+14:23 14:23-14:24 14:2-14:24 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+14:24 14:23-14:24 14:2-14:24 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+15:2 15:2-15:7 15:2-15:13 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+15:7 15:2-15:7 15:2-15:13 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+15:9 15:9-15:13 15:2-15:13 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+15:13 15:9-15:13 15:2-15:13 13:15-16:1 13:14-16:2 13:1-16:2 1:1-16:2
+
+=== 549 tests/fixtures/parser/ast/tutorial/dom-events-input.svelte	selection.txt
+10:1 10:1-10:4 10:1-10:35
+10:4 10:1-10:4 10:1-10:35
+10:7 10:7-10:12 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:12 10:7-10:12 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:14 10:14-10:18 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:18 10:14-10:18 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:20 10:20-10:26 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+10:26 10:20-10:26 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+10:28 10:28-10:32 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+10:32 10:28-10:32 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+
+=== 0 tests/fixtures/parser/ast/tutorial/dynamic-attributes-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/each-blocks01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/each-blocks02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/else-blocks-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/else-if-blocks01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/else-if-blocks02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/event-forwarding01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/event-forwarding03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/event-forwarding04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/event-modifiers-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/group-inputs-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/html-tags01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/html-tags02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/if-blocks-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/in-and-out-input.svelte	selection.txt
+
+=== 549 tests/fixtures/parser/ast/tutorial/inline-handlers-input.svelte	selection.txt
+10:1 10:1-10:4 10:1-10:35
+10:4 10:1-10:4 10:1-10:35
+10:7 10:7-10:12 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:12 10:7-10:12 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:14 10:14-10:18 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:18 10:14-10:18 10:7-10:18 10:6-10:34 10:5-10:35 10:1-10:35
+10:20 10:20-10:26 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+10:26 10:20-10:26 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+10:28 10:28-10:32 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+10:32 10:28-10:32 10:20-10:32 10:6-10:34 10:5-10:35 10:1-10:35
+
+=== 0 tests/fixtures/parser/ast/tutorial/keyed-each-blocks-input.svelte	selection.txt
+
+=== 529 tests/fixtures/parser/ast/tutorial/local-transitions-input.svelte	selection.txt
+9:1 9:1-9:4 9:1-12:2
+9:4 9:1-9:4 9:1-12:2
+10:2 10:2-10:9 10:2-10:18 9:6-12:1 9:5-12:2 9:1-12:2
+10:9 10:2-10:9 10:2-10:18 9:6-12:1 9:5-12:2 9:1-12:2
+10:11 10:11-10:16 10:11-10:18 10:2-10:18 9:6-12:1 9:5-12:2 9:1-12:2
+10:18 10:17-10:18 10:11-10:18 10:2-10:18 9:6-12:1 9:5-12:2 9:1-12:2
+11:2 11:2-11:12 11:2-11:28 9:6-12:1 9:5-12:2 9:1-12:2
+11:12 11:2-11:12 11:2-11:28 9:6-12:1 9:5-12:2 9:1-12:2
+11:14 11:14-11:17 11:14-11:28 11:2-11:28 9:6-12:1 9:5-12:2 9:1-12:2
+11:28 11:24-11:28 11:14-11:28 11:2-11:28 9:6-12:1 9:5-12:2 9:1-12:2
+
+=== 5215 tests/fixtures/parser/ast/tutorial/media-elements-input.svelte	selection.txt
+54:1 54:1-54:4 54:1-56:2 54:1-103:2
+54:4 54:1-54:4 54:1-56:2 54:1-103:2
+55:2 55:2-55:10 55:2-55:20 54:6-56:1 54:5-56:2 54:1-56:2 54:1-103:2
+55:10 55:2-55:10 55:2-55:20 54:6-56:1 54:5-56:2 54:1-56:2 54:1-103:2
+55:12 55:12-55:20 55:2-55:20 54:6-56:1 54:5-56:2 54:1-56:2 54:1-103:2
+55:20 55:12-55:20 55:2-55:20 54:6-56:1 54:5-56:2 54:1-56:2 54:1-103:2
+58:1 58:1-58:10 58:1-63:2 54:1-103:2
+58:10 58:2-58:10 58:1-58:10 58:1-63:2 54:1-103:2
+59:2 59:2-59:10 59:2-59:20 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+59:10 59:2-59:10 59:2-59:20 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+59:12 59:12-59:20 59:2-59:20 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+59:20 59:12-59:20 59:2-59:20 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+60:2 60:2-60:5 60:2-60:8 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+60:5 60:2-60:5 60:2-60:8 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+60:7 60:7-60:8 60:2-60:8 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+60:8 60:7-60:8 60:2-60:8 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+61:2 61:2-61:7 61:2-61:13 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+61:7 61:2-61:7 61:2-61:13 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+61:9 61:9-61:13 61:2-61:13 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+61:13 61:9-61:13 61:2-61:13 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+62:2 62:2-62:12 62:2-62:24 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+62:12 62:2-62:12 62:2-62:24 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+62:14 62:14-62:21 62:14-62:24 62:2-62:24 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+62:24 62:22-62:24 62:14-62:24 62:2-62:24 58:12-63:1 58:11-63:2 58:1-63:2 54:1-103:2
+65:1 65:1-65:6 65:1-69:2 54:1-103:2
+65:6 65:2-65:6 65:1-65:6 65:1-69:2 54:1-103:2
+66:2 66:2-66:9 66:2-66:15 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+66:9 66:2-66:9 66:2-66:15 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+66:11 66:11-66:15 66:2-66:15 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+66:15 66:11-66:15 66:2-66:15 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+67:2 67:2-67:7 67:2-67:13 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+67:7 67:2-67:7 67:2-67:13 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+67:9 67:9-67:13 67:2-67:13 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+67:13 67:9-67:13 67:2-67:13 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+68:2 68:2-68:17 68:2-68:32 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+68:17 68:2-68:17 68:2-68:32 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+68:19 68:19-68:32 68:2-68:32 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+68:32 68:19-68:32 68:2-68:32 65:8-69:1 65:7-69:2 65:1-69:2 54:1-103:2
+71:1 71:1-71:5 71:1-77:2 54:1-103:2
+71:5 71:1-71:5 71:1-77:2 54:1-103:2
+72:2 72:2-72:9 72:2-72:22 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+72:9 72:2-72:9 72:2-72:22 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+72:11 72:11-72:16 72:11-72:22 72:2-72:22 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+72:22 72:17-72:22 72:11-72:22 72:2-72:22 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+73:2 73:2-73:7 73:2-73:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+73:7 73:2-73:7 73:2-73:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+73:9 73:9-73:14 73:2-73:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+73:14 73:9-73:14 73:2-73:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+74:2 74:2-74:13 74:2-74:28 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+74:13 74:2-74:13 74:2-74:28 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+74:15 74:15-74:16 74:15-74:28 74:2-74:28 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+74:28 74:23-74:28 74:15-74:28 74:2-74:28 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+75:2 75:2-75:11 75:2-75:18 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+75:11 75:2-75:11 75:2-75:18 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+75:13 75:13-75:18 75:2-75:18 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+75:18 75:13-75:18 75:2-75:18 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+76:2 76:2-76:9 76:2-76:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+76:9 76:2-76:9 76:2-76:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+76:11 76:11-76:14 76:2-76:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+76:14 76:11-76:14 76:2-76:14 71:7-77:1 71:6-77:2 71:1-77:2 54:1-103:2
+79:1 79:1-79:6 79:1-81:2 54:1-103:2
+79:6 79:2-79:6 79:1-79:6 79:1-81:2 54:1-103:2
+80:2 80:2-80:7 80:2-80:12 79:8-81:1 79:7-81:2 79:1-81:2 54:1-103:2
+80:7 80:2-80:7 80:2-80:12 79:8-81:1 79:7-81:2 79:1-81:2 54:1-103:2
+80:9 80:9-80:12 80:2-80:12 79:8-81:1 79:7-81:2 79:1-81:2 54:1-103:2
+80:12 80:9-80:12 80:2-80:12 79:8-81:1 79:7-81:2 79:1-81:2 54:1-103:2
+83:1 83:1-83:6 83:1-83:17 83:1-83:39 54:1-103:2
+83:6 83:6-83:17 83:1-83:17 83:1-83:39 54:1-103:2
+83:17 83:7-83:17 83:6-83:17 83:1-83:17 83:1-83:39 54:1-103:2
+83:20 83:20-83:30 83:20-83:37 83:19-83:38 83:18-83:39 83:1-83:39 54:1-103:2
+83:30 83:20-83:30 83:20-83:37 83:19-83:38 83:18-83:39 83:1-83:39 54:1-103:2
+83:32 83:32-83:37 83:20-83:37 83:19-83:38 83:18-83:39 83:1-83:39 54:1-103:2
+83:37 83:32-83:37 83:20-83:37 83:19-83:38 83:18-83:39 83:1-83:39 54:1-103:2
+85:1 85:1-85:9 85:1-91:2 54:1-103:2
+85:9 85:1-85:9 85:1-91:2 54:1-103:2
+86:2 86:2-86:9 86:2-86:16 85:11-91:1 85:10-91:2 85:1-91:2 54:1-103:2
+86:9 86:2-86:9 86:2-86:16 85:11-91:1 85:10-91:2 85:1-91:2 54:1-103:2
+86:11 86:11-86:16 86:2-86:16 85:11-91:1 85:10-91:2 85:1-91:2 54:1-103:2
+86:16 86:11-86:16 86:2-86:16 85:11-91:1 85:10-91:2 85:1-91:2 54:1-103:2
+87:2 87:2-87:7 87:2-87:13 85:11-91:1 85:10-91:2 85:1-91:2 54:1-103:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/module-exports01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/multiple-select-bindings-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/named-slots01-input.svelte	selection.txt
+
+=== 5049 tests/fixtures/parser/ast/tutorial/named-slots02-input.svelte	selection.txt
+1:1 1:1-1:14 1:1-7:2 1:1-25:25
+1:14 1:2-1:14 1:1-1:14 1:1-7:2 1:1-25:25
+2:2 2:2-2:7 2:2-2:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+2:7 2:2-2:7 2:2-2:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+2:9 2:9-2:14 2:2-2:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+2:14 2:9-2:14 2:2-2:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+3:2 3:2-3:8 3:2-3:24 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+3:8 3:2-3:8 3:2-3:24 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+3:10 3:10-3:13 3:10-3:24 3:2-3:24 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+3:24 3:20-3:24 3:10-3:24 3:2-3:24 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+4:2 4:2-4:15 4:2-4:20 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+4:15 4:2-4:15 4:2-4:20 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+4:17 4:17-4:20 4:2-4:20 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+4:20 4:17-4:20 4:2-4:20 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+5:2 5:2-5:12 5:2-5:41 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+5:12 5:2-5:12 5:2-5:41 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+5:14 5:14-5:17 5:14-5:41 5:2-5:41 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+5:41 5:26-5:41 5:14-5:41 5:2-5:41 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+6:2 6:2-6:9 6:2-6:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+6:9 6:2-6:9 6:2-6:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+6:11 6:11-6:14 6:2-6:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+6:14 6:11-6:14 6:2-6:14 1:16-7:1 1:15-7:2 1:1-7:2 1:1-25:25
+9:1 9:1-9:3 9:1-13:2 1:1-25:25
+9:3 9:1-9:3 9:1-13:2 1:1-25:25
+10:2 10:2-10:9 10:2-10:22 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+10:9 10:2-10:9 10:2-10:22 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+10:11 10:11-10:12 10:11-10:22 10:2-10:22 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+10:22 10:21-10:22 10:11-10:22 10:2-10:22 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+11:2 11:2-11:8 11:2-11:19 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+11:8 11:2-11:8 11:2-11:19 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+11:10 11:10-11:11 11:10-11:19 11:2-11:19 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+11:19 11:18-11:19 11:10-11:19 11:2-11:19 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+12:2 12:2-12:15 12:2-12:34 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+12:15 12:2-12:15 12:2-12:34 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+12:17 12:17-12:20 12:17-12:34 12:2-12:34 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+12:34 12:27-12:34 12:17-12:34 12:2-12:34 9:5-13:1 9:4-13:2 9:1-13:2 1:1-25:25
+15:1 15:1-15:9 15:1-15:17 15:1-21:2 1:1-25:25
+15:9 15:2-15:9 15:1-15:9 15:1-15:17 15:1-21:2 1:1-25:25
+15:11 15:11-15:17 15:1-15:17 15:1-21:2 1:1-25:25
+15:17 15:12-15:17 15:11-15:17 15:1-15:17 15:1-21:2 1:1-25:25
+16:2 16:2-16:9 16:2-16:22 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+16:9 16:2-16:9 16:2-16:22 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+16:11 16:11-16:12 16:11-16:22 16:2-16:22 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+16:22 16:17-16:22 16:11-16:22 16:2-16:22 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+17:2 17:2-17:12 17:2-17:30 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+17:12 17:2-17:12 17:2-17:30 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+17:15 17:15-17:16 17:15-17:30 17:2-17:30 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+17:30 17:21-17:30 17:15-17:30 17:2-17:30 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+18:2 18:2-18:17 18:2-18:26 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+18:17 18:2-18:17 18:2-18:26 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+18:19 18:19-18:22 18:19-18:26 18:2-18:26 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+18:26 18:23-18:26 18:19-18:26 18:2-18:26 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+19:2 19:2-19:8 19:2-19:21 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+19:8 19:2-19:8 19:2-19:21 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+19:10 19:10-19:11 19:10-19:21 19:2-19:21 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+19:21 19:20-19:21 19:10-19:21 19:2-19:21 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+20:2 20:2-20:13 20:2-20:18 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+20:13 20:2-20:13 20:2-20:18 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+20:15 20:15-20:18 20:2-20:18 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+20:18 20:15-20:18 20:2-20:18 15:19-21:1 15:18-21:2 15:1-21:2 1:1-25:25
+23:1 23:1-23:9 23:1-23:66 1:1-25:25
+23:9 23:2-23:9 23:1-23:9 23:1-23:66 1:1-25:25
+23:12 23:12-23:28 23:12-23:64 23:11-23:65 23:10-23:66 23:1-23:66 1:1-25:25
+23:28 23:12-23:28 23:12-23:64 23:11-23:65 23:10-23:66 23:1-23:66 1:1-25:25
+23:30 23:30-23:64 23:12-23:64 23:11-23:65 23:10-23:66 23:1-23:66 1:1-25:25
+23:64 23:30-23:64 23:12-23:64 23:11-23:65 23:10-23:66 23:1-23:66 1:1-25:25
+24:1 24:1-24:7 24:1-24:61 1:1-25:25
+24:7 24:2-24:7 24:1-24:7 24:1-24:61 1:1-25:25
+24:12 24:12-24:28 24:12-24:59 24:11-24:60 24:10-24:61 24:1-24:61 1:1-25:25
+24:28 24:12-24:28 24:12-24:59 24:11-24:60 24:10-24:61 24:1-24:61 1:1-25:25
+24:30 24:30-24:59 24:12-24:59 24:11-24:60 24:10-24:61 24:1-24:61 1:1-25:25
+24:59 24:30-24:59 24:12-24:59 24:11-24:60 24:10-24:61 24:1-24:61 1:1-25:25
+25:1 25:1-25:9 25:1-25:25 1:1-25:25
+25:9 25:2-25:9 25:1-25:9 25:1-25:25 1:1-25:25
+25:12 25:12-25:17 25:12-25:23 25:11-25:24 25:10-25:25 25:1-25:25 1:1-25:25
+25:17 25:12-25:17 25:12-25:23 25:11-25:24 25:10-25:25 25:1-25:25 1:1-25:25
+25:19 25:19-25:23 25:12-25:23 25:11-25:24 25:10-25:25 25:1-25:25 1:1-25:25
+25:23 25:19-25:23 25:12-25:23 25:11-25:24 25:10-25:25 25:1-25:25 1:1-25:25
+
+=== 0 tests/fixtures/parser/ast/tutorial/nested-components01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/nested-components02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/numeric-inputs01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/numeric-inputs02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/ondestroy-input.svelte	selection.txt
+
+=== 1931 tests/fixtures/parser/ast/tutorial/onmount-input.svelte	selection.txt
+12:1 12:1-12:8 12:1-17:2 12:1-22:2
+12:8 12:2-12:8 12:1-12:8 12:1-17:2 12:1-22:2
+13:2 13:2-13:7 13:2-13:13 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+13:7 13:2-13:7 13:2-13:13 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+13:9 13:9-13:13 13:2-13:13 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+13:13 13:9-13:13 13:2-13:13 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+14:2 14:2-14:9 14:2-14:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+14:9 14:2-14:9 14:2-14:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+14:11 14:11-14:15 14:2-14:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+14:15 14:11-14:15 14:2-14:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+15:2 15:2-15:23 15:2-15:39 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+15:23 15:2-15:23 15:2-15:39 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+15:25 15:25-15:31 15:25-15:39 15:2-15:39 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+15:39 15:25-15:39 15:2-15:39 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+16:2 16:2-16:10 16:2-16:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+16:10 16:2-16:10 16:2-16:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+16:12 16:12-16:15 16:2-16:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+16:15 16:12-16:15 16:2-16:15 12:10-17:1 12:9-17:2 12:1-17:2 12:1-22:2
+19:1 19:1-19:7 19:1-19:12 19:1-22:2 12:1-22:2
+19:7 19:1-19:7 19:1-19:12 19:1-22:2 12:1-22:2
+19:9 19:9-19:12 19:1-19:12 19:1-22:2 12:1-22:2
+19:12 19:9-19:12 19:1-19:12 19:1-22:2 12:1-22:2
+20:2 20:2-20:7 20:2-20:13 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+20:7 20:2-20:7 20:2-20:13 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+20:9 20:9-20:13 20:2-20:13 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+20:13 20:9-20:13 20:2-20:13 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+21:2 21:2-21:8 21:2-21:11 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+21:8 21:2-21:8 21:2-21:11 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+21:10 21:10-21:11 21:2-21:11 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+21:11 21:10-21:11 21:2-21:11 19:14-22:1 19:13-22:2 19:1-22:2 12:1-22:2
+
+=== 3101 tests/fixtures/parser/ast/tutorial/optional-slots01-input.svelte	selection.txt
+6:1 6:1-6:3 6:1-9:2 6:1-28:2
+6:3 6:1-6:3 6:1-9:2 6:1-28:2
+7:2 7:2-7:13 7:2-7:18 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+7:13 7:2-7:13 7:2-7:18 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+7:15 7:15-7:18 7:2-7:18 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+7:18 7:15-7:18 7:2-7:18 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+8:2 8:2-8:8 8:2-8:16 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+8:8 8:2-8:8 8:2-8:16 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+8:10 8:10-8:11 8:10-8:16 8:2-8:16 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+8:16 8:12-8:16 8:10-8:16 8:2-8:16 6:5-9:1 6:4-9:2 6:1-9:2 6:1-28:2
+11:1 11:1-11:3 11:1-16:2 6:1-28:2
+11:3 11:1-11:3 11:1-16:2 6:1-28:2
+12:2 12:2-12:12 12:2-12:18 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+12:12 12:2-12:12 12:2-12:18 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+12:14 12:14-12:18 12:2-12:18 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+12:18 12:14-12:18 12:2-12:18 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+13:2 13:2-13:9 13:2-13:12 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+13:9 13:2-13:9 13:2-13:12 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+13:11 13:11-13:12 13:2-13:12 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+13:12 13:11-13:12 13:2-13:12 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+14:2 14:2-14:8 14:2-14:16 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+14:8 14:2-14:8 14:2-14:16 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+14:10 14:10-14:16 14:2-14:16 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+14:16 14:10-14:16 14:2-14:16 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+15:2 15:2-15:9 15:2-15:15 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+15:9 15:2-15:9 15:2-15:15 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+15:11 15:11-15:15 15:2-15:15 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+15:15 15:11-15:15 15:2-15:15 11:5-16:1 11:4-16:2 11:1-16:2 6:1-28:2
+18:2 18:1-22:2 6:1-28:2
+19:2 19:2-19:4 19:2-21:3 18:28-22:1 18:27-22:2 18:1-22:2 6:1-28:2
+19:4 19:2-19:4 19:2-21:3 18:28-22:1 18:27-22:2 18:1-22:2 6:1-28:2
+20:3 20:3-20:17 20:3-20:25 19:6-21:2 19:5-21:3 19:2-21:3 18:28-22:1 18:27-22:2 18:1-22:2 6:1-28:2
+20:17 20:3-20:17 20:3-20:25 19:6-21:2 19:5-21:3 19:2-21:3 18:28-22:1 18:27-22:2 18:1-22:2 6:1-28:2
+20:19 20:19-20:25 20:3-20:25 19:6-21:2 19:5-21:3 19:2-21:3 18:28-22:1 18:27-22:2 18:1-22:2 6:1-28:2
+20:25 20:19-20:25 20:3-20:25 19:6-21:2 19:5-21:3 19:2-21:3 18:28-22:1 18:27-22:2 18:1-22:2 6:1-28:2
+24:1 24:1-24:3 24:1-28:2 6:1-28:2
+24:3 24:1-24:3 24:1-28:2 6:1-28:2
+25:2 25:2-25:9 25:2-25:17 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+25:9 25:2-25:9 25:2-25:17 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+25:11 25:11-25:17 25:2-25:17 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+25:17 25:11-25:17 25:2-25:17 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+26:2 26:2-26:6 26:2-26:15 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+26:6 26:2-26:6 26:2-26:15 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+26:8 26:8-26:9 26:8-26:15 26:2-26:15 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+26:15 26:12-26:15 26:8-26:15 26:2-26:15 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+27:2 27:2-27:11 27:2-27:18 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+27:11 27:2-27:11 27:2-27:18 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+27:13 27:13-27:18 27:2-27:18 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+27:18 27:13-27:18 27:2-27:18 24:5-28:1 24:4-28:2 24:1-28:2 6:1-28:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/reactive-assignments-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/readable-stores-input.svelte	selection.txt
+
+=== 801 tests/fixtures/parser/ast/tutorial/select-bindings-input.svelte	selection.txt
+17:1 17:1-17:6 17:1-17:57
+17:6 17:1-17:6 17:1-17:57
+17:9 17:9-17:16 17:9-17:23 17:8-17:56 17:7-17:57 17:1-17:57
+17:16 17:9-17:16 17:9-17:23 17:8-17:56 17:7-17:57 17:1-17:57
+17:18 17:18-17:23 17:9-17:23 17:8-17:56 17:7-17:57 17:1-17:57
+17:23 17:18-17:23 17:9-17:23 17:8-17:56 17:7-17:57 17:1-17:57
+17:25 17:25-17:30 17:25-17:37 17:8-17:56 17:7-17:57 17:1-17:57
+17:30 17:25-17:30 17:25-17:37 17:8-17:56 17:7-17:57 17:1-17:57
+17:32 17:32-17:37 17:25-17:37 17:8-17:56 17:7-17:57 17:1-17:57
+17:37 17:32-17:37 17:25-17:37 17:8-17:56 17:7-17:57 17:1-17:57
+17:39 17:39-17:48 17:39-17:54 17:8-17:56 17:7-17:57 17:1-17:57
+17:48 17:39-17:48 17:39-17:54 17:8-17:56 17:7-17:57 17:1-17:57
+17:50 17:50-17:54 17:39-17:54 17:8-17:56 17:7-17:57 17:1-17:57
+17:54 17:50-17:54 17:39-17:54 17:8-17:56 17:7-17:57 17:1-17:57
+
+=== 0 tests/fixtures/parser/ast/tutorial/sharing-code01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/slot-fallbacks01-input.svelte	selection.txt
+
+=== 1227 tests/fixtures/parser/ast/tutorial/slot-fallbacks02-input.svelte	selection.txt
+1:1 1:1-1:5 1:1-8:2
+1:5 1:2-1:5 1:1-1:5 1:1-8:2
+2:2 2:2-2:7 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+2:7 2:2-2:7 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+2:9 2:9-2:14 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+2:14 2:9-2:14 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+3:2 3:2-3:8 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+3:8 3:2-3:8 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+3:10 3:10-3:13 3:10-3:24 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+3:24 3:20-3:24 3:10-3:24 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+4:2 4:2-4:15 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+4:15 4:2-4:15 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+4:17 4:17-4:20 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+4:20 4:17-4:20 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+5:2 5:2-5:12 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+5:12 5:2-5:12 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+5:14 5:14-5:17 5:14-5:41 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+5:41 5:26-5:41 5:14-5:41 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+6:2 6:2-6:9 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+6:9 6:2-6:9 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+6:11 6:11-6:14 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+6:14 6:11-6:14 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+7:2 7:2-7:8 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+7:8 7:2-7:8 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+7:10 7:10-7:11 7:10-7:19 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+7:19 7:18-7:19 7:10-7:19 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+
+=== 1365 tests/fixtures/parser/ast/tutorial/slot-props01-input.svelte	selection.txt
+5:1 5:1-5:4 5:1-9:2 5:1-14:2
+5:4 5:1-5:4 5:1-9:2 5:1-14:2
+6:2 6:2-6:9 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+6:9 6:2-6:9 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+6:11 6:11-6:14 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+6:14 6:11-6:14 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:2 7:2-7:8 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:8 7:2-7:8 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:10 7:10-7:11 7:10-7:19 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:19 7:18-7:19 7:10-7:19 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:2 8:2-8:18 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:18 8:2-8:18 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:20 8:20-8:24 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:24 8:20-8:24 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+11:1 11:1-11:8 11:1-14:2 5:1-14:2
+11:8 11:2-11:8 11:1-11:8 11:1-14:2 5:1-14:2
+12:2 12:2-12:18 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+12:18 12:2-12:18 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+12:20 12:20-12:27 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+12:27 12:20-12:27 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:2 13:2-13:7 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:7 13:2-13:7 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:9 13:9-13:14 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:14 13:9-13:14 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/slot-props02-input.svelte	selection.txt
+
+=== 1365 tests/fixtures/parser/ast/tutorial/slot-props03-input.svelte	selection.txt
+5:1 5:1-5:4 5:1-9:2 5:1-14:2
+5:4 5:1-5:4 5:1-9:2 5:1-14:2
+6:2 6:2-6:9 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+6:9 6:2-6:9 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+6:11 6:11-6:14 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+6:14 6:11-6:14 6:2-6:14 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:2 7:2-7:8 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:8 7:2-7:8 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:10 7:10-7:11 7:10-7:19 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+7:19 7:18-7:19 7:10-7:19 7:2-7:19 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:2 8:2-8:18 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:18 8:2-8:18 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:20 8:20-8:24 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+8:24 8:20-8:24 8:2-8:24 5:6-9:1 5:5-9:2 5:1-9:2 5:1-14:2
+11:1 11:1-11:8 11:1-14:2 5:1-14:2
+11:8 11:2-11:8 11:1-11:8 11:1-14:2 5:1-14:2
+12:2 12:2-12:18 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+12:18 12:2-12:18 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+12:20 12:20-12:27 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+12:27 12:20-12:27 12:2-12:27 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:2 13:2-13:7 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:7 13:2-13:7 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:9 13:9-13:14 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+13:14 13:9-13:14 13:2-13:14 11:10-14:1 11:9-14:2 11:1-14:2 5:1-14:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/slots01-input.svelte	selection.txt
+
+=== 1227 tests/fixtures/parser/ast/tutorial/slots02-input.svelte	selection.txt
+1:1 1:1-1:5 1:1-8:2
+1:5 1:2-1:5 1:1-1:5 1:1-8:2
+2:2 2:2-2:7 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+2:7 2:2-2:7 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+2:9 2:9-2:14 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+2:14 2:9-2:14 2:2-2:14 1:7-8:1 1:6-8:2 1:1-8:2
+3:2 3:2-3:8 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+3:8 3:2-3:8 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+3:10 3:10-3:13 3:10-3:24 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+3:24 3:20-3:24 3:10-3:24 3:2-3:24 1:7-8:1 1:6-8:2 1:1-8:2
+4:2 4:2-4:15 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+4:15 4:2-4:15 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+4:17 4:17-4:20 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+4:20 4:17-4:20 4:2-4:20 1:7-8:1 1:6-8:2 1:1-8:2
+5:2 5:2-5:12 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+5:12 5:2-5:12 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+5:14 5:14-5:17 5:14-5:41 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+5:41 5:26-5:41 5:14-5:41 5:2-5:41 1:7-8:1 1:6-8:2 1:1-8:2
+6:2 6:2-6:9 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+6:9 6:2-6:9 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+6:11 6:11-6:14 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+6:14 6:11-6:14 6:2-6:14 1:7-8:1 1:6-8:2 1:1-8:2
+7:2 7:2-7:8 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+7:8 7:2-7:8 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+7:10 7:10-7:11 7:10-7:19 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+7:19 7:18-7:19 7:10-7:19 7:2-7:19 1:7-8:1 1:6-8:2 1:1-8:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/spread-props01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/spread-props03-input.svelte	selection.txt
+
+=== 1325 tests/fixtures/parser/ast/tutorial/spring-input.svelte	selection.txt
+11:1 11:1-11:4 11:1-11:49 11:1-12:25
+11:4 11:1-11:4 11:1-11:49 11:1-12:25
+11:7 11:7-11:12 11:7-11:18 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:12 11:7-11:12 11:7-11:18 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:14 11:14-11:18 11:7-11:18 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:18 11:14-11:18 11:7-11:18 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:20 11:20-11:26 11:20-11:32 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:26 11:20-11:26 11:20-11:32 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:28 11:28-11:32 11:20-11:32 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:32 11:28-11:32 11:20-11:32 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:34 11:34-11:40 11:34-11:46 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:40 11:34-11:40 11:34-11:46 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:42 11:42-11:46 11:34-11:46 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+11:46 11:42-11:46 11:34-11:46 11:6-11:48 11:5-11:49 11:1-11:49 11:1-12:25
+12:1 12:1-12:7 12:1-12:25 11:1-12:25
+12:7 12:1-12:7 12:1-12:25 11:1-12:25
+12:10 12:10-12:14 12:10-12:23 12:9-12:24 12:8-12:25 12:1-12:25 11:1-12:25
+12:14 12:10-12:14 12:10-12:23 12:9-12:24 12:8-12:25 12:1-12:25 11:1-12:25
+12:16 12:16-12:23 12:10-12:23 12:9-12:24 12:8-12:25 12:1-12:25 11:1-12:25
+12:23 12:16-12:23 12:10-12:23 12:9-12:24 12:8-12:25 12:1-12:25 11:1-12:25
+
+=== 0 tests/fixtures/parser/ast/tutorial/styling01-input.svelte	selection.txt
+
+=== 621 tests/fixtures/parser/ast/tutorial/styling02-input.svelte	selection.txt
+1:1 1:1-1:2 1:1-5:2
+1:2 1:1-1:2 1:1-5:2
+2:2 2:2-2:7 2:2-2:15 1:4-5:1 1:3-5:2 1:1-5:2
+2:7 2:2-2:7 2:2-2:15 1:4-5:1 1:3-5:2 1:1-5:2
+2:9 2:9-2:15 2:2-2:15 1:4-5:1 1:3-5:2 1:1-5:2
+2:15 2:9-2:15 2:2-2:15 1:4-5:1 1:3-5:2 1:1-5:2
+3:2 3:2-3:13 3:2-3:39 1:4-5:1 1:3-5:2 1:1-5:2
+3:13 3:2-3:13 3:2-3:39 1:4-5:1 1:3-5:2 1:1-5:2
+3:15 3:15-3:30 3:15-3:39 3:2-3:39 1:4-5:1 1:3-5:2 1:1-5:2
+3:39 3:32-3:39 3:15-3:39 3:2-3:39 1:4-5:1 1:3-5:2 1:1-5:2
+4:2 4:2-4:11 4:2-4:16 1:4-5:1 1:3-5:2 1:1-5:2
+4:11 4:2-4:11 4:2-4:16 1:4-5:1 1:3-5:2 1:1-5:2
+4:13 4:13-4:16 4:2-4:16 1:4-5:1 1:3-5:2 1:1-5:2
+4:16 4:13-4:16 4:2-4:16 1:4-5:1 1:3-5:2 1:1-5:2
+
+=== 2389 tests/fixtures/parser/ast/tutorial/svelte-body-input.svelte	selection.txt
+8:1 8:1-8:4 8:1-15:2 8:1-23:2
+8:4 8:1-8:4 8:1-15:2 8:1-23:2
+9:2 9:2-9:10 9:2-9:20 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+9:10 9:2-9:10 9:2-9:20 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+9:12 9:12-9:20 9:2-9:20 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+9:20 9:12-9:20 9:2-9:20 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+10:2 10:2-10:6 10:2-10:9 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+10:6 10:2-10:6 10:2-10:9 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+10:8 10:8-10:9 10:2-10:9 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+10:9 10:8-10:9 10:2-10:9 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+11:2 11:2-11:8 11:2-11:15 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+11:8 11:2-11:8 11:2-11:15 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+11:10 11:10-11:15 11:2-11:15 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+11:15 11:10-11:15 11:2-11:15 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+12:2 12:2-12:11 12:2-12:46 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+12:11 12:2-12:11 12:2-12:46 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+12:13 12:13-12:22 12:13-12:31 12:13-12:46 12:2-12:46 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+12:46 12:32-12:46 12:13-12:46 12:2-12:46 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+13:2 13:2-13:18 13:2-13:29 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+13:18 13:2-13:18 13:2-13:29 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+13:20 13:20-13:24 13:20-13:29 13:2-13:29 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+13:29 13:25-13:29 13:20-13:29 13:2-13:29 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+14:2 14:2-14:12 14:2-14:28 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+14:12 14:2-14:12 14:2-14:28 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+14:14 14:14-14:23 14:14-14:28 14:2-14:28 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+14:28 14:24-14:28 14:14-14:28 14:2-14:28 8:6-15:1 8:5-15:2 8:1-15:2 8:1-23:2
+17:1 17:1-17:9 17:1-19:2 8:1-23:2
+17:9 17:2-17:9 17:1-17:9 17:1-19:2 8:1-23:2
+18:2 18:2-18:11 18:2-18:44 17:11-19:1 17:10-19:2 17:1-19:2 8:1-23:2
+18:11 18:2-18:11 18:2-18:44 17:11-19:1 17:10-19:2 17:1-19:2 8:1-23:2
+18:13 18:13-18:22 18:13-18:31 18:13-18:44 18:2-18:44 17:11-19:1 17:10-19:2 17:1-19:2 8:1-23:2
+18:44 18:32-18:44 18:13-18:44 18:2-18:44 17:11-19:1 17:10-19:2 17:1-19:2 8:1-23:2
+21:1 21:1-21:14 21:1-23:2 8:1-23:2
+21:14 21:1-21:14 21:1-23:2 8:1-23:2
+22:2 22:2-22:10 22:2-22:18 21:16-23:1 21:15-23:2 21:1-23:2 8:1-23:2
+22:10 22:2-22:10 22:2-22:18 21:16-23:1 21:15-23:2 21:1-23:2 8:1-23:2
+22:12 22:12-22:18 22:2-22:18 21:16-23:1 21:15-23:2 21:1-23:2 8:1-23:2
+22:18 22:12-22:18 22:2-22:18 21:16-23:1 21:15-23:2 21:1-23:2 8:1-23:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/svelte-component-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/svelte-document-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/svelte-element-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/svelte-fragment-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/svelte-head-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/svelte-options01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/svelte-self01-input.svelte	selection.txt
+
+=== 5332 tests/fixtures/parser/ast/tutorial/svelte-window-bindings-input.svelte	selection.txt
+29:1 29:1-29:20 29:1-35:2 29:1-86:2
+29:20 29:2-29:20 29:1-29:20 29:1-35:2 29:1-86:2
+30:2 30:2-30:10 30:2-30:17 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+30:10 30:2-30:10 30:2-30:17 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+30:12 30:12-30:17 30:2-30:17 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+30:17 30:12-30:17 30:2-30:17 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+31:2 31:2-31:7 31:2-31:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+31:7 31:2-31:7 31:2-31:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+31:9 31:9-31:15 31:2-31:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+31:15 31:9-31:15 31:2-31:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+32:2 32:2-32:8 32:2-32:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+32:8 32:2-32:8 32:2-32:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+32:10 32:10-32:15 32:2-32:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+32:15 32:10-32:15 32:2-32:15 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+33:2 33:2-33:6 33:2-33:11 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+33:6 33:2-33:6 33:2-33:11 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+33:8 33:8-33:11 33:2-33:11 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+33:11 33:8-33:11 33:2-33:11 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+34:2 34:2-34:11 34:2-34:30 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+34:11 34:2-34:11 34:2-34:30 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+34:13 34:13-34:22 34:13-34:30 34:2-34:30 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+34:30 34:13-34:30 34:2-34:30 29:22-35:1 29:21-35:2 29:1-35:2 29:1-86:2
+37:1 37:1-37:20 37:1-37:24 37:1-43:2 29:1-86:2
+37:21 37:21-37:24 37:1-37:24 37:1-43:2 29:1-86:2
+37:24 37:21-37:24 37:1-37:24 37:1-43:2 29:1-86:2
+38:2 38:2-38:10 38:2-38:20 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+38:10 38:2-38:10 38:2-38:20 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+38:12 38:12-38:20 38:2-38:20 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+38:20 38:12-38:20 38:2-38:20 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+39:2 39:2-39:5 39:2-39:8 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+39:5 39:2-39:5 39:2-39:8 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+39:7 39:7-39:8 39:2-39:8 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+39:8 39:7-39:8 39:2-39:8 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+40:2 40:2-40:6 40:2-40:9 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+40:6 40:2-40:6 40:2-40:9 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+40:8 40:8-40:9 40:2-40:9 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+40:9 40:8-40:9 40:2-40:9 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+41:2 41:2-41:7 41:2-41:13 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+41:7 41:2-41:7 41:2-41:13 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+41:9 41:9-41:13 41:2-41:13 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+41:13 41:9-41:13 41:2-41:13 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+42:2 42:2-42:13 42:2-42:24 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+42:13 42:2-42:13 42:2-42:24 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+42:15 42:15-42:24 42:2-42:24 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+42:24 42:15-42:24 42:2-42:24 37:26-43:1 37:25-43:2 37:1-43:2 29:1-86:2
+45:1 45:1-45:20 45:1-45:42 45:1-51:2 29:1-86:2
+45:21 45:21-45:24 45:21-45:42 45:1-45:42 45:1-51:2 29:1-86:2
+45:24 45:24-45:35 45:21-45:42 45:1-45:42 45:1-51:2 29:1-86:2
+45:35 45:35-45:42 45:21-45:42 45:1-45:42 45:1-51:2 29:1-86:2
+45:42 45:37-45:42 45:35-45:42 45:21-45:42 45:1-45:42 45:1-51:2 29:1-86:2
+46:2 46:2-46:9 46:2-46:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+46:9 46:2-46:9 46:2-46:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+46:11 46:11-46:13 46:2-46:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+46:13 46:11-46:13 46:2-46:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+47:2 47:2-47:10 47:2-47:20 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+47:10 47:2-47:10 47:2-47:20 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+47:12 47:12-47:20 47:2-47:20 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+47:20 47:12-47:20 47:2-47:20 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+48:2 48:2-48:7 48:2-48:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+48:7 48:2-48:7 48:2-48:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+48:9 48:9-48:13 48:2-48:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+48:13 48:9-48:13 48:2-48:13 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+49:2 49:2-49:8 49:2-49:14 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+49:8 49:2-49:8 49:2-49:14 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+49:10 49:10-49:14 49:2-49:14 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+49:14 49:10-49:14 49:2-49:14 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+50:2 50:2-50:12 50:2-50:27 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+50:12 50:2-50:12 50:2-50:27 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+50:14 50:14-50:17 50:14-50:27 50:2-50:27 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+50:27 50:14-50:27 50:2-50:27 45:44-51:1 45:43-51:2 45:1-51:2 29:1-86:2
+53:1 53:1-53:6 53:1-62:2 29:1-86:2
+53:6 53:2-53:6 53:1-53:6 53:1-62:2 29:1-86:2
+54:2 54:2-54:10 54:2-54:20 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+54:10 54:2-54:10 54:2-54:20 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+54:12 54:12-54:20 54:2-54:20 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+54:20 54:12-54:20 54:2-54:20 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+55:2 55:2-55:7 55:2-55:13 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+55:7 55:2-55:7 55:2-55:13 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+55:9 55:9-55:13 55:2-55:13 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+55:13 55:9-55:13 55:2-55:13 53:8-62:1 53:7-62:2 53:1-62:2 29:1-86:2
+
+=== 4067 tests/fixtures/parser/ast/tutorial/svelte-window-input.svelte	selection.txt
+11:1 11:1-11:4 11:1-17:2 11:1-29:2
+11:4 11:1-11:4 11:1-17:2 11:1-29:2
+12:2 12:2-12:9 12:2-12:15 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+12:9 12:2-12:9 12:2-12:15 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+12:11 12:11-12:15 12:2-12:15 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+12:15 12:11-12:15 12:2-12:15 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+13:2 13:2-13:8 13:2-13:14 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+13:8 13:2-13:8 13:2-13:14 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+13:10 13:10-13:14 13:2-13:14 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+13:14 13:10-13:14 13:2-13:14 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+14:2 14:2-14:13 14:2-14:21 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+14:13 14:2-14:13 14:2-14:21 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+14:15 14:15-14:21 14:2-14:21 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+14:21 14:15-14:21 14:2-14:21 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+15:2 15:2-15:17 15:2-15:25 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+15:17 15:2-15:17 15:2-15:25 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+15:19 15:19-15:25 15:2-15:25 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+15:25 15:19-15:25 15:2-15:25 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+16:2 16:2-16:16 16:2-16:24 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+16:16 16:2-16:16 16:2-16:24 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+16:18 16:18-16:24 16:2-16:24 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+16:24 16:18-16:24 16:2-16:24 11:6-17:1 11:5-17:2 11:1-17:2 11:1-29:2
+19:1 19:1-19:4 19:1-29:2 11:1-29:2
+19:4 19:1-19:4 19:1-29:2 11:1-29:2
+20:2 20:2-20:18 20:2-20:24 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+20:18 20:2-20:18 20:2-20:24 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+20:20 20:20-20:24 20:2-20:24 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+20:24 20:20-20:24 20:2-20:24 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+21:2 21:2-21:15 21:2-21:20 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+21:15 21:2-21:15 21:2-21:20 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+21:17 21:17-21:20 21:2-21:20 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+21:20 21:17-21:20 21:2-21:20 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+22:2 22:2-22:11 22:2-22:16 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+22:11 22:2-22:11 22:2-22:16 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+22:13 22:13-22:16 22:2-22:16 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+22:16 22:13-22:16 22:2-22:16 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+23:2 23:2-23:9 23:2-23:22 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+23:9 23:2-23:9 23:2-23:22 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+23:11 23:11-23:16 23:11-23:22 23:2-23:22 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+23:22 23:17-23:22 23:11-23:22 23:2-23:22 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+24:2 24:2-24:12 24:2-24:45 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+24:12 24:2-24:12 24:2-24:45 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+24:14 24:14-24:17 24:14-24:45 24:2-24:45 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+24:45 24:24-24:45 24:14-24:45 24:2-24:45 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+25:2 25:2-25:13 25:2-25:46 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+25:13 25:2-25:13 25:2-25:46 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+25:15 25:15-25:18 25:15-25:46 25:2-25:46 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+25:46 25:25-25:46 25:15-25:46 25:2-25:46 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+26:2 26:2-26:14 26:2-26:41 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+26:14 26:2-26:14 26:2-26:41 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+26:16 26:16-26:19 26:16-26:41 26:2-26:41 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+26:41 26:26-26:41 26:16-26:41 26:2-26:41 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+27:2 27:2-27:15 27:2-27:42 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+27:15 27:2-27:15 27:2-27:42 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+27:17 27:17-27:20 27:17-27:42 27:2-27:42 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+27:42 27:27-27:42 27:17-27:42 27:2-27:42 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+28:2 28:2-28:7 28:2-28:13 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+28:7 28:2-28:7 28:2-28:13 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+28:9 28:9-28:13 28:2-28:13 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+28:13 28:9-28:13 28:2-28:13 19:6-29:1 19:5-29:2 19:1-29:2 11:1-29:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/text-inputs01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/text-inputs02-input.svelte	selection.txt
+
+=== 474 tests/fixtures/parser/ast/tutorial/textarea-inputs-input.svelte	selection.txt
+6:1 6:1-6:9 6:1-6:41
+6:9 6:1-6:9 6:1-6:41
+6:12 6:12-6:17 6:12-6:23 6:11-6:40 6:10-6:41 6:1-6:41
+6:17 6:12-6:17 6:12-6:23 6:11-6:40 6:10-6:41 6:1-6:41
+6:19 6:19-6:23 6:12-6:23 6:11-6:40 6:10-6:41 6:1-6:41
+6:23 6:19-6:23 6:12-6:23 6:11-6:40 6:10-6:41 6:1-6:41
+6:25 6:25-6:31 6:25-6:38 6:11-6:40 6:10-6:41 6:1-6:41
+6:31 6:25-6:31 6:25-6:38 6:11-6:40 6:10-6:41 6:1-6:41
+6:33 6:33-6:38 6:25-6:38 6:11-6:40 6:10-6:41 6:1-6:41
+6:38 6:33-6:38 6:25-6:38 6:11-6:40 6:10-6:41 6:1-6:41
+
+=== 523 tests/fixtures/parser/ast/tutorial/tick-input.svelte	selection.txt
+30:1 30:1-30:9 30:1-33:2
+30:9 30:1-30:9 30:1-33:2
+31:2 31:2-31:7 31:2-31:13 30:11-33:1 30:10-33:2 30:1-33:2
+31:7 31:2-31:7 31:2-31:13 30:11-33:1 30:10-33:2 30:1-33:2
+31:9 31:9-31:13 31:2-31:13 30:11-33:1 30:10-33:2 30:1-33:2
+31:13 31:9-31:13 31:2-31:13 30:11-33:1 30:10-33:2 30:1-33:2
+32:2 32:2-32:8 32:2-32:15 30:11-33:1 30:10-33:2 30:1-33:2
+32:8 32:2-32:8 32:2-32:15 30:11-33:1 30:10-33:2 30:1-33:2
+32:10 32:10-32:15 32:2-32:15 30:11-33:1 30:10-33:2 30:1-33:2
+32:15 32:10-32:15 32:2-32:15 30:11-33:1 30:10-33:2 30:1-33:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/transition-events-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/transition-input.svelte	selection.txt
+
+=== 523 tests/fixtures/parser/ast/tutorial/tweened-input.svelte	selection.txt
+11:1 11:1-11:9 11:1-14:2
+11:9 11:1-11:9 11:1-14:2
+12:2 12:2-12:9 12:2-12:16 11:11-14:1 11:10-14:2 11:1-14:2
+12:9 12:2-12:9 12:2-12:16 11:11-14:1 11:10-14:2 11:1-14:2
+12:11 12:11-12:16 12:2-12:16 11:11-14:1 11:10-14:2 11:1-14:2
+12:16 12:11-12:16 12:2-12:16 11:11-14:1 11:10-14:2 11:1-14:2
+13:2 13:2-13:7 13:2-13:13 11:11-14:1 11:10-14:2 11:1-14:2
+13:7 13:2-13:7 13:2-13:13 11:11-14:1 11:10-14:2 11:1-14:2
+13:9 13:9-13:13 13:2-13:13 11:11-14:1 11:10-14:2 11:1-14:2
+13:13 13:9-13:13 13:2-13:13 11:11-14:1 11:10-14:2 11:1-14:2
+
+=== 0 tests/fixtures/parser/ast/tutorial/writable-stores01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/writable-stores02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/writable-stores03-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/tutorial/writable-stores04-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/unknown-directive01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/ast/unused-write-only-store-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-animate-with-expr-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-class-with-expr-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-in-with-exxpr-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-out-with-expr-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-style-with-expr-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-transition-with-expr-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-use-with-expr01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/directive-use-with-expr02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/dot-in-bind02-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/name01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/shorthand01-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/error/shorthand02-input.svelte	selection.txt
+
+=== 1827 tests/fixtures/parser/selector-parsing/simple-css-input.svelte	selection.txt
+9:2 9:2-9:10 9:2-11:3 9:2-23:3
+9:10 9:3-9:10 9:2-9:10 9:2-11:3 9:2-23:3
+10:4 10:4-10:9 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-23:3
+10:9 10:4-10:9 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-23:3
+10:11 10:11-10:14 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-23:3
+10:14 10:11-10:14 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-23:3
+13:2 13:2-13:3 13:2-15:3 9:2-23:3
+13:3 13:2-13:3 13:2-15:3 9:2-23:3
+14:4 14:4-14:13 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-23:3
+14:13 14:4-14:13 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-23:3
+14:15 14:15-14:23 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-23:3
+14:23 14:15-14:23 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-23:3
+17:2 17:2-17:3 17:2-17:10 17:2-21:21 17:2-23:3 9:2-23:3
+17:3 17:3-17:10 17:2-17:10 17:2-21:21 17:2-23:3 9:2-23:3
+17:10 17:4-17:10 17:3-17:10 17:2-17:10 17:2-21:21 17:2-23:3 9:2-23:3
+18:2 18:2-18:3 18:2-18:11 17:2-21:21 17:2-23:3 9:2-23:3
+18:3 18:3-18:11 18:2-18:11 17:2-21:21 17:2-23:3 9:2-23:3
+18:11 18:5-18:11 18:3-18:11 18:2-18:11 17:2-21:21 17:2-23:3 9:2-23:3
+19:2 19:2-19:3 19:2-19:7 17:2-21:21 17:2-23:3 9:2-23:3
+19:6 19:6-19:7 19:2-19:7 17:2-21:21 17:2-23:3 9:2-23:3
+19:7 19:6-19:7 19:2-19:7 17:2-21:21 17:2-23:3 9:2-23:3
+20:2 20:2-20:3 20:2-20:14 17:2-21:21 17:2-23:3 9:2-23:3
+20:6 20:6-20:14 20:2-20:14 17:2-21:21 17:2-23:3 9:2-23:3
+20:14 20:7-20:14 20:6-20:14 20:2-20:14 17:2-21:21 17:2-23:3 9:2-23:3
+21:2 21:2-21:3 21:2-21:21 17:2-21:21 17:2-23:3 9:2-23:3
+21:3 21:3-21:21 21:2-21:21 17:2-21:21 17:2-23:3 9:2-23:3
+21:21 21:3-21:21 21:2-21:21 17:2-21:21 17:2-23:3 9:2-23:3
+22:4 22:4-22:9 22:4-22:15 21:23-23:2 21:22-23:3 17:2-23:3 9:2-23:3
+22:9 22:4-22:9 22:4-22:15 21:23-23:2 21:22-23:3 17:2-23:3 9:2-23:3
+22:11 22:11-22:15 22:4-22:15 21:23-23:2 21:22-23:3 17:2-23:3 9:2-23:3
+22:15 22:11-22:15 22:4-22:15 21:23-23:2 21:22-23:3 17:2-23:3 9:2-23:3
+
+=== 1690 tests/fixtures/parser/selector-parsing/simple-postcss-input.svelte	selection.txt
+7:2 7:2-7:6 7:2-10:3 7:2-18:3
+7:6 7:2-7:6 7:2-10:3 7:2-18:3
+8:4 8:4-8:10 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+8:10 8:4-8:10 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+8:12 8:12-8:17 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+8:17 8:12-8:17 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+9:4 9:4-9:21 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+9:21 9:4-9:21 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+9:23 9:23-9:27 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+9:27 9:23-9:27 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3 7:2-18:3
+12:2 12:2-12:3 12:2-12:10 12:2-16:21 12:2-18:3 7:2-18:3
+12:3 12:3-12:10 12:2-12:10 12:2-16:21 12:2-18:3 7:2-18:3
+12:10 12:4-12:10 12:3-12:10 12:2-12:10 12:2-16:21 12:2-18:3 7:2-18:3
+13:2 13:2-13:3 13:2-13:11 12:2-16:21 12:2-18:3 7:2-18:3
+13:3 13:3-13:11 13:2-13:11 12:2-16:21 12:2-18:3 7:2-18:3
+13:11 13:5-13:11 13:3-13:11 13:2-13:11 12:2-16:21 12:2-18:3 7:2-18:3
+14:2 14:2-14:3 14:2-14:7 12:2-16:21 12:2-18:3 7:2-18:3
+14:6 14:6-14:7 14:2-14:7 12:2-16:21 12:2-18:3 7:2-18:3
+14:7 14:6-14:7 14:2-14:7 12:2-16:21 12:2-18:3 7:2-18:3
+15:2 15:2-15:3 15:2-15:14 12:2-16:21 12:2-18:3 7:2-18:3
+15:6 15:6-15:14 15:2-15:14 12:2-16:21 12:2-18:3 7:2-18:3
+15:14 15:7-15:14 15:6-15:14 15:2-15:14 12:2-16:21 12:2-18:3 7:2-18:3
+16:2 16:2-16:3 16:2-16:21 12:2-16:21 12:2-18:3 7:2-18:3
+16:3 16:3-16:21 16:2-16:21 12:2-16:21 12:2-18:3 7:2-18:3
+16:21 16:3-16:21 16:2-16:21 12:2-16:21 12:2-18:3 7:2-18:3
+17:4 17:4-17:9 17:4-17:15 16:23-18:2 16:22-18:3 12:2-18:3 7:2-18:3
+17:9 17:4-17:9 17:4-17:15 16:23-18:2 16:22-18:3 12:2-18:3 7:2-18:3
+17:11 17:11-17:15 17:4-17:15 16:23-18:2 16:22-18:3 12:2-18:3 7:2-18:3
+17:15 17:11-17:15 17:4-17:15 16:23-18:2 16:22-18:3 12:2-18:3 7:2-18:3
+
+=== 2308 tests/fixtures/parser/selector-parsing/simple-scss-input.svelte	selection.txt
+7:2 7:2-7:12 7:2-24:3
+7:12 7:3-7:12 7:2-7:12 7:2-24:3
+8:4 8:4-8:14 8:4-11:5 7:14-24:2 7:13-24:3 7:2-24:3
+8:14 8:5-8:14 8:4-8:14 8:4-11:5 7:14-24:2 7:13-24:3 7:2-24:3
+9:6 8:16-11:4 8:15-11:5 8:4-11:5 7:14-24:2 7:13-24:3 7:2-24:3
+9:8 8:16-11:4 8:15-11:5 8:4-11:5 7:14-24:2 7:13-24:3 7:2-24:3
+13:4 13:4-13:15 13:4-15:5 7:14-24:2 7:13-24:3 7:2-24:3
+13:15 13:5-13:15 13:4-13:15 13:4-15:5 7:14-24:2 7:13-24:3 7:2-24:3
+14:6 14:6-14:17 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-24:2 7:13-24:3 7:2-24:3
+14:17 14:6-14:17 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-24:2 7:13-24:3 7:2-24:3
+14:19 14:19-14:23 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-24:2 7:13-24:3 7:2-24:3
+14:23 14:19-14:23 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-24:2 7:13-24:3 7:2-24:3
+17:4 17:4-17:5 17:4-17:12 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+17:5 17:5-17:12 17:4-17:12 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+17:12 17:6-17:12 17:5-17:12 17:4-17:12 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+18:4 18:4-18:5 18:4-18:13 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+18:5 18:5-18:13 18:4-18:13 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+18:13 18:7-18:13 18:5-18:13 18:4-18:13 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+19:4 19:4-19:5 19:4-19:9 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+19:8 19:8-19:9 19:4-19:9 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+19:9 19:8-19:9 19:4-19:9 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+20:4 20:4-20:5 20:4-20:16 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+20:8 20:8-20:16 20:4-20:16 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+20:16 20:9-20:16 20:8-20:16 20:4-20:16 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+21:4 21:4-21:5 21:4-21:23 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+21:5 21:5-21:23 21:4-21:23 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+21:23 21:5-21:23 21:4-21:23 17:4-21:23 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+22:6 22:6-22:11 22:6-22:17 21:25-23:4 21:24-23:5 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+22:11 22:6-22:11 22:6-22:17 21:25-23:4 21:24-23:5 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+22:13 22:13-22:17 22:6-22:17 21:25-23:4 21:24-23:5 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+22:17 22:13-22:17 22:6-22:17 21:25-23:4 21:24-23:5 17:4-23:5 7:14-24:2 7:13-24:3 7:2-24:3
+
+=== 0 tests/fixtures/parser/style-context/empty-style-element-input.svelte	selection.txt
+
+=== 0 tests/fixtures/parser/style-context/no-style-element-input.svelte	selection.txt
+
+=== 270 tests/fixtures/parser/style-context/one-line-css-input.svelte	selection.txt
+6:8 6:8-6:16 6:8-6:32
+6:16 6:9-6:16 6:8-6:16 6:8-6:32
+6:19 6:19-6:24 6:19-6:29 6:18-6:31 6:17-6:32 6:8-6:32
+6:24 6:19-6:24 6:19-6:29 6:18-6:31 6:17-6:32 6:8-6:32
+6:26 6:26-6:29 6:19-6:29 6:18-6:31 6:17-6:32 6:8-6:32
+6:29 6:26-6:29 6:19-6:29 6:18-6:31 6:17-6:32 6:8-6:32
+
+=== 77 tests/fixtures/parser/style-context/parse-error-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 53 tests/fixtures/parser/style-context/self-closing-style-element-input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 671 tests/fixtures/parser/style-context/simple-css-input.svelte	selection.txt
+9:2 9:2-9:10 9:2-11:3 9:2-15:3
+9:10 9:3-9:10 9:2-9:10 9:2-11:3 9:2-15:3
+10:4 10:4-10:9 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+10:9 10:4-10:9 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+10:11 10:11-10:14 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+10:14 10:11-10:14 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+13:2 13:2-13:3 13:2-15:3 9:2-15:3
+13:3 13:2-13:3 13:2-15:3 9:2-15:3
+14:4 14:4-14:13 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+14:13 14:4-14:13 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+14:15 14:15-14:23 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+14:23 14:15-14:23 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+
+=== 418 tests/fixtures/parser/style-context/simple-postcss-input.svelte	selection.txt
+6:2 6:2-6:6 6:2-9:3
+6:6 6:2-6:6 6:2-9:3
+7:4 7:4-7:10 7:4-7:17 6:8-9:2 6:7-9:3 6:2-9:3
+7:10 7:4-7:10 7:4-7:17 6:8-9:2 6:7-9:3 6:2-9:3
+7:12 7:12-7:17 7:4-7:17 6:8-9:2 6:7-9:3 6:2-9:3
+7:17 7:12-7:17 7:4-7:17 6:8-9:2 6:7-9:3 6:2-9:3
+8:4 8:4-8:21 8:4-8:27 6:8-9:2 6:7-9:3 6:2-9:3
+8:21 8:4-8:21 8:4-8:27 6:8-9:2 6:7-9:3 6:2-9:3
+8:23 8:23-8:27 8:4-8:27 6:8-9:2 6:7-9:3 6:2-9:3
+8:27 8:23-8:27 8:4-8:27 6:8-9:2 6:7-9:3 6:2-9:3
+
+=== 769 tests/fixtures/parser/style-context/simple-scss-input.svelte	selection.txt
+7:2 7:2-7:12 7:2-16:3
+7:12 7:3-7:12 7:2-7:12 7:2-16:3
+8:4 8:4-8:14 8:4-11:5 7:14-16:2 7:13-16:3 7:2-16:3
+8:14 8:5-8:14 8:4-8:14 8:4-11:5 7:14-16:2 7:13-16:3 7:2-16:3
+9:6 8:16-11:4 8:15-11:5 8:4-11:5 7:14-16:2 7:13-16:3 7:2-16:3
+9:8 8:16-11:4 8:15-11:5 8:4-11:5 7:14-16:2 7:13-16:3 7:2-16:3
+13:4 13:4-13:15 13:4-15:5 7:14-16:2 7:13-16:3 7:2-16:3
+13:15 13:5-13:15 13:4-13:15 13:4-15:5 7:14-16:2 7:13-16:3 7:2-16:3
+14:6 14:6-14:17 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-16:2 7:13-16:3 7:2-16:3
+14:17 14:6-14:17 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-16:2 7:13-16:3 7:2-16:3
+14:19 14:19-14:23 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-16:2 7:13-16:3 7:2-16:3
+14:23 14:19-14:23 14:6-14:23 13:17-15:4 13:16-15:5 13:4-15:5 7:14-16:2 7:13-16:3 7:2-16:3
+
+=== 77 tests/fixtures/parser/style-context/unknown-lang-input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 671 tests/fixtures/parser/style-context/unrelated-style-attr-input.svelte	selection.txt
+9:2 9:2-9:10 9:2-11:3 9:2-15:3
+9:10 9:3-9:10 9:2-9:10 9:2-11:3 9:2-15:3
+10:4 10:4-10:9 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+10:9 10:4-10:9 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+10:11 10:11-10:14 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+10:14 10:11-10:14 10:4-10:14 9:12-11:2 9:11-11:3 9:2-11:3 9:2-15:3
+13:2 13:2-13:3 13:2-15:3 9:2-15:3
+13:3 13:2-13:3 13:2-15:3 9:2-15:3
+14:4 14:4-14:13 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+14:13 14:4-14:13 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+14:15 14:15-14:23 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+14:23 14:15-14:23 14:4-14:23 13:5-15:2 13:4-15:3 13:2-15:3 9:2-15:3
+
+=== 444 tests/fixtures/parser/style-location-converter/simple-postcss-input.svelte	selection.txt
+7:2 7:2-7:6 7:2-10:3
+7:6 7:2-7:6 7:2-10:3
+8:4 8:4-8:10 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3
+8:10 8:4-8:10 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3
+8:12 8:12-8:17 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3
+8:17 8:12-8:17 8:4-8:17 7:8-10:2 7:7-10:3 7:2-10:3
+9:4 9:4-9:21 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3
+9:21 9:4-9:21 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3
+9:23 9:23-9:27 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3
+9:27 9:23-9:27 9:4-9:27 7:8-10:2 7:7-10:3 7:2-10:3
+

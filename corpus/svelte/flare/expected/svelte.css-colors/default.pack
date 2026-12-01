@@ -1,0 +1,273 @@
+# rsvelte pack 1
+=== 0 src/lib/components/AiSettingsView.svelte	colors.txt
+
+=== 0 src/lib/components/AppList.svelte	colors.txt
+
+=== 0 src/lib/components/BaseList.svelte	colors.txt
+
+=== 0 src/lib/components/Calculator.svelte	colors.txt
+
+=== 0 src/lib/components/ClipboardHistoryView.svelte	colors.txt
+
+=== 0 src/lib/components/CommandDeeplinkConfirm.svelte	colors.txt
+
+=== 0 src/lib/components/Extensions.svelte	colors.txt
+
+=== 0 src/lib/components/FileSearchView.svelte	colors.txt
+
+=== 0 src/lib/components/HeaderInput.svelte	colors.txt
+
+=== 0 src/lib/components/Icon.svelte	colors.txt
+
+=== 0 src/lib/components/ImportSnippets.svelte	colors.txt
+
+=== 0 src/lib/components/InfoList.svelte	colors.txt
+
+=== 0 src/lib/components/KeyboardShortcut.svelte	colors.txt
+
+=== 0 src/lib/components/LoadingIndicator.svelte	colors.txt
+
+=== 0 src/lib/components/NodeRenderer.svelte	colors.txt
+
+=== 0 src/lib/components/OAuthView.svelte	colors.txt
+
+=== 0 src/lib/components/PasswordInput.svelte	colors.txt
+
+=== 0 src/lib/components/PluginRunner.svelte	colors.txt
+
+=== 0 src/lib/components/QuicklinkForm.svelte	colors.txt
+
+=== 0 src/lib/components/SearchSnippets.svelte	colors.txt
+
+=== 0 src/lib/components/SettingsView.svelte	colors.txt
+
+=== 0 src/lib/components/SnippetForm.svelte	colors.txt
+
+=== 0 src/lib/components/command-palette/ActionBar.svelte	colors.txt
+
+=== 0 src/lib/components/command-palette/CommandPalette.svelte	colors.txt
+
+=== 0 src/lib/components/extensions/CategoryFilter.svelte	colors.txt
+
+=== 0 src/lib/components/extensions/ExtensionDetailView.svelte	colors.txt
+
+=== 0 src/lib/components/extensions/ExtensionInstallConfirm.svelte	colors.txt
+
+=== 0 src/lib/components/extensions/ExtensionListItem.svelte	colors.txt
+
+=== 0 src/lib/components/extensions/ExtensionListView.svelte	colors.txt
+
+=== 0 src/lib/components/extensions/ImageLightbox.svelte	colors.txt
+
+=== 0 src/lib/components/layout/Content.svelte	colors.txt
+
+=== 0 src/lib/components/layout/Header.svelte	colors.txt
+
+=== 0 src/lib/components/layout/MainLayout.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/Grid.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/GridEmptyView.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/GridItem.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/GridSection.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/List.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/ListItem.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/ListSection.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/detail/Detail.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/detail/Metadata.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLabel.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLink.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataSeparator.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagList.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagListItem.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/form/Description.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/form/Dropdown.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/form/Form.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/form/LinkAccessory.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/form/TextArea.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/form/TextField.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/list/ItemDetail.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/shared/AccessoryDropdown.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/shared/ActionBar.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/shared/ActionMenu.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownItem.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownSection.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/shared/ListItemBase.svelte	colors.txt
+
+=== 0 src/lib/components/nodes/shared/Toast.svelte	colors.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/accordion/accordion.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	colors.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	colors.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-next.svelte	colors.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-previous.svelte	colors.txt
+
+=== 0 src/lib/components/ui/carousel/carousel.svelte	colors.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-close.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	colors.txt
+
+=== 0 src/lib/components/ui/kbd/kbd.svelte	colors.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	colors.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/popover/popover-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-group.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-label.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tabs/tabs.svelte	colors.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/hud/+page.svelte	colors.txt
+

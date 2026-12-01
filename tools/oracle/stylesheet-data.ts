@@ -12,12 +12,23 @@ interface Entry {
 	browsers?: string[];
 	syntax?: string;
 	references?: { name: string; url: string }[];
+	relevance?: number;
+	restrictions?: string[];
+	values?: Entry[];
 }
 
 interface Data {
 	properties: Entry[];
 	atDirectives: Entry[];
+	pseudoClasses: Entry[];
 	pseudoElements: Entry[];
+}
+
+interface Manager {
+	getProperties(): Entry[];
+	getAtDirectives(): Entry[];
+	getPseudoClasses(): Entry[];
+	getPseudoElements(): Entry[];
 }
 
 type Description = (
@@ -31,11 +42,23 @@ const version = (installed: string): string =>
 const optional = (value: number | undefined): string =>
 	value === undefined ? 'None' : `Some(${value})`;
 
-const names = (list: Entry[]): string =>
-	[...new Set(list.map((item) => item.name))]
-		.toSorted()
-		.map((name) => `    ${string(name)},\n`)
-		.join('');
+const list = (values: string[]): string => `&[${values.map(string).join(', ')}]`;
+
+const pairs = (record: Record<string, string>): string =>
+	`&[\n${Object.entries(record)
+		.map(([name, text]) => `    (${string(name)}, ${string(text)}),\n`)
+		.join('')}]`;
+
+/** The indices of `entries`, by name, for a binary search. */
+const order = (entries: Entry[]): string => {
+	for (const { name } of entries) {
+		if (!/^[\x20-\x7e]+$/.test(name)) throw new Error(`name ${name} is not printable ASCII`);
+	}
+	const sorted = entries
+		.map((entry, index) => ({ name: entry.name, index }))
+		.toSorted((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+	return `&[${sorted.map(({ index }) => index).join(', ')}]`;
+};
 
 // `oracle stylesheet-data`: vendor the properties and at-rules the official Svelte language
 // server's CSS part describes, with the parts of the documentation it shows for each, and the
@@ -48,10 +71,41 @@ export async function main(): Promise<void> {
 	const service = path.join(path.dirname(server), 'vscode-css-languageservice');
 	const load = createRequire(path.join(service, 'package.json'));
 	const { cssData } = load('./lib/umd/data/webCustomData.js') as { cssData: Data };
+	const { CSSDataManager } = load('./lib/umd/languageFacts/dataManager.js') as {
+		CSSDataManager: new (options: { customDataProviders: unknown[] }) => Manager;
+	};
+	const { CSSDataProvider } = load('./lib/umd/languageFacts/dataProvider.js') as {
+		CSSDataProvider: new (data: Partial<Data>) => unknown;
+	};
+	const facts = load('./lib/umd/languageFacts/facts.js') as Record<string, unknown>;
 	const { getEntryDescription, BaselineImages } = load('./lib/umd/languageFacts/entry.js') as {
 		getEntryDescription: Description;
 		BaselineImages: Record<string, string>;
 	};
+	const { pseudoClass } = createRequire(server + '/')(
+		'./dist/src/plugins/css/features/svelte-selectors.js',
+	) as { pseudoClass: Entry[] };
+	// The custom data the server adds in `plugins/css/service.js`, which a test of the completions
+	// at the root of a sheet compares with the server's.
+	const manager = new CSSDataManager({
+		customDataProviders: [
+			new CSSDataProvider({
+				pseudoClasses: pseudoClass,
+				properties: [
+					{
+						name: 'vector-effect',
+						values: [{ name: 'non-scaling-stroke' }, { name: 'none' }],
+						status: 'experimental',
+					},
+					{
+						name: 'print-color-adjust',
+						values: [{ name: 'economy' }, { name: 'exact' }],
+						status: 'experimental',
+					},
+				],
+			}),
+		],
+	});
 	const images = Object.values(BaselineImages).map((image) => `![Baseline icon](${image})`);
 	const describe = (entry: Partial<Entry>, markdown: boolean): string =>
 		getEntryDescription(entry, markdown)?.value ?? '';
@@ -70,6 +124,13 @@ export async function main(): Promise<void> {
 	// The parts of the documentation the language service writes, which hover joins again; each
 	// joined as the Rust side joins them must give the language service's own text.
 	const entry = (item: Entry): string => {
+		if (item.description !== undefined && typeof item.description !== 'string')
+			throw new Error(`description of ${item.name}`);
+		const deprecated = item.status === 'nonstandard' || item.status === 'obsolete';
+		if (!item.description) {
+			if (describe(item, true) !== '') throw new Error(`documentation of ${item.name}`);
+			return `Entry { name: ${string(item.name)}, deprecated: ${deprecated}, warning: None, description: None, baseline: None, syntax: None, references: &[] }`;
+		}
 		const status = item.status ? describe({ description: 'x', status: item.status }, false) : '';
 		const warning = status.slice(0, -1);
 		let words: string | undefined;
@@ -102,23 +163,65 @@ export async function main(): Promise<void> {
 			if (joined(markdown) !== describe(item, markdown))
 				throw new Error(`documentation of ${item.name}`);
 		}
-		return `Entry { name: ${string(item.name)}, warning: ${optional(warning ? text(warning) : undefined)}, description: ${text(item.description!)}, baseline: ${words === undefined ? 'None' : `Some((${image}, ${text(words)}))`}, syntax: ${optional(item.syntax ? text(item.syntax) : undefined)}, references: &[${references.map((r) => `(${string(r.name)}, ${string(r.url)})`).join(', ')}] }`;
+		return `Entry { name: ${string(item.name)}, deprecated: ${deprecated}, warning: ${optional(warning ? text(warning) : undefined)}, description: Some(${text(item.description)}), baseline: ${words === undefined ? 'None' : `Some((${image}, ${text(words)}))`}, syntax: ${optional(item.syntax ? text(item.syntax) : undefined)}, references: &[${references.map((r) => `(${string(r.name)}, ${string(r.url)})`).join(', ')}] }`;
 	};
-	// An entry without a description shows no hover, as one the data does not name.
-	const entries = (list: Entry[]): string =>
-		list
-			.filter((item) => item.description)
-			.toSorted((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
-			.map((item) => `    ${entry(item)},\n`)
-			.join('');
+	const entries = (items: Entry[]): string => items.map((item) => `    ${entry(item)},\n`).join('');
+	const property = (item: Entry): string => {
+		const relevance =
+			typeof item.relevance === 'number' ? Math.min(Math.max(item.relevance, 0), 99) : 50;
+		const values = (item.values ?? []).map(entry).join(', ');
+		return `    Property { entry: ${entry(item)}, relevance: ${relevance}, restrictions: ${list(item.restrictions ?? [])}, values: &[${values}] },\n`;
+	};
+	const properties = manager.getProperties();
+	const atRules = manager.getAtDirectives();
+	const pseudoClasses = manager.getPseudoClasses();
+	const pseudoElements = manager.getPseudoElements();
+	if (properties.length < cssData.properties.length) throw new Error('properties');
 	const header = `// svelte-language-server ${version(server)}, vscode-css-languageservice ${version(service)}\n`;
+	const visible = 'pub(crate) static';
+	const record = (name: string): Record<string, string> => facts[name] as Record<string, string>;
+	const functions = facts.colorFunctions as {
+		label: string;
+		func: string;
+		insertText: string;
+		desc: string;
+	}[];
 	const body = [
-		'use crate::stylesheet::facts::Entry;\n',
-		`pub(in crate::stylesheet::facts) static PROPERTIES: &[Entry] = &[\n${entries(cssData.properties)}];\n`,
-		`pub(in crate::stylesheet::facts) static AT_RULES: &[Entry] = &[\n${entries(cssData.atDirectives)}];\n`,
-		`pub(in crate::stylesheet::facts) static PSEUDO_ELEMENTS: &[&str] = &[\n${names(cssData.pseudoElements)}];\n`,
-		`pub(in crate::stylesheet::facts) static TEXTS: &[&str] = &[\n${texts.map((t) => `    ${string(t)},\n`).join('')}];\n`,
-		`pub(in crate::stylesheet::facts) static BASELINE_IMAGES: &[&str] = &[\n${images.map((t) => `    ${string(t)},\n`).join('')}];\n`,
+		'use crate::stylesheet::facts::{Entry, Property};\n',
+		`${visible} PROPERTIES: &[Property] = &[\n${properties.map(property).join('')}];\n`,
+		`${visible} PROPERTY_ORDER: &[u16] = ${order(properties)};\n`,
+		`${visible} AT_RULES: &[Entry] = &[\n${entries(atRules)}];\n`,
+		`${visible} AT_RULE_ORDER: &[u16] = ${order(atRules)};\n`,
+		`${visible} PSEUDO_CLASSES: &[Entry] = &[\n${entries(pseudoClasses)}];\n`,
+		`${visible} PSEUDO_ELEMENTS: &[Entry] = &[\n${entries(pseudoElements)}];\n`,
+		`${visible} PSEUDO_ELEMENT_ORDER: &[u16] = ${order(pseudoElements)};\n`,
+		`${visible} TEXTS: &[&str] = &[\n${texts.map((t) => `    ${string(t)},\n`).join('')}];\n`,
+		`${visible} BASELINE_IMAGES: &[&str] = &[\n${images.map((t) => `    ${string(t)},\n`).join('')}];\n`,
+		`${visible} COLORS: &[(&str, &str)] = ${pairs(record('colors'))};\n`,
+		`${visible} COLOR_KEYWORDS: &[(&str, &str)] = ${pairs(record('colorKeywords'))};\n`,
+		`${visible} COLOR_FUNCTIONS: &[[&str; 4]] = &[\n${functions.map((f) => `    [${[f.label, f.func, f.insertText, f.desc].map(string).join(', ')}],\n`).join('')}];\n`,
+		...(
+			[
+				['POSITION_KEYWORDS', 'positionKeywords'],
+				['REPEAT_STYLE_KEYWORDS', 'repeatStyleKeywords'],
+				['LINE_STYLE_KEYWORDS', 'lineStyleKeywords'],
+				['BOX_KEYWORDS', 'boxKeywords'],
+				['GEOMETRY_BOX_KEYWORDS', 'geometryBoxKeywords'],
+				['WIDE_KEYWORDS', 'cssWideKeywords'],
+				['WIDE_FUNCTIONS', 'cssWideFunctions'],
+				['IMAGE_FUNCTIONS', 'imageFunctions'],
+				['TIMING_FUNCTIONS', 'transitionTimingFunctions'],
+				['BASIC_SHAPE_FUNCTIONS', 'basicShapeFunctions'],
+			] as const
+		).map(([rust, js]) => `${visible} ${rust}: &[(&str, &str)] = ${pairs(record(js))};\n`),
+		`${visible} LINE_WIDTH_KEYWORDS: &[&str] = ${list(facts.lineWidthKeywords as string[])};\n`,
+		`${visible} UNITS: &[(&str, &[&str])] = &[\n${Object.entries(
+			facts.units as Record<string, string[]>,
+		)
+			.map(([name, units]) => `    (${string(name)}, ${list(units)}),\n`)
+			.join('')}];\n`,
+		`${visible} TAG_NAMES: &[&str] = ${list(facts.html5Tags as string[])};\n`,
+		`${visible} SVG_ELEMENTS: &[&str] = ${list(facts.svgElements as string[])};\n`,
 	].join('\n');
 	const directory = path.join(root, 'crates/languages/svelte/editor/src/stylesheet/facts/vendor');
 	mkdirSync(directory, { recursive: true });

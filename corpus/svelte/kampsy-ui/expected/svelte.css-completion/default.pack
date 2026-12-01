@@ -1,0 +1,377 @@
+# rsvelte pack 1
+=== 0 src/docs/ui/analytics/analytics.svelte	completion.txt
+
+=== 0 src/docs/ui/aside.svelte	completion.txt
+
+=== 0 src/docs/ui/hr.svelte	completion.txt
+
+=== 0 src/docs/ui/linkH2.svelte	completion.txt
+
+=== 0 src/docs/ui/mobileNavmenu.svelte	completion.txt
+
+=== 0 src/docs/ui/roundedCode.svelte	completion.txt
+
+=== 0 src/docs/ui/row.svelte	completion.txt
+
+=== 0 src/docs/ui/shell.svelte	completion.txt
+
+=== 0 src/lib/avatar/avatar-group.svelte	completion.txt
+
+=== 0 src/lib/avatar/avatar-with-icon.svelte	completion.txt
+
+=== 0 src/lib/avatar/avatar.svelte	completion.txt
+
+=== 0 src/lib/badge/badge.svelte	completion.txt
+
+=== 0 src/lib/button/button.svelte	completion.txt
+
+=== 0 src/lib/calendar/calendar.svelte	completion.txt
+
+=== 0 src/lib/calendar/weekday.svelte	completion.txt
+
+=== 0 src/lib/checkbox/checkbox.svelte	completion.txt
+
+=== 0 src/lib/choicebox/group.svelte	completion.txt
+
+=== 0 src/lib/choicebox/item.svelte	completion.txt
+
+=== 0 src/lib/code/codeSnip.svelte	completion.txt
+
+=== 0 src/lib/collapse/collapseCode.svelte	completion.txt
+
+=== 0 src/lib/collapse/content.svelte	completion.txt
+
+=== 0 src/lib/collapse/item.svelte	completion.txt
+
+=== 0 src/lib/collapse/root.svelte	completion.txt
+
+=== 0 src/lib/collapse/trigger.svelte	completion.txt
+
+=== 0 src/lib/copyButton/copy-button.svelte	completion.txt
+
+=== 0 src/lib/description/description.svelte	completion.txt
+
+=== 0 src/lib/emptyState/root.svelte	completion.txt
+
+=== 0 src/lib/error/error.svelte	completion.txt
+
+=== 0 src/lib/icons/accessibility.svelte	completion.txt
+
+=== 0 src/lib/icons/arrow-circle-up.svelte	completion.txt
+
+=== 0 src/lib/icons/arrow-left.svelte	completion.txt
+
+=== 0 src/lib/icons/arrow-right.svelte	completion.txt
+
+=== 0 src/lib/icons/arrow-up-right.svelte	completion.txt
+
+=== 0 src/lib/icons/arrow-up.svelte	completion.txt
+
+=== 0 src/lib/icons/asterisk.svelte	completion.txt
+
+=== 0 src/lib/icons/calendar.svelte	completion.txt
+
+=== 0 src/lib/icons/chart-bar-peak.svelte	completion.txt
+
+=== 0 src/lib/icons/check-circle.svelte	completion.txt
+
+=== 0 src/lib/icons/check-square-fill.svelte	completion.txt
+
+=== 0 src/lib/icons/check-square.svelte	completion.txt
+
+=== 0 src/lib/icons/check.svelte	completion.txt
+
+=== 0 src/lib/icons/chevron-down-small.svelte	completion.txt
+
+=== 0 src/lib/icons/chevron-down.svelte	completion.txt
+
+=== 0 src/lib/icons/chevron-left-small.svelte	completion.txt
+
+=== 0 src/lib/icons/chevron-left.svelte	completion.txt
+
+=== 0 src/lib/icons/chevron-right-small.svelte	completion.txt
+
+=== 0 src/lib/icons/chevron-right.svelte	completion.txt
+
+=== 0 src/lib/icons/chevron-up-small.svelte	completion.txt
+
+=== 0 src/lib/icons/copy.svelte	completion.txt
+
+=== 0 src/lib/icons/cpu.svelte	completion.txt
+
+=== 0 src/lib/icons/cross.svelte	completion.txt
+
+=== 0 src/lib/icons/device-alternate.svelte	completion.txt
+
+=== 0 src/lib/icons/error.svelte	completion.txt
+
+=== 0 src/lib/icons/grid-square.svelte	completion.txt
+
+=== 0 src/lib/icons/hook.svelte	completion.txt
+
+=== 0 src/lib/icons/information-fill-small.svelte	completion.txt
+
+=== 0 src/lib/icons/information.svelte	completion.txt
+
+=== 0 src/lib/icons/link-external.svelte	completion.txt
+
+=== 0 src/lib/icons/link.svelte	completion.txt
+
+=== 0 src/lib/icons/list-unordered.svelte	completion.txt
+
+=== 0 src/lib/icons/loader-circle.svelte	completion.txt
+
+=== 0 src/lib/icons/lock-closed-small.svelte	completion.txt
+
+=== 0 src/lib/icons/lock-closed.svelte	completion.txt
+
+=== 0 src/lib/icons/lock-open-small.svelte	completion.txt
+
+=== 0 src/lib/icons/lock-open.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-bitbucket-color.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-facebook.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-geist.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-github.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-gitlab.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-slack-color.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-twitter-x-small.svelte	completion.txt
+
+=== 0 src/lib/icons/logo-twitter-x.svelte	completion.txt
+
+=== 0 src/lib/icons/magnifying-glass.svelte	completion.txt
+
+=== 0 src/lib/icons/menu-alt.svelte	completion.txt
+
+=== 0 src/lib/icons/minus.svelte	completion.txt
+
+=== 0 src/lib/icons/moon.svelte	completion.txt
+
+=== 0 src/lib/icons/more-horizontal.svelte	completion.txt
+
+=== 0 src/lib/icons/rotate-counter-clockwise.svelte	completion.txt
+
+=== 0 src/lib/icons/shield-check.svelte	completion.txt
+
+=== 0 src/lib/icons/shield-globe.svelte	completion.txt
+
+=== 0 src/lib/icons/shield.svelte	completion.txt
+
+=== 0 src/lib/icons/star-fill.svelte	completion.txt
+
+=== 0 src/lib/icons/star.svelte	completion.txt
+
+=== 0 src/lib/icons/sun.svelte	completion.txt
+
+=== 0 src/lib/icons/user-plus.svelte	completion.txt
+
+=== 0 src/lib/icons/warning.svelte	completion.txt
+
+=== 0 src/lib/icons/webhook.svelte	completion.txt
+
+=== 0 src/lib/input/input.svelte	completion.txt
+
+=== 0 src/lib/input/searchInput.svelte	completion.txt
+
+=== 0 src/lib/keyboardInput/group.svelte	completion.txt
+
+=== 0 src/lib/keyboardInput/root.svelte	completion.txt
+
+=== 0 src/lib/menu/button.svelte	completion.txt
+
+=== 0 src/lib/menu/content.svelte	completion.txt
+
+=== 0 src/lib/menu/item.svelte	completion.txt
+
+=== 0 src/lib/menu/link.svelte	completion.txt
+
+=== 0 src/lib/menu/root.svelte	completion.txt
+
+=== 0 src/lib/modal/action.svelte	completion.txt
+
+=== 400 src/lib/modal/body.svelte	completion.txt
+36:2 403 0 ecd885f96ecd4322
+37:2 1088 0 119d5b08acb0e4f1
+37:13 1087 0 10fb876107bd06f4
+38:3 888 0 18cf53a79c79e527
+38:13 888 0 18cf53a79c79e527
+38:15 55 0 ab2a5ca423846a11
+38:44 55 0 cb495687f8c257a3
+42:2 403 0 41570d3cc3d36e0f
+43:2 1088 0 15d5af79667f5780
+43:13 1087 0 217feb35cc7f63dc
+44:3 888 0 ed0864fa770bf58e
+44:13 888 0 ed0864fa770bf58e
+44:15 55 0 ae0e062efd599fae
+44:45 55 0 ef1e3f23b5703603
+
+=== 0 src/lib/modal/content.svelte	completion.txt
+
+=== 0 src/lib/modal/footer.svelte	completion.txt
+
+=== 0 src/lib/modal/header.svelte	completion.txt
+
+=== 0 src/lib/modal/root.svelte	completion.txt
+
+=== 0 src/lib/modal/subtitle.svelte	completion.txt
+
+=== 0 src/lib/modal/title.svelte	completion.txt
+
+=== 0 src/lib/note/note.svelte	completion.txt
+
+=== 0 src/lib/pagination/pagination.svelte	completion.txt
+
+=== 0 src/lib/progress/progress.svelte	completion.txt
+
+=== 0 src/lib/projectBanner/banner.svelte	completion.txt
+
+=== 0 src/lib/select/content.svelte	completion.txt
+
+=== 0 src/lib/select/item.svelte	completion.txt
+
+=== 0 src/lib/select/root.svelte	completion.txt
+
+=== 0 src/lib/select/trigger.svelte	completion.txt
+
+=== 0 src/lib/select/value.svelte	completion.txt
+
+=== 0 src/lib/showMore/showMore.svelte	completion.txt
+
+=== 0 src/lib/snippet/snippet.svelte	completion.txt
+
+=== 0 src/lib/spinner/spinner.svelte	completion.txt
+
+=== 0 src/lib/splitButton/button.svelte	completion.txt
+
+=== 0 src/lib/splitButton/content.svelte	completion.txt
+
+=== 0 src/lib/splitButton/item.svelte	completion.txt
+
+=== 0 src/lib/splitButton/root.svelte	completion.txt
+
+=== 0 src/lib/statusDot/statusDot.svelte	completion.txt
+
+=== 0 src/lib/switch/control.svelte	completion.txt
+
+=== 0 src/lib/switch/root.svelte	completion.txt
+
+=== 0 src/lib/table/body.svelte	completion.txt
+
+=== 0 src/lib/table/caption.svelte	completion.txt
+
+=== 0 src/lib/table/cell.svelte	completion.txt
+
+=== 0 src/lib/table/col.svelte	completion.txt
+
+=== 0 src/lib/table/colgroup.svelte	completion.txt
+
+=== 0 src/lib/table/footer.svelte	completion.txt
+
+=== 0 src/lib/table/head.svelte	completion.txt
+
+=== 0 src/lib/table/header.svelte	completion.txt
+
+=== 0 src/lib/table/row.svelte	completion.txt
+
+=== 0 src/lib/table/table.svelte	completion.txt
+
+=== 0 src/lib/tabs/tabs.svelte	completion.txt
+
+=== 0 src/lib/text/text.svelte	completion.txt
+
+=== 0 src/lib/text/textGradient.svelte	completion.txt
+
+=== 0 src/lib/textarea/textarea.svelte	completion.txt
+
+=== 0 src/lib/themeSwitcher/themeSwitcher.svelte	completion.txt
+
+=== 0 src/lib/toggle/toggle.svelte	completion.txt
+
+=== 0 src/lib/tooltip/tooltip.svelte	completion.txt
+
+=== 0 src/routes/+layout.svelte	completion.txt
+
+=== 0 src/routes/+page.svelte	completion.txt
+
+=== 0 src/routes/avatar/+page.svelte	completion.txt
+
+=== 0 src/routes/badge/+page.svelte	completion.txt
+
+=== 0 src/routes/button/+page.svelte	completion.txt
+
+=== 0 src/routes/calendar/+page.svelte	completion.txt
+
+=== 0 src/routes/changelog/+page.svelte	completion.txt
+
+=== 0 src/routes/checkbox/+page.svelte	completion.txt
+
+=== 0 src/routes/choicebox/+page.svelte	completion.txt
+
+=== 0 src/routes/collapse/+page.svelte	completion.txt
+
+=== 0 src/routes/colors/+page.svelte	completion.txt
+
+=== 0 src/routes/copy-button/+page.svelte	completion.txt
+
+=== 0 src/routes/description/+page.svelte	completion.txt
+
+=== 0 src/routes/empty-state/+page.svelte	completion.txt
+
+=== 0 src/routes/error/+page.svelte	completion.txt
+
+=== 0 src/routes/feedback/+page.svelte	completion.txt
+
+=== 0 src/routes/input/+page.svelte	completion.txt
+
+=== 0 src/routes/installation/+page.svelte	completion.txt
+
+=== 0 src/routes/keyboard-input/+page.svelte	completion.txt
+
+=== 0 src/routes/menu/+page.svelte	completion.txt
+
+=== 0 src/routes/modal/+page.svelte	completion.txt
+
+=== 0 src/routes/note/+page.svelte	completion.txt
+
+=== 0 src/routes/pagination/+page.svelte	completion.txt
+
+=== 0 src/routes/progress/+page.svelte	completion.txt
+
+=== 0 src/routes/project-banner/+page.svelte	completion.txt
+
+=== 0 src/routes/radio/+page.svelte	completion.txt
+
+=== 0 src/routes/select/+page.svelte	completion.txt
+
+=== 0 src/routes/show-more/+page.svelte	completion.txt
+
+=== 0 src/routes/snippet/+page.svelte	completion.txt
+
+=== 0 src/routes/spinner/+page.svelte	completion.txt
+
+=== 0 src/routes/split-button/+page.svelte	completion.txt
+
+=== 0 src/routes/status-dot/+page.svelte	completion.txt
+
+=== 0 src/routes/switch/+page.svelte	completion.txt
+
+=== 0 src/routes/table/+page.svelte	completion.txt
+
+=== 0 src/routes/tabs/+page.svelte	completion.txt
+
+=== 0 src/routes/text/+page.svelte	completion.txt
+
+=== 0 src/routes/textarea/+page.svelte	completion.txt
+
+=== 0 src/routes/theme-switcher/+page.svelte	completion.txt
+
+=== 0 src/routes/toggle/+page.svelte	completion.txt
+
+=== 0 src/routes/tooltip/+page.svelte	completion.txt
+

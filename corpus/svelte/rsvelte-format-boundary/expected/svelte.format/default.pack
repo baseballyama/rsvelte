@@ -13445,6 +13445,74 @@ let   loose =  1
 
 <p>{loose}</p>
 
+=== 129 shapes/arguments-computed-key/head.svelte	svelte
+<svelte:head>
+  <script>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 118 shapes/arguments-computed-key/if.svelte	svelte
+{#if loose}
+  <script>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+  </script>
+{/if}
+
+=== 119 shapes/arguments-computed-key/module.svelte	svelte
+<script module>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 112 shapes/arguments-computed-key/script.svelte	svelte
+<script>
+function f() { class A { x = class { [arguments]() {} } } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 240 shapes/arguments-computed-key/template-ts.svelte	error.txt
+Cannot use 'arguments' in class field initializer
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f() { class A { x = class { [arguments]() {} } } }
+  7 | })()}</p>
+
+=== 240 shapes/arguments-computed-key/template.svelte	error.txt
+Cannot use 'arguments' in class field initializer
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f() { class A { x = class { [arguments]() {} } } }
+  7 | })()}</p>
+
+=== 155 shapes/arguments-computed-key/ts.svelte	svelte
+<script lang="ts">
+  function f() {
+    class A {
+      x = class {
+        [arguments]() {}
+      };
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
 === 95 shapes/arguments-field/head.svelte	svelte
 <svelte:head>
   <script>
@@ -13503,6 +13571,382 @@ https://svelte.dev/e/js_parse_error
 <script lang="ts">
   class A {
     x = arguments;
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 149 shapes/arguments-function-expression-static-block/head.svelte	svelte
+<svelte:head>
+  <script>
+    class A {
+      static {
+        (function arguments() {});
+      }
+    }
+    let loose = 1;
+  </script>
+</svelte:head>
+
+=== 138 shapes/arguments-function-expression-static-block/if.svelte	svelte
+{#if loose}
+  <script>
+    class A {
+      static {
+        (function arguments() {});
+      }
+    }
+    let loose = 1;
+  </script>
+{/if}
+
+=== 127 shapes/arguments-function-expression-static-block/module.svelte	svelte
+<script module>
+  class A {
+    static {
+      (function arguments() {});
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 120 shapes/arguments-function-expression-static-block/script.svelte	svelte
+<script>
+  class A {
+    static {
+      (function arguments() {});
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 213 shapes/arguments-function-expression-static-block/template-ts.svelte	error.txt
+Binding arguments in strict mode
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { static { (function arguments() {}); } }
+  7 | })()}</p>
+
+=== 213 shapes/arguments-function-expression-static-block/template.svelte	error.txt
+Binding arguments in strict mode
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { static { (function arguments() {}); } }
+  7 | })()}</p>
+
+=== 130 shapes/arguments-function-expression-static-block/ts.svelte	svelte
+<script lang="ts">
+  class A {
+    static {
+      (function arguments() {});
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 126 shapes/arguments-function-field/head.svelte	svelte
+<svelte:head>
+  <script>
+    class A {
+      x = function arguments() {};
+    }
+    let loose = 1;
+  </script>
+</svelte:head>
+
+=== 115 shapes/arguments-function-field/if.svelte	svelte
+{#if loose}
+  <script>
+    class A {
+      x = function arguments() {};
+    }
+    let loose = 1;
+  </script>
+{/if}
+
+=== 108 shapes/arguments-function-field/module.svelte	svelte
+<script module>
+  class A {
+    x = function arguments() {};
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 101 shapes/arguments-function-field/script.svelte	svelte
+<script>
+  class A {
+    x = function arguments() {};
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 203 shapes/arguments-function-field/template-ts.svelte	error.txt
+Binding arguments in strict mode
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { x = function arguments() {} }
+  7 | })()}</p>
+
+=== 203 shapes/arguments-function-field/template.svelte	error.txt
+Binding arguments in strict mode
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { x = function arguments() {} }
+  7 | })()}</p>
+
+=== 111 shapes/arguments-function-field/ts.svelte	svelte
+<script lang="ts">
+  class A {
+    x = function arguments() {};
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 116 shapes/arguments-function-static-block/head.svelte	svelte
+<svelte:head>
+  <script>
+class A { static { function arguments() {} } }
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 105 shapes/arguments-function-static-block/if.svelte	svelte
+{#if loose}
+  <script>
+class A { static { function arguments() {} } }
+let   loose =  1
+  </script>
+{/if}
+
+=== 106 shapes/arguments-function-static-block/module.svelte	svelte
+<script module>
+class A { static { function arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 99 shapes/arguments-function-static-block/script.svelte	svelte
+<script>
+class A { static { function arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 235 shapes/arguments-function-static-block/template-ts.svelte	error.txt
+Cannot use arguments in class static initialization block
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { static { function arguments() {} } }
+  7 | })()}</p>
+
+=== 235 shapes/arguments-function-static-block/template.svelte	error.txt
+Cannot use arguments in class static initialization block
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { static { function arguments() {} } }
+  7 | })()}</p>
+
+=== 127 shapes/arguments-function-static-block/ts.svelte	svelte
+<script lang="ts">
+  class A {
+    static {
+      function arguments() {}
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 117 shapes/arguments-generator-static-block/head.svelte	svelte
+<svelte:head>
+  <script>
+class A { static { function* arguments() {} } }
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 106 shapes/arguments-generator-static-block/if.svelte	svelte
+{#if loose}
+  <script>
+class A { static { function* arguments() {} } }
+let   loose =  1
+  </script>
+{/if}
+
+=== 107 shapes/arguments-generator-static-block/module.svelte	svelte
+<script module>
+class A { static { function* arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 100 shapes/arguments-generator-static-block/script.svelte	svelte
+<script>
+class A { static { function* arguments() {} } }
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 236 shapes/arguments-generator-static-block/template-ts.svelte	error.txt
+Cannot use arguments in class static initialization block
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { static { function* arguments() {} } }
+  7 | })()}</p>
+
+=== 236 shapes/arguments-generator-static-block/template.svelte	error.txt
+Cannot use arguments in class static initialization block
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | class A { static { function* arguments() {} } }
+  7 | })()}</p>
+
+=== 128 shapes/arguments-generator-static-block/ts.svelte	svelte
+<script lang="ts">
+  class A {
+    static {
+      function* arguments() {}
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 151 shapes/arguments-parameter-static-block/head.svelte	svelte
+<svelte:head>
+  <script>
+    class A {
+      static {
+        function g(a = arguments) {}
+      }
+    }
+    let loose = 1;
+  </script>
+</svelte:head>
+
+=== 140 shapes/arguments-parameter-static-block/if.svelte	svelte
+{#if loose}
+  <script>
+    class A {
+      static {
+        function g(a = arguments) {}
+      }
+    }
+    let loose = 1;
+  </script>
+{/if}
+
+=== 129 shapes/arguments-parameter-static-block/module.svelte	svelte
+<script module>
+  class A {
+    static {
+      function g(a = arguments) {}
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 122 shapes/arguments-parameter-static-block/script.svelte	svelte
+<script>
+  class A {
+    static {
+      function g(a = arguments) {}
+    }
+  }
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 156 shapes/arguments-parameter-static-block/template-ts.svelte	svelte
+<script lang="ts">
+  let loose = 1;
+</script>
+
+<p>
+  {(() => {
+    class A {
+      static {
+        function g(a = arguments) {}
+      }
+    }
+  })()}
+</p>
+
+=== 146 shapes/arguments-parameter-static-block/template.svelte	svelte
+<script>
+  let loose = 1;
+</script>
+
+<p>
+  {(() => {
+    class A {
+      static {
+        function g(a = arguments) {}
+      }
+    }
+  })()}
+</p>
+
+=== 132 shapes/arguments-parameter-static-block/ts.svelte	svelte
+<script lang="ts">
+  class A {
+    static {
+      function g(a = arguments) {}
+    }
   }
   let loose = 1;
 </script>

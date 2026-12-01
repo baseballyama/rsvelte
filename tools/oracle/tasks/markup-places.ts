@@ -67,3 +67,50 @@ export function asked(text: string): number[] {
 	}
 	return [...offsets].map((offset) => offset + shift).toSorted((a, b) => a - b);
 }
+
+/** The fields of the markup's nodes that hold more markup nodes. */
+const MARKUP = new Set([
+	'fragment',
+	'nodes',
+	'attributes',
+	'consequent',
+	'alternate',
+	'body',
+	'fallback',
+	'pending',
+	'then',
+	'catch',
+	'value',
+]);
+
+/** The fields of the markup's nodes that hold an expression. */
+const EXPRESSIONS = new Set(['expression', 'test', 'tag', 'key']);
+
+/**
+ * Where each node of a component's markup starts and ends, its attributes and their values too,
+ * and where each of their expressions starts, as Svelte's parser places them: where an editor
+ * grows a selection from.
+ */
+export function edges(text: string): number[] {
+	const shift = text.startsWith('\uFEFF') ? 1 : 0;
+	const ast = parse(text.slice(shift), { modern: true }) as unknown as Record<string, unknown>;
+	const offsets = new Set<number>();
+	const visit = (value: unknown): void => {
+		if (Array.isArray(value)) return value.forEach(visit);
+		if (!value || typeof value !== 'object') return;
+		const node = value as Node;
+		if (typeof node.start === 'number' && typeof node.end === 'number') {
+			offsets.add(node.start);
+			offsets.add(node.end);
+		}
+		for (const [key, child] of Object.entries(node)) {
+			if (MARKUP.has(key)) visit(child);
+			const expression = child as Node | null;
+			if (EXPRESSIONS.has(key) && typeof expression?.start === 'number') {
+				offsets.add(expression.start);
+			}
+		}
+	};
+	visit(ast.fragment);
+	return [...offsets].map((offset) => offset + shift).toSorted((a, b) => a - b);
+}

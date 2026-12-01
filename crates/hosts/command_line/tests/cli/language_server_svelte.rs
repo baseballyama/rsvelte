@@ -202,5 +202,207 @@ fn an_element_completes_as_the_official_language_server_completes_it() {
     // Each item comes whole, so its resolve is itself.
     let item = items[0].clone();
     assert_eq!(client.request("completionItem/resolve", &item), item);
+    // At `color` in the style sheet: only the CSS part answers, with every property.
+    let offered = complete(&mut client, &app, 13, 2);
+    let items = offered["items"].as_array().expect("items");
+    assert_eq!(items.len(), 888);
+    assert_eq!(items[0]["label"], "additive-symbols");
+    assert_eq!(
+        items[0]["textEdit"],
+        json!({ "range": { "start": { "line": 13, "character": 2 },
+                           "end": { "line": 13, "character": 7 } },
+                "newText": "additive-symbols" }),
+    );
+    let item = items[0].clone();
+    assert_eq!(client.request("completionItem/resolve", &item), item);
+    client.exit();
+}
+
+#[test]
+fn a_style_sheet_shows_its_colors_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(initialized["capabilities"]["colorProvider"], true);
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let range = |start: [u32; 2], end: [u32; 2]| {
+        json!({ "start": { "line": start[0], "character": start[1] },
+                "end": { "line": end[0], "character": end[1] } })
+    };
+    let red = range([13, 9], [13, 12]);
+    assert_eq!(
+        client.request(
+            "textDocument/documentColor",
+            &json!({ "textDocument": { "uri": uri(&app) } }),
+        ),
+        json!([{ "color": { "red": 1.0, "green": 0.0, "blue": 0.0, "alpha": 1.0 }, "range": red }]),
+    );
+    let present = |client: &mut Client, range: &serde_json::Value| {
+        client.request(
+            "textDocument/colorPresentation",
+            &json!({ "textDocument": { "uri": uri(&app) }, "range": range,
+                     "color": { "red": 1, "green": 0, "blue": 0, "alpha": 0.3 } }),
+        )
+    };
+    // The alpha stays the editor's number, which `f32` would make 0.30000001192092896.
+    let ways = present(&mut client, &red);
+    let labels: Vec<&str> = (ways.as_array().expect("ways").iter())
+        .map(|way| way["label"].as_str().expect("label"))
+        .collect();
+    assert_eq!(
+        labels,
+        [
+            "rgba(255, 0, 0, 0.3)",
+            "#ff00004d",
+            "hsla(0, 100%, 50%, 0.3)",
+            "hwb(0 0% 0% / 0.3)",
+            "lab(53.23% 80.11 67.22 / 0.3)",
+            "lch(53.23% 104.58 40 / 0.3)",
+            "oklab(62.793% 0.22489 0.1258 / 0.3)",
+            "oklch(62.793% 0.25768 29.223 / 0.3)",
+        ],
+    );
+    assert_eq!(
+        ways[0]["textEdit"],
+        json!({ "range": red, "newText": "rgba(255, 0, 0, 0.3)" })
+    );
+    // Outside the style sheet, the server writes no color.
+    assert_eq!(present(&mut client, &range([8, 1], [8, 4])), json!([]));
+    client.exit();
+}
+
+#[test]
+fn a_style_sheet_highlights_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(
+        initialized["capabilities"]["documentHighlightProvider"],
+        true
+    );
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let highlight = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/documentHighlight",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    let range = |start: [u32; 2], end: [u32; 2]| {
+        json!({ "start": { "line": start[0], "character": start[1] },
+                "end": { "line": end[0], "character": end[1] } })
+    };
+    // A rule's selector is where it is written; a property's name is read.
+    assert_eq!(
+        highlight(&mut client, 12, 1),
+        json!([{ "range": range([12, 1], [12, 2]), "kind": 3 }]),
+    );
+    assert_eq!(
+        highlight(&mut client, 13, 2),
+        json!([{ "range": range([13, 2], [13, 7]), "kind": 2 }]),
+    );
+    // Outside the style sheet the CSS part answers nothing, and no other part runs here.
+    assert_eq!(highlight(&mut client, 8, 2), json!(null));
+    client.exit();
+}
+
+#[test]
+fn a_component_grows_a_selection_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(initialized["capabilities"]["selectionRangeProvider"], true);
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let ranges = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/selectionRange",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "positions": [{ "line": line, "character": character }] }),
+        )
+    };
+    // Each range from the innermost out, as svelte-language-server 0.18.6 gives them.
+    let outward = [
+        [13, 2, 13, 7],
+        [13, 2, 13, 12],
+        [12, 4, 14, 1],
+        [12, 3, 14, 2],
+        [12, 1, 14, 2],
+    ];
+    let expected = outward
+        .iter()
+        .rev()
+        .fold(None, |parent, &[sl, sc, el, ec]| {
+            let mut range = json!({ "range": { "start": { "line": sl, "character": sc },
+                                           "end": { "line": el, "character": ec } } });
+            if let Some(parent) = parent {
+                range["parent"] = parent;
+            }
+            Some(range)
+        });
+    assert_eq!(ranges(&mut client, 13, 2), json!([expected]));
+    // In the markup, the `{a}` and the paragraph around it.
+    let markup = json!({ "range": { "start": { "line": 8, "character": 2 },
+                                    "end": { "line": 8, "character": 3 } },
+                         "parent": { "range": { "start": { "line": 8, "character": 1 },
+                                                "end": { "line": 8, "character": 4 } },
+                                     "parent": { "range": { "start": { "line": 7, "character": 0 },
+                                                            "end": { "line": 9, "character": 4 } } } } });
+    assert_eq!(ranges(&mut client, 8, 2), json!([markup]));
+    // A script is another part's to answer, and no other part runs here.
+    assert_eq!(ranges(&mut client, 1, 2), json!(null));
+    client.exit();
+}
+
+#[test]
+fn a_component_links_an_elements_tag_names_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(
+        initialized["capabilities"]["linkedEditingRangeProvider"],
+        true
+    );
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let linked = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/linkedEditingRange",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    // The paragraph's two names, from either tag, as svelte-language-server 0.18.6 gives them.
+    let names = json!([
+        { "start": { "line": 7, "character": 1 }, "end": { "line": 7, "character": 2 } },
+        { "start": { "line": 9, "character": 2 }, "end": { "line": 9, "character": 3 } },
+    ]);
+    for (line, character) in [(7, 1), (9, 3)] {
+        let found = linked(&mut client, line, character);
+        assert_eq!(found["ranges"], names);
+        assert!(found["wordPattern"].is_string());
+    }
+    // Inside the element but outside its names.
+    assert_eq!(linked(&mut client, 8, 1), json!(null));
+    client.exit();
+}
+
+#[test]
+fn a_component_closes_a_tag_as_the_official_language_server_does() {
+    let text = "<div>\n\t<p>{a > 1}</\n</div>\n";
+    let root = Scratch::new(&[("src/App.svelte", text)]);
+    let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
+    let app = root.join("src/App.svelte");
+    client.open(&app, text);
+    let closed = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "html/tag",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    // What svelte-language-server 0.18.6 writes after the `>` of `<div>` and the `</` of `<p>`.
+    assert_eq!(closed(&mut client, 0, 5), json!("$0</div>"));
+    assert_eq!(closed(&mut client, 1, 13), json!("p>"));
+    // A `>` inside an expression closes nothing.
+    assert_eq!(closed(&mut client, 1, 7), json!(null));
     client.exit();
 }

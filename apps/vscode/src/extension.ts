@@ -1,9 +1,11 @@
 // Starts `rsvelte lsp` for each workspace folder that installs @rsvelte/cli, so each folder is
 // served by its own version of rsvelte, in that folder, as its commands run there.
+import path from 'node:path';
 import * as vscode from 'vscode';
 import { LanguageClient } from 'vscode-languageclient/node';
 import { outermost } from './folders.ts';
 import { findProgram } from './program.ts';
+import { closeTags } from './tags.ts';
 import { typescriptArguments, type Setting } from './typescript.ts';
 
 /** The languages `rsvelte lsp` lints and formats. */
@@ -20,6 +22,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		output,
 		vscode.commands.registerCommand('rsvelte.restartServer', restart),
 		vscode.commands.registerCommand('rsvelte.showOutputChannel', () => output.show()),
+		// The Svelte extension closes tags itself, and both would write the end tag.
+		...(vscode.extensions.getExtension('svelte.svelte-vscode') === undefined
+			? [closeTags(clientOf)]
+			: []),
 		vscode.workspace.onDidChangeWorkspaceFolders(restart),
 		vscode.workspace.onDidChangeConfiguration((event) => {
 			if (
@@ -46,6 +52,14 @@ function restart(): Promise<void> {
 		// A failed start must not stop every later one.
 		.catch((error: unknown) => output.error(`rsvelte did not start: ${String(error)}`));
 	return queue;
+}
+
+/** The running client whose folder holds `document`. */
+function clientOf(document: vscode.TextDocument): LanguageClient | undefined {
+	return clients.find((client) => {
+		const folder = client.clientOptions.workspaceFolder?.uri.fsPath;
+		return folder !== undefined && document.uri.fsPath.startsWith(folder + path.sep);
+	});
 }
 
 async function stop(): Promise<void> {

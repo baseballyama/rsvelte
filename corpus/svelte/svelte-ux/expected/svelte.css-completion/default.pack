@@ -1,0 +1,161 @@
+# rsvelte pack 1
+=== 0 packages/svelte-ux/src/docs/Blockquote.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/docs/Layout.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/lib/components/ThemeInit.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/lib/components/TogglePanel.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/lib/components/ViewportCenter.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/_NavMenu.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/changelog/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/customization/+layout.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/AppBar/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Avatar/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Badge/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/BarStack/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Breadcrumb/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Button/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ButtonGroup/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Card/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Checkbox/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Collapse/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/CopyButton/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DateField/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DatePickerField/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DateRange/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DateRangeField/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Dialog/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Drawer/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Duration/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ExpansionPanel/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Field/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Form/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Grid/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/GridTailwind/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Icon/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/InfiniteScroll/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Input/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Lazy/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ListItem/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Menu/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MenuButton/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MenuField/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MenuItem/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Month/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MonthList/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MonthListByYear/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/NavItem/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Notification/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/NumberStepper/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Overflow/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Overlay/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Popover/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Progress/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ProgressCircle/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Radio/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/RangeField/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/RangeSlider/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ResponsiveMenu/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ScrollContainer/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Selection/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Settings/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Shine/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/SpringValue/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Stack/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/StackTailwind/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Steps/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/StoreSubscribe/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Switch/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Table/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TableOfContents/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Tabs/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TextField/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ThemeInit/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ThemeSwitch/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Tilt/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Timeline/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ToggleButton/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ToggleGroup/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Tooltip/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TreeList/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TweenedValue/+page.svelte	completion.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/YearList/+page.svelte	completion.txt
+

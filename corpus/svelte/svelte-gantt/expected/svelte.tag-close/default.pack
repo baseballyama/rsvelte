@@ -1,0 +1,332 @@
+# rsvelte pack 1
+=== 75 examples/example-svelte/src/App.svelte	tag-close.txt
+0:8 $0</script>
+31:7 $0</style>
+40:23 $0</div>
+41:37 $0</Router>
+47:6 div>
+
+=== 61 examples/example-svelte/src/routes/Dependencies.svelte	tag-close.txt
+0:8 $0</script>
+145:7 $0</style>
+158:23 $0</div>
+159:30 div>
+
+=== 61 examples/example-svelte/src/routes/Events.svelte	tag-close.txt
+0:8 $0</script>
+176:7 $0</style>
+197:23 $0</div>
+198:37 div>
+
+=== 89 examples/example-svelte/src/routes/External.svelte	tag-close.txt
+0:8 $0</script>
+145:7 $0</style>
+170:23 $0</div>
+171:30 div>
+172:23 $0</div>
+172:38 div>
+
+=== 61 examples/example-svelte/src/routes/LargeDataset.svelte	tag-close.txt
+0:8 $0</script>
+115:7 $0</style>
+128:23 $0</div>
+129:30 div>
+
+=== 61 examples/example-svelte/src/routes/Tree.svelte	tag-close.txt
+0:8 $0</script>
+183:7 $0</style>
+196:23 $0</div>
+197:30 div>
+
+=== 412 examples/example-sveltekit/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+5:23 $0</header>
+6:30 $0</div>
+7:60 $0</a>
+7:74 div>
+8:6 header>
+9:33 $0</div>
+10:20 $0</a>
+10:42 $0</button>
+10:56 a>
+10:65 div>
+11:32 $0</a>
+11:54 $0</button>
+11:68 a>
+11:77 div>
+12:24 $0</a>
+12:46 $0</button>
+12:52 a>
+12:61 div>
+13:28 $0</a>
+13:50 $0</button>
+13:60 a>
+13:69 div>
+14:26 $0</a>
+14:48 $0</button>
+14:56 a>
+14:65 div>
+17:94 div>
+19:96 div>
+20:70 div>
+21:6 header>
+24:7 $0</style>
+
+=== 716 packages/demo/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+17:17 $0</div>
+18:27 $0</header>
+19:34 $0</div>
+20:64 $0</a>
+20:78 div>
+21:10 header>
+22:37 $0</div>
+23:46 $0</div>
+24:47 $0</a>
+24:69 $0</button>
+24:83 a>
+24:92 div>
+25:46 $0</a>
+25:68 $0</button>
+25:82 a>
+25:91 div>
+26:38 $0</a>
+26:60 $0</button>
+26:66 a>
+26:75 div>
+27:42 $0</a>
+27:64 $0</button>
+27:74 a>
+27:83 div>
+28:40 $0</a>
+28:62 $0</button>
+28:70 a>
+28:79 div>
+29:49 $0</a>
+29:71 $0</button>
+29:87 a>
+29:96 div>
+30:50 $0</a>
+30:72 $0</button>
+30:99 a>
+30:108 div>
+31:47 $0</a>
+31:69 $0</button>
+31:84 a>
+31:93 div>
+32:45 $0</a>
+32:67 $0</button>
+32:76 a>
+32:85 div>
+33:46 $0</a>
+33:68 $0</button>
+33:82 a>
+33:91 div>
+34:14 div>
+38:74 div>
+39:10 header>
+40:6 div>
+41:12 div>
+44:7 $0</style>
+
+=== 262 packages/demo/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+3:13 $0</svelte:head>
+4:11 $0</title>
+4:25 svelte:head>
+6:6 $0</main>
+7:27 $0</div>
+8:12 $0</h1>
+8:26 div>
+9:11 $0</p>
+9:16 $0</b>
+9:29 p>
+9:39 $0</b>
+9:45 p>
+9:182 div>
+10:12 $0</h2>
+10:18 div>
+11:11 $0</p>
+11:63 div>
+12:6 main>
+15:7 $0</style>
+
+=== 15 packages/docs-mdsvex/src/lib/icons/CloseIcon.svelte	tag-close.txt
+0:128 $0</svg>
+
+=== 37 packages/docs-mdsvex/src/lib/icons/GithubIcon.svelte	tag-close.txt
+0:96 $0</svg>
+5:2 $0</path>
+6:3 svg>
+
+=== 15 packages/docs-mdsvex/src/lib/icons/MenuIcon.svelte	tag-close.txt
+0:128 $0</svg>
+
+=== 15 packages/docs-mdsvex/src/lib/icons/MoonIcon.svelte	tag-close.txt
+0:129 $0</svg>
+
+=== 15 packages/docs-mdsvex/src/lib/icons/SunIcon.svelte	tag-close.txt
+0:129 $0</svg>
+
+=== 1099 packages/docs-mdsvex/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+23:57 $0</main>
+24:26 $0</header>
+25:42 $0</div>
+26:79 $0</div>
+27:167 div>
+28:5 div>
+29:67 $0</div>
+30:122 $0</h1>
+31:128 $0</span>
+31:142 h1>
+32:6 div>
+33:93 $0</p>
+34:107 $0</span>
+34:121 p>
+36:6 div>
+38:69 $0</div>
+42:6 $0</a>
+43:103 $0</span>
+43:116 a>
+44:7 div>
+45:6 div>
+46:5 div>
+47:4 header>
+48:78 $0</div>
+49:30 $0</div>
+52:5 $0</div>
+54:6 div>
+55:5 div>
+56:4 header>
+57:3 main>
+59:23 $0</section>
+60:119 $0</div>
+61:69 $0</div>
+62:17 $0</FeatureCard>
+63:35 $0</svelte:fragment>
+63:48 FeatureCard>
+64:38 $0</svelte:fragment>
+64:116 FeatureCard>
+65:6 div>
+66:17 $0</FeatureCard>
+67:35 $0</svelte:fragment>
+67:41 FeatureCard>
+68:38 $0</svelte:fragment>
+68:128 FeatureCard>
+69:6 div>
+70:17 $0</FeatureCard>
+71:35 $0</svelte:fragment>
+71:41 FeatureCard>
+72:38 $0</svelte:fragment>
+72:100 FeatureCard>
+73:6 div>
+74:17 $0</FeatureCard>
+75:35 $0</svelte:fragment>
+75:44 FeatureCard>
+76:38 $0</svelte:fragment>
+76:81 FeatureCard>
+77:6 div>
+78:5 div>
+79:4 section>
+80:3 main>
+82:68 $0</footer>
+83:42 $0</div>
+84:31 $0</div>
+85:66 $0</a>
+85:77 div>
+86:5 div>
+87:4 footer>
+88:3 main>
+
+=== 74 packages/docs-mdsvex/src/routes/FeatureCard.svelte	tag-close.txt
+0:33 $0</div>
+1:48 $0</h2>
+2:23 h2>
+3:3 div>
+4:32 $0</p>
+5:26 p>
+6:3 div>
+
+=== 47 packages/docs-mdsvex/src/routes/docs/data/rows/RowsExample.svelte	tag-close.txt
+0:8 $0</script>
+5:34 $0</div>
+17:22 $0</style>
+
+=== 71 packages/docs-mdsvex/src/routes/docs/data/rows/TreeExample.svelte	tag-close.txt
+0:8 $0</script>
+5:34 $0</div>
+6:35 $0</div>
+6:81 div>
+37:22 $0</style>
+
+=== 47 packages/docs-mdsvex/src/routes/docs/data/tasks/TaskComponentExample.svelte	tag-close.txt
+0:8 $0</script>
+49:28 $0</div>
+88:7 $0</style>
+
+=== 47 packages/docs-mdsvex/src/routes/docs/data/tasks/TasksExample.svelte	tag-close.txt
+0:8 $0</script>
+5:34 $0</div>
+28:22 $0</style>
+
+=== 47 packages/docs-mdsvex/src/routes/docs/data/time-ranges/TimeRangesExample.svelte	tag-close.txt
+0:8 $0</script>
+5:34 $0</div>
+39:22 $0</style>
+
+=== 17 packages/docs-mdsvex/src/routes/docs/layout.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 56 packages/docs-mdsvex/src/routes/docs/modules/create-tasks/CreateTasksExample.svelte	tag-close.txt
+0:8 $0</script>
+22:20 $0</div>
+23:35 $0</div>
+25:3 div>
+
+=== 81 packages/docs-mdsvex/src/routes/docs/modules/external/ExternalExample.svelte	tag-close.txt
+0:8 $0</script>
+31:20 $0</div>
+32:32 $0</div>
+33:72 $0</div>
+35:4 div>
+36:3 div>
+
+=== 30 packages/docs-mdsvex/src/routes/docs/modules/table/TableExample.svelte	tag-close.txt
+0:8 $0</script>
+5:20 $0</div>
+
+=== 233 packages/docs-mdsvex/src/routes/docs/options/layout/LayoutExample.svelte	tag-close.txt
+0:8 $0</script>
+8:20 $0</div>
+9:53 $0</div>
+10:8 $0</span>
+10:14 $0</code>
+10:22 span>
+10:30 div>
+12:9 $0</span>
+14:23 $0</label>
+14:29 $0</code>
+14:40 label>
+14:48 span>
+15:5 div>
+17:3 div>
+19:22 $0</div>
+41:3 div>
+44:22 $0</style>
+
+=== 182 packages/docs-mdsvex/src/routes/docs/options/zoom/ZoomExample.svelte	tag-close.txt
+0:25 $0</script>
+48:8 $0</script>
+74:20 $0</div>
+75:53 $0</div>
+76:8 $0</span>
+76:19 div>
+78:9 $0</span>
+79:135 span>
+80:5 div>
+82:3 div>
+84:22 $0</div>
+107:3 div>
+110:22 $0</style>
+

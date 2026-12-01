@@ -1,0 +1,1546 @@
+# rsvelte pack 1
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/headline.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/lead.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/toolbar.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/trail.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/fallback.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/image.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/autoplay-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/next-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/prev-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/progress-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/clear-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group-label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/positioner.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/month-select.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/next-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/positioner.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/preset-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/prev-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/range-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-body.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-head.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-header.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-row.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/year-select.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/backdrop.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/close-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/description.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/positioner.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/title.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/clear-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/dropzone.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/hidden-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-delete-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-name.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-size-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/body.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/close-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/drag-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/header.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/positioner.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/resize-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/stage-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/title.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group-label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/edge.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/viewport.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow-tip.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/context-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group-label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/option-item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/positioner.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/separator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger-item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/footer.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/header.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/menu.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-anchor.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/ellipsis.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/first-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/last-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/next-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/prev-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/anchor.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow-tip.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/close-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/description.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/positioner.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/title.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/portal/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-range.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-track.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/range.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/track.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/value-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/download-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/frame.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/overlay.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/pattern.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/hidden-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-hidden-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/hidden-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/range.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/thumb.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/track.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/value-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/list.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/next-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/prev-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/separator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/hidden-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/thumb.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/list.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/clear-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/hidden-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-delete-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-preview.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/action-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/close-trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/description.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/message.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/title.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow-tip.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/positioner.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/trigger.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-content.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indent-guide.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indicator.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-text.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/item.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/label.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-context.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-provider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/tree.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/calendar.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/check.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-down.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-left.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-right.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-empty.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-full.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-half.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/x.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/accordion.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/app-bar.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/avatar.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/carousel.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/collapsible.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/combobox.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/date-picker.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/dialog.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/file-upload.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/floating-panel.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/listbox.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/menu.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/navigation.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/pagination.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/popover.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/portal.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/progress.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/qr-code.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/rating-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/segmented-control.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/slider.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/steps.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/switch.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/tabs.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/tags-input.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/toast.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/toggle-group.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/tooltip.svelte	selection.txt
+
+=== 0 packages/skeleton-svelte/test/components/tree-view.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+layout.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/accordion/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/app-bar/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/avatar/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/carousel/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/collapsible/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/combobox/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/date-picker/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/dialog/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/file-upload/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/floating-panel/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/listbox/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/marquee/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/menu/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/pagination/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/popover/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-circular/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-linear/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/qr-code/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/rating-group/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/segmented-control/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/slider/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/steps/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/switch/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tabs/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tags-input/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toast/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toggle-group/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tooltip/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tree-view/+page.svelte	selection.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/light-switch.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/auth-carousel.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/link-account-button.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-in-button.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-out-button.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/unlink-account-button.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/branding/skeleton.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/decor-corners.svelte	selection.txt
+
+=== 2769 sites/plus.skeleton.dev/src/lib/components/layout/decor-stripes.svelte	selection.txt
+17:1 17:1-17:9 17:1-20:2 17:1-29:2
+17:9 17:2-17:9 17:1-17:9 17:1-20:2 17:1-29:2
+18:2 18:2-18:10 18:2-18:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+18:10 18:2-18:10 18:2-18:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+18:12 18:12-18:20 18:2-18:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+18:20 18:12-18:20 18:2-18:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+19:2 19:2-19:11 19:2-19:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+19:11 19:2-19:11 19:2-19:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+19:13 19:13-19:20 19:2-19:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+19:20 19:13-19:20 19:2-19:20 17:11-20:1 17:10-20:2 17:1-20:2 17:1-29:2
+21:1 21:1-21:9 21:1-21:17 21:1-29:2 17:1-29:2
+21:9 21:9-21:17 21:1-21:17 21:1-29:2 17:1-29:2
+21:17 21:11-21:17 21:9-21:17 21:1-21:17 21:1-29:2 17:1-29:2
+22:2 22:2-22:9 22:2-22:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+22:9 22:2-22:9 22:2-22:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+22:11 22:11-22:13 22:2-22:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+22:13 22:11-22:13 22:2-22:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+23:2 23:2-23:10 23:2-23:20 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+23:10 23:2-23:10 23:2-23:20 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+23:12 23:12-23:20 23:2-23:20 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+23:20 23:12-23:20 23:2-23:20 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+24:2 24:2-24:7 24:2-24:10 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+24:7 24:2-24:7 24:2-24:10 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+24:9 24:9-24:10 24:2-24:10 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+24:10 24:9-24:10 24:2-24:10 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+25:2 25:2-25:9 25:2-25:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+25:9 25:2-25:9 25:2-25:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+25:11 25:11-25:13 25:2-25:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+25:13 25:11-25:13 25:2-25:13 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+26:2 26:2-26:18 26:2-26:48 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+26:18 26:2-26:18 26:2-26:48 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+26:20 26:20-26:23 26:20-26:48 26:2-26:48 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+26:48 26:20-26:48 26:2-26:48 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+27:2 27:2-27:12 27:2-27:189 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+27:12 27:2-27:12 27:2-27:189 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+27:14 27:14-27:189 27:2-27:189 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+27:189 27:14-27:189 27:2-27:189 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+28:2 28:2-28:13 28:2-28:21 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+28:13 28:2-28:13 28:2-28:21 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+28:15 28:15-28:21 28:2-28:21 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+28:21 28:15-28:21 28:2-28:21 21:19-29:1 21:18-29:2 21:1-29:2 17:1-29:2
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/page-header.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/a.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/blockquote.svelte	selection.txt
+
+=== 2786 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/code.svelte	selection.txt
+15:1 15:1-15:16 15:1-20:2 15:1-29:2
+15:16 15:1-15:16 15:1-20:2 15:1-29:2
+16:2 16:2-16:18 16:2-16:43 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+16:18 16:2-16:18 16:2-16:43 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+16:20 16:20-16:23 16:20-16:43 16:2-16:43 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+16:43 16:20-16:43 16:2-16:43 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+17:2 17:2-17:15 17:2-17:40 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+17:15 17:2-17:15 17:2-17:40 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+17:17 17:17-17:20 17:17-17:40 17:2-17:40 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+17:40 17:17-17:40 17:2-17:40 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+18:2 18:2-18:9 18:2-18:15 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+18:9 18:2-18:9 18:2-18:15 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+18:11 18:11-18:15 18:2-18:15 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+18:15 18:11-18:15 18:2-18:15 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+19:2 19:2-19:11 19:2-19:27 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+19:11 19:2-19:11 19:2-19:27 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+19:13 19:13-19:16 19:13-19:27 19:2-19:27 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+19:27 19:13-19:27 19:2-19:27 15:18-20:1 15:17-20:2 15:1-20:2 15:1-29:2
+21:2 21:1-29:2 15:1-29:2
+22:2 22:2-22:17 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+22:17 22:2-22:17 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+23:3 23:3-23:19 23:3-23:56 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+23:19 23:3-23:19 23:3-23:56 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+23:21 23:21-23:24 23:21-23:45 23:3-23:56 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+23:56 23:46-23:56 23:3-23:56 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+24:3 24:3-24:8 24:3-24:38 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+24:8 24:3-24:8 24:3-24:38 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+24:10 24:10-24:13 24:10-24:27 24:3-24:38 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+24:38 24:28-24:38 24:3-24:38 22:19-25:2 22:18-25:3 22:2-25:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+26:2 26:2-26:22 26:2-28:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+26:22 26:2-26:22 26:2-28:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+27:3 27:3-27:8 27:3-27:38 26:24-28:2 26:23-28:3 26:2-28:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+27:8 27:3-27:8 27:3-27:38 26:24-28:2 26:23-28:3 26:2-28:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+27:10 27:10-27:13 27:10-27:27 27:3-27:38 26:24-28:2 26:23-28:3 26:2-28:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+27:38 27:28-27:38 27:3-27:38 26:24-28:2 26:23-28:3 26:2-28:3 21:38-29:1 21:37-29:2 21:1-29:2 15:1-29:2
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h1.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h2.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h3.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h4.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h5.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h6.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/hr.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/li.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/mark.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ol.svelte	selection.txt
+
+=== 1034 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte	selection.txt
+52:1 52:1-52:43 52:1-57:2
+52:43 52:1-52:43 52:1-57:2
+53:2 53:2-53:18 53:2-53:48 52:45-57:1 52:44-57:2 52:1-57:2
+53:18 53:2-53:18 53:2-53:48 52:45-57:1 52:44-57:2 52:1-57:2
+53:20 53:20-53:23 53:20-53:48 53:2-53:48 52:45-57:1 52:44-57:2 52:1-57:2
+53:48 53:20-53:48 53:2-53:48 52:45-57:1 52:44-57:2 52:1-57:2
+54:2 54:2-54:7 54:2-54:26 52:45-57:1 52:44-57:2 52:1-57:2
+54:7 54:2-54:7 54:2-54:26 52:45-57:1 52:44-57:2 52:1-57:2
+54:9 54:9-54:13 54:9-54:26 54:2-54:26 52:45-57:1 52:44-57:2 52:1-57:2
+54:26 54:9-54:26 54:2-54:26 52:45-57:1 52:44-57:2 52:1-57:2
+55:2 55:2-55:13 55:2-55:20 52:45-57:1 52:44-57:2 52:1-57:2
+55:13 55:2-55:13 55:2-55:20 52:45-57:1 52:44-57:2 52:1-57:2
+55:15 55:15-55:20 55:2-55:20 52:45-57:1 52:44-57:2 52:1-57:2
+55:20 55:15-55:20 55:2-55:20 52:45-57:1 52:44-57:2 52:1-57:2
+56:2 56:2-56:14 56:2-56:20 52:45-57:1 52:44-57:2 52:1-57:2
+56:14 56:2-56:14 56:2-56:20 52:45-57:1 52:44-57:2 52:1-57:2
+56:16 56:16-56:20 56:2-56:20 52:45-57:1 52:44-57:2 52:1-57:2
+56:20 56:16-56:20 56:2-56:20 52:45-57:1 52:44-57:2 52:1-57:2
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/table.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ul.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/marquee/themes-marquee.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/utlity/preview.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+layout.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/api/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/billing/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/notifications/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/team/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/mesh/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/presets/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/themes/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/themes/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/ui-kit/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/license/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/privacy/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/terms/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/about/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/pricing/+page.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+error.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+layout.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/+layout.svelte	selection.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/sign-in/+page.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/iconography/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/spacing/default.svelte	selection.txt
+
+=== 5140 sites/skeleton.dev/src/components/examples/design/typography/semantic.svelte	selection.txt
+79:2 79:1-79:11 79:1-186:2
+90:1 90:1-90:23 90:1-99:20 90:1-106:2 79:1-186:2
+90:23 90:2-90:23 90:1-90:23 90:1-99:20 90:1-106:2 79:1-186:2
+91:1 91:1-91:23 90:1-99:20 90:1-106:2 79:1-186:2
+91:23 91:2-91:23 91:1-91:23 90:1-99:20 90:1-106:2 79:1-186:2
+92:1 92:1-92:23 90:1-99:20 90:1-106:2 79:1-186:2
+92:23 92:2-92:23 92:1-92:23 90:1-99:20 90:1-106:2 79:1-186:2
+93:1 93:1-93:23 90:1-99:20 90:1-106:2 79:1-186:2
+93:23 93:2-93:23 93:1-93:23 90:1-99:20 90:1-106:2 79:1-186:2
+94:1 94:1-94:22 90:1-99:20 90:1-106:2 79:1-186:2
+94:22 94:2-94:22 94:1-94:22 90:1-99:20 90:1-106:2 79:1-186:2
+95:1 95:1-95:19 90:1-99:20 90:1-106:2 79:1-186:2
+95:19 95:2-95:19 95:1-95:19 90:1-99:20 90:1-106:2 79:1-186:2
+96:1 96:1-96:22 90:1-99:20 90:1-106:2 79:1-186:2
+96:22 96:2-96:22 96:1-96:22 90:1-99:20 90:1-106:2 79:1-186:2
+97:1 97:1-97:21 90:1-99:20 90:1-106:2 79:1-186:2
+97:21 97:2-97:21 97:1-97:21 90:1-99:20 90:1-106:2 79:1-186:2
+98:1 98:1-98:18 90:1-99:20 90:1-106:2 79:1-186:2
+98:18 98:2-98:18 98:1-98:18 90:1-99:20 90:1-106:2 79:1-186:2
+99:1 99:1-99:20 90:1-99:20 90:1-106:2 79:1-186:2
+99:20 99:2-99:20 99:1-99:20 90:1-99:20 90:1-106:2 79:1-186:2
+100:2 100:2-100:7 100:2-100:41 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+100:7 100:2-100:7 100:2-100:41 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+100:9 100:9-100:12 100:9-100:41 100:2-100:41 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+100:41 100:9-100:41 100:2-100:41 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+101:2 101:2-101:13 101:2-101:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+101:13 101:2-101:13 101:2-101:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+101:15 101:15-101:18 101:15-101:47 101:2-101:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+101:47 101:15-101:47 101:2-101:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+102:2 102:2-102:13 102:2-102:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+102:13 102:2-102:13 102:2-102:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+102:15 102:15-102:18 102:15-102:47 102:2-102:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+102:47 102:15-102:47 102:2-102:47 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+103:3 103:2-103:10 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+104:3 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+104:8 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+104:10 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+104:41 99:22-106:1 99:21-106:2 90:1-106:2 79:1-186:2
+109:1 109:1-109:20 109:1-113:20 109:1-118:2 79:1-186:2
+109:20 109:2-109:20 109:1-109:20 109:1-113:20 109:1-118:2 79:1-186:2
+110:1 110:1-110:20 109:1-113:20 109:1-118:2 79:1-186:2
+110:20 110:2-110:20 110:1-110:20 109:1-113:20 109:1-118:2 79:1-186:2
+111:1 111:1-111:21 109:1-113:20 109:1-118:2 79:1-186:2
+111:21 111:2-111:21 111:1-111:21 109:1-113:20 109:1-118:2 79:1-186:2
+112:1 112:1-112:18 109:1-113:20 109:1-118:2 79:1-186:2
+112:18 112:2-112:18 112:1-112:18 109:1-113:20 109:1-118:2 79:1-186:2
+113:1 113:1-113:20 109:1-113:20 109:1-118:2 79:1-186:2
+113:20 113:2-113:20 113:1-113:20 109:1-113:20 109:1-118:2 79:1-186:2
+114:2 114:2-114:7 114:2-114:41 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+114:7 114:2-114:7 114:2-114:41 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+114:9 114:9-114:12 114:9-114:41 114:2-114:41 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+114:41 114:9-114:41 114:2-114:41 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+115:3 115:2-115:10 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+116:3 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+116:8 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+116:10 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+116:41 113:22-118:1 113:21-118:2 109:1-118:2 79:1-186:2
+121:1 121:1-121:23 121:1-126:2 79:1-186:2
+121:23 121:2-121:23 121:1-121:23 121:1-126:2 79:1-186:2
+122:2 122:2-122:11 122:2-122:28 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+122:11 122:2-122:11 122:2-122:28 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+122:13 122:13-122:16 122:13-122:28 122:2-122:28 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+122:28 122:13-122:28 122:2-122:28 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+123:3 123:2-123:10 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+124:3 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+124:12 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+124:14 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+124:29 121:25-126:1 121:24-126:2 121:1-126:2 79:1-186:2
+127:1 127:1-127:23 127:1-132:2 79:1-186:2
+127:23 127:2-127:23 127:1-127:23 127:1-132:2 79:1-186:2
+128:2 128:2-128:11 128:2-128:28 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+128:11 128:2-128:11 128:2-128:28 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+128:13 128:13-128:16 128:13-128:28 128:2-128:28 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+128:28 128:13-128:28 128:2-128:28 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+129:3 129:2-129:10 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+130:3 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+130:12 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+130:14 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+130:29 127:25-132:1 127:24-132:2 127:1-132:2 79:1-186:2
+133:1 133:1-133:23 133:1-138:2 79:1-186:2
+
+=== 0 sites/skeleton.dev/src/components/examples/design/typography/typescale.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/collapsible.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/controlled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/indicator.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/multiple.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/orientation.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/centered.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/extended.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/responsive.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/fallback.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/filter.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/orientation.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/overlap.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/text.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/alignment.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/controlled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/indicator.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/auto-highlight.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/custom-filter.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/disabled-item.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/group.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/multiple.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/controlled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/inline.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/min-max.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/presets.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/range.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/with-selects.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/alert-dialog.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/drawer.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/interaction.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/z-index.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/button.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/anchor-position.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/controlled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-dragging.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-resizing.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/resize-triggers.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/size-constraints.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled-item.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/group.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/multiple.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/search.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/marquee/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/context.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/group.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/nested.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/option.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dynamic-page-size.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/anchor.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/arrow.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/provider-pattern.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/z-index.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/portal/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/centered-content.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/color.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/custom-value-text.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/format.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/indeterminate.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/size.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/color.svelte	selection.txt
+
+=== 2655 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/custom-animation.svelte	selection.txt
+11:2 11:1-11:11 11:1-29:2
+13:3 13:3-13:8 13:3-13:15 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+13:8 13:3-13:8 13:3-13:15 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+13:10 13:10-13:13 13:10-13:15 13:3-13:15 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+13:15 13:14-13:15 13:10-13:15 13:3-13:15 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+14:3 14:3-14:12 14:3-14:31 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+14:12 14:3-14:12 14:3-14:31 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+14:14 14:14-14:24 14:14-14:31 14:3-14:31 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+14:31 14:14-14:31 14:3-14:31 12:8-15:2 12:7-15:3 12:2-15:3 11:38-29:1 11:37-29:2 11:1-29:2
+17:3 17:3-17:12 17:3-17:29 16:7-18:2 16:6-18:3 16:2-18:3 11:38-29:1 11:37-29:2 11:1-29:2
+17:12 17:3-17:12 17:3-17:29 16:7-18:2 16:6-18:3 16:2-18:3 11:38-29:1 11:37-29:2 11:1-29:2
+17:14 17:14-17:24 17:14-17:29 17:3-17:29 16:7-18:2 16:6-18:3 16:2-18:3 11:38-29:1 11:37-29:2 11:1-29:2
+17:29 17:14-17:29 17:3-17:29 16:7-18:2 16:6-18:3 16:2-18:3 11:38-29:1 11:37-29:2 11:1-29:2
+20:3 20:3-20:12 20:3-20:30 19:7-21:2 19:6-21:3 19:2-21:3 11:38-29:1 11:37-29:2 11:1-29:2
+20:12 20:3-20:12 20:3-20:30 19:7-21:2 19:6-21:3 19:2-21:3 11:38-29:1 11:37-29:2 11:1-29:2
+20:14 20:14-20:24 20:14-20:30 20:3-20:30 19:7-21:2 19:6-21:3 19:2-21:3 11:38-29:1 11:37-29:2 11:1-29:2
+20:30 20:14-20:30 20:3-20:30 19:7-21:2 19:6-21:3 19:2-21:3 11:38-29:1 11:37-29:2 11:1-29:2
+23:3 23:3-23:12 23:3-23:30 22:7-24:2 22:6-24:3 22:2-24:3 11:38-29:1 11:37-29:2 11:1-29:2
+23:12 23:3-23:12 23:3-23:30 22:7-24:2 22:6-24:3 22:2-24:3 11:38-29:1 11:37-29:2 11:1-29:2
+23:14 23:14-23:24 23:14-23:30 23:3-23:30 22:7-24:2 22:6-24:3 22:2-24:3 11:38-29:1 11:37-29:2 11:1-29:2
+23:30 23:14-23:30 23:3-23:30 22:7-24:2 22:6-24:3 22:2-24:3 11:38-29:1 11:37-29:2 11:1-29:2
+26:3 26:3-26:8 26:3-26:15 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+26:8 26:3-26:8 26:3-26:15 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+26:10 26:10-26:13 26:10-26:15 26:3-26:15 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+26:15 26:14-26:15 26:10-26:15 26:3-26:15 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+27:3 27:3-27:12 27:3-27:30 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+27:12 27:3-27:12 27:3-27:30 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+27:14 27:14-27:24 27:14-27:30 27:3-27:30 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+27:30 27:14-27:30 27:3-27:30 25:6-28:2 25:5-28:3 25:2-28:3 11:38-29:1 11:37-29:2 11:1-29:2
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/height.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/indeterminate.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/native.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/orientation.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/clickable-download.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/frame-colors.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/overlay.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/custom-icons.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/half.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/label.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled-item.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/icons.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/orientation.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/read-only.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/color.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/disabled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/multiple-thumbs.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/readonly.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/controlled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/vertical.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/colors.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/list.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/thumb-icons.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/controlled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/fluid.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/navigation.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/vertical.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/color.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/custom-icon.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/provider.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/action.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/closable.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/meta.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/overlap.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/placement.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/promise.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/type.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/controlled.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/orientation.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/arrow.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/dir.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/provider-pattern.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/z-index.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/collapse-expand.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/lazy-loading.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/multiple-selection.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/colors.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/icons.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/bubbles.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/columns.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/feed.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/rows.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/input.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/popover.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/tooltip.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/featured.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/grid.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/masonry.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/quad.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-one.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-three.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-two.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/sticky-header.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/rows.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/carousel.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/multi-column.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/component.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/step-one.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/svg-filters/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/table-of-contents/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/page.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/buttons/svelte/group.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/assist.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/filter.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/input.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/suggestion.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/alertdialog.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/animation.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/fullscreen.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/lightdismiss.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/nonmodal.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/result.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-utilities/masks/default.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/component-grid.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/design-system.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/tailwind-and-framework-components.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/drawer.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/framework.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/plus.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/search.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/sponsor.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/theme.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/version.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/large-language-models.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/open-in-stackblitz.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/preview.svelte	selection.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/table-of-contents.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppFooter/AppFooter.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppHeader/AppHeader.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/CodeBlock/CodeBlock.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/LightSwitch/LightSwitch.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/Logo/Logo.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/Controls.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBackgrounds.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBrand.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColors.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsCore.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsEdges.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsSpacing.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/EdgeOption.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/Edges.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/ExampleChart/ExampleChart.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/Preview.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewComponents.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewPalette.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewTypography.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+layout.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+page.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/themes/import/+page.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+layout.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+page.svelte	selection.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/+layout.svelte	selection.txt
+

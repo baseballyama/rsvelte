@@ -1,0 +1,2486 @@
+# rsvelte pack 1
+=== 17 apps/docs/src/components/Inspect.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 125 apps/docs/src/components/editor/CodeEditor.svelte	tag-close.txt
+0:25 $0</script>
+6:18 $0</script>
+68:13 $0</svelte:head>
+72:45 $0</div>
+73:49 div>
+75:10 $0</span>
+77:6 div>
+81:7 $0</style>
+
+=== 1453 apps/docs/src/components/global-opts/GlobalOptionsList.svelte	tag-close.txt
+0:25 $0</script>
+19:18 $0</script>
+73:3 $0</div>
+74:31 $0</div>
+75:32 $0</div>
+83:93 $0</svg>
+85:12 button>
+86:10 div>
+105:11 $0</svg>
+110:12 button>
+111:10 div>
+112:8 div>
+113:72 $0</span>
+113:88 div>
+114:80 $0</a>
+114:88 div>
+115:6 div>
+116:67 $0</div>
+117:13 $0</label>
+119:59 $0</select>
+120:18 $0</option>
+120:27 select>
+121:18 $0</option>
+121:24 select>
+122:18 $0</option>
+122:26 select>
+123:18 $0</option>
+123:24 select>
+124:18 $0</option>
+124:25 select>
+125:18 $0</option>
+125:25 select>
+126:10 label>
+127:8 div>
+128:37 $0</OptionToggle>
+128:49 div>
+130:63 $0</OptionToggle>
+130:75 div>
+131:62 $0</OptionToggle>
+131:73 div>
+132:55 $0</OptionToggle>
+132:62 div>
+133:78 $0</OptionToggle>
+133:87 div>
+134:68 $0</OptionToggle>
+134:75 div>
+135:68 $0</OptionToggle>
+135:77 div>
+137:13 $0</label>
+146:8 div>
+147:13 $0</label>
+156:8 div>
+158:36 $0</label>
+168:8 div>
+169:28 $0</label>
+171:47 $0</select>
+173:68 $0</option>
+173:78 select>
+175:10 label>
+176:8 div>
+180:7 $0</OptionToggle>
+182:8 div>
+184:13 $0</label>
+186:61 $0</select>
+187:18 $0</option>
+187:26 select>
+188:18 $0</option>
+188:26 select>
+189:18 $0</option>
+189:24 select>
+190:10 label>
+191:8 div>
+192:13 $0</label>
+200:8 div>
+202:13 $0</label>
+204:61 $0</select>
+205:32 $0</option>
+205:37 select>
+206:18 $0</option>
+206:29 select>
+207:18 $0</option>
+207:26 select>
+208:18 $0</option>
+208:33 select>
+209:10 label>
+210:8 div>
+212:99 $0</OptionToggle>
+214:8 div>
+215:6 div>
+219:7 $0</style>
+
+=== 50 apps/docs/src/components/global-opts/OptionToggleCheck.svelte	tag-close.txt
+0:63 $0</script>
+21:17 $0</label>
+26:7 $0</style>
+
+=== 56 apps/docs/src/components/global-opts/ScrollToButton.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</sup>
+7:87 sup>
+10:7 $0</style>
+
+=== 2020 apps/docs/src/components/theming/DefineTheme.svelte	tag-close.txt
+1:18 $0</script>
+77:13 $0</svelte:head>
+86:22 $0</div>
+87:28 $0</div>
+88:33 $0</label>
+90:42 $0</select>
+92:33 $0</option>
+92:43 select>
+94:8 label>
+95:6 div>
+96:33 $0</button>
+96:41 div>
+97:4 div>
+99:9 $0</label>
+101:41 $0</select>
+102:30 $0</option>
+102:38 select>
+103:30 $0</option>
+103:39 select>
+104:27 $0</option>
+104:33 select>
+105:6 label>
+106:4 div>
+107:28 $0</div>
+108:11 $0</label>
+111:6 div>
+112:11 $0</label>
+115:6 div>
+116:4 div>
+119:68 $0</div>
+130:34 $0</div>
+132:31 $0</div>
+142:8 div>
+144:4 div>
+147:22 $0</div>
+148:9 $0</label>
+151:4 div>
+152:9 $0</label>
+154:30 $0</select>
+155:32 $0</option>
+155:52 select>
+156:14 $0</option>
+156:27 select>
+157:14 $0</option>
+157:27 select>
+158:14 $0</option>
+158:31 select>
+159:14 $0</option>
+159:29 select>
+160:14 $0</option>
+160:29 select>
+161:14 $0</option>
+161:27 select>
+162:14 $0</option>
+162:25 select>
+163:14 $0</option>
+163:27 select>
+164:23 $0</option>
+164:48 select>
+165:14 $0</option>
+165:24 select>
+166:14 $0</option>
+166:26 select>
+167:14 $0</option>
+167:25 select>
+168:14 $0</option>
+168:27 select>
+169:6 label>
+170:4 div>
+171:9 $0</label>
+174:4 div>
+183:64 $0</svg>
+192:6 button>
+193:4 div>
+195:75 div>
+196:75 div>
+201:26 $0</h2>
+203:3 $0</p>
+208:5 $0</pre>
+209:23 $0</span>
+209:42 pre>
+210:46 $0</span>
+210:53 pre>
+210:80 $0</span>
+210:95 pre>
+213:3 $0</p>
+214:5 $0</pre>
+215:38 $0</span>
+215:47 pre>
+216:36 $0</span>
+216:43 pre>
+217:75 $0</span>
+217:82 pre>
+218:36 $0</span>
+218:53 pre>
+223:4 $0</em>
+225:26 $0</h2>
+227:3 $0</p>
+231:34 $0</a>
+231:49 p>
+232:8 $0</code>
+232:17 p>
+235:5 $0</pre>
+236:38 $0</span>
+236:47 pre>
+237:53 $0</span>
+237:60 pre>
+238:34 $0</span>
+238:45 pre>
+240:53 $0</span>
+240:60 pre>
+241:34 $0</span>
+241:49 pre>
+243:47 $0</span>
+243:69 pre>
+244:34 $0</span>
+244:88 pre>
+246:47 $0</span>
+246:62 pre>
+247:34 $0</span>
+247:45 pre>
+249:47 $0</span>
+249:68 pre>
+250:34 $0</span>
+250:45 pre>
+252:47 $0</span>
+252:63 pre>
+253:34 $0</span>
+253:45 pre>
+255:47 $0</span>
+255:69 pre>
+256:34 $0</span>
+256:51 pre>
+275:7 $0</style>
+
+=== 147 apps/docs/src/components/theming/HexString.svelte	tag-close.txt
+0:18 $0</script>
+15:61 $0</CustomLine>
+17:72 $0</div>
+19:26 $0</div>
+19:35 div>
+21:6 CustomLine>
+23:31 $0</span>
+23:42 CustomLine>
+27:7 $0</style>
+
+=== 104 apps/docs/src/components/theming/Theming.svelte	tag-close.txt
+0:18 $0</script>
+131:33 $0</div>
+132:51 $0</div>
+152:4 div>
+154:51 $0</div>
+170:4 div>
+173:7 $0</style>
+
+=== 59 apps/docs/src/examples/BasicEditable.svelte	tag-close.txt
+0:18 $0</script>
+50:20 $0</div>
+51:84 div>
+63:7 $0</style>
+
+=== 17 apps/docs/src/examples/BuiltIns.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/Classes.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/EmbedMedia.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/Functions.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 66 apps/docs/src/examples/Generic.svelte	tag-close.txt
+0:18 $0</script>
+50:92 $0</Inspect>
+62:8 Inspect>
+67:7 $0</style>
+
+=== 17 apps/docs/src/examples/GettersAndSetters.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 127 apps/docs/src/examples/GettingStarted.svelte	tag-close.txt
+0:18 $0</script>
+25:46 $0</div>
+26:24 $0</code>
+26:42 div>
+27:8 $0</code>
+27:17 div>
+29:8 $0</code>
+29:24 div>
+34:7 $0</style>
+
+=== 562 apps/docs/src/examples/HTMLElements.svelte	tag-close.txt
+0:18 $0</script>
+12:95 $0</div>
+13:9 $0</label>
+16:4 div>
+17:9 $0</label>
+20:4 div>
+21:9 $0</label>
+23:33 $0</select>
+24:16 select>
+25:14 $0</option>
+25:19 select>
+26:14 $0</option>
+26:20 select>
+27:14 $0</option>
+27:22 select>
+28:6 label>
+29:4 div>
+31:6 $0</ul>
+33:10 $0</li>
+33:15 ul>
+35:4 div>
+37:20 $0</ul>
+39:10 $0</li>
+39:15 ul>
+41:4 div>
+52:23 $0</div>
+53:32 $0</fieldset>
+54:12 $0</legend>
+54:26 fieldset>
+55:11 $0</label>
+57:12 $0</span>
+57:20 label>
+58:6 fieldset>
+59:11 $0</label>
+61:12 $0</span>
+61:18 label>
+62:6 fieldset>
+63:4 div>
+66:7 $0</style>
+
+=== 17 apps/docs/src/examples/Iterators.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/KeyboardNavDemo.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/PackageInfo.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 69 apps/docs/src/examples/Promises.svelte	tag-close.txt
+0:18 $0</script>
+29:29 $0</Inspect>
+31:28 $0</button>
+31:35 Inspect>
+
+=== 184 apps/docs/src/examples/Stores.svelte	tag-close.txt
+0:18 $0</script>
+55:23 $0</div>
+56:9 $0</label>
+58:36 $0</select>
+59:28 $0</option>
+59:41 select>
+60:14 $0</option>
+60:20 select>
+61:14 $0</option>
+61:26 select>
+62:6 label>
+63:4 div>
+
+=== 168 apps/docs/src/examples/Themes.svelte	tag-close.txt
+0:18 $0</script>
+26:42 $0</div>
+27:61 div>
+29:49 $0</div>
+32:44 $0</div>
+33:47 $0</b>
+33:63 div>
+34:11 $0</p>
+36:10 div>
+37:8 div>
+39:4 div>
+41:61 div>
+44:7 $0</style>
+
+=== 110 apps/docs/src/examples/config/Animation.svelte	tag-close.txt
+0:18 $0</script>
+35:23 $0</div>
+36:9 $0</label>
+39:4 div>
+41:9 $0</label>
+44:4 div>
+46:9 $0</label>
+49:4 div>
+
+=== 100 apps/docs/src/examples/config/ExpandLevel.svelte	tag-close.txt
+0:18 $0</script>
+16:23 $0</div>
+17:9 $0</label>
+30:4 div>
+31:9 $0</label>
+49:4 div>
+71:7 $0</style>
+
+=== 100 apps/docs/src/examples/config/PreviewSettings.svelte	tag-close.txt
+0:18 $0</script>
+22:23 $0</div>
+23:9 $0</label>
+26:4 div>
+27:9 $0</label>
+30:4 div>
+33:7 $0</style>
+
+=== 89 apps/docs/src/examples/config/RenderIf.svelte	tag-close.txt
+0:18 $0</script>
+11:17 $0</div>
+22:23 $0</div>
+23:9 $0</label>
+26:4 div>
+29:7 $0</style>
+
+=== 136 apps/docs/src/examples/config/VisibilityToggles.svelte	tag-close.txt
+0:18 $0</script>
+23:23 $0</div>
+24:9 $0</label>
+27:4 div>
+28:9 $0</label>
+31:4 div>
+32:9 $0</label>
+35:4 div>
+36:9 $0</label>
+39:4 div>
+
+=== 84 apps/docs/src/examples/custom/AdvancedExample.svelte	tag-close.txt
+0:18 $0</script>
+32:23 $0</div>
+33:9 $0</label>
+36:4 div>
+37:9 $0</label>
+40:4 div>
+
+=== 86 apps/docs/src/examples/custom/CustomNumber.svelte	tag-close.txt
+0:18 $0</script>
+6:30 $0</CustomLine>
+8:29 $0</span>
+8:38 CustomLine>
+11:7 $0</style>
+
+=== 17 apps/docs/src/examples/custom/ErrorHandling.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 56 apps/docs/src/examples/custom/ErrorOnHover.svelte	tag-close.txt
+1:18 $0</script>
+11:30 $0</CustomLine>
+16:4 CustomLine>
+
+=== 105 apps/docs/src/examples/custom/ExpandableNumber.svelte	tag-close.txt
+0:18 $0</script>
+14:99 $0</CustomExpandable>
+19:6 $0</ul>
+21:10 $0</li>
+21:20 ul>
+23:4 CustomExpandable>
+
+=== 113 apps/docs/src/examples/custom/HexString.svelte	tag-close.txt
+0:18 $0</script>
+13:30 $0</CustomLine>
+14:70 $0</div>
+16:24 $0</div>
+16:33 div>
+18:4 CustomLine>
+21:7 $0</style>
+
+=== 17 apps/docs/src/examples/custom/MinimalExample.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 385 apps/docs/src/examples/panel/PanelExample.svelte	tag-close.txt
+0:18 $0</script>
+89:57 $0</div>
+91:39 $0</button>
+91:58 div>
+104:3 $0</Inspect.Panel>
+107:5 $0</p>
+110:6 Inspect.Panel>
+111:4 div>
+113:21 $0</div>
+121:22 $0</div>
+122:10 $0</h2>
+122:16 div>
+124:86 $0</label>
+127:50 label>
+128:79 label>
+129:10 div>
+131:6 div>
+133:23 $0</div>
+134:10 $0</h2>
+134:16 div>
+136:86 $0</label>
+139:50 label>
+140:10 div>
+142:6 div>
+143:4 div>
+154:7 $0</style>
+
+=== 370 apps/docs/src/examples/panel/Todo.svelte	tag-close.txt
+0:18 $0</script>
+88:1 $0</Inspect.Panel>
+91:3 $0</p>
+94:4 Inspect.Panel>
+96:42 $0</div>
+97:38 $0</button>
+97:50 div>
+98:21 $0</div>
+106:22 $0</div>
+107:10 $0</h2>
+107:16 div>
+109:86 $0</label>
+112:50 label>
+113:79 label>
+114:10 div>
+116:6 div>
+118:23 $0</div>
+119:10 $0</h2>
+119:16 div>
+121:86 $0</label>
+124:50 label>
+125:10 div>
+127:6 div>
+128:4 div>
+139:7 $0</style>
+
+=== 253 apps/docs/src/examples/search/Narrowing.svelte	tag-close.txt
+0:18 $0</script>
+44:28 $0</div>
+57:37 $0</div>
+58:11 $0</label>
+60:34 $0</select>
+61:16 $0</option>
+61:27 select>
+62:16 $0</option>
+62:24 select>
+63:16 $0</option>
+63:31 select>
+64:8 label>
+65:6 div>
+66:11 $0</label>
+69:6 div>
+70:4 div>
+73:7 $0</style>
+
+=== 48 apps/docs/src/examples/values/ConfiguredExample.svelte	tag-close.txt
+0:18 $0</script>
+29:25 $0</div>
+38:7 $0</style>
+
+=== 47 apps/docs/src/examples/values/MinimalExampleValues.svelte	tag-close.txt
+0:18 $0</script>
+13:5 $0</div>
+19:7 $0</style>
+
+=== 85 packages/svelte/src/doclib/Ace.svelte	tag-close.txt
+0:18 $0</script>
+70:33 $0</div>
+71:37 div>
+73:5 $0</span>
+73:34 div>
+77:7 $0</style>
+
+=== 244 packages/svelte/src/doclib/Code.svelte	tag-close.txt
+0:18 $0</script>
+38:17 $0</svelte:boundary>
+41:28 $0</button>
+41:35 svelte:boundary>
+43:42 $0</div>
+44:22 $0</div>
+46:27 $0</div>
+46:36 div>
+48:64 $0</button>
+48:74 div>
+49:6 div>
+57:33 $0</div>
+60:10 div>
+63:4 svelte:boundary>
+66:7 $0</style>
+
+=== 33 packages/svelte/src/doclib/DocSearch.svelte	tag-close.txt
+0:18 $0</script>
+19:7 $0</style>
+
+=== 44 packages/svelte/src/doclib/Editor.svelte	tag-close.txt
+0:18 $0</script>
+14:17 $0</svelte:boundary>
+
+=== 46 packages/svelte/src/doclib/Stack.svelte	tag-close.txt
+0:18 $0</script>
+4:19 $0</div>
+8:7 $0</style>
+
+=== 34 packages/svelte/src/doclib/examples/AllTypes.svelte	tag-close.txt
+0:18 $0</script>
+492:7 $0</style>
+
+=== 242 packages/svelte/src/doclib/examples/BasicEditable.svelte	tag-close.txt
+0:18 $0</script>
+56:22 $0</div>
+57:16 $0</h3>
+57:22 div>
+58:5 $0</p>
+59:10 $0</code>
+59:19 p>
+60:45 $0</code>
+60:50 p>
+60:65 $0</code>
+60:74 p>
+62:38 $0</span>
+68:8 span>
+69:6 p>
+70:4 div>
+71:41 div>
+72:9 $0</Stack>
+81:4 div>
+84:7 $0</style>
+
+=== 80 packages/svelte/src/doclib/examples/Classes.svelte	tag-close.txt
+0:18 $0</script>
+32:22 $0</div>
+33:19 $0</h3>
+33:28 div>
+34:5 $0</p>
+34:45 div>
+
+=== 31 packages/svelte/src/doclib/examples/ConfiguredExample.svelte	tag-close.txt
+0:8 $0</script>
+28:47 $0</div>
+
+=== 174 packages/svelte/src/doclib/examples/EmbedMedia.svelte	tag-close.txt
+0:18 $0</script>
+27:22 $0</div>
+28:17 $0</h3>
+28:52 div>
+29:5 $0</p>
+31:22 $0</code>
+31:27 p>
+31:42 $0</code>
+31:49 p>
+32:4 div>
+36:5 $0</p>
+36:9 $0</em>
+36:50 p>
+36:55 div>
+
+=== 105 packages/svelte/src/doclib/examples/Functions.svelte	tag-close.txt
+0:18 $0</script>
+49:22 $0</div>
+50:21 $0</h3>
+50:32 div>
+51:5 $0</p>
+51:44 $0</code>
+51:50 p>
+51:78 div>
+
+=== 133 packages/svelte/src/doclib/examples/GettersAndSetters.svelte	tag-close.txt
+0:18 $0</script>
+67:22 $0</div>
+68:19 $0</h3>
+68:40 div>
+69:5 $0</p>
+73:4 div>
+75:9 $0</Stack>
+76:25 $0</Code>
+79:6 Stack>
+81:4 div>
+
+=== 577 packages/svelte/src/doclib/examples/HTMLElements.svelte	tag-close.txt
+0:18 $0</script>
+16:22 $0</div>
+17:16 $0</h3>
+17:31 div>
+19:12 $0</fieldset>
+20:12 $0</legend>
+20:26 fieldset>
+21:11 $0</label>
+23:12 $0</span>
+23:20 label>
+24:6 fieldset>
+25:11 $0</label>
+27:12 $0</span>
+27:18 label>
+28:6 fieldset>
+29:4 div>
+31:97 $0</div>
+32:9 $0</div>
+33:13 $0</label>
+36:8 div>
+37:13 $0</label>
+40:8 div>
+41:13 $0</label>
+43:37 $0</select>
+44:20 select>
+45:18 $0</option>
+45:23 select>
+46:18 $0</option>
+46:24 select>
+47:18 $0</option>
+47:26 select>
+48:10 label>
+49:8 div>
+50:6 div>
+51:8 $0</ul>
+53:12 $0</li>
+53:17 ul>
+55:6 div>
+56:4 div>
+67:7 $0</style>
+
+=== 161 packages/svelte/src/doclib/examples/Iterators.svelte	tag-close.txt
+0:18 $0</script>
+67:22 $0</div>
+68:21 $0</h3>
+68:45 div>
+69:5 $0</p>
+69:98 div>
+71:9 $0</Stack>
+72:25 $0</Code>
+75:6 Stack>
+76:33 $0</div>
+78:6 Stack>
+79:4 div>
+
+=== 102 packages/svelte/src/doclib/examples/MapAndSet.svelte	tag-close.txt
+0:18 $0</script>
+8:22 $0</div>
+9:23 $0</h3>
+9:34 div>
+10:5 $0</p>
+10:11 $0</code>
+10:20 p>
+10:58 div>
+
+=== 17 packages/svelte/src/doclib/examples/MinimalExample.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 packages/svelte/src/doclib/examples/MinimalExampleValues.svelte	tag-close.txt
+0:18 $0</script>
+13:22 $0</div>
+
+=== 83 packages/svelte/src/doclib/examples/MultiCode.svelte	tag-close.txt
+0:18 $0</script>
+17:22 $0</div>
+18:20 $0</div>
+22:8 div>
+24:4 div>
+30:7 $0</style>
+
+=== 75 packages/svelte/src/doclib/examples/MultiLineStrings.svelte	tag-close.txt
+0:18 $0</script>
+7:22 $0</div>
+8:21 $0</h3>
+8:41 div>
+9:5 $0</p>
+9:45 div>
+
+=== 103 packages/svelte/src/doclib/examples/Other.svelte	tag-close.txt
+0:18 $0</script>
+60:22 $0</div>
+61:6 $0</h3>
+61:13 div>
+62:5 $0</p>
+65:51 $0</code>
+65:66 p>
+66:4 div>
+
+=== 140 packages/svelte/src/doclib/examples/Promises.svelte	tag-close.txt
+0:18 $0</script>
+33:22 $0</div>
+34:20 $0</h3>
+34:30 div>
+35:24 $0</button>
+35:31 div>
+37:9 $0</Stack>
+38:53 $0</Code>
+41:6 Stack>
+45:4 div>
+
+=== 175 packages/svelte/src/doclib/examples/Stores.svelte	tag-close.txt
+0:18 $0</script>
+68:22 $0</div>
+69:18 $0</h3>
+69:26 div>
+70:5 $0</p>
+71:25 $0</code>
+71:36 p>
+74:62 $0</dfn>
+74:76 p>
+76:4 div>
+80:5 $0</p>
+81:50 $0</code>
+81:58 p>
+82:4 div>
+
+=== 155 packages/svelte/src/doclib/examples/SymbolKeys.svelte	tag-close.txt
+0:18 $0</script>
+12:22 $0</div>
+13:19 $0</h3>
+13:32 div>
+14:5 $0</p>
+16:10 $0</code>
+16:28 p>
+17:13 $0</code>
+17:28 p>
+18:4 div>
+20:9 $0</Stack>
+33:4 div>
+
+=== 54 packages/svelte/src/doclib/examples/Urls.svelte	tag-close.txt
+0:18 $0</script>
+8:22 $0</div>
+9:16 $0</h3>
+9:22 div>
+
+=== 53 packages/svelte/src/doclib/icons/Copy.svelte	tag-close.txt
+0:18 $0</script>
+6:71 $0</svg>
+13:3 $0</g>
+19:4 svg>
+
+=== 17 packages/svelte/src/lib/CollapseStateProvider.svelte	tag-close.txt
+5:18 $0</script>
+
+=== 17 packages/svelte/src/lib/CustomExpandable.svelte	tag-close.txt
+0:41 $0</script>
+
+=== 17 packages/svelte/src/lib/CustomLine.svelte	tag-close.txt
+0:68 $0</script>
+
+=== 126 packages/svelte/src/lib/Inspect.svelte	tag-close.txt
+0:18 $0</script>
+75:75 $0</CollapseStateProvider>
+84:5 $0</Wrapper>
+90:70 $0</div>
+90:80 Wrapper>
+92:6 CollapseStateProvider>
+
+=== 17 packages/svelte/src/lib/InspectOptionsProvider.svelte	tag-close.txt
+5:18 $0</script>
+
+=== 126 packages/svelte/src/lib/InspectValues.svelte	tag-close.txt
+0:18 $0</script>
+71:84 $0</CollapseStateProvider>
+80:5 $0</Wrapper>
+84:70 $0</div>
+84:80 Wrapper>
+86:6 CollapseStateProvider>
+
+=== 381 packages/svelte/src/lib/Panel.svelte	tag-close.txt
+0:25 $0</script>
+39:18 $0</script>
+317:5 $0</button>
+318:25 $0</div>
+320:11 $0</svg>
+327:14 div>
+329:8 button>
+330:6 aside>
+350:79 $0</CollapseStateProvider>
+357:9 $0</Wrapper>
+363:74 $0</div>
+363:84 Wrapper>
+365:10 CollapseStateProvider>
+366:8 aside>
+373:7 $0</CollapseStateProvider>
+374:83 $0</Wrapper>
+379:74 Wrapper>
+384:10 CollapseStateProvider>
+385:8 aside>
+393:7 $0</style>
+
+=== 595 packages/svelte/src/lib/PanelToolbar.svelte	tag-close.txt
+0:18 $0</script>
+35:31 $0</div>
+36:21 $0</div>
+43:6 div>
+45:69 $0</NodeIconButton>
+51:8 div>
+54:59 $0</NodeIconButton>
+56:8 div>
+58:4 div>
+60:21 $0</div>
+69:16 $0</option>
+69:22 Select>
+70:61 $0</option>
+70:69 Select>
+71:16 $0</option>
+71:23 Select>
+72:61 $0</option>
+72:67 Select>
+73:8 div>
+82:16 $0</option>
+82:21 Select>
+83:61 $0</option>
+83:69 Select>
+84:16 $0</option>
+84:24 Select>
+85:61 $0</option>
+85:67 Select>
+86:8 div>
+93:14 $0</option>
+93:21 Select>
+94:14 $0</option>
+94:21 Select>
+95:14 $0</option>
+95:22 Select>
+96:14 $0</option>
+96:24 Select>
+97:6 div>
+98:4 div>
+101:7 $0</style>
+
+=== 115 packages/svelte/src/lib/PanelValue.svelte	tag-close.txt
+0:18 $0</script>
+27:74 $0</Wrapper>
+28:31 $0</div>
+30:73 $0</NodeActionButton>
+30:76 div>
+34:14 div>
+37:6 Wrapper>
+
+=== 34 packages/svelte/src/lib/Resize.svelte	tag-close.txt
+0:18 $0</script>
+100:7 $0</style>
+
+=== 485 packages/svelte/src/lib/Wrapper.svelte	tag-close.txt
+4:18 $0</script>
+187:1 $0</div>
+193:5 $0</div>
+195:30 $0</div>
+201:10 button>
+203:37 $0</span>
+205:12 button>
+209:8 div>
+210:33 $0</div>
+226:12 div>
+227:42 $0</NodeIconButton>
+229:12 div>
+232:8 div>
+233:6 div>
+240:7 $0</div>
+241:61 $0</div>
+243:10 div>
+244:35 $0</div>
+249:13 $0</div>
+251:14 div>
+252:64 $0</span>
+252:67 div>
+253:10 div>
+254:8 div>
+256:82 $0</div>
+257:47 $0</svelte:boundary>
+259:69 $0</NodeActionButton>
+259:76 svelte:boundary>
+262:8 div>
+263:6 div>
+267:7 $0</style>
+
+=== 79 packages/svelte/src/lib/components/ArrayView.svelte	tag-close.txt
+0:18 $0</script>
+34:1 $0</Expandable>
+39:44 $0</PropertyList>
+43:4 Expandable>
+
+=== 58 packages/svelte/src/lib/components/Bullet.svelte	tag-close.txt
+0:18 $0</script>
+19:40 $0</div>
+26:5 div>
+29:7 $0</style>
+
+=== 113 packages/svelte/src/lib/components/ClassView.svelte	tag-close.txt
+0:18 $0</script>
+22:75 $0</Expandable>
+24:31 $0</span>
+26:6 Expandable>
+37:31 $0</PropertyList>
+56:4 Expandable>
+
+=== 72 packages/svelte/src/lib/components/CollapseButton.svelte	tag-close.txt
+0:18 $0</script>
+54:1 $0</div>
+58:86 $0</div>
+65:6 div>
+69:7 $0</style>
+
+=== 101 packages/svelte/src/lib/components/Count.svelte	tag-close.txt
+0:18 $0</script>
+48:41 $0</div>
+51:27 $0</span>
+51:37 div>
+53:12 $0</span>
+55:8 div>
+65:7 $0</style>
+
+=== 72 packages/svelte/src/lib/components/DateView.svelte	tag-close.txt
+0:18 $0</script>
+35:1 $0</Expandable>
+42:15 $0</Entry>
+44:6 Expandable>
+
+=== 80 packages/svelte/src/lib/components/Default.svelte	tag-close.txt
+0:18 $0</script>
+18:66 $0</Expandable>
+29:33 $0</PropertyList>
+37:6 Expandable>
+
+=== 17 packages/svelte/src/lib/components/DevOnly.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 packages/svelte/src/lib/components/Entry.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</div>
+
+=== 73 packages/svelte/src/lib/components/ErrorView.svelte	tag-close.txt
+0:18 $0</script>
+23:84 $0</Expandable>
+28:15 $0</Entry>
+30:6 Expandable>
+
+=== 120 packages/svelte/src/lib/components/Expandable.svelte	tag-close.txt
+0:18 $0</script>
+110:1 $0</div>
+118:3 $0</Row>
+148:70 $0</NodeNote>
+148:84 Row>
+154:4 div>
+157:47 div>
+174:7 $0</style>
+
+=== 67 packages/svelte/src/lib/components/FunctionBody.svelte	tag-close.txt
+0:25 $0</script>
+16:18 $0</script>
+37:79 $0</code>
+41:7 $0</style>
+
+=== 89 packages/svelte/src/lib/components/FunctionView.svelte	tag-close.txt
+0:18 $0</script>
+32:98 $0</Expandable>
+35:62 $0</span>
+35:76 Expandable>
+47:7 $0</style>
+
+=== 315 packages/svelte/src/lib/components/GetterSetter.svelte	tag-close.txt
+0:18 $0</script>
+183:9 $0</NodeActionButton>
+185:10 Expandable>
+186:100 $0</NodeIconButton>
+188:10 Expandable>
+196:11 $0</NodeActionButton>
+198:12 Expandable>
+206:13 $0</NodeActionButton>
+208:14 Expandable>
+228:19 $0</Entry>
+230:8 Expandable>
+231:19 $0</Entry>
+233:8 Expandable>
+236:19 $0</Entry>
+238:8 Expandable>
+
+=== 83 packages/svelte/src/lib/components/HTMLImageElementView.svelte	tag-close.txt
+0:18 $0</script>
+12:28 $0</HtmlView>
+14:23 $0</div>
+16:6 HtmlView>
+20:7 $0</style>
+
+=== 66 packages/svelte/src/lib/components/HTMLValue.svelte	tag-close.txt
+0:25 $0</script>
+9:18 $0</script>
+56:59 $0</code>
+59:7 $0</style>
+
+=== 17 packages/svelte/src/lib/components/HTMLView.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 80 packages/svelte/src/lib/components/HTMLViewFull.svelte	tag-close.txt
+0:18 $0</script>
+25:97 $0</Expandable>
+34:31 $0</PropertyList>
+42:4 Expandable>
+
+=== 57 packages/svelte/src/lib/components/HTMLViewSimple.svelte	tag-close.txt
+0:18 $0</script>
+96:92 $0</Expandable>
+113:4 Expandable>
+
+=== 117 packages/svelte/src/lib/components/Highlight.svelte	tag-close.txt
+0:25 $0</script>
+9:18 $0</script>
+63:54 $0</span>
+69:7 $0</svelte:element>
+71:8 span>
+83:3 $0</span>
+88:7 $0</style>
+
+=== 72 packages/svelte/src/lib/components/Input.svelte	tag-close.txt
+0:18 $0</script>
+39:1 $0</div>
+50:22 $0</div>
+52:6 div>
+56:7 $0</style>
+
+=== 125 packages/svelte/src/lib/components/InspectErrorView.svelte	tag-close.txt
+0:18 $0</script>
+36:3 $0</Expandable>
+38:40 $0</NodeActionButton>
+38:47 Expandable>
+41:72 $0</PropertyList>
+49:6 Expandable>
+
+=== 170 packages/svelte/src/lib/components/IteratorView.svelte	tag-close.txt
+0:18 $0</script>
+70:1 $0</Expandable>
+73:100 $0</NodeActionButton>
+75:8 Expandable>
+82:9 $0</NodeActionButton>
+84:10 Expandable>
+89:57 $0</PropertyList>
+93:4 Expandable>
+
+=== 217 packages/svelte/src/lib/components/Key.svelte	tag-close.txt
+0:18 $0</script>
+58:29 $0</svelte:boundary>
+59:35 $0</div>
+69:31 $0</span>
+69:41 div>
+72:65 $0</span>
+76:43 $0</span>
+76:51 span>
+88:12 div>
+94:8 div>
+96:28 $0</span>
+96:37 div>
+98:6 svelte:boundary>
+102:7 $0</style>
+
+=== 106 packages/svelte/src/lib/components/MapEntryView.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</Expandable>
+35:15 $0</Entry>
+37:4 Expandable>
+38:15 $0</Entry>
+40:4 Expandable>
+
+=== 80 packages/svelte/src/lib/components/MapView.svelte	tag-close.txt
+0:18 $0</script>
+15:74 $0</Expandable>
+26:31 $0</PropertyList>
+30:4 Expandable>
+
+=== 17 packages/svelte/src/lib/components/Node.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 packages/svelte/src/lib/components/NodeActionButton.svelte	tag-close.txt
+0:18 $0</script>
+28:7 $0</style>
+
+=== 50 packages/svelte/src/lib/components/NodeIconButton.svelte	tag-close.txt
+0:18 $0</script>
+36:1 $0</button>
+40:7 $0</style>
+
+=== 49 packages/svelte/src/lib/components/NodeNote.svelte	tag-close.txt
+0:18 $0</script>
+11:35 $0</span>
+15:7 $0</style>
+
+=== 79 packages/svelte/src/lib/components/ObjectView.svelte	tag-close.txt
+0:18 $0</script>
+32:1 $0</Expandable>
+43:38 $0</PropertyList>
+51:4 Expandable>
+
+=== 113 packages/svelte/src/lib/components/OneLineView.svelte	tag-close.txt
+0:18 $0</script>
+49:1 $0</div>
+56:3 $0</Row>
+79:41 $0</NodeNote>
+79:55 Row>
+84:4 div>
+87:35 div>
+91:7 $0</style>
+
+=== 0 packages/svelte/src/lib/components/Options.svelte	tag-close.txt
+
+=== 259 packages/svelte/src/lib/components/Preview.svelte	tag-close.txt
+3:1 $0</script>
+101:40 $0</NodeActionButton>
+101:47 svelte:boundary>
+112:5 $0</div>
+114:68 $0</span>
+114:78 div>
+123:7 $0</div>
+145:59 $0</span>
+145:69 div>
+147:69 $0</span>
+147:80 div>
+149:6 svelte:boundary>
+160:34 $0</div>
+178:22 $0</span>
+181:7 $0</style>
+
+=== 179 packages/svelte/src/lib/components/PromiseView.svelte	tag-close.txt
+0:18 $0</script>
+77:1 $0</Expandable>
+80:94 $0</span>
+81:30 $0</span>
+81:36 span>
+94:30 $0</span>
+94:36 span>
+95:8 Expandable>
+99:15 $0</Entry>
+101:6 Expandable>
+105:7 $0</style>
+
+=== 35 packages/svelte/src/lib/components/PropertyList.svelte	tag-close.txt
+0:100 $0</script>
+34:19 $0</Entry>
+
+=== 81 packages/svelte/src/lib/components/RegexpView.svelte	tag-close.txt
+0:18 $0</script>
+27:100 $0</Expandable>
+37:38 $0</PropertyList>
+45:4 Expandable>
+
+=== 34 packages/svelte/src/lib/components/Row.svelte	tag-close.txt
+5:18 $0</script>
+137:7 $0</style>
+
+=== 83 packages/svelte/src/lib/components/Search.svelte	tag-close.txt
+0:18 $0</script>
+119:8 Input>
+137:8 Input>
+139:67 $0</NodeIconButton>
+141:6 Input>
+
+=== 101 packages/svelte/src/lib/components/Select.svelte	tag-close.txt
+0:18 $0</script>
+32:1 $0</div>
+34:24 $0</div>
+34:34 div>
+36:82 $0</select>
+38:4 div>
+41:7 $0</style>
+
+=== 80 packages/svelte/src/lib/components/SetView.svelte	tag-close.txt
+0:18 $0</script>
+15:78 $0</Expandable>
+19:31 $0</PropertyList>
+23:4 Expandable>
+
+=== 95 packages/svelte/src/lib/components/StringValue.svelte	tag-close.txt
+9:18 $0</script>
+41:1 $0</svelte:element>
+43:28 $0</span>
+45:6 svelte:element>
+49:7 $0</style>
+
+=== 210 packages/svelte/src/lib/components/StringView.svelte	tag-close.txt
+0:18 $0</script>
+59:3 $0</Expandable>
+66:25 $0</div>
+67:27 $0</div>
+69:10 div>
+70:8 Expandable>
+72:25 $0</div>
+73:38 div>
+74:8 Expandable>
+76:52 $0</pre>
+76:94 Expandable>
+90:3 $0</OneLineView>
+95:7 $0</style>
+
+=== 80 packages/svelte/src/lib/components/SvelteStoreView.svelte	tag-close.txt
+0:18 $0</script>
+37:85 $0</Expandable>
+50:42 $0</PropertyList>
+66:8 Expandable>
+
+=== 186 packages/svelte/src/lib/components/Tools.svelte	tag-close.txt
+0:18 $0</script>
+207:21 $0</div>
+209:42 $0</NodeIconButton>
+209:45 div>
+212:86 $0</NodeIconButton>
+214:8 div>
+223:7 $0</NodeIconButton>
+225:8 div>
+234:6 div>
+243:8 div>
+248:7 $0</style>
+
+=== 17 packages/svelte/src/lib/components/Type.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 107 packages/svelte/src/lib/components/TypedArrayView.svelte	tag-close.txt
+0:18 $0</script>
+23:76 $0</Expandable>
+28:15 $0</Entry>
+30:6 Expandable>
+33:32 $0</Entry>
+35:6 Expandable>
+
+=== 73 packages/svelte/src/lib/components/URLSearchParamsView.svelte	tag-close.txt
+0:18 $0</script>
+31:68 $0</Expandable>
+36:15 $0</Entry>
+38:6 Expandable>
+
+=== 73 packages/svelte/src/lib/components/URLView.svelte	tag-close.txt
+0:18 $0</script>
+42:97 $0</Expandable>
+47:15 $0</Entry>
+49:6 Expandable>
+
+=== 53 packages/svelte/src/lib/components/icons/AndOrIcon.svelte	tag-close.txt
+0:18 $0</script>
+4:72 $0</svg>
+12:3 $0</g>
+15:4 svg>
+
+=== 31 packages/svelte/src/lib/components/icons/Caret.svelte	tag-close.txt
+0:18 $0</script>
+5:75 $0</svg>
+
+=== 30 packages/svelte/src/lib/components/icons/CircleSolid.svelte	tag-close.txt
+0:18 $0</script>
+5:3 $0</svg>
+
+=== 54 packages/svelte/src/lib/components/icons/ClipBoardIcon.svelte	tag-close.txt
+3:18 $0</script>
+17:60 $0</svg>
+24:3 $0</g>
+30:4 svg>
+
+=== 13 packages/svelte/src/lib/components/icons/CloseIcon.svelte	tag-close.txt
+1:3 $0</svg>
+
+=== 14 packages/svelte/src/lib/components/icons/Console.svelte	tag-close.txt
+3:60 $0</svg>
+
+=== 71 packages/svelte/src/lib/components/icons/ExpandCollapseIcon.svelte	tag-close.txt
+0:18 $0</script>
+15:73 $0</svg>
+16:64 $0</g>
+68:4 svg>
+71:7 $0</style>
+
+=== 13 packages/svelte/src/lib/components/icons/Fullscreen.svelte	tag-close.txt
+1:3 $0</svg>
+
+=== 13 packages/svelte/src/lib/components/icons/FullscreenExit.svelte	tag-close.txt
+1:3 $0</svg>
+
+=== 33 packages/svelte/src/lib/components/icons/LinkIcon.svelte	tag-close.txt
+1:3 $0</svg>
+2:5 $0</g>
+6:8 svg>
+
+=== 31 packages/svelte/src/lib/components/icons/OpacityIcon.svelte	tag-close.txt
+0:18 $0</script>
+11:3 $0</svg>
+
+=== 54 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	tag-close.txt
+4:18 $0</script>
+16:60 $0</svg>
+23:3 $0</g>
+44:4 svg>
+
+=== 31 packages/svelte/src/lib/components/icons/ResetResizeIcon.svelte	tag-close.txt
+4:18 $0</script>
+15:1 $0</svg>
+
+=== 13 packages/svelte/src/lib/components/icons/SearchIcon.svelte	tag-close.txt
+1:3 $0</svg>
+
+=== 929 packages/svelte/src/routes/(app)/+layout.svelte	tag-close.txt
+0:18 $0</script>
+253:10 $0</li>
+254:21 $0</ExpandRoute>
+256:31 $0</span>
+256:46 ExpandRoute>
+260:35 $0</ul>
+264:16 ExpandRoute>
+267:10 li>
+270:10 $0</li>
+272:44 $0</a>
+272:59 li>
+274:29 $0</span>
+274:44 li>
+277:14 $0</ul>
+281:12 li>
+288:34 $0</InspectOptionsProvider>
+298:3 $0</Inspect.Panel>
+299:32 $0</div>
+300:30 $0</nav>
+301:12 $0</ul>
+302:14 $0</li>
+302:66 $0</a>
+302:72 li>
+302:76 ul>
+306:10 nav>
+307:8 div>
+309:66 $0</div>
+312:28 $0</div>
+317:11 $0</a>
+319:12 div>
+321:67 $0</a>
+326:12 div>
+327:81 $0</a>
+332:12 div>
+333:10 div>
+334:8 div>
+335:6 Inspect.Panel>
+336:4 InspectOptionsProvider>
+346:19 $0</svelte:boundary>
+349:30 $0</button>
+349:37 svelte:boundary>
+351:43 $0</main>
+352:14 $0</header>
+353:34 $0</a>
+354:73 $0</h1>
+357:15 $0</code>
+357:41 $0</span>
+357:50 code>
+358:39 $0</span>
+358:46 code>
+359:14 h1>
+360:12 a>
+361:10 header>
+363:8 main>
+365:6 svelte:boundary>
+366:4 InspectOptionsProvider>
+369:7 $0</style>
+
+=== 616 packages/svelte/src/routes/(app)/+page.svelte	tag-close.txt
+0:18 $0</script>
+80:13 $0</svelte:head>
+81:9 $0</title>
+81:36 svelte:head>
+84:20 $0</div>
+106:29 $0</div>
+109:63 $0</div>
+112:8 div>
+114:4 div>
+117:4 $0</h2>
+118:3 $0</p>
+126:4 $0</h2>
+128:3 $0</p>
+129:36 $0</a>
+129:46 p>
+133:4 $0</ul>
+134:6 $0</li>
+134:52 ul>
+135:6 $0</li>
+136:59 $0</code>
+136:64 li>
+136:77 $0</code>
+136:82 li>
+137:10 $0</code>
+137:16 li>
+137:29 $0</code>
+137:34 li>
+138:4 ul>
+139:6 $0</li>
+139:62 ul>
+140:6 $0</li>
+141:85 $0</code>
+141:91 li>
+142:4 ul>
+143:6 $0</li>
+143:74 ul>
+144:6 $0</li>
+144:27 ul>
+145:6 $0</li>
+145:80 ul>
+146:6 $0</li>
+146:33 $0</a>
+146:49 li>
+146:78 ul>
+149:7 $0</style>
+
+=== 33 packages/svelte/src/routes/(app)/Expandroute.svelte	tag-close.txt
+0:18 $0</script>
+26:7 $0</style>
+
+=== 1491 packages/svelte/src/routes/(app)/GlobalOptions.svelte	tag-close.txt
+0:18 $0</script>
+10:21 $0</div>
+11:29 $0</div>
+12:88 $0</a>
+12:94 div>
+13:4 div>
+15:49 $0</button>
+15:58 div>
+17:51 $0</label>
+19:72 $0</select>
+20:14 $0</option>
+20:23 select>
+21:14 $0</option>
+21:20 select>
+22:14 $0</option>
+22:22 select>
+23:14 $0</option>
+23:20 select>
+24:14 $0</option>
+24:21 select>
+25:14 $0</option>
+25:21 select>
+26:6 label>
+27:4 div>
+29:50 $0</ToggleButton>
+29:59 div>
+31:49 $0</ToggleButton>
+31:56 div>
+33:49 $0</ToggleButton>
+33:56 div>
+35:51 $0</ToggleButton>
+35:61 div>
+37:49 $0</ToggleButton>
+37:60 div>
+39:58 $0</ToggleButton>
+39:67 div>
+41:50 $0</ToggleButton>
+41:62 div>
+43:53 $0</ToggleButton>
+43:70 div>
+45:50 $0</ToggleButton>
+45:63 div>
+47:49 $0</ToggleButton>
+47:61 div>
+49:32 $0</label>
+60:4 div>
+62:9 $0</label>
+64:54 $0</select>
+65:14 $0</option>
+65:20 select>
+66:33 $0</option>
+66:45 select>
+67:28 $0</option>
+67:33 select>
+68:6 label>
+69:4 div>
+71:9 $0</label>
+73:65 $0</select>
+74:14 $0</option>
+74:22 select>
+75:14 $0</option>
+75:20 select>
+76:6 label>
+77:4 div>
+79:9 $0</label>
+81:54 $0</select>
+82:14 $0</option>
+82:22 select>
+83:14 $0</option>
+83:22 select>
+84:14 $0</option>
+84:20 select>
+85:6 label>
+86:4 div>
+88:9 $0</label>
+97:4 div>
+99:9 $0</label>
+108:4 div>
+109:9 $0</label>
+118:4 div>
+120:9 $0</label>
+122:54 $0</select>
+123:28 $0</option>
+123:33 select>
+124:14 $0</option>
+124:25 select>
+125:14 $0</option>
+125:22 select>
+126:14 $0</option>
+126:29 select>
+127:6 label>
+128:4 div>
+131:58 $0</ToggleButton>
+131:69 div>
+135:7 $0</style>
+
+=== 33 packages/svelte/src/routes/(app)/ToggleButton.svelte	tag-close.txt
+0:18 $0</script>
+24:7 $0</style>
+
+=== 405 packages/svelte/src/routes/(app)/docs/+layout.svelte	tag-close.txt
+0:18 $0</script>
+23:26 $0</ul>
+24:6 $0</li>
+26:8 $0</ul>
+28:24 $0</li>
+29:20 $0</a>
+29:29 li>
+30:10 ul>
+32:6 li>
+33:4 ul>
+34:6 $0</li>
+36:8 $0</ul>
+38:24 $0</li>
+39:20 $0</a>
+39:29 li>
+40:10 ul>
+42:6 li>
+43:4 ul>
+44:6 $0</li>
+46:8 $0</ul>
+48:25 $0</li>
+49:20 $0</a>
+49:29 li>
+50:10 ul>
+52:6 li>
+53:4 ul>
+55:8 $0</li>
+56:16 $0</a>
+56:33 $0</span>
+56:42 a>
+56:51 li>
+57:6 ul>
+62:44 $0</div>
+67:7 $0</style>
+
+=== 303 packages/svelte/src/routes/(app)/docs/+page.svelte	tag-close.txt
+0:18 $0</script>
+16:4 $0</ul>
+17:6 $0</li>
+19:8 $0</ul>
+21:25 $0</li>
+22:20 $0</a>
+22:29 li>
+23:10 ul>
+25:6 li>
+26:4 ul>
+27:6 $0</li>
+29:8 $0</ul>
+31:25 $0</li>
+32:20 $0</a>
+32:29 li>
+33:10 ul>
+35:6 li>
+36:4 ul>
+37:6 $0</li>
+39:8 $0</ul>
+41:25 $0</li>
+42:20 $0</a>
+42:29 li>
+43:10 ul>
+45:6 li>
+46:4 ul>
+
+=== 17 packages/svelte/src/routes/(app)/docs/[...file]/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 121 packages/svelte/src/routes/(app)/docs/functions/+page.svelte	tag-close.txt
+0:18 $0</script>
+14:4 $0</ul>
+15:6 $0</li>
+17:8 $0</ul>
+19:25 $0</li>
+20:20 $0</a>
+20:31 li>
+21:10 ul>
+23:6 li>
+24:4 ul>
+
+=== 74 packages/svelte/src/routes/(app)/docs/functions/[slug]/+page.svelte	tag-close.txt
+0:18 $0</script>
+9:13 $0</svelte:head>
+10:9 $0</title>
+10:66 svelte:head>
+
+=== 121 packages/svelte/src/routes/(app)/docs/types/+page.svelte	tag-close.txt
+0:18 $0</script>
+14:4 $0</ul>
+15:6 $0</li>
+17:8 $0</ul>
+19:25 $0</li>
+20:20 $0</a>
+20:29 li>
+21:10 ul>
+23:6 li>
+24:4 ul>
+
+=== 137 packages/svelte/src/routes/(app)/docs/types/[slug]/+page.svelte	tag-close.txt
+0:18 $0</script>
+9:13 $0</svelte:head>
+10:9 $0</title>
+10:62 svelte:head>
+14:19 $0</div>
+16:65 $0</a>
+16:87 div>
+19:22 $0</a>
+19:33 div>
+
+=== 53 packages/svelte/src/routes/(app)/docs/variables/[slug]/+page.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</div>
+9:22 $0</a>
+9:31 div>
+
+=== 194 packages/svelte/src/routes/(app)/playground/[...example]/+page.svelte	tag-close.txt
+0:18 $0</script>
+68:4 $0</h2>
+70:23 $0</div>
+71:56 $0</div>
+72:43 div>
+73:11 $0</label>
+85:18 $0</option>
+85:26 select>
+87:8 label>
+88:6 div>
+89:4 div>
+90:26 $0</div>
+99:4 div>
+102:7 $0</style>
+
+=== 17 packages/svelte/src/routes/(app)/reference/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/svelte/src/routes/(app)/reference/+page.svelte	tag-close.txt
+
+=== 229 packages/svelte/src/routes/(app)/reference/custom/+page.svelte	tag-close.txt
+0:18 $0</script>
+34:13 $0</svelte:head>
+35:9 $0</title>
+35:49 svelte:head>
+38:4 $0</h2>
+38:27 $0</sup>
+38:33 h2>
+40:3 $0</p>
+41:8 $0</code>
+41:30 p>
+45:3 $0</p>
+47:4 $0</h3>
+65:37 $0</label>
+70:4 $0</h3>
+76:4 $0</h2>
+78:3 $0</p>
+
+=== 86 packages/svelte/src/routes/(app)/reference/custom/CustomNumber.svelte	tag-close.txt
+0:18 $0</script>
+6:30 $0</CustomLine>
+7:29 $0</span>
+7:38 CustomLine>
+10:7 $0</style>
+
+=== 56 packages/svelte/src/routes/(app)/reference/custom/ErrorOnHover.svelte	tag-close.txt
+1:18 $0</script>
+11:30 $0</CustomLine>
+16:4 CustomLine>
+
+=== 105 packages/svelte/src/routes/(app)/reference/custom/ExpandableNumber.svelte	tag-close.txt
+0:18 $0</script>
+14:99 $0</CustomExpandable>
+19:6 $0</ul>
+21:10 $0</li>
+21:20 ul>
+23:4 CustomExpandable>
+
+=== 147 packages/svelte/src/routes/(app)/reference/custom/HexString.svelte	tag-close.txt
+0:18 $0</script>
+15:61 $0</CustomLine>
+17:72 $0</div>
+19:26 $0</div>
+19:35 div>
+21:6 CustomLine>
+23:31 $0</span>
+23:42 CustomLine>
+27:7 $0</style>
+
+=== 127 packages/svelte/src/routes/(app)/reference/examples/+page.svelte	tag-close.txt
+0:18 $0</script>
+28:13 $0</svelte:head>
+29:9 $0</title>
+29:40 svelte:head>
+34:17 $0</div>
+36:23 $0</a>
+36:33 div>
+41:4 $0</h2>
+
+=== 690 packages/svelte/src/routes/(app)/reference/getting-started/+page.svelte	tag-close.txt
+0:18 $0</script>
+23:13 $0</svelte:head>
+24:9 $0</title>
+24:47 svelte:head>
+27:17 $0</div>
+29:23 $0</a>
+29:33 div>
+34:25 $0</h2>
+36:3 $0</p>
+37:16 $0</code>
+37:31 p>
+39:18 $0</code>
+39:27 p>
+39:44 $0</code>
+39:59 p>
+41:8 $0</code>
+41:17 p>
+41:30 $0</code>
+41:45 p>
+41:62 $0</code>
+41:78 p>
+44:15 $0</h3>
+46:3 $0</p>
+48:76 $0</code>
+48:81 p>
+50:8 $0</code>
+50:28 p>
+52:59 $0</a>
+52:65 $0</code>
+52:74 a>
+52:81 p>
+56:25 $0</Code>
+61:4 $0</h3>
+62:20 $0</div>
+66:16 $0</h3>
+68:3 $0</p>
+69:8 $0</code>
+69:23 p>
+71:49 $0</code>
+71:73 p>
+74:3 $0</p>
+91:7 $0</label>
+97:3 $0</p>
+99:5 $0</code>
+99:53 $0</a>
+99:81 code>
+99:85 p>
+101:11 $0</code>
+101:48 $0</a>
+101:60 code>
+101:64 p>
+104:7 $0</style>
+
+=== 632 packages/svelte/src/routes/(app)/reference/panel/+page.svelte	tag-close.txt
+0:18 $0</script>
+7:13 $0</svelte:head>
+8:9 $0</title>
+8:45 svelte:head>
+11:15 $0</h2>
+13:33 $0</a>
+15:3 $0</p>
+16:8 $0</code>
+16:23 p>
+16:66 $0</code>
+16:75 p>
+17:84 $0</code>
+17:93 p>
+25:3 $0</p>
+26:8 $0</code>
+26:23 p>
+28:11 $0</code>
+28:26 p>
+32:23 $0</h2>
+34:3 $0</p>
+35:33 $0</code>
+35:40 p>
+36:8 $0</code>
+36:16 p>
+37:39 $0</a>
+37:45 $0</code>
+37:57 a>
+37:64 p>
+38:34 $0</code>
+38:43 p>
+38:57 $0</code>
+38:73 p>
+42:21 $0</h2>
+44:3 $0</p>
+45:53 $0</a>
+45:59 $0</code>
+45:68 a>
+45:75 p>
+49:4 $0</ul>
+50:6 $0</li>
+50:25 ul>
+51:6 $0</li>
+51:35 ul>
+52:6 $0</li>
+52:16 ul>
+53:6 $0</li>
+53:15 ul>
+54:6 $0</li>
+54:18 ul>
+57:4 $0</h3>
+
+=== 59 packages/svelte/src/routes/(app)/reference/panel/PanelExample.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h3>
+6:24 $0</div>
+10:7 $0</style>
+
+=== 310 packages/svelte/src/routes/(app)/reference/panel/Todo.svelte	tag-close.txt
+0:8 $0</script>
+85:1 $0</Inspect.Panel>
+88:3 $0</p>
+90:4 Inspect.Panel>
+92:19 $0</div>
+100:20 $0</div>
+101:8 $0</h2>
+101:14 div>
+103:84 $0</label>
+106:48 label>
+107:77 label>
+108:8 div>
+110:4 div>
+112:21 $0</div>
+113:8 $0</h2>
+113:14 div>
+115:84 $0</label>
+118:48 label>
+119:8 div>
+121:4 div>
+124:7 $0</style>
+
+=== 551 packages/svelte/src/routes/(app)/reference/values/+page.svelte	tag-close.txt
+0:18 $0</script>
+15:13 $0</svelte:head>
+16:9 $0</title>
+16:46 svelte:head>
+19:17 $0</div>
+21:23 $0</a>
+21:33 div>
+26:16 $0</h2>
+28:3 $0</p>
+29:8 $0</code>
+29:24 p>
+29:52 $0</code>
+29:61 p>
+30:51 $0</code>
+30:61 p>
+36:20 $0</div>
+40:21 $0</h2>
+42:3 $0</p>
+43:8 $0</code>
+43:24 p>
+44:77 $0</code>
+44:93 p>
+45:64 $0</a>
+45:80 p>
+47:8 $0</code>
+47:36 p>
+48:15 $0</code>
+48:52 $0</a>
+48:64 code>
+48:68 p>
+53:3 $0</p>
+54:8 $0</code>
+54:24 p>
+54:73 $0</code>
+54:86 p>
+59:20 $0</div>
+63:19 $0</h2>
+65:3 $0</p>
+66:38 $0</code>
+66:54 p>
+67:8 $0</code>
+67:21 p>
+
+=== 42 packages/svelte/src/routes/(app)/releases/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:22 $0</div>
+
+=== 126 packages/svelte/src/routes/(app)/testing/+page.svelte	tag-close.txt
+0:18 $0</script>
+13:22 $0</div>
+14:64 div>
+15:83 div>
+22:84 $0</textarea>
+29:58 $0</div>
+31:37 $0</ul>
+33:8 $0</li>
+33:15 ul>
+
+=== 45 packages/svelte/src/routes/(app)/testing/alltypes/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:26 $0</div>
+9:26 $0</div>
+
+=== 33 packages/svelte/src/routes/(app)/testing/expand/+page.svelte	tag-close.txt
+0:18 $0</script>
+50:7 $0</label>
+
+=== 48 packages/svelte/src/routes/(app)/testing/global/+page.svelte	tag-close.txt
+0:18 $0</script>
+24:4 $0</h2>
+26:22 $0</button>
+
+=== 124 packages/svelte/src/routes/(app)/testing/plain/+page.svelte	tag-close.txt
+0:8 $0</script>
+13:18 $0</div>
+14:9 $0</label>
+17:4 div>
+18:9 $0</label>
+21:4 div>
+22:9 $0</label>
+25:4 div>
+29:42 $0</div>
+
+=== 17 packages/svelte/src/routes/(app)/testing/screenshot/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 125 packages/svelte/src/routes/(app)/testing/search/+page.svelte	tag-close.txt
+0:18 $0</script>
+65:7 $0</label>
+69:7 $0</label>
+73:7 $0</label>
+77:7 $0</label>
+84:26 $0</option>
+84:43 select>
+86:4 label>
+
+=== 68 packages/svelte/src/routes/(app)/testing/with-options/+page.svelte	tag-close.txt
+0:18 $0</script>
+28:5 $0</div>
+29:9 $0</label>
+32:4 div>
+34:53 div>
+
+=== 1945 packages/svelte/src/routes/(app)/theming/define/+page.svelte	tag-close.txt
+0:18 $0</script>
+89:13 $0</svelte:head>
+97:9 $0</title>
+97:44 svelte:head>
+100:36 $0</div>
+101:9 $0</label>
+103:40 $0</select>
+105:16 $0</option>
+105:26 select>
+107:6 label>
+108:4 div>
+109:31 $0</button>
+109:39 div>
+112:32 $0</div>
+113:22 $0</div>
+116:27 $0</label>
+118:33 $0</div>
+126:10 label>
+137:17 $0</DevOnly>
+148:22 $0</small>
+148:52 button>
+148:60 DevOnly>
+150:10 label>
+151:8 div>
+153:4 div>
+154:32 $0</div>
+162:4 div>
+165:36 $0</div>
+166:9 $0</label>
+169:4 div>
+170:9 $0</label>
+172:30 $0</select>
+173:32 $0</option>
+173:52 select>
+174:14 $0</option>
+174:27 select>
+175:14 $0</option>
+175:27 select>
+176:14 $0</option>
+176:31 select>
+177:14 $0</option>
+177:29 select>
+178:14 $0</option>
+178:29 select>
+179:14 $0</option>
+179:27 select>
+180:14 $0</option>
+180:25 select>
+181:14 $0</option>
+181:27 select>
+182:23 $0</option>
+182:48 select>
+183:14 $0</option>
+183:24 select>
+184:14 $0</option>
+184:26 select>
+185:14 $0</option>
+185:25 select>
+186:14 $0</option>
+186:27 select>
+187:6 label>
+188:4 div>
+189:9 $0</label>
+192:4 div>
+203:4 div>
+205:5 $0</button>
+205:11 div>
+208:5 $0</button>
+208:11 div>
+226:9 $0</DevOnly>
+230:26 $0</h2>
+232:3 $0</p>
+237:5 $0</pre>
+238:23 $0</span>
+238:42 pre>
+239:46 $0</span>
+239:53 pre>
+239:80 $0</span>
+239:95 pre>
+242:3 $0</p>
+243:5 $0</pre>
+244:38 $0</span>
+244:47 pre>
+245:36 $0</span>
+245:43 pre>
+246:75 $0</span>
+246:82 pre>
+247:36 $0</span>
+247:53 pre>
+252:26 $0</h2>
+254:3 $0</p>
+258:34 $0</a>
+258:49 p>
+259:8 $0</code>
+259:17 p>
+262:5 $0</pre>
+263:38 $0</span>
+263:47 pre>
+264:53 $0</span>
+264:60 pre>
+265:34 $0</span>
+265:45 pre>
+267:53 $0</span>
+267:60 pre>
+268:34 $0</span>
+268:49 pre>
+270:47 $0</span>
+270:69 pre>
+271:34 $0</span>
+271:88 pre>
+273:47 $0</span>
+273:62 pre>
+274:34 $0</span>
+274:43 pre>
+276:47 $0</span>
+276:68 pre>
+277:34 $0</span>
+277:45 pre>
+279:47 $0</span>
+279:63 pre>
+280:34 $0</span>
+280:45 pre>
+282:47 $0</span>
+282:69 pre>
+283:34 $0</span>
+283:51 pre>
+301:7 $0</style>
+
+=== 144 packages/svelte/src/routes/(app)/theming/define/HueRotate.svelte	tag-close.txt
+0:18 $0</script>
+12:54 $0</div>
+13:26 $0</label>
+15:26 $0</div>
+18:6 label>
+19:4 div>
+25:23 $0</button>
+25:31 div>
+32:22 $0</button>
+32:29 div>
+
+=== 17 packages/svelte/src/routes/(app)/theming/define/Theming.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 412 packages/svelte/src/routes/(app)/theming/themes/+page.svelte	tag-close.txt
+0:18 $0</script>
+27:13 $0</svelte:head>
+28:9 $0</title>
+28:39 svelte:head>
+31:4 $0</h1>
+33:46 $0</div>
+34:61 div>
+36:49 $0</div>
+45:44 $0</div>
+46:47 $0</b>
+46:63 div>
+47:11 $0</p>
+49:10 div>
+50:8 div>
+52:4 div>
+54:61 div>
+57:4 $0</h2>
+59:3 $0</p>
+62:88 $0</a>
+62:96 p>
+63:53 $0</code>
+63:62 p>
+65:8 $0</code>
+65:18 p>
+67:8 $0</code>
+67:18 p>
+69:30 $0</a>
+69:50 p>
+72:4 $0</h2>
+74:3 $0</p>
+75:38 $0</a>
+75:53 p>
+
+=== 319 packages/svelte/src/routes/(app)/theming/vars/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:13 $0</svelte:head>
+6:9 $0</title>
+6:45 svelte:head>
+9:4 $0</h2>
+11:7 $0</table>
+12:9 $0</thead>
+13:8 $0</tr>
+14:10 $0</th>
+14:20 tr>
+15:10 $0</th>
+15:19 tr>
+16:6 thead>
+17:4 table>
+18:9 $0</tbody>
+20:10 $0</tr>
+21:28 $0</td>
+21:33 tr>
+22:12 $0</td>
+22:19 tr>
+23:8 tbody>
+25:4 table>
+28:7 $0</style>
+
+=== 1782 packages/svelte/src/routes/(app)/usage/hotkeys/+page.svelte	tag-close.txt
+0:18 $0</script>
+11:13 $0</svelte:head>
+12:9 $0</title>
+12:39 svelte:head>
+16:7 $0</kbd>
+16:30 $0</dfn>
+16:36 kbd>
+20:17 $0</div>
+22:23 $0</a>
+22:33 div>
+27:17 $0</h2>
+29:17 $0</h3>
+31:3 $0</p>
+33:51 $0</a>
+33:57 $0</code>
+33:66 a>
+33:87 p>
+34:43 $0</a>
+34:49 $0</code>
+34:65 a>
+34:72 p>
+37:7 $0</table>
+38:9 $0</tbody>
+39:8 $0</tr>
+40:10 $0</td>
+41:35 $0</kbd>
+41:49 td>
+42:8 tr>
+43:10 $0</td>
+43:36 tr>
+44:6 tbody>
+45:8 $0</tr>
+46:10 $0</td>
+47:35 $0</kbd>
+47:48 td>
+48:8 tr>
+49:10 $0</td>
+49:38 tr>
+50:6 tbody>
+51:8 $0</tr>
+52:10 $0</td>
+52:15 $0</kbd>
+52:22 td>
+52:56 $0</kbd>
+52:59 td>
+52:65 tr>
+53:10 $0</td>
+53:45 tr>
+54:6 tbody>
+55:4 table>
+58:49 $0</p>
+59:39 $0</kbd>
+59:42 p>
+59:65 $0</kbd>
+59:71 p>
+62:18 $0</h3>
+64:3 $0</p>
+65:31 $0</code>
+65:40 p>
+66:49 $0</kbd>
+66:54 p>
+69:54 $0</code>
+69:69 p>
+69:84 $0</code>
+69:90 p>
+72:7 $0</table>
+73:9 $0</tbody>
+74:8 $0</tr>
+75:10 $0</td>
+76:13 $0</kbd>
+76:24 td>
+77:8 tr>
+78:10 $0</td>
+78:33 tr>
+79:6 tbody>
+80:8 $0</tr>
+81:10 $0</td>
+82:13 $0</kbd>
+82:26 td>
+83:8 tr>
+84:10 $0</td>
+84:29 tr>
+85:6 tbody>
+86:8 $0</tr>
+87:10 $0</td>
+88:13 $0</kbd>
+88:18 td>
+89:8 tr>
+90:10 $0</td>
+90:29 tr>
+91:6 tbody>
+92:8 $0</tr>
+93:10 $0</td>
+94:13 $0</kbd>
+94:19 td>
+95:8 tr>
+96:10 $0</td>
+96:30 tr>
+97:6 tbody>
+98:8 $0</tr>
+99:10 $0</td>
+100:13 $0</kbd>
+100:27 td>
+101:8 tr>
+102:10 $0</td>
+106:8 tr>
+107:6 tbody>
+108:8 $0</tr>
+109:10 $0</td>
+110:13 $0</kbd>
+110:26 td>
+111:8 tr>
+112:10 $0</td>
+116:8 tr>
+117:6 tbody>
+118:8 $0</tr>
+119:10 $0</td>
+120:13 $0</kbd>
+120:20 td>
+121:8 tr>
+122:10 $0</td>
+122:47 tr>
+123:6 tbody>
+124:8 $0</tr>
+125:10 $0</td>
+126:13 $0</kbd>
+126:20 td>
+127:8 tr>
+128:10 $0</td>
+128:36 tr>
+129:6 tbody>
+130:4 table>
+133:23 $0</h3>
+135:3 $0</p>
+138:64 $0</code>
+138:77 p>
+139:8 $0</code>
+139:15 p>
+144:7 $0</style>
+
+=== 1172 packages/svelte/src/routes/(app)/usage/search/+page.svelte	tag-close.txt
+0:18 $0</script>
+11:13 $0</svelte:head>
+12:9 $0</title>
+12:38 svelte:head>
+15:17 $0</div>
+17:23 $0</a>
+17:33 div>
+22:16 $0</h2>
+24:3 $0</p>
+25:11 $0</code>
+25:55 $0</a>
+25:63 code>
+25:67 p>
+31:3 $0</p>
+32:4 $0</ul>
+33:6 $0</li>
+34:10 $0</code>
+34:18 li>
+34:71 $0</code>
+34:77 li>
+35:10 $0</code>
+35:17 li>
+36:12 $0</code>
+36:20 li>
+37:4 ul>
+38:6 $0</li>
+39:10 $0</code>
+39:17 li>
+39:85 $0</code>
+39:93 li>
+40:10 $0</code>
+40:19 li>
+41:12 $0</code>
+41:18 li>
+42:4 ul>
+43:6 $0</li>
+44:10 $0</code>
+44:16 li>
+45:4 ul>
+46:6 $0</li>
+47:10 $0</code>
+47:17 li>
+48:10 $0</code>
+48:34 li>
+49:4 ul>
+52:3 $0</p>
+54:8 $0</code>
+54:23 p>
+57:24 $0</h3>
+59:3 $0</p>
+61:16 $0</code>
+61:21 p>
+61:35 $0</code>
+61:39 p>
+62:51 $0</a>
+62:57 $0</code>
+62:69 a>
+62:76 p>
+65:3 $0</p>
+66:30 $0</code>
+66:54 p>
+68:8 $0</code>
+68:15 p>
+71:27 $0</h3>
+73:3 $0</p>
+75:31 $0</kbd>
+75:38 p>
+76:11 $0</kbd>
+76:16 p>
+81:3 $0</p>
+82:60 $0</a>
+82:66 $0</code>
+82:84 a>
+82:91 p>
+84:54 $0</code>
+84:60 p>
+84:76 $0</code>
+84:82 p>
+87:3 $0</p>
+88:5 $0</b>
+88:12 p>
+89:8 $0</code>
+89:34 p>
+91:8 $0</code>
+91:19 p>
+92:12 $0</code>
+92:18 p>
+93:8 $0</code>
+93:19 p>
+94:12 $0</code>
+94:18 p>
+94:77 $0</code>
+94:82 p>
+
+=== 32 packages/svelte/src/routes/(nostyles)/nostyles/+layout.svelte	tag-close.txt
+0:18 $0</script>
+6:7 $0</style>
+
+=== 17 packages/svelte/src/routes/(nostyles)/nostyles/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte/src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+

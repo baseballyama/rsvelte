@@ -1,0 +1,283 @@
+# rsvelte pack 1
+=== 0 src/lib/AttributionControl.svelte	completion.txt
+
+=== 0 src/lib/BackgroundLayer.svelte	completion.txt
+
+=== 0 src/lib/CircleLayer.svelte	completion.txt
+
+=== 0 src/lib/Control.svelte	completion.txt
+
+=== 506 src/lib/ControlButton.svelte	completion.txt
+33:2 378 0 2d1c72e68214ef4f
+33:18 377 0 fda43080e9618b9d
+34:4 888 0 9df6b562e659f2d2
+34:11 888 0 9df6b562e659f2d2
+34:13 54 0 24931e81b6ac7033
+34:28 54 0 a9c0d1b27be871f2
+35:4 888 0 1660a045804865ab
+35:10 888 0 1660a045804865ab
+35:12 55 0 45df1510eb6918d0
+35:16 55 0 60078b85e148f682
+36:4 888 0 6c7630d867822a19
+36:9 888 0 6c7630d867822a19
+36:11 55 0 1a9f842d870853f1
+36:15 55 0 3a3ec7242518ec29
+37:4 888 0 0489ad3b564054e7
+37:15 888 0 0489ad3b564054e7
+37:17 6 0 a7fb7c7bf7a01d19
+37:23 6 0 a7fb7c7bf7a01d19
+
+=== 0 src/lib/ControlGroup.svelte	completion.txt
+
+=== 0 src/lib/DeckGlLayer.svelte	completion.txt
+
+=== 0 src/lib/DefaultMarker.svelte	completion.txt
+
+=== 0 src/lib/FillExtrusionLayer.svelte	completion.txt
+
+=== 0 src/lib/FillLayer.svelte	completion.txt
+
+=== 0 src/lib/FullscreenControl.svelte	completion.txt
+
+=== 0 src/lib/GeoJSON.svelte	completion.txt
+
+=== 0 src/lib/GeolocateControl.svelte	completion.txt
+
+=== 0 src/lib/HeatmapLayer.svelte	completion.txt
+
+=== 0 src/lib/HillshadeLayer.svelte	completion.txt
+
+=== 0 src/lib/ImageSource.svelte	completion.txt
+
+=== 0 src/lib/JoinedData.svelte	completion.txt
+
+=== 0 src/lib/Layer.svelte	completion.txt
+
+=== 0 src/lib/LineLayer.svelte	completion.txt
+
+=== 0 src/lib/MapEvents.svelte	completion.txt
+
+=== 640 src/lib/MapLibre.svelte	completion.txt
+554:2 378 0 4b90c36879fd2b8e
+554:13 377 0 8c5371972b8ecd8d
+555:4 888 0 a2e9a096eb726ae3
+555:12 888 0 a2e9a096eb726ae3
+555:14 13 0 7ff61a27b3c64105
+555:22 13 0 7ff61a27b3c64105
+556:4 888 0 e243d6c06411e1fa
+556:7 888 0 e243d6c06411e1fa
+556:9 52 0 9f7c6d1b2a87e06d
+556:10 52 0 9f7c6d1b2a87e06d
+557:4 888 0 ac3b9a2cd3605f2e
+557:10 888 0 ac3b9a2cd3605f2e
+557:12 52 0 df9ee933dd55e68a
+557:13 52 0 df9ee933dd55e68a
+558:4 888 0 bce39c6951eeee88
+558:8 888 0 bce39c6951eeee88
+558:10 52 0 6b7f4cc09b8c4615
+558:11 52 0 6b7f4cc09b8c4615
+559:4 888 0 2c2f59567622e98f
+559:9 888 0 2c2f59567622e98f
+559:11 52 0 45f77ce77a12f0a7
+559:12 52 0 45f77ce77a12f0a7
+
+=== 0 src/lib/Marker.svelte	completion.txt
+
+=== 0 src/lib/MarkerLayer.svelte	completion.txt
+
+=== 0 src/lib/NavigationControl.svelte	completion.txt
+
+=== 174 src/lib/Popup.svelte	completion.txt
+432:2 377 0 21f3fb9650341334
+432:31 377 0 21f3fb9650341334
+433:4 888 0 d3e6a7a02b1c8e09
+433:11 888 0 d3e6a7a02b1c8e09
+433:13 7 0 4eef518b0c33c47e
+433:16 7 0 4eef518b0c33c47e
+
+=== 0 src/lib/RasterDEMTileSource.svelte	completion.txt
+
+=== 0 src/lib/RasterLayer.svelte	completion.txt
+
+=== 0 src/lib/RasterTileSource.svelte	completion.txt
+
+=== 0 src/lib/ScaleControl.svelte	completion.txt
+
+=== 0 src/lib/SymbolLayer.svelte	completion.txt
+
+=== 0 src/lib/Terrain.svelte	completion.txt
+
+=== 0 src/lib/TerrainControl.svelte	completion.txt
+
+=== 0 src/lib/TopoJSON.svelte	completion.txt
+
+=== 0 src/lib/VectorTileSource.svelte	completion.txt
+
+=== 0 src/lib/ZoomRange.svelte	completion.txt
+
+=== 0 src/routes/+layout.svelte	completion.txt
+
+=== 0 src/routes/+page.svelte	completion.txt
+
+=== 0 src/routes/LogoAndMenu.svelte	completion.txt
+
+=== 0 src/routes/NavBar.svelte	completion.txt
+
+=== 0 src/routes/examples/+layout.svelte	completion.txt
+
+=== 0 src/routes/examples/3d_buildings/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/3d_terrain/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/ClusterPopup.svelte	completion.txt
+
+=== 0 src/routes/examples/background/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/basic/+page.svelte	completion.txt
+
+=== 814 src/routes/examples/changing_basemap_style/+page.svelte	completion.txt
+127:2 379 0 3454de221b34bc38
+127:11 378 0 bd8e18fe82d329ff
+128:4 888 0 a65fe25ab38f1b79
+128:11 888 0 a65fe25ab38f1b79
+128:13 54 0 2ca72e8744e9bdcb
+128:17 54 0 2ca72e8744e9bdcb
+129:4 888 0 b2027bacda1be605
+129:18 888 0 b2027bacda1be605
+129:20 10 0 860891ac374e1c26
+129:23 10 0 860891ac374e1c26
+130:4 888 0 cb081f779893d48c
+130:7 888 0 cb081f779893d48c
+130:9 6 0 76a6cb26571999a4
+130:13 6 0 76a6cb26571999a4
+131:4 888 0 5bd78c7282169773
+131:11 888 0 5bd78c7282169773
+131:13 51 0 c65d84ae0ed751ce
+131:19 51 0 ecb82ed2b05d35be
+134:2 379 0 9a5c36b1d6367d7f
+134:18 378 0 128fb548cc9ceb57
+135:4 888 0 387bb2c7106998a2
+135:14 888 0 387bb2c7106998a2
+135:16 8 0 14f45b69635a44a4
+135:26 8 0 14f45b69635a44a4
+136:4 888 0 c96eb195211b6b33
+136:11 888 0 c96eb195211b6b33
+136:13 51 0 5e50d7b449658279
+136:22 51 0 87da8e4de4fbc497
+
+=== 0 src/routes/examples/clusters/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/controls/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/cooperative_gestures/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/custom_marker/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/custom_marker_clusters/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/data_join/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/deckgl-arcs/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/draggable_custom_marker/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/draw/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/geojson_extrusion/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/geojson_line_layer/+page.svelte	completion.txt
+
+=== 168 src/routes/examples/geojson_polygon/+page.svelte	completion.txt
+89:2 378 0 8524ff780916f401
+89:7 377 0 8d5750997a7d80e6
+90:4 888 0 a021685e698caa48
+90:25 888 0 a021685e698caa48
+90:27 58 0 ab3c728e20577edc
+90:51 0 0 e3b0c44298fc1c14
+
+=== 0 src/routes/examples/globe/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/heatmap/+page.svelte	completion.txt
+
+=== 622 src/routes/examples/image_source/+page.svelte	completion.txt
+58:2 378 0 3865b724fb77a62f
+58:6 377 0 e23e320bc3af9d72
+59:4 888 0 f5a73ecb42d4ae20
+59:9 888 0 f5a73ecb42d4ae20
+59:11 55 0 00b54764a352b430
+59:15 55 0 9f5faa75ab473836
+60:4 888 0 50f683c3ba34f6db
+60:10 888 0 50f683c3ba34f6db
+60:12 55 0 90ca8759ae02581e
+60:16 55 0 8895d82d8ad5ca2d
+61:4 888 0 1c908347d28c8efc
+61:17 888 0 1c908347d28c8efc
+61:19 51 0 9bdbfb5b6ee99d67
+61:22 51 0 2d56681366e08e96
+62:4 888 0 01e1925b049db117
+62:11 888 0 01e1925b049db117
+62:13 54 0 ed13ed801c073f06
+62:25 54 0 ed13ed801c073f06
+63:4 888 0 36877fc49335183b
+63:20 888 0 36877fc49335183b
+63:22 180 0 bf4b42c7c2572237
+63:26 180 0 bf4b42c7c2572237
+
+=== 0 src/routes/examples/image_symbols/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/marker/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/marker_layer/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/marker_on_click/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/overlapping_layer_events/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/pmtile_source/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/popup_remote/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/raster_source/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/vector_source/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/zoom_transition/+page.svelte	completion.txt
+
+=== 0 src/routes/tests/change_center_zoom/+page.svelte	completion.txt
+
+=== 0 src/routes/tests/map-style-update/+page.svelte	completion.txt
+
+=== 0 src/routes/tests/marker-class-update/+page.svelte	completion.txt
+
+=== 0 src/routes/tests/marker-z-index/+page.svelte	completion.txt
+
+=== 0 src/routes/tests/replace_source/+page.svelte	completion.txt
+
+=== 0 src/routes/tests/standalone-popup/+page.svelte	completion.txt
+
+=== 0 src/site/CodeSample.svelte	completion.txt
+
+=== 0 src/site/components/CodeBlock.svelte	completion.txt
+
+=== 0 src/site/components/ui/button/button.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-close.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-content.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-description.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-footer.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-header.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-overlay.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-portal.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-title.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet-trigger.svelte	completion.txt
+
+=== 0 src/site/components/ui/sheet/sheet.svelte	completion.txt
+

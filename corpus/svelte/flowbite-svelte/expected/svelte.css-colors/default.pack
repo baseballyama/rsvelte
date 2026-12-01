@@ -1,0 +1,2523 @@
+# rsvelte pack 1
+=== 0 src/lib/accordion/Accordion.svelte	colors.txt
+
+=== 0 src/lib/accordion/AccordionItem.svelte	colors.txt
+
+=== 0 src/lib/alert/Alert.svelte	colors.txt
+
+=== 0 src/lib/avatar/Avatar.svelte	colors.txt
+
+=== 0 src/lib/badge/Badge.svelte	colors.txt
+
+=== 0 src/lib/banner/Banner.svelte	colors.txt
+
+=== 0 src/lib/bottom-navigation/BottomNav.svelte	colors.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavHeader.svelte	colors.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavHeaderItem.svelte	colors.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavItem.svelte	colors.txt
+
+=== 0 src/lib/breadcrumb/Breadcrumb.svelte	colors.txt
+
+=== 0 src/lib/breadcrumb/BreadcrumbItem.svelte	colors.txt
+
+=== 0 src/lib/button-group/ButtonGroup.svelte	colors.txt
+
+=== 0 src/lib/buttons/Button.svelte	colors.txt
+
+=== 0 src/lib/buttons/GradientButton.svelte	colors.txt
+
+=== 0 src/lib/card/Card.svelte	colors.txt
+
+=== 0 src/lib/carousel/Carousel.svelte	colors.txt
+
+=== 0 src/lib/carousel/CarouselIndicators.svelte	colors.txt
+
+=== 0 src/lib/carousel/ControlButton.svelte	colors.txt
+
+=== 0 src/lib/carousel/Controls.svelte	colors.txt
+
+=== 0 src/lib/carousel/Slide.svelte	colors.txt
+
+=== 0 src/lib/carousel/Thumbnail.svelte	colors.txt
+
+=== 0 src/lib/carousel/Thumbnails.svelte	colors.txt
+
+=== 0 src/lib/clipboard-manager/ClipboardManager.svelte	colors.txt
+
+=== 0 src/lib/clipboard/Clipboard.svelte	colors.txt
+
+=== 0 src/lib/command-palette/CommandPalette.svelte	colors.txt
+
+=== 0 src/lib/darkmode/DarkMode.svelte	colors.txt
+
+=== 0 src/lib/datepicker/Datepicker.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/Android.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/DefaultMockup.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/Desktop.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/DeviceMockup.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/Ios.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/Laptop.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/Smartwatch.svelte	colors.txt
+
+=== 0 src/lib/device-mockups/Tablet.svelte	colors.txt
+
+=== 0 src/lib/dialog/Dialog.svelte	colors.txt
+
+=== 0 src/lib/drawer/Drawer.svelte	colors.txt
+
+=== 0 src/lib/drawer/DrawerHandle.svelte	colors.txt
+
+=== 0 src/lib/drawer/Drawerhead.svelte	colors.txt
+
+=== 0 src/lib/dropdown/Dropdown.svelte	colors.txt
+
+=== 0 src/lib/dropdown/DropdownDivider.svelte	colors.txt
+
+=== 0 src/lib/dropdown/DropdownGroup.svelte	colors.txt
+
+=== 0 src/lib/dropdown/DropdownHeader.svelte	colors.txt
+
+=== 0 src/lib/dropdown/DropdownItem.svelte	colors.txt
+
+=== 0 src/lib/footer/Footer.svelte	colors.txt
+
+=== 0 src/lib/footer/FooterBrand.svelte	colors.txt
+
+=== 0 src/lib/footer/FooterCopyright.svelte	colors.txt
+
+=== 0 src/lib/footer/FooterIcon.svelte	colors.txt
+
+=== 0 src/lib/footer/FooterLink.svelte	colors.txt
+
+=== 0 src/lib/footer/FooterLinkGroup.svelte	colors.txt
+
+=== 0 src/lib/forms/button-toggle/ButtonToggle.svelte	colors.txt
+
+=== 0 src/lib/forms/button-toggle/ButtonToggleGroup.svelte	colors.txt
+
+=== 0 src/lib/forms/button-toggle/CheckIcon.svelte	colors.txt
+
+=== 0 src/lib/forms/checkbox/Checkbox.svelte	colors.txt
+
+=== 0 src/lib/forms/checkbox/CheckboxButton.svelte	colors.txt
+
+=== 0 src/lib/forms/dropzone/Dropzone.svelte	colors.txt
+
+=== 0 src/lib/forms/fileupload/Fileupload.svelte	colors.txt
+
+=== 0 src/lib/forms/floating-label/FloatingLabelInput.svelte	colors.txt
+
+=== 0 src/lib/forms/helper/Helper.svelte	colors.txt
+
+=== 0 src/lib/forms/input-addon/InputAddon.svelte	colors.txt
+
+=== 0 src/lib/forms/input-field/Input.svelte	colors.txt
+
+=== 0 src/lib/forms/label/Label.svelte	colors.txt
+
+=== 0 src/lib/forms/phoneinput/PhoneInput.svelte	colors.txt
+
+=== 0 src/lib/forms/radio/Radio.svelte	colors.txt
+
+=== 0 src/lib/forms/radio/RadioButton.svelte	colors.txt
+
+=== 0 src/lib/forms/range/Range.svelte	colors.txt
+
+=== 0 src/lib/forms/search/Search.svelte	colors.txt
+
+=== 0 src/lib/forms/select/MultiSelect.svelte	colors.txt
+
+=== 0 src/lib/forms/select/Select.svelte	colors.txt
+
+=== 0 src/lib/forms/tags/Tags.svelte	colors.txt
+
+=== 0 src/lib/forms/textarea/Textarea.svelte	colors.txt
+
+=== 0 src/lib/forms/timepicker/Timepicker.svelte	colors.txt
+
+=== 0 src/lib/forms/toggle/Toggle.svelte	colors.txt
+
+=== 0 src/lib/gallery/Gallery.svelte	colors.txt
+
+=== 0 src/lib/indicator/Indicator.svelte	colors.txt
+
+=== 0 src/lib/kanban/KanbanBoard.svelte	colors.txt
+
+=== 0 src/lib/kanban/KanbanCard.svelte	colors.txt
+
+=== 0 src/lib/kbd/Kbd.svelte	colors.txt
+
+=== 0 src/lib/list-group/Listgroup.svelte	colors.txt
+
+=== 0 src/lib/list-group/ListgroupItem.svelte	colors.txt
+
+=== 0 src/lib/mega-menu/MegaMenu.svelte	colors.txt
+
+=== 0 src/lib/modal/Modal.svelte	colors.txt
+
+=== 0 src/lib/navbar/Menu.svelte	colors.txt
+
+=== 0 src/lib/navbar/NavBrand.svelte	colors.txt
+
+=== 0 src/lib/navbar/NavContainer.svelte	colors.txt
+
+=== 0 src/lib/navbar/NavHamburger.svelte	colors.txt
+
+=== 0 src/lib/navbar/NavLi.svelte	colors.txt
+
+=== 0 src/lib/navbar/NavUl.svelte	colors.txt
+
+=== 0 src/lib/navbar/Navbar.svelte	colors.txt
+
+=== 0 src/lib/pagination/Pagination.svelte	colors.txt
+
+=== 0 src/lib/pagination/PaginationButton.svelte	colors.txt
+
+=== 0 src/lib/pagination/PaginationItem.svelte	colors.txt
+
+=== 0 src/lib/pagination/PaginationNav.svelte	colors.txt
+
+=== 0 src/lib/popover/Popover.svelte	colors.txt
+
+=== 0 src/lib/progress/Progressbar.svelte	colors.txt
+
+=== 0 src/lib/progress/Progressradial.svelte	colors.txt
+
+=== 0 src/lib/rating/AdvancedRating.svelte	colors.txt
+
+=== 0 src/lib/rating/CustomIcon.svelte	colors.txt
+
+=== 0 src/lib/rating/Heart.svelte	colors.txt
+
+=== 0 src/lib/rating/Rating.svelte	colors.txt
+
+=== 0 src/lib/rating/RatingComment.svelte	colors.txt
+
+=== 0 src/lib/rating/Review.svelte	colors.txt
+
+=== 0 src/lib/rating/ScoreRating.svelte	colors.txt
+
+=== 0 src/lib/rating/Star.svelte	colors.txt
+
+=== 0 src/lib/rating/Thumbup.svelte	colors.txt
+
+=== 0 src/lib/scroll-spy/ScrollSpy.svelte	colors.txt
+
+=== 0 src/lib/sidebar/Sidebar.svelte	colors.txt
+
+=== 0 src/lib/sidebar/SidebarBrand.svelte	colors.txt
+
+=== 0 src/lib/sidebar/SidebarButton.svelte	colors.txt
+
+=== 0 src/lib/sidebar/SidebarCta.svelte	colors.txt
+
+=== 0 src/lib/sidebar/SidebarDropdownWrapper.svelte	colors.txt
+
+=== 0 src/lib/sidebar/SidebarGroup.svelte	colors.txt
+
+=== 0 src/lib/sidebar/SidebarItem.svelte	colors.txt
+
+=== 0 src/lib/sidebar/SidebarWrapper.svelte	colors.txt
+
+=== 0 src/lib/skeleton/CardPlaceholder.svelte	colors.txt
+
+=== 0 src/lib/skeleton/ImagePlaceholder.svelte	colors.txt
+
+=== 0 src/lib/skeleton/ListPlaceholder.svelte	colors.txt
+
+=== 0 src/lib/skeleton/Skeleton.svelte	colors.txt
+
+=== 0 src/lib/skeleton/TestimonialPlaceholder.svelte	colors.txt
+
+=== 0 src/lib/skeleton/TextPlaceholder.svelte	colors.txt
+
+=== 0 src/lib/skeleton/VideoPlaceholder.svelte	colors.txt
+
+=== 0 src/lib/skeleton/WidgetPlaceholder.svelte	colors.txt
+
+=== 0 src/lib/speed-dial/SpeedDial.svelte	colors.txt
+
+=== 0 src/lib/speed-dial/SpeedDialButton.svelte	colors.txt
+
+=== 0 src/lib/speed-dial/SpeedDialTrigger.svelte	colors.txt
+
+=== 0 src/lib/spinner/Spinner.svelte	colors.txt
+
+=== 0 src/lib/split-pane/Divider.svelte	colors.txt
+
+=== 0 src/lib/split-pane/Pane.svelte	colors.txt
+
+=== 0 src/lib/split-pane/SplitPane.svelte	colors.txt
+
+=== 0 src/lib/step-indicator/StepIndicator.svelte	colors.txt
+
+=== 0 src/lib/stepper/BreadcrumbStepper.svelte	colors.txt
+
+=== 0 src/lib/stepper/CheckmarkIcon.svelte	colors.txt
+
+=== 0 src/lib/stepper/DetailedStepper.svelte	colors.txt
+
+=== 0 src/lib/stepper/DoubleArrowIcon.svelte	colors.txt
+
+=== 0 src/lib/stepper/ProfileCardIcon.svelte	colors.txt
+
+=== 0 src/lib/stepper/ProgressStepper.svelte	colors.txt
+
+=== 0 src/lib/stepper/Stepper.svelte	colors.txt
+
+=== 0 src/lib/stepper/TimelineStepper.svelte	colors.txt
+
+=== 0 src/lib/stepper/VerticalStepper.svelte	colors.txt
+
+=== 0 src/lib/table/Table.svelte	colors.txt
+
+=== 0 src/lib/table/TableBody.svelte	colors.txt
+
+=== 0 src/lib/table/TableBodyCell.svelte	colors.txt
+
+=== 0 src/lib/table/TableBodyRow.svelte	colors.txt
+
+=== 0 src/lib/table/TableHead.svelte	colors.txt
+
+=== 0 src/lib/table/TableHeadCell.svelte	colors.txt
+
+=== 0 src/lib/table/TableSearch.svelte	colors.txt
+
+=== 0 src/lib/tabs/TabItem.svelte	colors.txt
+
+=== 0 src/lib/tabs/Tabs.svelte	colors.txt
+
+=== 0 src/lib/theme/ThemeProvider.svelte	colors.txt
+
+=== 0 src/lib/timeline/Activity.svelte	colors.txt
+
+=== 0 src/lib/timeline/ActivityItem.svelte	colors.txt
+
+=== 0 src/lib/timeline/Group.svelte	colors.txt
+
+=== 0 src/lib/timeline/GroupItem.svelte	colors.txt
+
+=== 0 src/lib/timeline/Timeline.svelte	colors.txt
+
+=== 0 src/lib/timeline/TimelineItem.svelte	colors.txt
+
+=== 0 src/lib/toast/Toast.svelte	colors.txt
+
+=== 0 src/lib/toast/ToastContainer.svelte	colors.txt
+
+=== 0 src/lib/toolbar/Toolbar.svelte	colors.txt
+
+=== 0 src/lib/toolbar/ToolbarButton.svelte	colors.txt
+
+=== 0 src/lib/toolbar/ToolbarGroup.svelte	colors.txt
+
+=== 0 src/lib/tooltip/Tooltip.svelte	colors.txt
+
+=== 0 src/lib/tour/Tour.svelte	colors.txt
+
+=== 0 src/lib/typography/a/A.svelte	colors.txt
+
+=== 0 src/lib/typography/blockquote/Blockquote.svelte	colors.txt
+
+=== 0 src/lib/typography/descriptionlist/DescriptionList.svelte	colors.txt
+
+=== 0 src/lib/typography/heading/Heading.svelte	colors.txt
+
+=== 0 src/lib/typography/hr/Hr.svelte	colors.txt
+
+=== 0 src/lib/typography/img/Img.svelte	colors.txt
+
+=== 0 src/lib/typography/layout/Layout.svelte	colors.txt
+
+=== 0 src/lib/typography/list/Li.svelte	colors.txt
+
+=== 0 src/lib/typography/list/List.svelte	colors.txt
+
+=== 0 src/lib/typography/mark/Mark.svelte	colors.txt
+
+=== 0 src/lib/typography/paragraph/P.svelte	colors.txt
+
+=== 0 src/lib/typography/secondary/Secondary.svelte	colors.txt
+
+=== 0 src/lib/typography/span/Span.svelte	colors.txt
+
+=== 0 src/lib/utils/Arrow.svelte	colors.txt
+
+=== 0 src/lib/utils/CloseButton.svelte	colors.txt
+
+=== 0 src/lib/utils/Popper.svelte	colors.txt
+
+=== 0 src/lib/utils/responsive.svelte	colors.txt
+
+=== 0 src/lib/video/Video.svelte	colors.txt
+
+=== 0 src/lib/virtual-masonry/VirtualMasonry.svelte	colors.txt
+
+=== 0 src/lib/virtuallist/VirtualList.svelte	colors.txt
+
+=== 0 src/routes/+error.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-layout)/pages/pricing/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/+layout.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/Footer.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/layouts/stacked/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/404.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/500.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/[slug]/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/maintenance.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/playground/stacked/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/playground/stacked/Playground.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/+layout.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Footer.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Frame.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Navbar.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Sidebar.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/[slug]/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/productdrawer/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/productdrawer/examples/Example1.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/crud/products/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/crud/users/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/dashboard/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/layouts/sidebar/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/playground/sidebar/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/quickstart/+layout.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/quickstart/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/+error.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/+layout.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/authentication/forgot-password.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/authentication/profile-lock.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/authentication/reset-password.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/authentication/sign-in.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/authentication/sign-up.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/CodeWrapper.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/CompoAttributesViewer.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/HighlightCompo.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/JSONView.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/MetaTag.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Chat.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Dashboard.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Insights.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Message.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Transactions.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/settings/PasswordInfo.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/settings/SocialAccounts.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/widgets/AppsMenu.svelte	colors.txt
+
+=== 0 src/routes/admin-dashboard/utils/widgets/CardOld.svelte	colors.txt
+
+=== 0 src/routes/blocks/+layout.svelte	colors.txt
+
+=== 0 src/routes/blocks/+page.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/CompoAttributesViewer.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/CompoCard.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/CompoDescription.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/DocBadge.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/ExampleDarkMode.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/ExampleHelper.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/ExampleRTL.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/ExampleWrapper.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/Footer.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/GitHubSource.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/GitHubSourceList.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/MetaTag.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/Newsletter.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/PageHeadSection.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/Paging.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/Section.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/SectionHeader.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/Sectioncompo.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/TableDefaultRow.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/TableProp.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/Toc.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/ToolbarLink.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/api-check/H1.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/api-check/H2.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/api-check/HighlightCompo.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Airbnb.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/ArrowLeft.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/ArrowRight.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Discord.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Facebook.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/GitHub.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/GitHubHome.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Google.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Instagram.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Mail.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Mailchimp.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Mashable.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Microsoft.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/ProductHunt.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Reddit.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Spotify.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Twitter.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/Youtube.svelte	colors.txt
+
+=== 0 src/routes/blocks/utils/icons/YoutubeHome.svelte	colors.txt
+
+=== 0 src/routes/builder/+layout.svelte	colors.txt
+
+=== 0 src/routes/builder/alert/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/avatar/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/badge/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/banner/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/blockquote/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/button-group/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/button/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/card/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/checkbox/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/device-mockup/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/drawer/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/dropdown/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/file-input/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/floating-label/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/heading/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/hr/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/image/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/indicators/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/input-field/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/label/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/layout/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/layoutExamples/OneColumn.svelte	colors.txt
+
+=== 0 src/routes/builder/layoutExamples/ThreeColumnsEven.svelte	colors.txt
+
+=== 0 src/routes/builder/layoutExamples/TwoColumnsEven.svelte	colors.txt
+
+=== 0 src/routes/builder/layoutExamples/TwoColumnsUneven.svelte	colors.txt
+
+=== 0 src/routes/builder/link/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/list/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/modal/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/paragraph/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/popover/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/progress/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/radio/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/range/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/select/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/skeleton/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/span/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/spinner/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/tab/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/table/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/textarea/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/toast/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/toggle/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/tooltip/+page.svelte	colors.txt
+
+=== 0 src/routes/builder/utils/DynamicCodeBlockHighlight.svelte	colors.txt
+
+=== 0 src/routes/builder/utils/DynamicCodeBlockStyle.svelte	colors.txt
+
+=== 0 src/routes/builder/utils/H1.svelte	colors.txt
+
+=== 0 src/routes/builder/utils/H2.svelte	colors.txt
+
+=== 0 src/routes/builder/utils/HighlightCompo.svelte	colors.txt
+
+=== 0 src/routes/builder/video/+page.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/ArrowStyle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpAdvanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpBasic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpComplex.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpObject.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpRange.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Color.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Flush.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/MultipleMode.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/MultipleMode2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Nesting.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Open.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/OpenMultiple.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Snapshot.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/TransitionNone.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Transitions.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/AdditionalContent.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/AlertWithList.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/BorderAccent.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/Bordered.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/CustomColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/Dismissable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/alert/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/AvatarText.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/AvatarWithTooltip.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Bordered.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/CustomDot.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/DotIndicator.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Placeholder.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/PlaceholderInitial.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Stacked.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/avatar/UserDropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/BadgeLocalStorage.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Bordered.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/ButtonBadge.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable3.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dynamic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/IconOnly.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Large.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Links.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Notification.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Opening.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/badge/Pills.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/banner/Bottom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/banner/Cta.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/banner/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/banner/Informational.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/banner/Newsletter.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/banner/Onclose.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/banner/Transition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/ActiveLink.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Application.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Border.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Bottom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Card.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/IconColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Links.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Pagination.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Class.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Icons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Solid.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Icons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Links.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/More.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Outline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/button-group/OutlineIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Colored.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Duotone.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Events.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/GradientOutline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/IconButton.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Label.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Link.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Loader.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Loading.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Monochrome.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Outline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Pills.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Action.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Call.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Form.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Horizontal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Image.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Link.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/List.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Pricing.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Profile.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Size.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/card/Testimonial.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Basic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Caption.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Controls.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Indicators.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Thumbnails.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Transition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/ApiKeys.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Contact.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/CopyButton.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Input.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/InputGroup.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Modal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Source.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Textarea.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Url.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/darkmode/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/darkmode/Switcher.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Action.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/ActionSlot.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Color.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/ElementRef.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/First.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Format.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Inline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/InputProps.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Local.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Localization.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Range.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Required.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Restricting.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Title.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Usage.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Desktop.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Iphone.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Laptop.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Pixel.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Smartwatch.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Tablet.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Bottom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Contact.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/DisablingOutside.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Enabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Form.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Left.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Navigation.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/NonModal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/OnlyOutside.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Placement.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Position.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Right.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Scrolling.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/SwipeableEdge.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Top.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Active.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Avatar.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Checkbox.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/CheckboxBackground.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/CheckboxHelper.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Divider.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Double.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Events.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Header.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Links.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Menu.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Multilevel.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Navbar.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Notification.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Onclose.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Ontoggle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Placement.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Programatic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Radio.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/RadioBackground.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/RadioHelper.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Scrolling.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Search.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Toggle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Transition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/User.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/footer/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/footer/Logo.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/footer/Sitemap.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/footer/Social.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/footer/Sticky.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Addon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Checkbox.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/File.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Helper.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/MultiSelect.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Radio.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Select.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Textarea.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Toggle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/forms/Validation.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Custom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Featured.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Filters.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Heterogeneous.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Masonry.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Quad.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Badge.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Count.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Legend.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Position.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Status.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Stepper.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Arrow.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Function.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Letter.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Number.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Table.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Text.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Buttons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Group.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Icons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Links.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Tooltip.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Cta.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Icons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Image.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Transition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Countdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Crypto.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Events.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Focus.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Form.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Full.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/NoForm.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/NonModal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Outside.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Placement.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Popup.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Scrolling.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/modal/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Active.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/ActiveClass.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Breakpoint.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Close.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Cta.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Fade.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Fly.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Scale.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Search.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Solid.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Sticky.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/navbar/User.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/ActiveClass.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Default2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Icons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Icons2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNext.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNext2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNextIcons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNextIcons2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableData.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableData2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableDataIcons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableDataIcons2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Animation.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Company.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Description.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/DisableArrow.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/External.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Image.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Offset.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Password.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Placement.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Progress.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/Triggering.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/popover/User.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/Animation.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/CustomColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/CustomStyle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/LabelInside.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/LabelOutside.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/Progressradial.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/progress/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Comment.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Count.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Different.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/IconAndSize.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/IconAndSize2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Review.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Score.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Stars.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/rating/Text.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/AllOpen.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/AlwaysOpen.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Branding.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/BrandingUsingChildren.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/CloseButton.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Cta.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/LinksAndActive.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/LinksAndActive2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/MultiLevel.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/MultiLevel2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/ObjectEx.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/OnClickHandler.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Separator.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Single.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Static.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Transition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Card.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Image.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/List.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Testimonial.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Text.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Video.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Widget.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Alignment.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Alternative.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Custom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Square.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/TextInside.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/TextOutside.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Transition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Triggering.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Alignment.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Buttons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Type.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Breadcrumb.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbBasic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbOverride.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultBasic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultOverride.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Detailed.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedBasic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedOverride.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Form.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Progress.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressBasic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressOverride.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Timeline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineBasic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineOverride.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Vertical.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalBasic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalOverride.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Caption.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Checkbox.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Colors1.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Colors2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Data.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/DoubleClick.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Dynamic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Foot.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Head.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Hover.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Scrolling.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Search.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Shadow.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/Striped.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/StripedColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/table/WithoutBorder.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/ActiveClass.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/BindSelected.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/CompoIn.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Full.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Icons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Pills.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Snapshot.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Underline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Activity.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Grouped.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Horizontal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/timeline/TimelineColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Vertical.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Autohide.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Blur.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Events.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Fly.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Icons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Interactive.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Positioning.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Push.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Simple.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/StackVertical.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Toast.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/ToastContainerEx.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Transitions.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/toast/Undo.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Animations.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Custom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Default2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/DisableArrow.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/External.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Placement.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/TooltipTypes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Triggering.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/typography/FontSize.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/typography/FontWeight.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/typography/LineHeight.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/typography/ListPosition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/typography/Lists.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/typography/TextDecoration.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/video/Autoplay.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/video/Custom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/video/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/video/Height.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/video/Muted.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/video/Responsive.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/components/video/Width.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/ButtonColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Ctx.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Custom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/GroupColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/InitialValue.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/RoundedSize.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/+page.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/BlogReader.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/CodeEditor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/CustomEmptyState.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/DocumentationSite.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/EmailClient.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/EnableSelectionMenu.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/Interactive.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/MultipleContent.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/NoManualInput.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/SaveToStorage.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/TargetSpecific.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/WithModal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/command-palette/+page.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/ApiIntegration.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/LocalStorage.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/UsingModal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Animation.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Radius.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Size.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/StartingPosition.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Thickness.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/scroll-spy/+page.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/split-pane/+page.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Clickable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/ClickableForm.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Glow.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/HideLabel.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/NonClickable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/tags/AdditionalProps.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/tags/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/tags/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/tags/InputProps.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/tour/+page.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/ClassOverride.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/CustomStyling.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/InteractiveItems.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/Jump.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/LargeDataset.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/LoadingState.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/NoContainment.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/OptinContainment.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/VariableHeights.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-masonry/+page.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-masonry/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Alternative.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Bordered.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/CheckboxButton.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Group.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/HelperText.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Horizontal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Inline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Inline2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Link.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/ListGroup.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/ListGroup2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Clearable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Dropzone.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/ElementRef.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/HelperText.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Clearable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Combobox.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/ElementRef.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/HelperText.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Validation.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Clearable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Combobox.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/ComboboxIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/ElementRef.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/EventHandlers.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Group.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/HelperText.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/IconClickHandler.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Number.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Search.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Snapshot.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Validation.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Control.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/ControlIcon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Counter.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Phone.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Zip.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Authentication.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Classes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/CountryCode.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Floating.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Select.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Verification.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/AlternativeSyntax.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Bordered.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/HelperText.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Horizontal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Inline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Inline2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Link.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/ListGroup.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/RadioButton.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/radio/RadioButtonStyle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/range/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/range/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/range/MinAndMax.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/range/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/range/Steps.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Clearable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/ElementRef.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Example.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Location.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Voice.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Clearable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Custom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Customization.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/ElementRef.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Multi.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/MultiDisabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/MultiOption.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Placeholder.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Preselect.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/select/Underline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Chatroom.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Clearable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Comment.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Editor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/ElementRef.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Event.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Snapshot.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/CustomProps.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Drawer.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Dropdown.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Inline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Modal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Range.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Select.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/StateAndBind.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Timerange.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Toggle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Colors.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Disabled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Label.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/Theme1.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/Theme2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/ThemeReactive.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Center.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Large.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Paragraph.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Review.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Right.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Small.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Solid.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Testimonial.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Badge.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Breadcrumb.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Gradient.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H1.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H2.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H3.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H4.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H5.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H6.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Highlighted.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Mark.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/SecondLevel.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Secondary.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Underline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Gradient.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Shape.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Text.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Trimmed.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Alignments.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Blur.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/BorderRadius.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Caption.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Card.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Center.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Effects.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Enhanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/FullCircle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/FullWidth.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Grayscale.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Large.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Left.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Medium.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Retina.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Right.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/RoundedCorners.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Shadow.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Sizes.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/image/Small.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Button.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Card.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Cta.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Image.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Onclick.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/link/Paragraph.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/Advanced.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/Description.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/Horizontal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/Icon.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/Ordered.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/OrderedNested.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/Unordered.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedIcons.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedNested.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedUnstyled.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Alignments.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Bold.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Center.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/ContentEditable.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/FirstLetter.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Italic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Layout.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Leading.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Left.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Link.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/OneColumn.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Popover.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Right.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/ThreeEvenColumns.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/TwoEvenColumns.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/TwoUnevenColumns.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Underline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Center.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontSize.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontStyle.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontWeight.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Italic.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingLoose.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingNormal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingRelaxed.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Left.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/LetterSpacing.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/LineHeight.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/LineThrough.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Normal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Right.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextAlign.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextColor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextDecoration.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextJustify.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Underline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Uppercase.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/Whitespace.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespaceNormal.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespaceNowrap.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespacePreline.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/utilities/close-button/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/utilities/label/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Colored.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/CommentBox.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Default.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Editor.svelte	colors.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Groups.svelte	colors.txt
+
+=== 0 src/routes/docs/+layout.svelte	colors.txt
+
+=== 0 src/routes/docs/examples/snapshot-example/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extend/CheckCircle.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/CustomGroup.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/AndSearch.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Callback.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/CustomCellRenderer.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/DefaultDatatable.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Export.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/FilteringData.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Scrolly.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/SelectingRows.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Simple.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Slots.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/SortingData.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/TablePagination.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/TableSearch.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Alignment.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Appcss copy.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Autofocus.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/BubbleMenu.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/BubbleMenu2.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CharacterCount.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CustomEditor.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CustomGroup.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Details.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/DragHandle.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/EditableButton.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Emoji.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Export.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Filehandler.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FloatingMenu.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FloatingMenu2.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Fonts.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Format.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FullFeaturedTexteditor.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/GetSetContent.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Heading.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Images.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Installcommand copy.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Invisible.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Layouts.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Lists.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Math.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Mention.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Placeholder.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/SourceAndHtml.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Tables.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Tasklist.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Toc.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/UndoRedo.svelte	colors.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Youtube.svelte	colors.txt
+
+=== 0 src/routes/icons/+layout.svelte	colors.txt
+
+=== 0 src/routes/icons/utils/IconOutline.svelte	colors.txt
+
+=== 0 src/routes/icons/utils/IconSolid.svelte	colors.txt
+
+=== 0 src/routes/illustrations/+layout.svelte	colors.txt
+
+=== 0 src/routes/illustrations/utils/DynamicCodeBlockHighlight.svelte	colors.txt
+
+=== 0 src/routes/illustrations/utils/IllustPage.svelte	colors.txt
+
+=== 0 src/routes/landing/CTA.svelte	colors.txt
+
+=== 0 src/routes/landing/Components.svelte	colors.txt
+
+=== 0 src/routes/landing/Contributors.svelte	colors.txt
+
+=== 0 src/routes/landing/DesignFigma.svelte	colors.txt
+
+=== 0 src/routes/landing/Featured.svelte	colors.txt
+
+=== 0 src/routes/landing/GetStarted.svelte	colors.txt
+
+=== 0 src/routes/landing/Hero.svelte	colors.txt
+
+=== 0 src/routes/landing/SocialProof.svelte	colors.txt
+
+=== 0 src/routes/landing/utils/A.svelte	colors.txt
+
+=== 0 src/routes/landing/utils/H2.svelte	colors.txt
+
+=== 0 src/routes/landing/utils/Row.svelte	colors.txt
+
+=== 0 src/routes/landing/utils/Section.svelte	colors.txt
+
+=== 0 src/routes/layouts/ComponentsLayout.svelte	colors.txt
+
+=== 0 src/routes/layouts/FlowbiteSvelteLayout.svelte	colors.txt
+
+=== 0 src/routes/layouts/component/+page.svelte	colors.txt
+
+=== 0 src/routes/layouts/component/Anchor.svelte	colors.txt
+
+=== 0 src/routes/layouts/component/code.svelte	colors.txt
+
+=== 0 src/routes/layouts/component/h2.svelte	colors.txt
+
+=== 0 src/routes/layouts/component/h3.svelte	colors.txt
+
+=== 0 src/routes/snapshots/+page.svelte	colors.txt
+
+=== 0 src/routes/theme-context-test/+page.svelte	colors.txt
+
+=== 0 src/routes/utils/AlgoliaSearch.svelte	colors.txt
+
+=== 0 src/routes/utils/CarbonAds.svelte	colors.txt
+
+=== 0 src/routes/utils/CodeWrapper.svelte	colors.txt
+
+=== 0 src/routes/utils/CompoAttributesViewer.svelte	colors.txt
+
+=== 0 src/routes/utils/CompoCard.svelte	colors.txt
+
+=== 0 src/routes/utils/CopyCliboardInput.svelte	colors.txt
+
+=== 0 src/routes/utils/ExampleDarkMode.svelte	colors.txt
+
+=== 0 src/routes/utils/ExampleRTL.svelte	colors.txt
+
+=== 0 src/routes/utils/ExampleWrapper.svelte	colors.txt
+
+=== 0 src/routes/utils/FathomAnalytics.svelte	colors.txt
+
+=== 0 src/routes/utils/Footer.svelte	colors.txt
+
+=== 0 src/routes/utils/GitHubCompoLinks.svelte	colors.txt
+
+=== 0 src/routes/utils/GitHubSource.svelte	colors.txt
+
+=== 0 src/routes/utils/GitHubSourceList.svelte	colors.txt
+
+=== 0 src/routes/utils/JSONView.svelte	colors.txt
+
+=== 0 src/routes/utils/LlmLink.svelte	colors.txt
+
+=== 0 src/routes/utils/MetaTag.svelte	colors.txt
+
+=== 0 src/routes/utils/Newsletter.svelte	colors.txt
+
+=== 0 src/routes/utils/PageHeadSection.svelte	colors.txt
+
+=== 0 src/routes/utils/Paging.svelte	colors.txt
+
+=== 0 src/routes/utils/PlusPlaceholder.svelte	colors.txt
+
+=== 0 src/routes/utils/Seealso.svelte	colors.txt
+
+=== 0 src/routes/utils/TableDefaultRow.svelte	colors.txt
+
+=== 0 src/routes/utils/TableProp.svelte	colors.txt
+
+=== 0 src/routes/utils/Toc.svelte	colors.txt
+
+=== 0 src/routes/utils/ToolbarLink.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Angular.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/ArrowLeft.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/ArrowRight.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Check.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/China.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Clipboard.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/CoinbaseWallet.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Combinator.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Community.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Dev.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Dribble.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/ExternalLink.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Figma.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/FlowbiteLogo.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Fortmatic.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Germany.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/GitHub.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Hunt.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Italy.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Mail.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/MetaMask.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Moon.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Npm.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/OperaWallet.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Quote.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/React.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Reddit.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Sun.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Usa.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/Vue.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/WalletConnect.svelte	colors.txt
+
+=== 0 src/routes/utils/icons/YouTubeFull.svelte	colors.txt
+
+=== 0 src/tests/button/basic-button.test.svelte	colors.txt
+
+=== 0 src/tests/button/label-button.test.svelte	colors.txt
+
+=== 0 src/tests/button/link-button.test.svelte	colors.txt
+
+=== 0 src/tests/button/submit-button.test.svelte	colors.txt
+
+=== 0 src/tests/clipboard-manager/clipboard-manager.test.svelte	colors.txt
+
+=== 0 src/tests/clipboard/basic-clipboard.test.svelte	colors.txt
+
+=== 0 src/tests/clipboard/clipboard-copy.test.svelte	colors.txt
+
+=== 0 src/tests/clipboard/clipboard-custom-handler.test.svelte	colors.txt
+
+=== 0 src/tests/clipboard/clipboard-embedded.test.svelte	colors.txt
+
+=== 0 src/tests/clipboard/clipboard-empty.test.svelte	colors.txt
+
+=== 0 src/tests/clipboard/clipboard-hex.test.svelte	colors.txt
+
+=== 0 src/tests/forms/radio/check-radio-button.test.svelte	colors.txt
+

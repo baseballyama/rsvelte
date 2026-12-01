@@ -55,6 +55,8 @@ export interface CompletionItem {
 	textEdit?: { range: { start: Position; end: Position }; newText: string };
 	documentation?: string | { kind: string; value: string };
 	command?: { title: string; command: string };
+	detail?: string;
+	tags?: number[];
 }
 
 interface HtmlPlugin {
@@ -65,6 +67,19 @@ interface HtmlPlugin {
 	): Promise<{ isIncomplete: boolean; items: CompletionItem[] } | null>;
 	getDocumentSymbols(document: ServerDocument): HtmlSymbol[];
 	doHover(document: ServerDocument, position: Position): Hover | null;
+	getLinkedEditingRanges(
+		document: ServerDocument,
+		position: Position,
+	): { ranges: Range[]; wordPattern: string } | null;
+	doTagComplete(document: ServerDocument, position: Position): string | null;
+}
+
+/** The plugin that reads a component's markup with the Svelte compiler. */
+interface SveltePlugin {
+	getSelectionRange(document: ServerDocument, position: Position): Promise<SelectionRange | null>;
+	getSvelteDoc(document: ServerDocument): Promise<{ getCompiled(): Promise<unknown> }>;
+	/** Each document's compiled component, which the plugin keeps until it is cleared. */
+	docManager: Map<ServerDocument, unknown>;
 }
 
 /** The plugin that reads a component's style sheet. */
@@ -75,6 +90,40 @@ export interface CssPlugin {
 		document: ServerDocument,
 		position: Position,
 	): Hover<string | { kind: string; value: string } | (string | MarkedString)[]> | null;
+	getCompletions(
+		document: ServerDocument,
+		position: Position,
+	): Promise<{ isIncomplete: boolean; items: CompletionItem[] } | null>;
+	getDocumentColors(document: ServerDocument): { color: Color; range: Range }[];
+	findDocumentHighlight(
+		document: ServerDocument,
+		position: Position,
+	): { range: Range; kind?: number }[] | null;
+	getSelectionRange(document: ServerDocument, position: Position): SelectionRange | null;
+	getColorPresentations(
+		document: ServerDocument,
+		range: Range,
+		color: Color,
+	): { label: string; textEdit?: { range: Range; newText: string } }[];
+}
+
+/** A range and the ranges around it, as the server gives a selection range. */
+interface SelectionRange {
+	range: Range;
+	parent?: SelectionRange;
+}
+
+/** A color as the server gives it, each part from 0 to 1. */
+interface Color {
+	red: number;
+	green: number;
+	blue: number;
+	alpha: number;
+}
+
+interface Range {
+	start: Position;
+	end: Position;
 }
 
 interface Documents {
@@ -86,6 +135,7 @@ interface Modules {
 	documents: Documents;
 	html: HtmlPlugin;
 	css: CssPlugin;
+	svelte: SveltePlugin;
 }
 
 let modules: Modules | undefined;
@@ -124,6 +174,9 @@ function server(): Modules {
 			services: unknown,
 		) => CssPlugin;
 	};
+	const { SveltePlugin } = load(path.join(SOURCE, 'plugins/svelte/SveltePlugin.js')) as {
+		SveltePlugin: new (config: unknown) => SveltePlugin;
+	};
 	const { createLanguageServices } = load(path.join(SOURCE, 'plugins/css/service.js')) as {
 		createLanguageServices: (options: { clientCapabilities: unknown }) => unknown;
 	};
@@ -137,7 +190,10 @@ function server(): Modules {
 	const config = new LSConfigManager();
 	config.updateClientCapabilities(capabilities);
 	// rsvelte does not expand Emmet abbreviations.
-	config.update({ html: { completions: { emmet: false } } });
+	config.update({
+		html: { completions: { emmet: false } },
+		css: { completions: { emmet: false } },
+	});
 	// Without a Svelte configuration, which the server would look for beside the file.
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
 	const services = createLanguageServices({ clientCapabilities: capabilities });
@@ -145,6 +201,7 @@ function server(): Modules {
 		documents,
 		html: new HTMLPlugin(documents, config, undefined, []),
 		css: new CSSPlugin(documents, config, [], services),
+		svelte: new SveltePlugin(config),
 	};
 	return modules;
 }
@@ -165,6 +222,22 @@ export function withDocument<T>(
 	}
 }
 
+/** What `read` resolves to on `text` opened at `filename`, for a feature the server answers later. */
+export async function withDocumentAsync<T>(
+	filename: string,
+	text: string,
+	read: (opened: ServerDocument, css: CssPlugin) => Promise<T>,
+): Promise<T> {
+	const { documents, css } = server();
+	const uri = `file:///${filename}`;
+	const opened = documents.openClientDocument({ uri, text });
+	try {
+		return await read(opened, css);
+	} finally {
+		documents.closeDocument(uri);
+	}
+}
+
 /**
  * What `read` resolves to on `text` opened at `filename` in this package, for a feature the server
  * answers later: it reads the version of the Svelte it finds from the file, Svelte 5 here.
@@ -172,14 +245,15 @@ export function withDocument<T>(
 export async function withDocumentLater<T>(
 	filename: string,
 	text: string,
-	read: (html: HtmlPlugin, opened: ServerDocument) => Promise<T>,
+	read: (html: HtmlPlugin, opened: ServerDocument, svelte: SveltePlugin) => Promise<T>,
 ): Promise<T> {
-	const { documents, html } = server();
+	const { documents, html, svelte } = server();
 	const uri = pathToFileURL(path.resolve(import.meta.dirname, '../generated/units', filename)).href;
 	const opened = documents.openClientDocument({ uri, text });
 	try {
-		return await read(html, opened);
+		return await read(html, opened, svelte);
 	} finally {
+		svelte.docManager.delete(opened);
 		documents.closeDocument(uri);
 	}
 }

@@ -1,0 +1,1546 @@
+# rsvelte pack 1
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/headline.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/lead.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/toolbar.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/trail.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/fallback.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/image.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/autoplay-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/next-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/prev-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/progress-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/clear-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group-label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/positioner.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/month-select.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/next-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/positioner.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/preset-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/prev-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/range-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-body.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-head.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-header.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-row.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/year-select.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/backdrop.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/close-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/description.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/positioner.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/title.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/clear-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/dropzone.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/hidden-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-delete-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-name.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-size-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/body.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/close-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/drag-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/header.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/positioner.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/resize-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/stage-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/title.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group-label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/edge.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/viewport.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow-tip.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/context-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group-label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/option-item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/positioner.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/separator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger-item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/footer.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/header.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/menu.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-anchor.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/ellipsis.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/first-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/last-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/next-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/prev-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/anchor.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow-tip.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/close-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/description.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/positioner.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/title.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/portal/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-range.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-track.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/range.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/track.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/value-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/download-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/frame.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/overlay.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/pattern.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/hidden-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-hidden-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/hidden-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/range.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/thumb.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/track.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/value-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/list.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/next-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/prev-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/separator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/hidden-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/thumb.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/list.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/clear-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/hidden-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-delete-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-preview.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/action-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/close-trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/description.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/message.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/title.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow-tip.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/positioner.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/trigger.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-content.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indent-guide.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indicator.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-text.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/item.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/label.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-context.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-provider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/tree.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/calendar.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/check.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-down.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-left.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-right.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-empty.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-full.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-half.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/x.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/accordion.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/app-bar.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/avatar.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/carousel.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/collapsible.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/combobox.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/date-picker.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/dialog.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/file-upload.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/floating-panel.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/listbox.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/menu.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/navigation.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/pagination.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/popover.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/portal.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/progress.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/qr-code.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/rating-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/segmented-control.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/slider.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/steps.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/switch.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/tabs.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/tags-input.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/toast.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/toggle-group.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/tooltip.svelte	highlight.txt
+
+=== 0 packages/skeleton-svelte/test/components/tree-view.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+layout.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/accordion/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/app-bar/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/avatar/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/carousel/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/collapsible/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/combobox/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/date-picker/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/dialog/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/file-upload/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/floating-panel/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/listbox/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/marquee/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/menu/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/pagination/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/popover/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-circular/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-linear/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/qr-code/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/rating-group/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/segmented-control/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/slider/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/steps/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/switch/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tabs/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tags-input/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toast/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toggle-group/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tooltip/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tree-view/+page.svelte	highlight.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/light-switch.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/auth-carousel.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/link-account-button.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-in-button.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-out-button.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/unlink-account-button.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/branding/skeleton.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/decor-corners.svelte	highlight.txt
+
+=== 872 sites/plus.skeleton.dev/src/lib/components/layout/decor-stripes.svelte	highlight.txt
+17:1 17:1-17:9 3 21:1-21:9 2
+17:9 17:1-17:9 3 21:1-21:9 2
+18:2 18:2-18:10 2 23:2-23:10 2
+18:10 18:2-18:10 2 23:2-23:10 2
+18:12 18:12-18:20 2
+18:20 18:12-18:20 2
+19:2 19:2-19:11 2
+19:11 19:2-19:11 2
+19:13 19:13-19:20 2
+19:20 19:13-19:20 2
+21:1 17:1-17:9 3 21:1-21:9 2
+21:9 17:1-17:9 3 21:1-21:9 2
+21:17 21:11-21:17 2
+22:2 22:2-22:9 2
+22:9 22:2-22:9 2
+22:11 22:11-22:13 2
+22:13 22:11-22:13 2
+23:2 18:2-18:10 2 23:2-23:10 2
+23:10 18:2-18:10 2 23:2-23:10 2
+23:12 23:12-23:20 2
+23:20 23:12-23:20 2
+24:2 24:2-24:7 2
+24:7 24:2-24:7 2
+24:9 24:9-24:10 2
+24:10 24:9-24:10 2
+25:2 25:2-25:9 2
+25:9 25:2-25:9 2
+25:11 25:11-25:13 2
+25:13 25:11-25:13 2
+26:2 26:2-26:18 2
+26:18 26:2-26:18 2
+26:20 26:20-26:23 2
+26:48 26:20-26:48 2
+27:2 27:2-27:12 2
+27:12 27:2-27:12 2
+27:14 27:14-27:189 2
+27:189 27:14-27:189 2
+28:2 28:2-28:13 2
+28:13 28:2-28:13 2
+28:15 28:15-28:21 2
+28:21 28:15-28:21 2
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/page-header.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/a.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/blockquote.svelte	highlight.txt
+
+=== 1262 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/code.svelte	highlight.txt
+15:1 15:1-15:16 3
+15:16 15:1-15:16 3
+16:2 16:2-16:18 2 23:3-23:19 2
+16:18 16:2-16:18 2 23:3-23:19 2
+16:20 16:20-16:23 2 17:17-17:20 2 19:13-19:16 2 23:21-23:24 2 24:10-24:13 2 27:10-27:13 2
+16:43 16:20-16:43 2
+17:2 17:2-17:15 2
+17:15 17:2-17:15 2
+17:17 16:20-16:23 2 17:17-17:20 2 19:13-19:16 2 23:21-23:24 2 24:10-24:13 2 27:10-27:13 2
+17:40 17:17-17:40 2
+18:2 18:2-18:9 2
+18:9 18:2-18:9 2
+18:11 18:11-18:15 2
+18:15 18:11-18:15 2
+19:2 19:2-19:11 2
+19:11 19:2-19:11 2
+19:13 16:20-16:23 2 17:17-17:20 2 19:13-19:16 2 23:21-23:24 2 24:10-24:13 2 27:10-27:13 2
+19:27 19:13-19:27 2
+21:2 21:1-29:2 2
+22:2 22:2-22:17 3
+22:17 22:2-22:17 3
+23:3 16:2-16:18 2 23:3-23:19 2
+23:19 16:2-16:18 2 23:3-23:19 2
+23:21 16:20-16:23 2 17:17-17:20 2 19:13-19:16 2 23:21-23:24 2 24:10-24:13 2 27:10-27:13 2
+23:56 23:46-23:56 2 24:28-24:38 2 27:28-27:38 2
+24:3 24:3-24:8 2 27:3-27:8 2
+24:8 24:3-24:8 2 27:3-27:8 2
+24:10 16:20-16:23 2 17:17-17:20 2 19:13-19:16 2 23:21-23:24 2 24:10-24:13 2 27:10-27:13 2
+24:38 23:46-23:56 2 24:28-24:38 2 27:28-27:38 2
+26:2 26:2-26:22 3
+26:22 26:2-26:22 3
+27:3 24:3-24:8 2 27:3-27:8 2
+27:8 24:3-24:8 2 27:3-27:8 2
+27:10 16:20-16:23 2 17:17-17:20 2 19:13-19:16 2 23:21-23:24 2 24:10-24:13 2 27:10-27:13 2
+27:38 23:46-23:56 2 24:28-24:38 2 27:28-27:38 2
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h1.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h2.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h3.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h4.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h5.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h6.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/hr.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/li.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/mark.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ol.svelte	highlight.txt
+
+=== 339 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte	highlight.txt
+52:1 52:1-52:43 3
+52:43 52:1-52:43 3
+53:2 53:2-53:18 2
+53:18 53:2-53:18 2
+53:20 53:20-53:23 2
+53:48 53:20-53:48 2
+54:2 54:2-54:7 2
+54:7 54:2-54:7 2
+54:9 54:9-54:13 2
+54:26 54:9-54:26 2
+55:2 55:2-55:13 2
+55:13 55:2-55:13 2
+55:15 55:15-55:20 2
+55:20 55:15-55:20 2
+56:2 56:2-56:14 2
+56:14 56:2-56:14 2
+56:16 56:16-56:20 2
+56:20 56:16-56:20 2
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/table.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ul.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/marquee/themes-marquee.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/utlity/preview.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+layout.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/api/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/billing/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/notifications/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/team/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/mesh/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/presets/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/themes/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/themes/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/ui-kit/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/license/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/privacy/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/terms/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/about/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/pricing/+page.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+error.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+layout.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/+layout.svelte	highlight.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/sign-in/+page.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/iconography/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/spacing/default.svelte	highlight.txt
+
+=== 5063 sites/skeleton.dev/src/components/examples/design/typography/semantic.svelte	highlight.txt
+79:2 79:1-79:11 2
+90:1 90:1-90:23 3 121:1-121:23 3
+90:23 90:1-90:23 3 121:1-121:23 3
+91:1 91:1-91:23 3 127:1-127:23 3
+91:23 91:1-91:23 3 127:1-127:23 3
+92:1 92:1-92:23 3 133:1-133:23 3
+92:23 92:1-92:23 3 133:1-133:23 3
+93:1 93:1-93:23 3 139:1-139:23 3
+93:23 93:1-93:23 3 139:1-139:23 3
+94:1 94:1-94:22 3 145:1-145:22 3
+94:22 94:1-94:22 3 145:1-145:22 3
+95:1 95:1-95:19 3 151:1-151:19 3
+95:19 95:1-95:19 3 151:1-151:19 3
+96:1 96:1-96:22 3 157:1-157:22 3
+96:22 96:1-96:22 3 157:1-157:22 3
+97:1 97:1-97:21 3 111:1-111:21 3 177:1-177:21 3
+97:21 97:1-97:21 3 111:1-111:21 3 177:1-177:21 3
+98:1 98:1-98:18 3 112:1-112:18 3 181:1-181:18 3
+98:18 98:1-98:18 3 112:1-112:18 3 181:1-181:18 3
+99:1 99:1-99:20 3 113:1-113:20 3 184:1-184:20 3
+99:20 99:1-99:20 3 113:1-113:20 3 184:1-184:20 3
+100:2 100:2-100:7 2 114:2-114:7 2 160:2-160:7 2 179:2-179:7 2
+100:7 100:2-100:7 2 114:2-114:7 2 160:2-160:7 2 179:2-179:7 2
+100:9 100:9-100:12 2 101:15-101:18 2 102:15-102:18 2 114:9-114:12 2 122:13-122:16 2 128:13-128:16 2 134:13-134:16 2 140:13-140:16 2 146:13-146:16 2 152:13-152:16 2 158:13-158:16 2 159:15-159:18 2 160:9-160:12 2 166:13-166:16 2 172:13-172:16 2 178:13-178:16 2 179:9-179:12 2
+100:41 100:9-100:41 2 114:9-114:41 2
+101:2 101:2-101:13 2 159:2-159:13 2
+101:13 101:2-101:13 2 159:2-159:13 2
+101:15 100:9-100:12 2 101:15-101:18 2 102:15-102:18 2 114:9-114:12 2 122:13-122:16 2 128:13-128:16 2 134:13-134:16 2 140:13-140:16 2 146:13-146:16 2 152:13-152:16 2 158:13-158:16 2 159:15-159:18 2 160:9-160:12 2 166:13-166:16 2 172:13-172:16 2 178:13-178:16 2 179:9-179:12 2
+101:47 101:15-101:47 2 159:15-159:47 2
+102:2 102:2-102:13 2 182:2-182:13 2 185:2-185:13 2
+102:13 102:2-102:13 2 182:2-182:13 2 185:2-185:13 2
+102:15 100:9-100:12 2 101:15-101:18 2 102:15-102:18 2 114:9-114:12 2 122:13-122:16 2 128:13-128:16 2 134:13-134:16 2 140:13-140:16 2 146:13-146:16 2 152:13-152:16 2 158:13-158:16 2 159:15-159:18 2 160:9-160:12 2 166:13-166:16 2 172:13-172:16 2 178:13-178:16 2 179:9-179:12 2
+102:47 102:15-102:47 2
+103:3 103:2-103:10 2 115:2-115:10 2 123:2-123:10 2 129:2-129:10 2 135:2-135:10 2 141:2-141:10 2 147:2-147:10 2 153:2-153:10 2 161:2-161:10 2 167:2-167:10 2 173:2-173:10 2
+104:3
+104:8
+104:10
+104:41
+109:1 109:1-109:20 3 165:1-165:20 3
+109:20 109:1-109:20 3 165:1-165:20 3
+110:1 110:1-110:20 3 171:1-171:20 3
+110:20 110:1-110:20 3 171:1-171:20 3
+111:1 97:1-97:21 3 111:1-111:21 3 177:1-177:21 3
+111:21 97:1-97:21 3 111:1-111:21 3 177:1-177:21 3
+112:1 98:1-98:18 3 112:1-112:18 3 181:1-181:18 3
+112:18 98:1-98:18 3 112:1-112:18 3 181:1-181:18 3
+113:1 99:1-99:20 3 113:1-113:20 3 184:1-184:20 3
+113:20 99:1-99:20 3 113:1-113:20 3 184:1-184:20 3
+114:2 100:2-100:7 2 114:2-114:7 2 160:2-160:7 2 179:2-179:7 2
+114:7 100:2-100:7 2 114:2-114:7 2 160:2-160:7 2 179:2-179:7 2
+114:9 100:9-100:12 2 101:15-101:18 2 102:15-102:18 2 114:9-114:12 2 122:13-122:16 2 128:13-128:16 2 134:13-134:16 2 140:13-140:16 2 146:13-146:16 2 152:13-152:16 2 158:13-158:16 2 159:15-159:18 2 160:9-160:12 2 166:13-166:16 2 172:13-172:16 2 178:13-178:16 2 179:9-179:12 2
+114:41 100:9-100:41 2 114:9-114:41 2
+115:3 103:2-103:10 2 115:2-115:10 2 123:2-123:10 2 129:2-129:10 2 135:2-135:10 2 141:2-141:10 2 147:2-147:10 2 153:2-153:10 2 161:2-161:10 2 167:2-167:10 2 173:2-173:10 2
+116:3
+116:8
+116:10
+116:41
+121:1 90:1-90:23 3 121:1-121:23 3
+121:23 90:1-90:23 3 121:1-121:23 3
+122:2 122:2-122:11 2 128:2-128:11 2 134:2-134:11 2 140:2-140:11 2 146:2-146:11 2 152:2-152:11 2 158:2-158:11 2 166:2-166:11 2 172:2-172:11 2 178:2-178:11 2
+122:11 122:2-122:11 2 128:2-128:11 2 134:2-134:11 2 140:2-140:11 2 146:2-146:11 2 152:2-152:11 2 158:2-158:11 2 166:2-166:11 2 172:2-172:11 2 178:2-178:11 2
+122:13 100:9-100:12 2 101:15-101:18 2 102:15-102:18 2 114:9-114:12 2 122:13-122:16 2 128:13-128:16 2 134:13-134:16 2 140:13-140:16 2 146:13-146:16 2 152:13-152:16 2 158:13-158:16 2 159:15-159:18 2 160:9-160:12 2 166:13-166:16 2 172:13-172:16 2 178:13-178:16 2 179:9-179:12 2
+122:28 122:13-122:28 2
+123:3 103:2-103:10 2 115:2-115:10 2 123:2-123:10 2 129:2-129:10 2 135:2-135:10 2 141:2-141:10 2 147:2-147:10 2 153:2-153:10 2 161:2-161:10 2 167:2-167:10 2 173:2-173:10 2
+124:3
+124:12
+124:14
+124:29
+127:1 91:1-91:23 3 127:1-127:23 3
+127:23 91:1-91:23 3 127:1-127:23 3
+128:2 122:2-122:11 2 128:2-128:11 2 134:2-134:11 2 140:2-140:11 2 146:2-146:11 2 152:2-152:11 2 158:2-158:11 2 166:2-166:11 2 172:2-172:11 2 178:2-178:11 2
+128:11 122:2-122:11 2 128:2-128:11 2 134:2-134:11 2 140:2-140:11 2 146:2-146:11 2 152:2-152:11 2 158:2-158:11 2 166:2-166:11 2 172:2-172:11 2 178:2-178:11 2
+128:13 100:9-100:12 2 101:15-101:18 2 102:15-102:18 2 114:9-114:12 2 122:13-122:16 2 128:13-128:16 2 134:13-134:16 2 140:13-140:16 2 146:13-146:16 2 152:13-152:16 2 158:13-158:16 2 159:15-159:18 2 160:9-160:12 2 166:13-166:16 2 172:13-172:16 2 178:13-178:16 2 179:9-179:12 2
+128:28 128:13-128:28 2
+129:3 103:2-103:10 2 115:2-115:10 2 123:2-123:10 2 129:2-129:10 2 135:2-135:10 2 141:2-141:10 2 147:2-147:10 2 153:2-153:10 2 161:2-161:10 2 167:2-167:10 2 173:2-173:10 2
+130:3
+130:12
+130:14
+130:29
+133:1 92:1-92:23 3 133:1-133:23 3
+
+=== 0 sites/skeleton.dev/src/components/examples/design/typography/typescale.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/collapsible.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/controlled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/indicator.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/multiple.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/orientation.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/centered.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/extended.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/responsive.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/fallback.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/filter.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/orientation.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/overlap.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/text.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/alignment.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/controlled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/indicator.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/auto-highlight.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/custom-filter.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/disabled-item.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/group.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/multiple.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/controlled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/inline.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/min-max.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/presets.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/range.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/with-selects.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/alert-dialog.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/drawer.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/interaction.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/z-index.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/button.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/anchor-position.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/controlled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-dragging.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-resizing.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/resize-triggers.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/size-constraints.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled-item.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/group.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/multiple.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/search.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/marquee/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/context.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/group.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/nested.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/option.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dynamic-page-size.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/anchor.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/arrow.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/provider-pattern.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/z-index.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/portal/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/centered-content.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/color.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/custom-value-text.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/format.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/indeterminate.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/size.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/color.svelte	highlight.txt
+
+=== 1455 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/custom-animation.svelte	highlight.txt
+11:2 11:1-11:11 3
+13:3 13:3-13:8 2 26:3-26:8 2
+13:8 13:3-13:8 2 26:3-26:8 2
+13:10 13:10-13:13 2 26:10-26:13 2
+13:15 13:14-13:15 2 26:14-26:15 2
+14:3 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+14:12 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+14:14 14:14-14:24 2 17:14-17:24 2 20:14-20:24 2 23:14-23:24 2 27:14-27:24 2
+14:31 14:14-14:31 2
+17:3 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+17:12 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+17:14 14:14-14:24 2 17:14-17:24 2 20:14-20:24 2 23:14-23:24 2 27:14-27:24 2
+17:29 17:14-17:29 2
+20:3 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+20:12 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+20:14 14:14-14:24 2 17:14-17:24 2 20:14-20:24 2 23:14-23:24 2 27:14-27:24 2
+20:30 20:14-20:30 2
+23:3 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+23:12 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+23:14 14:14-14:24 2 17:14-17:24 2 20:14-20:24 2 23:14-23:24 2 27:14-27:24 2
+23:30 23:14-23:30 2
+26:3 13:3-13:8 2 26:3-26:8 2
+26:8 13:3-13:8 2 26:3-26:8 2
+26:10 13:10-13:13 2 26:10-26:13 2
+26:15 13:14-13:15 2 26:14-26:15 2
+27:3 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+27:12 14:3-14:12 2 17:3-17:12 2 20:3-20:12 2 23:3-23:12 2 27:3-27:12 2
+27:14 14:14-14:24 2 17:14-17:24 2 20:14-20:24 2 23:14-23:24 2 27:14-27:24 2
+27:30 27:14-27:30 2
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/height.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/indeterminate.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/native.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/orientation.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/clickable-download.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/frame-colors.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/overlay.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/custom-icons.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/half.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/label.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled-item.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/icons.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/orientation.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/read-only.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/color.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/disabled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/multiple-thumbs.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/readonly.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/controlled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/vertical.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/colors.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/list.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/thumb-icons.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/controlled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/fluid.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/navigation.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/vertical.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/color.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/custom-icon.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/provider.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/action.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/closable.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/meta.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/overlap.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/placement.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/promise.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/type.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/controlled.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/orientation.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/arrow.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/dir.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/provider-pattern.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/z-index.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/collapse-expand.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/lazy-loading.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/multiple-selection.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/colors.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/icons.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/bubbles.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/columns.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/feed.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/rows.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/input.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/popover.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/tooltip.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/featured.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/grid.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/masonry.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/quad.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-one.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-three.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-two.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/sticky-header.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/rows.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/carousel.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/multi-column.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/component.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/step-one.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/svg-filters/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/table-of-contents/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/page.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/buttons/svelte/group.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/assist.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/filter.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/input.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/suggestion.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/alertdialog.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/animation.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/fullscreen.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/lightdismiss.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/nonmodal.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/result.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-utilities/masks/default.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/component-grid.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/design-system.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/tailwind-and-framework-components.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/drawer.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/framework.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/plus.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/search.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/sponsor.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/theme.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/version.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/large-language-models.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/open-in-stackblitz.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/preview.svelte	highlight.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/table-of-contents.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppFooter/AppFooter.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppHeader/AppHeader.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/CodeBlock/CodeBlock.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/LightSwitch/LightSwitch.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/Logo/Logo.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/Controls.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBackgrounds.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBrand.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColors.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsCore.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsEdges.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsSpacing.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/EdgeOption.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/Edges.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/ExampleChart/ExampleChart.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/Preview.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewComponents.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewPalette.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewTypography.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+layout.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+page.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/themes/import/+page.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+layout.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+page.svelte	highlight.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/+layout.svelte	highlight.txt
+

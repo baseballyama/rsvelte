@@ -1,0 +1,755 @@
+# rsvelte pack 1
+=== 0 src/lib/components/common/ActionButton.svelte	colors.txt
+
+=== 0 src/lib/components/common/ErrorCard.svelte	colors.txt
+
+=== 0 src/lib/components/common/ExamplesCard.svelte	colors.txt
+
+=== 0 src/lib/components/common/KeyboardShortcutChip.svelte	colors.txt
+
+=== 0 src/lib/components/common/ResultsCard.svelte	colors.txt
+
+=== 0 src/lib/components/common/StatusOverview.svelte	colors.txt
+
+=== 0 src/lib/components/common/WarningCard.svelte	colors.txt
+
+=== 171 src/lib/components/furniture/BurgerMenu.svelte	colors.txt
+355:22-355:40 0 0 0 0.5	rgba(0, 0, 0, 0.5)	#00000080	hsla(0, 0%, 0%, 0.5)	hwb(0 0% 100% / 0.5)	lab(0% 0 0 / 0.5)	lch(0% 0 0 / 0.5)	oklab(0% 0 0 / 0.5)	oklch(0% 0 0 / 0.5)
+
+=== 0 src/lib/components/furniture/Footer.svelte	colors.txt
+
+=== 0 src/lib/components/furniture/Header.svelte	colors.txt
+
+=== 0 src/lib/components/furniture/QuickTips.svelte	colors.txt
+
+=== 292 src/lib/components/furniture/SearchFilter.svelte	colors.txt
+211:28-211:52 0.8901960784313725 0.9294117647058824 0.4392156862745098 0.1	rgba(227, 237, 112, 0.1)	#e3ed701a	hsla(65, 78%, 68%, 0.1)	hwb(65 44% 7% / 0.1)	lab(90.81% -20.13 58.54 / 0.1)	lch(90.81% 61.91 108.98 / 0.1)	oklab(91.381% -0.05855 0.13702 / 0.1)	oklch(91.381% 0.14901 113.139 / 0.1)
+
+=== 0 src/lib/components/furniture/SettingsMenu.svelte	colors.txt
+
+=== 1850 src/lib/components/furniture/SettingsPanel.svelte	colors.txt
+881:30-881:48 0 0 0 0.2	rgba(0, 0, 0, 0.2)	#00000033	hsla(0, 0%, 0%, 0.2)	hwb(0 0% 100% / 0.2)	lab(0% 0 0 / 0.2)	lch(0% 0 0 / 0.2)	oklab(0% 0 0 / 0.2)	oklch(0% 0 0 / 0.2)
+885:32-885:50 0 0 0 0.3	rgba(0, 0, 0, 0.3)	#0000004d	hsla(0, 0%, 0%, 0.3)	hwb(0 0% 100% / 0.3)	lab(0% 0 0 / 0.3)	lch(0% 0 0 / 0.3)	oklab(0% 0 0 / 0.3)	oklch(0% 0 0 / 0.3)
+897:30-897:48 0 0 0 0.2	rgba(0, 0, 0, 0.2)	#00000033	hsla(0, 0%, 0%, 0.2)	hwb(0 0% 100% / 0.2)	lab(0% 0 0 / 0.2)	lch(0% 0 0 / 0.2)	oklab(0% 0 0 / 0.2)	oklch(0% 0 0 / 0.2)
+901:32-901:50 0 0 0 0.3	rgba(0, 0, 0, 0.3)	#0000004d	hsla(0, 0%, 0%, 0.3)	hwb(0 0% 100% / 0.3)	lab(0% 0 0 / 0.3)	lch(0% 0 0 / 0.3)	oklab(0% 0 0 / 0.3)	oklch(0% 0 0 / 0.3)
+1268:30-1268:49 0 0 0 0.15	rgba(0, 0, 0, 0.15)	#00000026	hsla(0, 0%, 0%, 0.15)	hwb(0 0% 100% / 0.15)	lab(0% 0 0 / 0.15)	lch(0% 0 0 / 0.15)	oklab(0% 0 0 / 0.15)	oklch(0% 0 0 / 0.15)
+1281:17-1281:22 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+1284:31-1284:49 0 0 0 0.8	rgba(0, 0, 0, 0.8)	#000000cc	hsla(0, 0%, 0%, 0.8)	hwb(0 0% 100% / 0.8)	lab(0% 0 0 / 0.8)	lch(0% 0 0 / 0.8)	oklab(0% 0 0 / 0.8)	oklch(0% 0 0 / 0.8)
+1367:61-1367:66 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+1368:63-1368:68 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+1482:56-1482:61 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+1523:59-1523:64 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+1524:61-1524:66 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 684 src/lib/components/furniture/ShortcutsDialog.svelte	colors.txt
+241:16-241:34 0 0 0 0.5	rgba(0, 0, 0, 0.5)	#00000080	hsla(0, 0%, 0%, 0.5)	hwb(0 0% 100% / 0.5)	lab(0% 0 0 / 0.5)	lch(0% 0 0 / 0.5)	oklab(0% 0 0 / 0.5)	oklch(0% 0 0 / 0.5)
+304:28-304:46 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+386:30-386:48 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+463:32-463:50 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 src/lib/components/furniture/TopNav.svelte	colors.txt
+
+=== 342 src/lib/components/global/GlobalSearch.svelte	colors.txt
+524:16-524:34 0 0 0 0.6	rgba(0, 0, 0, 0.6)	#00000099	hsla(0, 0%, 0%, 0.6)	hwb(0 0% 100% / 0.6)	lab(0% 0 0 / 0.6)	lch(0% 0 0 / 0.6)	oklab(0% 0 0 / 0.6)	oklch(0% 0 0 / 0.6)
+576:28-576:46 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+
+=== 0 src/lib/components/global/Icon.svelte	colors.txt
+
+=== 0 src/lib/components/global/SegmentedControl.svelte	colors.txt
+
+=== 0 src/lib/components/global/SvgIcon.svelte	colors.txt
+
+=== 0 src/lib/components/global/ToolContentContainer.svelte	colors.txt
+
+=== 0 src/lib/components/global/ToolsGrid.svelte	colors.txt
+
+=== 0 src/lib/components/global/Tooltip.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageBookmarks.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageCarousel.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageCategories.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageDefault.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageEmpty.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageMinimal.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageSearch.svelte	colors.txt
+
+=== 0 src/lib/components/home/HomepageSmallIcons.svelte	colors.txt
+
+=== 0 src/lib/components/home/SiteMapList.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/ApiSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/AttributionsSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/AuthorSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/BuildingSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/DeployingSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/LicenseSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/SelfHostingSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/SupportSection.svelte	colors.txt
+
+=== 0 src/lib/components/page-specific/about/TipsSection.svelte	colors.txt
+
+=== 0 src/lib/components/tools/CAABuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/CDSCDNSKEYBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/CIDRAlignment.svelte	colors.txt
+
+=== 0 src/lib/components/tools/CIDRAllocator.svelte	colors.txt
+
+=== 663 src/lib/components/tools/CIDRCompare.svelte	colors.txt
+736:26-736:50 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+745:26-745:50 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+780:24-780:48 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+
+=== 295 src/lib/components/tools/CIDRContains.svelte	colors.txt
+1001:24-1001:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 0 src/lib/components/tools/CIDRDeaggregate.svelte	colors.txt
+
+=== 293 src/lib/components/tools/CIDRDiff.svelte	colors.txt
+886:24-886:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 0 src/lib/components/tools/CIDRInput.svelte	colors.txt
+
+=== 293 src/lib/components/tools/CIDROverlap.svelte	colors.txt
+906:24-906:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 293 src/lib/components/tools/CIDRSplitter.svelte	colors.txt
+602:24-602:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 0 src/lib/components/tools/CIDRSummarizer.svelte	colors.txt
+
+=== 0 src/lib/components/tools/ClientIDOption61.svelte	colors.txt
+
+=== 0 src/lib/components/tools/CommonSubnetsReference.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DHCPFingerprinting.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DHCPOption119Builder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DHCPOption121Builder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DHCPOption150Builder.svelte	colors.txt
+
+=== 125 src/lib/components/tools/DHCPOption43Generator.svelte	colors.txt
+415:59-415:64 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/lib/components/tools/DHCPOption60Builder.svelte	colors.txt
+
+=== 125 src/lib/components/tools/DHCPOption82Builder.svelte	colors.txt
+679:59-679:64 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/lib/components/tools/DHCPSnippetsGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DHCPv6DNSBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DHCPv6FQDN.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DKIMKeyGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DMARCBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSAAAAABulk.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSCNAMEBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSKEYKeyTag.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSLabelNormalizer.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSMXPlanner.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSOptions6And15.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSRecordValidator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSSPFBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSSRVBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DNSTXTEscape.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DSGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/DUIDGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/EDNSSizeEstimator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/EUI64.svelte	colors.txt
+
+=== 171 src/lib/components/tools/FreeSpaceFinder.svelte	colors.txt
+746:33-746:51 0 0 0 0.5	rgba(0, 0, 0, 0.5)	#00000080	hsla(0, 0%, 0%, 0.5)	hwb(0 0% 100% / 0.5)	lab(0% 0 0 / 0.5)	lch(0% 0 0 / 0.5)	oklab(0% 0 0 / 0.5)	oklch(0% 0 0 / 0.5)
+
+=== 0 src/lib/components/tools/FreeformTLVBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/GatewayOption3.svelte	colors.txt
+
+=== 0 src/lib/components/tools/IAIDCalculator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/IDNPunycodeConverter.svelte	colors.txt
+
+=== 293 src/lib/components/tools/IPConverter.svelte	colors.txt
+571:22-571:44 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 125 src/lib/components/tools/IPDistance.svelte	colors.txt
+613:61-613:66 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/lib/components/tools/IPEnumerate.svelte	colors.txt
+
+=== 0 src/lib/components/tools/IPFamilyConverter.svelte	colors.txt
+
+=== 0 src/lib/components/tools/IPInput.svelte	colors.txt
+
+=== 0 src/lib/components/tools/IPRegexGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/IPValidator.svelte	colors.txt
+
+=== 581 src/lib/components/tools/IPv6NAT64.svelte	colors.txt
+815:24-815:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+820:24-820:47 0.23137254901960785 0.5098039215686274 0.9647058823529412 0.1	rgba(59, 130, 246, 0.1)	#3b82f61a	hsla(217, 91%, 60%, 0.1)	hwb(217 23% 4% / 0.1)	lab(55.63% 17.55 -64.43 / 0.1)	lch(55.63% 66.78 285.24 / 0.1)	oklab(62.31% -0.03321 -0.18515 / 0.1)	oklch(62.31% 0.1881 259.83 / 0.1)
+
+=== 0 src/lib/components/tools/IPv6Normalize.svelte	colors.txt
+
+=== 293 src/lib/components/tools/IPv6NotationConverter.svelte	colors.txt
+424:24-424:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 442 src/lib/components/tools/IPv6SolicitedNode.svelte	colors.txt
+691:24-691:48 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+721:26-721:50 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+
+=== 293 src/lib/components/tools/IPv6SubnetCalculator.svelte	colors.txt
+755:24-755:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 1431 src/lib/components/tools/IPv6Teredo.svelte	colors.txt
+815:24-815:47 0.38823529411764707 0.4 0.9450980392156862 0.1	rgba(99, 102, 241, 0.1)	#6366f11a	hsla(239, 84%, 67%, 0.1)	hwb(239 39% 5% / 0.1)	lab(50.1% 38.7 -70.49 / 0.1)	lch(50.1% 80.42 298.77 / 0.1)	oklab(58.541% 0.02532 -0.20258 / 0.1)	oklch(58.541% 0.20415 277.126 / 0.1)
+818:24-818:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+821:24-821:47 0.984313725490196 0.5725490196078431 0.23529411764705882 0.1	rgba(251, 146, 60, 0.1)	#fb923c1a	hsla(27, 96%, 61%, 0.1)	hwb(27 24% 2% / 0.1)	lab(70.45% 33.34 60.09 / 0.1)	lch(70.45% 68.72 60.97 / 0.1)	oklab(75.763% 0.08908 0.13168 / 0.1)	oklch(75.763% 0.15899 55.922 / 0.1)
+824:24-824:47 0.6588235294117647 0.3333333333333333 0.9686274509803922 0.1	rgba(168, 85, 247, 0.1)	#a855f71a	hsla(271, 91%, 65%, 0.1)	hwb(271 33% 3% / 0.1)	lab(53.53% 62.67 -67.98 / 0.1)	lch(53.53% 92.47 312.67 / 0.1)	oklab(62.684% 0.12975 -0.19311 / 0.1)	oklch(62.684% 0.23265 303.896 / 0.1)
+827:24-827:46 0.9372549019607843 0.26666666666666666 0.26666666666666666 0.1	rgba(239, 68, 68, 0.1)	#ef44441a	hsla(0, 84%, 60%, 0.1)	hwb(0 27% 6% / 0.1)	lab(54.97% 64.7 39.13 / 0.1)	lch(54.97% 75.61 31.16 / 0.1)	oklab(63.681% 0.18788 0.08887 / 0.1)	oklch(63.681% 0.20784 25.315 / 0.1)
+
+=== 0 src/lib/components/tools/IPv6ZoneID.svelte	colors.txt
+
+=== 0 src/lib/components/tools/LOCBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/LeaseTimeCalculator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/LeaseTimeOption51.svelte	colors.txt
+
+=== 0 src/lib/components/tools/NAPTRBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/NSEC3Hash.svelte	colors.txt
+
+=== 0 src/lib/components/tools/NameLengthChecker.svelte	colors.txt
+
+=== 0 src/lib/components/tools/NetworkClassesReference.svelte	colors.txt
+
+=== 0 src/lib/components/tools/NetworkVisualizer.svelte	colors.txt
+
+=== 295 src/lib/components/tools/NextAvailable.svelte	colors.txt
+1136:24-1136:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 125 src/lib/components/tools/NthIP.svelte	colors.txt
+648:61-648:66 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 1749 src/lib/components/tools/PTRGenerator.svelte	colors.txt
+765:24-765:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+770:24-770:47 0.23137254901960785 0.5098039215686274 0.9647058823529412 0.1	rgba(59, 130, 246, 0.1)	#3b82f61a	hsla(217, 91%, 60%, 0.1)	hwb(217 23% 4% / 0.1)	lab(55.63% 17.55 -64.43 / 0.1)	lch(55.63% 66.78 285.24 / 0.1)	oklab(62.31% -0.03321 -0.18515 / 0.1)	oklch(62.31% 0.1881 259.83 / 0.1)
+1096:24-1096:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+1101:24-1101:47 0.5764705882352941 0.2 0.9176470588235294 0.1	rgba(147, 51, 234, 0.1)	#9333ea1a	hsla(271, 81%, 56%, 0.1)	hwb(271 20% 8% / 0.1)	lab(44.96% 70.21 -74.74 / 0.1)	lch(44.96% 102.55 313.21 / 0.1)	oklab(55.754000000000005% 0.13505 -0.21347 / 0.1)	oklch(55.754% 0.2526 302.319 / 0.1)
+1163:24-1163:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+1168:24-1168:47 0.5764705882352941 0.2 0.9176470588235294 0.1	rgba(147, 51, 234, 0.1)	#9333ea1a	hsla(271, 81%, 56%, 0.1)	hwb(271 20% 8% / 0.1)	lab(44.96% 70.21 -74.74 / 0.1)	lch(44.96% 102.55 313.21 / 0.1)	oklab(55.754000000000005% 0.13505 -0.21347 / 0.1)	oklch(55.754% 0.2526 302.319 / 0.1)
+
+=== 0 src/lib/components/tools/PTRSweepPlanner.svelte	colors.txt
+
+=== 0 src/lib/components/tools/PXEProfileBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/PrefixDelegation.svelte	colors.txt
+
+=== 0 src/lib/components/tools/RPBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/RRSIGPlanner.svelte	colors.txt
+
+=== 250 src/lib/components/tools/RandomIP.svelte	colors.txt
+596:65-596:70 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+655:61-655:66 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/lib/components/tools/ReservedRangesReference.svelte	colors.txt
+
+=== 1161 src/lib/components/tools/ReversePTRGenerator.svelte	colors.txt
+503:24-503:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+508:24-508:47 0.23137254901960785 0.5098039215686274 0.9647058823529412 0.1	rgba(59, 130, 246, 0.1)	#3b82f61a	hsla(217, 91%, 60%, 0.1)	hwb(217 23% 4% / 0.1)	lab(55.63% 17.55 -64.43 / 0.1)	lch(55.63% 66.78 285.24 / 0.1)	oklab(62.31% -0.03321 -0.18515 / 0.1)	oklch(62.31% 0.1881 259.83 / 0.1)
+757:24-757:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+762:24-762:47 0.5764705882352941 0.2 0.9176470588235294 0.1	rgba(147, 51, 234, 0.1)	#9333ea1a	hsla(271, 81%, 56%, 0.1)	hwb(271 20% 8% / 0.1)	lab(44.96% 70.21 -74.74 / 0.1)	lch(44.96% 102.55 313.21 / 0.1)	oklab(55.754000000000005% 0.13505 -0.21347 / 0.1)	oklch(55.754% 0.2526 302.319 / 0.1)
+
+=== 580 src/lib/components/tools/ReverseZoneGenerator.svelte	colors.txt
+806:24-806:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+811:24-811:47 0.5764705882352941 0.2 0.9176470588235294 0.1	rgba(147, 51, 234, 0.1)	#9333ea1a	hsla(271, 81%, 56%, 0.1)	hwb(271 20% 8% / 0.1)	lab(44.96% 70.21 -74.74 / 0.1)	lch(44.96% 102.55 313.21 / 0.1)	oklab(55.754000000000005% 0.13505 -0.21347 / 0.1)	oklch(55.754% 0.2526 302.319 / 0.1)
+
+=== 580 src/lib/components/tools/ReverseZonesCalculator.svelte	colors.txt
+656:24-656:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+661:24-661:47 0.5764705882352941 0.2 0.9176470588235294 0.1	rgba(147, 51, 234, 0.1)	#9333ea1a	hsla(271, 81%, 56%, 0.1)	hwb(271 20% 8% / 0.1)	lab(44.96% 70.21 -74.74 / 0.1)	lch(44.96% 102.55 313.21 / 0.1)	oklab(55.754000000000005% 0.13505 -0.21347 / 0.1)	oklch(55.754% 0.2526 302.319 / 0.1)
+
+=== 0 src/lib/components/tools/SSHFPGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/SVCBHTTPSBuilder.svelte	colors.txt
+
+=== 0 src/lib/components/tools/SubnetCalculator.svelte	colors.txt
+
+=== 295 src/lib/components/tools/SubnetPlanner.svelte	colors.txt
+1147:24-1147:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 3629 src/lib/components/tools/SupernetCalculator.svelte	colors.txt
+624:24-624:46 0.13333333333333333 0.7725490196078432 0.3686274509803922 0.1	rgba(34, 197, 94, 0.1)	#22c55e1a	hsla(142, 71%, 45%, 0.1)	hwb(142 13% 23% / 0.1)	lab(70.23% -61.72 40.3 / 0.1)	lch(70.23% 73.71 146.86 / 0.1)	oklab(72.276% -0.1656 0.09715 / 0.1)	oklch(72.276% 0.19199 149.6 / 0.1)
+629:24-629:47 0.6588235294117647 0.3333333333333333 0.9686274509803922 0.1	rgba(168, 85, 247, 0.1)	#a855f71a	hsla(271, 91%, 65%, 0.1)	hwb(271 33% 3% / 0.1)	lab(53.53% 62.67 -67.98 / 0.1)	lch(53.53% 92.47 312.67 / 0.1)	oklab(62.684% 0.12975 -0.19311 / 0.1)	oklch(62.684% 0.23265 303.896 / 0.1)
+630:13-630:30 0.6588235294117647 0.3333333333333333 0.9686274509803922 1	rgb(168, 85, 247)	#a855f7	hsl(271, 91%, 65%)	hwb(271 33% 3%)	lab(53.53% 62.67 -67.98)	lch(53.53% 92.47 312.67)	oklab(62.684% 0.12975 -0.19311)	oklch(62.684% 0.23265 303.896)
+634:24-634:47 0.9607843137254902 0.6196078431372549 0.043137254901960784 0.1	rgba(245, 158, 11, 0.1)	#f59e0b1a	hsla(38, 92%, 50%, 0.1)	hwb(38 4% 4% / 0.1)	lab(72.16% 23.5 75.23 / 0.1)	lch(72.16% 78.81 72.66 / 0.1)	oklab(76.858% 0.05609 0.15475 / 0.1)	oklch(76.858% 0.1646 70.075 / 0.1)
+635:13-635:30 0.9607843137254902 0.6196078431372549 0.043137254901960784 1	rgb(245, 158, 11)	#f59e0b	hsl(38, 92%, 50%)	hwb(38 4% 4%)	lab(72.16% 23.5 75.23)	lch(72.16% 78.81 72.66)	oklab(76.858% 0.05609 0.15475)	oklch(76.858% 0.1646 70.075)
+639:24-639:47 0.23137254901960785 0.5098039215686274 0.9647058823529412 0.1	rgba(59, 130, 246, 0.1)	#3b82f61a	hsla(217, 91%, 60%, 0.1)	hwb(217 23% 4% / 0.1)	lab(55.63% 17.55 -64.43 / 0.1)	lch(55.63% 66.78 285.24 / 0.1)	oklab(62.31% -0.03321 -0.18515 / 0.1)	oklch(62.31% 0.1881 259.83 / 0.1)
+644:24-644:47 0.0784313725490196 0.7215686274509804 0.6509803921568628 0.1	rgba(20, 184, 166, 0.1)	#14b8a61a	hsla(173, 80%, 40%, 0.1)	hwb(173 8% 28% / 0.1)	lab(67.41% -42.15 -1.74 / 0.1)	lch(67.41% 42.19 182.36 / 0.1)	oklab(70.376% -0.12291 -0.00545 / 0.1)	oklch(70.376% 0.12303 182.539 / 0.1)
+645:13-645:30 0.0784313725490196 0.7215686274509804 0.6509803921568628 1	rgb(20, 184, 166)	#14b8a6	hsl(173, 80%, 40%)	hwb(173 8% 28%)	lab(67.41% -42.15 -1.74)	lch(67.41% 42.19 182.36)	oklab(70.376% -0.12291 -0.00545)	oklch(70.376% 0.12303 182.539)
+649:24-649:46 0.9372549019607843 0.26666666666666666 0.26666666666666666 0.1	rgba(239, 68, 68, 0.1)	#ef44441a	hsla(0, 84%, 60%, 0.1)	hwb(0 27% 6% / 0.1)	lab(54.97% 64.7 39.13 / 0.1)	lch(54.97% 75.61 31.16 / 0.1)	oklab(63.681% 0.18788 0.08887 / 0.1)	oklch(63.681% 0.20784 25.315 / 0.1)
+857:24-857:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+862:24-862:47 0.8235294117647058 0.6 0.13333333333333333 0.1	rgba(210, 153, 34, 0.1)	#d299221a	hsla(41, 72%, 48%, 0.1)	hwb(41 13% 18% / 0.1)	lab(66.98% 11.52 64.65 / 0.1)	lch(66.98% 65.67 79.89 / 0.1)	oklab(71.954% 0.02453 0.13792 / 0.1)	oklch(71.954% 0.14009 79.914 / 0.1)
+945:24-945:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+1070:24-1070:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 0 src/lib/components/tools/TLSAGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/TTLCalculator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/ULAGenerator.svelte	colors.txt
+
+=== 0 src/lib/components/tools/VLSMCalculator.svelte	colors.txt
+
+=== 293 src/lib/components/tools/WildcardMask.svelte	colors.txt
+853:24-853:46 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 0 src/lib/components/tools/ZoneDiff.svelte	colors.txt
+
+=== 0 src/lib/components/tools/ZoneLinter.svelte	colors.txt
+
+=== 0 src/lib/components/tools/ZoneStats.svelte	colors.txt
+
+=== 0 src/routes/+error.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/about/(sections)/api/+page.svelte	colors.txt
+
+=== 0 src/routes/about/(sections)/attributions/+page.svelte	colors.txt
+
+=== 0 src/routes/about/(sections)/author/+page.svelte	colors.txt
+
+=== 0 src/routes/about/(sections)/building/+page.svelte	colors.txt
+
+=== 0 src/routes/about/(sections)/deploying/+page.svelte	colors.txt
+
+=== 0 src/routes/about/(sections)/self-hosting/+page.svelte	colors.txt
+
+=== 0 src/routes/about/(sections)/support/+page.svelte	colors.txt
+
+=== 0 src/routes/about/+layout.svelte	colors.txt
+
+=== 0 src/routes/about/+page.svelte	colors.txt
+
+=== 0 src/routes/about/legal/+layout.svelte	colors.txt
+
+=== 0 src/routes/about/legal/+page.svelte	colors.txt
+
+=== 0 src/routes/about/legal/accessibility/+page.svelte	colors.txt
+
+=== 0 src/routes/about/legal/community/+page.svelte	colors.txt
+
+=== 0 src/routes/about/legal/cookies/+page.svelte	colors.txt
+
+=== 0 src/routes/about/legal/license/+page.svelte	colors.txt
+
+=== 0 src/routes/about/legal/privacy/+page.svelte	colors.txt
+
+=== 0 src/routes/about/legal/security/+page.svelte	colors.txt
+
+=== 0 src/routes/bookmarks/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/alignment/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/allocator/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/compare/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/deaggregate/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/gaps/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/mask-converter/cidr-to-subnet-mask/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/mask-converter/subnet-mask-to-cidr/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/next-available/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/range-to-cidr/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/set-operations/+layout.svelte	colors.txt
+
+=== 0 src/routes/cidr/set-operations/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/set-operations/contains/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/set-operations/diff/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/set-operations/overlap/+page.svelte	colors.txt
+
+=== 0 src/routes/cidr/split/+page.svelte	colors.txt
+
+=== 595 src/routes/cidr/summarize/+page.svelte	colors.txt
+260:40-260:62 0.03529411764705882 0.4117647058823529 0.8549019607843137 0.1	rgba(9, 105, 218, 0.1)	#0969da1a	hsla(212, 92%, 45%, 0.1)	hwb(212 4% 15% / 0.1)	lab(45.94% 19.19 -64.44 / 0.1)	lch(45.94% 67.24 286.58 / 0.1)	oklab(53.994% -0.04127 -0.18614 / 0.1)	oklch(53.994% 0.19066 257.498 / 0.1)
+260:64-260:88 0.12156862745098039 0.43529411764705883 0.9215686274509803 0.05	rgba(31, 111, 235, 0.05)	#1f6feb0d	hsla(216, 84%, 52%, 0.05)	hwb(216 12% 8% / 0.05)	lab(49.08% 22.93 -68.93 / 0.05)	lch(49.08% 72.64 288.4 / 0.05)	oklab(56.86% -0.03624 -0.19908 / 0.05)	oklch(56.86% 0.20235 259.684 / 0.05)
+
+=== 0 src/routes/cidr/wildcard-mask/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/calculators/lease-time/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/kea-isc-snippets/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/tools/fingerprinting/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/freeform-tlv/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option119-domain-search/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option121-classless-routes/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option150-tftp-server/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option3-default-gateway/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option43-vendor-specific/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option51-lease-time/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option60-vendor-class/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option61-clientid/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/option82-relay-agent/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/options6-15-dns/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v4/options/pxe-boot-profile/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v6/identity/duid-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v6/identity/iaid-calculator/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v6/options/option23-24-dns/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v6/options/option25-prefix-delegation/+page.svelte	colors.txt
+
+=== 0 src/routes/dhcp/v6/options/option39-fqdn/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/axfr-tester/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/blacklist-checker/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/caa-effective/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/dmarc-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/dnssec-adflag/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/dnssec-validation-chain/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/glue-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/lookup/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/ns-soa-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/propagation/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/query-performance/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/reverse-lookup/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/soa-serial/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/spf-evaluator/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/spf-flatten/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/dns/trace/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/email/dmarc-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/email/greylist-tester/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/email/mail-tls-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/email/mx-health/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/email/spf-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/http/compression/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/http/cookie-security/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/http/cors-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/http/headers/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/http/perf/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/http/redirect-trace/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/http/security/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/network/asn-geo-lookup/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/network/bgp-route-lookup/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/network/http-ping/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/network/ipv6-connectivity-checker/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/network/tcp-port-check/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/rdap/asn/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/rdap/domain/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/rdap/ip/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/alpn/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/banner/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/certificate/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/cipher-presets/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/ct-log-search/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/handshake-analyzer/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/ocsp-stapling/+page.svelte	colors.txt
+
+=== 0 src/routes/diagnostics/tls/versions/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/dnssec/cds-cdnskey-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/dnssec/dnskey-tag/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/dnssec/ds-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/dnssec/nsec3-hash/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/dnssec/rrsig-planner/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/edns-size-estimator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/a-aaaa-bulk/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/caa-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/cname-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/dkim-keygen/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/dmarc-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/idn-punycode/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/loc-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/mx-planner/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/naptr-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/ptr-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/rp-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/spf-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/srv-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/sshfp-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/svcb-https-builder/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/tlsa-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/generators/txt-escape/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/label-normalizer/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/record-validator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/reverse/ptr-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/reverse/ptr-sweep-planner/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/reverse/reverse-zones/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/reverse/zone-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/ttl-calculator/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/zone/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/zone/diff/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/zone/linter/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/zone/name-length-checker/+page.svelte	colors.txt
+
+=== 0 src/routes/dns/zone/stats/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/distance/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/enumerate/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/eui64/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/families/+layout.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/families/ipv4-to-ipv6/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/families/ipv6-to-ipv4/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/ipv6/nat64/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/ipv6/solicited-node/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/ipv6/teredo/+page.svelte	colors.txt
+
+=== 250 src/routes/ip-address-convertor/mac-address/+page.svelte	colors.txt
+851:61-851:66 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+852:63-852:68 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 src/routes/ip-address-convertor/notation/+layout.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/notation/ipv6-compress/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/notation/ipv6-expand/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/notation/normalize/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/notation/zone-id/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/nth-ip/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/random/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/regex/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/representations/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/ula-generator/+page.svelte	colors.txt
+
+=== 0 src/routes/ip-address-convertor/validator/+page.svelte	colors.txt
+
+=== 0 src/routes/offline/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/+layout.svelte	colors.txt
+
+=== 0 src/routes/reference/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/arp-vs-ndp/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/asn/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/cgnat/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/cidr/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/common-subnets/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/icmp/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/ipv6-address-types/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/ipv6-embedded-ipv4/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/ipv6-prefix-lengths/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/ipv6-privacy-addresses/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/link-local-apipa/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/mtu-mss/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/multicast/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/network-classes/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/ports/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/private-vs-public-ip/+page.svelte	colors.txt
+
+=== 583 src/routes/reference/reserved-ranges/+page.svelte	colors.txt
+85:22-85:44 0.03529411764705882 0.4117647058823529 0.8549019607843137 0.1	rgba(9, 105, 218, 0.1)	#0969da1a	hsla(212, 92%, 45%, 0.1)	hwb(212 4% 15% / 0.1)	lab(45.94% 19.19 -64.44 / 0.1)	lch(45.94% 67.24 286.58 / 0.1)	oklab(53.994% -0.04127 -0.18614 / 0.1)	oklch(53.994% 0.19066 257.498 / 0.1)
+93:22-93:44 0.13725490196078433 0.5254901960784314 0.21176470588235294 0.1	rgba(35, 134, 54, 0.1)	#2386361a	hsla(132, 59%, 33%, 0.1)	hwb(132 14% 47% / 0.1)	lab(49.1% -45.47 34.55 / 0.1)	lch(49.1% 57.11 142.77 / 0.1)	oklab(54.604% -0.12261 0.08184 / 0.1)	oklch(54.604% 0.14741 146.278 / 0.1)
+
+=== 0 src/routes/reference/reverse-dns/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/reverse-zones/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/special-use-ipv4/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/supernetting/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/vlsm/+page.svelte	colors.txt
+
+=== 0 src/routes/reference/wildcard-masks/+page.svelte	colors.txt
+
+=== 0 src/routes/search/+page.svelte	colors.txt
+
+=== 0 src/routes/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/sitemap/+page.svelte	colors.txt
+
+=== 0 src/routes/subnetting/+page.svelte	colors.txt
+
+=== 0 src/routes/subnetting/ipv4-subnet-calculator/+page.svelte	colors.txt
+
+=== 595 src/routes/subnetting/ipv6-subnet-calculator/+page.svelte	colors.txt
+183:40-183:62 0.03529411764705882 0.4117647058823529 0.8549019607843137 0.1	rgba(9, 105, 218, 0.1)	#0969da1a	hsla(212, 92%, 45%, 0.1)	hwb(212 4% 15% / 0.1)	lab(45.94% 19.19 -64.44 / 0.1)	lch(45.94% 67.24 286.58 / 0.1)	oklab(53.994% -0.04127 -0.18614 / 0.1)	oklch(53.994% 0.19066 257.498 / 0.1)
+183:64-183:88 0.12156862745098039 0.43529411764705883 0.9215686274509803 0.05	rgba(31, 111, 235, 0.05)	#1f6feb0d	hsla(216, 84%, 52%, 0.05)	hwb(216 12% 8% / 0.05)	lab(49.08% 22.93 -68.93 / 0.05)	lch(49.08% 72.64 288.4 / 0.05)	oklab(56.86% -0.03624 -0.19908 / 0.05)	oklch(56.86% 0.20235 259.684 / 0.05)
+
+=== 0 src/routes/subnetting/planner/+page.svelte	colors.txt
+
+=== 595 src/routes/subnetting/supernet-calculator/+page.svelte	colors.txt
+157:40-157:62 0.03529411764705882 0.4117647058823529 0.8549019607843137 0.1	rgba(9, 105, 218, 0.1)	#0969da1a	hsla(212, 92%, 45%, 0.1)	hwb(212 4% 15% / 0.1)	lab(45.94% 19.19 -64.44 / 0.1)	lch(45.94% 67.24 286.58 / 0.1)	oklab(53.994% -0.04127 -0.18614 / 0.1)	oklch(53.994% 0.19066 257.498 / 0.1)
+157:64-157:88 0.12156862745098039 0.43529411764705883 0.9215686274509803 0.05	rgba(31, 111, 235, 0.05)	#1f6feb0d	hsla(216, 84%, 52%, 0.05)	hwb(216 12% 8% / 0.05)	lab(49.08% 22.93 -68.93 / 0.05)	lch(49.08% 72.64 288.4 / 0.05)	oklab(56.86% -0.03624 -0.19908 / 0.05)	oklch(56.86% 0.20235 259.684 / 0.05)
+
+=== 0 src/routes/subnetting/vlsm-calculator/+page.svelte	colors.txt
+

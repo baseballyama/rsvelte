@@ -1,5 +1,6 @@
 //! Svelte source trees and their parser.
 
+pub mod markup_scanner;
 pub mod names;
 pub mod parse;
 pub mod svelte_diagnostics;

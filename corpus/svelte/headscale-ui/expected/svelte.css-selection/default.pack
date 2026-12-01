@@ -1,0 +1,60 @@
+# rsvelte pack 1
+=== 0 src/lib/common/Stores.svelte	selection.txt
+
+=== 0 src/lib/common/apiFunctions.svelte	selection.txt
+
+=== 1469 src/lib/common/nav.svelte	selection.txt
+83:1 83:1-83:13 83:1-86:2 83:1-95:2
+83:13 83:2-83:13 83:1-83:13 83:1-86:2 83:1-95:2
+84:2 84:2-84:12 84:2-84:28 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+84:12 84:2-84:12 84:2-84:28 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+84:14 84:14-84:22 84:14-84:28 84:2-84:28 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+84:28 84:23-84:28 84:14-84:28 84:2-84:28 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+85:2 85:2-85:7 85:2-85:14 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+85:7 85:2-85:7 85:2-85:14 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+85:9 85:9-85:14 85:2-85:14 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+85:14 85:9-85:14 85:2-85:14 83:15-86:1 83:14-86:2 83:1-86:2 83:1-95:2
+88:1 88:1-88:14 88:1-91:2 83:1-95:2
+88:14 88:2-88:14 88:1-88:14 88:1-91:2 83:1-95:2
+89:2 89:2-89:12 89:2-89:28 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+89:12 89:2-89:12 89:2-89:28 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+89:14 89:14-89:22 89:14-89:28 89:2-89:28 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+89:28 89:23-89:28 89:14-89:28 89:2-89:28 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+90:2 90:2-90:7 90:2-90:13 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+90:7 90:2-90:7 90:2-90:13 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+90:9 90:9-90:13 90:2-90:13 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+90:13 90:9-90:13 90:2-90:13 88:16-91:1 88:15-91:2 88:1-91:2 83:1-95:2
+93:1 93:1-93:10 93:1-95:2 83:1-95:2
+93:10 93:2-93:10 93:1-93:10 93:1-95:2 83:1-95:2
+94:3 94:2-94:8 93:12-95:1 93:11-95:2 93:1-95:2 83:1-95:2
+
+=== 0 src/lib/common/searching.svelte	selection.txt
+
+=== 0 src/lib/common/sorting.svelte	selection.txt
+
+=== 0 src/lib/devices/DeviceCard/DeviceRoutes/DeviceRouteAPI.svelte	selection.txt
+
+=== 0 src/lib/devices/SortDevices.svelte	selection.txt
+
+=== 0 src/lib/settings/DevSettings.svelte	selection.txt
+
+=== 0 src/lib/settings/ServerSettings.svelte	selection.txt
+
+=== 0 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	selection.txt
+
+=== 0 src/lib/settings/ThemeSettings.svelte	selection.txt
+
+=== 0 src/lib/users/SortUsers.svelte	selection.txt
+
+=== 0 src/routes/+layout.svelte	selection.txt
+
+=== 0 src/routes/+page.svelte	selection.txt
+
+=== 0 src/routes/devices.html/+page.svelte	selection.txt
+
+=== 0 src/routes/groups.html/+page.svelte	selection.txt
+
+=== 0 src/routes/settings.html/+page.svelte	selection.txt
+
+=== 0 src/routes/users.html/+page.svelte	selection.txt
+

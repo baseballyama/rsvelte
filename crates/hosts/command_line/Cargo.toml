@@ -25,6 +25,7 @@ metrics = ["rsvelte_kernel/metrics"]
 [dependencies]
 mimalloc.workspace = true
 oxc_diagnostics.workspace = true
+oxc_allocator.workspace = true
 oxc_linter.workspace = true
 oxc_resolver.workspace = true
 oxc_span.workspace = true
@@ -32,6 +33,7 @@ oxlint = { workspace = true, features = ["lsp"] }
 rsvelte_configuration_loading.workspace = true
 rsvelte_plugin_interface.workspace = true
 serde.workspace = true
+rustc-hash.workspace = true
 serde_json.workspace = true
 javascript-globals.workspace = true
 rsvelte_typescript_semantic.workspace = true
@@ -61,6 +63,7 @@ ignore.workspace = true
 oxfmt.workspace = true
 oxc_language_server.workspace = true
 tower-lsp-server.workspace = true
+tower.workspace = true
 tokio = { workspace = true, features = ["io-std", "io-util", "macros", "process", "sync", "time"] }
 oxc_formatter.workspace = true
 bpaf.workspace = true

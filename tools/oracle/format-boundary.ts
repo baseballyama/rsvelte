@@ -9,7 +9,7 @@ import path from 'node:path';
 import { CORPUS } from './paths.ts';
 
 /** Where the cells go. */
-const OUT = path.join(CORPUS, '_own', 'format-boundary');
+export const OUT = path.join(CORPUS, '_own', 'format-boundary');
 /** test262's commit, the one `conformance.ts` reads. */
 const TEST262 = '4db99ac4dc8924279ae07ed3246385924e878519';
 /** The negative syntax tests taken from each directory of test262's `test/language`. */
@@ -21,7 +21,7 @@ const LOOSE = 'let   loose =  1';
 
 /** Where a payload goes: a script, read by the plugin as JavaScript or TypeScript, or the
  * template, read by Svelte's parser. */
-export const PLACES: Record<string, (body: string) => string> = {
+const PLACES: Record<string, (body: string) => string> = {
 	script: (s) => `<script>\n${s}\n${LOOSE}\n</script>\n\n<p>{loose}</p>\n`,
 	module: (s) => `<script module>\n${s}\n${LOOSE}\n</script>\n\n<p>{loose}</p>\n`,
 	ts: (s) => `<script lang="ts">\n${s}\n${LOOSE}\n</script>\n\n<p>{loose}</p>\n`,
@@ -35,7 +35,7 @@ export const PLACES: Record<string, (body: string) => string> = {
 };
 
 /** Characters a parser may or may not read as whitespace or a line break. */
-export const CHARACTERS: Record<string, string> = {
+const CHARACTERS: Record<string, string> = {
 	'tab': '\t',
 	'vt': '\v',
 	'ff': '\f',
@@ -58,7 +58,7 @@ export const CHARACTERS: Record<string, string> = {
 };
 
 /** Where a character goes in a script or a statement: `$` stands for it. */
-export const CONTEXTS: Record<string, string> = {
+const CONTEXTS: Record<string, string> = {
 	'between-tokens': 'let a$= 1;',
 	'statement-start': '$let b = 1;',
 	'in-name': 'let c$d = 1;',
@@ -73,7 +73,7 @@ export const CONTEXTS: Record<string, string> = {
 };
 
 /** Shapes one of the parsers throws on and another reads, by name. */
-export const SHAPES: Record<string, string> = {
+const SHAPES: Record<string, string> = {
 	'arguments-field': 'class A { x = arguments }',
 	'arguments-accessor': 'class A { accessor x = arguments }',
 	'arguments-assigned-field': 'class A { x = (arguments = 1) }',

@@ -1,17 +1,26 @@
-//! The properties and at-rules the official Svelte language server's CSS part describes, with the
-//! documentation it shows for each, and the pseudo-elements it knows.
+//! The properties, at-rules, pseudo-classes and pseudo-elements the official Svelte language
+//! server's CSS part knows, in the order it lists them, with the documentation it shows for each,
+//! and the keywords it completes values with.
 
 use std::fmt::Write as _;
 
 use vendor::data;
+pub(crate) use vendor::data::{
+    BASIC_SHAPE_FUNCTIONS, BOX_KEYWORDS, COLOR_FUNCTIONS, COLOR_KEYWORDS, COLORS,
+    GEOMETRY_BOX_KEYWORDS, IMAGE_FUNCTIONS, LINE_STYLE_KEYWORDS, LINE_WIDTH_KEYWORDS,
+    POSITION_KEYWORDS, REPEAT_STYLE_KEYWORDS, SVG_ELEMENTS, TAG_NAMES, TIMING_FUNCTIONS, UNITS,
+    WIDE_FUNCTIONS, WIDE_KEYWORDS,
+};
 
-/// A property or an at-rule, as the CSS data describes it.
+/// A property, an at-rule, a selector or a value, as the CSS data describes it.
 #[derive(Debug)]
 pub(crate) struct Entry {
     pub(crate) name: &'static str,
-    /// The warning before the description of a nonstandard or obsolete entry.
+    /// Nonstandard or obsolete, which an editor strikes through.
+    pub(crate) deprecated: bool,
+    /// The warning before the description of an entry that is not standard.
     warning: Option<u16>,
-    description: u16,
+    description: Option<u16>,
     /// The browsers' support, shown without a warning: one of [`data::BASELINE_IMAGES`] and its
     /// words.
     baseline: Option<(u8, u16)>,
@@ -19,16 +28,28 @@ pub(crate) struct Entry {
     references: &'static [(&'static str, &'static str)],
 }
 
+/// A property, with what completes its value.
+#[derive(Debug)]
+pub(crate) struct Property {
+    pub(crate) entry: Entry,
+    /// How likely it is used, from 0 to 99, which orders the completions.
+    pub(crate) relevance: u8,
+    /// The kinds of value it takes beyond its own, such as `color` or `length`.
+    pub(crate) restrictions: &'static [&'static str],
+    pub(crate) values: &'static [Entry],
+}
+
 impl Entry {
     /// The documentation the language service writes: the warning and the description, then the
-    /// browsers' support, the syntax and the references, apart by blank lines.
-    pub(crate) fn documentation(&self, markdown: bool) -> String {
+    /// browsers' support, the syntax and the references, apart by blank lines; `None` without a
+    /// description.
+    pub(crate) fn documentation(&self, markdown: bool) -> Option<String> {
         let text = |index: u16| data::TEXTS[usize::from(index)];
         let mut out = String::new();
         if let Some(warning) = self.warning {
             out.push_str(text(warning));
         }
-        push_escaped(&mut out, text(self.description), markdown);
+        push_escaped(&mut out, text(self.description?), markdown);
         if let Some((image, words)) = self.baseline {
             out.push_str("\n\n");
             if markdown {
@@ -58,7 +79,7 @@ impl Entry {
                 }
             }
         }
-        out
+        Some(out)
     }
 }
 
@@ -82,30 +103,58 @@ fn push_escaped(out: &mut String, text: &str, markdown: bool) {
     }
 }
 
-/// The described property named `name`, in its case.
-pub(crate) fn property(name: &str) -> Option<&'static Entry> {
-    find(data::PROPERTIES, name)
+/// The property named `name`, in its case.
+pub(crate) fn property(name: &str) -> Option<&'static Property> {
+    let at = find(data::PROPERTY_ORDER, name, |at| {
+        data::PROPERTIES[at].entry.name
+    })?;
+    Some(&data::PROPERTIES[at])
 }
 
-/// The described at-rule named `name`, its `@` included.
+/// Every property, in the order the server lists them.
+pub(crate) const fn properties() -> &'static [Property] {
+    data::PROPERTIES
+}
+
+/// The at-rule named `name`, its `@` included.
 pub(crate) fn at_rule(name: &str) -> Option<&'static Entry> {
-    find(data::AT_RULES, name)
+    let at = find(data::AT_RULE_ORDER, name, |at| data::AT_RULES[at].name)?;
+    Some(&data::AT_RULES[at])
+}
+
+/// Every at-rule, in the order the server lists them.
+pub(crate) const fn at_rules() -> &'static [Entry] {
+    data::AT_RULES
+}
+
+/// Every pseudo-class, in the order the server lists them.
+pub(crate) const fn pseudo_classes() -> &'static [Entry] {
+    data::PSEUDO_CLASSES
+}
+
+/// Every pseudo-element, in the order the server lists them.
+pub(crate) const fn pseudo_elements() -> &'static [Entry] {
+    data::PSEUDO_ELEMENTS
 }
 
 /// Whether the data knows the pseudo-element `name`, its `::` included.
 pub(crate) fn is_pseudo_element(name: &str) -> bool {
-    data::PSEUDO_ELEMENTS.binary_search(&name).is_ok()
+    find(data::PSEUDO_ELEMENT_ORDER, name, |at| {
+        data::PSEUDO_ELEMENTS[at].name
+    })
+    .is_some()
 }
 
-fn find(entries: &'static [Entry], name: &str) -> Option<&'static Entry> {
-    let found = entries.binary_search_by(|entry| entry.name.cmp(name));
-    found.ok().map(|at| &entries[at])
+/// The index `order` holds for `name`, where `order` lists indices by the names `name_at` gives.
+fn find(order: &[u16], name: &str, name_at: impl Fn(usize) -> &'static str) -> Option<usize> {
+    let found = order.binary_search_by(|&at| name_at(usize::from(at)).cmp(name));
+    found.ok().map(|at| usize::from(order[at]))
 }
 
-mod vendor {
+pub(crate) mod vendor {
     // Printed by `oracle.ts stylesheet-data`, one row a line.
     #[rustfmt::skip]
-    pub(super) mod data;
+    pub(crate) mod data;
 }
 
 #[cfg(test)]

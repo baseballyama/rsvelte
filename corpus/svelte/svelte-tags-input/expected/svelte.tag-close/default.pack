@@ -1,0 +1,17 @@
+# rsvelte pack 1
+=== 155 src/Tags.svelte	tag-close.txt
+0:8 $0</script>
+368:1 $0</div>
+369:52 $0</label>
+369:73 div>
+390:7 button>
+392:5 div>
+415:46 $0</div>
+416:56 $0</ul>
+427:6 ul>
+429:4 div>
+433:7 $0</style>
+
+=== 16 tests/TagsWrapper.svelte	tag-close.txt
+0:8 $0</script>
+

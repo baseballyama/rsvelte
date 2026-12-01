@@ -7,7 +7,7 @@
 
 use napi_derive::napi;
 
-use crate::{command, compiler};
+use crate::{command, compiler, format};
 
 /// The version of the official compiler whose output this compiler reproduces.
 #[napi]
@@ -39,6 +39,25 @@ pub fn compile_module(
 #[must_use]
 pub fn parse(source: String, loose: bool) -> compiler::Parsed {
     compiler::parse(&source, loose)
+}
+
+/// Formats `source` as the file `file_name`, as oxfmt's `format()` does with Svelte's formatter;
+/// `options` is oxfmt's configuration as JSON text.
+#[napi]
+#[must_use]
+pub fn format(file_name: String, source: String, options: String) -> format::Formatted {
+    format::format(&file_name, source, &options)
+}
+
+/// Lints `source` as the file `file_name` with `configuration`, the text of an `.oxlintrc.json`,
+/// and returns the diagnostics `rsvelte lint --format json` prints, as JSON text.
+///
+/// # Errors
+/// A configuration that does not parse, or names a rule or option the linter does not know.
+#[napi]
+pub fn lint(file_name: String, source: String, configuration: String) -> napi::Result<String> {
+    rsvelte_command_line::lint_document(file_name.as_ref(), &source, &configuration)
+        .map_err(|e| napi::Error::from_reason(e.to_string()))
 }
 
 /// Runs the `rsvelte` command with `arguments`, its other programs in the directory `programs`,

@@ -19,12 +19,21 @@ use tower_lsp_server::gen_lsp_types::{
     BaseSymbolInformation, Command, CompletionItem, CompletionItemKind, CompletionList,
     CompletionOptions, CompletionParams, CompletionResponse, Contents as HoverContents,
     DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams,
-    DocumentSymbol, DocumentSymbolParams, DocumentSymbolResponse, Documentation, FoldingRange,
-    FoldingRangeKind, FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult,
-    InsertTextFormat, Location, MarkupContent, MarkupKind, ServerCapabilities, SymbolInformation,
-    SymbolKind, TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
+    DocumentHighlight, DocumentHighlightKind, DocumentHighlightParams, DocumentSymbol,
+    DocumentSymbolParams, DocumentSymbolResponse, Documentation, FoldingRange, FoldingRangeKind,
+    FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult, InsertTextFormat,
+    LinkedEditingRangeParams, LinkedEditingRanges, Location, MarkupContent, MarkupKind,
+    SelectionRange, SelectionRangeParams, ServerCapabilities, SymbolInformation, SymbolKind,
+    TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
 };
 use tower_lsp_server::jsonrpc::Result;
+
+mod colors;
+mod linked_editing;
+mod selection;
+mod tag_close;
+
+pub(super) use colors::service;
 
 /// The requests this server answers, on components alone.
 pub(super) const METHODS: &[&str] = &[
@@ -32,6 +41,12 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/documentSymbol",
     "textDocument/hover",
     "textDocument/completion",
+    "textDocument/documentColor",
+    "textDocument/colorPresentation",
+    "textDocument/documentHighlight",
+    "textDocument/selectionRange",
+    "textDocument/linkedEditingRange",
+    tag_close::METHOD,
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].
@@ -40,13 +55,17 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "documentSymbolProvider",
     "hoverProvider",
     "completionProvider",
+    "colorProvider",
+    "documentHighlightProvider",
+    "selectionRangeProvider",
+    "linkedEditingRangeProvider",
 ];
 
 /// The characters the official server's HTML part completes after.
 const TRIGGER_CHARACTERS: &[&str] = &[".", ":", "<", "\"", "=", "/"];
 
 #[derive(Default)]
-pub(super) struct Svelte {
+pub(in crate::release) struct Svelte {
     /// The editor's text of each open document.
     open: Mutex<HashMap<Uri, Arc<str>>>,
     /// The editor shows symbols in the symbols they are in, rather than in a list.
@@ -102,6 +121,10 @@ impl LanguageServer for Svelte {
                 folding_range_provider: Some(true.into()),
                 document_symbol_provider: Some(true.into()),
                 hover_provider: Some(true.into()),
+                color_provider: Some(true.into()),
+                document_highlight_provider: Some(true.into()),
+                selection_range_provider: Some(true.into()),
+                linked_editing_range_provider: Some(true.into()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
                         TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),
@@ -226,6 +249,56 @@ impl LanguageServer for Svelte {
     ) -> impl Future<Output = Result<Option<CompletionResponse>>> + Send {
         std::future::ready(Ok(self.completion_at(&at)))
     }
+
+    fn selection_range(
+        &self,
+        SelectionRangeParams {
+            text_document,
+            positions,
+            ..
+        }: SelectionRangeParams,
+    ) -> impl Future<Output = Result<Option<Vec<SelectionRange>>>> + Send {
+        std::future::ready(Ok(self.selection_ranges(&text_document.uri, &positions)))
+    }
+
+    fn linked_editing_range(
+        &self,
+        LinkedEditingRangeParams {
+            text_document_position_params: at,
+            ..
+        }: LinkedEditingRangeParams,
+    ) -> impl Future<Output = Result<Option<LinkedEditingRanges>>> + Send {
+        std::future::ready(Ok(self.linked_ranges(&at)))
+    }
+
+    fn document_highlight(
+        &self,
+        DocumentHighlightParams {
+            text_document_position_params: at,
+            ..
+        }: DocumentHighlightParams,
+    ) -> impl Future<Output = Result<Option<Vec<DocumentHighlight>>>> + Send {
+        // Outside the style sheet the next server answers, as the official server's next plugin.
+        let found = self.answer(&at.text_document.uri, |component, text| {
+            let lines = super::convert::lines(text);
+            let offset = lines.offset(at.position.line + 1, at.position.character)?;
+            let sheet = stylesheet::of(component, text).ok().flatten()?;
+            let found = stylesheet::highlight::highlights(sheet, text, offset)?;
+            Some(
+                (found.into_iter())
+                    .map(|found| DocumentHighlight {
+                        range: super::convert::range(&lines, found.span),
+                        kind: Some(if found.write {
+                            DocumentHighlightKind::Write
+                        } else {
+                            DocumentHighlightKind::Read
+                        }),
+                    })
+                    .collect(),
+            )
+        });
+        std::future::ready(Ok(found.flatten()))
+    }
 }
 
 impl Svelte {
@@ -308,9 +381,17 @@ impl Svelte {
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
             let markup = Markup::new(component, text);
             let items = completion::completions(&markup, text, offset, markdown);
-            let items = (items.into_iter())
+            let mut items: Vec<_> = (items.into_iter())
                 .map(|item| completion_item(&lines, item))
                 .collect();
+            // The official server lists its HTML part's completions, then its CSS part's.
+            let sheet = stylesheet::of(component, text).ok().flatten();
+            let style = sheet.and_then(|sheet| {
+                stylesheet::completion::completions(sheet, text, offset, markdown)
+            });
+            items.extend(
+                (style.into_iter().flatten()).map(|item| stylesheet_completion_item(&lines, item)),
+            );
             Some(CompletionResponse::from(CompletionList {
                 is_incomplete: false,
                 items,
@@ -356,6 +437,56 @@ fn completion_item(lines: &LineIndex, item: Completion) -> CompletionItem {
             .into(),
         ),
         command: item.suggest_again.then(|| Command {
+            title: "Suggest".to_owned(),
+            command: "editor.action.triggerSuggest".to_owned(),
+            ..Command::default()
+        }),
+        data: Some(super::router::COMPLETE.into()),
+        ..CompletionItem::default()
+    }
+}
+
+/// A style sheet's completion `item` as the protocol's.
+fn stylesheet_completion_item(
+    lines: &LineIndex,
+    item: stylesheet::completion::Item,
+) -> CompletionItem {
+    use stylesheet::completion::{Documentation as Written, ItemKind};
+    use tower_lsp_server::gen_lsp_types::CompletionItemTag;
+
+    let kind = match item.kind {
+        ItemKind::Function => CompletionItemKind::Function,
+        ItemKind::Variable => CompletionItemKind::Variable,
+        ItemKind::Property => CompletionItemKind::Property,
+        ItemKind::Unit => CompletionItemKind::Unit,
+        ItemKind::Value => CompletionItemKind::Value,
+        ItemKind::Keyword => CompletionItemKind::Keyword,
+        ItemKind::Color => CompletionItemKind::Color,
+    };
+    let documentation = item.documentation.map(|contents| match contents {
+        Written::Markup { markdown, value } => Documentation::MarkupContent(MarkupContent {
+            kind: markup_kind(markdown),
+            value,
+        }),
+        Written::Text(value) => Documentation::String(value),
+    });
+    let (span, new_text) = item.edit;
+    CompletionItem {
+        label: item.label,
+        kind: Some(kind),
+        detail: item.detail,
+        documentation,
+        tags: item.deprecated.then(|| vec![CompletionItemTag::Deprecated]),
+        sort_text: item.sort_text,
+        insert_text_format: item.snippet.then_some(InsertTextFormat::Snippet),
+        text_edit: Some(
+            TextEdit {
+                range: super::convert::range(lines, span),
+                new_text,
+            }
+            .into(),
+        ),
+        command: item.retrigger.then(|| Command {
             title: "Suggest".to_owned(),
             command: "editor.action.triggerSuggest".to_owned(),
             ..Command::default()

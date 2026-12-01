@@ -1,0 +1,319 @@
+# rsvelte pack 1
+=== 0 example/src/routes/+page.svelte	completion.txt
+
+=== 77 src/lib/Splitpanes.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/internal/GatheringRound.svelte	completion.txt
+
+=== 2283 src/routes/+layout.svelte	completion.txt
+82:2 383 0 90628d037d9f4af1
+82:15 383 0 90628d037d9f4af1
+83:4 888 0 db74e8935ef2af45
+83:15 888 0 db74e8935ef2af45
+83:17 24 0 44b2a8f6b88df6c2
+83:45 24 0 024e06778b157b56
+84:4 888 0 e57fcf914f67eb66
+84:9 888 0 e57fcf914f67eb66
+84:11 187 0 0c12a931f4c82199
+84:30 0 0 e3b0c44298fc1c14
+85:4 888 0 1dd8e8c7bbf70847
+85:10 888 0 1dd8e8c7bbf70847
+85:12 52 0 76932ac137e5bcf9
+85:13 52 0 76932ac137e5bcf9
+86:4 888 0 a57317ae5e127c86
+86:19 888 0 a57317ae5e127c86
+86:21 9 0 fe787afb307052a4
+86:25 9 0 fe787afb307052a4
+87:4 888 0 d72f0b179760ebe4
+87:19 888 0 d72f0b179760ebe4
+87:21 6 0 75e7e9f6e7e4f63e
+87:51 6 0 3ae4c474b35d9fd0
+90:2 383 0 b3dcb80d643d6b6b
+90:16 383 0 b3dcb80d643d6b6b
+91:4 888 0 bc09916b868cfd55
+91:9 888 0 bc09916b868cfd55
+91:11 187 0 bb88bf73195369ac
+91:15 0 0 e3b0c44298fc1c14
+94:2 383 0 e548792ea8a0984f
+94:12 383 0 e548792ea8a0984f
+95:4 888 0 ee37ca524ac9cd33
+95:9 888 0 ee37ca524ac9cd33
+95:11 187 0 e7a3534180c3201a
+95:15 0 0 e3b0c44298fc1c14
+96:4 888 0 2d260cbb28b81975
+96:13 888 0 2d260cbb28b81975
+96:15 60 0 34bcd0e5c359340b
+96:21 60 0 34bcd0e5c359340b
+97:4 888 0 c42849be4588b75b
+97:15 888 0 c42849be4588b75b
+97:17 51 0 d961fb7266a665c1
+97:20 51 0 955a0c96e71c6af8
+98:4 888 0 f4c5d26655608f8b
+98:18 888 0 f4c5d26655608f8b
+98:20 51 0 36f81271975fa591
+98:23 51 0 75332ab509153100
+99:4 888 0 3cbb9f036b1643e4
+99:14 888 0 3cbb9f036b1643e4
+99:16 9 0 e2962e1497d97adf
+99:22 9 0 e2962e1497d97adf
+102:2 383 0 f6efd2739ed15f44
+102:28 383 0 f6efd2739ed15f44
+103:4 888 0 42386fcfe156e04f
+103:19 888 0 42386fcfe156e04f
+103:21 22 0 a35d8f0497191500
+103:27 22 0 a35d8f0497191500
+104:4 888 0 fec42710b6737f17
+104:15 888 0 fec42710b6737f17
+104:17 21 0 c5c2f4f390844901
+104:23 21 0 c5c2f4f390844901
+105:4 888 0 e29b5cd1867fb47e
+105:9 888 0 e29b5cd1867fb47e
+105:11 187 0 f8c616efdddc0aed
+105:35 0 0 e3b0c44298fc1c14
+106:4 888 0 ab4dc442d04beaea
+106:11 888 0 ab4dc442d04beaea
+106:13 54 0 d9bf91f9116e0100
+106:17 54 0 d9bf91f9116e0100
+107:4 888 0 b38800ddcceb8217
+107:12 888 0 b38800ddcceb8217
+107:14 13 0 a06d3ab798a91f0e
+107:22 13 0 a06d3ab798a91f0e
+108:4 888 0 b0578def4d61d31e
+108:13 888 0 b0578def4d61d31e
+108:15 60 0 c0dddc4a0b1e54e2
+108:18 60 0 e62e09fe07a37256
+111:2 383 0 ebdac122159443a1
+111:19 383 0 ebdac122159443a1
+112:4 888 0 b96abdc5254a2b42
+112:13 888 0 b96abdc5254a2b42
+
+=== 0 src/routes/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/add-remove-panes/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/change-orientation/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/change-orientation/code.svelte	completion.txt
+
+=== 0 src/routes/examples/default-size/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/default-size/code.svelte	completion.txt
+
+=== 0 src/routes/examples/disable-dbl-click/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/disable-dbl-click/code.svelte	completion.txt
+
+=== 0 src/routes/examples/listen-to-events/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/listen-to-events/code.svelte	completion.txt
+
+=== 0 src/routes/examples/lock-layout/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/lock-layout/code.svelte	completion.txt
+
+=== 0 src/routes/examples/min-max/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/min-max/code.svelte	completion.txt
+
+=== 0 src/routes/examples/prog-resize/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/prog-resize/code.svelte	completion.txt
+
+=== 0 src/routes/examples/push-other-panes/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/push-other-panes/code.svelte	completion.txt
+
+=== 0 src/routes/examples/reordering-panes/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/reordering-panes/code.svelte	completion.txt
+
+=== 0 src/routes/examples/snap/middle/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/snap/middle/code.svelte	completion.txt
+
+=== 0 src/routes/examples/snap/min-max/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/snap/min-max/code.svelte	completion.txt
+
+=== 0 src/routes/examples/snap/simple/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/snap/simple/code.svelte	completion.txt
+
+=== 0 src/routes/examples/styling/app-layout/+page.svelte	completion.txt
+
+=== 2312 src/routes/examples/styling/app-layout/code.svelte	completion.txt
+38:2 392 0 16672e65abbe4b2f
+38:13 392 0 c72d719d927560ba
+38:26 391 0 ac630945e509cec7
+39:4 1102 0 b4c505cf506a66bf
+39:21 1101 0 2af17406814c3826
+40:6 1114 0 536358bd31d7ee75
+40:22 1114 0 d33b7343d6740bb1
+40:24 250 0 71b79081d00c5880
+40:31 0 0 e3b0c44298fc1c14
+42:4 1102 0 eef9f6ad24085151
+42:25 1101 0 b9e6826b364738d9
+43:6 1114 0 d51e28c8692fa0da
+43:22 1114 0 6af8cc867a8a65c4
+43:24 250 0 c7802458fbdbac4f
+43:28 0 0 e3b0c44298fc1c14
+44:6 1114 0 71a995d4732533ec
+44:14 1114 0 ca03cb1822c6b1dd
+44:16 54 0 0ac722736a44e8d8
+44:24 54 0 0ac722736a44e8d8
+46:6 1102 0 1b9e42a863473626
+46:7 1102 0 8ac2f3a708c4820f
+46:14 1102 0 2abf859889300413
+47:8 1114 0 efc3bc80ad59f418
+47:15 1114 0 cf487d138a6245ca
+47:17 53 0 0d118dfca78abed5
+47:19 0 0 e3b0c44298fc1c14
+48:8 1114 0 ad56cd25d6a88fa3
+48:16 1114 0 230d5e5fb0413eb6
+48:18 54 0 f9ff547a966735d7
+48:26 54 0 f9ff547a966735d7
+49:8 1114 0 be39812a400ba149
+49:12 1114 0 17808df7f4ec54fa
+49:14 94 0 455844dca7aa3433
+49:15 94 0 455844dca7aa3433
+50:8 1114 0 6a7887f3754d66e2
+50:11 1114 0 f01382f9d6c95fa6
+50:13 94 0 bbb9eccca6aeb7d7
+50:14 94 0 bbb9eccca6aeb7d7
+51:8 1114 0 3eb3e1696c1a43c4
+51:18 1114 0 b4f3bbc1bd41c520
+51:20 84 0 255bf210cf3a29ca
+51:32 84 0 094e54392d28333e
+52:8 1114 0 99f75947fa4d7660
+52:24 1114 0 52715bd7b9758f97
+52:26 249 0 42051ea15d9ce8fa
+52:33 0 0 e3b0c44298fc1c14
+53:8 1114 0 37fe03283aa0a958
+53:15 1114 0 d31cde9caa6886e3
+53:17 47 0 769ad7c208533d22
+53:18 47 0 769ad7c208533d22
+54:8 1114 0 55db45a536f29b9e
+54:15 1114 0 f205f8bb489c8a8b
+54:17 48 0 5fc01c65d7574339
+54:18 48 0 5fc01c65d7574339
+56:6 1102 0 aa30e9a1876f4783
+56:7 1102 0 cc9ad6392176da89
+56:13 1102 0 0c158a6bd198a8ac
+56:20 1102 0 e02d86c78d901a8c
+57:8 1114 0 a630507cf060c35b
+57:15 1114 0 e871b04c92c9b4c7
+57:17 47 0 bc1c2b986af5883f
+57:18 47 0 bc1c2b986af5883f
+59:6 1102 0 98822e90b588dac0
+59:7 1102 0 bfbfe9e091c0acd8
+59:36 1102 0 91d51ec8c7ace182
+60:8 1114 0 6e98819d48212209
+60:15 1114 0 a1f4a960f128077b
+60:17 48 0 e747fd9276d4bfde
+60:18 48 0 e747fd9276d4bfde
+64:2 392 0 c13ecdfff5c01f53
+64:15 391 0 6f98346a48573223
+65:4 1102 0 2bb583dca4fe8490
+65:5 1102 0 7d4bd810e831b247
+65:29 1102 0 490148e8c910343e
+65:50 1101 0 3405e4fe5bd5ba33
+65:57 1102 0 4df6a43c0bf5df79
+66:6 1114 0 9ad57d18a4a51f24
+66:10 1114 0 d6d353e2932cacba
+66:12 94 0 8db42d68ce2299a2
+66:16 94 0 87670f260d18cc8f
+
+=== 0 src/routes/examples/styling/splitters/+page.svelte	completion.txt
+
+=== 2312 src/routes/examples/styling/splitters/code.svelte	completion.txt
+29:2 390 0 9fa226622b2f271f
+29:13 390 0 73b89f345b087e18
+29:22 389 0 6177eaef651c921b
+30:4 1100 0 57dbe66ec3a311a3
+30:21 1099 0 b404553e2b6daba1
+31:6 1112 0 71120c1511cec893
+31:22 1112 0 29d94ee1a3469896
+31:24 249 0 3800305a0343ed3e
+31:31 0 0 e3b0c44298fc1c14
+33:4 1100 0 d12c84c40c0120b7
+33:25 1099 0 f3b39aa208da080a
+34:6 1112 0 ada5a119ba475c23
+34:22 1112 0 aaae04bbdf03c92c
+34:24 249 0 10e70579c07cf990
+34:28 0 0 e3b0c44298fc1c14
+35:6 1112 0 9a000e7e68c591c7
+35:14 1112 0 b36502dca274df76
+35:16 54 0 262b83da0d63d230
+35:24 54 0 262b83da0d63d230
+36:6 1100 0 5e1d9a5bcb92ecf4
+36:7 1100 0 64eb8ffd38440f4a
+36:14 1100 0 7be074b3291a9257
+37:8 1112 0 89017286408d6cbf
+37:15 1112 0 fe556b8834bda48e
+37:17 53 0 ba304e76351f26f4
+37:19 0 0 e3b0c44298fc1c14
+38:8 1112 0 c5e798a543b16fb4
+38:16 1112 0 ddeec8b45fbbbe2a
+38:18 54 0 c24bf9328f1b8fec
+38:26 54 0 c24bf9328f1b8fec
+39:8 1112 0 aab2f498a3230291
+39:12 1112 0 6498b0a84a6bf058
+39:14 94 0 bfe7ede65972414a
+39:15 94 0 bfe7ede65972414a
+40:8 1112 0 30cc34852b289afa
+40:11 1112 0 5bf00603004246d8
+40:13 94 0 b8553fe1b9f88e36
+40:14 94 0 b8553fe1b9f88e36
+41:8 1112 0 1ac7ca3b1e392f92
+41:18 1112 0 5a685069201f6662
+41:20 84 0 ff939c0d28153fb6
+41:32 84 0 e6c0f248a296f201
+42:8 1112 0 d8fc2c053f57407c
+42:24 1112 0 ae1a3a94167bf543
+42:26 249 0 fa1ed58f1482cc93
+42:46 0 0 e3b0c44298fc1c14
+43:8 1112 0 b8341131c8788dbf
+43:15 1112 0 c8aee598766abcfa
+43:17 47 0 1aaab40643be77ec
+43:18 47 0 1aaab40643be77ec
+44:8 1112 0 e4a6d6275b02a06e
+44:15 1112 0 aacd8925e8b59fa3
+44:17 48 0 b1724b2dbf85e6ed
+44:18 48 0 b1724b2dbf85e6ed
+46:6 1100 0 37974b7ab12a490c
+46:7 1100 0 6440e9fd9596f4db
+46:13 1100 0 6249a63312b68f23
+46:20 1100 0 65b19e7dd51c43a4
+47:8 1112 0 ac4cc44fd8561741
+47:15 1112 0 88f2cf879bc140b3
+47:17 47 0 d2ba1fba3df0e143
+47:18 47 0 d2ba1fba3df0e143
+49:6 1100 0 18f766b985f3defc
+49:7 1100 0 52921bb2720ff939
+49:36 1100 0 84c42af406e2254f
+50:8 1112 0 080c3cdbd6ef570e
+50:15 1112 0 a599c395b1153ff4
+50:17 48 0 58aadcc3713738cd
+50:18 48 0 58aadcc3713738cd
+54:2 390 0 47b2d472aaec6d44
+54:11 389 0 ddaec45b3e4392bc
+55:4 1100 0 2205f388289f7ffa
+55:5 1100 0 5394be24b0453245
+55:29 1100 0 f29a0cf8a37bf218
+55:50 1099 0 607981dff00865ae
+55:57 1100 0 e0f888662f615893
+56:6 1112 0 e3e67e2daf79480a
+56:10 1112 0 1fd77270c18d9579
+56:12 94 0 ef551003ee312364
+56:17 94 0 e1a4d19e708ad742
+
+=== 0 src/routes/examples/toggle-panes/+page.svelte	completion.txt
+
+=== 0 src/routes/examples/toggle-panes/code.svelte	completion.txt
+
+=== 0 src/routes/minified-size/+page.svelte	completion.txt
+
+=== 0 src/routes/test/+page.svelte	completion.txt
+
