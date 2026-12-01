@@ -50,7 +50,12 @@ fn the_package_does_what_svelte_compiler_and_the_executable_do() {
     let (addon, executable) = built();
     let package = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../apps/rsvelte");
     let output = Command::new("node")
-        .args(["--test", "compiler.test.ts", "command.test.ts"])
+        .args([
+            "--test",
+            "compiler.test.ts",
+            "command.test.ts",
+            "format.test.ts",
+        ])
         .current_dir(&package)
         .env("RSVELTE_BINDING", addon)
         .env("RSVELTE_COMMAND", executable)

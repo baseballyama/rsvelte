@@ -3,9 +3,11 @@
 
 use std::any::Any;
 use std::panic::AssertUnwindSafe;
+use std::path::Path;
 use std::process::ExitCode;
 use std::sync::Arc;
 
+use oxc_diagnostics::OxcDiagnostic;
 use oxc_formatter::JsFormatOptions;
 use oxfmt::{HostFormatter, HostFormatters, Language};
 use rsvelte_kernel::performance::stack;
@@ -32,6 +34,22 @@ pub(crate) fn format(arguments: &[String]) -> ExitCode {
         .with_hosts(hosts())
         .run();
     ExitCode::from(result.exit_code())
+}
+
+/// One document formatted as oxfmt's JavaScript `format()` formats it, with what `rsvelte format`
+/// adds: `options` is its configuration as JSON, and a relative path resolves against the current
+/// directory.
+///
+/// # Errors
+/// oxfmt's errors for the document.
+pub fn format_document(
+    path: &Path,
+    text: &str,
+    options: Value,
+) -> Result<String, Vec<OxcDiagnostic>> {
+    let cwd = std::env::current_dir()
+        .map_err(|e| vec![OxcDiagnostic::error(format!("current directory: {e}"))])?;
+    oxfmt::document::format_with_options(path, text, options, &cwd, hosts())
 }
 
 /// What `rsvelte format` adds to oxfmt: the Svelte formatter, the project's Tailwind CSS sorter

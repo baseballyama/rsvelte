@@ -11,6 +11,7 @@ use crate::{Installation, configuration, configured_registry, usage};
 
 mod combined;
 mod format;
+pub use format::format_document;
 mod help;
 mod host_lint;
 mod language_server;
