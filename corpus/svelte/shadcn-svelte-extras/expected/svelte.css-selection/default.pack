@@ -1,0 +1,1530 @@
+# rsvelte pack 1
+=== 0 src/lib/components/add.svelte	selection.txt
+
+=== 0 src/lib/components/button.svelte	selection.txt
+
+=== 0 src/lib/components/carbon-ads.svelte	selection.txt
+
+=== 0 src/lib/components/copy-markdown-button.svelte	selection.txt
+
+=== 0 src/lib/components/delayed.svelte	selection.txt
+
+=== 0 src/lib/components/demo.svelte	selection.txt
+
+=== 0 src/lib/components/docs-sidebar.svelte	selection.txt
+
+=== 0 src/lib/components/docs/code.svelte	selection.txt
+
+=== 0 src/lib/components/docs/command/command.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/code-block.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/configure-device.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/editor-file-tree.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/file-drop-zone.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/github-merge.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/phone-number-setting.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/pm-command.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/review-form.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/signup-form.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/stepper-example.svelte	selection.txt
+
+=== 0 src/lib/components/docs/examples/terminal.svelte	selection.txt
+
+=== 0 src/lib/components/docs/installation-setup-tabs.svelte	selection.txt
+
+=== 633 src/lib/components/docs/jsrepo-command.svelte	selection.txt
+100:1 100:1-100:23 100:1-103:2
+100:23 100:1-100:23 100:1-103:2
+101:2 101:2-101:20 101:2-101:26 100:25-103:1 100:24-103:2 100:1-103:2
+101:20 101:2-101:20 101:2-101:26 100:25-103:1 100:24-103:2 100:1-103:2
+101:22 101:22-101:26 101:2-101:26 100:25-103:1 100:24-103:2 100:1-103:2
+101:26 101:22-101:26 101:2-101:26 100:25-103:1 100:24-103:2 100:1-103:2
+102:2 102:2-102:17 102:2-102:23 100:25-103:1 100:24-103:2 100:1-103:2
+102:17 102:2-102:17 102:2-102:23 100:25-103:1 100:24-103:2 100:1-103:2
+102:19 102:19-102:23 102:2-102:23 100:25-103:1 100:24-103:2 100:1-103:2
+102:23 102:19-102:23 102:2-102:23 100:25-103:1 100:24-103:2 100:1-103:2
+
+=== 0 src/lib/components/icons/apple.svelte	selection.txt
+
+=== 0 src/lib/components/icons/css.svelte	selection.txt
+
+=== 0 src/lib/components/icons/github.svelte	selection.txt
+
+=== 0 src/lib/components/icons/mcp.svelte	selection.txt
+
+=== 0 src/lib/components/icons/svelte.svelte	selection.txt
+
+=== 0 src/lib/components/icons/typescript.svelte	selection.txt
+
+=== 0 src/lib/components/installation.svelte	selection.txt
+
+=== 0 src/lib/components/layout-toggle.svelte	selection.txt
+
+=== 0 src/lib/components/logo.svelte	selection.txt
+
+=== 0 src/lib/components/logos/anthropic.svelte	selection.txt
+
+=== 0 src/lib/components/logos/azure-devops.svelte	selection.txt
+
+=== 0 src/lib/components/logos/bitbucket.svelte	selection.txt
+
+=== 0 src/lib/components/logos/bun.svelte	selection.txt
+
+=== 0 src/lib/components/logos/finalchat.svelte	selection.txt
+
+=== 0 src/lib/components/logos/github.svelte	selection.txt
+
+=== 0 src/lib/components/logos/gitlab.svelte	selection.txt
+
+=== 0 src/lib/components/logos/jsrepo.svelte	selection.txt
+
+=== 0 src/lib/components/logos/markdown.svelte	selection.txt
+
+=== 0 src/lib/components/logos/npm.svelte	selection.txt
+
+=== 0 src/lib/components/logos/openai.svelte	selection.txt
+
+=== 0 src/lib/components/logos/pnpm.svelte	selection.txt
+
+=== 0 src/lib/components/logos/shadcn-svelte.svelte	selection.txt
+
+=== 0 src/lib/components/logos/yarn.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/a.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/blockquote.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/blueprint.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/figcaption.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/h1.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/h2.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/h3.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/h4.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/h5.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/h6.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/hr.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/img.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/li.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/ol.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/p.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/pre.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/strong.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/table.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/td.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/th.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/tr.svelte	selection.txt
+
+=== 0 src/lib/components/mdsx/ul.svelte	selection.txt
+
+=== 0 src/lib/components/mobile-sheet.svelte	selection.txt
+
+=== 0 src/lib/components/page-wrapper.svelte	selection.txt
+
+=== 0 src/lib/components/playground.svelte	selection.txt
+
+=== 0 src/lib/components/search-button.svelte	selection.txt
+
+=== 0 src/lib/components/shadcn-svelte-extras.svelte	selection.txt
+
+=== 0 src/lib/components/site-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-agent-logo.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-agent-option.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-copy-init.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-docs-link.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-installer-option.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-registry-option.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-group-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-installer-logo.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-provider.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add-registry-logo.svelte	selection.txt
+
+=== 0 src/lib/components/ui/add/add.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-media.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert/alert-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert/alert-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert/alert-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert/alert.svelte	selection.txt
+
+=== 0 src/lib/components/ui/aspect-ratio/aspect-ratio.svelte	selection.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-badge.svelte	selection.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	selection.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-group-count.svelte	selection.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	selection.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	selection.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	selection.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	selection.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	selection.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	selection.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	selection.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb.svelte	selection.txt
+
+=== 0 src/lib/components/ui/button-group/button-group-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/button-group/button-group-text.svelte	selection.txt
+
+=== 0 src/lib/components/ui/button-group/button-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-caption.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-cell.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-day.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid-body.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid-head.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid-row.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-head-cell.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-heading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-month-select.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-month.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-months.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-nav.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-next-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-prev-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-year-select.svelte	selection.txt
+
+=== 0 src/lib/components/ui/calendar/calendar.svelte	selection.txt
+
+=== 0 src/lib/components/ui/card/card-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/card/card-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/card/card-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/card/card-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/card/card-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/card/card-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/card/card.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-next.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-previous.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel.svelte	selection.txt
+
+=== 0 src/lib/components/ui/chart/chart-container.svelte	selection.txt
+
+=== 0 src/lib/components/ui/chart/chart-style.svelte	selection.txt
+
+=== 0 src/lib/components/ui/chart/chart-tooltip.svelte	selection.txt
+
+=== 0 src/lib/components/ui/chat/chat-bubble-avatar.svelte	selection.txt
+
+=== 0 src/lib/components/ui/chat/chat-bubble-message.svelte	selection.txt
+
+=== 0 src/lib/components/ui/chat/chat-bubble.svelte	selection.txt
+
+=== 0 src/lib/components/ui/chat/chat-list.svelte	selection.txt
+
+=== 3245 src/lib/components/ui/chat/loading-dots.svelte	selection.txt
+15:1 15:1-15:5 15:1-20:2 15:1-40:2
+15:5 15:1-15:5 15:1-20:2 15:1-40:2
+16:2 16:2-16:16 16:2-16:30 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+16:16 16:2-16:16 16:2-16:30 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+16:18 16:18-16:30 16:2-16:30 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+16:30 16:18-16:30 16:2-16:30 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+17:2 17:2-17:20 17:2-17:26 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+17:20 17:2-17:20 17:2-17:26 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+17:22 17:22-17:26 17:2-17:26 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+17:26 17:22-17:26 17:2-17:26 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+18:2 18:2-18:27 18:2-18:37 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+18:27 18:2-18:27 18:2-18:37 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+18:29 18:29-18:37 18:2-18:37 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+18:37 18:29-18:37 18:2-18:37 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+19:2 19:2-19:21 19:2-19:27 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+19:21 19:2-19:21 19:2-19:27 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+19:23 19:23-19:27 19:2-19:27 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+19:27 19:23-19:27 19:2-19:27 15:7-20:1 15:6-20:2 15:1-20:2 15:1-40:2
+22:1 22:1-22:5 22:1-22:20 22:1-24:2 15:1-40:2
+22:5 22:5-22:20 22:1-22:20 22:1-24:2 15:1-40:2
+22:20 22:5-22:20 22:1-22:20 22:1-24:2 15:1-40:2
+23:2 23:2-23:17 23:2-23:23 22:22-24:1 22:21-24:2 22:1-24:2 15:1-40:2
+23:17 23:2-23:17 23:2-23:23 22:22-24:1 22:21-24:2 22:1-24:2 15:1-40:2
+23:19 23:19-23:23 23:2-23:23 22:22-24:1 22:21-24:2 22:1-24:2 15:1-40:2
+23:23 23:19-23:23 23:2-23:23 22:22-24:1 22:21-24:2 22:1-24:2 15:1-40:2
+26:1 26:1-26:5 26:1-26:20 26:1-28:2 15:1-40:2
+26:5 26:5-26:20 26:1-26:20 26:1-28:2 15:1-40:2
+26:20 26:5-26:20 26:1-26:20 26:1-28:2 15:1-40:2
+27:2 27:2-27:17 27:2-27:23 26:22-28:1 26:21-28:2 26:1-28:2 15:1-40:2
+27:17 27:2-27:17 27:2-27:23 26:22-28:1 26:21-28:2 26:1-28:2 15:1-40:2
+27:19 27:19-27:23 27:2-27:23 26:22-28:1 26:21-28:2 26:1-28:2 15:1-40:2
+27:23 27:19-27:23 27:2-27:23 26:22-28:1 26:21-28:2 26:1-28:2 15:1-40:2
+30:2 30:1-30:11 30:1-40:2 15:1-40:2
+32:3 32:3-32:10 32:3-32:15 31:6-33:2 31:5-33:3 31:2-33:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+32:10 32:3-32:10 32:3-32:15 31:6-33:2 31:5-33:3 31:2-33:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+32:12 32:12-32:15 32:3-32:15 31:6-33:2 31:5-33:3 31:2-33:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+32:15 32:12-32:15 32:3-32:15 31:6-33:2 31:5-33:3 31:2-33:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+35:3 35:3-35:10 35:3-35:13 34:7-36:2 34:6-36:3 34:2-36:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+35:10 35:3-35:10 35:3-35:13 34:7-36:2 34:6-36:3 34:2-36:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+35:12 35:12-35:13 35:3-35:13 34:7-36:2 34:6-36:3 34:2-36:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+35:13 35:12-35:13 35:3-35:13 34:7-36:2 34:6-36:3 34:2-36:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+38:3 38:3-38:10 38:3-38:15 37:6-39:2 37:5-39:3 37:2-39:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+38:10 38:3-38:10 38:3-38:15 37:6-39:2 37:5-39:3 37:2-39:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+38:12 38:12-38:15 38:3-38:15 37:6-39:2 37:5-39:3 37:2-39:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+38:15 38:12-38:15 38:3-38:15 37:6-39:2 37:5-39:3 37:2-39:3 30:26-40:1 30:25-40:2 30:1-40:2 15:1-40:2
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	selection.txt
+
+=== 0 src/lib/components/ui/code/code-copy-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/code/code-overflow.svelte	selection.txt
+
+=== 5784 src/lib/components/ui/code/code.svelte	selection.txt
+34:2 34:1-34:11 34:1-100:2
+36:1 36:1-36:15 36:1-43:2 34:1-100:2
+36:15 36:1-36:15 36:1-43:2 34:1-100:2
+37:2 37:2-37:30 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+37:30 37:2-37:30 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+38:3 38:3-38:8 38:3-38:38 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+38:8 38:3-38:8 38:3-38:38 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+38:10 38:10-38:13 38:10-38:27 38:3-38:38 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+38:38 38:28-38:38 38:3-38:38 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+39:3 39:3-39:13 39:3-39:54 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+39:13 39:3-39:13 39:3-39:54 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+39:15 39:15-39:18 39:15-39:43 39:3-39:54 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+39:54 39:44-39:54 39:3-39:54 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+40:3 40:3-40:14 40:3-40:56 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+40:14 40:3-40:14 40:3-40:56 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+40:16 40:16-40:19 40:16-40:45 40:3-40:56 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+40:56 40:46-40:56 40:3-40:56 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+41:3 41:3-41:18 41:3-41:64 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+41:18 41:3-41:18 41:3-41:64 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+41:20 41:20-41:23 41:20-41:53 41:3-41:64 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+41:64 41:54-41:64 41:3-41:64 37:32-42:2 37:31-42:3 37:2-42:3 36:17-43:1 36:16-43:2 36:1-43:2 34:1-100:2
+46:1 46:1-46:49 46:1-51:2 34:1-100:2
+46:49 46:1-46:49 46:1-51:2 34:1-100:2
+47:2 47:2-47:7 47:2-47:37 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+47:7 47:2-47:7 47:2-47:37 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+47:9 47:9-47:12 47:9-47:26 47:2-47:37 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+47:37 47:27-47:37 47:2-47:37 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+48:2 48:2-48:12 48:2-48:53 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+48:12 48:2-48:12 48:2-48:53 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+48:14 48:14-48:17 48:14-48:42 48:2-48:53 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+48:53 48:43-48:53 48:2-48:53 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+49:2 49:2-49:13 49:2-49:55 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+49:13 49:2-49:13 49:2-49:55 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+49:15 49:15-49:18 49:15-49:44 49:2-49:55 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+49:55 49:45-49:55 49:2-49:55 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+50:2 50:2-50:17 50:2-50:63 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+50:17 50:2-50:17 50:2-50:63 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+50:19 50:19-50:22 50:19-50:52 50:2-50:63 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+50:63 50:53-50:63 50:2-50:63 46:51-51:1 46:50-51:2 46:1-51:2 34:1-100:2
+53:1 53:1-53:19 53:1-55:2 34:1-100:2
+53:19 53:1-53:19 53:1-55:2 34:1-100:2
+54:3 54:2-54:8 53:21-55:1 53:20-55:2 53:1-55:2 34:1-100:2
+57:1 57:1-57:73 57:1-60:2 34:1-100:2
+57:73 57:1-57:73 57:1-60:2 34:1-100:2
+58:3 58:2-58:8 57:75-60:1 57:74-60:2 57:1-60:2 34:1-100:2
+59:2 59:2-59:12 59:2-59:30 57:75-60:1 57:74-60:2 57:1-60:2 34:1-100:2
+59:12 59:2-59:12 59:2-59:30 57:75-60:1 57:74-60:2 57:1-60:2 34:1-100:2
+59:14 59:14-59:17 59:14-59:30 59:2-59:30 57:75-60:1 57:74-60:2 57:1-60:2 34:1-100:2
+59:30 59:14-59:30 59:2-59:30 57:75-60:1 57:74-60:2 57:1-60:2 34:1-100:2
+62:1 62:1-62:24 62:1-66:2 34:1-100:2
+62:24 62:1-62:24 62:1-66:2 34:1-100:2
+63:3 63:2-63:8 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+64:2 64:2-64:15 64:2-64:21 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+64:15 64:2-64:15 64:2-64:21 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+64:17 64:17-64:21 64:2-64:21 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+64:21 64:17-64:21 64:2-64:21 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+65:2 65:2-65:22 65:2-65:29 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+65:22 65:2-65:22 65:2-65:29 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+65:24 65:24-65:29 65:2-65:29 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+65:29 65:24-65:29 65:2-65:29 62:26-66:1 62:25-66:2 62:1-66:2 34:1-100:2
+68:1 68:1-68:26 68:1-71:2 34:1-100:2
+68:26 68:1-68:26 68:1-71:2 34:1-100:2
+69:2 69:2-69:15 69:2-69:21 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+69:15 69:2-69:15 69:2-69:21 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+69:17 69:17-69:21 69:2-69:21 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+69:21 69:17-69:21 69:2-69:21 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+70:2 70:2-70:19 70:2-70:27 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+70:19 70:2-70:19 70:2-70:27 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+70:21 70:21-70:25 70:21-70:27 70:2-70:27 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+70:27 70:26-70:27 70:21-70:27 70:2-70:27 68:28-71:1 68:27-71:2 68:1-71:2 34:1-100:2
+73:1 73:1-73:40 73:1-80:2 34:1-100:2
+73:40 73:1-73:40 73:1-80:2 34:1-100:2
+74:2 74:2-74:9 74:2-74:24 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+74:9 74:2-74:9 74:2-74:24 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+74:11 74:11-74:18 74:11-74:24 74:2-74:24 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+74:24 74:11-74:24 74:2-74:24 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+75:2 75:2-75:19 75:2-75:25 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+75:19 75:2-75:19 75:2-75:25 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+75:21 75:21-75:25 75:2-75:25 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+75:25 75:21-75:25 75:2-75:25 73:42-80:1 73:41-80:2 73:1-80:2 34:1-100:2
+
+=== 0 src/lib/components/ui/collapsible/collapsible-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/collapsible/collapsible-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/collapsible/collapsible.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-loading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	selection.txt
+
+=== 0 src/lib/components/ui/confirm-delete-dialog/confirm-delete-dialog.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-checkbox-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-group-heading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-radio-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-radio-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-shortcut.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-sub-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-sub-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-sub.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu.svelte	selection.txt
+
+=== 0 src/lib/components/ui/copy-button/copy-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/data-table/flex-render.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-actions-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-code.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-fullscreen.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-group-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-refresh.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-size-desktop.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-size-mobile.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-size-tablet.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-preview.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo-tabs.svelte	selection.txt
+
+=== 0 src/lib/components/ui/demo/demo.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-close.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-close.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-nested.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-overlay.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/drawer/drawer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu.svelte	selection.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-list.svelte	selection.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-search.svelte	selection.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-skin-tone-selector.svelte	selection.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-viewport.svelte	selection.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker.svelte	selection.txt
+
+=== 0 src/lib/components/ui/empty/empty-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/empty/empty-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/empty/empty-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/empty/empty-media.svelte	selection.txt
+
+=== 0 src/lib/components/ui/empty/empty-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/empty/empty.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field-set/field-set-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field-set/field-set-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field-set/field-set-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field-set/field-set.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-error.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-legend.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-set.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/field/field.svelte	selection.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone-drag-overlay.svelte	selection.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone-textarea.svelte	selection.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-element-field.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-field-errors.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-field.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-fieldset.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/form/form-legend.svelte	selection.txt
+
+=== 0 src/lib/components/ui/github-button/github-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-cancel.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-controls.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-crop.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-cropper.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-dialog.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-preview.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-upload-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-addon.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-text.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-textarea.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-group/input-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-slot.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	selection.txt
+
+=== 945 src/lib/components/ui/ipv4address-input/ipv4address-input-input.svelte	selection.txt
+127:1 127:1-127:11 127:1-127:38 127:1-128:38 127:1-131:2
+127:11 127:11-127:38 127:1-127:38 127:1-128:38 127:1-131:2
+127:38 127:13-127:38 127:11-127:38 127:1-127:38 127:1-128:38 127:1-131:2
+128:1 128:1-128:11 128:1-128:38 127:1-128:38 127:1-131:2
+128:11 128:11-128:38 128:1-128:38 127:1-128:38 127:1-131:2
+128:38 128:13-128:38 128:11-128:38 128:1-128:38 127:1-128:38 127:1-131:2
+129:2 129:2-129:20 129:2-129:26 128:40-131:1 128:39-131:2 127:1-131:2
+129:20 129:2-129:20 129:2-129:26 128:40-131:1 128:39-131:2 127:1-131:2
+129:22 129:22-129:26 129:2-129:26 128:40-131:1 128:39-131:2 127:1-131:2
+129:26 129:22-129:26 129:2-129:26 128:40-131:1 128:39-131:2 127:1-131:2
+130:2 130:2-130:8 130:2-130:11 128:40-131:1 128:39-131:2 127:1-131:2
+130:8 130:2-130:8 130:2-130:11 128:40-131:1 128:39-131:2 127:1-131:2
+130:10 130:10-130:11 130:2-130:11 128:40-131:1 128:39-131:2 127:1-131:2
+130:11 130:10-130:11 130:2-130:11 128:40-131:1 128:39-131:2 127:1-131:2
+
+=== 0 src/lib/components/ui/ipv4address-input/ipv4address-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-actions.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-media.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/item/item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/kbd/kbd-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/kbd/kbd.svelte	selection.txt
+
+=== 0 src/lib/components/ui/language-switcher/language-switcher.svelte	selection.txt
+
+=== 0 src/lib/components/ui/light-switch/light-switch.svelte	selection.txt
+
+=== 0 src/lib/components/ui/link/link.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-checkbox-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-group-heading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-menu.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-radio-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-radio-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-shortcut.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-sub-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-sub-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-sub.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/menubar/menubar.svelte	selection.txt
+
+=== 0 src/lib/components/ui/meter/meter.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal-nested-root.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/modal/modal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/native-select/native-select-opt-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/native-select/native-select-option.svelte	selection.txt
+
+=== 0 src/lib/components/ui/native-select/native-select.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-indicator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-link.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-list.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-viewport.svelte	selection.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu.svelte	selection.txt
+
+=== 0 src/lib/components/ui/nlp-date-input/nlp-date-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/number-field/number-field-decrement.svelte	selection.txt
+
+=== 0 src/lib/components/ui/number-field/number-field-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/number-field/number-field-increment.svelte	selection.txt
+
+=== 1756 src/lib/components/ui/number-field/number-field-input.svelte	selection.txt
+23:1 23:1-23:6 23:1-23:21 23:1-26:2 23:1-32:2
+23:6 23:6-23:21 23:1-23:21 23:1-26:2 23:1-32:2
+23:21 23:6-23:21 23:1-23:21 23:1-26:2 23:1-32:2
+24:2 24:2-24:12 24:2-24:18 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+24:12 24:2-24:12 24:2-24:18 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+24:14 24:14-24:18 24:2-24:18 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+24:18 24:14-24:18 24:2-24:18 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+25:2 25:2-25:17 25:2-25:28 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+25:17 25:2-25:17 25:2-25:28 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+25:19 25:19-25:28 25:2-25:28 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+25:28 25:19-25:28 25:2-25:28 23:23-26:1 23:22-26:2 23:1-26:2 23:1-32:2
+28:1 28:1-28:6 28:1-28:48 28:1-29:48 28:1-32:2 23:1-32:2
+28:6 28:6-28:21 28:1-28:48 28:1-29:48 28:1-32:2 23:1-32:2
+28:21 28:21-28:48 28:1-28:48 28:1-29:48 28:1-32:2 23:1-32:2
+28:48 28:23-28:48 28:21-28:48 28:1-28:48 28:1-29:48 28:1-32:2 23:1-32:2
+29:1 29:1-29:6 29:1-29:48 28:1-29:48 28:1-32:2 23:1-32:2
+29:6 29:6-29:21 29:1-29:48 28:1-29:48 28:1-32:2 23:1-32:2
+29:21 29:21-29:48 29:1-29:48 28:1-29:48 28:1-32:2 23:1-32:2
+29:48 29:23-29:48 29:21-29:48 29:1-29:48 28:1-29:48 28:1-32:2 23:1-32:2
+30:2 30:2-30:20 30:2-30:26 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+30:20 30:2-30:20 30:2-30:26 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+30:22 30:22-30:26 30:2-30:26 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+30:26 30:22-30:26 30:2-30:26 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+31:2 31:2-31:8 31:2-31:11 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+31:8 31:2-31:8 31:2-31:11 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+31:10 31:10-31:11 31:2-31:11 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+31:11 31:10-31:11 31:2-31:11 29:50-32:1 29:49-32:2 28:1-32:2 23:1-32:2
+
+=== 0 src/lib/components/ui/number-field/number-field.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-ellipsis.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-link.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-next-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-next.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-prev-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-previous.svelte	selection.txt
+
+=== 0 src/lib/components/ui/pagination/pagination.svelte	selection.txt
+
+=== 0 src/lib/components/ui/password/password-copy.svelte	selection.txt
+
+=== 0 src/lib/components/ui/password/password-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/password/password-strength.svelte	selection.txt
+
+=== 0 src/lib/components/ui/password/password-toggle-visibility.svelte	selection.txt
+
+=== 0 src/lib/components/ui/password/password.svelte	selection.txt
+
+=== 0 src/lib/components/ui/phone-input/country-selector.svelte	selection.txt
+
+=== 0 src/lib/components/ui/phone-input/flag.svelte	selection.txt
+
+=== 0 src/lib/components/ui/phone-input/phone-input.svelte	selection.txt
+
+=== 546 src/lib/components/ui/pm-command/pm-command.svelte	selection.txt
+88:1 88:1-88:14 88:1-91:2
+88:14 88:2-88:14 88:1-88:14 88:1-91:2
+89:2 89:2-89:20 89:2-89:26 88:16-91:1 88:15-91:2 88:1-91:2
+89:20 89:2-89:20 89:2-89:26 88:16-91:1 88:15-91:2 88:1-91:2
+89:22 89:22-89:26 89:2-89:26 88:16-91:1 88:15-91:2 88:1-91:2
+89:26 89:22-89:26 89:2-89:26 88:16-91:1 88:15-91:2 88:1-91:2
+90:2 90:2-90:17 90:2-90:23 88:16-91:1 88:15-91:2 88:1-91:2
+90:17 90:2-90:17 90:2-90:23 88:16-91:1 88:15-91:2 88:1-91:2
+90:19 90:19-90:23 90:2-90:23 88:16-91:1 88:15-91:2 88:1-91:2
+90:23 90:19-90:23 90:2-90:23 88:16-91:1 88:15-91:2 88:1-91:2
+
+=== 0 src/lib/components/ui/popover/popover-close.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover.svelte	selection.txt
+
+=== 0 src/lib/components/ui/prev-next/next.svelte	selection.txt
+
+=== 0 src/lib/components/ui/prev-next/prev-next.svelte	selection.txt
+
+=== 0 src/lib/components/ui/prev-next/previous.svelte	selection.txt
+
+=== 0 src/lib/components/ui/progress/progress.svelte	selection.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-caption.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-cell.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-day.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-body.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-head.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-row.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-head-cell.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-heading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-month-select.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-month.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-next-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-prev-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-year-select.svelte	selection.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar.svelte	selection.txt
+
+=== 0 src/lib/components/ui/rename/rename-cancel.svelte	selection.txt
+
+=== 0 src/lib/components/ui/rename/rename-edit.svelte	selection.txt
+
+=== 0 src/lib/components/ui/rename/rename-provider.svelte	selection.txt
+
+=== 0 src/lib/components/ui/rename/rename-save.svelte	selection.txt
+
+=== 0 src/lib/components/ui/rename/rename.svelte	selection.txt
+
+=== 0 src/lib/components/ui/resizable/resizable-handle.svelte	selection.txt
+
+=== 0 src/lib/components/ui/resizable/resizable-pane-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	selection.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select.svelte	selection.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/shadcn-svelte-spinner/spinner.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-close.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sheet/sheet.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	selection.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	selection.txt
+
+=== 0 src/lib/components/ui/slider/slider.svelte	selection.txt
+
+=== 0 src/lib/components/ui/snippet/snippet.svelte	selection.txt
+
+=== 0 src/lib/components/ui/sonner/sonner.svelte	selection.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-select-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-select-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-select.svelte	selection.txt
+
+=== 0 src/lib/components/ui/split-button/split-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/star-rating/star-rating-star.svelte	selection.txt
+
+=== 0 src/lib/components/ui/star-rating/star-rating.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-indicator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-nav.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-next.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-previous.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/stepper/stepper.svelte	selection.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table-body.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table-caption.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table-cell.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table-head.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table-row.svelte	selection.txt
+
+=== 0 src/lib/components/ui/table/table.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tags-input/tags-input-suggestion.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tags-input/tags-input-tag.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tags-input/tags-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-animated-span.svelte	selection.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-loading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-loop.svelte	selection.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-typing-animation.svelte	selection.txt
+
+=== 0 src/lib/components/ui/terminal/terminal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	selection.txt
+
+=== 0 src/lib/components/ui/theme-selector/theme-selector.svelte	selection.txt
+
+=== 0 src/lib/components/ui/toc/toc.svelte	selection.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/toggle/toggle.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-portal.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-provider.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tree-view/tree-view-file.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tree-view/tree-view-folder.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tree-view/tree-view.svelte	selection.txt
+
+=== 0 src/lib/components/ui/underline-tabs/underline-tabs-content.svelte	selection.txt
+
+=== 986 src/lib/components/ui/underline-tabs/underline-tabs-list.svelte	selection.txt
+25:1 25:1-25:43 25:1-28:2 25:1-32:2
+25:43 25:1-25:43 25:1-28:2 25:1-32:2
+26:2 26:2-26:20 26:2-26:26 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+26:20 26:2-26:20 26:2-26:26 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+26:22 26:22-26:26 26:2-26:26 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+26:26 26:22-26:26 26:2-26:26 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+27:2 27:2-27:17 27:2-27:23 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+27:17 27:2-27:17 27:2-27:23 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+27:19 27:19-27:23 27:2-27:23 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+27:23 27:19-27:23 27:2-27:23 25:45-28:1 25:44-28:2 25:1-28:2 25:1-32:2
+30:1 30:1-30:62 30:1-32:2 25:1-32:2
+30:62 30:1-30:62 30:1-32:2 25:1-32:2
+31:2 31:2-31:9 31:2-31:15 30:64-32:1 30:63-32:2 30:1-32:2 25:1-32:2
+31:9 31:2-31:9 31:2-31:15 30:64-32:1 30:63-32:2 30:1-32:2 25:1-32:2
+31:11 31:11-31:15 31:2-31:15 30:64-32:1 30:63-32:2 30:1-32:2 25:1-32:2
+31:15 31:11-31:15 31:2-31:15 30:64-32:1 30:63-32:2 30:1-32:2 25:1-32:2
+
+=== 0 src/lib/components/ui/underline-tabs/underline-tabs-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/underline-tabs/underline-tabs.svelte	selection.txt
+
+=== 0 src/lib/components/ui/window/window.svelte	selection.txt
+
+=== 0 src/lib/demos/active.svelte	selection.txt
+
+=== 0 src/lib/demos/button-loading.svelte	selection.txt
+
+=== 0 src/lib/demos/button-on-click-promise.svelte	selection.txt
+
+=== 0 src/lib/demos/button.svelte	selection.txt
+
+=== 0 src/lib/demos/chat.svelte	selection.txt
+
+=== 0 src/lib/demos/code-block.svelte	selection.txt
+
+=== 0 src/lib/demos/code-copy-button.svelte	selection.txt
+
+=== 0 src/lib/demos/code-highlight-lines.svelte	selection.txt
+
+=== 0 src/lib/demos/code-no-line-numbers.svelte	selection.txt
+
+=== 0 src/lib/demos/code-overflow.svelte	selection.txt
+
+=== 0 src/lib/demos/code-variants.svelte	selection.txt
+
+=== 0 src/lib/demos/code.svelte	selection.txt
+
+=== 0 src/lib/demos/confirm-delete-dialog-skip-confirmation.svelte	selection.txt
+
+=== 0 src/lib/demos/confirm-delete-dialog-with-text.svelte	selection.txt
+
+=== 0 src/lib/demos/confirm-delete-dialog.svelte	selection.txt
+
+=== 0 src/lib/demos/copy-button-icon.svelte	selection.txt
+
+=== 0 src/lib/demos/copy-button-with-text.svelte	selection.txt
+
+=== 0 src/lib/demos/copy-button.svelte	selection.txt
+
+=== 0 src/lib/demos/emoji-picker-footer.svelte	selection.txt
+
+=== 0 src/lib/demos/emoji-picker-popover.svelte	selection.txt
+
+=== 0 src/lib/demos/emoji-picker-recents.svelte	selection.txt
+
+=== 0 src/lib/demos/emoji-picker-skin.svelte	selection.txt
+
+=== 0 src/lib/demos/emoji-picker.svelte	selection.txt
+
+=== 0 src/lib/demos/field-set-destructive.svelte	selection.txt
+
+=== 0 src/lib/demos/field-set.svelte	selection.txt
+
+=== 0 src/lib/demos/file-drop-zone-drag-overlay.svelte	selection.txt
+
+=== 0 src/lib/demos/file-drop-zone-form.svelte	selection.txt
+
+=== 0 src/lib/demos/file-drop-zone-paste-capture.svelte	selection.txt
+
+=== 0 src/lib/demos/file-drop-zone-text-area.svelte	selection.txt
+
+=== 0 src/lib/demos/file-drop-zone.svelte	selection.txt
+
+=== 0 src/lib/demos/github-button-icon-only.svelte	selection.txt
+
+=== 0 src/lib/demos/github-button.svelte	selection.txt
+
+=== 0 src/lib/demos/image-cropper-custom-preview.svelte	selection.txt
+
+=== 0 src/lib/demos/image-cropper-custom-trigger.svelte	selection.txt
+
+=== 0 src/lib/demos/image-cropper-no-default-image.svelte	selection.txt
+
+=== 0 src/lib/demos/image-cropper-square-preview.svelte	selection.txt
+
+=== 0 src/lib/demos/image-cropper.svelte	selection.txt
+
+=== 0 src/lib/demos/ipv4address-input-placeholder.svelte	selection.txt
+
+=== 0 src/lib/demos/ipv4address-input-reactive.svelte	selection.txt
+
+=== 0 src/lib/demos/ipv4address-input-valid.svelte	selection.txt
+
+=== 0 src/lib/demos/ipv4address-input.svelte	selection.txt
+
+=== 0 src/lib/demos/is-mac-keys.svelte	selection.txt
+
+=== 0 src/lib/demos/is-mac.svelte	selection.txt
+
+=== 0 src/lib/demos/language-switcher-paraglide.svelte	selection.txt
+
+=== 0 src/lib/demos/language-switcher-variants.svelte	selection.txt
+
+=== 0 src/lib/demos/language-switcher.svelte	selection.txt
+
+=== 0 src/lib/demos/light-switch-variants.svelte	selection.txt
+
+=== 0 src/lib/demos/light-switch.svelte	selection.txt
+
+=== 0 src/lib/demos/link.svelte	selection.txt
+
+=== 0 src/lib/demos/meter.svelte	selection.txt
+
+=== 0 src/lib/demos/modal.svelte	selection.txt
+
+=== 0 src/lib/demos/nlp-date-input-min-max.svelte	selection.txt
+
+=== 0 src/lib/demos/nlp-date-input.svelte	selection.txt
+
+=== 0 src/lib/demos/number-field-step.svelte	selection.txt
+
+=== 0 src/lib/demos/number-field.svelte	selection.txt
+
+=== 0 src/lib/demos/password-both.svelte	selection.txt
+
+=== 0 src/lib/demos/password-copy.svelte	selection.txt
+
+=== 0 src/lib/demos/password-strength.svelte	selection.txt
+
+=== 0 src/lib/demos/password-toggle-visibility.svelte	selection.txt
+
+=== 0 src/lib/demos/password.svelte	selection.txt
+
+=== 0 src/lib/demos/phone-input-custom-ordering.svelte	selection.txt
+
+=== 0 src/lib/demos/phone-input-default-country.svelte	selection.txt
+
+=== 0 src/lib/demos/phone-input-default-value.svelte	selection.txt
+
+=== 0 src/lib/demos/phone-input.svelte	selection.txt
+
+=== 0 src/lib/demos/pm-command-commands.svelte	selection.txt
+
+=== 0 src/lib/demos/pm-command-customize-agents.svelte	selection.txt
+
+=== 0 src/lib/demos/pm-command-overflow.svelte	selection.txt
+
+=== 0 src/lib/demos/pm-command-persisted-pm.svelte	selection.txt
+
+=== 0 src/lib/demos/pm-command-variants.svelte	selection.txt
+
+=== 0 src/lib/demos/pm-command.svelte	selection.txt
+
+=== 0 src/lib/demos/rename-content-editable.svelte	selection.txt
+
+=== 0 src/lib/demos/rename-context-menu.svelte	selection.txt
+
+=== 0 src/lib/demos/rename-text-area.svelte	selection.txt
+
+=== 0 src/lib/demos/rename.svelte	selection.txt
+
+=== 0 src/lib/demos/shortcut.svelte	selection.txt
+
+=== 0 src/lib/demos/snippet-multiline.svelte	selection.txt
+
+=== 0 src/lib/demos/snippet-variants.svelte	selection.txt
+
+=== 0 src/lib/demos/snippet.svelte	selection.txt
+
+=== 0 src/lib/demos/split-button-variants.svelte	selection.txt
+
+=== 0 src/lib/demos/split-button.svelte	selection.txt
+
+=== 0 src/lib/demos/star-rating-custom-color.svelte	selection.txt
+
+=== 0 src/lib/demos/star-rating-custom-size.svelte	selection.txt
+
+=== 0 src/lib/demos/star-rating-custom-stars.svelte	selection.txt
+
+=== 0 src/lib/demos/star-rating-disabled.svelte	selection.txt
+
+=== 0 src/lib/demos/star-rating-half-rating.svelte	selection.txt
+
+=== 0 src/lib/demos/star-rating-readonly.svelte	selection.txt
+
+=== 0 src/lib/demos/star-rating.svelte	selection.txt
+
+=== 0 src/lib/demos/stepper-form.svelte	selection.txt
+
+=== 0 src/lib/demos/stepper-icon.svelte	selection.txt
+
+=== 0 src/lib/demos/stepper-vertical.svelte	selection.txt
+
+=== 0 src/lib/demos/stepper.svelte	selection.txt
+
+=== 0 src/lib/demos/tags-input-autocomplete-restricted.svelte	selection.txt
+
+=== 0 src/lib/demos/tags-input-autocomplete.svelte	selection.txt
+
+=== 0 src/lib/demos/tags-input-lowercase.svelte	selection.txt
+
+=== 0 src/lib/demos/tags-input.svelte	selection.txt
+
+=== 0 src/lib/demos/terminal-loop.svelte	selection.txt
+
+=== 0 src/lib/demos/terminal.svelte	selection.txt
+
+=== 0 src/lib/demos/theme-selector-variants.svelte	selection.txt
+
+=== 0 src/lib/demos/theme-selector.svelte	selection.txt
+
+=== 0 src/lib/demos/toc.svelte	selection.txt
+
+=== 0 src/lib/demos/tree-view-custom-icons.svelte	selection.txt
+
+=== 0 src/lib/demos/tree-view.svelte	selection.txt
+
+=== 0 src/lib/demos/underline-tabs-overflow.svelte	selection.txt
+
+=== 0 src/lib/demos/underline-tabs.svelte	selection.txt
+
+=== 0 src/lib/demos/use-frecency.svelte	selection.txt
+
+=== 0 src/lib/demos/use-media-custom.svelte	selection.txt
+
+=== 0 src/lib/demos/use-media.svelte	selection.txt
+
+=== 0 src/lib/demos/use-promise.svelte	selection.txt
+
+=== 0 src/lib/demos/window.svelte	selection.txt
+
+=== 0 src/lib/docs/api-reference/api-reference.svelte	selection.txt
+
+=== 1934 src/lib/docs/api-reference/reference-table.svelte	selection.txt
+117:2 117:1-117:11 117:1-129:2
+119:1 119:1-119:49 119:1-125:2 117:1-129:2
+119:49 119:1-119:49 119:1-125:2 117:1-129:2
+120:2 120:2-120:7 120:2-120:37 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+120:7 120:2-120:7 120:2-120:37 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+120:9 120:9-120:12 120:9-120:26 120:2-120:37 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+120:37 120:27-120:37 120:2-120:37 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+122:2 122:2-122:12 122:2-122:53 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+122:12 122:2-122:12 122:2-122:53 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+122:14 122:14-122:17 122:14-122:42 122:2-122:53 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+122:53 122:43-122:53 122:2-122:53 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+123:2 123:2-123:13 123:2-123:55 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+123:13 123:2-123:13 123:2-123:55 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+123:15 123:15-123:18 123:15-123:44 123:2-123:55 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+123:55 123:45-123:55 123:2-123:55 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+124:2 124:2-124:17 124:2-124:63 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+124:17 124:2-124:17 124:2-124:63 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+124:19 124:19-124:22 124:19-124:52 124:2-124:63 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+124:63 124:53-124:63 124:2-124:63 119:51-125:1 119:50-125:2 119:1-125:2 117:1-129:2
+127:1 127:1-127:77 127:1-129:2 117:1-129:2
+127:77 127:1-127:77 127:1-129:2 117:1-129:2
+128:2 128:2-128:18 128:2-128:51 127:79-129:1 127:78-129:2 127:1-129:2 117:1-129:2
+128:18 128:2-128:18 128:2-128:51 127:79-129:1 127:78-129:2 127:1-129:2 117:1-129:2
+128:20 128:20-128:23 128:20-128:40 128:2-128:51 127:79-129:1 127:78-129:2 127:1-129:2 117:1-129:2
+128:51 128:41-128:51 128:2-128:51 127:79-129:1 127:78-129:2 127:1-129:2 117:1-129:2
+
+=== 0 src/lib/docs/tree-view-file-custom.svelte	selection.txt
+
+=== 0 src/routes/(app)/+layout.svelte	selection.txt
+
+=== 0 src/routes/(app)/+page.svelte	selection.txt
+
+=== 0 src/routes/(app)/actions/+page.svelte	selection.txt
+
+=== 0 src/routes/(app)/components/+page.svelte	selection.txt
+
+=== 0 src/routes/(app)/docs/[...slug]/+layout.svelte	selection.txt
+
+=== 0 src/routes/(app)/docs/[...slug]/+page.svelte	selection.txt
+
+=== 0 src/routes/(app)/hooks/+page.svelte	selection.txt
+
+=== 0 src/routes/+layout.svelte	selection.txt
+
+=== 0 src/routes/demos/[...path]/+layout@.svelte	selection.txt
+
+=== 0 src/routes/demos/[...path]/+page.svelte	selection.txt
+

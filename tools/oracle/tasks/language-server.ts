@@ -86,11 +86,18 @@ export interface CssPlugin {
 		document: ServerDocument,
 		position: Position,
 	): { range: Range; kind?: number }[] | null;
+	getSelectionRange(document: ServerDocument, position: Position): SelectionRange | null;
 	getColorPresentations(
 		document: ServerDocument,
 		range: Range,
 		color: Color,
 	): { label: string; textEdit?: { range: Range; newText: string } }[];
+}
+
+/** A range and the ranges around it, as the server gives a selection range. */
+interface SelectionRange {
+	range: Range;
+	parent?: SelectionRange;
 }
 
 /** A color as the server gives it, each part from 0 to 1. */
