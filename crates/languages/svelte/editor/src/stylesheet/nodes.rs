@@ -15,6 +15,7 @@ use rsvelte_stylesheet_syntax::syntax_tree::{
 use super::reading::{AtRule, Body, at_rule, is_keyframes};
 
 mod expression;
+mod supports;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) struct NodeId(u32);
@@ -328,12 +329,17 @@ impl Builder<'_> {
                 }
                 if !prelude.is_empty() {
                     let prelude = super::without_trailing_comments(prelude, self.sheet);
-                    let kind = match kind {
-                        Kind::Supports => Kind::SupportsCondition,
-                        Kind::Keyframe => Kind::Identifier,
-                        _ => Kind::Node,
-                    };
-                    self.nodes.add(node, kind, Some(prelude));
+                    if kind == Kind::Supports {
+                        let tokens = language_service::tokens(self.text, prelude);
+                        supports::condition(self.nodes, node, &tokens, self.text);
+                    } else {
+                        let kind = if kind == Kind::Keyframe {
+                            Kind::Identifier
+                        } else {
+                            Kind::Node
+                        };
+                        self.nodes.add(node, kind, Some(prelude));
+                    }
                 }
                 if let Some(block) = block {
                     self.block(node, rule, block, body);

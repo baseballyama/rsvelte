@@ -217,3 +217,56 @@ fn an_element_completes_as_the_official_language_server_completes_it() {
     assert_eq!(client.request("completionItem/resolve", &item), item);
     client.exit();
 }
+
+#[test]
+fn a_style_sheet_shows_its_colors_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(initialized["capabilities"]["colorProvider"], true);
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let range = |start: [u32; 2], end: [u32; 2]| {
+        json!({ "start": { "line": start[0], "character": start[1] },
+                "end": { "line": end[0], "character": end[1] } })
+    };
+    let red = range([13, 9], [13, 12]);
+    assert_eq!(
+        client.request(
+            "textDocument/documentColor",
+            &json!({ "textDocument": { "uri": uri(&app) } }),
+        ),
+        json!([{ "color": { "red": 1.0, "green": 0.0, "blue": 0.0, "alpha": 1.0 }, "range": red }]),
+    );
+    let present = |client: &mut Client, range: &serde_json::Value| {
+        client.request(
+            "textDocument/colorPresentation",
+            &json!({ "textDocument": { "uri": uri(&app) }, "range": range,
+                     "color": { "red": 1, "green": 0, "blue": 0, "alpha": 0.3 } }),
+        )
+    };
+    // The alpha stays the editor's number, which `f32` would make 0.30000001192092896.
+    let ways = present(&mut client, &red);
+    let labels: Vec<&str> = (ways.as_array().expect("ways").iter())
+        .map(|way| way["label"].as_str().expect("label"))
+        .collect();
+    assert_eq!(
+        labels,
+        [
+            "rgba(255, 0, 0, 0.3)",
+            "#ff00004d",
+            "hsla(0, 100%, 50%, 0.3)",
+            "hwb(0 0% 0% / 0.3)",
+            "lab(53.23% 80.11 67.22 / 0.3)",
+            "lch(53.23% 104.58 40 / 0.3)",
+            "oklab(62.793% 0.22489 0.1258 / 0.3)",
+            "oklch(62.793% 0.25768 29.223 / 0.3)",
+        ],
+    );
+    assert_eq!(
+        ways[0]["textEdit"],
+        json!({ "range": red, "newText": "rgba(255, 0, 0, 0.3)" })
+    );
+    // Outside the style sheet, the server writes no color.
+    assert_eq!(present(&mut client, &range([8, 1], [8, 4])), json!([]));
+    client.exit();
+}

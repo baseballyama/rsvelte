@@ -6,6 +6,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_svelte_syntax::syntax_tree::Component;
 
+pub mod colors;
 pub mod completion;
 mod facts;
 pub mod folding;
