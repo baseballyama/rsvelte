@@ -503,6 +503,7 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         .compare("svelte.linked-editing/default")
         .compare("svelte.selection/default")
         .compare("svelte.symbols/default")
+        .compare("svelte.tag-close/default")
         .compare("svelte.lint/default")
         .compare("svelte.check/default")
         .compare("svelte.parse/modern")

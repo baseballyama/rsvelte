@@ -1,0 +1,1160 @@
+# rsvelte pack 1
+=== 35 animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	tag-close.txt
+0:25 $0</script>
+17:18 $0</script>
+
+=== 17 animotion/bind-sum/bind_invalid_expression/1aebddc9b32ae8b0.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 animotion/const-at-root/const_tag_invalid_placement/b399d6e564b0e75d.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 51 animotion/const-at-root/const_tag_invalid_placement/fbdc205b3b1919c1.svelte	tag-close.txt
+3:18 $0</script>
+31:21 $0</Wrapper>
+32:19 Wrapper>
+
+=== 567 animotion/drop-close/block_unclosed/257243e1793b9e85.svelte	tag-close.txt
+0:18 $0</script>
+11:95 $0</Presentation>
+12:63 $0</Slide>
+13:47 $0</p>
+13:78 Slide>
+14:3 Presentation>
+16:63 $0</Slide>
+23:65 $0</p>
+23:79 Transition>
+24:4 Slide>
+45:4 Slide>
+58:77 $0</svg>
+67:5 $0</text>
+69:6 svg>
+70:5 Transition>
+71:4 Slide>
+106:3 Presentation>
+108:63 $0</Slide>
+109:14 $0</Transition>
+110:48 $0</p>
+110:70 Transition>
+111:4 Slide>
+120:23 $0</div>
+128:6 $0</Transition>
+130:7 div>
+132:5 Transition>
+133:4 Slide>
+156:3 Presentation>
+158:63 $0</Slide>
+159:37 $0</p>
+159:51 Slide>
+160:28 $0</p>
+162:80 $0</a>
+164:5 p>
+165:4 Slide>
+166:3 Presentation>
+
+=== 17 animotion/drop-close/block_unclosed/3b318146e67b6801.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 51 animotion/drop-close/block_unclosed/66eeea51011c5566.svelte	tag-close.txt
+2:18 $0</script>
+30:21 $0</Wrapper>
+31:19 Wrapper>
+
+=== 35 animotion/drop-close/block_unclosed/bb8e0555be00a0a9.svelte	tag-close.txt
+0:25 $0</script>
+17:18 $0</script>
+
+=== 40 animotion/drop-close/block_unclosed/bc3529d510fb02f9.svelte	tag-close.txt
+0:18 $0</script>
+4:95 $0</Presentation>
+
+=== 88 animotion/drop-close/element_unclosed/298b13dadbbb1994.svelte	tag-close.txt
+0:18 $0</script>
+144:42 $0</div>
+145:35 $0</div>
+147:3 div>
+150:7 $0</style>
+159:2 div>
+
+=== 34 animotion/drop-close/element_unclosed/4b1c8b9edfc6e77f.svelte	tag-close.txt
+0:18 $0</script>
+10:21 $0</aside>
+
+=== 67 animotion/duplicate-attribute/attribute_duplicate/0a8d05b68f7173bc.svelte	tag-close.txt
+0:25 $0</script>
+13:18 $0</script>
+158:2 $0</div>
+163:7 $0</style>
+
+=== 17 animotion/duplicate-attribute/attribute_duplicate/179533f38d9f3bee.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 60 animotion/duplicate-attribute/attribute_duplicate/37a8468299cb0fbf.svelte	tag-close.txt
+0:18 $0</script>
+184:35 $0</div>
+185:35 $0</div>
+189:3 div>
+
+=== 72 animotion/duplicate-attribute/attribute_duplicate/4881734dd963ad28.svelte	tag-close.txt
+0:28 $0</script>
+7:13 $0</svelte:head>
+8:8 $0</title>
+8:19 svelte:head>
+
+=== 34 animotion/duplicate-attribute/attribute_duplicate/a97fd4980c668486.svelte	tag-close.txt
+0:18 $0</script>
+10:35 $0</aside>
+
+=== 241 animotion/duplicate-attribute/attribute_duplicate/c59c7906f2eac7f3.svelte	tag-close.txt
+0:18 $0</script>
+120:45 $0</div>
+121:50 $0</button>
+122:23 $0</div>
+126:5 button>
+127:4 div>
+129:20 $0</div>
+131:24 $0</p>
+131:35 div>
+132:27 $0</p>
+132:47 div>
+136:24 $0</p>
+136:35 div>
+137:27 $0</p>
+137:46 div>
+139:4 div>
+143:7 $0</style>
+
+=== 35 animotion/open-expression/expected_token/04a37a070739638b.svelte	tag-close.txt
+0:25 $0</script>
+17:18 $0</script>
+
+=== 17 animotion/open-expression/expected_token/4e279d268823aae0.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	tag-close.txt
+0:18 $0</script>
+144:42 $0</div>
+
+=== 33 animotion/open-expression/js_parse_error/bf2dfbcca3b401fb.svelte	tag-close.txt
+0:18 $0</script>
+184:20 $0</div>
+
+=== 17 animotion/rune-in-template/state_invalid_placement/42391e3708aa7376.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 animotion/rune-in-template/state_invalid_placement/db5c203aaf8c5ef6.svelte	tag-close.txt
+0:25 $0</script>
+17:18 $0</script>
+
+=== 53 animotion/script-twice/script_duplicate/10566a228261770d.svelte	tag-close.txt
+0:25 $0</script>
+16:25 $0</script>
+33:18 $0</script>
+
+=== 35 animotion/script-twice/script_duplicate/6b7b9879b366a353.svelte	tag-close.txt
+0:18 $0</script>
+27:18 $0</script>
+
+=== 17 animotion/swap-close/expected_token/41b1591f38d47f2f.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 animotion/swap-close/expected_token/6aca7567d443f784.svelte	tag-close.txt
+0:25 $0</script>
+17:18 $0</script>
+
+=== 567 animotion/swap-close/expected_token/72d2e2ad3b4a8060.svelte	tag-close.txt
+0:18 $0</script>
+11:95 $0</Presentation>
+12:63 $0</Slide>
+13:47 $0</p>
+13:78 Slide>
+14:3 Presentation>
+16:63 $0</Slide>
+23:65 $0</p>
+23:79 Transition>
+24:4 Slide>
+45:4 Slide>
+58:77 $0</svg>
+67:5 $0</text>
+69:6 svg>
+70:5 Transition>
+71:4 Slide>
+106:3 Presentation>
+108:63 $0</Slide>
+109:14 $0</Transition>
+110:48 $0</p>
+110:70 Transition>
+111:4 Slide>
+120:23 $0</div>
+128:6 $0</Transition>
+130:7 div>
+132:5 Transition>
+133:4 Slide>
+156:3 Presentation>
+158:63 $0</Slide>
+159:37 $0</p>
+159:51 Slide>
+160:28 $0</p>
+162:80 $0</a>
+164:5 p>
+165:4 Slide>
+166:3 Presentation>
+
+=== 51 animotion/swap-close/expected_token/f82b6982cba413c7.svelte	tag-close.txt
+2:18 $0</script>
+30:21 $0</Wrapper>
+31:19 Wrapper>
+
+=== 47 attractions/duplicate-attribute/attribute_duplicate/5ff1e1e04aad50be.svelte	tag-close.txt
+1:8 $0</script>
+9:40 $0</div>
+15:49 $0</style>
+
+=== 17 attractions/duplicate-attribute/attribute_duplicate/aa679f9a03e81487.svelte	tag-close.txt
+0:42 $0</script>
+
+=== 148 attractions/duplicate-attribute/attribute_duplicate/d3a4439dd06d6ad5.svelte	tag-close.txt
+0:8 $0</script>
+5:26 $0</section>
+6:9 $0</Label>
+6:19 section>
+8:22 $0</Label>
+8:30 section>
+9:16 $0</CopyableCode>
+11:4 section>
+14:119 $0</style>
+
+=== 48 attractions/swap-close/expected_token/bc5f2234497403b0.svelte	tag-close.txt
+0:8 $0</script>
+20:24 $0</div>
+57:65 $0</style>
+
+=== 17 bits-ui/bind-sum/attribute_invalid_name/06880dae52249363.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 bits-ui/bind-sum/attribute_invalid_name/5591bc9ac0badcba.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 233 bits-ui/bind-sum/expected_token/f1c641d58729022f.svelte	tag-close.txt
+0:18 $0</script>
+36:2 $0</Checkbox.Root>
+38:45 $0</span>
+44:5 Checkbox.Root>
+49:6 $0</main>
+58:27 $0</p>
+58:38 form>
+73:50 $0</Checkbox.GroupLabel>
+73:60 Checkbox.Group>
+77:4 form>
+78:45 $0</button>
+78:55 form>
+79:3 main>
+82:3 main>
+
+=== 55 bits-ui/drop-close/block_unclosed/04a0cecbbef640d1.svelte	tag-close.txt
+0:18 $0</script>
+39:33 $0</div>
+44:24 $0</a>
+46:6 div>
+
+=== 57 bits-ui/drop-close/block_unclosed/0c0c1f0cf4f5aab0.svelte	tag-close.txt
+0:18 $0</script>
+39:84 $0</div>
+44:26 $0</div>
+46:6 div>
+
+=== 32 bits-ui/drop-close/block_unclosed/52d8f12f9f89e4b2.svelte	tag-close.txt
+0:18 $0</script>
+5:31 $0</Item>
+
+=== 301 bits-ui/drop-close/block_unclosed/53b47a9ebb0d59b8.svelte	tag-close.txt
+0:18 $0</script>
+19:2 $0</DropdownMenu.Item>
+22:40 $0</a>
+23:35 $0</div>
+26:6 a>
+27:5 DropdownMenu.Item>
+32:19 $0</DropdownMenu.Root>
+35:2 $0</DropdownMenu.Trigger>
+37:3 DropdownMenu.Root>
+38:22 $0</DropdownMenu.Portal>
+43:3 $0</DropdownMenu.Content>
+59:4 DropdownMenu.Portal>
+60:3 DropdownMenu.Root>
+
+=== 1330 bits-ui/drop-close/block_unclosed/edb20c83971d75fc.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</Accordion.Header>
+15:3 $0</Accordion.Trigger>
+21:4 $0</div>
+23:5 Accordion.Trigger>
+24:34 $0</span>
+26:5 Accordion.Trigger>
+29:4 $0</span>
+31:5 Accordion.Trigger>
+32:4 Accordion.Header>
+46:34 $0</div>
+47:58 $0</label>
+47:67 div>
+58:84 $0</Accordion.Root>
+59:72 $0</Accordion.Item>
+63:3 $0</Accordion.Content>
+64:46 $0</div>
+65:40 $0</div>
+68:29 $0</div>
+73:7 div>
+76:6 div>
+77:22 $0</div>
+86:7 div>
+87:6 div>
+88:5 Accordion.Content>
+89:4 Accordion.Item>
+90:3 Accordion.Root>
+91:72 $0</Accordion.Item>
+95:3 $0</Accordion.Content>
+96:46 $0</div>
+97:40 $0</div>
+98:29 $0</div>
+103:7 div>
+107:6 div>
+108:22 $0</div>
+117:7 div>
+118:6 div>
+119:5 Accordion.Content>
+120:4 Accordion.Item>
+121:3 Accordion.Root>
+122:72 $0</Accordion.Item>
+126:3 $0</Accordion.Content>
+127:41 $0</div>
+128:39 $0</div>
+129:34 $0</h4>
+129:49 div>
+130:38 $0</div>
+131:48 $0</div>
+132:43 $0</span>
+132:54 div>
+133:13 $0</span>
+133:21 div>
+134:8 div>
+135:48 $0</div>
+136:43 $0</span>
+136:54 div>
+137:13 $0</span>
+137:21 div>
+138:8 div>
+139:48 $0</div>
+140:43 $0</span>
+140:53 div>
+141:13 $0</span>
+141:20 div>
+142:8 div>
+143:71 $0</div>
+144:13 $0</span>
+144:20 div>
+145:13 $0</span>
+145:21 div>
+146:8 div>
+147:7 div>
+148:6 div>
+149:22 $0</div>
+158:7 div>
+159:6 div>
+160:5 Accordion.Content>
+161:4 Accordion.Item>
+162:3 Accordion.Root>
+
+=== 54 bits-ui/drop-close/expected_token/7152e920ef7ae04b.svelte	tag-close.txt
+0:18 $0</script>
+6:13 $0</svelte:head>
+7:8 $0</style>
+
+=== 73 bits-ui/drop-close/expected_token/9f40e77af21cc25d.svelte	tag-close.txt
+0:25 $0</script>
+7:18 $0</script>
+12:13 $0</svelte:head>
+13:8 $0</style>
+
+=== 1052 bits-ui/duplicate-attribute/attribute_duplicate/00775f1dd4da52f1.svelte	tag-close.txt
+0:18 $0</script>
+21:36 $0</Dialog.Root>
+26:2 $0</Dialog.Trigger>
+28:3 Dialog.Root>
+29:16 $0</Dialog.Portal>
+35:3 $0</Dialog.Content>
+36:33 $0</Dialog.Title>
+36:47 Dialog.Content>
+37:39 $0</Dialog.Description>
+40:5 Dialog.Content>
+43:4 $0</Command.Root>
+48:84 $0</Command.List>
+49:23 $0</Command.Viewport>
+52:7 $0</Command.Empty>
+54:8 Command.Viewport>
+55:21 $0</Command.Group>
+58:8 $0</Command.GroupHeading>
+60:9 Command.Group>
+61:27 $0</Command.GroupItems>
+65:9 $0</Command.Item>
+68:10 Command.GroupItems>
+72:9 $0</Command.Item>
+75:10 Command.GroupItems>
+79:9 $0</Command.Item>
+82:10 Command.GroupItems>
+83:9 Command.Group>
+84:8 Command.Viewport>
+86:21 $0</Command.Group>
+89:8 $0</Command.GroupHeading>
+91:9 Command.Group>
+92:27 $0</Command.GroupItems>
+96:9 $0</Command.Item>
+99:10 Command.GroupItems>
+103:9 $0</Command.Item>
+106:10 Command.GroupItems>
+110:9 $0</Command.Item>
+113:10 Command.GroupItems>
+114:9 Command.Group>
+115:8 Command.Viewport>
+116:7 Command.List>
+117:6 Command.Root>
+118:5 Dialog.Content>
+119:4 Dialog.Portal>
+120:3 Dialog.Root>
+
+=== 35 bits-ui/duplicate-attribute/attribute_duplicate/741147987ead288f.svelte	tag-close.txt
+0:25 $0</script>
+24:18 $0</script>
+
+=== 42 bits-ui/duplicate-attribute/attribute_duplicate/b47955a9b98ec15a.svelte	tag-close.txt
+0:18 $0</script>
+24:1 $0</svelte:element>
+
+=== 591 bits-ui/duplicate-attribute/attribute_duplicate/c1c2a259a99bfce6.svelte	tag-close.txt
+0:18 $0</script>
+34:24 $0</Popover.Root>
+35:18 $0</Popover.Trigger>
+37:86 $0</button>
+39:9 $0</kbd>
+39:12 button>
+40:9 $0</kbd>
+40:12 button>
+41:5 Popover.Trigger>
+43:3 Popover.Root>
+44:17 $0</Popover.Portal>
+55:17 $0</Command.Root>
+56:18 $0</Command.List>
+57:20 $0</Command.Group>
+58:28 $0</Command.GroupHeading>
+58:45 Command.Group>
+59:28 $0</SubItem>
+62:8 Command.Group>
+63:30 $0</SubItem>
+66:8 Command.Group>
+67:30 $0</SubItem>
+70:8 Command.Group>
+71:32 $0</SubItem>
+74:8 Command.Group>
+75:7 Command.List>
+76:6 Command.Root>
+78:5 Popover.Content>
+79:4 Popover.Portal>
+80:3 Popover.Root>
+
+=== 1706 bits-ui/duplicate-attribute/attribute_duplicate/f4f6da9a10d043e2.svelte	tag-close.txt
+0:18 $0</script>
+35:13 $0</svelte:head>
+36:8 $0</title>
+36:50 svelte:head>
+43:99 $0</div>
+44:97 $0</header>
+49:3 $0</a>
+51:4 header>
+54:59 $0</nav>
+55:7 $0</ul>
+56:29 $0</li>
+61:7 $0</a>
+61:13 li>
+63:6 ul>
+64:29 $0</li>
+68:7 $0</a>
+68:13 li>
+70:6 ul>
+71:29 $0</li>
+76:7 $0</a>
+76:15 li>
+78:6 ul>
+79:5 nav>
+80:51 $0</div>
+82:5 nav>
+83:4 header>
+85:48 $0</div>
+93:4 $0</Button.Root>
+95:5 div>
+96:4 header>
+97:3 div>
+101:2 $0</section>
+102:53 $0</div>
+107:4 $0</a>
+111:6 $0</span>
+111:32 a>
+113:5 div>
+116:4 $0</h1>
+118:5 div>
+121:4 $0</p>
+124:5 div>
+130:4 $0</Button.Root>
+133:5 $0</kbd>
+134:47 $0</span>
+134:50 kbd>
+135:6 Button.Root>
+138:6 $0</span>
+138:22 Button.Root>
+140:5 div>
+141:4 section>
+145:3 $0</div>
+146:52 $0</div>
+147:63 div>
+150:7 div>
+151:5 div>
+158:52 $0</div>
+159:63 div>
+162:7 div>
+163:5 div>
+164:4 section>
+165:3 div>
+170:1 $0</section>
+171:57 $0</h2>
+174:4 $0</small>
+175:6 small>
+175:20 h2>
+179:4 $0</span>
+179:46 h2>
+181:3 section>
+182:68 $0</div>
+185:3 $0</div>
+188:4 $0</div>
+191:5 $0</h3>
+193:6 div>
+195:45 $0</div>
+198:6 $0</div>
+200:7 div>
+201:6 div>
+205:5 $0</div>
+207:6 div>
+208:5 div>
+209:4 div>
+213:3 $0</div>
+214:49 $0</div>
+217:5 $0</h3>
+219:6 div>
+221:44 $0</div>
+224:6 $0</div>
+227:7 div>
+228:6 div>
+232:5 $0</div>
+234:6 div>
+235:5 div>
+236:4 div>
+240:3 $0</div>
+241:49 $0</div>
+244:5 $0</h3>
+246:6 div>
+248:44 $0</div>
+251:6 $0</div>
+253:7 div>
+254:6 div>
+258:5 $0</div>
+260:6 div>
+261:5 div>
+262:4 div>
+263:3 section>
+268:1 $0</footer>
+269:89 $0</div>
+270:76 div>
+272:3 footer>
+273:63 $0</ul>
+274:6 $0</li>
+279:4 $0</a>
+281:5 li>
+282:4 ul>
+283:6 $0</li>
+287:54 $0</a>
+287:62 li>
+289:4 ul>
+290:6 $0</li>
+294:54 $0</a>
+294:65 li>
+296:4 ul>
+297:3 footer>
+300:7 $0</style>
+
+=== 301 bits-ui/rune-in-template/expected_token/dc16ebc7943acc57.svelte	tag-close.txt
+0:18 $0</script>
+19:2 $0</DropdownMenu.Item>
+22:48 $0</a>
+23:35 $0</div>
+26:6 a>
+27:5 DropdownMenu.Item>
+32:19 $0</DropdownMenu.Root>
+35:2 $0</DropdownMenu.Trigger>
+37:3 DropdownMenu.Root>
+38:22 $0</DropdownMenu.Portal>
+43:3 $0</DropdownMenu.Content>
+59:4 DropdownMenu.Portal>
+60:3 DropdownMenu.Root>
+
+=== 238 bits-ui/rune-in-template/expected_token/ece97342cd6fa900.svelte	tag-close.txt
+0:18 $0</script>
+47:28 $0</Collapsible.Root>
+64:4 $0</Tabs.Content>
+65:36 $0</Collapsible.Content>
+72:6 $0</ScrollArea>
+78:7 $0</div>
+84:8 ScrollArea>
+85:7 Collapsible.Content>
+86:6 Tabs.Content>
+87:5 DemoCodeTabs>
+89:3 Collapsible.Root>
+
+=== 301 bits-ui/swap-close/expected_token/1b7b7ce7f43051af.svelte	tag-close.txt
+0:18 $0</script>
+19:2 $0</DropdownMenu.Item>
+22:40 $0</a>
+23:35 $0</div>
+26:6 a>
+27:5 DropdownMenu.Item>
+32:19 $0</DropdownMenu.Root>
+35:2 $0</DropdownMenu.Trigger>
+37:3 DropdownMenu.Root>
+38:22 $0</DropdownMenu.Portal>
+43:3 $0</DropdownMenu.Content>
+59:4 DropdownMenu.Portal>
+60:3 DropdownMenu.Root>
+
+=== 57 bits-ui/swap-close/expected_token/2bd46aed566d11bc.svelte	tag-close.txt
+0:18 $0</script>
+39:84 $0</div>
+44:26 $0</div>
+46:6 div>
+
+=== 1330 bits-ui/swap-close/expected_token/32c51c45000f5b2a.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</Accordion.Header>
+15:3 $0</Accordion.Trigger>
+21:4 $0</div>
+23:5 Accordion.Trigger>
+24:34 $0</span>
+26:5 Accordion.Trigger>
+29:4 $0</span>
+31:5 Accordion.Trigger>
+32:4 Accordion.Header>
+46:34 $0</div>
+47:58 $0</label>
+47:67 div>
+58:84 $0</Accordion.Root>
+59:72 $0</Accordion.Item>
+63:3 $0</Accordion.Content>
+64:46 $0</div>
+65:40 $0</div>
+68:29 $0</div>
+73:7 div>
+76:6 div>
+77:22 $0</div>
+86:7 div>
+87:6 div>
+88:5 Accordion.Content>
+89:4 Accordion.Item>
+90:3 Accordion.Root>
+91:72 $0</Accordion.Item>
+95:3 $0</Accordion.Content>
+96:46 $0</div>
+97:40 $0</div>
+98:29 $0</div>
+103:7 div>
+107:6 div>
+108:22 $0</div>
+117:7 div>
+118:6 div>
+119:5 Accordion.Content>
+120:4 Accordion.Item>
+121:3 Accordion.Root>
+122:72 $0</Accordion.Item>
+126:3 $0</Accordion.Content>
+127:41 $0</div>
+128:39 $0</div>
+129:34 $0</h4>
+129:49 div>
+130:38 $0</div>
+131:48 $0</div>
+132:43 $0</span>
+132:54 div>
+133:13 $0</span>
+133:21 div>
+134:8 div>
+135:48 $0</div>
+136:43 $0</span>
+136:54 div>
+137:13 $0</span>
+137:21 div>
+138:8 div>
+139:48 $0</div>
+140:43 $0</span>
+140:53 div>
+141:13 $0</span>
+141:20 div>
+142:8 div>
+143:71 $0</div>
+144:13 $0</span>
+144:20 div>
+145:13 $0</span>
+145:21 div>
+146:8 div>
+147:7 div>
+148:6 div>
+149:22 $0</div>
+158:7 div>
+159:6 div>
+160:5 Accordion.Content>
+161:4 Accordion.Item>
+162:3 Accordion.Root>
+
+=== 55 bits-ui/swap-close/expected_token/c4fb13497ae43160.svelte	tag-close.txt
+0:18 $0</script>
+39:33 $0</div>
+44:24 $0</a>
+46:6 div>
+
+=== 113 cnblocks/drop-close/element_invalid_closing_tag/7bafc6617a5157e6.svelte	tag-close.txt
+0:25 $0</script>
+68:18 $0</script>
+142:67 $0</div>
+144:4 svelte:element>
+145:24 $0</span>
+145:33 svelte:element>
+
+=== 40 cnblocks/drop-close/element_invalid_closing_tag/fce097ac761af9df.svelte	tag-close.txt
+0:18 $0</script>
+35:13 $0</svelte:head>
+
+=== 36 cnblocks/drop-close/unexpected_eof/0c3e1a6ec645c96d.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</textarea>
+
+=== 36 cnblocks/drop-close/unexpected_eof/23b79150accab06b.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</textarea>
+
+=== 126 cnblocks/duplicate-attribute/expected_token/13ac5e85dcdb0ab7.svelte	tag-close.txt
+0:19 $0</script>
+11:5 $0</div>
+13:10 $0</section>
+16:5 section>
+17:3 div>
+25:81 $0</div>
+38:4 $0</svg>
+45:5 Button>
+46:4 div>
+
+=== 17 cnblocks/duplicate-attribute/expected_token/1ffa51762f62b706.svelte	tag-close.txt
+0:19 $0</script>
+
+=== 17 cnblocks/duplicate-attribute/expected_token/7a556e431c90630e.svelte	tag-close.txt
+0:29 $0</script>
+
+=== 17 cnblocks/duplicate-attribute/expected_token/974dfe20e053c714.svelte	tag-close.txt
+0:19 $0</script>
+
+=== 17 cnblocks/duplicate-attribute/expected_token/a22d6c3178e84aac.svelte	tag-close.txt
+0:29 $0</script>
+
+=== 272 cnblocks/script-twice/js_parse_error/5556caa365c1a1d9.svelte	tag-close.txt
+0:19 $0</script>
+4:2 script>
+5:19 $0</script>
+9:2 script>
+13:9 $0</section>
+16:2 $0</div>
+17:25 $0</div>
+18:59 $0</h1>
+18:72 div>
+19:56 $0</p>
+21:5 div>
+23:63 $0</div>
+24:54 $0</Button>
+24:67 div>
+26:6 $0</Button>
+26:18 div>
+28:5 div>
+29:4 div>
+30:3 section>
+31:2 script>
+
+=== 195 cnblocks/script-twice/js_parse_error/d18921f6ddf6dbf3.svelte	tag-close.txt
+0:19 $0</script>
+9:2 script>
+10:19 $0</script>
+19:2 script>
+21:5 $0</div>
+23:10 $0</section>
+26:5 section>
+27:3 div>
+32:2 script>
+35:81 $0</div>
+48:4 $0</svg>
+55:5 Button>
+56:4 div>
+57:3 script>
+
+=== 17 edra/duplicate-attribute/attribute_duplicate/9c4d455d8348b5f1.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 80 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/5b0c8da3d20fe1a9.svelte	tag-close.txt
+1:5 $0</div>
+5:7 $0</svg>
+5:15 svg>
+5:22 div>
+6:8 $0</math>
+6:17 div>
+9:15 div>
+
+=== 91 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/f07052f296a83c32.svelte	tag-close.txt
+1:5 $0</div>
+2:10 div>
+4:20 div>
+5:7 $0</svg>
+5:16 div>
+6:8 $0</math>
+6:16 math>
+6:23 div>
+
+=== 17 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/2cc474032a381180.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/95f644cb0ac55354.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</div>
+
+=== 16 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/b214083851676a5c.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 29 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/ba965b44a8b21b2d.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</div>
+
+=== 16 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/beaec40f4153cde7.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 168 eslint-plugin-svelte/duplicate-attribute/declaration_duplicate/c83689e9c0d7cc37.svelte	tag-close.txt
+0:8 $0</script>
+5:62 $0</FancyList>
+6:6 $0</div>
+6:20 FancyList>
+9:48 $0</FancyList>
+10:6 $0</div>
+10:20 FancyList>
+13:48 $0</FancyList>
+14:6 $0</div>
+14:20 FancyList>
+
+=== 16 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/13ea2106dfb5027e.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 46 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/5b60fbfa5f089339.svelte	tag-close.txt
+0:8 $0</script>
+4:38 $0</span>
+6:50 $0</span>
+
+=== 16 eslint-plugin-svelte/rune-in-template/svelte_options_invalid_customelement/9885ce99e4c41e74.svelte	tag-close.txt
+2:8 $0</script>
+
+=== 138 eslint-plugin-svelte/swap-close/expected_token/a9278f39f5409db0.svelte	tag-close.txt
+0:5 $0</div>
+4:22 $0</label>
+4:29 div>
+5:21 div>
+8:22 $0</label>
+8:29 div>
+9:21 div>
+12:5 $0</div>
+16:22 $0</label>
+16:29 div>
+17:21 div>
+
+=== 111 flowbite-svelte/bind-sum/illegal_element_attribute/d373cfe71c3a6c7c.svelte	tag-close.txt
+0:18 $0</script>
+127:5 $0</aside>
+128:66 $0</div>
+130:8 aside>
+134:187 $0</aside>
+135:64 $0</div>
+137:6 aside>
+
+=== 91 flowbite-svelte/duplicate-attribute/transition_duplicate/69f152299ced34d9.svelte	tag-close.txt
+0:25 $0</script>
+24:18 $0</script>
+116:173 $0</svelte:element>
+120:111 $0</svelte:element>
+
+=== 152 joy-of-code/bind-sum/illegal_element_attribute/347b4013f7479821.svelte	tag-close.txt
+0:18 $0</script>
+14:23 $0</header>
+15:24 $0</div>
+16:20 $0</div>
+18:15 $0</a>
+18:34 div>
+19:4 div>
+24:7 $0</nav>
+27:4 div>
+28:3 header>
+31:7 $0</style>
+
+=== 24 language-tools/drop-close/block_unclosed/43bd7f768610379b.svelte	tag-close.txt
+1:8 $0</h1>
+7:8 $0</h1>
+
+=== 17 language-tools/drop-close/block_unclosed/ebc798d0bcf81db0.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 language-tools/drop-close/element_invalid_closing_tag/a5ca1f1b91573063.svelte	tag-close.txt
+3:11 $0</p>
+3:23 svelte:boundary>
+
+=== 26 language-tools/duplicate-attribute/animation_duplicate/1ba73d2c465732ff.svelte	tag-close.txt
+1:31 $0</li>
+5:35 $0</li>
+
+=== 16 language-tools/duplicate-attribute/animation_duplicate/b0d71e2b6a1ed6ee.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 34 language-tools/duplicate-attribute/attribute_duplicate/492063be357dc570.svelte	tag-close.txt
+3:11 $0</p>
+3:23 svelte:boundary>
+
+=== 349 language-tools/duplicate-attribute/attribute_duplicate/a0983945ad9573b4.svelte	tag-close.txt
+0:11 $0</Component>
+1:21 $0</svelte:fragment>
+2:11 $0</p>
+2:15 svelte:fragment>
+3:6 Component>
+5:47 $0</svelte:fragment>
+6:11 $0</p>
+6:15 svelte:fragment>
+7:6 Component>
+10:11 $0</Component>
+11:43 $0</svelte:fragment>
+12:11 $0</p>
+12:24 svelte:fragment>
+13:6 Component>
+15:56 $0</svelte:fragment>
+16:11 $0</p>
+16:24 svelte:fragment>
+17:6 Component>
+
+=== 59 language-tools/duplicate-attribute/declaration_duplicate/14a274839779d4b7.svelte	tag-close.txt
+0:18 $0</script>
+4:70 $0</Slots>
+8:72 $0</div>
+12:6 Slots>
+
+=== 49 language-tools/duplicate-attribute/declaration_duplicate/f2387ee60051463c.svelte	tag-close.txt
+1:31 $0</svelte:self>
+5:48 $0</svelte:component>
+
+=== 237 layerchart/drop-close/svelte_meta_invalid_placement/541d4997192da810.svelte	tag-close.txt
+0:18 $0</script>
+35:1 $0</AreaChart>
+37:30 $0</Tooltip.Root>
+39:20 $0</Tooltip.Header>
+41:6 Tooltip.Root>
+43:18 $0</Tooltip.List>
+66:9 Tooltip.Item>
+67:8 Tooltip.List>
+69:6 Tooltip.Root>
+73:25 $0</div>
+75:6 Tooltip.Root>
+77:4 AreaChart>
+
+=== 213 originui-svelte/drop-close/svelte_meta_invalid_placement/d2e0fd2ece014682.svelte	tag-close.txt
+0:18 $0</script>
+72:53 $0</PageHeader>
+76:13 $0</svelte:head>
+77:8 $0</title>
+77:26 svelte:head>
+83:2 PageHeader>
+85:10 $0</PageGrid>
+92:3 $0</ComponentCard>
+104:6 ComponentCard>
+106:4 PageGrid>
+108:2 PageHeader>
+
+=== 292 shadcn-svelte/bind-sum/expected_token/ea39f15a51c4a775.svelte	tag-close.txt
+0:18 $0</script>
+33:2 $0</Select.Trigger>
+34:28 $0</span>
+34:38 Select.Trigger>
+35:48 $0</span>
+35:82 Select.Trigger>
+36:3 Select.Root>
+37:48 $0</Select.Content>
+42:4 $0</Select.Item>
+43:30 $0</span>
+43:40 Select.Item>
+44:58 $0</span>
+46:6 Select.Item>
+47:5 Select.Content>
+49:3 Select.Root>
+
+=== 69 svar-core/drop-close/svelte_meta_invalid_placement/5b881f08a9559cbd.svelte	tag-close.txt
+0:8 $0</script>
+9:59 $0</div>
+14:13 $0</svelte:head>
+25:7 $0</style>
+
+=== 69 svar-core/drop-close/svelte_meta_invalid_placement/5e682366181f7c35.svelte	tag-close.txt
+0:8 $0</script>
+9:52 $0</div>
+14:13 $0</svelte:head>
+25:7 $0</style>
+
+=== 369 svelte-bits/drop-close/svelte_meta_invalid_placement/d491bbb413e9d28f.svelte	tag-close.txt
+0:18 $0</script>
+70:175 $0</div>
+71:96 div>
+72:8 $0</span>
+72:17 div>
+73:8 $0</span>
+73:17 div>
+89:13 $0</svelte:head>
+89:20 $0</title>
+89:45 svelte:head>
+90:25 $0</h1>
+92:91 $0</TabsLayout>
+94:99 $0</div>
+95:104 $0</div>
+96:84 $0</div>
+98:6 div>
+99:78 $0</div>
+99:99 div>
+100:5 div>
+101:57 $0</div>
+105:5 div>
+106:4 TabsLayout>
+110:13 $0</Customize>
+120:4 TabsLayout>
+
+=== 50 svelte-eslint-parser/drop-close/tag_invalid_placement/aed3d470dae0873b.svelte	tag-close.txt
+0:8 $0</script>
+5:7 $0</style>
+9:21 $0</textarea>
+
+=== 67 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/d3c6daadd11cfea8.svelte	tag-close.txt
+0:18 $0</script>
+4:11 $0</Component>
+5:35 $0</div>
+5:47 Component>
+
+=== 67 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/da8d54d13a6ba686.svelte	tag-close.txt
+0:18 $0</script>
+4:11 $0</Component>
+5:35 $0</div>
+5:47 Component>
+
+=== 419 svelte/drop-close/element_invalid_closing_tag/4f9ef3d5db8771f5.svelte	tag-close.txt
+0:24 $0</textarea>
+5:28 $0</div>
+6:12 $0</textarea>
+9:4 div>
+10:2 textarea>
+12:40 $0</div>
+13:12 $0</textarea>
+14:17 div>
+15:12 $0</textarea>
+16:30 div>
+17:12 $0</textarea>
+19:18 div>
+20:2 textarea>
+22:43 $0</div>
+23:12 $0</textarea>
+23:28 div>
+24:12 $0</textarea>
+24:29 div>
+25:12 $0</textarea>
+26:29 div>
+27:2 textarea>
+29:55 $0</textarea>
+32:27 textarea>
+34:59 $0</div>
+35:12 $0</textarea>
+38:27 div>
+39:2 textarea>
+
+=== 96 svelte/drop-close/element_invalid_closing_tag/87cd4e17776319cc.svelte	tag-close.txt
+0:8 $0</script>
+9:13 $0</svelte:head>
+11:37 svelte:head>
+15:11 $0</b>
+15:27 $0</b>
+15:43 $0</b>
+
+=== 118 svelte/drop-close/element_invalid_closing_tag/ac13a599d66140ab.svelte	tag-close.txt
+0:8 $0</script>
+4:17 $0</svelte:boundary>
+5:20 $0</Child>
+6:5 $0</p>
+6:16 Child>
+10:5 $0</p>
+10:17 Child>
+12:2 Child>
+
+=== 102 svelte/drop-close/element_invalid_closing_tag/c638d1ba9ae7923f.svelte	tag-close.txt
+3:17 $0</svelte:boundary>
+12:18 $0</svelte:boundary>
+16:3 svelte:boundary>
+25:17 $0</svelte:boundary>
+
+=== 52 svelte/drop-close/js_parse_error/8ba02cb57beef12d.svelte	tag-close.txt
+0:8 $0</script>
+12:21 $0</textarea>
+16:39 textarea>
+
+=== 96 svelte/drop-close/node_invalid_placement/57677e348b5302b3.svelte	tag-close.txt
+0:8 $0</script>
+12:17 $0</svelte:boundary>
+14:52 button>
+21:5 $0</p>
+21:13 button>
+23:2 button>
+
+=== 37 svelte/drop-close/svelte_meta_invalid_placement/da76a605eaf94d39.svelte	tag-close.txt
+1:8 $0</title>
+4:13 $0</svelte:head>
+
+=== 43 svelte/duplicate-attribute/attribute_duplicate/102b73aa6481d468.svelte	tag-close.txt
+0:8 $0</script>
+14:37 $0</svelte:boundary>
+
+=== 201 svelte/duplicate-attribute/attribute_duplicate/4bbd3e078729b0e5.svelte	tag-close.txt
+0:8 $0</script>
+4:8 $0</Nested>
+5:42 $0</svelte:fragment>
+6:8 $0</span>
+6:15 svelte:fragment>
+7:3 Nested>
+10:8 $0</Nested>
+11:30 $0</svelte:fragment>
+12:8 $0</span>
+12:15 svelte:fragment>
+13:3 Nested>
+
+=== 0 svelte/duplicate-attribute/attribute_duplicate/783f314da31e52c7.svelte	tag-close.txt
+
+=== 0 svelte/duplicate-attribute/attribute_duplicate/f90ee7029ad30d7f.svelte	tag-close.txt
+
+=== 34 svelte/rune-in-template/svelte_options_invalid_attribute_value/3192d662d0ff7a0c.svelte	tag-close.txt
+2:25 $0</script>
+5:55 $0</script>
+
+=== 0 svelte/rune-in-template/svelte_options_invalid_attribute_value/e9c2fb78b09368dc.svelte	tag-close.txt
+
+=== 12 svelte/rune-in-template/svelte_options_invalid_customelement/d283efd45d300c0f.svelte	tag-close.txt
+2:4 $0</h1>
+

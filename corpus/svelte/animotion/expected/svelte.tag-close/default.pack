@@ -1,0 +1,135 @@
+# rsvelte pack 1
+=== 17 src/lib/components/action.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 src/lib/components/code.svelte	tag-close.txt
+0:25 $0</script>
+17:18 $0</script>
+
+=== 77 src/lib/components/embed.svelte	tag-close.txt
+0:18 $0</script>
+144:42 $0</div>
+145:35 $0</div>
+147:3 div>
+150:7 $0</style>
+
+=== 34 src/lib/components/notes.svelte	tag-close.txt
+0:18 $0</script>
+10:21 $0</aside>
+
+=== 60 src/lib/components/presentation.svelte	tag-close.txt
+0:18 $0</script>
+184:20 $0</div>
+185:35 $0</div>
+189:3 div>
+
+=== 241 src/lib/components/recorder.svelte	tag-close.txt
+0:18 $0</script>
+120:45 $0</div>
+121:50 $0</button>
+122:23 $0</div>
+126:5 button>
+127:4 div>
+129:20 $0</div>
+131:24 $0</p>
+131:35 div>
+132:27 $0</p>
+132:47 div>
+136:24 $0</p>
+136:35 div>
+137:27 $0</p>
+137:46 div>
+139:4 div>
+143:7 $0</style>
+
+=== 35 src/lib/components/slide.svelte	tag-close.txt
+0:18 $0</script>
+57:1 $0</section>
+
+=== 51 src/lib/components/slides.svelte	tag-close.txt
+2:18 $0</script>
+30:21 $0</Wrapper>
+31:19 Wrapper>
+
+=== 67 src/lib/components/transition.svelte	tag-close.txt
+0:25 $0</script>
+13:18 $0</script>
+158:2 $0</div>
+163:7 $0</style>
+
+=== 72 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+7:13 $0</svelte:head>
+8:8 $0</title>
+8:19 svelte:head>
+
+=== 567 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+11:95 $0</Presentation>
+12:63 $0</Slide>
+13:47 $0</p>
+13:78 Slide>
+14:3 Presentation>
+16:63 $0</Slide>
+23:65 $0</p>
+23:79 Transition>
+24:4 Slide>
+45:4 Slide>
+58:77 $0</svg>
+67:5 $0</text>
+69:6 svg>
+70:5 Transition>
+71:4 Slide>
+106:3 Presentation>
+108:63 $0</Slide>
+109:14 $0</Transition>
+110:48 $0</p>
+110:70 Transition>
+111:4 Slide>
+120:23 $0</div>
+128:6 $0</Transition>
+130:7 div>
+132:5 Transition>
+133:4 Slide>
+156:3 Presentation>
+158:63 $0</Slide>
+159:37 $0</p>
+159:51 Slide>
+160:28 $0</p>
+162:80 $0</a>
+164:5 p>
+165:4 Slide>
+166:3 Presentation>
+
+=== 40 src/routes/file-based/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:95 $0</Presentation>
+
+=== 12 src/slides/100/slide.svelte	tag-close.txt
+0:45 $0</p>
+
+=== 105 src/slides/200/slide.svelte	tag-close.txt
+0:18 $0</script>
+15:63 $0</p>
+15:77 Transition>
+50:75 $0</svg>
+59:3 $0</text>
+61:4 svg>
+62:3 Transition>
+
+=== 130 src/slides/300/slide.svelte	tag-close.txt
+0:18 $0</script>
+7:12 $0</Transition>
+8:46 $0</p>
+8:68 Transition>
+18:21 $0</div>
+26:4 $0</Transition>
+28:5 div>
+30:3 Transition>
+
+=== 44 src/slides/400/slide.svelte	tag-close.txt
+0:35 $0</p>
+1:26 $0</p>
+3:78 $0</a>
+3:96 p>
+

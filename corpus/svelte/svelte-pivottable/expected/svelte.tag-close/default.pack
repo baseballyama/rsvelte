@@ -1,0 +1,215 @@
+# rsvelte pack 1
+=== 16 src/lib/PivotTable.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 39 src/lib/PivotTableUI.svelte	tag-close.txt
+0:18 $0</script>
+107:25 $0</MainTable>
+
+=== 17 src/lib/PlotlyRenderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/ScatterRenderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/TSVExportRenderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 476 src/lib/TableRenderer.svelte	tag-close.txt
+0:18 $0</script>
+162:1 $0</table>
+163:11 $0</thead>
+167:16 $0</tr>
+169:102 tr>
+177:18 tr>
+189:26 tr>
+197:21 $0</th>
+199:22 tr>
+201:14 thead>
+205:16 $0</tr>
+215:22 tr>
+217:42 $0</th>
+219:18 tr>
+220:14 thead>
+222:6 table>
+224:11 $0</tbody>
+230:65 $0</tr>
+251:26 tr>
+255:65 $0</th>
+257:22 tr>
+268:21 $0</td>
+270:22 tr>
+277:17 $0</td>
+279:18 tr>
+280:14 tbody>
+282:12 $0</tr>
+286:13 $0</th>
+288:14 tr>
+298:17 $0</td>
+300:18 tr>
+306:13 $0</td>
+308:14 tr>
+309:10 tbody>
+310:6 table>
+
+=== 17 src/lib/UI/Aggregators.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/UI/DnDCell.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 53 src/lib/UI/Draggable.svelte	tag-close.txt
+0:18 $0</script>
+42:102 $0</section>
+48:7 $0</style>
+
+=== 115 src/lib/UI/DraggableAttribute.svelte	tag-close.txt
+0:18 $0</script>
+15:34 $0</li>
+16:70 $0</span>
+18:99 $0</span>
+21:10 span>
+22:6 li>
+25:83 $0</Draggable>
+27:10 li>
+
+=== 141 src/lib/UI/Dropdown.svelte	tag-close.txt
+0:8 $0</script>
+10:117 $0</button>
+11:37 $0</div>
+11:57 button>
+15:18 $0</span>
+15:26 button>
+17:6 div>
+20:59 $0</div>
+37:18 div>
+39:10 div>
+
+=== 324 src/lib/UI/FilterBox.svelte	tag-close.txt
+0:15 $0</script>
+4:18 $0</script>
+60:80 $0</div>
+61:28 $0</span>
+61:33 div>
+62:32 $0</span>
+62:35 div>
+63:8 $0</h4>
+63:16 div>
+66:11 $0</p>
+69:61 $0</button>
+71:14 p>
+72:62 $0</button>
+74:14 p>
+75:10 div>
+77:39 $0</div>
+84:103 p>
+85:48 $0</span>
+85:56 p>
+87:38 $0</em>
+87:44 p>
+88:18 div>
+90:10 div>
+92:11 $0</p>
+92:38 div>
+
+=== 528 src/lib/UI/MainTable.svelte	tag-close.txt
+0:8 $0</script>
+6:25 $0</table>
+7:15 $0</tbody>
+8:16 $0</tr>
+9:41 $0</td>
+9:67 tr>
+10:68 $0</td>
+10:97 tr>
+11:14 tbody>
+12:16 $0</tr>
+13:36 $0</td>
+13:64 tr>
+14:66 $0</td>
+14:92 tr>
+15:14 tbody>
+16:16 $0</tr>
+17:65 $0</td>
+17:91 tr>
+18:38 $0</td>
+18:62 tr>
+19:14 tbody>
+20:10 table>
+23:25 $0</table>
+24:15 $0</tbody>
+25:16 $0</tr>
+26:41 $0</td>
+26:67 tr>
+27:36 $0</td>
+27:64 tr>
+28:66 $0</td>
+28:92 tr>
+29:14 tbody>
+30:16 $0</tr>
+31:67 $0</td>
+31:96 tr>
+32:65 $0</td>
+32:91 tr>
+33:38 $0</td>
+33:62 tr>
+34:14 tbody>
+35:10 table>
+
+=== 46 src/lib/UI/Plotly.svelte	tag-close.txt
+0:25 $0</script>
+8:18 $0</script>
+23:7 $0</p>
+
+=== 739 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+45:13 $0</svelte:head>
+48:67 svelte:head>
+50:11 $0</title>
+50:30 svelte:head>
+53:53 $0</nav>
+54:27 $0</div>
+55:35 $0</div>
+63:13 $0</button>
+64:38 $0</span>
+64:57 button>
+65:41 button>
+66:41 button>
+67:41 button>
+68:14 div>
+70:45 $0</a>
+70:64 div>
+71:10 div>
+72:60 div>
+74:6 nav>
+78:23 $0</div>
+79:27 $0</div>
+80:12 $0</h1>
+80:31 div>
+81:11 $0</p>
+81:85 div>
+82:11 $0</p>
+84:17 $0</a>
+84:38 p>
+86:10 div>
+87:6 div>
+90:23 $0</div>
+91:33 $0</div>
+92:46 $0</div>
+93:80 $0</label>
+95:14 div>
+96:10 div>
+97:56 $0</fieldset>
+98:80 $0</label>
+100:14 fieldset>
+102:80 $0</label>
+104:14 fieldset>
+105:80 $0</label>
+107:14 fieldset>
+108:10 div>
+110:6 div>
+123:39 $0</footer>
+124:11 $0</p>
+124:39 footer>
+125:6 div>
+129:7 $0</style>
+

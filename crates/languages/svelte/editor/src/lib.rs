@@ -14,6 +14,7 @@ mod outline;
 pub mod selection;
 pub mod stylesheet;
 pub mod symbols;
+pub mod tag_close;
 
 static PLUGIN: Plugin = Plugin {
     identifier: "svelte.editor",
@@ -40,6 +41,7 @@ pub fn register(registry: &mut Registry) {
     registry.task(linked_editing::LinkedEditing);
     registry.task(selection::Selections);
     registry.task(symbols::Symbols);
+    registry.task(tag_close::TagClose);
 }
 
 /// Whether JavaScript's `\s` matches `c`.

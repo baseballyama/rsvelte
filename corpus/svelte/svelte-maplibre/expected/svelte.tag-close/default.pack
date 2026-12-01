@@ -1,0 +1,841 @@
+# rsvelte pack 1
+=== 17 src/lib/AttributionControl.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 src/lib/BackgroundLayer.svelte	tag-close.txt
+0:63 $0</script>
+62:1 $0</Layer>
+
+=== 33 src/lib/CircleLayer.svelte	tag-close.txt
+0:63 $0</script>
+65:1 $0</Layer>
+
+=== 32 src/lib/Control.svelte	tag-close.txt
+0:18 $0</script>
+41:78 $0</div>
+
+=== 79 src/lib/ControlButton.svelte	tag-close.txt
+0:18 $0</script>
+26:40 $0</button>
+27:91 $0</div>
+29:4 button>
+32:7 $0</style>
+
+=== 32 src/lib/ControlGroup.svelte	tag-close.txt
+0:18 $0</script>
+11:48 $0</div>
+
+=== 17 src/lib/DeckGlLayer.svelte	tag-close.txt
+0:34 $0</script>
+
+=== 17 src/lib/DefaultMarker.svelte	tag-close.txt
+0:60 $0</script>
+
+=== 33 src/lib/FillExtrusionLayer.svelte	tag-close.txt
+0:63 $0</script>
+62:1 $0</Layer>
+
+=== 33 src/lib/FillLayer.svelte	tag-close.txt
+0:63 $0</script>
+62:1 $0</Layer>
+
+=== 17 src/lib/FullscreenControl.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/GeoJSON.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/GeolocateControl.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 src/lib/HeatmapLayer.svelte	tag-close.txt
+0:63 $0</script>
+62:1 $0</Layer>
+
+=== 33 src/lib/HillshadeLayer.svelte	tag-close.txt
+0:63 $0</script>
+48:1 $0</Layer>
+
+=== 17 src/lib/ImageSource.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/JoinedData.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/Layer.svelte	tag-close.txt
+0:63 $0</script>
+
+=== 33 src/lib/LineLayer.svelte	tag-close.txt
+0:63 $0</script>
+62:1 $0</Layer>
+
+=== 17 src/lib/MapEvents.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 49 src/lib/MapLibre.svelte	tag-close.txt
+0:18 $0</script>
+533:1 $0</div>
+553:7 $0</style>
+
+=== 17 src/lib/Marker.svelte	tag-close.txt
+0:63 $0</script>
+
+=== 17 src/lib/MarkerLayer.svelte	tag-close.txt
+0:63 $0</script>
+
+=== 17 src/lib/NavigationControl.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 50 src/lib/Popup.svelte	tag-close.txt
+0:44 $0</script>
+418:44 $0</div>
+431:7 $0</style>
+
+=== 17 src/lib/RasterDEMTileSource.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 src/lib/RasterLayer.svelte	tag-close.txt
+0:63 $0</script>
+48:1 $0</Layer>
+
+=== 17 src/lib/RasterTileSource.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/ScaleControl.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 src/lib/SymbolLayer.svelte	tag-close.txt
+0:63 $0</script>
+65:1 $0</Layer>
+
+=== 17 src/lib/Terrain.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/TerrainControl.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 36 src/lib/TopoJSON.svelte	tag-close.txt
+0:18 $0</script>
+138:3 $0</GeoJSON>
+
+=== 17 src/lib/VectorTileSource.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/ZoomRange.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 433 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+23:71 $0</div>
+25:71 $0</header>
+26:39 $0</Sheet.Root>
+27:21 $0</Sheet.Trigger>
+29:82 $0</Button>
+31:12 Sheet.Trigger>
+33:8 Sheet.Root>
+34:50 $0</Sheet.Content>
+35:38 $0</Sheet.Header>
+36:23 $0</Sheet.Title>
+36:35 Sheet.Header>
+37:29 $0</Sheet.Description>
+37:52 Sheet.Header>
+38:10 Sheet.Content>
+40:8 Sheet.Root>
+41:6 header>
+44:4 div>
+46:43 $0</div>
+48:69 $0</aside>
+50:6 div>
+52:43 $0</main>
+54:6 div>
+55:4 div>
+
+=== 40 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+3:4 $0</h1>
+5:3 $0</p>
+
+=== 29 src/routes/LogoAndMenu.svelte	tag-close.txt
+0:18 $0</script>
+8:30 $0</a>
+
+=== 331 src/routes/NavBar.svelte	tag-close.txt
+0:18 $0</script>
+64:79 $0</nav>
+67:7 $0</div>
+68:94 $0</h2>
+70:6 div>
+71:38 $0</ul>
+73:12 $0</li>
+78:11 $0</Button>
+80:12 li>
+81:10 ul>
+83:6 div>
+84:4 nav>
+87:9 $0</div>
+88:96 $0</h2>
+90:8 div>
+91:40 $0</ul>
+93:14 $0</li>
+98:13 $0</Button>
+100:14 li>
+101:12 ul>
+103:8 div>
+104:6 nav>
+107:31 $0</p>
+111:5 $0</a>
+113:6 p>
+114:4 nav>
+
+=== 147 src/routes/examples/+layout.svelte	tag-close.txt
+0:18 $0</script>
+10:56 $0</div>
+11:19 $0</h1>
+11:39 div>
+13:5 $0</p>
+13:17 $0</a>
+13:35 p>
+13:39 div>
+14:5 $0</p>
+14:58 $0</a>
+14:66 p>
+14:70 div>
+
+=== 43 src/routes/examples/3d_buildings/+page.svelte	tag-close.txt
+0:18 $0</script>
+13:27 $0</h2>
+19:3 $0</p>
+
+=== 414 src/routes/examples/3d_terrain/+page.svelte	tag-close.txt
+0:18 $0</script>
+23:3 $0</p>
+26:20 $0</a>
+26:41 p>
+29:5 $0</a>
+29:32 p>
+33:31 $0</fieldset>
+34:10 $0</legend>
+34:41 fieldset>
+35:9 $0</label>
+35:81 fieldset>
+37:5 $0</label>
+37:97 fieldset>
+41:31 $0</fieldset>
+42:10 $0</legend>
+42:24 fieldset>
+43:9 $0</label>
+53:4 fieldset>
+54:9 $0</label>
+64:4 fieldset>
+79:1 $0</MapLibre>
+84:96 $0</RasterTileSource>
+86:4 MapLibre>
+97:3 $0</RasterDEMTileSource>
+107:4 MapLibre>
+
+=== 44 src/routes/examples/ClusterPopup.svelte	tag-close.txt
+0:18 $0</script>
+40:3 $0</p>
+42:23 $0</div>
+
+=== 36 src/routes/examples/background/+page.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</MapLibre>
+
+=== 30 src/routes/examples/basic/+page.svelte	tag-close.txt
+0:18 $0</script>
+14:24 $0</p>
+
+=== 323 src/routes/examples/changing_basemap_style/+page.svelte	tag-close.txt
+0:18 $0</script>
+73:22 $0</div>
+74:56 $0</select>
+75:26 $0</option>
+75:33 select>
+76:25 $0</option>
+76:31 select>
+77:4 div>
+79:58 $0</select>
+80:27 $0</option>
+80:43 select>
+81:29 $0</option>
+81:47 select>
+82:4 div>
+95:1 $0</MapLibre>
+96:58 $0</GeoJSON>
+113:4 MapLibre>
+115:29 $0</GeoJSON>
+121:4 MapLibre>
+126:7 $0</style>
+
+=== 671 src/routes/examples/clusters/+page.svelte	tag-close.txt
+0:18 $0</script>
+31:3 $0</p>
+33:69 $0</a>
+33:96 p>
+37:75 $0</fieldset>
+38:10 $0</legend>
+38:25 fieldset>
+39:9 $0</label>
+39:73 fieldset>
+40:9 $0</label>
+40:73 fieldset>
+41:9 $0</label>
+41:83 fieldset>
+43:5 $0</label>
+43:96 fieldset>
+52:1 $0</MapLibre>
+64:3 $0</GeoJSON>
+85:41 $0</Popup>
+89:8 CircleLayer>
+90:6 GeoJSON>
+130:41 $0</Popup>
+134:15 $0</p>
+136:17 $0</span>
+136:62 p>
+138:14 Popup>
+139:15 $0</p>
+139:66 $0</span>
+139:79 p>
+139:86 Popup>
+140:15 $0</p>
+141:63 $0</span>
+141:95 p>
+142:14 Popup>
+145:8 CircleLayer>
+146:6 GeoJSON>
+147:4 MapLibre>
+152:7 $0</p>
+154:44 $0</span>
+154:77 p>
+156:7 $0</p>
+158:44 $0</span>
+160:8 p>
+163:7 $0</p>
+163:56 $0</span>
+163:78 p>
+
+=== 238 src/routes/examples/controls/+page.svelte	tag-close.txt
+0:18 $0</script>
+19:3 $0</p>
+27:1 $0</MapLibre>
+38:43 $0</Control>
+39:20 $0</ControlGroup>
+49:10 ControlGroup>
+58:10 ControlGroup>
+67:10 ControlGroup>
+68:8 Control>
+70:20 $0</ControlGroup>
+71:53 ControlGroup>
+72:8 Control>
+73:6 MapLibre>
+
+=== 63 src/routes/examples/cooperative_gestures/+page.svelte	tag-close.txt
+0:18 $0</script>
+10:3 $0</p>
+15:3 $0</p>
+17:83 $0</a>
+17:99 p>
+
+=== 168 src/routes/examples/custom_marker/+page.svelte	tag-close.txt
+0:18 $0</script>
+64:3 $0</p>
+76:1 $0</button>
+86:1 $0</MapLibre>
+93:12 $0</span>
+95:8 Marker>
+97:66 $0</Popup>
+98:39 $0</div>
+98:47 Popup>
+99:8 Marker>
+100:6 MapLibre>
+
+=== 849 src/routes/examples/custom_marker_clusters/+page.svelte	tag-close.txt
+0:18 $0</script>
+28:3 $0</p>
+30:69 $0</a>
+30:96 p>
+34:75 $0</fieldset>
+35:10 $0</legend>
+35:25 fieldset>
+36:9 $0</label>
+36:73 fieldset>
+37:9 $0</label>
+37:73 fieldset>
+38:9 $0</label>
+38:83 fieldset>
+40:5 $0</label>
+40:96 fieldset>
+49:1 $0</MapLibre>
+61:3 $0</GeoJSON>
+68:52 $0</div>
+70:13 $0</svg>
+73:16 div>
+75:10 MarkerLayer>
+76:43 $0</Popup>
+78:10 MarkerLayer>
+80:6 GeoJSON>
+94:43 $0</Popup>
+96:13 $0</p>
+98:15 $0</span>
+98:61 p>
+100:12 Popup>
+101:13 $0</p>
+101:64 $0</span>
+101:78 p>
+101:85 Popup>
+102:13 $0</p>
+103:61 $0</span>
+103:94 p>
+104:12 Popup>
+105:10 MarkerLayer>
+107:6 GeoJSON>
+108:4 MapLibre>
+113:7 $0</p>
+115:44 $0</span>
+115:77 p>
+117:7 $0</p>
+119:44 $0</span>
+121:8 p>
+124:7 $0</p>
+124:56 $0</span>
+124:78 p>
+136:27 $0</footer>
+137:5 $0</p>
+141:31 $0</a>
+141:79 p>
+143:4 footer>
+144:5 $0</p>
+146:7 $0</a>
+146:51 p>
+148:4 footer>
+
+=== 243 src/routes/examples/data_join/+page.svelte	tag-close.txt
+0:18 $0</script>
+24:3 $0</p>
+25:79 $0</code>
+25:91 p>
+26:78 $0</code>
+26:85 p>
+28:8 $0</code>
+28:36 p>
+33:28 $0</code>
+33:39 p>
+34:75 $0</code>
+34:88 p>
+42:1 $0</button>
+46:3 $0</p>
+54:1 $0</MapLibre>
+58:3 $0</VectorTileSource>
+88:4 MapLibre>
+
+=== 289 src/routes/examples/deckgl-arcs/+page.svelte	tag-close.txt
+0:18 $0</script>
+83:3 $0</p>
+85:61 $0</fieldset>
+86:10 $0</legend>
+86:21 fieldset>
+87:36 $0</div>
+88:11 $0</label>
+91:6 div>
+92:11 $0</label>
+95:6 div>
+96:4 fieldset>
+107:1 $0</MapLibre>
+108:92 $0</GeoJson>
+128:4 MapLibre>
+147:7 $0</Popup>
+152:6 DeckGlLayer>
+153:4 MapLibre>
+156:4 $0</h4>
+
+=== 306 src/routes/examples/draggable_custom_marker/+page.svelte	tag-close.txt
+0:18 $0</script>
+18:4 $0</ul>
+19:6 $0</li>
+19:62 ul>
+20:6 $0</li>
+20:26 $0</code>
+20:39 li>
+20:74 ul>
+29:1 $0</MapLibre>
+35:3 $0</Marker>
+36:10 $0</span>
+36:23 Marker>
+37:4 MapLibre>
+43:3 $0</Marker>
+44:10 $0</span>
+44:27 Marker>
+45:4 MapLibre>
+48:3 $0</p>
+49:35 $0</code>
+49:59 p>
+50:8 $0</code>
+50:20 p>
+
+=== 17 src/routes/examples/draw/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 245 src/routes/examples/geojson_extrusion/+page.svelte	tag-close.txt
+0:18 $0</script>
+16:3 $0</p>
+27:1 $0</MapLibre>
+28:84 $0</GeoJSON>
+46:5 $0</FillExtrusionLayer>
+47:28 $0</Popup>
+51:45 $0</div>
+52:45 $0</div>
+52:59 div>
+53:17 $0</p>
+53:54 div>
+54:14 Popup>
+57:8 FillExtrusionLayer>
+58:6 GeoJSON>
+59:4 MapLibre>
+
+=== 88 src/routes/examples/geojson_line_layer/+page.svelte	tag-close.txt
+0:18 $0</script>
+50:3 $0</p>
+51:35 $0</code>
+51:41 p>
+63:29 $0</GeoJSON>
+73:4 MapLibre>
+
+=== 225 src/routes/examples/geojson_polygon/+page.svelte	tag-close.txt
+0:18 $0</script>
+46:66 $0</div>
+47:9 $0</label>
+47:70 div>
+48:9 $0</label>
+48:68 div>
+49:9 $0</label>
+49:74 div>
+50:9 $0</label>
+50:72 div>
+53:3 $0</label>
+64:1 $0</MapLibre>
+65:57 $0</GeoJSON>
+84:4 MapLibre>
+88:7 $0</style>
+
+=== 34 src/routes/examples/globe/+page.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</button>
+
+=== 104 src/routes/examples/heatmap/+page.svelte	tag-close.txt
+0:18 $0</script>
+16:3 $0</p>
+19:5 $0</a>
+19:37 p>
+29:1 $0</MapLibre>
+30:47 $0</GeoJSON>
+105:4 MapLibre>
+
+=== 224 src/routes/examples/image_source/+page.svelte	tag-close.txt
+0:18 $0</script>
+19:58 $0</div>
+20:9 $0</label>
+23:4 div>
+30:1 $0</MapLibre>
+39:3 $0</ImageSource>
+46:4 MapLibre>
+47:42 $0</Marker>
+48:24 Marker>
+49:4 MapLibre>
+50:46 $0</Marker>
+51:24 Marker>
+52:4 MapLibre>
+57:7 $0</style>
+
+=== 379 src/routes/examples/image_symbols/+page.svelte	tag-close.txt
+0:18 $0</script>
+22:3 $0</p>
+24:5 $0</a>
+24:32 p>
+36:1 $0</MapLibre>
+49:5 $0</GeoJSON>
+112:6 MapLibre>
+118:7 $0</p>
+120:44 $0</span>
+120:77 p>
+122:7 $0</p>
+124:44 $0</span>
+126:8 p>
+129:7 $0</p>
+129:56 $0</span>
+129:78 p>
+135:3 $0</p>
+138:35 $0</a>
+138:50 p>
+144:27 $0</footer>
+145:5 $0</p>
+149:31 $0</a>
+149:79 p>
+151:4 footer>
+152:5 $0</p>
+154:7 $0</a>
+154:51 p>
+156:4 footer>
+
+=== 141 src/routes/examples/marker/+page.svelte	tag-close.txt
+0:18 $0</script>
+56:1 $0</MapLibre>
+60:38 $0</DefaultMarker>
+61:31 $0</Popup>
+62:39 $0</div>
+62:47 Popup>
+63:8 DefaultMarker>
+64:6 MapLibre>
+
+=== 203 src/routes/examples/marker_layer/+page.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</MapLibre>
+22:57 $0</GeoJSON>
+23:29 $0</MarkerLayer>
+25:57 $0</div>
+26:41 $0</div>
+26:69 div>
+27:10 MarkerLayer>
+28:30 $0</Popup>
+30:10 MarkerLayer>
+32:6 GeoJSON>
+33:4 MapLibre>
+
+=== 36 src/routes/examples/marker_on_click/+page.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</MapLibre>
+
+=== 779 src/routes/examples/overlapping_layer_events/+page.svelte	tag-close.txt
+0:18 $0</script>
+59:58 $0</div>
+60:9 $0</label>
+63:4 div>
+65:9 $0</label>
+68:4 div>
+70:33 $0</fieldset>
+71:12 $0</legend>
+71:27 fieldset>
+72:11 $0</label>
+72:75 fieldset>
+73:11 $0</label>
+73:75 fieldset>
+74:11 $0</label>
+74:85 fieldset>
+76:7 $0</label>
+76:98 fieldset>
+78:4 div>
+80:31 $0</fieldset>
+81:12 $0</legend>
+81:28 fieldset>
+82:11 $0</label>
+82:79 fieldset>
+83:11 $0</label>
+83:77 fieldset>
+84:11 $0</label>
+84:81 fieldset>
+85:11 $0</label>
+85:79 fieldset>
+86:4 div>
+88:49 $0</div>
+90:30 $0</span>
+90:68 div>
+91:25 $0</span>
+91:55 div>
+93:4 div>
+101:1 $0</MapLibre>
+103:95 $0</GeoJson>
+129:62 $0</div>
+130:17 $0</p>
+130:65 div>
+132:19 $0</p>
+132:55 div>
+133:19 $0</p>
+133:55 div>
+136:19 $0</p>
+136:57 div>
+138:14 Popup>
+140:10 CircleLayer>
+141:8 GeoJson>
+142:6 MapLibre>
+
+=== 112 src/routes/examples/pmtile_source/+page.svelte	tag-close.txt
+0:18 $0</script>
+13:3 $0</p>
+14:90 $0</a>
+14:98 p>
+24:1 $0</MapLibre>
+27:3 $0</VectorTileSource>
+36:4 MapLibre>
+
+=== 152 src/routes/examples/popup_remote/+page.svelte	tag-close.txt
+0:18 $0</script>
+61:1 $0</MapLibre>
+65:38 $0</DefaultMarker>
+78:41 $0</div>
+78:49 Popup>
+81:15 $0</div>
+81:27 Popup>
+83:8 DefaultMarker>
+84:6 MapLibre>
+
+=== 263 src/routes/examples/raster_source/+page.svelte	tag-close.txt
+0:18 $0</script>
+19:3 $0</p>
+22:20 $0</a>
+22:28 p>
+26:31 $0</fieldset>
+27:10 $0</legend>
+27:27 fieldset>
+28:9 $0</label>
+28:83 fieldset>
+29:9 $0</label>
+29:82 fieldset>
+30:9 $0</label>
+30:80 fieldset>
+38:1 $0</MapLibre>
+39:49 $0</RasterTileSource>
+45:4 MapLibre>
+
+=== 90 src/routes/examples/vector_source/+page.svelte	tag-close.txt
+0:18 $0</script>
+13:3 $0</p>
+21:1 $0</MapLibre>
+26:3 $0</VectorTileSource>
+35:4 MapLibre>
+
+=== 343 src/routes/examples/zoom_transition/+page.svelte	tag-close.txt
+0:18 $0</script>
+45:3 $0</p>
+50:31 $0</div>
+51:47 $0</label>
+52:10 $0</span>
+52:53 label>
+54:4 div>
+55:5 $0</p>
+55:45 div>
+67:43 $0</ZoomRange>
+70:89 $0</GeoJSON>
+85:6 ZoomRange>
+87:70 $0</GeoJSON>
+103:6 ZoomRange>
+104:4 MapLibre>
+106:43 $0</ZoomRange>
+109:93 $0</GeoJSON>
+124:6 ZoomRange>
+126:72 $0</GeoJSON>
+137:6 ZoomRange>
+138:4 MapLibre>
+
+=== 135 src/routes/tests/change_center_zoom/+page.svelte	tag-close.txt
+0:18 $0</script>
+65:24 $0</div>
+66:26 $0</div>
+71:5 $0</button>
+73:6 div>
+79:5 $0</button>
+81:6 div>
+82:4 div>
+83:7 $0</div>
+85:4 div>
+
+=== 35 src/routes/tests/map-style-update/+page.svelte	tag-close.txt
+0:18 $0</script>
+18:22 $0</button>
+
+=== 159 src/routes/tests/marker-class-update/+page.svelte	tag-close.txt
+0:18 $0</script>
+22:22 $0</button>
+31:1 $0</MapLibre>
+32:57 $0</GeoJSON>
+33:71 $0</MarkerLayer>
+35:39 $0</div>
+35:67 MarkerLayer>
+37:6 GeoJSON>
+38:4 MapLibre>
+
+=== 185 src/routes/tests/marker-z-index/+page.svelte	tag-close.txt
+0:18 $0</script>
+23:3 $0</p>
+36:1 $0</MapLibre>
+37:27 $0</GeoJson>
+38:29 $0</MarkerLayer>
+39:53 MarkerLayer>
+40:6 GeoJson>
+41:4 MapLibre>
+43:38 $0</Marker>
+44:53 Marker>
+45:4 MapLibre>
+
+=== 82 src/routes/tests/replace_source/+page.svelte	tag-close.txt
+0:18 $0</script>
+53:3 $0</p>
+61:1 $0</MapLibre>
+64:35 $0</GeoJSON>
+69:8 MapLibre>
+
+=== 81 src/routes/tests/standalone-popup/+page.svelte	tag-close.txt
+0:18 $0</script>
+21:3 $0</p>
+29:1 $0</MapLibre>
+30:30 $0</Popup>
+30:38 MapLibre>
+
+=== 32 src/site/CodeSample.svelte	tag-close.txt
+0:18 $0</script>
+73:53 $0</div>
+
+=== 75 src/site/components/CodeBlock.svelte	tag-close.txt
+0:25 $0</script>
+9:18 $0</script>
+36:5 $0</pre>
+36:65 $0</code>
+36:86 pre>
+
+=== 64 src/site/components/ui/button/button.svelte	tag-close.txt
+0:25 $0</script>
+50:18 $0</script>
+74:3 $0</a>
+85:3 $0</button>
+
+=== 17 src/site/components/ui/sheet/sheet-close.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 245 src/site/components/ui/sheet/sheet-content.svelte	tag-close.txt
+0:25 $0</script>
+4:18 $0</script>
+30:30 $0</SheetPortal>
+41:3 $0</SheetPrimitive.Content>
+44:52 $0</SheetPrimitive.Close>
+46:91 $0</Button>
+48:34 $0</span>
+48:41 Button>
+49:12 SheetPrimitive.Close>
+51:8 SheetPrimitive.Content>
+53:4 SheetPortal>
+
+=== 17 src/site/components/ui/sheet/sheet-description.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 src/site/components/ui/sheet/sheet-footer.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</div>
+
+=== 31 src/site/components/ui/sheet/sheet-header.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</div>
+
+=== 17 src/site/components/ui/sheet/sheet-overlay.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/site/components/ui/sheet/sheet-portal.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/site/components/ui/sheet/sheet-title.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/site/components/ui/sheet/sheet-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/site/components/ui/sheet/sheet.svelte	tag-close.txt
+0:18 $0</script>
+

@@ -1,0 +1,205 @@
+# rsvelte pack 1
+=== 251 src/lib/components/calendar/Calendar.svelte	tag-close.txt
+0:8 $0</script>
+13:48 $0</CrossfadeProvider>
+14:71 $0</div>
+16:24 $0</div>
+18:26 $0</ViewTransitionEffect>
+20:6 div>
+22:26 $0</ViewTransitionEffect>
+24:6 div>
+26:26 $0</ViewTransitionEffect>
+28:6 div>
+30:4 div>
+31:3 CrossfadeProvider>
+34:7 $0</style>
+
+=== 30 src/lib/components/generic/ViewTransitionEffect.svelte	tag-close.txt
+0:8 $0</script>
+11:1 $0</div>
+
+=== 16 src/lib/components/generic/crossfade/CrossfadeBoundary.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/lib/components/generic/crossfade/CrossfadeProvider.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 240 src/lib/docs/JSONEditorModal.svelte	tag-close.txt
+0:8 $0</script>
+13:48 $0</CrossfadeProvider>
+23:24 $0</div>
+24:24 $0</span>
+24:32 div>
+25:24 $0</span>
+25:41 div>
+26:5 div>
+27:21 $0</div>
+29:26 $0</button>
+29:32 div>
+30:89 div>
+31:5 div>
+32:4 form>
+33:3 CrossfadeProvider>
+36:7 $0</style>
+
+=== 112 src/lib/docs/NavBar.svelte	tag-close.txt
+0:8 $0</script>
+10:47 $0</Crossfade>
+11:6 $0</nav>
+12:24 $0</section>
+14:4 nav>
+16:3 Crossfade>
+19:7 $0</style>
+
+=== 71 src/lib/docs/SvgThing.svelte	tag-close.txt
+0:8 $0</script>
+42:48 $0</div>
+43:6 $0</svg>
+47:3 div>
+50:7 $0</style>
+
+=== 50 src/lib/docs/examples/CustomTheme.svelte	tag-close.txt
+0:8 $0</script>
+18:3 $0</p>
+19:46 $0</a>
+19:65 p>
+
+=== 87 src/lib/docs/examples/CustomTrigger.svelte	tag-close.txt
+0:8 $0</script>
+7:52 $0</Datepicker>
+8:61 $0</button>
+14:3 Datepicker>
+17:7 $0</style>
+
+=== 47 src/lib/docs/examples/DarkTheme.svelte	tag-close.txt
+0:8 $0</script>
+9:3 $0</p>
+9:65 $0</a>
+9:89 p>
+
+=== 66 src/lib/docs/examples/Formatting.svelte	tag-close.txt
+0:8 $0</script>
+10:3 $0</p>
+11:57 $0</a>
+11:64 p>
+14:7 $0</style>
+
+=== 16 src/lib/docs/examples/InlineCalendar.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/lib/docs/examples/QuickStart.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/lib/docs/examples/StartAndEnd.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 147 src/lib/docs/examples/Store.svelte	tag-close.txt
+0:8 $0</script>
+16:18 $0</div>
+17:53 div>
+18:54 div>
+19:64 div>
+20:4 $0</p>
+22:3 div>
+23:63 div>
+24:53 div>
+25:52 div>
+29:3 $0</p>
+31:7 $0</style>
+
+=== 459 src/routes/docs/examples.svelte	tag-close.txt
+0:8 $0</script>
+79:40 $0</Crossfade>
+80:10 $0</DocPage>
+81:32 $0</svelte:fragment>
+81:42 DocPage>
+82:20 $0</div>
+84:9 $0</div>
+90:49 $0</a>
+90:61 div>
+93:6 div>
+95:4 DocPage>
+96:3 Crossfade>
+98:32 $0</Theme>
+106:4 $0</div>
+107:17 $0</CodeExample>
+108:35 $0</div>
+108:74 CodeExample>
+109:32 $0</div>
+110:10 $0</h1>
+112:39 $0</button>
+112:42 h1>
+113:8 div>
+114:27 $0</div>
+116:8 div>
+117:7 CodeExample>
+118:6 div>
+119:5 Theme>
+120:4 Crossfade>
+124:7 $0</style>
+
+=== 292 src/routes/docs/props.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+62:9 $0</DocPage>
+63:31 $0</svelte:fragment>
+63:38 DocPage>
+64:20 $0</div>
+65:27 $0</div>
+65:33 div>
+66:27 $0</div>
+66:36 div>
+67:27 $0</div>
+67:40 div>
+69:8 $0</div>
+69:16 div>
+71:8 $0</div>
+72:10 $0</span>
+72:31 div>
+73:5 div>
+75:3 DocPage>
+78:7 $0</style>
+
+=== 316 src/routes/docs/quick-start.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+14:9 $0</DocPage>
+15:31 $0</svelte:fragment>
+15:44 DocPage>
+16:5 $0</ol>
+17:6 $0</li>
+18:7 $0</h3>
+18:33 li>
+20:4 ol>
+21:6 $0</li>
+22:7 $0</h3>
+22:44 li>
+24:4 ol>
+25:6 $0</li>
+26:7 $0</h3>
+27:36 $0</a>
+27:43 h3>
+27:83 $0</a>
+27:93 h3>
+29:5 li>
+30:4 ol>
+31:3 DocPage>
+34:7 $0</style>
+
+=== 195 src/routes/index.svelte	tag-close.txt
+0:8 $0</script>
+13:18 $0</div>
+14:29 $0</div>
+16:29 $0</div>
+17:8 $0</div>
+18:8 $0</h1>
+18:25 div>
+19:9 $0</pre>
+21:10 div>
+22:5 div>
+23:4 div>
+24:3 div>
+25:31 $0</div>
+34:3 div>
+37:7 $0</style>
+

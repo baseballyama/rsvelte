@@ -1,0 +1,2951 @@
+# rsvelte pack 1
+=== 17 apps/docs/src/lib/components/Device.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 17 apps/docs/src/lib/components/Global.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 187 apps/docs/src/lib/components/Logo.svelte	tag-close.txt
+0:18 $0</script>
+12:33 $0</a>
+13:27 $0</Center>
+14:27 $0</Box>
+15:44 $0</Title>
+15:52 Box>
+16:57 $0</Title>
+16:61 Box>
+17:4 Center>
+18:66 $0</Badge>
+18:72 Center>
+19:3 a>
+22:7 $0</style>
+
+=== 421 apps/docs/src/lib/components/homepage/AllComponents.svelte	tag-close.txt
+0:18 $0</script>
+29:1 $0</SimpleGrid>
+31:37 $0</Box>
+32:10 $0</Stack>
+33:41 $0</Group>
+34:25 $0</Group>
+35:70 $0</ThemeIcon>
+37:8 Group>
+39:80 $0</Text>
+41:8 Group>
+42:7 Group>
+43:49 $0</Tooltip>
+44:26 $0</a>
+45:45 $0</ActionIcon>
+47:9 a>
+48:8 Tooltip>
+49:7 Group>
+50:6 Stack>
+51:15 $0</Container>
+53:46 $0</svelte:component>
+54:13 $0</slot>
+54:39 svelte:component>
+55:8 Container>
+59:6 Stack>
+60:5 Box>
+61:4 SimpleGrid>
+
+=== 248 apps/docs/src/lib/components/homepage/Features.svelte	tag-close.txt
+0:8 $0</script>
+6:18 $0</div>
+13:2 $0</SimpleGrid>
+15:43 $0</Paper>
+16:11 $0</Stack>
+17:59 $0</Center>
+18:46 $0</ThemeIcon>
+20:8 Center>
+21:42 $0</Title>
+21:51 Center>
+22:7 Stack>
+23:54 $0</Text>
+23:69 Stack>
+24:6 Paper>
+25:5 SimpleGrid>
+27:3 div>
+
+=== 194 apps/docs/src/lib/components/mainpages/NextSteps.svelte	tag-close.txt
+0:18 $0</script>
+23:64 $0</SimpleGrid>
+25:91 $0</Anchor>
+26:10 $0</Group>
+27:84 $0</ThemeIcon>
+29:6 Group>
+31:33 $0</Text>
+33:6 Group>
+34:5 Anchor>
+35:73 $0</Text>
+37:5 Anchor>
+38:4 SimpleGrid>
+
+=== 60 apps/docs/src/lib/theme/components/Example.svelte	tag-close.txt
+0:21 $0</div>
+1:21 $0</div>
+3:3 div>
+4:19 $0</div>
+6:3 div>
+
+=== 112 apps/docs/src/routes/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:13 $0</svelte:head>
+5:8 $0</title>
+5:15 svelte:head>
+8:4 $0</h1>
+10:18 $0</a>
+12:7 $0</style>
+
+=== 818 apps/docs/src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+22:13 $0</svelte:head>
+23:8 $0</title>
+23:87 svelte:head>
+26:29 $0</Box>
+28:24 $0</div>
+29:20 $0</h1>
+32:36 $0</span>
+32:69 h1>
+33:4 div>
+34:21 $0</p>
+37:4 div>
+38:85 $0</Group>
+39:33 $0</a>
+46:5 $0</Button>
+47:66 $0</Text>
+47:79 Button>
+48:6 a>
+49:5 Group>
+50:53 $0</a>
+56:5 $0</Button>
+58:39 $0</Text>
+58:52 Button>
+59:6 a>
+60:5 Group>
+61:4 div>
+62:3 Box>
+63:48 $0</Container>
+65:3 Box>
+66:22 $0</Container>
+71:3 $0</Title>
+73:4 Container>
+75:54 $0</Group>
+75:72 Container>
+76:3 Box>
+77:48 $0</Container>
+78:77 $0</Title>
+80:4 Container>
+81:75 $0</Text>
+85:4 Container>
+87:3 Box>
+88:48 $0</Container>
+89:77 $0</Title>
+91:4 Container>
+92:91 $0</Group>
+94:5 $0</a>
+94:57 $0</Button>
+94:67 a>
+94:76 Group>
+96:33 $0</a>
+97:74 $0</Button>
+99:6 a>
+100:5 Group>
+101:4 Container>
+102:3 Box>
+105:7 $0</style>
+
+=== 45 configuration/storybook/ThemeDecorator.svelte	tag-close.txt
+0:18 $0</script>
+20:74 $0</SvelteUIProvider>
+
+=== 91 packages/svelteui-composables/src/actions/use-click-outside/use-click-outside.stories.svelte	tag-close.txt
+0:18 $0</script>
+10:19 $0</Template>
+12:53 div>
+14:22 $0</Paper>
+14:64 div>
+16:3 Template>
+
+=== 165 packages/svelteui-composables/src/actions/use-focus-trap/use-focus-trap.stories.svelte	tag-close.txt
+0:18 $0</script>
+10:19 $0</Template>
+12:63 Template>
+14:29 $0</div>
+15:9 $0</Title>
+15:15 div>
+16:8 $0</Text>
+16:35 div>
+24:10 $0</Button>
+24:18 div>
+25:3 Template>
+
+=== 96 packages/svelteui-composables/src/actions/use-move/use-move.stories.svelte	tag-close.txt
+0:18 $0</script>
+20:19 $0</Template>
+27:2 $0</div>
+34:3 Template>
+35:52 $0</div>
+37:3 Template>
+
+=== 185 packages/svelteui-composables/src/utilities/use-debounce/use-debounce.stories.svelte	tag-close.txt
+0:18 $0</script>
+18:19 $0</Template>
+19:23 $0</Stack>
+20:31 $0</Button>
+20:42 Stack>
+21:30 $0</Text>
+21:69 Stack>
+23:8 $0</Text>
+23:35 Stack>
+24:8 $0</Text>
+24:41 Stack>
+25:3 Template>
+
+=== 17 packages/svelteui-composables/test/actions/components/use-focus.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 1185 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	tag-close.txt
+0:18 $0</script>
+9:19 $0</Template>
+10:48 $0</Accordion>
+11:37 $0</Accordion.Item>
+12:23 $0</div>
+12:41 Accordion.Item>
+16:4 Accordion>
+17:33 $0</Accordion.Item>
+18:23 $0</div>
+18:39 Accordion.Item>
+21:4 Accordion>
+22:37 $0</Accordion.Item>
+23:23 $0</div>
+23:46 Accordion.Item>
+26:4 Accordion>
+27:3 Template>
+34:56 $0</Story>
+35:38 $0</Accordion>
+36:37 $0</Accordion.Item>
+37:23 $0</div>
+37:41 Accordion.Item>
+41:4 Accordion>
+42:42 $0</Accordion.Item>
+43:23 $0</div>
+43:39 Accordion.Item>
+46:4 Accordion>
+47:37 $0</Accordion.Item>
+48:23 $0</div>
+48:46 Accordion.Item>
+51:4 Accordion>
+52:3 Story>
+55:81 $0</Story>
+56:68 $0</Accordion>
+57:37 $0</Accordion.Item>
+58:23 $0</div>
+58:41 Accordion.Item>
+62:4 Accordion>
+63:33 $0</Accordion.Item>
+64:23 $0</div>
+64:39 Accordion.Item>
+67:4 Accordion>
+68:37 $0</Accordion.Item>
+69:23 $0</div>
+69:46 Accordion.Item>
+72:4 Accordion>
+73:3 Story>
+76:55 $0</Story>
+81:18 Story>
+84:20 $0</Accordion>
+85:37 $0</Accordion.Item>
+86:23 $0</div>
+86:41 Accordion.Item>
+90:4 Accordion>
+91:33 $0</Accordion.Item>
+92:23 $0</div>
+92:39 Accordion.Item>
+95:4 Accordion>
+96:37 $0</Accordion.Item>
+97:23 $0</div>
+97:46 Accordion.Item>
+100:4 Accordion>
+101:3 Story>
+
+=== 160 packages/svelteui-core/src/components/ActionIcon/ActionIcon.stories.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</Template>
+16:33 $0</Template>
+17:16 $0</Group>
+24:3 Template>
+29:48 $0</Story>
+30:28 $0</div>
+32:18 $0</Group>
+39:5 div>
+41:3 Story>
+
+=== 67 packages/svelteui-core/src/components/Alert/Alert.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+8:18 $0</Alert>
+8:37 Template>
+
+=== 364 packages/svelteui-core/src/components/AppShell/AppShell.stories.svelte	tag-close.txt
+0:18 $0</script>
+11:10 $0</Template>
+12:11 $0</AppShell>
+13:59 $0</Navbar>
+14:22 $0</ShellSection>
+15:11 $0</Stack>
+16:26 $0</Text>
+16:34 Stack>
+17:22 $0</Anchor>
+17:33 Stack>
+18:22 $0</Anchor>
+18:33 Stack>
+19:6 ShellSection>
+20:5 Navbar>
+21:4 AppShell>
+22:36 $0</Header>
+23:10 $0</Title>
+23:18 Header>
+24:4 AppShell>
+25:30 $0</div>
+25:56 AppShell>
+26:3 Template>
+
+=== 174 packages/svelteui-core/src/components/AspectRatio/AspectRatio.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:19 $0</Template>
+12:43 $0</Story>
+13:29 $0</AspectRatio>
+14:41 $0</div>
+14:54 AspectRatio>
+15:3 Story>
+18:47 $0</Story>
+19:24 $0</AspectRatio>
+25:3 Story>
+
+=== 172 packages/svelteui-core/src/components/Badge/Badge.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:19 $0</Template>
+9:18 $0</Badge>
+9:25 Template>
+14:93 $0</Story>
+15:8 $0</Group>
+16:28 $0</Badge>
+16:35 Group>
+17:80 $0</Badge>
+17:87 Group>
+18:3 Story>
+
+=== 174 packages/svelteui-core/src/components/Blockquote/Blockquote.stories.svelte	tag-close.txt
+0:18 $0</script>
+14:19 $0</Template>
+15:9 $0</Center>
+16:33 $0</div>
+17:25 $0</Blockquote>
+19:33 $0</svelte:fragment>
+19:49 Blockquote>
+20:5 div>
+21:4 Center>
+22:3 Template>
+
+=== 550 packages/svelteui-core/src/components/Breadcrumbs/Breadcrumbs.stories.svelte	tag-close.txt
+0:18 $0</script>
+9:19 $0</Template>
+10:34 $0</Breadcrumbs>
+11:48 $0</Breadcrumbs.Item>
+11:54 Breadcrumbs>
+12:34 $0</Breadcrumbs.Item>
+12:52 Breadcrumbs>
+13:3 Template>
+18:45 $0</Story>
+19:24 $0</Breadcrumbs>
+20:48 $0</Breadcrumbs.Item>
+22:4 Breadcrumbs>
+23:20 $0</Breadcrumbs.Item>
+26:4 Breadcrumbs>
+27:34 $0</Breadcrumbs.Item>
+27:40 Breadcrumbs>
+28:3 Story>
+31:55 $0</Story>
+32:38 $0</Breadcrumbs>
+33:48 $0</Breadcrumbs.Item>
+35:4 Breadcrumbs>
+36:20 $0</Breadcrumbs.Item>
+39:4 Breadcrumbs>
+40:34 $0</Breadcrumbs.Item>
+40:40 Breadcrumbs>
+41:3 Story>
+
+=== 66 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	tag-close.txt
+0:18 $0</script>
+10:19 $0</Template>
+16:60 $0</Story>
+20:3 Story>
+
+=== 547 packages/svelteui-core/src/components/Button/Button.stories.svelte	tag-close.txt
+0:18 $0</script>
+13:19 $0</Template>
+17:33 $0</Template>
+18:16 $0</Group>
+19:37 $0</Button>
+19:52 Group>
+20:36 $0</Button>
+20:50 Group>
+21:38 $0</Button>
+21:54 Group>
+22:38 $0</Button>
+22:54 Group>
+23:36 $0</Button>
+23:50 Group>
+24:39 $0</Button>
+24:56 Group>
+25:37 $0</Button>
+25:52 Group>
+26:3 Template>
+31:44 $0</Story>
+32:28 $0</div>
+34:18 $0</Group>
+35:20 $0</Button>
+35:35 Group>
+36:36 $0</Button>
+36:50 Group>
+37:38 $0</Button>
+37:54 Group>
+38:39 $0</Button>
+38:56 Group>
+39:5 div>
+41:3 Story>
+44:45 $0</Story>
+45:9 $0</Button>
+48:3 Story>
+
+=== 421 packages/svelteui-core/src/components/Card/Card.stories.svelte	tag-close.txt
+0:18 $0</script>
+13:19 $0</Template>
+14:42 $0</Card>
+15:29 $0</Card.Section>
+21:4 Card>
+23:81 $0</Group>
+24:22 $0</Text>
+24:49 Group>
+25:4 Card>
+27:49 $0</Text>
+30:4 Card>
+32:81 $0</Button>
+34:4 Card>
+35:3 Template>
+44:54 $0</Story>
+45:32 $0</Card>
+46:54 $0</Menu>
+47:15 $0</Menu.Label>
+47:28 Menu>
+48:26 $0</Menu.Item>
+48:36 Menu>
+49:32 $0</Menu.Item>
+49:42 Menu>
+50:28 $0</Menu.Item>
+50:37 Menu>
+51:4 Card>
+52:3 Story>
+
+=== 81 packages/svelteui-core/src/components/Checkbox/Checkbox.stories.svelte	tag-close.txt
+0:18 $0</script>
+11:19 $0</Template>
+17:46 $0</Story>
+18:40 $0</div>
+22:3 Story>
+
+=== 576 packages/svelteui-core/src/components/Chip/Chip.stories.svelte	tag-close.txt
+0:18 $0</script>
+13:19 $0</Template>
+19:42 $0</Story>
+20:8 $0</Stack>
+22:10 $0</Group>
+23:43 $0</Chip>
+23:64 Group>
+24:44 $0</Chip>
+24:67 Group>
+25:5 Stack>
+27:3 Story>
+30:42 $0</Story>
+31:8 $0</Group>
+32:8 $0</Chip>
+32:22 Group>
+33:25 $0</Chip>
+33:38 Group>
+34:34 $0</Chip>
+34:48 Group>
+35:17 $0</Chip>
+35:32 Group>
+36:25 $0</Chip>
+36:48 Group>
+37:3 Story>
+40:40 $0</Story>
+41:8 $0</Group>
+42:8 $0</Chip>
+42:22 Group>
+43:18 $0</Chip>
+43:36 Group>
+44:18 $0</Chip>
+44:30 Group>
+45:18 $0</Chip>
+45:31 Group>
+46:18 $0</Chip>
+46:30 Group>
+47:18 $0</Chip>
+47:36 Group>
+48:3 Story>
+
+=== 272 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	tag-close.txt
+0:18 $0</script>
+13:19 $0</Template>
+28:57 $0</Story>
+38:4 $0</p>
+38:35 $0</code>
+38:64 p>
+38:71 Story>
+41:49 $0</Story>
+50:4 $0</p>
+50:35 $0</code>
+50:64 p>
+50:71 Story>
+53:49 $0</Story>
+55:5 $0</p>
+55:25 Story>
+68:55 $0</Story>
+70:5 $0</p>
+70:29 Story>
+83:51 $0</Story>
+
+=== 348 packages/svelteui-core/src/components/Collapse/Collapse.stories.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</Template>
+16:27 Template>
+19:28 $0</Collapse>
+20:9 $0</Paper>
+20:33 Collapse>
+21:3 Template>
+23:6 $0</div>
+23:28 Template>
+28:55 $0</Story>
+32:22 Story>
+35:18 $0</Collapse>
+36:9 $0</Paper>
+41:31 Paper>
+44:31 $0</Collapse>
+45:11 $0</Paper>
+45:48 Collapse>
+46:5 Paper>
+47:4 Collapse>
+48:3 Story>
+50:6 $0</div>
+50:19 Story>
+
+=== 80 packages/svelteui-core/src/components/Divider/Divider.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:10 $0</Template>
+16:49 $0</Story>
+17:75 $0</Box>
+19:3 Story>
+
+=== 433 packages/svelteui-core/src/components/FileUpload/FileUpload.stories.svelte	tag-close.txt
+0:18 $0</script>
+25:19 $0</Template>
+26:28 $0</div>
+28:3 Template>
+33:44 $0</Story>
+34:28 $0</div>
+44:3 $0</FileUpload>
+46:44 $0</Text>
+46:91 FileUpload>
+47:49 $0</Text>
+50:5 FileUpload>
+51:4 div>
+52:3 Story>
+55:44 $0</Story>
+56:28 $0</div>
+92:3 Story>
+95:48 $0</Story>
+96:28 $0</div>
+106:3 Story>
+109:56 $0</Story>
+110:28 $0</div>
+124:43 $0</ul>
+128:5 $0</li>
+130:28 $0</span>
+130:41 li>
+133:7 li>
+134:6 ul>
+136:4 div>
+137:3 Story>
+
+=== 156 packages/svelteui-core/src/components/Flex/Flex.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:19 $0</Template>
+9:17 $0</Flex>
+10:10 $0</Button>
+10:20 Flex>
+11:10 $0</Button>
+11:20 Flex>
+12:10 $0</Button>
+12:20 Flex>
+13:3 Template>
+
+=== 99 packages/svelteui-core/src/components/IconRenderer/IconRenderer.stories.svelte	tag-close.txt
+0:18 $0</script>
+37:19 $0</Template>
+38:7 $0</span>
+38:25 Template>
+41:7 $0</span>
+41:20 Template>
+
+=== 507 packages/svelteui-core/src/components/IconRenderer/IconRendererUsage.stories.svelte	tag-close.txt
+0:18 $0</script>
+43:48 $0</Story>
+44:45 $0</Alert>
+46:3 Story>
+48:41 $0</Alert>
+48:87 Story>
+51:50 $0</Story>
+52:9 $0</Button>
+55:3 Story>
+57:9 $0</Button>
+60:3 Story>
+63:48 $0</Story>
+69:54 $0</Story>
+70:7 $0</Menu>
+71:22 $0</div>
+71:32 Menu>
+72:31 $0</MenuItem>
+72:49 Menu>
+73:27 $0</MenuItem>
+73:40 Menu>
+74:3 Story>
+77:62 $0</Story>
+78:59 $0</Notification>
+80:3 Story>
+82:50 $0</Notification>
+84:3 Story>
+87:46 $0</Story>
+88:7 $0</Tabs>
+89:51 $0</Tab>
+89:88 Tabs>
+90:42 $0</Tab>
+90:74 Tabs>
+91:3 Story>
+
+=== 190 packages/svelteui-core/src/components/Input/Input.stories.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</Template>
+22:49 $0</Story>
+34:55 $0</Story>
+36:31 $0</svelte:fragment>
+38:4 Input>
+39:3 Story>
+42:61 $0</Story>
+44:39 $0</svelte:fragment>
+46:4 Input>
+47:3 Story>
+
+=== 37 packages/svelteui-core/src/components/JsonInput/JsonInput.stories.svelte	tag-close.txt
+0:18 $0</script>
+10:19 $0</Template>
+
+=== 87 packages/svelteui-core/src/components/Loader/Loader.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+13:48 $0</Story>
+19:44 $0</Story>
+28:40 $0</Story>
+
+=== 86 packages/svelteui-core/src/components/Mark/Mark.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:34 $0</Story>
+9:7 $0</Text>
+11:8 $0</Mark>
+11:19 Text>
+12:3 Story>
+
+=== 2040 packages/svelteui-core/src/components/Menu/Menu.stories.svelte	tag-close.txt
+0:18 $0</script>
+17:19 $0</Template>
+18:17 $0</Menu>
+19:13 $0</Menu.Item>
+19:25 Menu>
+20:3 Template>
+25:49 $0</Story>
+26:7 $0</Menu>
+27:14 $0</Menu.Label>
+27:27 Menu>
+28:25 $0</Menu.Item>
+28:35 Menu>
+29:31 $0</Menu.Item>
+29:41 Menu>
+30:27 $0</Menu.Item>
+30:36 Menu>
+31:36 $0</Menu.Item>
+32:28 $0</Kbd>
+32:32 Menu.Item>
+34:4 Menu>
+38:14 $0</Menu.Label>
+38:27 Menu>
+39:26 $0</Menu.Item>
+39:44 Menu>
+40:38 $0</Menu.Item>
+40:57 Menu>
+41:3 Story>
+44:57 $0</Story>
+45:7 $0</Menu>
+46:25 $0</Button>
+46:38 Menu>
+47:25 $0</Menu.Item>
+47:35 Menu>
+48:31 $0</Menu.Item>
+48:41 Menu>
+49:27 $0</Menu.Item>
+49:36 Menu>
+50:3 Story>
+53:61 $0</Story>
+54:36 $0</SimpleGrid>
+55:10 $0</Center>
+57:34 $0</Menu>
+58:27 $0</Menu.Item>
+58:37 Menu>
+59:5 Center>
+60:4 SimpleGrid>
+61:10 $0</Center>
+63:35 $0</Menu>
+64:27 $0</Menu.Item>
+64:37 Menu>
+65:5 Center>
+66:4 SimpleGrid>
+67:10 $0</Center>
+69:32 $0</Menu>
+70:27 $0</Menu.Item>
+70:37 Menu>
+71:5 Center>
+72:4 SimpleGrid>
+73:10 $0</Center>
+75:34 $0</Menu>
+76:27 $0</Button>
+76:43 Menu>
+77:27 $0</Menu.Item>
+77:37 Menu>
+78:5 Center>
+79:4 SimpleGrid>
+80:10 $0</Center>
+82:35 $0</Menu>
+83:27 $0</Button>
+83:43 Menu>
+84:27 $0</Menu.Item>
+84:37 Menu>
+85:5 Center>
+86:4 SimpleGrid>
+87:10 $0</Center>
+89:32 $0</Menu>
+90:27 $0</Button>
+90:43 Menu>
+91:27 $0</Menu.Item>
+91:37 Menu>
+92:5 Center>
+93:4 SimpleGrid>
+94:3 Story>
+97:59 $0</Story>
+98:85 Story>
+103:25 $0</Button>
+103:38 Menu>
+104:25 $0</Menu.Item>
+104:35 Menu>
+105:3 Story>
+106:5 $0</ol>
+108:7 $0</li>
+108:16 ol>
+110:3 Story>
+113:54 $0</Story>
+114:7 $0</Menu>
+115:25 $0</Button>
+115:38 Menu>
+116:25 $0</Menu.Item>
+116:35 Menu>
+117:31 $0</Menu.Item>
+117:41 Menu>
+118:27 $0</Menu.Item>
+118:36 Menu>
+119:14 $0</Menu.Label>
+119:50 Menu>
+120:3 Story>
+123:57 $0</Story>
+124:56 Story>
+126:27 $0</Menu>
+127:25 $0</Menu.Item>
+127:35 Menu>
+128:31 $0</Menu.Item>
+128:41 Menu>
+129:27 $0</Menu.Item>
+129:36 Menu>
+130:3 Story>
+133:73 $0</Story>
+134:32 $0</Menu>
+135:25 $0</Menu.Item>
+135:35 Menu>
+136:31 $0</Menu.Item>
+136:41 Menu>
+137:27 $0</Menu.Item>
+137:36 Menu>
+138:3 Story>
+
+=== 233 packages/svelteui-core/src/components/Modal/Modal.stories.svelte	tag-close.txt
+0:18 $0</script>
+22:19 $0</Template>
+23:31 $0</Button>
+23:41 Template>
+24:50 $0</Modal>
+25:9 $0</Stack>
+33:4 Modal>
+34:3 Template>
+39:52 $0</Story>
+40:31 $0</Button>
+40:41 Story>
+41:58 $0</Modal>
+43:6 $0</p>
+43:11 Modal>
+45:3 Story>
+
+=== 135 packages/svelteui-core/src/components/NativeSelect/NativeSelect.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+42:88 $0</Story>
+48:2 $0</NativeSelect>
+49:39 $0</svelte:fragment>
+49:42 NativeSelect>
+50:3 Story>
+
+=== 133 packages/svelteui-core/src/components/NumberInput/NumberInput.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:19 $0</Template>
+26:62 $0</Story>
+27:53 $0</NumberInput>
+28:31 $0</svelte:fragment>
+30:4 NumberInput>
+31:3 Story>
+
+=== 66 packages/svelteui-core/src/components/Paper/Paper.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:10 $0</Template>
+8:8 $0</Paper>
+11:3 Template>
+
+=== 36 packages/svelteui-core/src/components/PasswordInput/PasswordInput.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+
+=== 53 packages/svelteui-core/src/components/Progress/Progress.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+15:50 $0</Story>
+
+=== 366 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	tag-close.txt
+0:18 $0</script>
+15:19 $0</Template>
+20:72 $0</Story>
+25:60 $0</Story>
+26:33 $0</Radio>
+26:46 Story>
+27:32 $0</Radio>
+27:44 Story>
+30:45 $0</Story>
+39:4 $0</p>
+39:35 $0</code>
+39:48 p>
+39:55 Story>
+42:50 $0</Story>
+51:4 $0</p>
+51:35 $0</code>
+51:48 p>
+51:55 Story>
+54:45 $0</Story>
+56:5 $0</p>
+56:25 Story>
+70:51 $0</Story>
+72:5 $0</p>
+72:29 Story>
+85:47 $0</Story>
+
+=== 0 packages/svelteui-core/src/components/SegmentedControl/SegmentedControl.svelte	tag-close.txt
+
+=== 160 packages/svelteui-core/src/components/Stack/Stack.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:19 $0</Template>
+9:18 $0</Stack>
+10:28 $0</Button>
+10:31 Stack>
+11:28 $0</Button>
+11:31 Stack>
+12:28 $0</Button>
+12:31 Stack>
+13:3 Template>
+
+=== 53 packages/svelteui-core/src/components/Switch/Switch.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+13:48 $0</Story>
+
+=== 654 packages/svelteui-core/src/components/Tabs/Tabs.stories.svelte	tag-close.txt
+0:18 $0</script>
+13:19 $0</Template>
+14:17 $0</Tabs>
+15:42 $0</Tabs.Tab>
+16:41 $0</Title>
+16:54 Tabs.Tab>
+17:24 $0</SimpleGrid>
+21:5 Tabs.Tab>
+22:4 Tabs>
+23:51 $0</Tabs.Tab>
+24:41 $0</Title>
+24:56 Tabs.Tab>
+26:5 $0</Text>
+52:38 Tabs.Tab>
+54:4 Tabs>
+55:41 $0</Tabs.Tab>
+55:63 Tabs>
+56:3 Template>
+61:54 $0</Story>
+62:7 $0</Tabs>
+63:28 $0</Tabs.Tab>
+64:32 $0</svelte:fragment>
+65:11 $0</Badge>
+65:16 svelte:fragment>
+66:5 Tabs.Tab>
+68:4 Tabs>
+69:3 Story>
+78:47 $0</Story>
+79:7 $0</Tabs>
+80:28 $0</Tabs.Tab>
+81:9 $0</Tabs>
+82:29 $0</Tabs.Tab>
+82:49 Tabs>
+83:29 $0</Tabs.Tab>
+83:49 Tabs>
+84:5 Tabs.Tab>
+85:4 Tabs>
+86:29 $0</Tabs.Tab>
+86:51 Tabs>
+87:3 Story>
+
+=== 66 packages/svelteui-core/src/components/Text/Text.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+8:17 $0</Text>
+8:38 Template>
+
+=== 129 packages/svelteui-core/src/components/TextInput/TextInput.stories.svelte	tag-close.txt
+0:18 $0</script>
+8:19 $0</Template>
+50:59 $0</Story>
+51:51 $0</TextInput>
+52:31 $0</svelte:fragment>
+54:4 TextInput>
+55:3 Story>
+
+=== 36 packages/svelteui-core/src/components/Textarea/Textarea.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+
+=== 67 packages/svelteui-core/src/components/Title/Title.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+8:18 $0</Title>
+8:35 Template>
+
+=== 36 packages/svelteui-dates/src/components/Month/Month.stories.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</Template>
+
+=== 130 packages/svelteui-demos/src/demos/composables/actions/use-click-outside/usage.svelte	tag-close.txt
+0:35 $0</script>
+27:8 $0</script>
+35:8 $0</Center>
+40:27 $0</Group>
+41:54 Group>
+42:4 div>
+61:4 $0</Paper>
+63:5 div>
+65:3 Center>
+
+=== 81 packages/svelteui-demos/src/demos/composables/actions/use-clipboard/usage.svelte	tag-close.txt
+0:35 $0</script>
+33:8 $0</script>
+47:8 $0</Center>
+52:2 $0</Button>
+54:3 Center>
+
+=== 64 packages/svelteui-demos/src/demos/composables/actions/use-download/usage.svelte	tag-close.txt
+0:35 $0</script>
+30:8 $0</script>
+41:8 $0</Center>
+48:3 Center>
+
+=== 143 packages/svelteui-demos/src/demos/composables/actions/use-focus/usage.svelte	tag-close.txt
+0:35 $0</script>
+30:8 $0</script>
+41:22 $0</Stack>
+42:4 $0</p>
+42:18 Stack>
+44:29 $0</InputWrapper>
+46:4 Stack>
+48:31 $0</Button>
+48:63 Stack>
+
+=== 35 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/target.svelte	tag-close.txt
+0:35 $0</script>
+30:18 $0</script>
+
+=== 80 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/usage.svelte	tag-close.txt
+0:35 $0</script>
+22:8 $0</script>
+31:8 $0</Center>
+32:7 $0</Text>
+32:56 Center>
+
+=== 158 packages/svelteui-demos/src/demos/composables/actions/use-io/usage.svelte	tag-close.txt
+0:35 $0</script>
+33:8 $0</script>
+41:50 $0</Paper>
+42:57 $0</div>
+43:58 $0</div>
+44:89 $0</Paper>
+45:59 $0</Text>
+47:6 Paper>
+48:5 div>
+49:4 div>
+50:3 Paper>
+
+=== 75 packages/svelteui-demos/src/demos/composables/actions/use-lazy/usage.svelte	tag-close.txt
+0:35 $0</script>
+22:8 $0</script>
+27:75 $0</Stack>
+29:5 $0</p>
+33:4 Stack>
+
+=== 63 packages/svelteui-demos/src/demos/composables/actions/use-lock-scroll/usage.svelte	tag-close.txt
+0:35 $0</script>
+27:8 $0</script>
+35:60 $0</Group>
+39:3 Group>
+
+=== 114 packages/svelteui-demos/src/demos/composables/actions/use-long-press/usage.svelte	tag-close.txt
+0:35 $0</script>
+36:8 $0</script>
+44:22 $0</Stack>
+45:6 $0</div>
+48:3 Stack>
+56:3 Stack>
+59:5 $0</p>
+59:62 Stack>
+
+=== 64 packages/svelteui-demos/src/demos/composables/actions/use-move/usage.svelte	tag-close.txt
+0:35 $0</script>
+26:18 $0</script>
+48:1 $0</div>
+56:51 $0</div>
+
+=== 90 packages/svelteui-demos/src/demos/composables/actions/use-persistent-tab/usage.svelte	tag-close.txt
+0:35 $0</script>
+25:8 $0</script>
+32:22 $0</Stack>
+35:3 Stack>
+37:40 $0</div>
+39:3 Stack>
+
+=== 141 packages/svelteui-demos/src/demos/composables/actions/use-portal/usage.svelte	tag-close.txt
+0:35 $0</script>
+33:8 $0</script>
+40:22 $0</Stack>
+42:7 $0</div>
+42:36 Stack>
+44:6 $0</div>
+48:3 $0</Box>
+50:4 div>
+51:3 Stack>
+52:70 Stack>
+
+=== 167 packages/svelteui-demos/src/demos/composables/utilities/use-debounce/usage.svelte	tag-close.txt
+0:35 $0</script>
+35:8 $0</script>
+50:22 $0</Stack>
+51:30 $0</Button>
+51:41 Stack>
+52:29 $0</Text>
+52:68 Stack>
+54:7 $0</Text>
+54:34 Stack>
+55:7 $0</Text>
+55:40 Stack>
+
+=== 177 packages/svelteui-demos/src/demos/composables/utilities/use-eye-dropper/usage.svelte	tag-close.txt
+0:35 $0</script>
+33:8 $0</script>
+41:40 $0</Center>
+42:23 $0</Stack>
+43:8 $0</Text>
+43:36 Stack>
+44:8 $0</Text>
+45:73 $0</Text>
+45:85 Text>
+46:4 Stack>
+50:4 Stack>
+51:3 Center>
+
+=== 132 packages/svelteui-demos/src/demos/composables/utilities/use-focus-within/usage.svelte	tag-close.txt
+0:35 $0</script>
+38:8 $0</script>
+48:78 $0</div>
+49:80 $0</Text>
+51:47 $0</Text>
+51:82 Text>
+52:3 div>
+54:33 $0</Button>
+54:43 div>
+
+=== 111 packages/svelteui-demos/src/demos/composables/utilities/use-hash/persist.svelte	tag-close.txt
+0:35 $0</script>
+20:8 $0</script>
+27:22 $0</Stack>
+28:78 Stack>
+29:4 $0</p>
+29:41 $0</b>
+29:47 p>
+29:51 Stack>
+
+=== 98 packages/svelteui-demos/src/demos/composables/utilities/use-hash/usage.svelte	tag-close.txt
+0:35 $0</script>
+20:8 $0</script>
+27:25 $0</Group>
+28:4 $0</p>
+28:23 $0</b>
+28:29 p>
+28:33 Group>
+
+=== 98 packages/svelteui-demos/src/demos/composables/utilities/use-id/usage.svelte	tag-close.txt
+0:35 $0</script>
+20:8 $0</script>
+27:25 $0</Group>
+28:4 $0</p>
+28:21 $0</b>
+28:29 p>
+28:33 Group>
+
+=== 94 packages/svelteui-demos/src/demos/composables/utilities/use-os/usage.svelte	tag-close.txt
+0:35 $0</script>
+19:8 $0</script>
+25:39 $0</Box>
+26:4 $0</p>
+26:18 $0</b>
+26:24 p>
+26:28 Box>
+
+=== 104 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/options.svelte	tag-close.txt
+0:35 $0</script>
+24:8 $0</script>
+32:25 $0</Group>
+33:6 $0</div>
+33:22 Group>
+34:41 Group>
+35:43 Group>
+
+=== 104 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/usage.svelte	tag-close.txt
+0:35 $0</script>
+24:8 $0</script>
+34:25 $0</Group>
+35:6 $0</div>
+35:22 Group>
+36:41 Group>
+37:43 Group>
+
+=== 167 packages/svelteui-demos/src/demos/composables/utilities/use-throttle/usage.svelte	tag-close.txt
+0:35 $0</script>
+37:8 $0</script>
+52:22 $0</Stack>
+53:30 $0</Button>
+53:41 Stack>
+54:29 $0</Text>
+54:68 Stack>
+56:7 $0</Text>
+56:34 Stack>
+57:7 $0</Text>
+57:40 Stack>
+
+=== 293 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.chevron.svelte	tag-close.txt
+0:35 $0</script>
+34:18 $0</script>
+39:26 $0</Accordion>
+40:36 $0</Accordion.Item>
+41:22 $0</div>
+41:40 Accordion.Item>
+44:3 Accordion>
+45:32 $0</Accordion.Item>
+46:22 $0</div>
+46:38 Accordion.Item>
+49:3 Accordion>
+50:36 $0</Accordion.Item>
+51:22 $0</div>
+51:45 Accordion.Item>
+54:3 Accordion>
+
+=== 272 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.controlled.svelte	tag-close.txt
+0:35 $0</script>
+31:18 $0</script>
+38:36 $0</Accordion.Item>
+39:22 $0</div>
+39:40 Accordion.Item>
+42:3 Accordion>
+43:32 $0</Accordion.Item>
+44:22 $0</div>
+44:38 Accordion.Item>
+47:3 Accordion>
+48:36 $0</Accordion.Item>
+49:22 $0</div>
+49:45 Accordion.Item>
+52:3 Accordion>
+
+=== 725 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.custom.svelte	tag-close.txt
+0:35 $0</script>
+59:18 $0</script>
+64:11 $0</Accordion>
+65:31 $0</Accordion.Item>
+66:22 $0</div>
+67:9 $0</Flex>
+68:20 $0</Center>
+70:6 Flex>
+71:11 $0</Stack>
+72:35 $0</Title>
+72:50 Stack>
+73:34 $0</Text>
+73:72 Stack>
+74:6 Flex>
+75:5 div>
+76:4 Accordion.Item>
+81:3 Accordion>
+82:32 $0</Accordion.Item>
+83:22 $0</div>
+84:9 $0</Flex>
+85:20 $0</Center>
+87:6 Flex>
+88:11 $0</Stack>
+89:35 $0</Title>
+89:53 Stack>
+90:34 $0</Text>
+90:79 Stack>
+91:6 Flex>
+92:5 div>
+93:4 Accordion.Item>
+97:3 Accordion>
+98:32 $0</Accordion.Item>
+99:22 $0</div>
+100:9 $0</Flex>
+101:20 $0</Center>
+103:6 Flex>
+104:11 $0</Stack>
+105:35 $0</Title>
+105:50 Stack>
+106:34 $0</Text>
+106:86 Stack>
+107:6 Flex>
+108:5 div>
+109:4 Accordion.Item>
+113:3 Accordion>
+
+=== 292 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.data.svelte	tag-close.txt
+0:35 $0</script>
+38:18 $0</script>
+51:1 $0</Accordion>
+52:36 $0</Accordion.Item>
+53:22 $0</div>
+53:40 Accordion.Item>
+56:3 Accordion>
+57:32 $0</Accordion.Item>
+58:22 $0</div>
+58:38 Accordion.Item>
+61:3 Accordion>
+62:36 $0</Accordion.Item>
+63:22 $0</div>
+63:45 Accordion.Item>
+66:3 Accordion>
+
+=== 293 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.default.svelte	tag-close.txt
+0:35 $0</script>
+29:18 $0</script>
+33:33 $0</Accordion>
+34:36 $0</Accordion.Item>
+35:22 $0</div>
+35:40 Accordion.Item>
+38:3 Accordion>
+39:32 $0</Accordion.Item>
+40:22 $0</div>
+40:38 Accordion.Item>
+43:3 Accordion>
+44:36 $0</Accordion.Item>
+45:22 $0</div>
+45:45 Accordion.Item>
+48:3 Accordion>
+
+=== 293 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.defaultMultiple.svelte	tag-close.txt
+0:35 $0</script>
+29:18 $0</script>
+33:60 $0</Accordion>
+34:36 $0</Accordion.Item>
+35:22 $0</div>
+35:40 Accordion.Item>
+38:3 Accordion>
+39:32 $0</Accordion.Item>
+40:22 $0</div>
+40:38 Accordion.Item>
+43:3 Accordion>
+44:36 $0</Accordion.Item>
+45:22 $0</div>
+45:45 Accordion.Item>
+48:3 Accordion>
+
+=== 293 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.disabled.svelte	tag-close.txt
+0:35 $0</script>
+33:18 $0</script>
+37:11 $0</Accordion>
+38:36 $0</Accordion.Item>
+39:22 $0</div>
+39:40 Accordion.Item>
+42:3 Accordion>
+43:41 $0</Accordion.Item>
+44:22 $0</div>
+44:38 Accordion.Item>
+47:3 Accordion>
+48:36 $0</Accordion.Item>
+49:22 $0</div>
+49:45 Accordion.Item>
+52:3 Accordion>
+
+=== 293 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.noTransition.svelte	tag-close.txt
+0:35 $0</script>
+29:18 $0</script>
+33:34 $0</Accordion>
+34:36 $0</Accordion.Item>
+35:22 $0</div>
+35:40 Accordion.Item>
+38:3 Accordion>
+39:32 $0</Accordion.Item>
+40:22 $0</div>
+40:38 Accordion.Item>
+43:3 Accordion>
+44:36 $0</Accordion.Item>
+45:22 $0</div>
+45:45 Accordion.Item>
+48:3 Accordion>
+
+=== 293 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.transitionDuration.svelte	tag-close.txt
+0:35 $0</script>
+29:18 $0</script>
+33:37 $0</Accordion>
+34:36 $0</Accordion.Item>
+35:22 $0</div>
+35:40 Accordion.Item>
+38:3 Accordion>
+39:32 $0</Accordion.Item>
+40:22 $0</div>
+40:38 Accordion.Item>
+43:3 Accordion>
+44:36 $0</Accordion.Item>
+45:22 $0</div>
+45:45 Accordion.Item>
+48:3 Accordion>
+
+=== 52 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.close.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+22:25 $0</Group>
+
+=== 115 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.colors.svelte	tag-close.txt
+0:35 $0</script>
+9:18 $0</script>
+33:25 $0</Group>
+35:27 $0</Group>
+37:34 $0</ActionIcon>
+37:46 Group>
+39:4 Group>
+
+=== 87 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.variants.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+38:25 $0</Group>
+40:37 $0</ActionIcon>
+40:63 Group>
+
+=== 145 packages/svelteui-demos/src/demos/core/Affix/Affix.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+35:18 $0</script>
+45:21 $0</Text>
+46:44 $0</Affix>
+48:49 $0</div>
+50:37 $0</svelte:fragment>
+52:6 Button>
+54:5 div>
+55:4 Affix>
+
+=== 52 packages/svelteui-demos/src/demos/core/Anchor/Anchor.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+22:8 $0</Anchor>
+
+=== 50 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.responsive.svelte	tag-close.txt
+0:35 $0</script>
+44:8 $0</script>
+49:52 $0</Text>
+
+=== 185 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+41:8 $0</script>
+65:1 $0</AppShell>
+74:2 $0</Navbar>
+75:21 $0</ShellSection>
+77:4 Navbar>
+78:3 AppShell>
+83:2 $0</Header>
+85:3 AppShell>
+86:7 $0</slot>
+86:33 AppShell>
+
+=== 57 packages/svelteui-demos/src/demos/core/AspectRatio/AspectRatio.demo.image.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+25:53 $0</AspectRatio>
+
+=== 91 packages/svelteui-demos/src/demos/core/AspectRatio/AspectRatio.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+18:8 $0</script>
+22:52 $0</AspectRatio>
+23:39 $0</div>
+23:53 AspectRatio>
+
+=== 186 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.sections.svelte	tag-close.txt
+0:35 $0</script>
+29:18 $0</script>
+33:25 $0</Group>
+34:8 $0</Badge>
+36:39 $0</svelte:fragment>
+38:4 Badge>
+39:3 Group>
+41:8 $0</Badge>
+43:38 $0</svelte:fragment>
+45:4 Badge>
+46:3 Group>
+
+=== 162 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.width.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+31:25 $0</Group>
+32:27 $0</Box>
+33:36 $0</Badge>
+33:54 Box>
+34:3 Group>
+36:27 $0</Box>
+37:36 $0</Badge>
+37:57 Box>
+38:3 Group>
+
+=== 132 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+24:18 $0</script>
+31:8 $0</Center>
+32:49 $0</Blockquote>
+34:31 $0</svelte:fragment>
+34:43 Blockquote>
+35:3 Center>
+
+=== 132 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.noicon.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+29:8 $0</Center>
+30:25 $0</Blockquote>
+32:31 $0</svelte:fragment>
+32:51 Blockquote>
+33:3 Center>
+
+=== 132 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+26:18 $0</script>
+35:8 $0</Center>
+36:13 $0</Blockquote>
+38:31 $0</svelte:fragment>
+38:47 Blockquote>
+39:3 Center>
+
+=== 108 packages/svelteui-demos/src/demos/core/Box/Box.demo.custom.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+22:25 $0</Group>
+23:18 $0</Box>
+23:45 Group>
+24:18 $0</Box>
+24:35 Group>
+
+=== 49 packages/svelteui-demos/src/demos/core/Box/Box.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+31:18 $0</script>
+47:1 $0</Box>
+
+=== 314 packages/svelteui-demos/src/demos/core/Breadcrumbs/Breadcrumbs.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+33:18 $0</script>
+38:13 $0</Breadcrumbs>
+39:47 $0</Breadcrumbs.Item>
+41:3 Breadcrumbs>
+42:19 $0</Breadcrumbs.Item>
+45:3 Breadcrumbs>
+46:33 $0</Breadcrumbs.Item>
+46:39 Breadcrumbs>
+51:37 $0</Breadcrumbs>
+52:47 $0</Breadcrumbs.Item>
+52:53 Breadcrumbs>
+53:33 $0</Breadcrumbs.Item>
+53:51 Breadcrumbs>
+
+=== 87 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.color.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+25:8 $0</Center>
+26:58 $0</SimpleGrid>
+30:3 Center>
+
+=== 87 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.size.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+27:8 $0</Center>
+28:58 $0</SimpleGrid>
+34:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+28:8 $0</Center>
+
+=== 145 packages/svelteui-demos/src/demos/core/Button/Button.demo.compact.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+24:25 $0</Group>
+25:17 $0</Button>
+25:27 Group>
+26:35 $0</Button>
+26:45 Group>
+27:35 $0</Button>
+27:45 Group>
+
+=== 112 packages/svelteui-demos/src/demos/core/Button/Button.demo.customize.svelte	tag-close.txt
+0:35 $0</script>
+31:18 $0</script>
+46:25 $0</Group>
+48:3 $0</Button>
+48:13 Group>
+50:30 $0</Button>
+52:3 Group>
+
+=== 207 packages/svelteui-demos/src/demos/core/Button/Button.demo.gradient.svelte	tag-close.txt
+0:35 $0</script>
+31:18 $0</script>
+35:25 $0</Group>
+36:28 $0</Button>
+36:37 Group>
+37:79 $0</Button>
+37:91 Group>
+38:77 $0</Button>
+38:88 Group>
+39:78 $0</Button>
+39:90 Group>
+40:78 $0</Button>
+40:90 Group>
+
+=== 110 packages/svelteui-demos/src/demos/core/Button/Button.demo.icons.svelte	tag-close.txt
+0:35 $0</script>
+26:18 $0</script>
+31:25 $0</Group>
+32:9 $0</Button>
+35:3 Group>
+36:9 $0</Button>
+39:3 Group>
+
+=== 83 packages/svelteui-demos/src/demos/core/Button/Button.demo.overflow.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+22:25 $0</Group>
+23:18 $0</Button>
+23:28 Group>
+
+=== 83 packages/svelteui-demos/src/demos/core/Button/Button.demo.ripple.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+26:25 $0</Group>
+28:25 $0</Button>
+28:36 Group>
+
+=== 83 packages/svelteui-demos/src/demos/core/Button/Button.demo.root.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+22:25 $0</Group>
+23:56 $0</Button>
+23:86 Group>
+
+=== 83 packages/svelteui-demos/src/demos/core/Button/Button.demo.variants.svelte	tag-close.txt
+0:35 $0</script>
+26:18 $0</script>
+30:25 $0</Group>
+32:20 $0</Button>
+32:31 Group>
+
+=== 254 packages/svelteui-demos/src/demos/core/Card/Card.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+41:18 $0</script>
+57:40 $0</div>
+58:32 $0</Card>
+59:35 $0</Card.Section>
+65:4 Card>
+67:81 $0</Group>
+68:22 $0</Text>
+68:49 Group>
+69:39 $0</Badge>
+69:48 Group>
+70:4 Card>
+72:72 $0</Text>
+75:4 Card>
+77:81 $0</Button>
+79:4 Card>
+80:3 div>
+
+=== 107 packages/svelteui-demos/src/demos/core/Center/Center.demo.inline.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+28:67 $0</Box>
+29:16 $0</Center>
+31:23 $0</Box>
+31:45 Center>
+32:3 Box>
+
+=== 82 packages/svelteui-demos/src/demos/core/Center/Center.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+24:81 $0</Center>
+25:31 $0</Box>
+25:72 Center>
+
+=== 116 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+28:18 $0</script>
+35:25 $0</Stack>
+36:39 $0</Checkbox>
+38:3 Stack>
+39:55 $0</Checkbox>
+45:3 Stack>
+
+=== 52 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.sizes.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+24:25 $0</Stack>
+
+=== 52 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.states.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+25:25 $0</Stack>
+
+=== 282 packages/svelteui-demos/src/demos/core/Chip/Chip.demo.states.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+25:22 $0</Stack>
+26:8 $0</Group>
+27:26 $0</Chip>
+27:43 Group>
+28:34 $0</Chip>
+28:51 Group>
+29:43 $0</Chip>
+29:69 Group>
+30:3 Stack>
+31:8 $0</Group>
+32:25 $0</Chip>
+32:41 Group>
+33:33 $0</Chip>
+33:49 Group>
+34:42 $0</Chip>
+34:67 Group>
+35:3 Stack>
+
+=== 51 packages/svelteui-demos/src/demos/core/Code/Code.demo.block.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:71 $0</Code>
+
+=== 81 packages/svelteui-demos/src/demos/core/Code/Code.demo.color.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:25 $0</Group>
+25:16 $0</Code>
+25:38 Group>
+
+=== 50 packages/svelteui-demos/src/demos/core/Code/Code.demo.prism.svelte	tag-close.txt
+0:35 $0</script>
+17:18 $0</script>
+30:73 $0</Box>
+
+=== 81 packages/svelteui-demos/src/demos/core/Code/Code.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+17:18 $0</script>
+21:8 $0</Center>
+22:7 $0</Code>
+22:33 Center>
+
+=== 233 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.nested.svelte	tag-close.txt
+0:35 $0</script>
+39:18 $0</script>
+46:22 $0</Stack>
+50:22 Stack>
+53:18 $0</Collapse>
+54:9 $0</Paper>
+59:31 Paper>
+62:31 $0</Collapse>
+63:11 $0</Paper>
+63:48 Collapse>
+64:5 Paper>
+65:4 Collapse>
+66:3 Stack>
+68:6 $0</div>
+68:19 Stack>
+
+=== 97 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.transition.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+28:22 $0</Stack>
+29:47 Stack>
+30:44 $0</Collapse>
+38:3 Stack>
+
+=== 97 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+28:22 $0</Stack>
+29:47 Stack>
+30:18 $0</Collapse>
+38:3 Stack>
+
+=== 98 packages/svelteui-demos/src/demos/core/Container/Container.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+29:18 $0</script>
+35:61 $0</Container>
+37:98 $0</Container>
+41:87 $0</Container>
+
+=== 110 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.label.svelte	tag-close.txt
+0:35 $0</script>
+34:18 $0</script>
+45:32 $0</Divider>
+46:19 $0</div>
+48:40 $0</span>
+48:56 div>
+49:3 Divider>
+
+=== 35 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.size.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+
+=== 35 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+
+=== 50 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.vertical.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+24:74 $0</Box>
+
+=== 57 packages/svelteui-demos/src/demos/core/Grid/ColWrapper.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Box>
+15:95 $0</Text>
+17:3 Box>
+
+=== 257 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.columns.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+27:16 $0</Grid>
+28:21 $0</Grid.Col>
+29:14 $0</ColWrapper>
+29:17 Grid.Col>
+30:3 Grid>
+31:20 $0</Grid.Col>
+32:14 $0</ColWrapper>
+32:17 Grid.Col>
+33:3 Grid>
+34:20 $0</Grid.Col>
+35:14 $0</ColWrapper>
+35:17 Grid.Col>
+36:3 Grid>
+
+=== 256 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.offset.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+27:6 $0</Grid>
+28:20 $0</Grid.Col>
+29:14 $0</ColWrapper>
+29:17 Grid.Col>
+30:3 Grid>
+31:20 $0</Grid.Col>
+32:14 $0</ColWrapper>
+32:17 Grid.Col>
+33:3 Grid>
+34:31 $0</Grid.Col>
+35:14 $0</ColWrapper>
+35:17 Grid.Col>
+36:3 Grid>
+
+=== 325 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.responsive.svelte	tag-close.txt
+0:35 $0</script>
+22:8 $0</script>
+28:6 $0</Grid>
+29:25 $0</Grid.Col>
+30:14 $0</ColWrapper>
+30:17 Grid.Col>
+31:3 Grid>
+32:25 $0</Grid.Col>
+33:14 $0</ColWrapper>
+33:17 Grid.Col>
+34:3 Grid>
+35:25 $0</Grid.Col>
+36:14 $0</ColWrapper>
+36:17 Grid.Col>
+37:3 Grid>
+38:25 $0</Grid.Col>
+39:14 $0</ColWrapper>
+39:17 Grid.Col>
+40:3 Grid>
+
+=== 325 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.rows.svelte	tag-close.txt
+0:35 $0</script>
+22:8 $0</script>
+28:6 $0</Grid>
+29:20 $0</Grid.Col>
+30:14 $0</ColWrapper>
+30:17 Grid.Col>
+31:3 Grid>
+32:20 $0</Grid.Col>
+33:14 $0</ColWrapper>
+33:17 Grid.Col>
+34:3 Grid>
+35:20 $0</Grid.Col>
+36:14 $0</ColWrapper>
+36:17 Grid.Col>
+37:3 Grid>
+38:20 $0</Grid.Col>
+39:14 $0</ColWrapper>
+39:17 Grid.Col>
+40:3 Grid>
+
+=== 256 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+27:6 $0</Grid>
+28:20 $0</Grid.Col>
+29:14 $0</ColWrapper>
+29:17 Grid.Col>
+30:3 Grid>
+31:20 $0</Grid.Col>
+32:14 $0</ColWrapper>
+32:17 Grid.Col>
+33:3 Grid>
+34:20 $0</Grid.Col>
+35:14 $0</ColWrapper>
+35:17 Grid.Col>
+36:3 Grid>
+
+=== 129 packages/svelteui-demos/src/demos/core/Image/Image.demo.background.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+27:25 $0</Group>
+28:40 $0</BackgroundImage>
+29:21 $0</Text>
+32:4 BackgroundImage>
+33:3 Group>
+
+=== 52 packages/svelteui-demos/src/demos/core/Image/Image.demo.caption.svelte	tag-close.txt
+0:35 $0</script>
+16:18 $0</script>
+22:25 $0</Group>
+
+=== 159 packages/svelteui-demos/src/demos/core/Image/Image.demo.placeholder.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+26:25 $0</Group>
+29:90 $0</Image>
+30:38 $0</svelte:fragment>
+31:24 $0</Text>
+31:65 svelte:fragment>
+32:4 Image>
+33:3 Group>
+
+=== 57 packages/svelteui-demos/src/demos/core/Image/Image.demo.radius.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+25:21 $0</SimpleGrid>
+
+=== 52 packages/svelteui-demos/src/demos/core/Image/Image.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+16:18 $0</script>
+22:25 $0</Group>
+
+=== 52 packages/svelteui-demos/src/demos/core/Image/Image.demo.width.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+24:25 $0</Group>
+
+=== 97 packages/svelteui-demos/src/demos/core/Input/Input.demo.custom.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+26:19 $0</option>
+26:22 Input>
+27:19 $0</option>
+27:22 Input>
+
+=== 61 packages/svelteui-demos/src/demos/core/Input/Input.demo.headless.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+34:24 $0</p>
+34:27 Input>
+
+=== 65 packages/svelteui-demos/src/demos/core/Input/Input.demo.sections.svelte	tag-close.txt
+0:35 $0</script>
+26:18 $0</script>
+37:58 $0</Badge>
+37:63 Input>
+
+=== 34 packages/svelteui-demos/src/demos/core/Input/Input.demo.sizes.svelte	tag-close.txt
+0:35 $0</script>
+7:18 $0</script>
+
+=== 35 packages/svelteui-demos/src/demos/core/Input/Input.demo.variants.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+
+=== 52 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.disabled.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+28:8 $0</Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.format.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+24:8 $0</Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+26:8 $0</Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.validation.svelte	tag-close.txt
+0:35 $0</script>
+20:18 $0</script>
+24:8 $0</Center>
+
+=== 210 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.example.svelte	tag-close.txt
+0:35 $0</script>
+28:18 $0</script>
+38:1 $0</TextInput>
+39:38 $0</svelte:fragment>
+40:7 $0</Kbd>
+40:13 svelte:fragment>
+41:40 $0</Box>
+41:43 svelte:fragment>
+42:7 $0</Kbd>
+42:10 svelte:fragment>
+43:3 TextInput>
+
+=== 137 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+22:8 $0</Center>
+23:6 $0</Kbd>
+23:9 Center>
+23:21 $0</Kbd>
+23:28 Center>
+23:40 $0</Kbd>
+23:43 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.colors.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+25:25 $0</Group>
+
+=== 52 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.size.svelte	tag-close.txt
+0:35 $0</script>
+17:18 $0</script>
+21:25 $0</Group>
+
+=== 52 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+16:18 $0</script>
+20:8 $0</Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.variants.svelte	tag-close.txt
+0:35 $0</script>
+18:18 $0</script>
+22:25 $0</Group>
+
+=== 77 packages/svelteui-demos/src/demos/core/Mark/Mark.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+18:8 $0</script>
+22:6 $0</Text>
+22:35 $0</Mark>
+22:52 Text>
+
+=== 319 packages/svelteui-demos/src/demos/core/MediaQuery/MediaQuery.demo.query.svelte	tag-close.txt
+0:35 $0</script>
+44:8 $0</script>
+61:38 $0</Group>
+62:48 $0</MediaQuery>
+63:23 $0</Box>
+63:41 MediaQuery>
+64:3 Group>
+65:49 $0</MediaQuery>
+66:23 $0</Box>
+66:42 MediaQuery>
+67:3 Group>
+68:65 $0</MediaQuery>
+69:23 $0</Box>
+69:58 MediaQuery>
+70:3 Group>
+71:68 $0</MediaQuery>
+72:23 $0</Box>
+72:65 MediaQuery>
+73:3 Group>
+
+=== 90 packages/svelteui-demos/src/demos/core/MediaQuery/MediaQuery.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+23:8 $0</script>
+27:100 $0</MediaQuery>
+28:7 $0</Text>
+28:63 MediaQuery>
+
+=== 209 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.control.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+28:8 $0</Center>
+29:7 $0</Menu>
+30:25 $0</Button>
+30:38 Menu>
+31:25 $0</Menu.Item>
+31:35 Menu>
+32:31 $0</Menu.Item>
+32:41 Menu>
+33:27 $0</Menu.Item>
+33:36 Menu>
+34:3 Center>
+
+=== 145 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.custom.svelte	tag-close.txt
+0:35 $0</script>
+28:18 $0</script>
+33:8 $0</Center>
+34:7 $0</Menu>
+35:50 $0</Menu.Item>
+35:68 Menu>
+36:86 $0</Menu.Item>
+38:4 Menu>
+39:3 Center>
+
+=== 427 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.disabled.svelte	tag-close.txt
+0:35 $0</script>
+35:18 $0</script>
+40:8 $0</Center>
+41:7 $0</Menu>
+42:14 $0</Menu.Label>
+42:27 Menu>
+43:25 $0</Menu.Item>
+43:35 Menu>
+44:31 $0</Menu.Item>
+44:41 Menu>
+45:27 $0</Menu.Item>
+45:36 Menu>
+46:45 $0</Menu.Item>
+47:40 $0</svelte:fragment>
+48:35 $0</Text>
+48:39 svelte:fragment>
+49:5 Menu.Item>
+51:4 Menu>
+55:14 $0</Menu.Label>
+55:27 Menu>
+56:26 $0</Menu.Item>
+56:44 Menu>
+57:38 $0</Menu.Item>
+57:57 Menu>
+58:3 Center>
+
+=== 428 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.hover.svelte	tag-close.txt
+0:35 $0</script>
+35:18 $0</script>
+40:8 $0</Center>
+41:35 $0</Menu>
+42:14 $0</Menu.Label>
+42:27 Menu>
+43:25 $0</Menu.Item>
+43:35 Menu>
+44:31 $0</Menu.Item>
+44:41 Menu>
+45:27 $0</Menu.Item>
+45:36 Menu>
+46:36 $0</Menu.Item>
+47:40 $0</svelte:fragment>
+48:35 $0</Text>
+48:39 svelte:fragment>
+49:5 Menu.Item>
+51:4 Menu>
+55:14 $0</Menu.Label>
+55:27 Menu>
+56:26 $0</Menu.Item>
+56:44 Menu>
+57:38 $0</Menu.Item>
+57:57 Menu>
+58:3 Center>
+
+=== 194 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.outside.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+34:8 $0</Center>
+35:56 Center>
+37:27 $0</Menu>
+38:25 $0</Menu.Item>
+38:35 Menu>
+39:31 $0</Menu.Item>
+39:41 Menu>
+40:27 $0</Menu.Item>
+40:36 Menu>
+41:3 Center>
+
+=== 427 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.styles.svelte	tag-close.txt
+0:35 $0</script>
+45:18 $0</script>
+60:8 $0</Center>
+61:7 $0</Menu>
+62:14 $0</Menu.Label>
+62:27 Menu>
+63:46 $0</Menu.Item>
+63:56 Menu>
+64:52 $0</Menu.Item>
+64:62 Menu>
+65:48 $0</Menu.Item>
+65:57 Menu>
+66:57 $0</Menu.Item>
+67:40 $0</svelte:fragment>
+68:35 $0</Text>
+68:39 svelte:fragment>
+69:5 Menu.Item>
+71:4 Menu>
+75:14 $0</Menu.Label>
+75:27 Menu>
+76:47 $0</Menu.Item>
+76:65 Menu>
+77:59 $0</Menu.Item>
+77:78 Menu>
+78:3 Center>
+
+=== 428 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.transition.svelte	tag-close.txt
+0:35 $0</script>
+35:18 $0</script>
+40:8 $0</Center>
+41:55 $0</Menu>
+42:14 $0</Menu.Label>
+42:27 Menu>
+43:25 $0</Menu.Item>
+43:35 Menu>
+44:31 $0</Menu.Item>
+44:41 Menu>
+45:27 $0</Menu.Item>
+45:36 Menu>
+46:45 $0</Menu.Item>
+47:40 $0</svelte:fragment>
+48:35 $0</Text>
+48:39 svelte:fragment>
+49:5 Menu.Item>
+51:4 Menu>
+55:14 $0</Menu.Label>
+55:27 Menu>
+56:26 $0</Menu.Item>
+56:44 Menu>
+57:38 $0</Menu.Item>
+57:57 Menu>
+58:3 Center>
+
+=== 427 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+35:18 $0</script>
+40:8 $0</Center>
+41:7 $0</Menu>
+42:14 $0</Menu.Label>
+42:27 Menu>
+43:25 $0</Menu.Item>
+43:35 Menu>
+44:31 $0</Menu.Item>
+44:41 Menu>
+45:27 $0</Menu.Item>
+45:36 Menu>
+46:36 $0</Menu.Item>
+47:40 $0</svelte:fragment>
+48:35 $0</Text>
+48:39 svelte:fragment>
+49:5 Menu.Item>
+51:4 Menu>
+55:14 $0</Menu.Label>
+55:27 Menu>
+56:26 $0</Menu.Item>
+56:44 Menu>
+57:38 $0</Menu.Item>
+57:57 Menu>
+58:3 Center>
+
+=== 35 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.centered.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+
+=== 64 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.header.svelte	tag-close.txt
+0:35 $0</script>
+19:8 $0</script>
+29:25 $0</Group>
+30:54 Group>
+
+=== 196 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overflow.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+38:1 $0</Modal>
+40:5 $0</p>
+40:10 Modal>
+44:99 $0</Modal>
+46:5 $0</p>
+46:10 Modal>
+50:25 $0</Group>
+51:45 $0</Button>
+51:63 Group>
+52:44 $0</Button>
+52:61 Group>
+
+=== 34 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overlay.svelte	tag-close.txt
+0:35 $0</script>
+25:8 $0</script>
+
+=== 35 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+
+=== 78 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.binding.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+35:6 $0</Text>
+35:62 $0</Text>
+35:71 Text>
+
+=== 35 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.disabled.svelte	tag-close.txt
+0:35 $0</script>
+16:18 $0</script>
+
+=== 35 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.error.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+
+=== 35 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+
+=== 35 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.objects.svelte	tag-close.txt
+0:35 $0</script>
+26:18 $0</script>
+
+=== 58 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.section.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+31:1 $0</NativeSelect>
+
+=== 227 packages/svelteui-demos/src/demos/core/Notification/Notification.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+32:18 $0</script>
+37:8 $0</Center>
+38:26 $0</Stack>
+39:45 $0</Notification>
+41:4 Stack>
+43:68 $0</Notification>
+45:4 Stack>
+47:42 $0</Notification>
+47:80 Stack>
+49:71 $0</Notification>
+51:4 Stack>
+52:3 Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.controls.svelte	tag-close.txt
+0:35 $0</script>
+30:18 $0</script>
+34:8 $0</Center>
+35:26 $0</Stack>
+49:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.decimal.svelte	tag-close.txt
+0:35 $0</script>
+25:18 $0</script>
+29:25 $0</Group>
+
+=== 108 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.externalcontrols.svelte	tag-close.txt
+0:35 $0</script>
+39:18 $0</script>
+45:25 $0</Group>
+46:69 Group>
+47:45 $0</Center>
+49:3 Group>
+50:69 Group>
+
+=== 82 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.hold.svelte	tag-close.txt
+0:35 $0</script>
+30:18 $0</script>
+34:8 $0</Center>
+35:26 $0</Stack>
+51:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+26:18 $0</script>
+31:25 $0</Group>
+
+=== 82 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.invalid.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+25:8 $0</Center>
+26:26 $0</Stack>
+34:3 Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.minmax.svelte	tag-close.txt
+0:35 $0</script>
+31:18 $0</script>
+35:8 $0</Center>
+36:26 $0</Stack>
+51:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.parser.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+31:25 $0</Group>
+
+=== 52 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.separator.svelte	tag-close.txt
+0:35 $0</script>
+24:18 $0</script>
+28:25 $0</Group>
+
+=== 34 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.options.svelte	tag-close.txt
+0:35 $0</script>
+17:8 $0</script>
+
+=== 232 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.slots.svelte	tag-close.txt
+0:35 $0</script>
+26:8 $0</script>
+30:80 $0</ObserverRender>
+31:8 $0</Stack>
+32:7 $0</div>
+32:39 Stack>
+33:7 $0</div>
+33:37 Stack>
+34:7 $0</div>
+34:45 Stack>
+35:7 $0</div>
+35:59 Stack>
+36:7 $0</div>
+36:27 Stack>
+37:3 ObserverRender>
+
+=== 180 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+32:8 $0</script>
+36:50 $0</Paper>
+37:57 $0</div>
+38:57 $0</ObserverRender>
+39:89 $0</Paper>
+40:59 $0</Text>
+42:6 Paper>
+43:5 ObserverRender>
+44:4 div>
+45:3 Paper>
+
+=== 106 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.blur.svelte	tag-close.txt
+0:35 $0</script>
+27:8 $0</script>
+33:48 $0</Box>
+37:22 $0</Text>
+37:43 Box>
+40:38 $0</Group>
+41:63 Group>
+
+=== 84 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.content.svelte	tag-close.txt
+0:35 $0</script>
+19:8 $0</script>
+23:54 $0</Overlay>
+24:56 $0</Text>
+24:85 Overlay>
+
+=== 76 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.gradient.svelte	tag-close.txt
+0:35 $0</script>
+19:8 $0</script>
+35:1 $0</Box>
+36:9 $0</Button>
+36:24 Box>
+
+=== 116 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+31:8 $0</script>
+46:1 $0</Box>
+52:3 Box>
+54:57 $0</Group>
+55:7 $0</Text>
+55:23 Group>
+56:63 Group>
+
+=== 52 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.controlledvisibility.svelte	tag-close.txt
+0:35 $0</script>
+25:18 $0</script>
+35:8 $0</Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.disabled.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:8 $0</Center>
+24:26 $0</Stack>
+27:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+28:8 $0</Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.invalid.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:8 $0</Center>
+24:26 $0</Stack>
+27:3 Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityfocus.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:8 $0</Center>
+24:26 $0</Stack>
+27:3 Center>
+
+=== 137 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityicon.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+32:8 $0</Center>
+33:38 $0</PasswordInput>
+34:59 $0</svelte:fragment>
+40:4 PasswordInput>
+41:3 Center>
+
+=== 34 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.colors.svelte	tag-close.txt
+0:35 $0</script>
+23:8 $0</script>
+
+=== 34 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.label.svelte	tag-close.txt
+0:35 $0</script>
+27:8 $0</script>
+
+=== 34 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.sections.svelte	tag-close.txt
+0:35 $0</script>
+24:8 $0</script>
+
+=== 76 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.tween.svelte	tag-close.txt
+0:35 $0</script>
+13:8 $0</script>
+21:7 $0</Group>
+22:51 Group>
+23:51 Group>
+
+=== 50 packages/svelteui-demos/src/demos/core/Seo/Seo.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+25:21 $0</Text>
+
+=== 91 packages/svelteui-demos/src/demos/core/SimpleGrid/SimpleGrid.demo.breakpoints.svelte	tag-close.txt
+0:35 $0</script>
+30:8 $0</script>
+41:1 $0</SimpleGrid>
+43:76 $0</Center>
+43:85 SimpleGrid>
+
+=== 97 packages/svelteui-demos/src/demos/core/Skeleton/Skeleton.demo.content.svelte	tag-close.txt
+0:35 $0</script>
+25:18 $0</script>
+31:22 $0</Stack>
+32:29 $0</Skeleton>
+38:3 Stack>
+39:64 Stack>
+
+=== 51 packages/svelteui-demos/src/demos/core/Switch/Switch.demo.inner.svelte	tag-close.txt
+0:35 $0</script>
+20:8 $0</script>
+24:25 $0</Group>
+
+=== 146 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.colors.svelte	tag-close.txt
+0:35 $0</script>
+20:8 $0</script>
+24:19 $0</Tabs>
+25:28 $0</Tabs.Tab>
+25:46 Tabs>
+26:34 $0</Tabs.Tab>
+26:55 Tabs>
+27:41 $0</Tabs.Tab>
+27:59 Tabs>
+
+=== 143 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.component.svelte	tag-close.txt
+0:35 $0</script>
+26:8 $0</script>
+30:6 $0</Tabs>
+31:72 $0</Tabs.Tab>
+33:3 Tabs>
+34:40 $0</Tabs.Tab>
+34:70 Tabs>
+35:82 $0</Tabs.Tab>
+37:3 Tabs>
+
+=== 145 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.icons.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+26:6 $0</Tabs>
+27:41 $0</Tabs.Tab>
+27:62 Tabs>
+28:50 $0</Tabs.Tab>
+28:72 Tabs>
+29:23 $0</Tabs.Tab>
+29:45 Tabs>
+
+=== 82 packages/svelteui-demos/src/demos/core/Text/Text.demo.custom.svelte	tag-close.txt
+0:35 $0</script>
+18:8 $0</script>
+22:15 $0</Text>
+23:15 $0</Text>
+24:18 $0</Text>
+
+=== 81 packages/svelteui-demos/src/demos/core/Text/Text.demo.dimmed.svelte	tag-close.txt
+0:35 $0</script>
+16:8 $0</script>
+20:8 $0</Center>
+21:22 $0</Text>
+21:35 Center>
+
+=== 110 packages/svelteui-demos/src/demos/core/Text/Text.demo.inherit.svelte	tag-close.txt
+0:35 $0</script>
+22:8 $0</script>
+26:8 $0</Center>
+27:18 $0</Title>
+29:41 $0</Text>
+29:52 Title>
+31:3 Center>
+
+=== 290 packages/svelteui-demos/src/demos/core/Text/Text.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+31:8 $0</script>
+35:16 $0</Text>
+36:16 $0</Text>
+37:16 $0</Text>
+38:16 $0</Text>
+39:16 $0</Text>
+40:26 $0</Text>
+41:22 $0</Text>
+42:16 $0</Text>
+43:58 $0</Text>
+44:18 $0</Text>
+45:19 $0</Text>
+46:19 $0</Text>
+47:28 $0</Text>
+48:29 $0</Text>
+49:21 $0</Text>
+50:20 $0</Text>
+
+=== 82 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.disabled.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:8 $0</Center>
+24:26 $0</Stack>
+27:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+28:8 $0</Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.invalid.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:8 $0</Center>
+24:26 $0</Stack>
+27:3 Center>
+
+=== 129 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.rightsection.svelte	tag-close.txt
+0:35 $0</script>
+25:18 $0</script>
+29:8 $0</Center>
+30:56 $0</TextInput>
+31:39 $0</svelte:fragment>
+33:4 TextInput>
+34:3 Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.disabled.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+23:8 $0</Center>
+24:25 $0</Stack>
+27:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.icon.svelte	tag-close.txt
+0:35 $0</script>
+19:18 $0</script>
+24:8 $0</Center>
+
+=== 82 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.invalid.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+27:8 $0</Center>
+28:25 $0</Stack>
+35:3 Center>
+
+=== 127 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.rightsection.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+26:8 $0</Center>
+27:61 $0</Textarea>
+28:39 $0</svelte:fragment>
+30:4 Textarea>
+31:3 Center>
+
+=== 114 packages/svelteui-demos/src/demos/core/ThemeIcon/ThemeIcon.demo.colors.svelte	tag-close.txt
+0:35 $0</script>
+9:18 $0</script>
+40:25 $0</Group>
+42:27 $0</Group>
+44:33 $0</ThemeIcon>
+44:45 Group>
+46:4 Group>
+
+=== 530 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.component.svelte	tag-close.txt
+0:35 $0</script>
+44:8 $0</script>
+49:8 $0</Center>
+50:52 $0</Timeline>
+51:40 $0</Timeline.Item>
+52:34 $0</Text>
+52:71 Timeline.Item>
+53:4 Timeline>
+54:53 $0</Timeline.Item>
+55:34 $0</Text>
+55:60 Timeline.Item>
+56:4 Timeline>
+57:30 $0</Timeline.Item>
+58:34 $0</svelte:fragment>
+59:42 $0</ThemeIcon>
+59:51 svelte:fragment>
+60:5 Timeline.Item>
+61:34 $0</Text>
+61:60 Timeline.Item>
+62:4 Timeline>
+63:31 $0</Timeline.Item>
+64:34 $0</svelte:fragment>
+66:5 Timeline.Item>
+67:34 $0</Text>
+67:61 Timeline.Item>
+68:4 Timeline>
+69:3 Center>
+
+=== 644 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+52:8 $0</script>
+57:8 $0</Center>
+58:52 $0</Timeline>
+59:59 $0</Timeline.Item>
+60:34 $0</Text>
+62:6 $0</Text>
+62:25 Text>
+63:19 Timeline.Item>
+65:51 $0</Text>
+65:64 Timeline.Item>
+66:4 Timeline>
+68:49 $0</Timeline.Item>
+70:5 $0</Text>
+71:6 $0</Text>
+71:32 Text>
+72:7 Timeline.Item>
+74:51 $0</Text>
+74:67 Timeline.Item>
+75:4 Timeline>
+77:79 $0</Timeline.Item>
+79:5 $0</Text>
+80:6 $0</Text>
+80:49 Text>
+81:7 Timeline.Item>
+83:51 $0</Text>
+83:67 Timeline.Item>
+84:4 Timeline>
+86:54 $0</Timeline.Item>
+88:5 $0</Text>
+88:55 $0</Text>
+88:75 Text>
+89:26 Timeline.Item>
+91:51 $0</Text>
+91:67 Timeline.Item>
+92:4 Timeline>
+93:3 Center>
+
+=== 67 packages/svelteui-demos/src/demos/core/Title/Title.demo.shared.svelte	tag-close.txt
+0:35 $0</script>
+18:8 $0</script>
+22:17 $0</Title>
+24:2 $0</Title>
+
+=== 136 packages/svelteui-demos/src/demos/core/Title/Title.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+21:8 $0</script>
+25:17 $0</Title>
+26:17 $0</Title>
+27:17 $0</Title>
+28:17 $0</Title>
+29:17 $0</Title>
+30:17 $0</Title>
+
+=== 226 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.arrow.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+26:62 $0</Center>
+27:22 $0</SimpleGrid>
+28:50 $0</Tooltip>
+29:11 $0</Button>
+29:26 Tooltip>
+30:4 SimpleGrid>
+31:66 $0</Tooltip>
+32:11 $0</Button>
+32:28 Tooltip>
+33:4 SimpleGrid>
+34:3 Center>
+
+=== 99 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.controlled.svelte	tag-close.txt
+0:35 $0</script>
+21:18 $0</script>
+27:8 $0</Center>
+28:33 $0</Tooltip>
+29:58 Tooltip>
+30:3 Center>
+
+=== 182 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.delay.svelte	tag-close.txt
+0:35 $0</script>
+23:18 $0</script>
+27:8 $0</Center>
+28:88 $0</Tooltip>
+29:28 $0</Button>
+29:48 Tooltip>
+30:3 Center>
+32:54 $0</Tooltip>
+33:28 $0</Button>
+33:49 Tooltip>
+34:3 Center>
+
+=== 116 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.multiline.svelte	tag-close.txt
+0:35 $0</script>
+25:18 $0</script>
+29:8 $0</Center>
+36:2 $0</Tooltip>
+37:10 $0</Button>
+37:29 Tooltip>
+38:3 Center>
+
+=== 177 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.pointer.svelte	tag-close.txt
+0:35 $0</script>
+45:18 $0</script>
+51:8 $0</Center>
+60:2 $0</Tooltip>
+61:43 $0</div>
+62:33 $0</Text>
+65:5 div>
+66:76 div>
+67:4 Tooltip>
+68:61 Tooltip>
+69:3 Center>
+74:4 Center>
+
+=== 902 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.positions.svelte	tag-close.txt
+0:35 $0</script>
+7:18 $0</script>
+11:8 $0</Center>
+12:22 $0</SimpleGrid>
+13:72 $0</Tooltip>
+14:10 $0</Badge>
+14:21 Tooltip>
+15:4 SimpleGrid>
+16:74 $0</Tooltip>
+17:10 $0</Badge>
+17:22 Tooltip>
+18:4 SimpleGrid>
+19:68 $0</Tooltip>
+20:10 $0</Badge>
+20:19 Tooltip>
+21:4 SimpleGrid>
+22:76 $0</Tooltip>
+23:10 $0</Badge>
+23:23 Tooltip>
+24:4 SimpleGrid>
+25:78 $0</Tooltip>
+26:10 $0</Badge>
+26:24 Tooltip>
+27:4 SimpleGrid>
+28:72 $0</Tooltip>
+29:10 $0</Badge>
+29:21 Tooltip>
+30:4 SimpleGrid>
+31:78 $0</Tooltip>
+32:10 $0</Badge>
+32:24 Tooltip>
+33:4 SimpleGrid>
+34:80 $0</Tooltip>
+35:10 $0</Badge>
+35:25 Tooltip>
+36:4 SimpleGrid>
+37:74 $0</Tooltip>
+38:10 $0</Badge>
+38:22 Tooltip>
+39:4 SimpleGrid>
+40:74 $0</Tooltip>
+41:10 $0</Badge>
+41:22 Tooltip>
+42:4 SimpleGrid>
+43:76 $0</Tooltip>
+44:10 $0</Badge>
+44:23 Tooltip>
+45:4 SimpleGrid>
+46:70 $0</Tooltip>
+47:10 $0</Badge>
+47:20 Tooltip>
+48:4 SimpleGrid>
+49:3 Center>
+
+=== 63 packages/svelteui-demos/src/demos/core/TypographyProvider/TypographyProvider.demo.all.svelte	tag-close.txt
+0:35 $0</script>
+8:8 $0</script>
+48:20 $0</TypographyProvider>
+
+=== 17 packages/svelteui-demos/src/demos/core/TypographyProvider/TypographyProvider.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 284 packages/svelteui-demos/src/demos/core/UnstyledButton/UnstyledButton.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+35:25 $0</Group>
+36:45 $0</UnstyledButton>
+37:9 $0</Group>
+38:55 $0</ThemeIcon>
+38:59 Group>
+39:8 $0</div>
+40:10 $0</Text>
+40:24 div>
+41:35 $0</Text>
+41:53 div>
+42:5 Group>
+43:4 UnstyledButton>
+44:3 Group>
+47:78 $0</Text>
+48:20 $0</Kbd>
+48:25 Text>
+
+=== 51 packages/svelteui-demos/src/demos/dates/Month/Month.demo.boundaries.svelte	tag-close.txt
+0:35 $0</script>
+27:8 $0</script>
+36:25 $0</Group>
+
+=== 51 packages/svelteui-demos/src/demos/dates/Month/Month.demo.exclude.svelte	tag-close.txt
+0:35 $0</script>
+24:8 $0</script>
+31:25 $0</Group>
+
+=== 51 packages/svelteui-demos/src/demos/dates/Month/Month.demo.firstDaySunday.svelte	tag-close.txt
+0:35 $0</script>
+17:8 $0</script>
+22:25 $0</Group>
+
+=== 51 packages/svelteui-demos/src/demos/dates/Month/Month.demo.localization.svelte	tag-close.txt
+0:35 $0</script>
+20:8 $0</script>
+28:25 $0</Group>
+
+=== 51 packages/svelteui-demos/src/demos/dates/Month/Month.demo.range.svelte	tag-close.txt
+0:35 $0</script>
+24:8 $0</script>
+30:25 $0</Group>
+
+=== 136 packages/svelteui-demos/src/demos/dates/Month/Month.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+20:8 $0</script>
+28:8 $0</Center>
+29:8 $0</Stack>
+30:38 $0</div>
+32:4 Stack>
+33:23 $0</Text>
+33:32 Stack>
+34:3 Center>
+
+=== 51 packages/svelteui-demos/src/demos/dates/Month/Month.demo.weekdays.svelte	tag-close.txt
+0:35 $0</script>
+17:8 $0</script>
+22:25 $0</Group>
+
+=== 51 packages/svelteui-demos/src/demos/dates/Month/Month.demo.weekendDays.svelte	tag-close.txt
+0:35 $0</script>
+24:8 $0</script>
+31:25 $0</Group>
+
+=== 80 packages/svelteui-demos/src/demos/misc/contributing/tree.demo.example.svelte	tag-close.txt
+0:35 $0</script>
+12:18 $0</script>
+21:8 $0</Center>
+23:23 $0</Box>
+36:6 Center>
+
+=== 50 packages/svelteui-demos/src/demos/prism/Prism.demo.copy.svelte	tag-close.txt
+0:35 $0</script>
+34:18 $0</script>
+39:73 $0</Box>
+
+=== 50 packages/svelteui-demos/src/demos/prism/Prism.demo.lineHighlight.svelte	tag-close.txt
+0:35 $0</script>
+34:18 $0</script>
+39:73 $0</Box>
+
+=== 50 packages/svelteui-demos/src/demos/prism/Prism.demo.lineNumbers.svelte	tag-close.txt
+0:35 $0</script>
+34:18 $0</script>
+39:73 $0</Box>
+
+=== 50 packages/svelteui-demos/src/demos/prism/Prism.demo.usage.svelte	tag-close.txt
+0:35 $0</script>
+34:18 $0</script>
+39:73 $0</Box>
+
+=== 80 packages/svelteui-demos/src/demos/theme/DarkTheme.demo.basic.svelte	tag-close.txt
+0:35 $0</script>
+27:18 $0</script>
+35:22 $0</Stack>
+36:7 $0</Text>
+36:34 Stack>
+
+=== 93 packages/svelteui-demos/src/demos/theme/DefaultTheme.demo.basic.svelte	tag-close.txt
+0:35 $0</script>
+22:18 $0</script>
+43:34 $0</SimpleGrid>
+45:18 $0</Button>
+45:30 SimpleGrid>
+
+=== 83 packages/svelteui-demos/src/demos/theme/Override.demo.basic.svelte	tag-close.txt
+0:35 $0</script>
+30:18 $0</script>
+44:8 $0</Center>
+45:34 $0</Button>
+47:3 Center>
+
+=== 52 packages/svelteui-demos/src/demos/theme/ThemeUtilities.demo.basic.svelte	tag-close.txt
+0:35 $0</script>
+24:18 $0</script>
+34:8 $0</Center>
+

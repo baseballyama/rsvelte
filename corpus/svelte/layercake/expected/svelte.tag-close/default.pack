@@ -1,0 +1,2046 @@
+# rsvelte pack 1
+=== 73 src/_components/Annotations.html.svelte	tag-close.txt
+4:8 $0</script>
+37:35 $0</div>
+39:69 $0</div>
+39:83 div>
+43:7 $0</style>
+
+=== 71 src/_components/AnnotationsData.html.svelte	tag-close.txt
+4:8 $0</script>
+57:35 $0</div>
+64:3 $0</div>
+66:4 div>
+70:7 $0</style>
+
+=== 16 src/_components/Area-D3.svelte	tag-close.txt
+4:8 $0</script>
+
+=== 16 src/_components/Area.svelte	tag-close.txt
+4:8 $0</script>
+
+=== 38 src/_components/AreaStacked.svelte	tag-close.txt
+4:8 $0</script>
+18:22 $0</g>
+20:59 g>
+
+=== 34 src/_components/ArrowheadMarker.svelte	tag-close.txt
+4:8 $0</script>
+15:96 $0</marker>
+
+=== 80 src/_components/Arrows.svelte	tag-close.txt
+4:8 $0</script>
+113:25 $0</g>
+115:20 $0</g>
+119:76 g>
+123:4 g>
+127:7 $0</style>
+
+=== 94 src/_components/AxisRadial.svelte	tag-close.txt
+4:8 $0</script>
+37:54 $0</g>
+39:4 g>
+40:80 g>
+52:3 $0</line>
+53:4 g>
+59:32 $0</text>
+59:41 g>
+
+=== 127 src/_components/AxisX.percent-range.html.svelte	tag-close.txt
+6:8 $0</script>
+59:42 $0</div>
+64:57 div>
+68:87 div>
+76:6 div>
+82:3 $0</div>
+87:4 $0</div>
+89:5 div>
+90:4 div>
+94:7 $0</style>
+
+=== 90 src/_components/AxisX.svelte	tag-close.txt
+4:8 $0</script>
+69:40 $0</g>
+75:89 $0</g>
+89:5 $0</text>
+89:21 g>
+91:4 g>
+95:7 $0</style>
+
+=== 127 src/_components/AxisXTop.percent-range.html.svelte	tag-close.txt
+6:8 $0</script>
+59:42 $0</div>
+64:54 div>
+68:87 div>
+76:6 div>
+82:3 $0</div>
+87:4 $0</div>
+89:5 div>
+90:4 div>
+94:7 $0</style>
+
+=== 90 src/_components/AxisXTop.svelte	tag-close.txt
+4:8 $0</script>
+69:40 $0</g>
+75:89 $0</g>
+89:5 $0</text>
+89:21 g>
+91:4 g>
+95:7 $0</style>
+
+=== 121 src/_components/AxisY.percent-range.html.svelte	tag-close.txt
+6:8 $0</script>
+79:25 $0</div>
+86:3 $0</div>
+88:81 div>
+91:89 div>
+104:4 $0</div>
+106:5 div>
+107:4 div>
+111:7 $0</style>
+
+=== 109 src/_components/AxisY.svelte	tag-close.txt
+4:8 $0</script>
+75:23 $0</g>
+78:79 $0</g>
+80:60 g>
+83:67 g>
+93:12 $0</text>
+93:28 g>
+95:4 g>
+99:7 $0</style>
+
+=== 120 src/_components/AxisYRight.percent-range.html.svelte	tag-close.txt
+6:8 $0</script>
+78:25 $0</div>
+85:3 $0</div>
+92:7 div>
+100:7 div>
+111:4 $0</div>
+113:5 div>
+114:4 div>
+118:7 $0</style>
+
+=== 110 src/_components/AxisYRight.svelte	tag-close.txt
+4:8 $0</script>
+75:23 $0</g>
+78:79 $0</g>
+80:55 g>
+89:7 g>
+99:12 $0</text>
+99:28 g>
+101:4 g>
+105:7 $0</style>
+
+=== 37 src/_components/Bar.svelte	tag-close.txt
+4:8 $0</script>
+18:21 $0</g>
+28:5 g>
+
+=== 37 src/_components/BarStacked.svelte	tag-close.txt
+4:8 $0</script>
+15:21 $0</g>
+26:6 g>
+
+=== 97 src/_components/Beeswarm.html.svelte	tag-close.txt
+4:8 $0</script>
+72:23 $0</div>
+85:3 $0</div>
+87:23 $0</div>
+87:38 div>
+89:4 div>
+93:7 $0</style>
+
+=== 85 src/_components/Beeswarm.svelte	tag-close.txt
+4:8 $0</script>
+72:21 $0</g>
+81:3 $0</circle>
+83:11 $0</title>
+83:26 circle>
+85:4 g>
+
+=== 97 src/_components/BeeswarmForce.html.svelte	tag-close.txt
+4:8 $0</script>
+77:23 $0</div>
+90:3 $0</div>
+92:23 $0</div>
+92:41 div>
+94:4 div>
+98:7 $0</style>
+
+=== 86 src/_components/BeeswarmForce.svelte	tag-close.txt
+4:8 $0</script>
+77:21 $0</g>
+79:93 $0</circle>
+81:11 $0</title>
+81:29 circle>
+83:4 g>
+
+=== 82 src/_components/Brush.html.svelte	tag-close.txt
+4:8 $0</script>
+101:84 $0</div>
+109:5 div>
+116:5 div>
+123:5 div>
+127:7 $0</style>
+
+=== 61 src/_components/CalendarMonth.svelte	tag-close.txt
+4:8 $0</script>
+80:24 $0</title>
+80:40 rect>
+84:7 $0</style>
+
+=== 166 src/_components/CirclePack.html.svelte	tag-close.txt
+4:8 $0</script>
+81:71 $0</div>
+83:93 $0</div>
+92:6 div>
+105:4 $0</div>
+106:22 $0</div>
+106:46 div>
+108:29 $0</div>
+108:62 div>
+110:5 div>
+111:4 div>
+115:7 $0</style>
+
+=== 33 src/_components/CirclePackForce.svelte	tag-close.txt
+4:8 $0</script>
+83:2 $0</circle>
+
+=== 92 src/_components/ClevelandDotPlot.percent-range.html.svelte	tag-close.txt
+4:8 $0</script>
+20:22 $0</div>
+24:23 $0</div>
+32:6 div>
+44:7 div>
+46:4 div>
+50:7 $0</style>
+
+=== 83 src/_components/ClevelandDotPlot.svelte	tag-close.txt
+4:8 $0</script>
+20:20 $0</g>
+24:21 $0</g>
+30:6 g>
+33:82 g>
+35:4 g>
+39:7 $0</style>
+
+=== 70 src/_components/Column.svelte	tag-close.txt
+4:8 $0</script>
+30:24 $0</g>
+51:82 $0</text>
+51:92 g>
+56:7 $0</style>
+
+=== 37 src/_components/ColumnStacked.svelte	tag-close.txt
+4:8 $0</script>
+10:24 $0</g>
+23:6 g>
+
+=== 46 src/_components/GroupLabels.html.svelte	tag-close.txt
+4:8 $0</script>
+29:2 $0</div>
+34:7 $0</style>
+
+=== 108 src/_components/Key.html.svelte	tag-close.txt
+4:8 $0</script>
+32:82 $0</div>
+34:24 $0</div>
+40:6 div>
+41:21 $0</div>
+41:42 div>
+42:4 div>
+46:7 $0</style>
+
+=== 46 src/_components/Labels.html.svelte	tag-close.txt
+4:8 $0</script>
+27:2 $0</div>
+32:7 $0</style>
+
+=== 32 src/_components/Line-D3.svelte	tag-close.txt
+4:8 $0</script>
+26:7 $0</style>
+
+=== 32 src/_components/Line.svelte	tag-close.txt
+4:8 $0</script>
+29:7 $0</style>
+
+=== 16 src/_components/Map.canvas.svelte	tag-close.txt
+4:8 $0</script>
+
+=== 53 src/_components/Map.svg.svelte	tag-close.txt
+4:8 $0</script>
+57:49 $0</g>
+68:5 g>
+72:7 $0</style>
+
+=== 71 src/_components/MapLabels.html.svelte	tag-close.txt
+4:8 $0</script>
+28:73 $0</div>
+37:3 $0</div>
+39:4 div>
+43:7 $0</style>
+
+=== 70 src/_components/MapLabels.svg.svelte	tag-close.txt
+4:8 $0</script>
+26:22 $0</g>
+29:54 $0</text>
+29:69 g>
+33:7 $0</style>
+
+=== 16 src/_components/MapPoints.canvas.svelte	tag-close.txt
+4:8 $0</script>
+
+=== 57 src/_components/MapPoints.html.svelte	tag-close.txt
+4:8 $0</script>
+34:20 $0</div>
+49:5 div>
+53:7 $0</style>
+
+=== 29 src/_components/MapPoints.svelte	tag-close.txt
+4:8 $0</script>
+38:18 $0</g>
+
+=== 54 src/_components/MultiLine.svelte	tag-close.txt
+4:8 $0</script>
+23:22 $0</g>
+25:73 g>
+29:7 $0</style>
+
+=== 32 src/_components/QuadTree.html.svelte	tag-close.txt
+6:8 $0</script>
+63:7 $0</style>
+
+=== 32 src/_components/QuadTree.percent-range.html.svelte	tag-close.txt
+6:8 $0</script>
+67:7 $0</style>
+
+=== 61 src/_components/Radar.svelte	tag-close.txt
+4:8 $0</script>
+63:54 $0</g>
+74:5 g>
+86:6 g>
+91:7 $0</style>
+
+=== 111 src/_components/Sankey.svelte	tag-close.txt
+4:8 $0</script>
+72:24 $0</g>
+73:23 $0</g>
+83:3 g>
+84:23 $0</g>
+94:4 $0</text>
+96:5 g>
+98:3 g>
+101:7 $0</style>
+
+=== 16 src/_components/Scatter.canvas.svelte	tag-close.txt
+4:8 $0</script>
+
+=== 57 src/_components/Scatter.html.svelte	tag-close.txt
+4:8 $0</script>
+21:27 $0</div>
+33:5 div>
+37:7 $0</style>
+
+=== 29 src/_components/Scatter.svg.svelte	tag-close.txt
+4:8 $0</script>
+21:25 $0</g>
+
+=== 16 src/_components/Scatter.webgl.svelte	tag-close.txt
+4:8 $0</script>
+
+=== 175 src/_components/SharedTooltip.html.svelte	tag-close.txt
+4:8 $0</script>
+55:43 $0</QuadTree>
+59:43 QuadTree>
+67:4 $0</div>
+68:23 $0</div>
+68:56 div>
+70:22 $0</div>
+71:24 $0</span>
+71:47 div>
+73:7 div>
+75:5 QuadTree>
+80:7 $0</style>
+
+=== 175 src/_components/SharedTooltip.percent-range.html.svelte	tag-close.txt
+4:8 $0</script>
+55:43 $0</QuadTree>
+59:60 QuadTree>
+67:4 $0</div>
+68:23 $0</div>
+68:56 div>
+70:22 $0</div>
+71:24 $0</span>
+71:47 div>
+73:7 div>
+75:5 QuadTree>
+80:7 $0</style>
+
+=== 73 src/_components/SmallMultipleWrapper.percent-range.svelte	tag-close.txt
+0:8 $0</script>
+36:1 $0</LayerCake>
+37:12 $0</ScaledSvg>
+39:3 LayerCake>
+
+=== 66 src/_components/SmallMultipleWrapper.svelte	tag-close.txt
+0:8 $0</script>
+34:1 $0</LayerCake>
+35:6 $0</Svg>
+37:3 LayerCake>
+
+=== 294 src/_components/SyncedBrushWrapper.percent-range.svelte	tag-close.txt
+0:8 $0</script>
+40:27 $0</div>
+41:30 $0</div>
+50:3 $0</LayerCake>
+51:9 $0</Html>
+62:5 LayerCake>
+63:14 $0</ScaledSvg>
+66:5 LayerCake>
+67:4 div>
+68:3 div>
+70:30 $0</div>
+71:96 $0</LayerCake>
+72:14 $0</ScaledSvg>
+75:5 LayerCake>
+76:9 $0</Html>
+78:5 LayerCake>
+79:4 div>
+80:3 div>
+83:7 $0</style>
+
+=== 249 src/_components/SyncedBrushWrapper.svelte	tag-close.txt
+0:8 $0</script>
+40:27 $0</div>
+41:30 $0</div>
+48:3 $0</LayerCake>
+49:8 $0</Svg>
+62:5 LayerCake>
+63:4 div>
+64:3 div>
+66:30 $0</div>
+67:79 $0</LayerCake>
+68:8 $0</Svg>
+71:5 LayerCake>
+72:9 $0</Html>
+74:5 LayerCake>
+75:4 div>
+76:3 div>
+79:7 $0</style>
+
+=== 46 src/_components/Tooltip.html.svelte	tag-close.txt
+4:8 $0</script>
+23:2 $0</div>
+28:7 $0</style>
+
+=== 32 src/_components/Voronoi.svelte	tag-close.txt
+4:8 $0</script>
+57:7 $0</style>
+
+=== 33 src/lib/layouts/Canvas.svelte	tag-close.txt
+4:8 $0</script>
+69:1 $0</canvas>
+
+=== 46 src/lib/layouts/Html.svelte	tag-close.txt
+4:8 $0</script>
+52:1 $0</div>
+56:7 $0</style>
+
+=== 126 src/lib/layouts/ScaledSvg.svelte	tag-close.txt
+4:8 $0</script>
+59:1 $0</svg>
+60:41 $0</title>
+60:60 svg>
+61:4 $0</title>
+61:17 svg>
+65:8 $0</defs>
+67:4 svg>
+73:7 $0</style>
+
+=== 126 src/lib/layouts/Svg.svelte	tag-close.txt
+4:8 $0</script>
+58:1 $0</svg>
+59:41 $0</title>
+59:60 svg>
+60:4 $0</title>
+60:17 svg>
+64:8 $0</defs>
+66:4 svg>
+71:7 $0</style>
+
+=== 33 src/lib/layouts/Webgl.svelte	tag-close.txt
+4:8 $0</script>
+80:1 $0</canvas>
+
+=== 31 src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+10:6 $0</main>
+
+=== 950 src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+59:13 $0</svelte:head>
+60:8 $0</title>
+60:20 svelte:head>
+65:18 $0</div>
+66:29 $0</div>
+67:19 div>
+68:6 $0</h1>
+68:18 div>
+69:3 div>
+71:15 $0</div>
+72:5 $0</p>
+76:21 $0</a>
+76:29 p>
+78:24 $0</span>
+78:37 p>
+80:24 $0</span>
+80:59 p>
+83:24 $0</span>
+83:57 p>
+84:31 $0</a>
+84:56 p>
+85:4 div>
+87:5 $0</p>
+88:49 $0</a>
+88:67 p>
+89:24 $0</span>
+89:45 p>
+90:24 $0</span>
+90:39 p>
+91:37 $0</a>
+91:55 p>
+92:4 div>
+94:5 $0</p>
+95:28 $0</a>
+95:35 p>
+97:5 $0</a>
+97:23 p>
+99:41 $0</a>
+99:61 p>
+101:4 div>
+102:3 div>
+104:27 $0</div>
+106:7 $0</pre>
+106:74 div>
+107:3 div>
+109:19 $0</div>
+111:29 $0</div>
+112:22 $0</h4>
+113:39 $0</a>
+113:56 h4>
+114:6 div>
+116:5 div>
+118:3 div>
+120:43 $0</div>
+121:6 $0</h2>
+121:29 div>
+122:5 $0</p>
+130:21 $0</a>
+130:30 p>
+136:21 $0</a>
+136:37 p>
+138:4 div>
+139:5 $0</p>
+143:4 div>
+144:3 div>
+146:23 $0</div>
+148:88 $0</div>
+149:22 $0</h4>
+150:43 $0</a>
+150:60 h4>
+151:6 div>
+153:5 div>
+155:3 div>
+158:7 $0</style>
+
+=== 109 src/routes/_components/Annotations.html.svelte	tag-close.txt
+0:8 $0</script>
+19:29 $0</div>
+20:65 $0</LayerCake>
+21:8 $0</Html>
+23:4 LayerCake>
+24:3 div>
+27:7 $0</style>
+
+=== 138 src/routes/_components/AnnotationsData.html.svelte	tag-close.txt
+0:8 $0</script>
+27:29 $0</div>
+36:2 $0</LayerCake>
+37:7 $0</Svg>
+39:4 LayerCake>
+41:8 $0</Html>
+43:4 LayerCake>
+44:3 div>
+47:7 $0</style>
+
+=== 108 src/routes/_components/Area-D3.svelte	tag-close.txt
+0:8 $0</script>
+13:29 $0</div>
+14:57 $0</LayerCake>
+15:7 $0</Svg>
+17:4 LayerCake>
+18:3 div>
+21:7 $0</style>
+
+=== 108 src/routes/_components/Area.svelte	tag-close.txt
+0:8 $0</script>
+12:29 $0</div>
+13:57 $0</LayerCake>
+14:7 $0</Svg>
+16:4 LayerCake>
+17:3 div>
+20:7 $0</style>
+
+=== 87 src/routes/_components/AreaStacked.svelte	tag-close.txt
+0:8 $0</script>
+32:29 $0</div>
+43:7 $0</Svg>
+45:4 LayerCake>
+46:3 div>
+49:7 $0</style>
+
+=== 139 src/routes/_components/Arrows.svelte	tag-close.txt
+0:8 $0</script>
+41:29 $0</div>
+42:12 $0</LayerCake>
+43:8 $0</Html>
+45:4 LayerCake>
+47:7 $0</Svg>
+52:4 LayerCake>
+53:3 div>
+56:7 $0</style>
+
+=== 87 src/routes/_components/AxisRadial.svelte	tag-close.txt
+0:8 $0</script>
+16:29 $0</div>
+24:7 $0</Svg>
+26:4 LayerCake>
+27:3 div>
+30:7 $0</style>
+
+=== 399 src/routes/_components/AxisX.svelte	tag-close.txt
+0:8 $0</script>
+21:33 $0</div>
+22:20 $0</div>
+23:9 $0</label>
+25:4 div>
+27:9 $0</label>
+29:4 div>
+31:9 $0</label>
+33:4 div>
+35:9 $0</label>
+37:4 div>
+39:52 $0</label>
+40:37 $0</span>
+40:53 label>
+42:4 div>
+44:24 $0</label>
+47:4 div>
+49:24 $0</label>
+52:4 div>
+53:24 $0</label>
+56:4 div>
+57:3 div>
+59:30 $0</div>
+60:72 $0</LayerCake>
+61:8 $0</Svg>
+72:5 LayerCake>
+73:4 div>
+74:3 div>
+77:7 $0</style>
+
+=== 399 src/routes/_components/AxisXTop.svelte	tag-close.txt
+0:8 $0</script>
+21:33 $0</div>
+22:20 $0</div>
+23:9 $0</label>
+25:4 div>
+27:9 $0</label>
+29:4 div>
+31:9 $0</label>
+33:4 div>
+35:9 $0</label>
+37:4 div>
+39:52 $0</label>
+40:37 $0</span>
+40:53 label>
+42:4 div>
+44:24 $0</label>
+47:4 div>
+49:24 $0</label>
+52:4 div>
+53:24 $0</label>
+56:4 div>
+57:3 div>
+59:30 $0</div>
+60:72 $0</LayerCake>
+61:8 $0</Svg>
+72:5 LayerCake>
+73:4 div>
+74:3 div>
+77:7 $0</style>
+
+=== 524 src/routes/_components/AxisY.svelte	tag-close.txt
+0:8 $0</script>
+21:33 $0</div>
+22:20 $0</div>
+23:9 $0</label>
+25:4 div>
+27:9 $0</label>
+29:4 div>
+31:24 $0</label>
+33:38 $0</select>
+34:26 $0</option>
+34:33 select>
+35:25 $0</option>
+35:31 select>
+36:5 label>
+37:4 div>
+39:52 $0</label>
+44:55 $0</span>
+44:74 label>
+45:4 div>
+47:52 $0</label>
+48:37 $0</span>
+48:53 label>
+50:4 div>
+51:24 $0</label>
+54:4 div>
+55:24 $0</label>
+58:4 div>
+59:24 $0</label>
+62:4 div>
+63:3 div>
+65:30 $0</div>
+66:73 $0</LayerCake>
+67:8 $0</Svg>
+79:5 LayerCake>
+80:4 div>
+81:3 div>
+84:7 $0</style>
+
+=== 524 src/routes/_components/AxisYRight.svelte	tag-close.txt
+0:8 $0</script>
+21:33 $0</div>
+22:20 $0</div>
+23:9 $0</label>
+25:4 div>
+27:9 $0</label>
+29:4 div>
+31:24 $0</label>
+33:38 $0</select>
+34:26 $0</option>
+34:33 select>
+35:25 $0</option>
+35:31 select>
+36:5 label>
+37:4 div>
+39:52 $0</label>
+44:55 $0</span>
+44:74 label>
+45:4 div>
+47:52 $0</label>
+48:37 $0</span>
+48:53 label>
+50:4 div>
+51:24 $0</label>
+54:4 div>
+55:24 $0</label>
+58:4 div>
+59:24 $0</label>
+62:4 div>
+63:3 div>
+65:30 $0</div>
+66:74 $0</LayerCake>
+67:8 $0</Svg>
+79:5 LayerCake>
+80:4 div>
+81:3 div>
+84:7 $0</style>
+
+=== 107 src/routes/_components/Bar.svelte	tag-close.txt
+0:8 $0</script>
+13:29 $0</div>
+22:2 $0</LayerCake>
+23:7 $0</Svg>
+25:4 LayerCake>
+26:3 div>
+29:7 $0</style>
+
+=== 87 src/routes/_components/BarStacked.svelte	tag-close.txt
+0:8 $0</script>
+22:29 $0</div>
+36:7 $0</Svg>
+38:4 LayerCake>
+39:3 div>
+42:7 $0</style>
+
+=== 108 src/routes/_components/Beeswarm.html.svelte	tag-close.txt
+0:8 $0</script>
+28:29 $0</div>
+36:2 $0</LayerCake>
+38:9 $0</Html>
+41:5 LayerCake>
+43:3 div>
+46:7 $0</style>
+
+=== 107 src/routes/_components/Beeswarm.svelte	tag-close.txt
+0:8 $0</script>
+28:29 $0</div>
+36:2 $0</LayerCake>
+38:8 $0</Svg>
+41:5 LayerCake>
+43:3 div>
+46:7 $0</style>
+
+=== 108 src/routes/_components/BeeswarmForce.html.svelte	tag-close.txt
+0:8 $0</script>
+29:29 $0</div>
+38:2 $0</LayerCake>
+40:9 $0</Html>
+48:5 LayerCake>
+50:3 div>
+53:7 $0</style>
+
+=== 107 src/routes/_components/BeeswarmForce.svelte	tag-close.txt
+0:8 $0</script>
+29:29 $0</div>
+38:2 $0</LayerCake>
+40:8 $0</Svg>
+48:5 LayerCake>
+50:3 div>
+53:7 $0</style>
+
+=== 214 src/routes/_components/Brush.svelte	tag-close.txt
+0:8 $0</script>
+29:37 $0</div>
+36:2 $0</LayerCake>
+37:7 $0</Svg>
+40:4 LayerCake>
+41:3 div>
+44:29 $0</div>
+45:78 $0</LayerCake>
+46:7 $0</Svg>
+49:4 LayerCake>
+50:8 $0</Html>
+52:4 LayerCake>
+53:3 div>
+56:7 $0</style>
+
+=== 86 src/routes/_components/Calendar.svelte	tag-close.txt
+0:8 $0</script>
+50:2 $0</div>
+59:8 $0</Svg>
+61:5 LayerCake>
+62:4 div>
+66:7 $0</style>
+
+=== 109 src/routes/_components/CirclePack.svelte	tag-close.txt
+0:8 $0</script>
+12:29 $0</div>
+13:63 $0</LayerCake>
+14:8 $0</Html>
+24:4 LayerCake>
+25:3 div>
+28:7 $0</style>
+
+=== 176 src/routes/_components/CirclePackForce.svelte	tag-close.txt
+0:8 $0</script>
+30:29 $0</div>
+31:8 $0</label>
+31:80 div>
+32:8 $0</label>
+32:82 div>
+35:29 $0</div>
+47:2 $0</LayerCake>
+48:7 $0</Svg>
+50:4 LayerCake>
+51:3 div>
+54:7 $0</style>
+
+=== 108 src/routes/_components/ClevelandDotPlot.html.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+28:2 $0</LayerCake>
+29:8 $0</Html>
+31:4 LayerCake>
+32:3 div>
+35:7 $0</style>
+
+=== 107 src/routes/_components/ClevelandDotPlot.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+26:2 $0</LayerCake>
+27:7 $0</Svg>
+29:4 LayerCake>
+30:3 div>
+33:7 $0</style>
+
+=== 107 src/routes/_components/Column.svelte	tag-close.txt
+0:8 $0</script>
+13:29 $0</div>
+22:2 $0</LayerCake>
+23:7 $0</Svg>
+25:4 LayerCake>
+26:3 div>
+29:7 $0</style>
+
+=== 87 src/routes/_components/ColumnStacked.svelte	tag-close.txt
+0:8 $0</script>
+22:29 $0</div>
+36:7 $0</Svg>
+38:4 LayerCake>
+39:3 div>
+42:7 $0</style>
+
+=== 138 src/routes/_components/GroupLabels.html.svelte	tag-close.txt
+0:8 $0</script>
+46:29 $0</div>
+58:2 $0</LayerCake>
+59:7 $0</Svg>
+61:4 LayerCake>
+63:8 $0</Html>
+65:4 LayerCake>
+66:3 div>
+69:7 $0</style>
+
+=== 109 src/routes/_components/Labels.html.svelte	tag-close.txt
+0:8 $0</script>
+16:29 $0</div>
+17:80 $0</LayerCake>
+18:8 $0</Html>
+20:4 LayerCake>
+21:3 div>
+24:7 $0</style>
+
+=== 108 src/routes/_components/Line-D3.svelte	tag-close.txt
+0:8 $0</script>
+13:29 $0</div>
+14:59 $0</LayerCake>
+15:7 $0</Svg>
+17:4 LayerCake>
+18:3 div>
+21:7 $0</style>
+
+=== 108 src/routes/_components/Line.svelte	tag-close.txt
+0:8 $0</script>
+12:29 $0</div>
+13:59 $0</LayerCake>
+14:7 $0</Svg>
+16:4 LayerCake>
+17:3 div>
+20:7 $0</style>
+
+=== 112 src/routes/_components/Map.canvas.svelte	tag-close.txt
+0:8 $0</script>
+16:29 $0</div>
+17:49 $0</LayerCake>
+18:10 $0</Canvas>
+20:4 LayerCake>
+21:3 div>
+24:7 $0</style>
+
+=== 107 src/routes/_components/Map.svg.svelte	tag-close.txt
+0:8 $0</script>
+38:29 $0</div>
+46:2 $0</LayerCake>
+47:7 $0</Svg>
+49:4 LayerCake>
+50:3 div>
+53:7 $0</style>
+
+=== 109 src/routes/_components/MapLabels.html.svelte	tag-close.txt
+0:8 $0</script>
+17:29 $0</div>
+18:49 $0</LayerCake>
+25:8 $0</Html>
+32:4 LayerCake>
+33:3 div>
+36:7 $0</style>
+
+=== 108 src/routes/_components/MapLabels.svelte	tag-close.txt
+0:8 $0</script>
+17:29 $0</div>
+18:49 $0</LayerCake>
+19:7 $0</Svg>
+26:4 LayerCake>
+27:3 div>
+30:7 $0</style>
+
+=== 112 src/routes/_components/MapPoints.canvas.svelte	tag-close.txt
+0:8 $0</script>
+23:29 $0</div>
+24:49 $0</LayerCake>
+25:10 $0</Canvas>
+27:4 LayerCake>
+28:3 div>
+31:7 $0</style>
+
+=== 109 src/routes/_components/MapPoints.html.svelte	tag-close.txt
+0:8 $0</script>
+23:29 $0</div>
+24:49 $0</LayerCake>
+25:8 $0</Html>
+27:4 LayerCake>
+28:3 div>
+31:7 $0</style>
+
+=== 108 src/routes/_components/MapPoints.svelte	tag-close.txt
+0:8 $0</script>
+23:29 $0</div>
+24:49 $0</LayerCake>
+25:7 $0</Svg>
+27:4 LayerCake>
+28:3 div>
+31:7 $0</style>
+
+=== 107 src/routes/_components/MultiLine.svelte	tag-close.txt
+0:8 $0</script>
+44:29 $0</div>
+56:2 $0</LayerCake>
+57:7 $0</Svg>
+59:4 LayerCake>
+60:3 div>
+63:7 $0</style>
+
+=== 184 src/routes/_components/QuadTree.html.svelte	tag-close.txt
+0:8 $0</script>
+16:29 $0</div>
+24:2 $0</LayerCake>
+25:7 $0</Svg>
+27:4 LayerCake>
+29:8 $0</Html>
+30:13 $0</QuadTree>
+35:8 QuadTree>
+37:5 Html>
+38:4 LayerCake>
+39:3 div>
+42:7 $0</style>
+
+=== 87 src/routes/_components/Radar.svelte	tag-close.txt
+0:8 $0</script>
+14:29 $0</div>
+16:7 $0</Svg>
+18:4 LayerCake>
+19:3 div>
+22:7 $0</style>
+
+=== 106 src/routes/_components/Sankey.svelte	tag-close.txt
+0:8 $0</script>
+8:29 $0</div>
+9:41 $0</LayerCake>
+10:7 $0</Svg>
+12:4 LayerCake>
+13:3 div>
+16:7 $0</style>
+
+=== 111 src/routes/_components/Scatter.canvas.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+23:2 $0</LayerCake>
+24:10 $0</Canvas>
+26:4 LayerCake>
+27:3 div>
+30:7 $0</style>
+
+=== 107 src/routes/_components/Scatter.svg.svelte	tag-close.txt
+0:8 $0</script>
+16:29 $0</div>
+24:2 $0</LayerCake>
+25:7 $0</Svg>
+27:4 LayerCake>
+28:3 div>
+31:7 $0</style>
+
+=== 109 src/routes/_components/ScatterWebgl.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+23:2 $0</LayerCake>
+24:9 $0</WebGL>
+26:4 LayerCake>
+27:3 div>
+30:7 $0</style>
+
+=== 138 src/routes/_components/SharedTooltip.html.svelte	tag-close.txt
+0:8 $0</script>
+48:29 $0</div>
+60:2 $0</LayerCake>
+61:7 $0</Svg>
+63:4 LayerCake>
+65:8 $0</Html>
+67:4 LayerCake>
+68:3 div>
+71:7 $0</style>
+
+=== 225 src/routes/_components/Tooltip.html.svelte	tag-close.txt
+0:8 $0</script>
+46:29 $0</div>
+54:2 $0</LayerCake>
+55:7 $0</Svg>
+67:4 LayerCake>
+69:30 $0</Html>
+71:34 $0</Tooltip>
+73:23 $0</div>
+74:13 $0</span>
+74:21 div>
+76:8 Tooltip>
+78:6 Html>
+80:4 LayerCake>
+81:3 div>
+84:7 $0</style>
+
+=== 108 src/routes/_components/Voronoi.svelte	tag-close.txt
+0:8 $0</script>
+20:29 $0</div>
+21:59 $0</LayerCake>
+22:7 $0</Svg>
+24:4 LayerCake>
+25:3 div>
+28:7 $0</style>
+
+=== 407 src/routes/_components_ssr/AxisX.html.svelte	tag-close.txt
+0:8 $0</script>
+28:33 $0</div>
+29:20 $0</div>
+30:9 $0</label>
+32:4 div>
+34:9 $0</label>
+36:4 div>
+38:9 $0</label>
+40:4 div>
+42:9 $0</label>
+44:4 div>
+46:52 $0</label>
+47:37 $0</span>
+47:53 label>
+49:4 div>
+51:24 $0</label>
+54:4 div>
+56:24 $0</label>
+59:4 div>
+60:24 $0</label>
+63:4 div>
+64:3 div>
+66:30 $0</div>
+67:30 $0</div>
+78:10 $0</Html>
+89:6 LayerCake>
+90:5 div>
+91:4 div>
+116:3 div>
+119:7 $0</style>
+
+=== 407 src/routes/_components_ssr/AxisXTop.html.svelte	tag-close.txt
+0:8 $0</script>
+28:33 $0</div>
+29:20 $0</div>
+30:9 $0</label>
+32:4 div>
+34:9 $0</label>
+36:4 div>
+38:9 $0</label>
+40:4 div>
+42:9 $0</label>
+44:4 div>
+46:52 $0</label>
+47:37 $0</span>
+47:53 label>
+49:4 div>
+51:24 $0</label>
+54:4 div>
+56:24 $0</label>
+59:4 div>
+60:24 $0</label>
+63:4 div>
+64:3 div>
+66:30 $0</div>
+67:57 $0</div>
+69:10 $0</Html>
+80:6 LayerCake>
+81:5 div>
+82:4 div>
+106:3 div>
+109:7 $0</style>
+
+=== 532 src/routes/_components_ssr/AxisY.html.svelte	tag-close.txt
+0:8 $0</script>
+28:33 $0</div>
+29:20 $0</div>
+30:9 $0</label>
+32:4 div>
+34:9 $0</label>
+36:4 div>
+38:24 $0</label>
+40:38 $0</select>
+41:26 $0</option>
+41:33 select>
+42:25 $0</option>
+42:31 select>
+43:5 label>
+44:4 div>
+46:52 $0</label>
+51:55 $0</span>
+51:74 label>
+52:4 div>
+54:52 $0</label>
+55:37 $0</span>
+55:53 label>
+57:4 div>
+58:24 $0</label>
+61:4 div>
+62:24 $0</label>
+65:4 div>
+66:24 $0</label>
+69:4 div>
+70:3 div>
+72:30 $0</div>
+73:30 $0</div>
+75:10 $0</Html>
+87:6 LayerCake>
+88:5 div>
+89:4 div>
+114:3 div>
+117:7 $0</style>
+
+=== 532 src/routes/_components_ssr/AxisYRight.html.svelte	tag-close.txt
+0:8 $0</script>
+28:33 $0</div>
+29:20 $0</div>
+30:9 $0</label>
+32:4 div>
+34:9 $0</label>
+36:4 div>
+38:24 $0</label>
+40:38 $0</select>
+41:26 $0</option>
+41:33 select>
+42:25 $0</option>
+42:31 select>
+43:5 label>
+44:4 div>
+46:52 $0</label>
+51:55 $0</span>
+51:74 label>
+52:4 div>
+54:52 $0</label>
+55:37 $0</span>
+55:53 label>
+57:4 div>
+58:24 $0</label>
+61:4 div>
+62:24 $0</label>
+65:4 div>
+66:24 $0</label>
+69:4 div>
+70:3 div>
+72:30 $0</div>
+73:30 $0</div>
+75:10 $0</Html>
+87:6 LayerCake>
+88:5 div>
+89:4 div>
+114:3 div>
+117:7 $0</style>
+
+=== 132 src/routes/_components_ssr/Key.html.svelte	tag-close.txt
+0:8 $0</script>
+24:29 $0</div>
+34:2 $0</LayerCake>
+35:8 $0</Html>
+37:26 Html>
+39:26 Html>
+41:4 LayerCake>
+42:3 div>
+45:7 $0</style>
+
+=== 178 src/routes/_components_ssr/QuadTree.percent-range.html.svelte	tag-close.txt
+0:8 $0</script>
+16:29 $0</div>
+26:2 $0</LayerCake>
+27:8 $0</Html>
+29:25 $0</QuadTreePercentRange>
+34:8 QuadTreePercentRange>
+36:5 Html>
+37:4 LayerCake>
+38:3 div>
+41:7 $0</style>
+
+=== 108 src/routes/_components_ssr/Scatter.html.svelte	tag-close.txt
+0:8 $0</script>
+18:29 $0</div>
+28:2 $0</LayerCake>
+29:8 $0</Html>
+31:4 LayerCake>
+32:3 div>
+35:7 $0</style>
+
+=== 145 src/routes/_components_ssr/SharedTooltip.percent-range.html.svelte	tag-close.txt
+0:8 $0</script>
+49:29 $0</div>
+63:2 $0</LayerCake>
+64:13 $0</ScaledSvg>
+66:4 LayerCake>
+68:8 $0</Html>
+70:4 LayerCake>
+71:3 div>
+74:7 $0</style>
+
+=== 186 src/routes/_error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:13 $0</svelte:head>
+6:8 $0</title>
+6:18 svelte:head>
+10:20 $0</div>
+11:6 $0</h1>
+11:16 div>
+13:5 $0</p>
+13:22 div>
+16:8 $0</pre>
+16:23 div>
+21:7 $0</style>
+
+=== 87 src/routes/_examples/AreaStacked.svelte	tag-close.txt
+0:8 $0</script>
+39:29 $0</div>
+51:7 $0</Svg>
+55:4 LayerCake>
+56:3 div>
+59:7 $0</style>
+
+=== 107 src/routes/_examples/Bar.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+23:2 $0</LayerCake>
+24:7 $0</Svg>
+28:4 LayerCake>
+29:3 div>
+32:7 $0</style>
+
+=== 87 src/routes/_examples/BarStacked.svelte	tag-close.txt
+0:8 $0</script>
+25:29 $0</div>
+39:7 $0</Svg>
+43:4 LayerCake>
+44:3 div>
+47:7 $0</style>
+
+=== 139 src/routes/_examples/Beeswarm.svelte	tag-close.txt
+0:8 $0</script>
+33:29 $0</div>
+42:2 $0</LayerCake>
+44:8 $0</Svg>
+48:5 LayerCake>
+50:31 $0</Html>
+58:5 LayerCake>
+60:3 div>
+63:7 $0</style>
+
+=== 139 src/routes/_examples/BeeswarmForce.svelte	tag-close.txt
+0:8 $0</script>
+28:29 $0</div>
+37:2 $0</LayerCake>
+38:7 $0</Svg>
+47:4 LayerCake>
+49:30 $0</Html>
+51:4 LayerCake>
+52:3 div>
+55:7 $0</style>
+
+=== 214 src/routes/_examples/Brush.svelte	tag-close.txt
+0:8 $0</script>
+29:37 $0</div>
+36:2 $0</LayerCake>
+37:7 $0</Svg>
+50:4 LayerCake>
+51:3 div>
+54:29 $0</div>
+55:78 $0</LayerCake>
+56:7 $0</Svg>
+59:4 LayerCake>
+60:8 $0</Html>
+62:4 LayerCake>
+63:3 div>
+66:7 $0</style>
+
+=== 86 src/routes/_examples/Calendar.svelte	tag-close.txt
+0:8 $0</script>
+50:2 $0</div>
+59:8 $0</Svg>
+61:5 LayerCake>
+62:4 div>
+66:7 $0</style>
+
+=== 109 src/routes/_examples/CirclePack.svelte	tag-close.txt
+0:8 $0</script>
+14:29 $0</div>
+15:62 $0</LayerCake>
+16:8 $0</Html>
+26:4 LayerCake>
+27:3 div>
+30:7 $0</style>
+
+=== 176 src/routes/_examples/CirclePackForce.svelte	tag-close.txt
+0:8 $0</script>
+20:29 $0</div>
+21:8 $0</label>
+21:83 div>
+22:8 $0</label>
+22:81 div>
+25:29 $0</div>
+35:2 $0</LayerCake>
+36:7 $0</Svg>
+38:4 LayerCake>
+39:3 div>
+42:7 $0</style>
+
+=== 109 src/routes/_examples/CirclePackNested.svelte	tag-close.txt
+0:8 $0</script>
+12:29 $0</div>
+13:62 $0</LayerCake>
+14:8 $0</Html>
+23:4 LayerCake>
+24:3 div>
+27:7 $0</style>
+
+=== 107 src/routes/_examples/ClevelandDotPlot.svelte	tag-close.txt
+0:8 $0</script>
+17:29 $0</div>
+30:2 $0</LayerCake>
+31:7 $0</Svg>
+35:4 LayerCake>
+36:3 div>
+39:7 $0</style>
+
+=== 168 src/routes/_examples/Column.svelte	tag-close.txt
+0:8 $0</script>
+58:29 $0</div>
+67:2 $0</LayerCake>
+68:7 $0</Svg>
+73:4 LayerCake>
+75:8 $0</Html>
+77:4 LayerCake>
+79:7 $0</Svg>
+84:4 LayerCake>
+85:3 div>
+88:7 $0</style>
+
+=== 87 src/routes/_examples/ColumnStacked.svelte	tag-close.txt
+0:8 $0</script>
+25:29 $0</div>
+39:7 $0</Svg>
+43:4 LayerCake>
+44:3 div>
+47:7 $0</style>
+
+=== 148 src/routes/_examples/Histogram.svelte	tag-close.txt
+0:8 $0</script>
+35:79 $0</div>
+40:3 $0</span>
+40:20 div>
+44:29 $0</div>
+53:2 $0</LayerCake>
+54:7 $0</Svg>
+58:4 LayerCake>
+59:3 div>
+62:7 $0</style>
+
+=== 107 src/routes/_examples/Line.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+22:2 $0</LayerCake>
+23:7 $0</Svg>
+28:4 LayerCake>
+29:3 div>
+32:7 $0</style>
+
+=== 153 src/routes/_examples/MapLayered.svelte	tag-close.txt
+0:8 $0</script>
+57:29 $0</div>
+65:10 $0</Canvas>
+67:4 LayerCake>
+69:7 $0</Svg>
+71:4 LayerCake>
+73:30 $0</Html>
+80:4 LayerCake>
+81:3 div>
+84:7 $0</style>
+
+=== 205 src/routes/_examples/MapSvg.svelte	tag-close.txt
+0:8 $0</script>
+43:29 $0</div>
+51:7 $0</Svg>
+63:4 LayerCake>
+65:30 $0</Html>
+67:34 $0</Tooltip>
+75:23 $0</div>
+76:13 $0</span>
+76:32 div>
+78:8 Tooltip>
+80:6 Html>
+82:4 LayerCake>
+83:3 div>
+86:7 $0</style>
+
+=== 138 src/routes/_examples/MultiLine.svelte	tag-close.txt
+0:8 $0</script>
+44:29 $0</div>
+55:2 $0</LayerCake>
+56:7 $0</Svg>
+66:4 LayerCake>
+68:8 $0</Html>
+71:4 LayerCake>
+72:3 div>
+75:7 $0</style>
+
+=== 87 src/routes/_examples/Radar.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+23:7 $0</Svg>
+26:4 LayerCake>
+27:3 div>
+30:7 $0</style>
+
+=== 106 src/routes/_examples/Sankey.svelte	tag-close.txt
+0:8 $0</script>
+8:29 $0</div>
+9:19 $0</LayerCake>
+10:7 $0</Svg>
+12:4 LayerCake>
+13:3 div>
+16:7 $0</style>
+
+=== 171 src/routes/_examples/Scatter.svelte	tag-close.txt
+0:8 $0</script>
+24:29 $0</div>
+32:2 $0</LayerCake>
+33:7 $0</Svg>
+36:4 LayerCake>
+38:10 $0</Canvas>
+40:4 LayerCake>
+42:7 $0</Svg>
+45:4 LayerCake>
+46:3 div>
+49:7 $0</style>
+
+=== 216 src/routes/_examples/ScatterWebgl.svelte	tag-close.txt
+0:8 $0</script>
+18:29 $0</div>
+26:2 $0</LayerCake>
+27:7 $0</Svg>
+30:4 LayerCake>
+32:9 $0</WebGL>
+34:4 LayerCake>
+36:8 $0</Html>
+37:13 $0</QuadTree>
+42:8 QuadTree>
+44:5 Html>
+45:4 LayerCake>
+46:3 div>
+49:7 $0</style>
+
+=== 141 src/routes/_examples/SmallMultiples.svelte	tag-close.txt
+0:8 $0</script>
+27:29 $0</div>
+28:8 $0</label>
+28:86 div>
+29:8 $0</label>
+29:78 div>
+32:29 $0</div>
+34:40 $0</div>
+36:4 div>
+40:7 $0</style>
+
+=== 47 src/routes/_examples/SyncedBrush.svelte	tag-close.txt
+0:8 $0</script>
+25:29 $0</div>
+38:7 $0</style>
+
+=== 107 src/routes/_examples/Timeplot.svelte	tag-close.txt
+0:8 $0</script>
+57:29 $0</div>
+67:2 $0</LayerCake>
+68:7 $0</Svg>
+75:4 LayerCake>
+76:3 div>
+79:7 $0</style>
+
+=== 125 src/routes/_examples_ssr/AreaStacked.svelte	tag-close.txt
+0:8 $0</script>
+38:29 $0</div>
+52:8 $0</Html>
+55:4 LayerCake>
+56:13 $0</ScaledSvg>
+58:4 LayerCake>
+59:3 div>
+62:7 $0</style>
+
+=== 145 src/routes/_examples_ssr/Bar.svelte	tag-close.txt
+0:8 $0</script>
+12:29 $0</div>
+23:2 $0</LayerCake>
+24:8 $0</Html>
+27:4 LayerCake>
+28:13 $0</ScaledSvg>
+30:4 LayerCake>
+31:3 div>
+34:7 $0</style>
+
+=== 125 src/routes/_examples_ssr/BarStacked.svelte	tag-close.txt
+0:8 $0</script>
+27:29 $0</div>
+43:8 $0</Html>
+46:4 LayerCake>
+47:13 $0</ScaledSvg>
+49:4 LayerCake>
+50:3 div>
+53:7 $0</style>
+
+=== 259 src/routes/_examples_ssr/Brush.svelte	tag-close.txt
+0:8 $0</script>
+29:37 $0</div>
+38:2 $0</LayerCake>
+39:8 $0</Html>
+50:4 LayerCake>
+51:13 $0</ScaledSvg>
+54:4 LayerCake>
+55:3 div>
+58:29 $0</div>
+59:95 $0</LayerCake>
+60:13 $0</ScaledSvg>
+63:4 LayerCake>
+64:8 $0</Html>
+66:4 LayerCake>
+67:3 div>
+70:7 $0</style>
+
+=== 93 src/routes/_examples_ssr/Calendar.svelte	tag-close.txt
+0:8 $0</script>
+51:2 $0</div>
+62:14 $0</ScaledSvg>
+64:5 LayerCake>
+65:4 div>
+69:7 $0</style>
+
+=== 108 src/routes/_examples_ssr/ClevelandDotPlot.svelte	tag-close.txt
+0:8 $0</script>
+17:29 $0</div>
+32:2 $0</LayerCake>
+33:8 $0</Html>
+37:4 LayerCake>
+38:3 div>
+41:7 $0</style>
+
+=== 208 src/routes/_examples_ssr/Column.svelte	tag-close.txt
+0:8 $0</script>
+58:29 $0</div>
+70:2 $0</LayerCake>
+71:13 $0</ScaledSvg>
+73:4 LayerCake>
+75:8 $0</Html>
+79:4 LayerCake>
+80:3 div>
+95:2 $0</LayerCake>
+96:7 $0</Svg>
+101:4 LayerCake>
+102:3 div>
+105:7 $0</style>
+
+=== 125 src/routes/_examples_ssr/ColumnStacked.svelte	tag-close.txt
+0:8 $0</script>
+27:29 $0</div>
+43:8 $0</Html>
+46:4 LayerCake>
+47:13 $0</ScaledSvg>
+49:4 LayerCake>
+50:3 div>
+53:7 $0</style>
+
+=== 186 src/routes/_examples_ssr/Histogram.svelte	tag-close.txt
+0:8 $0</script>
+29:79 $0</div>
+34:3 $0</span>
+34:20 div>
+38:29 $0</div>
+49:2 $0</LayerCake>
+50:8 $0</Html>
+53:4 LayerCake>
+54:13 $0</ScaledSvg>
+56:4 LayerCake>
+57:3 div>
+60:7 $0</style>
+
+=== 125 src/routes/_examples_ssr/Line.svelte	tag-close.txt
+0:8 $0</script>
+15:29 $0</div>
+25:8 $0</Html>
+28:4 LayerCake>
+29:13 $0</ScaledSvg>
+32:4 LayerCake>
+33:3 div>
+36:7 $0</style>
+
+=== 190 src/routes/_examples_ssr/MapLayered.svelte	tag-close.txt
+0:8 $0</script>
+51:63 $0</div>
+52:58 $0</LayerCake>
+53:10 $0</Canvas>
+55:4 LayerCake>
+56:3 div>
+67:44 $0</ScaledSvg>
+73:4 LayerCake>
+74:8 $0</Html>
+82:4 LayerCake>
+83:3 div>
+86:7 $0</style>
+
+=== 94 src/routes/_examples_ssr/MapSvg.svelte	tag-close.txt
+0:8 $0</script>
+39:71 $0</div>
+49:44 $0</ScaledSvg>
+51:4 LayerCake>
+52:3 div>
+55:7 $0</style>
+
+=== 176 src/routes/_examples_ssr/MultiLine.svelte	tag-close.txt
+0:8 $0</script>
+51:29 $0</div>
+64:2 $0</LayerCake>
+65:8 $0</Html>
+74:4 LayerCake>
+76:13 $0</ScaledSvg>
+78:4 LayerCake>
+80:8 $0</Html>
+83:4 LayerCake>
+84:3 div>
+87:7 $0</style>
+
+=== 108 src/routes/_examples_ssr/Scatter.svelte	tag-close.txt
+0:8 $0</script>
+20:29 $0</div>
+30:2 $0</LayerCake>
+31:8 $0</Html>
+35:4 LayerCake>
+36:3 div>
+39:7 $0</style>
+
+=== 247 src/routes/_examples_ssr/ScatterWebgl.svelte	tag-close.txt
+0:8 $0</script>
+19:29 $0</div>
+30:2 $0</LayerCake>
+31:8 $0</Html>
+34:4 LayerCake>
+35:3 div>
+45:2 $0</LayerCake>
+46:9 $0</WebGL>
+48:4 LayerCake>
+50:8 $0</Html>
+51:13 $0</QuadTree>
+56:8 QuadTree>
+58:5 Html>
+59:4 LayerCake>
+60:3 div>
+63:7 $0</style>
+
+=== 141 src/routes/_examples_ssr/SmallMultiples.svelte	tag-close.txt
+0:8 $0</script>
+27:29 $0</div>
+28:8 $0</label>
+28:86 div>
+29:8 $0</label>
+29:78 div>
+32:29 $0</div>
+34:40 $0</div>
+36:4 div>
+40:7 $0</style>
+
+=== 47 src/routes/_examples_ssr/SyncedBrush.svelte	tag-close.txt
+0:8 $0</script>
+25:38 $0</div>
+38:7 $0</style>
+
+=== 108 src/routes/_examples_ssr/Timeplot.svelte	tag-close.txt
+0:8 $0</script>
+58:29 $0</div>
+71:2 $0</LayerCake>
+72:8 $0</Html>
+79:4 LayerCake>
+80:3 div>
+83:7 $0</style>
+
+=== 50 src/routes/_site-components/CopyBtn.svelte	tag-close.txt
+0:8 $0</script>
+34:78 $0</button>
+36:7 $0</style>
+
+=== 41 src/routes/_site-components/CopyIcon.svelte	tag-close.txt
+10:1 $0</svg>
+11:24 $0</style>
+17:3 svg>
+
+=== 52 src/routes/_site-components/DownloadBtn.svelte	tag-close.txt
+0:8 $0</script>
+147:52 $0</button>
+150:7 $0</style>
+
+=== 52 src/routes/_site-components/DownloadComponentBtn.svelte	tag-close.txt
+0:8 $0</script>
+108:52 $0</button>
+111:7 $0</style>
+
+=== 114 src/routes/_site-components/GuideContents.svelte	tag-close.txt
+0:8 $0</script>
+27:22 $0</ul>
+29:6 $0</li>
+33:20 $0</a>
+33:46 li>
+39:21 $0</a>
+39:41 li>
+42:4 ul>
+46:7 $0</style>
+
+=== 654 src/routes/_site-components/Nav.svelte	tag-close.txt
+0:8 $0</script>
+69:23 $0</div>
+74:26 $0</span>
+74:53 div>
+76:26 $0</a>
+76:38 div>
+79:21 $0</ul>
+80:5 $0</li>
+81:51 $0</select>
+83:37 $0</option>
+83:48 select>
+86:37 $0</option>
+86:48 select>
+88:21 $0</option>
+88:26 select>
+89:37 select>
+90:35 $0</option>
+90:48 select>
+92:44 $0</option>
+92:71 select>
+94:37 select>
+95:35 $0</option>
+95:48 select>
+97:48 $0</option>
+97:75 select>
+99:4 li>
+100:3 ul>
+103:54 $0</nav>
+104:21 $0</ul>
+105:6 $0</li>
+110:29 $0</span>
+110:48 a>
+110:78 $0</span>
+110:90 a>
+111:7 li>
+113:4 ul>
+114:6 $0</li>
+116:12 li>
+118:4 ul>
+119:6 $0</li>
+126:4 $0</a>
+127:5 li>
+128:4 ul>
+129:3 nav>
+131:24 $0</div>
+133:3 nav>
+136:7 $0</style>
+
+=== 774 src/routes/components/+page.svelte	tag-close.txt
+0:8 $0</script>
+121:13 $0</svelte:head>
+122:8 $0</title>
+122:39 svelte:head>
+127:9 $0</sidebar>
+128:5 $0</ul>
+130:7 $0</li>
+134:55 $0</a>
+134:78 li>
+136:5 ul>
+138:3 sidebar>
+141:42 $0</div>
+142:5 $0</h2>
+142:17 div>
+144:15 $0</div>
+145:5 $0</p>
+151:20 $0</a>
+151:29 p>
+154:46 $0</a>
+154:60 p>
+156:47 $0</a>
+156:60 p>
+158:4 div>
+160:5 $0</p>
+162:32 $0</span>
+162:41 p>
+165:33 $0</a>
+165:39 $0</code>
+165:60 a>
+165:67 p>
+166:4 div>
+168:5 $0</p>
+172:21 $0</a>
+172:38 p>
+178:21 $0</a>
+178:44 p>
+180:4 div>
+181:3 div>
+184:40 $0</h3>
+184:63 div>
+185:32 $0</div>
+187:8 $0</h4>
+187:36 div>
+188:33 $0</div>
+190:35 $0</div>
+191:35 $0</div>
+193:10 $0</span>
+193:44 $0</a>
+193:82 span>
+193:86 div>
+202:9 div>
+203:36 $0</div>
+210:9 div>
+211:8 div>
+213:6 div>
+215:4 div>
+219:7 $0</style>
+
+=== 597 src/routes/components/[slug]/+page.svelte	tag-close.txt
+0:8 $0</script>
+130:13 $0</svelte:head>
+131:8 $0</title>
+131:36 svelte:head>
+134:18 $0</div>
+135:29 $0</div>
+136:24 $0</a>
+136:47 div>
+137:3 div>
+138:5 $0</h1>
+138:33 div>
+140:25 $0</div>
+142:3 div>
+144:23 $0</div>
+146:3 div>
+148:18 $0</div>
+151:3 div>
+153:25 $0</div>
+156:4 div>
+158:19 $0</div>
+160:7 $0</h3>
+165:5 div>
+169:10 $0</h3>
+169:25 div>
+171:9 $0</ul>
+173:11 $0</li>
+173:26 $0</a>
+173:51 li>
+173:55 ul>
+175:7 div>
+179:3 div>
+181:59 $0</div>
+182:20 $0</ul>
+191:6 ul>
+193:4 div>
+194:31 $0</div>
+200:86 $0</div>
+202:10 $0</pre>
+202:55 div>
+203:6 div>
+205:4 div>
+206:3 div>
+209:7 $0</style>
+
+=== 368 src/routes/example-ssr/[slug]/+page.svelte	tag-close.txt
+0:8 $0</script>
+63:13 $0</svelte:head>
+64:8 $0</title>
+64:25 svelte:head>
+67:43 $0</div>
+68:5 $0</h1>
+70:73 $0</a>
+70:79 h1>
+72:3 div>
+74:61 $0</div>
+76:3 div>
+78:23 $0</div>
+80:3 div>
+83:19 $0</div>
+86:4 div>
+89:59 $0</div>
+90:20 $0</ul>
+99:6 ul>
+101:4 div>
+102:31 $0</div>
+108:5 $0</div>
+110:10 $0</pre>
+110:56 div>
+111:6 div>
+113:4 div>
+114:3 div>
+117:7 $0</style>
+
+=== 367 src/routes/example/[slug]/+page.svelte	tag-close.txt
+0:8 $0</script>
+60:13 $0</svelte:head>
+61:8 $0</title>
+61:49 svelte:head>
+64:18 $0</div>
+65:5 $0</h1>
+68:73 $0</a>
+68:79 h1>
+70:3 div>
+72:25 $0</div>
+74:3 div>
+76:23 $0</div>
+78:3 div>
+81:19 $0</div>
+84:4 div>
+87:59 $0</div>
+88:20 $0</ul>
+97:6 ul>
+99:4 div>
+100:31 $0</div>
+106:5 $0</div>
+108:10 $0</pre>
+108:56 div>
+109:6 div>
+111:4 div>
+112:3 div>
+115:7 $0</style>
+
+=== 359 src/routes/guide/+page.svelte	tag-close.txt
+0:8 $0</script>
+57:13 $0</svelte:head>
+58:8 $0</title>
+58:27 svelte:head>
+63:9 $0</sidebar>
+67:58 $0</div>
+68:19 $0</section>
+69:6 $0</h3>
+69:25 section>
+70:6 $0</ul>
+72:8 $0</li>
+74:7 $0</a>
+76:31 li>
+78:6 ul>
+80:4 section>
+81:3 div>
+83:29 $0</section>
+84:7 $0</h2>
+87:6 $0</small>
+90:23 $0</a>
+90:42 small>
+91:8 h2>
+93:5 section>
+96:4 div>
+100:7 $0</style>
+
+=== 45 src/scripts/svelte-app/src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+4:6 $0</main>
+8:7 $0</style>
+

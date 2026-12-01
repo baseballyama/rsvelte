@@ -1,9 +1,9 @@
-//! vscode-html-languageservice's `createScanner`, with pseudo close tags, as `parseHtml` runs it,
-//! and the language server's `scanMatchingBraces`.
+//! vscode-html-languageservice's `createScanner`, and the Svelte language server's
+//! `scanMatchingBraces`.
 
-/// The scanner states `parseHtml` reads or restarts in, and the ones it passes through.
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum State {
+/// The scanner's states.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum State {
     WithinContent,
     AfterOpeningStartTag,
     WithinTag,
@@ -17,9 +17,9 @@ pub(super) enum State {
     WithinStyleContent,
 }
 
-/// The tokens `parseHtml` reads; the rest are `Other`.
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Token {
+/// The tokens its readers tell apart; the rest are `Other`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Token {
     Eos,
     StartTagOpen,
     StartTag,
@@ -37,15 +37,19 @@ pub(super) enum Token {
     Other,
 }
 
-pub(super) struct Scanner<'a> {
+#[derive(Debug)]
+pub struct Scanner<'a> {
     text: &'a str,
-    pub(super) position: usize,
-    pub(super) state: State,
-    pub(super) token_offset: usize,
+    pub position: usize,
+    pub state: State,
+    pub token_offset: usize,
     has_space_after_tag: bool,
     last_tag: String,
     last_attribute_name: String,
     last_type_value: Option<&'a str>,
+    /// A `<` in a tag ends it with an empty close token, as the language server's `parseHtml`
+    /// asks.
+    pseudo_close_tags: bool,
 }
 
 const fn is_markup_whitespace(byte: u8) -> bool {
@@ -53,7 +57,13 @@ const fn is_markup_whitespace(byte: u8) -> bool {
 }
 
 impl<'a> Scanner<'a> {
-    pub(super) const fn new(text: &'a str, position: usize, state: State) -> Self {
+    #[must_use]
+    pub const fn new(
+        text: &'a str,
+        position: usize,
+        state: State,
+        pseudo_close_tags: bool,
+    ) -> Self {
         Self {
             text,
             position,
@@ -63,6 +73,7 @@ impl<'a> Scanner<'a> {
             last_tag: String::new(),
             last_attribute_name: String::new(),
             last_type_value: None,
+            pseudo_close_tags,
         }
     }
 
@@ -133,7 +144,7 @@ impl<'a> Scanner<'a> {
         token
     }
 
-    pub(super) fn scan(&mut self) -> Token {
+    pub fn scan(&mut self) -> Token {
         let offset = self.position;
         let token = self.internal_scan();
         let pseudo_close = matches!(token, Token::StartTagClose | Token::EndTagClose);
@@ -186,7 +197,7 @@ impl<'a> Scanner<'a> {
                 if self.skip_whitespace() {
                     return self.finish(offset, Token::Whitespace);
                 }
-                if self.advance_if(">") || self.peek() == Some(b'<') {
+                if self.advance_if(">") || (self.pseudo_close_tags && self.peek() == Some(b'<')) {
                     self.state = State::WithinContent;
                     return self.finish(offset, Token::EndTagClose);
                 }
@@ -297,7 +308,7 @@ impl<'a> Scanner<'a> {
             };
             return self.finish(offset, Token::StartTagClose);
         }
-        if self.peek() == Some(b'<') {
+        if self.pseudo_close_tags && self.peek() == Some(b'<') {
             self.state = State::WithinContent;
             return self.finish(offset, Token::StartTagClose);
         }
@@ -440,10 +451,17 @@ fn find_ignoring_case(text: &str, needle: &str) -> Option<usize> {
 
 /// The language server's `scanMatchingBraces`: the offset after the `}` that closes the `{` at
 /// `start`, past strings, template literals and comments, or the text's end.
-pub(super) fn matching_brace_end(text: &str, start: usize) -> usize {
+#[must_use]
+pub fn matching_brace_end(text: &str, start: usize) -> usize {
+    matching_braces(text, start).0
+}
+
+/// [`matching_brace_end`], and whether a `}` closed the `{` before the text ended.
+#[must_use]
+pub fn matching_braces(text: &str, start: usize) -> (usize, bool) {
     let bytes = text.as_bytes();
     if bytes.get(start) != Some(&b'{') {
-        return start;
+        return (start, true);
     }
     let mut depth = 0usize;
     let mut templates: Vec<usize> = Vec::new();
@@ -504,8 +522,8 @@ pub(super) fn matching_brace_end(text: &str, start: usize) -> usize {
         }
         index += 1;
         if depth == 0 && templates.is_empty() {
-            return index.min(bytes.len());
+            return (index.min(bytes.len()), true);
         }
     }
-    index.min(bytes.len())
+    (index.min(bytes.len()), false)
 }

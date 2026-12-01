@@ -31,6 +31,7 @@ use tower_lsp_server::jsonrpc::Result;
 mod colors;
 mod linked_editing;
 mod selection;
+mod tag_close;
 
 pub(super) use colors::service;
 
@@ -45,6 +46,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/documentHighlight",
     "textDocument/selectionRange",
     "textDocument/linkedEditingRange",
+    tag_close::METHOD,
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].

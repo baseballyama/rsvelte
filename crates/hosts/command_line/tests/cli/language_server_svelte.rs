@@ -384,3 +384,25 @@ fn a_component_links_an_elements_tag_names_as_the_official_language_server_does(
     assert_eq!(linked(&mut client, 8, 1), json!(null));
     client.exit();
 }
+
+#[test]
+fn a_component_closes_a_tag_as_the_official_language_server_does() {
+    let text = "<div>\n\t<p>{a > 1}</\n</div>\n";
+    let root = Scratch::new(&[("src/App.svelte", text)]);
+    let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
+    let app = root.join("src/App.svelte");
+    client.open(&app, text);
+    let closed = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "html/tag",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    // What svelte-language-server 0.18.6 writes after the `>` of `<div>` and the `</` of `<p>`.
+    assert_eq!(closed(&mut client, 0, 5), json!("$0</div>"));
+    assert_eq!(closed(&mut client, 1, 13), json!("p>"));
+    // A `>` inside an expression closes nothing.
+    assert_eq!(closed(&mut client, 1, 7), json!(null));
+    client.exit();
+}

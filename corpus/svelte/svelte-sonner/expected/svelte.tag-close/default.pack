@@ -1,0 +1,249 @@
+# rsvelte pack 1
+=== 253 src/components/CodeBlock.svelte	tag-close.txt
+0:18 $0</script>
+86:26 $0</div>
+87:68 $0</button>
+89:8 $0</div>
+100:5 $0</svg>
+102:6 div>
+103:5 button>
+105:8 $0</div>
+116:5 $0</svg>
+120:6 div>
+121:5 button>
+123:3 div>
+125:22 $0</div>
+126:35 $0</div>
+127:35 div>
+128:4 div>
+129:3 div>
+132:7 $0</style>
+
+=== 13 src/components/Custom.svelte	tag-close.txt
+0:5 $0</div>
+
+=== 146 src/components/Expand.svelte	tag-close.txt
+0:18 $0</script>
+10:5 $0</div>
+11:5 $0</h2>
+11:13 div>
+12:4 $0</p>
+14:4 $0</code>
+14:19 p>
+16:3 div>
+17:22 $0</div>
+29:4 div>
+41:4 div>
+42:3 div>
+
+=== 125 src/components/Footer.svelte	tag-close.txt
+0:24 $0</footer>
+1:24 $0</div>
+2:15 $0</p>
+4:9 $0</span>
+6:55 $0</a>
+8:6 span>
+9:5 p>
+10:4 div>
+11:3 footer>
+14:7 $0</style>
+
+=== 205 src/components/Hero.svelte	tag-close.txt
+0:18 $0</script>
+4:21 $0</div>
+5:27 $0</div>
+6:23 div>
+7:23 div>
+8:23 div>
+9:3 div>
+10:21 $0</h1>
+10:36 div>
+11:29 $0</p>
+14:3 div>
+15:22 $0</div>
+27:4 div>
+32:3 $0</a>
+34:4 div>
+35:3 div>
+38:7 $0</style>
+
+=== 228 src/components/Installation.svelte	tag-close.txt
+0:18 $0</script>
+14:5 $0</div>
+15:5 $0</h2>
+15:19 div>
+18:37 $0</code>
+20:46 $0</button>
+22:9 $0</div>
+33:6 $0</svg>
+35:7 div>
+36:6 button>
+38:9 $0</div>
+49:6 $0</svg>
+53:7 div>
+54:6 button>
+56:4 code>
+57:3 div>
+60:7 $0</style>
+
+=== 96 src/components/Other.svelte	tag-close.txt
+0:18 $0</script>
+109:5 $0</div>
+110:5 $0</h2>
+110:12 div>
+111:22 $0</div>
+126:5 div>
+128:3 div>
+
+=== 113 src/components/Position.svelte	tag-close.txt
+0:18 $0</script>
+24:5 $0</div>
+25:5 $0</h2>
+25:15 div>
+26:4 $0</p>
+26:56 div>
+27:22 $0</div>
+47:5 div>
+49:3 div>
+
+=== 139 src/components/Test.svelte	tag-close.txt
+0:18 $0</script>
+7:22 $0</div>
+8:26 $0</p>
+8:41 div>
+9:32 $0</p>
+9:65 div>
+16:70 $0</svg>
+19:6 svg>
+20:4 button>
+21:3 div>
+24:7 $0</style>
+
+=== 30 src/components/TestWithProps.svelte	tag-close.txt
+0:18 $0</script>
+4:5 $0</div>
+
+=== 120 src/components/Types.svelte	tag-close.txt
+0:18 $0</script>
+121:5 $0</div>
+122:5 $0</h2>
+122:12 div>
+123:4 $0</p>
+126:3 div>
+127:22 $0</div>
+139:5 div>
+141:3 div>
+
+=== 73 src/components/Usage.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:5 $0</h2>
+6:12 div>
+7:4 $0</p>
+7:49 div>
+
+=== 73 src/lib/Icon.svelte	tag-close.txt
+0:18 $0</script>
+13:2 $0</svg>
+27:2 $0</svg>
+41:2 $0</svg>
+55:2 $0</svg>
+
+=== 84 src/lib/Loader.svelte	tag-close.txt
+0:25 $0</script>
+4:18 $0</script>
+12:1 $0</div>
+13:29 $0</div>
+15:37 div>
+17:3 div>
+
+=== 197 src/lib/Toast.svelte	tag-close.txt
+0:25 $0</script>
+56:18 $0</script>
+508:3 $0</div>
+562:1 $0</li>
+576:4 li>
+584:69 $0</div>
+608:5 li>
+613:3 $0</div>
+617:4 $0</div>
+626:5 div>
+636:5 $0</div>
+643:6 div>
+645:4 li>
+666:6 li>
+688:6 li>
+
+=== 127 src/lib/Toaster.svelte	tag-close.txt
+0:25 $0</script>
+75:18 $0</script>
+393:1 $0</section>
+441:4 $0</ol>
+470:6 $0</Toast>
+510:7 ol>
+512:5 section>
+517:7 $0</style>
+
+=== 14 src/lib/icons/CloseIcon.svelte	tag-close.txt
+12:1 $0</svg>
+
+=== 13 src/lib/icons/ErrorIcon.svelte	tag-close.txt
+8:1 $0</svg>
+
+=== 13 src/lib/icons/InfoIcon.svelte	tag-close.txt
+8:1 $0</svg>
+
+=== 13 src/lib/icons/SuccessIcon.svelte	tag-close.txt
+8:1 $0</svg>
+
+=== 13 src/lib/icons/WarningIcon.svelte	tag-close.txt
+8:1 $0</svg>
+
+=== 17 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 117 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+24:13 $0</svelte:head>
+25:8 $0</title>
+25:23 svelte:head>
+59:24 $0</main>
+61:22 $0</div>
+71:3 main>
+
+=== 145 src/routes/test/+page.svelte	tag-close.txt
+0:18 $0</script>
+52:6 $0</main>
+58:3 main>
+64:3 main>
+65:75 $0</button>
+67:3 main>
+68:73 $0</button>
+70:3 main>
+76:3 main>
+85:3 main>
+91:3 main>
+
+=== 13 src/routes/test/CustomIcon.svelte	tag-close.txt
+5:1 $0</svg>
+
+=== 14 src/routes/test/WideDescription.svelte	tag-close.txt
+0:36 $0</div>
+
+=== 64 src/tests/MultiToasterTest.svelte	tag-close.txt
+0:18 $0</script>
+9:35 $0</div>
+13:33 $0</div>
+17:48 $0</button>
+
+=== 35 src/tests/PropsToastTest.svelte	tag-close.txt
+0:18 $0</script>
+16:48 $0</button>
+
+=== 14 src/tests/TestIcon.svelte	tag-close.txt
+0:74 $0</svg>
+
+=== 35 src/tests/ToastTest.svelte	tag-close.txt
+0:18 $0</script>
+11:48 $0</button>
+

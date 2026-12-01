@@ -1,0 +1,334 @@
+# rsvelte pack 1
+=== 112 src/comp/Button.svelte	tag-close.txt
+0:18 $0</script>
+129:28 $0</button>
+130:8 $0</span>
+132:4 button>
+133:7 $0</svg>
+144:4 button>
+147:7 $0</style>
+
+=== 210 src/comp/Contents.svelte	tag-close.txt
+0:25 $0</script>
+12:18 $0</script>
+20:23 $0</nav>
+21:22 $0</ul>
+23:10 $0</li>
+24:30 $0</span>
+26:10 li>
+28:12 $0</ul>
+30:16 $0</li>
+35:35 $0</a>
+37:16 li>
+38:14 ul>
+40:10 li>
+41:8 ul>
+43:4 nav>
+46:7 $0</style>
+
+=== 42 src/comp/ExampleArea.svelte	tag-close.txt
+0:18 $0</script>
+11:5 $0</div>
+12:10 div>
+
+=== 56 src/comp/Highlighted.svelte	tag-close.txt
+0:18 $0</script>
+5:26 $0</pre>
+5:45 $0</code>
+5:66 pre>
+
+=== 33 src/comp/PrerenderedArea.svelte	tag-close.txt
+0:18 $0</script>
+57:100 $0</div>
+
+=== 102 src/comp/RTLToggle.svelte	tag-close.txt
+0:18 $0</script>
+10:33 $0</div>
+12:27 $0</span>
+12:32 div>
+14:27 $0</span>
+14:32 div>
+17:7 $0</style>
+
+=== 77 src/comp/Ripple.svelte	tag-close.txt
+0:18 $0</script>
+32:6 $0</defs>
+33:30 $0</filter>
+35:4 defs>
+39:7 $0</style>
+
+=== 85 src/comp/TextAreaAutosize.svelte	tag-close.txt
+0:18 $0</script>
+22:23 $0</div>
+23:83 $0</pre>
+24:13 div>
+25:57 div>
+28:7 $0</style>
+
+=== 81 src/comp/ToggleButton.svelte	tag-close.txt
+0:18 $0</script>
+17:68 $0</button>
+18:31 $0</span>
+18:40 button>
+21:7 $0</style>
+
+=== 138 src/lib/VirtualListNew.svelte	tag-close.txt
+0:25 $0</script>
+36:38 $0</script>
+656:20 $0</div>
+658:77 $0</table>
+660:13 $0</tbody>
+670:8 table>
+671:6 div>
+674:75 $0</div>
+686:6 div>
+
+=== 395 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+45:13 $0</svelte:head>
+46:9 $0</title>
+46:68 svelte:head>
+51:28 $0</div>
+52:57 div>
+54:37 $0</main>
+57:26 $0</div>
+58:11 $0</div>
+59:38 $0</span>
+59:48 div>
+61:69 $0</a>
+61:87 div>
+63:8 div>
+65:11 $0</div>
+66:38 $0</span>
+66:44 div>
+68:69 $0</a>
+68:87 div>
+70:8 div>
+71:6 main>
+72:4 div>
+74:29 $0</div>
+75:55 $0</div>
+76:27 $0</h1>
+79:8 div>
+81:6 div>
+84:4 div>
+87:7 $0</style>
+
+=== 298 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+6:31 $0</a>
+8:3 $0</p>
+10:4 $0</h2>
+12:4 $0</ul>
+13:6 $0</li>
+13:60 ul>
+14:6 $0</li>
+14:48 ul>
+15:6 $0</li>
+15:39 ul>
+16:6 $0</li>
+16:47 ul>
+17:6 $0</li>
+17:45 ul>
+18:6 $0</li>
+18:30 ul>
+19:6 $0</li>
+19:50 ul>
+20:6 $0</li>
+20:49 ul>
+21:6 $0</li>
+21:47 ul>
+24:57 $0</a>
+
+=== 40 src/routes/examples/events/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:4 $0</h2>
+6:3 $0</p>
+
+=== 727 src/routes/examples/events/code.svelte	tag-close.txt
+0:18 $0</script>
+57:3 $0</b>
+58:21 $0</div>
+59:22 $0</div>
+60:10 $0</span>
+69:6 div>
+70:4 div>
+71:22 $0</div>
+72:10 $0</span>
+81:6 div>
+82:4 div>
+83:22 $0</div>
+84:10 $0</span>
+86:60 $0</select>
+87:29 $0</option>
+87:35 select>
+88:30 $0</option>
+88:37 select>
+89:31 $0</option>
+89:39 select>
+90:28 $0</option>
+90:33 select>
+91:8 span>
+92:6 div>
+93:4 div>
+94:22 $0</div>
+95:10 $0</span>
+97:60 $0</select>
+98:29 $0</option>
+98:35 select>
+99:31 $0</option>
+99:39 select>
+100:32 $0</option>
+100:41 select>
+101:8 span>
+102:6 div>
+103:4 div>
+118:64 $0</div>
+121:6 VirtualList>
+125:21 $0</div>
+126:49 $0</button>
+126:72 div>
+127:44 $0</button>
+127:62 div>
+128:52 $0</button>
+128:71 div>
+129:50 $0</button>
+129:66 div>
+132:7 $0</style>
+
+=== 29 src/routes/examples/horizontal/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:4 $0</h2>
+
+=== 72 src/routes/examples/horizontal/code.svelte	tag-close.txt
+0:18 $0</script>
+9:68 $0</VirtualList>
+11:54 $0</div>
+13:6 VirtualList>
+
+=== 40 src/routes/examples/positioning/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:4 $0</h2>
+7:3 $0</p>
+
+=== 879 src/routes/examples/positioning/code.svelte	tag-close.txt
+0:18 $0</script>
+68:21 $0</div>
+69:22 $0</div>
+70:10 $0</span>
+79:6 div>
+80:4 div>
+81:22 $0</div>
+82:10 $0</span>
+91:6 div>
+92:4 div>
+93:22 $0</div>
+94:10 $0</span>
+96:60 $0</select>
+97:29 $0</option>
+97:35 select>
+98:30 $0</option>
+98:37 select>
+99:31 $0</option>
+99:39 select>
+100:28 $0</option>
+100:33 select>
+101:8 span>
+102:6 div>
+103:4 div>
+104:22 $0</div>
+105:10 $0</span>
+107:60 $0</select>
+108:29 $0</option>
+108:35 select>
+109:31 $0</option>
+109:39 select>
+110:32 $0</option>
+110:41 select>
+111:8 span>
+112:6 div>
+113:4 div>
+116:31 $0</div>
+117:8 $0</span>
+117:29 div>
+118:8 $0</span>
+118:17 div>
+120:8 $0</span>
+120:13 div>
+121:8 $0</span>
+121:15 div>
+131:49 $0</VirtualList>
+135:64 $0</div>
+138:6 VirtualList>
+142:21 $0</div>
+143:49 $0</button>
+143:72 div>
+144:44 $0</button>
+144:62 div>
+145:52 $0</button>
+145:71 div>
+146:50 $0</button>
+146:66 div>
+149:7 $0</style>
+
+=== 29 src/routes/examples/table/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:4 $0</h2>
+
+=== 244 src/routes/examples/table/code.svelte	tag-close.txt
+0:18 $0</script>
+9:84 $0</VirtualList>
+11:11 $0</thead>
+12:10 $0</tr>
+13:12 $0</th>
+13:18 tr>
+14:12 $0</th>
+14:19 tr>
+15:8 thead>
+16:6 VirtualList>
+19:8 $0</tr>
+20:10 $0</td>
+20:19 tr>
+21:10 $0</td>
+21:23 tr>
+22:6 VirtualList>
+26:14 $0</style>
+
+=== 29 src/routes/examples/variablesizing/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:4 $0</h2>
+
+=== 228 src/routes/examples/variablesizing/code.svelte	tag-close.txt
+0:18 $0</script>
+22:4 $0</h2>
+24:98 $0</VirtualList>
+26:72 $0</div>
+29:6 VirtualList>
+33:4 $0</h2>
+35:80 $0</VirtualList>
+37:78 $0</div>
+40:6 VirtualList>
+44:21 $0</div>
+45:45 $0</button>
+45:68 div>
+46:44 $0</button>
+46:62 div>
+
+=== 29 src/routes/examples/vertical/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:4 $0</h2>
+
+=== 113 src/routes/examples/vertical/code.svelte	tag-close.txt
+0:18 $0</script>
+9:30 $0</div>
+10:52 $0</VirtualList>
+12:29 $0</div>
+14:8 VirtualList>
+16:4 div>
+19:7 $0</style>
+
+=== 28 src/routes/minified-size/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:3 $0</p>
+

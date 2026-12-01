@@ -1,0 +1,164 @@
+# rsvelte pack 1
+=== 32 src/lib/components/Canvas.svelte	tag-close.txt
+0:18 $0</script>
+96:47 $0</div>
+
+=== 17 src/lib/components/Layer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 165 src/routes/_components/Code.svelte	tag-close.txt
+0:15 $0</script>
+9:18 $0</script>
+28:18 $0</div>
+30:28 $0</div>
+38:10 div>
+40:6 div>
+42:21 $0</div>
+49:33 $0</svg>
+53:10 button>
+54:8 div>
+57:4 div>
+60:7 $0</style>
+
+=== 16 src/routes/_components/Demo/Blob.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/_components/Demo/Circle.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 56 src/routes/_components/Demo/Demo.svelte	tag-close.txt
+0:8 $0</script>
+16:5 $0</div>
+37:4 div>
+40:7 $0</style>
+
+=== 16 src/routes/_components/Demo/DemoLayer.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/_components/Demo/Rect.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/_components/Demo/Text.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/_components/Demo/Tooltip.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 48 src/routes/_components/Example.svelte	tag-close.txt
+0:18 $0</script>
+17:62 $0</div>
+23:7 $0</style>
+
+=== 419 src/routes/_components/Layout.svelte	tag-close.txt
+0:18 $0</script>
+27:13 $0</svelte:head>
+28:9 $0</style>
+30:4 svelte:head>
+32:9 $0</title>
+32:34 svelte:head>
+35:18 $0</div>
+36:7 $0</nav>
+37:24 $0</div>
+43:33 $0</svg>
+47:10 button>
+48:8 div>
+49:10 $0</h1>
+50:33 $0</a>
+50:48 h1>
+54:9 $0</a>
+55:16 $0</span>
+57:12 a>
+58:10 h1>
+59:8 div>
+65:7 $0</a>
+66:33 $0</svg>
+73:10 a>
+74:8 div>
+75:6 nav>
+76:50 $0</div>
+78:6 nav>
+79:4 div>
+81:22 $0</main>
+83:4 div>
+86:7 $0</style>
+
+=== 75 src/routes/_components/NavMenu.svelte	tag-close.txt
+0:25 $0</script>
+6:18 $0</script>
+16:76 $0</a>
+20:7 $0</p>
+25:7 $0</style>
+
+=== 80 src/routes/examples/canvas-svg/App.svelte	tag-close.txt
+0:8 $0</script>
+21:5 $0</div>
+22:7 $0</svg>
+26:4 div>
+35:4 div>
+38:7 $0</style>
+
+=== 16 src/routes/examples/canvas-svg/Bubble.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 src/routes/examples/dvd-bounce/App.svelte	tag-close.txt
+0:8 $0</script>
+6:17 $0</Canvas>
+
+=== 16 src/routes/examples/dvd-bounce/Background.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/examples/dvd-bounce/Logo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/examples/globe/App.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 src/routes/examples/hello-world/App.svelte	tag-close.txt
+0:8 $0</script>
+12:8 $0</Canvas>
+
+=== 34 src/routes/examples/layer-events/App.svelte	tag-close.txt
+0:8 $0</script>
+17:47 $0</Canvas>
+
+=== 16 src/routes/examples/layer-events/Ball.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 115 src/routes/examples/pixel-ratio/App.svelte	tag-close.txt
+0:8 $0</script>
+21:22 $0</div>
+22:7 $0</div>
+30:8 div>
+32:4 div>
+34:7 $0</div>
+42:8 div>
+44:4 div>
+67:7 $0</style>
+
+=== 33 src/routes/examples/reactive-render/App.svelte	tag-close.txt
+0:8 $0</script>
+21:8 $0</Canvas>
+
+=== 47 src/routes/examples/resize/App.svelte	tag-close.txt
+0:8 $0</script>
+10:47 $0</Canvas>
+29:6 Canvas>
+
+=== 16 src/routes/examples/resize/ResizableLayer.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/examples/resize/ResizableLayerHandle.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/examples/resize/ResizableLayerSurface.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/examples/scatterplot/App.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/examples/scatterplot/Axis.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/examples/scatterplot/Point.svelte	tag-close.txt
+0:8 $0</script>
+

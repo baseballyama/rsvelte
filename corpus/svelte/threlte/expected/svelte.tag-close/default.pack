@@ -1,0 +1,5565 @@
+# rsvelte pack 1
+=== 71 apps/docs/scripts/example-template/App.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 16 apps/docs/scripts/example-template/Scene.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 29 apps/docs/src/components/Button/Button.svelte	tag-close.txt
+0:18 $0</script>
+42:1 $0</a>
+
+=== 100 apps/docs/src/components/Code/CopyCodeButton.svelte	tag-close.txt
+0:18 $0</script>
+29:85 $0</span>
+31:4 button>
+40:3 $0</svg>
+48:4 button>
+60:3 $0</svg>
+68:4 button>
+
+=== 303 apps/docs/src/components/ContactForm/ContactForm.svelte	tag-close.txt
+0:18 $0</script>
+55:22 $0</div>
+57:10 $0</span>
+57:79 div>
+63:3 $0</Form>
+64:14 $0</Fieldset>
+74:6 Form>
+75:14 $0</Fieldset>
+81:6 Form>
+82:4 div>
+86:5 $0</div>
+87:29 div>
+88:12 $0</span>
+88:28 div>
+89:6 div>
+94:5 $0</div>
+95:12 $0</span>
+95:27 div>
+96:12 $0</span>
+96:45 div>
+97:6 div>
+101:7 $0</style>
+
+=== 162 apps/docs/src/components/ContactForm/Form.svelte	tag-close.txt
+0:18 $0</script>
+37:1 $0</form>
+39:26 $0</Fieldset>
+40:25 $0</Button>
+47:9 $0</svg>
+50:11 svg>
+52:11 svg>
+52:18 Button>
+55:6 Fieldset>
+62:4 form>
+65:7 $0</style>
+
+=== 33 apps/docs/src/components/ContactForm/fields/EmailField.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</Field>
+
+=== 103 apps/docs/src/components/ContactForm/fields/Field.svelte	tag-close.txt
+0:18 $0</script>
+18:5 $0</div>
+19:18 $0</label>
+22:12 $0</span>
+22:15 label>
+24:4 div>
+28:7 $0</style>
+
+=== 86 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</fieldset>
+18:12 $0</legend>
+18:22 fieldset>
+23:7 $0</style>
+
+=== 33 apps/docs/src/components/ContactForm/fields/NumberField.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</Field>
+
+=== 45 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	tag-close.txt
+0:18 $0</script>
+24:1 $0</Field>
+30:5 Field>
+
+=== 33 apps/docs/src/components/ContactForm/fields/TextField.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</Field>
+
+=== 134 apps/docs/src/components/ContactForm/toast/Toast.svelte	tag-close.txt
+0:18 $0</script>
+38:3 $0</section>
+39:10 $0</span>
+41:9 $0</b>
+41:37 span>
+42:6 section>
+48:5 $0</span>
+50:6 section>
+54:7 $0</style>
+
+=== 13 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	tag-close.txt
+6:1 $0</svg>
+
+=== 13 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	tag-close.txt
+6:1 $0</svg>
+
+=== 13 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	tag-close.txt
+6:1 $0</svg>
+
+=== 13 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	tag-close.txt
+6:1 $0</svg>
+
+=== 31 apps/docs/src/components/Example/CodeExplorer.svelte	tag-close.txt
+0:18 $0</script>
+59:1 $0</div>
+
+=== 130 apps/docs/src/components/Example/CodeWrapper.svelte	tag-close.txt
+0:18 $0</script>
+68:1 $0</div>
+73:7 div>
+76:95 $0</div>
+82:14 $0</span>
+82:25 button>
+83:8 div>
+84:6 div>
+91:3 $0</div>
+93:4 div>
+
+=== 81 apps/docs/src/components/Example/Directory.svelte	tag-close.txt
+0:18 $0</script>
+35:27 $0</div>
+41:6 button>
+57:1 $0</ul>
+59:39 $0</li>
+65:6 ul>
+
+=== 99 apps/docs/src/components/Example/File.svelte	tag-close.txt
+0:18 $0</script>
+31:5 $0</svg>
+67:6 button>
+75:5 $0</svg>
+84:6 button>
+89:7 $0</svg>
+92:10 button>
+
+=== 89 apps/docs/src/components/Example/OpenInStackblitz.svelte	tag-close.txt
+0:18 $0</script>
+44:1 $0</button>
+50:3 $0</svg>
+52:4 button>
+55:3 $0</span>
+57:4 button>
+
+=== 78 apps/docs/src/components/Example/SvelteWrapper.svelte	tag-close.txt
+0:18 $0</script>
+84:1 $0</div>
+92:7 div>
+99:65 $0</div>
+112:6 div>
+117:4 div>
+
+=== 44 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</div>
+8:7 $0</style>
+
+=== 242 apps/docs/src/components/Hero/AnimatableCube.svelte	tag-close.txt
+0:18 $0</script>
+14:19 $0</SheetObject>
+16:22 $0</KeyboardControls>
+18:34 $0</Transform>
+19:40 $0</T.Mesh>
+31:13 $0</Declare>
+41:17 $0</DissolveMaterial>
+49:18 Declare>
+51:14 T.Mesh>
+52:12 Transform>
+53:10 KeyboardControls>
+55:6 SheetObject>
+
+=== 147 apps/docs/src/components/Hero/AnimatableStarField.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</SheetObject>
+14:15 $0</Transform>
+15:15 $0</T.Group>
+29:9 $0</Declare>
+42:10 T.Group>
+43:8 Transform>
+44:6 SheetObject>
+
+=== 39 apps/docs/src/components/Hero/App.svelte	tag-close.txt
+0:18 $0</script>
+40:1 $0</ScrollSheet>
+
+=== 32 apps/docs/src/components/Hero/FadeOut.svelte	tag-close.txt
+0:18 $0</script>
+15:27 $0</div>
+
+=== 842 apps/docs/src/components/Hero/HeroWrapper.svelte	tag-close.txt
+0:18 $0</script>
+58:57 $0</div>
+62:3 $0</Theatre>
+63:56 $0</div>
+79:8 div>
+80:6 Theatre>
+82:46 $0</div>
+83:26 $0</Sheet>
+85:8 div>
+86:6 Theatre>
+91:5 $0</Trigger>
+100:9 $0</div>
+101:62 $0</div>
+102:36 $0</div>
+107:15 $0</Reveal>
+112:17 $0</FadeOut>
+113:68 $0</h3>
+113:83 FadeOut>
+114:48 $0</p>
+118:20 FadeOut>
+119:18 Reveal>
+120:16 div>
+121:14 div>
+123:36 $0</div>
+128:15 $0</Reveal>
+133:17 $0</FadeOut>
+134:68 $0</h3>
+134:85 FadeOut>
+135:48 $0</p>
+139:20 FadeOut>
+140:18 Reveal>
+141:16 div>
+142:14 div>
+144:36 $0</div>
+149:15 $0</Reveal>
+154:17 $0</FadeOut>
+155:68 $0</h3>
+155:88 FadeOut>
+156:48 $0</p>
+160:20 FadeOut>
+161:18 Reveal>
+162:16 div>
+163:14 div>
+164:12 div>
+165:10 Trigger>
+167:6 Theatre>
+172:5 $0</Trigger>
+175:7 $0</h2>
+189:9 $0</TextEffect>
+191:10 h2>
+205:9 $0</TextEffect>
+207:10 h2>
+208:8 Trigger>
+209:6 Theatre>
+210:4 div>
+
+=== 580 apps/docs/src/components/Hero/Intro/Intro.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</FadeOut>
+20:3 $0</div>
+21:9 $0</div>
+22:36 $0</TheatreTextBox>
+23:57 $0</div>
+23:71 TheatreTextBox>
+24:8 div>
+26:38 $0</TheatreTextBox>
+27:79 $0</h1>
+30:13 $0</span>
+41:15 span>
+43:12 h1>
+44:10 TheatreTextBox>
+45:8 div>
+46:6 div>
+48:41 $0</TheatreTextBox>
+49:96 $0</div>
+50:90 $0</code>
+51:63 $0</span>
+51:70 code>
+52:10 div>
+57:9 $0</Button>
+59:10 div>
+60:8 TheatreTextBox>
+61:6 div>
+67:5 $0</FadeOut>
+81:7 $0</div>
+89:9 $0</svg>
+93:10 div>
+102:9 $0</svg>
+106:10 div>
+115:9 $0</svg>
+119:10 div>
+120:8 FadeOut>
+121:6 div>
+122:4 FadeOut>
+125:7 $0</style>
+
+=== 91 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	tag-close.txt
+0:18 $0</script>
+36:1 $0</div>
+37:28 $0</Reveal>
+38:29 $0</FadeOut>
+40:6 Reveal>
+41:4 div>
+
+=== 17 apps/docs/src/components/Hero/KeyboardControls.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/components/Hero/PostProcessing.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 47 apps/docs/src/components/Hero/Reveal.svelte	tag-close.txt
+0:18 $0</script>
+19:1 $0</div>
+23:7 $0</style>
+
+=== 1054 apps/docs/src/components/Hero/Scene.svelte	tag-close.txt
+0:18 $0</script>
+27:57 $0</T.Group>
+32:3 $0</ScrollSheet>
+35:4 T.Group>
+54:1 $0</ScrollSheet>
+55:28 $0</SheetObject>
+57:24 $0</KeyboardControls>
+59:36 $0</Transform>
+63:13 $0</T.PerspectiveCamera>
+72:14 Transform>
+73:12 KeyboardControls>
+75:8 SheetObject>
+77:4 ScrollSheet>
+89:1 $0</ScrollSheet>
+90:31 $0</SheetObject>
+92:17 $0</Transform>
+96:9 $0</T.Group>
+101:11 $0</ScrollSheet>
+112:13 $0</SheetObject>
+123:14 ScrollSheet>
+125:36 $0</SheetObject>
+127:34 $0</KeyboardControls>
+129:46 $0</Transform>
+137:23 $0</RadialGradientTexture>
+142:27 $0</T.Mesh>
+147:29 $0</T.MeshBasicMaterial>
+152:30 T.Mesh>
+153:28 RadialGradientTexture>
+155:34 $0</T.Mesh>
+160:29 $0</T.MeshBasicMaterial>
+165:30 T.Mesh>
+166:28 RadialGradientTexture>
+168:24 Transform>
+169:22 KeyboardControls>
+171:18 SheetObject>
+173:14 ScrollSheet>
+183:13 $0</SheetObject>
+190:17 $0</Float>
+191:36 $0</KeyboardControls>
+193:48 $0</Transform>
+211:24 KeyboardControls>
+213:20 Float>
+214:18 SheetObject>
+216:14 ScrollSheet>
+217:12 T.Group>
+218:10 Transform>
+219:8 SheetObject>
+221:4 ScrollSheet>
+
+=== 33 apps/docs/src/components/Hero/ScrollSheet.svelte	tag-close.txt
+0:18 $0</script>
+48:1 $0</Sheet>
+
+=== 38 apps/docs/src/components/Hero/StarField/StarField.svelte	tag-close.txt
+0:18 $0</script>
+129:10 $0</T.Points>
+
+=== 32 apps/docs/src/components/Hero/TextEffect.svelte	tag-close.txt
+0:18 $0</script>
+113:1 $0</div>
+
+=== 17 apps/docs/src/components/Hero/Trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	tag-close.txt
+8:18 $0</script>
+53:1 $0</T>
+
+=== 29 apps/docs/src/components/Icons/inline/Discord.svelte	tag-close.txt
+5:1 $0</svg>
+12:7 $0</style>
+
+=== 29 apps/docs/src/components/Icons/inline/Github.svelte	tag-close.txt
+6:1 $0</svg>
+12:7 $0</style>
+
+=== 275 apps/docs/src/components/Intro/IntroExample.svelte	tag-close.txt
+0:18 $0</script>
+8:20 $0</div>
+9:10 $0</Canvas>
+14:5 $0</T.PerspectiveCamera>
+22:6 Canvas>
+50:5 $0</Float>
+54:7 $0</T.Mesh>
+57:8 Float>
+58:6 Canvas>
+63:5 $0</Float>
+68:7 $0</T.Mesh>
+71:8 Float>
+72:6 Canvas>
+77:5 $0</Float>
+81:7 $0</T.Mesh>
+84:8 Float>
+85:6 Canvas>
+86:4 div>
+
+=== 118 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	tag-close.txt
+0:18 $0</script>
+29:1 $0</button>
+37:7 $0</svg>
+42:10 button>
+51:7 $0</svg>
+56:10 button>
+64:3 $0</code>
+66:4 button>
+
+=== 638 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	tag-close.txt
+0:18 $0</script>
+77:1 $0</div>
+81:31 $0</InstallButton>
+81:46 div>
+84:51 $0</p>
+85:49 $0</code>
+85:56 p>
+86:4 div>
+95:61 div>
+98:51 $0</p>
+101:22 $0</a>
+101:50 p>
+104:4 div>
+112:36 div>
+115:51 $0</p>
+118:22 $0</a>
+118:41 p>
+121:15 $0</code>
+121:32 p>
+122:4 div>
+130:44 div>
+133:51 $0</p>
+137:23 $0</a>
+137:46 p>
+139:4 div>
+147:46 div>
+150:51 $0</p>
+154:23 $0</a>
+154:35 p>
+156:4 div>
+164:36 div>
+167:51 $0</p>
+167:88 div>
+175:40 div>
+178:51 $0</p>
+182:23 $0</a>
+182:29 p>
+184:4 div>
+192:44 div>
+195:51 $0</p>
+198:22 $0</a>
+198:51 p>
+200:4 div>
+208:40 div>
+211:51 $0</p>
+211:83 div>
+214:3 $0</p>
+218:1 $0</div>
+219:31 $0</code>
+221:4 div>
+
+=== 71 apps/docs/src/components/Menu/BurgerIcon.svelte	tag-close.txt
+0:18 $0</script>
+25:5 $0</svg>
+38:6 button>
+49:5 $0</svg>
+68:6 button>
+
+=== 191 apps/docs/src/components/Menu/Details.svelte	tag-close.txt
+0:18 $0</script>
+38:1 $0</details>
+39:66 $0</summary>
+40:49 $0</div>
+42:11 $0</div>
+51:9 $0</svg>
+57:10 div>
+58:8 div>
+59:6 summary>
+60:4 details>
+62:7 $0</div>
+64:4 details>
+67:7 $0</style>
+
+=== 78 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	tag-close.txt
+0:18 $0</script>
+13:62 $0</nav>
+17:3 $0</ul>
+19:31 $0</li>
+25:8 ul>
+27:4 nav>
+
+=== 133 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</Details>
+28:19 $0</ul>
+33:9 $0</div>
+35:10 ul>
+44:9 $0</li>
+45:80 $0</a>
+47:12 li>
+48:10 ul>
+51:4 Details>
+
+=== 233 apps/docs/src/components/Menu/MobileDocsNav.svelte	tag-close.txt
+0:18 $0</script>
+21:18 $0</MobileNav>
+26:5 $0</a>
+28:6 MobileNav>
+32:45 $0</div>
+33:54 $0</ul>
+35:14 $0</li>
+40:13 $0</Details>
+42:41 $0</div>
+50:18 Details>
+54:51 $0</li>
+60:18 Details>
+62:14 li>
+63:12 ul>
+65:8 div>
+75:6 MobileNav>
+
+=== 170 apps/docs/src/components/Menu/MobileMainNav.svelte	tag-close.txt
+0:18 $0</script>
+11:11 $0</MobileNav>
+13:39 $0</a>
+15:6 MobileNav>
+19:45 $0</div>
+20:85 $0</a>
+22:8 div>
+23:50 $0</a>
+23:58 div>
+27:24 $0</div>
+29:8 div>
+30:6 MobileNav>
+
+=== 227 apps/docs/src/components/Menu/MobileNav.svelte	tag-close.txt
+0:18 $0</script>
+22:81 $0</div>
+28:3 $0</header>
+29:9 $0</div>
+31:6 header>
+32:31 header>
+33:62 $0</div>
+34:11 $0</div>
+36:8 div>
+38:6 header>
+39:4 div>
+49:5 $0</div>
+54:7 $0</div>
+56:49 $0</div>
+58:12 div>
+61:8 div>
+62:6 div>
+
+=== 421 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	tag-close.txt
+0:18 $0</script>
+71:1 $0</div>
+75:7 $0</span>
+75:21 div>
+81:5 $0</ul>
+90:9 $0</li>
+104:12 li>
+105:10 ul>
+107:6 div>
+114:17 $0</span>
+114:29 div>
+120:3 $0</ul>
+121:76 $0</li>
+128:7 $0</a>
+135:11 $0</svg>
+140:14 a>
+143:8 li>
+144:6 ul>
+147:78 $0</li>
+154:9 $0</a>
+161:13 $0</svg>
+166:16 a>
+169:10 li>
+170:8 ul>
+174:78 $0</li>
+181:9 $0</a>
+188:13 $0</svg>
+193:16 a>
+196:10 li>
+197:8 ul>
+199:4 div>
+201:25 $0</div>
+203:4 div>
+
+=== 71 apps/docs/src/components/Search/Search.svelte	tag-close.txt
+0:18 $0</script>
+34:5 $0</svg>
+36:8 button>
+38:21 $0</p>
+38:29 button>
+
+=== 71 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 52 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	tag-close.txt
+0:8 $0</script>
+15:25 $0</T.Mesh>
+20:34 $0</T.Mesh>
+
+=== 103 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	tag-close.txt
+0:8 $0</script>
+6:5 $0</div>
+7:10 $0</Canvas>
+8:13 $0</Theatre>
+10:6 Canvas>
+11:4 div>
+14:7 $0</style>
+
+=== 130 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	tag-close.txt
+0:8 $0</script>
+16:23 $0</SheetObject>
+18:15 $0</Transform>
+19:31 $0</T.Mesh>
+22:8 Transform>
+23:6 SheetObject>
+27:34 $0</T.Mesh>
+
+=== 178 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	tag-close.txt
+0:8 $0</script>
+16:23 $0</SheetObject>
+18:15 $0</Transform>
+19:31 $0</T.Mesh>
+21:48 $0</T.MeshStandardMaterial>
+23:10 T.Mesh>
+24:8 Transform>
+25:6 SheetObject>
+29:34 $0</T.Mesh>
+
+=== 103 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	tag-close.txt
+0:8 $0</script>
+7:5 $0</div>
+8:10 $0</Canvas>
+9:32 $0</Theatre>
+11:6 Canvas>
+12:4 div>
+15:7 $0</style>
+
+=== 136 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	tag-close.txt
+0:8 $0</script>
+7:5 $0</div>
+8:10 $0</Canvas>
+9:32 $0</Theatre>
+13:7 $0</Sequence>
+15:8 Theatre>
+16:6 Canvas>
+17:4 div>
+20:7 $0</style>
+
+=== 90 apps/docs/src/examples/animation/transitions/App.svelte	tag-close.txt
+0:18 $0</script>
+12:1 $0</Pane>
+33:5 $0</div>
+34:10 $0</Canvas>
+36:4 div>
+39:7 $0</style>
+
+=== 17 apps/docs/src/examples/animation/transitions/Character.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 apps/docs/src/examples/animation/transitions/Scene.svelte	tag-close.txt
+0:18 $0</script>
+27:1 $0</T.Mesh>
+
+=== 90 apps/docs/src/examples/blog/gltf/App.svelte	tag-close.txt
+0:18 $0</script>
+20:5 $0</div>
+21:10 $0</Canvas>
+23:4 div>
+30:1 $0</Pane>
+70:7 $0</style>
+
+=== 77 apps/docs/src/examples/blog/gltf/Mesh.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</T.Mesh>
+21:3 $0</T.MeshBasicMaterial>
+27:4 T.Mesh>
+
+=== 47 apps/docs/src/examples/blog/gltf/Scene.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</T.PerspectiveCamera>
+
+=== 251 apps/docs/src/examples/core/three-arcade-game/App.svelte	tag-close.txt
+0:18 $0</script>
+16:52 $0</div>
+20:3 $0</div>
+32:33 $0</World>
+34:8 Canvas>
+35:6 div>
+36:4 div>
+40:5 $0</div>
+42:6 div>
+46:5 $0</div>
+54:8 div>
+55:6 div>
+58:38 $0</div>
+70:9 $0</svg>
+105:10 button>
+113:11 $0</svg>
+144:14 button>
+147:6 div>
+148:4 div>
+
+=== 17 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 149 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	tag-close.txt
+0:18 $0</script>
+79:48 $0</T.Group>
+115:5 $0</T.Mesh>
+120:7 $0</T.Mesh>
+127:8 T.Mesh>
+128:6 T.Group>
+137:5 $0</T.Mesh>
+145:6 T.Group>
+175:6 T.Group>
+
+=== 97 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	tag-close.txt
+0:18 $0</script>
+129:5 $0</T.PerspectiveCamera>
+131:6 T.Scene>
+156:10 $0</T.Mesh>
+159:4 T.Scene>
+
+=== 66 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	tag-close.txt
+0:18 $0</script>
+49:1 $0</T.Group>
+55:5 $0</T.Mesh>
+63:6 T.Group>
+
+=== 17 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 68 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	tag-close.txt
+0:18 $0</script>
+68:35 $0</T.Scene>
+69:10 $0</T.Mesh>
+75:4 T.Scene>
+
+=== 341 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</T.CustomGridHelper>
+33:1 $0</T.CustomGridHelper>
+40:46 $0</T.Mesh>
+47:4 T.CustomGridHelper>
+55:1 $0</T.CustomGridHelper>
+62:47 $0</T.Mesh>
+69:4 T.CustomGridHelper>
+78:1 $0</T.CustomGridHelper>
+85:47 $0</T.Mesh>
+92:4 T.CustomGridHelper>
+96:70 $0</T.Group>
+105:63 $0</T.Group>
+114:71 $0</T.Group>
+123:64 $0</T.Group>
+
+=== 17 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 98 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	tag-close.txt
+0:8 $0</script>
+22:1 $0</T.Group>
+23:10 $0</T.Mesh>
+26:4 T.Group>
+28:46 $0</T.Mesh>
+31:4 T.Group>
+
+=== 148 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	tag-close.txt
+0:18 $0</script>
+63:43 $0</T.Group>
+69:3 $0</RigidBody>
+77:5 $0</AutoColliders>
+78:14 $0</T.Mesh>
+81:8 AutoColliders>
+82:6 RigidBody>
+83:4 T.Group>
+
+=== 34 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</T.Mesh>
+
+=== 118 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	tag-close.txt
+0:18 $0</script>
+45:1 $0</T.Group>
+51:3 $0</RigidBody>
+69:36 $0</T.Mesh>
+80:8 Collider>
+81:6 RigidBody>
+82:4 T.Group>
+
+=== 111 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	tag-close.txt
+0:18 $0</script>
+58:11 $0</T.Group>
+62:5 $0</AutoColliders>
+70:7 $0</T.Mesh>
+79:8 AutoColliders>
+80:6 T.Group>
+
+=== 227 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	tag-close.txt
+0:18 $0</script>
+32:1 $0</T.Group>
+33:10 $0</T.Mesh>
+37:4 T.Group>
+39:25 $0</T.Mesh>
+43:4 T.Group>
+45:26 $0</T.Mesh>
+49:4 T.Group>
+51:25 $0</T.Mesh>
+55:4 T.Group>
+57:26 $0</T.Mesh>
+61:4 T.Group>
+63:25 $0</T.Mesh>
+67:4 T.Group>
+
+=== 119 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	tag-close.txt
+0:18 $0</script>
+67:28 $0</T.Group>
+79:3 $0</T.Group>
+80:31 $0</T.Mesh>
+87:6 T.Group>
+97:4 T.Group>
+106:3 $0</T.Group>
+
+=== 17 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 118 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	tag-close.txt
+0:18 $0</script>
+56:28 $0</T.Group>
+67:3 $0</T.Group>
+68:31 $0</T.Mesh>
+75:6 T.Group>
+85:4 T.Group>
+94:3 $0</T.Group>
+
+=== 90 apps/docs/src/examples/extras/align/App.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</Pane>
+49:5 $0</div>
+50:10 $0</Canvas>
+59:4 div>
+62:7 $0</style>
+
+=== 208 apps/docs/src/examples/extras/align/Scene.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</T.PerspectiveCamera>
+41:48 $0</TransformControls>
+42:16 $0</T.Mesh>
+45:10 TransformControls>
+46:8 Align>
+51:7 $0</T.Mesh>
+54:8 Align>
+60:9 $0</T.Mesh>
+63:10 Align>
+74:3 $0</T.Group>
+
+=== 72 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 37 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	tag-close.txt
+0:18 $0</script>
+19:28 $0</T.Sprite>
+
+=== 65 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	tag-close.txt
+0:18 $0</script>
+65:10 $0</Suspense>
+66:15 $0</T>
+75:4 Suspense>
+
+=== 130 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	tag-close.txt
+0:18 $0</script>
+25:10 $0</Suspense>
+34:10 $0</Suspense>
+42:5 $0</T.Sprite>
+49:6 Suspense>
+58:3 $0</T.Sprite>
+63:10 $0</Suspense>
+
+=== 36 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	tag-close.txt
+0:18 $0</script>
+27:1 $0</T.Sprite>
+
+=== 73 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+14:4 div>
+17:7 $0</style>
+
+=== 68 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	tag-close.txt
+0:18 $0</script>
+36:1 $0</T.Mesh>
+44:1 $0</T.Mesh>
+54:1 $0</T.Mesh>
+
+=== 189 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+32:5 $0</div>
+36:3 $0</Pane>
+37:26 $0</Folder>
+42:6 Pane>
+43:28 $0</Folder>
+72:6 Pane>
+73:26 $0</Folder>
+94:6 Pane>
+95:4 div>
+96:10 $0</Canvas>
+104:4 div>
+107:7 $0</style>
+
+=== 64 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</T.PerspectiveCamera>
+20:8 $0</T.Mesh>
+
+=== 127 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</Pane>
+22:5 $0</div>
+23:10 $0</Canvas>
+27:5 $0</AsciiRenderer>
+31:6 Canvas>
+32:4 div>
+35:7 $0</style>
+
+=== 34 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	tag-close.txt
+0:18 $0</script>
+29:8 $0</T.Mesh>
+
+=== 119 apps/docs/src/examples/extras/backdrop/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+27:33 $0</Folder>
+36:4 Pane>
+39:5 $0</div>
+40:10 $0</Canvas>
+47:4 div>
+50:7 $0</style>
+
+=== 231 apps/docs/src/examples/extras/backdrop/Scene.svelte	tag-close.txt
+0:18 $0</script>
+59:1 $0</T.DirectionalLight>
+72:32 $0</TransformControls>
+77:3 $0</T.Mesh>
+89:4 TransformControls>
+93:23 $0</Bounds>
+123:8 Bounds>
+133:1 $0</T.PerspectiveCamera>
+139:3 $0</OrbitControls>
+141:4 T.PerspectiveCamera>
+
+=== 90 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</Pane>
+18:5 $0</div>
+19:10 $0</Canvas>
+21:4 div>
+24:7 $0</style>
+
+=== 46 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+35:1 $0</T>
+43:1 $0</T.Mesh>
+
+=== 72 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 54 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	tag-close.txt
+0:18 $0</script>
+53:16 $0</Suspense>
+67:1 $0</T.Mesh>
+
+=== 36 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	tag-close.txt
+0:18 $0</script>
+13:22 $0</T.Group>
+
+=== 49 apps/docs/src/examples/extras/billboard/App.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</Pane>
+18:8 $0</Canvas>
+
+=== 209 apps/docs/src/examples/extras/billboard/Scene.svelte	tag-close.txt
+0:18 $0</script>
+10:1 $0</Billboard>
+11:10 $0</T.Mesh>
+14:4 Billboard>
+20:1 $0</Billboard>
+21:10 $0</T.Mesh>
+24:4 Billboard>
+30:1 $0</Billboard>
+31:10 $0</T.Mesh>
+34:4 Billboard>
+42:1 $0</T.PerspectiveCamera>
+
+=== 123 apps/docs/src/examples/extras/bounds/App.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Pane>
+55:5 $0</div>
+57:12 $0</Canvas>
+58:16 $0</Suspense>
+66:8 Canvas>
+67:6 div>
+71:7 $0</style>
+
+=== 111 apps/docs/src/examples/extras/bounds/Scene.svelte	tag-close.txt
+0:18 $0</script>
+90:3 $0</T.PerspectiveCamera>
+100:3 $0</T.OrthographicCamera>
+117:3 $0</Bounds>
+141:6 Bounds>
+
+=== 49 apps/docs/src/examples/extras/bvh/points/App.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</Pane>
+61:8 $0</Canvas>
+
+=== 65 apps/docs/src/examples/extras/bvh/points/Scene.svelte	tag-close.txt
+0:18 $0</script>
+72:1 $0</T.PerspectiveCamera>
+114:1 $0</T.Mesh>
+
+=== 49 apps/docs/src/examples/extras/bvh/simple/App.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</Pane>
+55:8 $0</Canvas>
+
+=== 17 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 50 apps/docs/src/examples/extras/camera-controls/App.svelte	tag-close.txt
+0:18 $0</script>
+24:1 $0</Pane>
+155:8 $0</Canvas>
+
+=== 34 apps/docs/src/examples/extras/camera-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</T.Mesh>
+
+=== 72 apps/docs/src/examples/extras/contact-shadows/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 95 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</T.PerspectiveCamera>
+50:1 $0</Float>
+64:1 $0</Float>
+79:1 $0</Float>
+
+=== 117 apps/docs/src/examples/extras/csm/App.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</Pane>
+37:5 $0</div>
+38:10 $0</Canvas>
+44:5 $0</CSM>
+50:6 Canvas>
+51:4 div>
+54:7 $0</style>
+
+=== 98 apps/docs/src/examples/extras/csm/Scene.svelte	tag-close.txt
+0:18 $0</script>
+10:1 $0</T.PerspectiveCamera>
+24:1 $0</T.Mesh>
+29:8 $0</T.Mesh>
+48:3 $0</T.Mesh>
+
+=== 119 apps/docs/src/examples/extras/cube-camera/App.svelte	tag-close.txt
+0:18 $0</script>
+37:1 $0</Pane>
+66:33 $0</Folder>
+81:4 Pane>
+84:5 $0</div>
+85:10 $0</Canvas>
+95:4 div>
+98:7 $0</style>
+
+=== 146 apps/docs/src/examples/extras/cube-camera/Scene.svelte	tag-close.txt
+3:1 $0</script>
+15:18 $0</script>
+104:5 $0</T.Mesh>
+113:5 $0</T.Group>
+120:7 $0</CubeCamera>
+122:18 $0</T.Mesh>
+129:12 CubeCamera>
+131:8 T.Group>
+
+=== 119 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+38:1 $0</Pane>
+54:33 $0</Folder>
+71:4 Pane>
+74:5 $0</div>
+75:10 $0</Canvas>
+83:4 div>
+86:7 $0</style>
+
+=== 64 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+24:1 $0</T.PerspectiveCamera>
+28:8 $0</T.Mesh>
+
+=== 152 apps/docs/src/examples/extras/decal/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+25:5 $0</div>
+26:10 $0</Canvas>
+27:31 $0</World>
+28:16 $0</Suspense>
+33:8 World>
+34:6 Canvas>
+35:4 div>
+38:7 $0</style>
+
+=== 226 apps/docs/src/examples/extras/decal/Scene.svelte	tag-close.txt
+0:18 $0</script>
+29:1 $0</T.PerspectiveCamera>
+45:22 $0</T.Mesh>
+57:5 $0</Decal>
+77:6 T.Mesh>
+89:23 $0</T.Mesh>
+104:7 $0</Decal>
+112:8 T.Mesh>
+113:6 RigidBody>
+123:22 $0</T.Group>
+134:6 T.Group>
+138:32 $0</VirtualEnvironment>
+
+=== 72 apps/docs/src/examples/extras/detailed/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 70 apps/docs/src/examples/extras/detailed/Scene.svelte	tag-close.txt
+0:18 $0</script>
+25:30 $0</Detailed>
+28:23 $0</T.Mesh>
+34:6 Detailed>
+
+=== 67 apps/docs/src/examples/extras/edges/Scene.svelte	tag-close.txt
+0:18 $0</script>
+28:31 $0</T.Group>
+33:5 $0</T.Mesh>
+43:6 T.Group>
+
+=== 124 apps/docs/src/examples/extras/environment/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+51:1 $0</Pane>
+89:33 $0</Folder>
+106:4 Pane>
+109:5 $0</div>
+110:10 $0</Canvas>
+118:4 div>
+121:7 $0</style>
+
+=== 64 apps/docs/src/examples/extras/environment/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</T.PerspectiveCamera>
+32:8 $0</T.Mesh>
+
+=== 64 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</T.PerspectiveCamera>
+25:8 $0</T.Mesh>
+
+=== 90 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</Pane>
+18:5 $0</div>
+19:10 $0</Canvas>
+21:4 div>
+24:7 $0</style>
+
+=== 115 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	tag-close.txt
+0:18 $0</script>
+26:10 $0</Suspense>
+32:3 $0</T.PerspectiveCamera>
+39:4 Suspense>
+41:37 $0</T.Mesh>
+44:4 Suspense>
+
+=== 90 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</Pane>
+37:5 $0</div>
+38:10 $0</Canvas>
+44:4 div>
+47:7 $0</style>
+
+=== 53 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	tag-close.txt
+0:18 $0</script>
+66:29 $0</T.Mesh>
+73:30 $0</T.Mesh>
+
+=== 291 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	tag-close.txt
+0:18 $0</script>
+8:1 $0</T.Group>
+9:10 $0</T.Mesh>
+12:4 T.Group>
+14:10 $0</T.Mesh>
+17:4 T.Group>
+23:1 $0</T.Group>
+24:10 $0</T.Mesh>
+27:4 T.Group>
+29:10 $0</T.Mesh>
+32:4 T.Group>
+38:1 $0</T.Group>
+39:10 $0</T.Mesh>
+42:4 T.Group>
+44:10 $0</T.Mesh>
+47:4 T.Group>
+55:1 $0</T.PerspectiveCamera>
+
+=== 33 apps/docs/src/examples/extras/float/Blob.svelte	tag-close.txt
+0:18 $0</script>
+33:1 $0</Float>
+
+=== 79 apps/docs/src/examples/extras/float/Scene.svelte	tag-close.txt
+0:18 $0</script>
+27:1 $0</Float>
+51:10 $0</Blob>
+53:16 $0</T.Mesh>
+63:10 Blob>
+
+=== 192 apps/docs/src/examples/extras/gizmo/App.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</Pane>
+63:3 $0</Folder>
+92:4 Pane>
+95:5 $0</div>
+96:10 $0</Canvas>
+102:5 $0</T.PerspectiveCamera>
+120:8 T.PerspectiveCamera>
+121:6 Canvas>
+124:4 div>
+127:7 $0</style>
+
+=== 35 apps/docs/src/examples/extras/gizmo/Scene.svelte	tag-close.txt
+0:18 $0</script>
+53:26 $0</T.Mesh>
+
+=== 47 apps/docs/src/examples/extras/gltf/Scene.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</T.PerspectiveCamera>
+
+=== 156 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	tag-close.txt
+0:18 $0</script>
+59:23 $0</Pane>
+69:33 $0</Folder>
+106:4 Pane>
+107:32 $0</Folder>
+167:4 Pane>
+170:5 $0</div>
+171:41 $0</Canvas>
+191:4 div>
+194:7 $0</style>
+
+=== 109 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	tag-close.txt
+0:18 $0</script>
+63:1 $0</T.PerspectiveCamera>
+67:18 $0</T.Mesh>
+69:41 $0</T.MeshBasicMaterial>
+88:4 T.Mesh>
+
+=== 156 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	tag-close.txt
+0:18 $0</script>
+65:23 $0</Pane>
+75:33 $0</Folder>
+107:4 Pane>
+108:32 $0</Folder>
+168:4 Pane>
+171:5 $0</div>
+172:41 $0</Canvas>
+190:4 div>
+193:7 $0</style>
+
+=== 109 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	tag-close.txt
+0:18 $0</script>
+59:1 $0</T.PerspectiveCamera>
+63:18 $0</T.Mesh>
+65:41 $0</T.MeshBasicMaterial>
+82:4 T.Mesh>
+
+=== 155 apps/docs/src/examples/extras/grid/App.svelte	tag-close.txt
+0:18 $0</script>
+75:1 $0</Pane>
+167:32 $0</Folder>
+205:4 Pane>
+208:5 $0</div>
+209:10 $0</Canvas>
+240:7 $0</Grid>
+242:8 Canvas>
+269:4 div>
+272:7 $0</style>
+
+=== 189 apps/docs/src/examples/extras/grid/Scene.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</T.PerspectiveCamera>
+19:17 $0</OrbitControls>
+21:4 T.PerspectiveCamera>
+26:34 $0</T.Group>
+27:12 $0</T.Mesh>
+34:6 T.Group>
+35:20 $0</T.LineSegments>
+41:6 T.Group>
+
+=== 90 apps/docs/src/examples/extras/html/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+8:23 $0</Pane>
+15:5 $0</div>
+16:10 $0</Canvas>
+18:4 div>
+21:7 $0</style>
+
+=== 125 apps/docs/src/examples/extras/html/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+46:25 $0</T.Mesh>
+54:3 $0</HTML>
+73:6 HTML>
+74:4 T.Mesh>
+81:3 $0</HTML>
+85:5 $0</p>
+87:6 HTML>
+88:4 T.Mesh>
+
+=== 33 apps/docs/src/examples/extras/html/phone/Geometries.svelte	tag-close.txt
+0:18 $0</script>
+41:3 $0</Float>
+
+=== 140 apps/docs/src/examples/extras/html/phone/Scene.svelte	tag-close.txt
+0:18 $0</script>
+40:1 $0</Float>
+47:3 $0</HTML>
+51:5 $0</div>
+58:9 div>
+59:6 HTML>
+60:4 Float>
+66:5 $0</T.Mesh>
+72:6 Float>
+78:7 $0</style>
+
+=== 17 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 164 apps/docs/src/examples/extras/hud/simple/Scene.svelte	tag-close.txt
+0:18 $0</script>
+27:1 $0</T.PerspectiveCamera>
+37:5 $0</HUD>
+49:1 $0</Float>
+54:5 $0</T.Mesh>
+57:6 Float>
+62:5 $0</T.Mesh>
+65:6 Float>
+70:5 $0</T.Mesh>
+73:6 Float>
+
+=== 108 apps/docs/src/examples/extras/image-material/App.svelte	tag-close.txt
+0:18 $0</script>
+29:8 $0</Canvas>
+48:1 $0</Pane>
+49:35 $0</Folder>
+94:4 Pane>
+95:50 $0</Folder>
+112:4 Pane>
+
+=== 281 apps/docs/src/examples/extras/image-material/Scene.svelte	tag-close.txt
+3:1 $0</script>
+16:18 $0</script>
+125:1 $0</T>
+134:23 $0</T.Mesh>
+144:5 $0</HUD>
+154:3 $0</T.Group>
+156:34 $0</T.Group>
+157:16 $0</T.Mesh>
+160:10 T.Group>
+161:21 $0</HTML>
+164:52 $0</span>
+164:60 HTML>
+166:10 T.Group>
+167:8 T.Group>
+169:4 HUD>
+172:10 $0</Suspense>
+215:6 Suspense>
+
+=== 49 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</Pane>
+20:8 $0</Canvas>
+
+=== 41 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	tag-close.txt
+0:18 $0</script>
+65:1 $0</InstancedMesh>
+
+=== 36 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	tag-close.txt
+0:18 $0</script>
+12:19 $0</T.Group>
+
+=== 74 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	tag-close.txt
+0:18 $0</script>
+51:9 $0</Flower>
+54:10 InstancedMeshes>
+75:1 $0</T.Mesh>
+
+=== 41 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	tag-close.txt
+0:18 $0</script>
+8:15 $0</InstancedMesh>
+
+=== 118 apps/docs/src/examples/extras/instanced-sprite/App.svelte	tag-close.txt
+0:18 $0</script>
+10:5 $0</div>
+11:10 $0</Canvas>
+16:5 $0</T.PerspectiveCamera>
+18:6 Canvas>
+24:4 div>
+32:7 $0</style>
+
+=== 43 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	tag-close.txt
+6:18 $0</script>
+31:3 $0</InstancedSprite>
+
+=== 51 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	tag-close.txt
+0:18 $0</script>
+60:3 $0</T.Mesh>
+73:3 $0</T.Mesh>
+
+=== 32 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</Pane>
+
+=== 72 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	tag-close.txt
+9:18 $0</script>
+114:3 $0</InstancedSprite>
+118:67 $0</InstancedSprite>
+
+=== 17 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 48 apps/docs/src/examples/extras/interactivity/Scene.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</T.OrthographicCamera>
+
+=== 56 apps/docs/src/examples/extras/mask/App.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+13:4 div>
+16:7 $0</style>
+
+=== 283 apps/docs/src/examples/extras/mask/Scene.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Pane>
+37:1 $0</T.PerspectiveCamera>
+44:30 $0</T.Group>
+46:15 $0</Mask>
+49:6 T.Group>
+50:12 $0</T.Mesh>
+53:6 T.Group>
+81:1 $0</Float>
+82:33 $0</T.Mesh>
+88:4 Float>
+94:1 $0</Float>
+98:3 $0</T.Mesh>
+104:4 Float>
+110:1 $0</Float>
+114:3 $0</T.Mesh>
+120:4 Float>
+
+=== 90 apps/docs/src/examples/extras/mesh-bounds/App.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</Pane>
+18:5 $0</div>
+19:10 $0</Canvas>
+21:4 div>
+24:7 $0</style>
+
+=== 98 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	tag-close.txt
+0:18 $0</script>
+39:1 $0</T.PerspectiveCamera>
+62:30 $0</T.Group>
+64:23 $0</T.Mesh>
+70:6 T.Group>
+
+=== 81 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	tag-close.txt
+0:18 $0</script>
+12:1 $0</T.PerspectiveCamera>
+39:1 $0</T.Mesh>
+47:1 $0</T.Mesh>
+
+=== 34 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	tag-close.txt
+0:18 $0</script>
+29:3 $0</T.Mesh>
+
+=== 63 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	tag-close.txt
+0:18 $0</script>
+10:1 $0</Float>
+22:1 $0</T.PerspectiveCamera>
+
+=== 90 apps/docs/src/examples/extras/meshline-geometry/App.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Pane>
+36:5 $0</div>
+37:10 $0</Canvas>
+43:4 div>
+46:7 $0</style>
+
+=== 34 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	tag-close.txt
+0:18 $0</script>
+31:1 $0</T.Mesh>
+
+=== 51 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	tag-close.txt
+0:8 $0</script>
+25:26 $0</T.Mesh>
+42:3 $0</T.Mesh>
+
+=== 119 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</Pane>
+34:23 $0</Folder>
+49:4 Pane>
+52:5 $0</div>
+53:10 $0</Canvas>
+61:4 div>
+64:7 $0</style>
+
+=== 33 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	tag-close.txt
+0:8 $0</script>
+52:1 $0</T.Mesh>
+
+=== 75 apps/docs/src/examples/extras/orbit-controls/App.svelte	tag-close.txt
+0:18 $0</script>
+16:5 $0</div>
+17:10 $0</Canvas>
+28:4 div>
+42:7 $0</style>
+
+=== 115 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+31:1 $0</T.PerspectiveCamera>
+41:3 $0</OrbitControls>
+43:4 T.PerspectiveCamera>
+54:23 $0</T.Mesh>
+
+=== 32 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	tag-close.txt
+0:18 $0</script>
+30:1 $0</Pane>
+
+=== 167 apps/docs/src/examples/extras/outlines/Scene.svelte	tag-close.txt
+0:18 $0</script>
+43:1 $0</T.Group>
+44:10 $0</T.Mesh>
+56:4 T.Group>
+59:31 $0</T.Group>
+64:5 $0</T.Mesh>
+78:6 T.Group>
+86:3 $0</T.Group>
+87:59 $0</T.Mesh>
+94:6 T.Group>
+
+=== 73 apps/docs/src/examples/extras/perf-monitor/App.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+7:10 $0</Canvas>
+10:4 div>
+13:7 $0</style>
+
+=== 98 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	tag-close.txt
+0:18 $0</script>
+10:1 $0</T.PerspectiveCamera>
+26:1 $0</T.Mesh>
+31:8 $0</T.Mesh>
+50:3 $0</T.Mesh>
+
+=== 67 apps/docs/src/examples/extras/points-material/Scene.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</T.PerspectiveCamera>
+16:38 $0</T.Points>
+
+=== 72 apps/docs/src/examples/extras/portals/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 198 apps/docs/src/examples/extras/portals/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</T.PerspectiveCamera>
+33:1 $0</T.Object3D>
+37:19 $0</Portal>
+38:10 $0</T.Mesh>
+41:4 Portal>
+43:26 $0</T.Group>
+45:4 Portal>
+48:17 $0</Portal>
+49:10 $0</T.Mesh>
+52:4 Portal>
+
+=== 243 apps/docs/src/examples/extras/portals/helper/Scene.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</T.PerspectiveCamera>
+22:1 $0</T.DirectionalLight>
+27:5 $0</T.DirectionalLightHelper>
+34:6 T.DirectionalLight>
+43:1 $0</T.DirectionalLight>
+48:5 $0</T.DirectionalLightHelper>
+55:6 T.DirectionalLight>
+59:25 $0</T.Mesh>
+
+=== 83 apps/docs/src/examples/extras/positional-audio/Button.svelte	tag-close.txt
+0:18 $0</script>
+17:19 $0</T.Group>
+18:53 $0</T.Group>
+50:6 T.Group>
+62:4 T.Group>
+
+=== 193 apps/docs/src/examples/extras/positional-audio/Disc.svelte	tag-close.txt
+0:18 $0</script>
+29:19 $0</T.Group>
+30:38 $0</T.Group>
+36:5 $0</T.Mesh>
+43:6 T.Group>
+50:5 $0</T.Mesh>
+58:6 T.Group>
+65:5 $0</T.Mesh>
+73:6 T.Group>
+80:7 $0</T.Mesh>
+85:8 T.Group>
+87:4 T.Group>
+
+=== 34 apps/docs/src/examples/extras/positional-audio/Scene.svelte	tag-close.txt
+0:18 $0</script>
+53:1 $0</T.Mesh>
+
+=== 130 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	tag-close.txt
+0:18 $0</script>
+61:19 $0</T.Group>
+66:3 $0</T.Group>
+72:5 $0</T.Mesh>
+79:6 T.Group>
+87:5 $0</T.Mesh>
+98:6 T.Group>
+99:4 T.Group>
+
+=== 184 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	tag-close.txt
+0:18 $0</script>
+79:19 $0</T.Group>
+92:3 $0</T.Mesh>
+100:4 T.Group>
+107:3 $0</T.Group>
+131:8 T.Group>
+133:4 T.Group>
+154:3 $0</T.Group>
+158:5 $0</T.Mesh>
+166:6 T.Group>
+167:4 T.Group>
+
+=== 90 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</Pane>
+18:5 $0</div>
+19:10 $0</Canvas>
+21:4 div>
+24:7 $0</style>
+
+=== 98 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</T.PerspectiveCamera>
+33:5 $0</T.Group>
+35:16 $0</Resize>
+37:10 T.Group>
+
+=== 90 apps/docs/src/examples/extras/resize/plugin/App.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</Pane>
+24:5 $0</div>
+25:38 $0</Canvas>
+30:4 div>
+33:7 $0</style>
+
+=== 203 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</T.PerspectiveCamera>
+40:25 $0</T.Mesh>
+50:1 $0</Align>
+54:3 $0</Resize>
+55:12 $0</T.Mesh>
+58:6 Resize>
+59:29 $0</T.Mesh>
+62:6 Resize>
+64:29 $0</T.Mesh>
+67:8 Resize>
+69:4 Align>
+
+=== 90 apps/docs/src/examples/extras/shadow-alpha/App.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</Pane>
+35:5 $0</div>
+36:10 $0</Canvas>
+41:4 div>
+44:7 $0</style>
+
+=== 109 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</T.PerspectiveCamera>
+42:1 $0</T.Mesh>
+51:1 $0</Float>
+56:3 $0</T.Mesh>
+64:4 Float>
+
+=== 48 apps/docs/src/examples/extras/shadow-material/App.svelte	tag-close.txt
+0:18 $0</script>
+8:8 $0</Canvas>
+14:1 $0</Pane>
+
+=== 102 apps/docs/src/examples/extras/shadow-material/Scene.svelte	tag-close.txt
+0:18 $0</script>
+42:15 $0</T>
+50:41 $0</T.Group>
+51:16 $0</T>
+53:4 T.Group>
+57:3 $0</T>
+60:4 T.Group>
+
+=== 81 apps/docs/src/examples/extras/sky/App.svelte	tag-close.txt
+0:18 $0</script>
+53:1 $0</Pane>
+100:26 $0</Folder>
+109:4 Pane>
+112:8 $0</Canvas>
+
+=== 81 apps/docs/src/examples/extras/sky/Scene.svelte	tag-close.txt
+0:18 $0</script>
+28:1 $0</T.PerspectiveCamera>
+40:1 $0</T.Mesh>
+52:1 $0</T.Mesh>
+
+=== 90 apps/docs/src/examples/extras/soft-shadows/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+42:5 $0</div>
+43:10 $0</Canvas>
+50:4 div>
+53:7 $0</style>
+
+=== 47 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	tag-close.txt
+0:18 $0</script>
+19:1 $0</T.PerspectiveCamera>
+
+=== 126 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	tag-close.txt
+4:18 $0</script>
+30:25 $0</T.Group>
+36:5 $0</Float>
+45:6 T.Group>
+53:5 $0</Float>
+63:6 T.Group>
+71:5 $0</Float>
+78:6 T.Group>
+
+=== 47 apps/docs/src/examples/extras/sparkles/Scene.svelte	tag-close.txt
+0:18 $0</script>
+10:1 $0</T.PerspectiveCamera>
+
+=== 35 apps/docs/src/examples/extras/sparkles/Sphere.svelte	tag-close.txt
+0:18 $0</script>
+15:18 $0</T.Mesh>
+
+=== 179 apps/docs/src/examples/extras/stars/App.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</Pane>
+21:31 $0</Folder>
+43:4 Pane>
+44:29 $0</Folder>
+81:4 Pane>
+82:28 $0</Folder>
+90:4 Pane>
+93:5 $0</div>
+94:10 $0</Canvas>
+107:4 div>
+110:7 $0</style>
+
+=== 47 apps/docs/src/examples/extras/stars/Scene.svelte	tag-close.txt
+0:18 $0</script>
+28:1 $0</T.PerspectiveCamera>
+
+=== 72 apps/docs/src/examples/extras/suspense/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 37 apps/docs/src/examples/extras/suspense/Scene.svelte	tag-close.txt
+0:18 $0</script>
+25:16 $0</Suspense>
+
+=== 66 apps/docs/src/examples/extras/suspense/Spaceship.svelte	tag-close.txt
+0:18 $0</script>
+13:21 $0</T.Group>
+17:5 $0</Float>
+19:6 T.Group>
+
+=== 17 apps/docs/src/examples/extras/suspense/Star.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 41 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	tag-close.txt
+0:18 $0</script>
+6:15 $0</InstancedMesh>
+
+=== 101 apps/docs/src/examples/extras/svg/App.svelte	tag-close.txt
+0:18 $0</script>
+13:5 $0</div>
+14:38 $0</Canvas>
+16:4 div>
+22:1 $0</Pane>
+27:5 Pane>
+30:7 $0</style>
+
+=== 47 apps/docs/src/examples/extras/svg/Scene.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</T.PerspectiveCamera>
+
+=== 90 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</Pane>
+84:5 $0</div>
+85:10 $0</Canvas>
+87:4 div>
+90:7 $0</style>
+
+=== 121 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	tag-close.txt
+0:18 $0</script>
+20:7 $0</Align>
+22:12 $0</T.Mesh>
+36:6 Align>
+47:1 $0</Float>
+53:3 $0</T.PerspectiveCamera>
+59:4 Float>
+
+=== 94 apps/docs/src/examples/extras/text/App.svelte	tag-close.txt
+0:18 $0</script>
+74:1 $0</Pane>
+226:5 $0</div>
+227:10 $0</Canvas>
+229:4 div>
+232:7 $0</style>
+
+=== 17 apps/docs/src/examples/extras/text/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 75 apps/docs/src/examples/extras/trackball-controls/App.svelte	tag-close.txt
+0:18 $0</script>
+15:5 $0</div>
+16:10 $0</Canvas>
+26:4 div>
+39:7 $0</style>
+
+=== 119 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</T.PerspectiveCamera>
+30:3 $0</TrackballControls>
+32:4 T.PerspectiveCamera>
+43:23 $0</T.Mesh>
+
+=== 32 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	tag-close.txt
+0:18 $0</script>
+28:1 $0</Pane>
+
+=== 75 apps/docs/src/examples/extras/transform-controls/App.svelte	tag-close.txt
+0:18 $0</script>
+12:5 $0</div>
+13:10 $0</Canvas>
+18:4 div>
+26:7 $0</style>
+
+=== 117 apps/docs/src/examples/extras/transform-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+25:3 $0</T.PerspectiveCamera>
+48:1 $0</TransformControls>
+49:10 $0</T.Mesh>
+52:4 TransformControls>
+
+=== 32 apps/docs/src/examples/extras/transform-controls/Settings.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</Pane>
+
+=== 122 apps/docs/src/examples/extras/transitions/App.svelte	tag-close.txt
+0:8 $0</script>
+13:1 $0</Pane>
+25:5 $0</div>
+26:10 $0</Canvas>
+27:14 $0</Suspense>
+32:6 Canvas>
+33:4 div>
+36:7 $0</style>
+
+=== 98 apps/docs/src/examples/extras/transitions/Scene.svelte	tag-close.txt
+0:18 $0</script>
+16:3 $0</T.Mesh>
+31:3 $0</T.Mesh>
+50:1 $0</T.PerspectiveCamera>
+77:1 $0</T.Mesh>
+
+=== 34 apps/docs/src/examples/extras/use-cursor/Scene.svelte	tag-close.txt
+0:18 $0</script>
+47:1 $0</T.Mesh>
+
+=== 87 apps/docs/src/examples/extras/use-fbo/Scene.svelte	tag-close.txt
+0:18 $0</script>
+61:1 $0</T.PerspectiveCamera>
+80:14 $0</T>
+81:27 $0</T.Group>
+85:4 T>
+
+=== 157 apps/docs/src/examples/extras/use-follow/App.svelte	tag-close.txt
+0:18 $0</script>
+180:1 $0</Pane>
+186:33 $0</Folder>
+228:4 Pane>
+229:28 $0</Folder>
+280:4 Pane>
+287:5 $0</div>
+288:10 $0</Canvas>
+308:4 div>
+311:7 $0</style>
+
+=== 17 apps/docs/src/examples/extras/use-follow/Character.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 310 apps/docs/src/examples/extras/use-follow/Scene.svelte	tag-close.txt
+0:18 $0</script>
+231:1 $0</T.Mesh>
+242:3 $0</T.Mesh>
+251:1 $0</T>
+253:28 $0</T.Group>
+257:5 $0</HTML>
+258:27 $0</div>
+259:24 $0</p>
+263:10 div>
+264:27 $0</div>
+265:16 $0</span>
+265:26 div>
+266:30 $0</span>
+266:57 div>
+267:10 div>
+271:9 $0</div>
+273:10 div>
+274:8 HTML>
+275:6 T.Group>
+276:4 T>
+279:7 $0</style>
+
+=== 148 apps/docs/src/examples/extras/use-gamepad/App.svelte	tag-close.txt
+0:18 $0</script>
+38:1 $0</Pane>
+46:29 $0</Folder>
+61:6 Pane>
+63:27 $0</Folder>
+80:6 Pane>
+84:5 $0</div>
+85:10 $0</Canvas>
+87:4 div>
+90:7 $0</style>
+
+=== 454 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	tag-close.txt
+0:18 $0</script>
+97:8 $0</T.Mesh>
+108:44 $0</T.Mesh>
+118:58 $0</T.Mesh>
+135:57 $0</T.Mesh>
+153:61 $0</T.Mesh>
+167:63 $0</T.Mesh>
+181:63 $0</T.Mesh>
+195:64 $0</T.Mesh>
+210:40 $0</T.Mesh>
+216:62 $0</T.Mesh>
+230:63 $0</T.Mesh>
+244:63 $0</T.Mesh>
+258:62 $0</T.Mesh>
+273:55 $0</T.Mesh>
+287:56 $0</T.Mesh>
+310:33 $0</T.Group>
+314:3 $0</HTML>
+315:24 $0</div>
+320:47 $0</span>
+320:75 div>
+326:47 $0</span>
+326:76 div>
+330:6 HTML>
+331:4 T.Group>
+334:7 $0</style>
+
+=== 119 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</Pane>
+22:28 $0</Folder>
+46:4 Pane>
+49:5 $0</div>
+50:10 $0</Canvas>
+52:4 div>
+55:7 $0</style>
+
+=== 47 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</T.PerspectiveCamera>
+
+=== 36 apps/docs/src/examples/extras/use-gltf/Scene.svelte	tag-close.txt
+0:18 $0</script>
+34:31 $0</T.Group>
+
+=== 90 apps/docs/src/examples/extras/use-input-map/App.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Pane>
+30:5 $0</div>
+31:10 $0</Canvas>
+36:4 div>
+39:7 $0</style>
+
+=== 17 apps/docs/src/examples/extras/use-input-map/Character.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 312 apps/docs/src/examples/extras/use-input-map/Scene.svelte	tag-close.txt
+0:18 $0</script>
+121:1 $0</T.Mesh>
+130:1 $0</T.Group>
+138:1 $0</T.Group>
+142:3 $0</HTML>
+143:25 $0</div>
+145:24 $0</p>
+145:70 div>
+147:24 $0</p>
+147:58 div>
+150:24 $0</div>
+151:28 $0</span>
+151:36 div>
+152:28 $0</span>
+152:70 div>
+153:8 div>
+159:7 $0</div>
+161:8 div>
+162:6 HTML>
+163:4 T.Group>
+166:7 $0</style>
+
+=== 430 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	tag-close.txt
+0:18 $0</script>
+59:1 $0</T.Group>
+60:24 $0</T.Mesh>
+64:4 T.Group>
+80:1 $0</T.Group>
+81:24 $0</T.Mesh>
+85:4 T.Group>
+101:1 $0</T.Group>
+102:24 $0</T.Mesh>
+106:4 T.Group>
+122:1 $0</T.Group>
+123:24 $0</T.Mesh>
+127:4 T.Group>
+143:1 $0</T.Group>
+144:24 $0</T.Mesh>
+148:4 T.Group>
+170:33 $0</T.Group>
+174:3 $0</HTML>
+175:24 $0</div>
+180:41 $0</span>
+180:62 div>
+185:41 $0</span>
+185:63 div>
+189:6 HTML>
+190:4 T.Group>
+193:7 $0</style>
+
+=== 149 apps/docs/src/examples/extras/use-progress/App.svelte	tag-close.txt
+0:18 $0</script>
+19:18 $0</div>
+20:10 $0</Canvas>
+22:4 div>
+31:3 $0</div>
+32:23 $0</p>
+32:32 div>
+33:29 $0</div>
+37:9 div>
+38:6 div>
+42:7 $0</style>
+
+=== 36 apps/docs/src/examples/extras/use-progress/Scene.svelte	tag-close.txt
+0:18 $0</script>
+38:31 $0</T.Group>
+
+=== 131 apps/docs/src/examples/extras/use-trail-texture/App.svelte	tag-close.txt
+0:18 $0</script>
+29:5 $0</div>
+33:3 $0</Pane>
+88:33 $0</Folder>
+96:6 Pane>
+97:4 div>
+98:10 $0</Canvas>
+110:4 div>
+113:7 $0</style>
+
+=== 67 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	tag-close.txt
+0:18 $0</script>
+87:37 $0</T.Group>
+91:3 $0</T.Mesh>
+94:4 T.Group>
+
+=== 102 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	tag-close.txt
+0:18 $0</script>
+28:5 $0</div>
+32:3 $0</Pane>
+87:4 div>
+89:10 $0</Canvas>
+100:4 div>
+103:7 $0</style>
+
+=== 54 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+93:12 $0</T.Mesh>
+104:31 $0</T.Mesh>
+
+=== 93 apps/docs/src/examples/extras/use-viewport/Scene.svelte	tag-close.txt
+0:18 $0</script>
+33:1 $0</T.PerspectiveCamera>
+54:1 $0</T>
+63:3 $0</T.Mesh>
+73:1 $0</T.Mesh>
+
+=== 33 apps/docs/src/examples/extras/uv-material/App.svelte	tag-close.txt
+0:18 $0</script>
+5:8 $0</Canvas>
+
+=== 75 apps/docs/src/examples/extras/uv-material/Scene.svelte	tag-close.txt
+3:1 $0</script>
+32:18 $0</script>
+63:1 $0</T>
+77:5 $0</T.Mesh>
+80:6 Align>
+
+=== 214 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	tag-close.txt
+0:18 $0</script>
+31:1 $0</div>
+35:3 $0</div>
+40:7 $0</div>
+44:11 div>
+45:38 $0</div>
+45:53 div>
+46:8 div>
+48:4 div>
+52:3 $0</div>
+53:12 $0</Canvas>
+55:29 $0</View>
+57:10 Canvas>
+59:6 div>
+60:4 div>
+63:7 $0</style>
+
+=== 65 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</T.PerspectiveCamera>
+37:30 $0</T.Mesh>
+
+=== 84 apps/docs/src/examples/extras/view/shared-scene/App.svelte	tag-close.txt
+0:18 $0</script>
+8:20 $0</div>
+9:10 $0</Canvas>
+20:4 div>
+25:5 div>
+28:7 $0</style>
+
+=== 50 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	tag-close.txt
+0:18 $0</script>
+19:41 $0</T.Mesh>
+31:1 $0</View>
+
+=== 89 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	tag-close.txt
+0:8 $0</script>
+11:1 $0</Pane>
+18:5 $0</div>
+19:10 $0</Canvas>
+21:4 div>
+24:7 $0</style>
+
+=== 146 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+36:1 $0</T.PerspectiveCamera>
+49:23 $0</T.Mesh>
+64:22 $0</T.Group>
+70:33 $0</T.Mesh>
+80:8 T.Group>
+85:36 $0</VirtualEnvironment>
+
+=== 71 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 17 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 186 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</Pane>
+32:1 $0</T.PerspectiveCamera>
+45:23 $0</T.Mesh>
+61:22 $0</T.Group>
+75:14 $0</T.Mesh>
+85:8 T.Group>
+93:1 $0</VirtualEnvironment>
+103:6 VirtualEnvironment>
+
+=== 89 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	tag-close.txt
+0:8 $0</script>
+13:1 $0</Pane>
+24:5 $0</div>
+25:10 $0</Canvas>
+30:4 div>
+33:7 $0</style>
+
+=== 146 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	tag-close.txt
+0:18 $0</script>
+37:1 $0</T.PerspectiveCamera>
+50:23 $0</T.Mesh>
+65:22 $0</T.Group>
+71:33 $0</T.Mesh>
+77:8 T.Group>
+82:36 $0</VirtualEnvironment>
+
+=== 94 apps/docs/src/examples/extras/wireframe/App.svelte	tag-close.txt
+0:18 $0</script>
+32:1 $0</Pane>
+107:5 $0</div>
+108:10 $0</Canvas>
+110:4 div>
+113:7 $0</style>
+
+=== 116 apps/docs/src/examples/extras/wireframe/Character.svelte	tag-close.txt
+0:18 $0</script>
+15:25 $0</T.Group>
+17:24 $0</T>
+22:7 $0</T>
+37:9 $0</T.SkinnedMesh>
+39:10 T>
+40:8 T>
+41:6 T.Group>
+
+=== 95 apps/docs/src/examples/extras/wireframe/Scene.svelte	tag-close.txt
+0:18 $0</script>
+37:1 $0</T.Mesh>
+50:1 $0</InstancedMesh>
+61:40 $0</Float>
+67:6 InstancedMesh>
+
+=== 184 apps/docs/src/examples/extras/wobble/App.svelte	tag-close.txt
+0:18 $0</script>
+80:5 $0</div>
+81:10 $0</Canvas>
+89:4 div>
+95:1 $0</Pane>
+158:25 $0</Folder>
+171:4 Pane>
+173:33 $0</Folder>
+186:4 Pane>
+188:23 $0</Folder>
+201:4 Pane>
+204:7 $0</style>
+
+=== 187 apps/docs/src/examples/extras/wobble/Scene.svelte	tag-close.txt
+0:18 $0</script>
+115:1 $0</T.Mesh>
+120:3 $0</T.MeshStandardMaterial>
+128:4 T.Mesh>
+135:3 $0</T.Mesh>
+143:3 $0</T.Mesh>
+168:3 $0</T.Mesh>
+194:3 $0</InstancedMesh>
+224:3 $0</InstancedMesh>
+
+=== 32 apps/docs/src/examples/first-scene/step-1/Scene.svelte	tag-close.txt
+0:8 $0</script>
+4:8 $0</T.Mesh>
+
+=== 33 apps/docs/src/examples/first-scene/step-2/Scene.svelte	tag-close.txt
+0:8 $0</script>
+4:29 $0</T.Mesh>
+
+=== 34 apps/docs/src/examples/first-scene/step-3/Scene.svelte	tag-close.txt
+0:8 $0</script>
+12:23 $0</T.Mesh>
+
+=== 16 apps/docs/src/examples/first-scene/step-4/Scene.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 apps/docs/src/examples/first-scene/step-5/Scene.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 apps/docs/src/examples/first-scene/step-6/Scene.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 apps/docs/src/examples/first-scene/step-7/Scene.svelte	tag-close.txt
+0:8 $0</script>
+47:1 $0</T.Mesh>
+
+=== 104 apps/docs/src/examples/flex/create-class-parser/App.svelte	tag-close.txt
+0:18 $0</script>
+11:40 $0</div>
+12:38 $0</Canvas>
+17:5 $0</T.OrthographicCamera>
+19:6 Canvas>
+22:4 div>
+
+=== 34 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	tag-close.txt
+0:18 $0</script>
+40:1 $0</T.Mesh>
+
+=== 110 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	tag-close.txt
+0:18 $0</script>
+30:1 $0</Flex>
+37:20 $0</Box>
+46:4 Flex>
+47:20 $0</Box>
+56:4 Flex>
+57:20 $0</Box>
+66:4 Flex>
+
+=== 225 apps/docs/src/examples/flex/examples/App.svelte	tag-close.txt
+0:18 $0</script>
+67:39 $0</div>
+68:21 $0</div>
+69:11 $0</div>
+71:8 div>
+72:6 div>
+74:25 $0</div>
+75:42 $0</Canvas>
+79:8 div>
+80:6 div>
+84:5 $0</nav>
+85:32 $0</select>
+87:27 $0</option>
+87:35 select>
+89:4 nav>
+92:7 $0</style>
+
+=== 182 apps/docs/src/examples/flex/examples/Gizmo.svelte	tag-close.txt
+0:18 $0</script>
+26:10 $0</T.Mesh>
+34:32 $0</T.Mesh>
+44:52 $0</T.Mesh>
+52:8 T.Mesh>
+59:32 $0</T.Mesh>
+64:52 $0</T.Mesh>
+67:8 T.Mesh>
+74:32 $0</T.Mesh>
+84:52 $0</T.Mesh>
+92:8 T.Mesh>
+
+=== 34 apps/docs/src/examples/flex/examples/Plane.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</T.Mesh>
+
+=== 33 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	tag-close.txt
+7:1 $0</div>
+14:5 div>
+22:5 div>
+
+=== 82 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Flex>
+15:7 $0</Box>
+22:4 Flex>
+23:7 $0</Box>
+30:4 Flex>
+
+=== 33 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	tag-close.txt
+7:1 $0</div>
+14:5 div>
+23:5 div>
+
+=== 83 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Flex>
+15:7 $0</Box>
+22:4 Flex>
+24:16 $0</Box>
+33:4 Flex>
+
+=== 33 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	tag-close.txt
+8:1 $0</div>
+15:5 div>
+23:5 div>
+
+=== 82 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</Flex>
+16:7 $0</Box>
+23:4 Flex>
+25:7 $0</Box>
+32:4 Flex>
+
+=== 33 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	tag-close.txt
+9:1 $0</div>
+16:5 div>
+24:5 div>
+
+=== 82 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</Flex>
+17:7 $0</Box>
+24:4 Flex>
+26:7 $0</Box>
+33:4 Flex>
+
+=== 34 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	tag-close.txt
+10:1 $0</div>
+17:5 div>
+25:5 div>
+
+=== 82 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Flex>
+18:7 $0</Box>
+25:4 Flex>
+27:7 $0</Box>
+34:4 Flex>
+
+=== 34 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	tag-close.txt
+10:1 $0</div>
+16:5 div>
+23:5 div>
+
+=== 82 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Flex>
+21:3 $0</Box>
+30:4 Flex>
+35:3 $0</Box>
+44:4 Flex>
+
+=== 34 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	tag-close.txt
+12:1 $0</div>
+20:5 div>
+29:5 div>
+
+=== 82 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</Flex>
+23:3 $0</Box>
+32:4 Flex>
+38:3 $0</Box>
+47:4 Flex>
+
+=== 34 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	tag-close.txt
+10:1 $0</div>
+17:5 div>
+26:5 div>
+
+=== 84 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</Flex>
+17:25 $0</Box>
+26:4 Flex>
+28:22 $0</Box>
+37:4 Flex>
+
+=== 68 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	tag-close.txt
+12:1 $0</div>
+20:5 div>
+32:3 $0</div>
+40:7 div>
+49:7 div>
+50:4 div>
+
+=== 130 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</Flex>
+23:3 $0</Box>
+32:4 Flex>
+40:3 $0</Box>
+53:7 $0</Box>
+62:8 Box>
+69:7 $0</Box>
+78:8 Box>
+80:4 Flex>
+
+=== 126 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	tag-close.txt
+12:1 $0</div>
+24:3 $0</div>
+32:7 div>
+44:5 $0</div>
+51:9 div>
+52:6 div>
+53:4 div>
+65:3 $0</div>
+73:7 div>
+82:7 div>
+83:4 div>
+
+=== 209 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</Flex>
+26:3 $0</Box>
+39:7 $0</Box>
+48:8 Box>
+56:7 $0</Box>
+68:11 $0</Box>
+77:12 Box>
+79:8 Box>
+81:4 Flex>
+89:3 $0</Box>
+102:7 $0</Box>
+111:8 Box>
+118:7 $0</Box>
+127:8 Box>
+129:4 Flex>
+
+=== 17 apps/docs/src/examples/flex/examples/examples/Common.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 134 apps/docs/src/examples/flex/intro/App.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</Pane>
+61:5 $0</div>
+62:38 $0</Canvas>
+80:5 $0</T.OrthographicCamera>
+82:6 Canvas>
+91:4 div>
+94:7 $0</style>
+
+=== 41 apps/docs/src/examples/flex/intro/Button.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</Box>
+44:6 Box>
+
+=== 35 apps/docs/src/examples/flex/intro/Circle.svelte	tag-close.txt
+0:18 $0</script>
+12:23 $0</T.Mesh>
+
+=== 17 apps/docs/src/examples/flex/intro/Label.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 67 apps/docs/src/examples/flex/intro/Matcap.svelte	tag-close.txt
+0:18 $0</script>
+83:7 $0</T.Group>
+91:9 $0</T.Mesh>
+97:10 T.Group>
+
+=== 34 apps/docs/src/examples/flex/intro/Plane.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</T.Mesh>
+
+=== 161 apps/docs/src/examples/flex/intro/Scene.svelte	tag-close.txt
+0:18 $0</script>
+43:1 $0</Window>
+44:64 $0</Box>
+46:75 $0</Box>
+49:44 $0</Box>
+59:12 Box>
+61:8 Box>
+67:5 $0</Box>
+81:7 $0</Box>
+87:8 Box>
+98:6 Box>
+99:4 Window>
+
+=== 241 apps/docs/src/examples/flex/intro/Window.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</Flex>
+24:10 $0</T.Mesh>
+30:4 Flex>
+32:71 $0</Box>
+34:30 $0</T.Mesh>
+40:8 Box>
+42:29 $0</Box>
+48:8 Box>
+49:29 $0</Box>
+55:8 Box>
+56:29 $0</Box>
+62:8 Box>
+64:68 $0</Box>
+72:8 Box>
+74:4 Flex>
+76:36 $0</Box>
+80:4 Flex>
+
+=== 120 apps/docs/src/examples/geometry/physics-terrain/App.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</Pane>
+28:5 $0</div>
+29:10 $0</Canvas>
+30:11 $0</World>
+35:6 Canvas>
+36:4 div>
+39:7 $0</style>
+
+=== 128 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	tag-close.txt
+3:1 $0</script>
+35:18 $0</script>
+73:3 $0</T.Group>
+74:30 $0</RigidBody>
+75:48 $0</AutoColliders>
+77:8 RigidBody>
+78:6 T.Group>
+
+=== 213 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	tag-close.txt
+0:18 $0</script>
+42:1 $0</T.PerspectiveCamera>
+49:10 $0</Suspense>
+51:19 $0</FallingShapes>
+57:9 $0</T.Mesh>
+59:10 FallingShapes>
+61:6 Suspense>
+75:3 $0</T.Mesh>
+82:4 Suspense>
+83:26 $0</RigidBody>
+88:4 Suspense>
+
+=== 95 apps/docs/src/examples/geometry/points/Scene.svelte	tag-close.txt
+0:18 $0</script>
+43:1 $0</T.PerspectiveCamera>
+52:7 $0</Align>
+53:12 $0</T.Points>
+56:4 Align>
+
+=== 95 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	tag-close.txt
+0:18 $0</script>
+37:1 $0</T.PerspectiveCamera>
+46:7 $0</Align>
+47:12 $0</T.Points>
+50:4 Align>
+
+=== 89 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	tag-close.txt
+0:8 $0</script>
+12:1 $0</Pane>
+28:5 $0</div>
+29:10 $0</Canvas>
+34:4 div>
+37:7 $0</style>
+
+=== 17 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 64 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</T.PerspectiveCamera>
+28:1 $0</T.Mesh>
+
+=== 67 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	tag-close.txt
+0:18 $0</script>
+33:28 $0</InstancedMesh>
+56:28 $0</InstancedMesh>
+
+=== 79 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	tag-close.txt
+0:18 $0</script>
+32:3 $0</InstancedMesh>
+48:7 $0</T.Group>
+50:8 InstancedMesh>
+
+=== 41 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	tag-close.txt
+0:18 $0</script>
+29:3 $0</InstancedMesh>
+
+=== 67 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	tag-close.txt
+0:18 $0</script>
+35:28 $0</InstancedMesh>
+58:28 $0</InstancedMesh>
+
+=== 89 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	tag-close.txt
+0:8 $0</script>
+12:1 $0</Pane>
+28:5 $0</div>
+29:10 $0</Canvas>
+31:4 div>
+34:7 $0</style>
+
+=== 17 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 63 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	tag-close.txt
+0:8 $0</script>
+12:1 $0</T.PerspectiveCamera>
+29:1 $0</T.Mesh>
+
+=== 80 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	tag-close.txt
+0:18 $0</script>
+27:28 $0</InstancedMesh>
+43:7 $0</T.Group>
+45:8 InstancedMesh>
+
+=== 89 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	tag-close.txt
+0:8 $0</script>
+12:1 $0</Pane>
+21:5 $0</div>
+22:10 $0</Canvas>
+24:4 div>
+27:7 $0</style>
+
+=== 17 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 64 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	tag-close.txt
+0:18 $0</script>
+12:1 $0</T.PerspectiveCamera>
+29:1 $0</T.Mesh>
+
+=== 79 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	tag-close.txt
+0:18 $0</script>
+30:3 $0</InstancedMesh>
+46:7 $0</T.Group>
+48:8 InstancedMesh>
+
+=== 41 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	tag-close.txt
+0:18 $0</script>
+29:3 $0</InstancedMesh>
+
+=== 67 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	tag-close.txt
+0:18 $0</script>
+35:28 $0</InstancedMesh>
+58:28 $0</InstancedMesh>
+
+=== 90 apps/docs/src/examples/geometry/terrain/App.svelte	tag-close.txt
+0:18 $0</script>
+12:1 $0</Pane>
+26:5 $0</div>
+27:10 $0</Canvas>
+32:4 div>
+35:7 $0</style>
+
+=== 64 apps/docs/src/examples/geometry/terrain/Scene.svelte	tag-close.txt
+0:18 $0</script>
+30:1 $0</T.PerspectiveCamera>
+42:1 $0</T.Mesh>
+
+=== 199 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	tag-close.txt
+5:18 $0</script>
+100:1 $0</T>
+105:31 $0</T.Group>
+106:31 $0</T.Group>
+111:9 $0</T.Group>
+113:10 T.Group>
+119:9 $0</T.Group>
+132:10 T.Group>
+138:9 $0</T.Group>
+151:10 T.Group>
+152:8 T.Group>
+153:6 T>
+
+=== 17 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 118 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	tag-close.txt
+0:18 $0</script>
+11:5 $0</div>
+12:10 $0</Canvas>
+17:5 $0</T.PerspectiveCamera>
+24:6 Canvas>
+30:4 div>
+38:7 $0</style>
+
+=== 88 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	tag-close.txt
+0:18 $0</script>
+53:1 $0</CSM>
+98:5 $0</T.Mesh>
+104:6 CSM>
+111:5 $0</T.Mesh>
+114:6 CSM>
+
+=== 17 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 43 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	tag-close.txt
+6:18 $0</script>
+31:3 $0</InstancedSprite>
+
+=== 43 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	tag-close.txt
+7:18 $0</script>
+47:3 $0</InstancedSprite>
+
+=== 61 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	tag-close.txt
+14:1 $0</script>
+36:18 $0</script>
+60:3 $0</InstancedSprite>
+
+=== 17 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	tag-close.txt
+9:18 $0</script>
+
+=== 72 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	tag-close.txt
+9:18 $0</script>
+114:3 $0</InstancedSprite>
+118:67 $0</InstancedSprite>
+
+=== 129 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	tag-close.txt
+0:18 $0</script>
+22:5 $0</div>
+26:3 $0</Pane>
+48:26 $0</Folder>
+54:6 Pane>
+55:4 div>
+56:10 $0</Canvas>
+63:4 div>
+66:7 $0</style>
+
+=== 46 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	tag-close.txt
+3:1 $0</script>
+19:18 $0</script>
+88:1 $0</T>
+
+=== 29 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</T>
+
+=== 71 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	tag-close.txt
+0:18 $0</script>
+55:1 $0</T.PerspectiveCamera>
+65:1 $0</MarchingCubes>
+
+=== 60 apps/docs/src/examples/meshline/cursor-lines/App.svelte	tag-close.txt
+0:18 $0</script>
+5:3 $0</p>
+7:8 $0</Canvas>
+11:7 $0</style>
+
+=== 52 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	tag-close.txt
+3:1 $0</script>
+13:18 $0</script>
+46:19 $0</T.Mesh>
+
+=== 38 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	tag-close.txt
+0:18 $0</script>
+23:3 $0</CursorLine>
+
+=== 17 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 152 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	tag-close.txt
+0:18 $0</script>
+75:1 $0</Pane>
+80:3 $0</Folder>
+95:4 Pane>
+101:3 $0</Folder>
+125:4 Pane>
+127:26 $0</Folder>
+132:4 Pane>
+134:37 $0</Folder>
+137:4 Pane>
+
+=== 17 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 100 apps/docs/src/examples/plugins/lookAt/Scene.svelte	tag-close.txt
+0:18 $0</script>
+29:1 $0</T.Mesh>
+39:1 $0</T.Mesh>
+47:1 $0</T.Group>
+52:3 $0</T.Mesh>
+58:4 T.Group>
+
+=== 49 apps/docs/src/examples/postprocessing/outline/App.svelte	tag-close.txt
+0:18 $0</script>
+60:1 $0</Pane>
+67:8 $0</Canvas>
+
+=== 17 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 190 apps/docs/src/examples/postprocessing/outline/Scene.svelte	tag-close.txt
+0:18 $0</script>
+57:1 $0</T.OrthographicCamera>
+61:41 $0</T.Group>
+63:29 $0</T.Mesh>
+66:6 T.Group>
+69:73 $0</T.Group>
+70:17 $0</T>
+73:6 T.Group>
+74:4 T.Group>
+79:3 $0</T.Mesh>
+85:4 T.Group>
+
+=== 34 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	tag-close.txt
+0:18 $0</script>
+5:27 $0</Canvas>
+
+=== 64 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	tag-close.txt
+3:1 $0</script>
+14:18 $0</script>
+93:1 $0</T.PerspectiveCamera>
+
+=== 195 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	tag-close.txt
+3:1 $0</script>
+8:18 $0</script>
+56:1 $0</T.PerspectiveCamera>
+68:34 $0</T.Group>
+69:43 $0</RigidBody>
+85:6 T.Group>
+88:40 $0</RigidBody>
+106:33 $0</T.Group>
+107:43 $0</RigidBody>
+123:6 T.Group>
+
+=== 280 apps/docs/src/examples/rapier/attractor/App.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</Pane>
+32:42 $0</TabGroup>
+33:27 $0</TabPage>
+52:6 TabGroup>
+53:30 $0</TabPage>
+75:6 TabGroup>
+76:4 Pane>
+79:5 $0</div>
+80:10 $0</Canvas>
+81:52 $0</World>
+101:24 $0</HTML>
+102:13 $0</p>
+106:12 HTML>
+107:10 World>
+109:6 Canvas>
+110:4 div>
+113:7 $0</style>
+
+=== 17 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 87 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	tag-close.txt
+3:1 $0</script>
+8:18 $0</script>
+35:22 $0</T.Group>
+36:15 $0</RigidBody>
+46:6 T.Group>
+
+=== 174 apps/docs/src/examples/rapier/auto-colliders/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+27:5 $0</div>
+28:10 $0</Canvas>
+29:11 $0</World>
+39:24 $0</HTML>
+40:29 $0</p>
+44:12 HTML>
+45:10 World>
+47:6 Canvas>
+48:4 div>
+51:7 $0</style>
+
+=== 110 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	tag-close.txt
+0:18 $0</script>
+5:33 $0</T.Group>
+6:32 $0</AutoColliders>
+7:26 $0</T.Mesh>
+10:6 AutoColliders>
+11:4 T.Group>
+
+=== 522 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	tag-close.txt
+0:18 $0</script>
+30:1 $0</T.PerspectiveCamera>
+43:3 $0</T.Group>
+44:15 $0</RigidBody>
+45:40 $0</AutoColliders>
+51:8 RigidBody>
+52:6 T.Group>
+58:3 $0</T.Group>
+59:15 $0</RigidBody>
+60:34 $0</AutoColliders>
+66:8 RigidBody>
+67:6 T.Group>
+73:3 $0</T.Group>
+74:15 $0</RigidBody>
+75:36 $0</AutoColliders>
+81:8 RigidBody>
+82:6 T.Group>
+88:3 $0</T.Group>
+89:15 $0</RigidBody>
+90:37 $0</AutoColliders>
+96:8 RigidBody>
+97:6 T.Group>
+103:3 $0</T.Group>
+104:15 $0</RigidBody>
+105:37 $0</AutoColliders>
+111:8 RigidBody>
+112:6 T.Group>
+
+=== 174 apps/docs/src/examples/rapier/collider/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+41:5 $0</div>
+42:10 $0</Canvas>
+43:11 $0</World>
+49:24 $0</HTML>
+50:29 $0</p>
+53:12 HTML>
+54:10 World>
+56:6 Canvas>
+57:4 div>
+60:7 $0</style>
+
+=== 306 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	tag-close.txt
+0:18 $0</script>
+21:30 $0</T.Group>
+22:13 $0</RigidBody>
+23:23 $0</T.Mesh>
+26:6 RigidBody>
+31:4 T.Group>
+35:30 $0</T.Group>
+40:3 $0</RigidBody>
+41:32 $0</AutoColliders>
+42:25 $0</T.Mesh>
+45:8 AutoColliders>
+46:6 RigidBody>
+47:4 T.Group>
+50:35 $0</TestBed>
+52:9 $0</div>
+53:9 $0</p>
+57:8 div>
+58:6 TestBed>
+
+=== 17 apps/docs/src/examples/rapier/collider/Emitter.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 86 apps/docs/src/examples/rapier/collider/Particle.svelte	tag-close.txt
+3:1 $0</script>
+8:18 $0</script>
+24:1 $0</T.Group>
+25:28 $0</RigidBody>
+36:4 T.Group>
+
+=== 17 apps/docs/src/examples/rapier/collider/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 237 apps/docs/src/examples/rapier/collider/Sensor.svelte	tag-close.txt
+0:18 $0</script>
+23:30 $0</T.Group>
+33:30 $0</T.Group>
+38:3 $0</RigidBody>
+39:32 $0</AutoColliders>
+40:25 $0</T.Mesh>
+43:8 AutoColliders>
+44:6 RigidBody>
+45:4 T.Group>
+48:33 $0</TestBed>
+50:9 $0</div>
+51:9 $0</p>
+55:8 div>
+56:6 TestBed>
+
+=== 104 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	tag-close.txt
+0:18 $0</script>
+12:1 $0</T.Group>
+21:37 $0</TestBed>
+23:9 $0</div>
+24:9 $0</p>
+28:8 div>
+29:6 TestBed>
+
+=== 203 apps/docs/src/examples/rapier/collider/TestBed.svelte	tag-close.txt
+0:18 $0</script>
+18:35 $0</T.Group>
+19:36 $0</AutoColliders>
+20:28 $0</T.Mesh>
+23:8 AutoColliders>
+24:6 T.Group>
+35:1 $0</HTML>
+36:63 $0</div>
+37:8 $0</h2>
+37:17 div>
+38:32 $0</div>
+40:6 div>
+41:4 HTML>
+
+=== 174 apps/docs/src/examples/rapier/collision-groups/App.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</Pane>
+20:5 $0</div>
+21:10 $0</Canvas>
+22:11 $0</World>
+27:24 $0</HTML>
+28:13 $0</p>
+32:12 HTML>
+33:10 World>
+35:6 Canvas>
+36:4 div>
+39:7 $0</style>
+
+=== 110 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	tag-close.txt
+0:18 $0</script>
+5:33 $0</T.Group>
+6:32 $0</AutoColliders>
+7:26 $0</T.Mesh>
+10:6 AutoColliders>
+11:4 T.Group>
+
+=== 623 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	tag-close.txt
+0:18 $0</script>
+19:1 $0</T.PerspectiveCamera>
+36:3 $0</CollisionGroups>
+37:56 $0</T.Group>
+38:17 $0</RigidBody>
+39:38 $0</AutoColliders>
+40:29 $0</T.Mesh>
+43:12 AutoColliders>
+44:10 RigidBody>
+45:8 T.Group>
+46:6 CollisionGroups>
+53:3 $0</CollisionGroups>
+54:56 $0</T.Group>
+55:17 $0</RigidBody>
+56:38 $0</AutoColliders>
+57:29 $0</T.Mesh>
+60:12 AutoColliders>
+61:10 RigidBody>
+62:8 T.Group>
+63:6 CollisionGroups>
+70:3 $0</CollisionGroups>
+71:54 $0</T.Group>
+72:17 $0</RigidBody>
+73:38 $0</AutoColliders>
+74:29 $0</T.Mesh>
+77:12 AutoColliders>
+78:10 RigidBody>
+79:8 T.Group>
+80:6 CollisionGroups>
+86:36 $0</CollisionGroups>
+
+=== 174 apps/docs/src/examples/rapier/debug/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+25:5 $0</div>
+26:10 $0</Canvas>
+27:11 $0</World>
+35:24 $0</HTML>
+36:29 $0</p>
+40:12 HTML>
+41:10 World>
+43:6 Canvas>
+44:4 div>
+47:7 $0</style>
+
+=== 241 apps/docs/src/examples/rapier/debug/Scene.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</T.PerspectiveCamera>
+31:67 $0</T.Group>
+32:17 $0</RigidBody>
+41:9 $0</T.Mesh>
+54:10 RigidBody>
+55:8 T.Group>
+63:1 $0</T.Group>
+64:26 $0</RigidBody>
+69:26 $0</T.Mesh>
+72:6 RigidBody>
+73:4 T.Group>
+76:31 $0</T.Group>
+
+=== 122 apps/docs/src/examples/rapier/framerate-debug/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+30:6 $0</main>
+31:10 $0</Canvas>
+32:23 $0</World>
+35:6 Canvas>
+36:4 main>
+39:7 $0</style>
+
+=== 148 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	tag-close.txt
+0:18 $0</script>
+26:30 $0</T.Group>
+30:3 $0</RigidBody>
+31:19 $0</AutoColliders>
+35:7 $0</T.Mesh>
+42:8 AutoColliders>
+43:6 RigidBody>
+44:4 T.Group>
+
+=== 204 apps/docs/src/examples/rapier/framerate/App.svelte	tag-close.txt
+0:18 $0</script>
+41:1 $0</Pane>
+42:27 $0</Folder>
+64:4 Pane>
+66:30 $0</Folder>
+79:4 Pane>
+82:6 $0</main>
+87:5 $0</div>
+98:27 $0</World>
+100:10 Canvas>
+101:8 div>
+102:6 main>
+106:38 main>
+110:7 $0</style>
+
+=== 300 apps/docs/src/examples/rapier/framerate/Scene.svelte	tag-close.txt
+0:18 $0</script>
+22:33 $0</T.Group>
+29:19 $0</AutoColliders>
+33:7 $0</T.Mesh>
+36:8 AutoColliders>
+37:6 RigidBody>
+38:4 T.Group>
+44:1 $0</T.Group>
+51:19 $0</AutoColliders>
+55:7 $0</T.Mesh>
+58:8 AutoColliders>
+59:6 RigidBody>
+60:4 T.Group>
+63:30 $0</AutoColliders>
+67:3 $0</T.Mesh>
+70:4 AutoColliders>
+
+=== 174 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+25:5 $0</div>
+26:10 $0</Canvas>
+27:11 $0</World>
+34:24 $0</HTML>
+35:29 $0</p>
+39:12 HTML>
+40:10 World>
+42:6 Canvas>
+43:4 div>
+46:7 $0</style>
+
+=== 17 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 295 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	tag-close.txt
+0:18 $0</script>
+26:1 $0</T.Group>
+30:3 $0</CollisionGroups>
+31:37 $0</T.Group>
+35:7 $0</RigidBody>
+41:27 $0</T.Mesh>
+44:10 RigidBody>
+45:8 T.Group>
+46:6 CollisionGroups>
+48:34 $0</T.Group>
+52:7 $0</RigidBody>
+58:27 $0</T.Mesh>
+65:10 RigidBody>
+66:8 T.Group>
+67:6 CollisionGroups>
+68:4 T.Group>
+
+=== 135 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+19:1 $0</T.PerspectiveCamera>
+66:33 $0</T.Group>
+67:26 $0</RigidBody>
+72:26 $0</T.Mesh>
+75:6 RigidBody>
+76:4 T.Group>
+
+=== 166 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	tag-close.txt
+0:18 $0</script>
+21:22 $0</T.Group>
+23:42 $0</T.Group>
+24:46 $0</RigidBody>
+32:11 $0</T.Mesh>
+35:12 RigidBody>
+36:10 T.Group>
+37:8 T.Group>
+46:3 $0</CollisionGroups>
+
+=== 174 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+25:5 $0</div>
+26:10 $0</Canvas>
+27:11 $0</World>
+34:24 $0</HTML>
+35:29 $0</p>
+39:12 HTML>
+40:10 World>
+42:6 Canvas>
+43:4 div>
+46:7 $0</style>
+
+=== 261 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	tag-close.txt
+0:18 $0</script>
+33:1 $0</CollisionGroups>
+34:32 $0</T.Group>
+38:5 $0</RigidBody>
+43:14 $0</T.Mesh>
+50:8 RigidBody>
+51:6 T.Group>
+52:4 CollisionGroups>
+54:34 $0</T.Group>
+55:41 $0</RigidBody>
+65:7 $0</T.Mesh>
+72:8 RigidBody>
+73:6 T.Group>
+74:4 CollisionGroups>
+
+=== 224 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+26:1 $0</T.PerspectiveCamera>
+48:28 $0</T.Group>
+49:17 $0</RigidBody>
+56:27 $0</T.Mesh>
+59:10 RigidBody>
+60:8 T.Group>
+65:33 $0</T.Group>
+66:26 $0</RigidBody>
+71:26 $0</T.Mesh>
+74:6 RigidBody>
+75:4 T.Group>
+
+=== 174 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+25:5 $0</div>
+26:10 $0</Canvas>
+27:11 $0</World>
+34:24 $0</HTML>
+35:29 $0</p>
+39:12 HTML>
+40:10 World>
+42:6 Canvas>
+43:4 div>
+46:7 $0</style>
+
+=== 329 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	tag-close.txt
+0:18 $0</script>
+10:1 $0</CollisionGroups>
+11:32 $0</T.Group>
+15:5 $0</RigidBody>
+16:14 $0</T.Mesh>
+19:8 RigidBody>
+20:6 T.Group>
+21:4 CollisionGroups>
+26:3 $0</T.Group>
+27:44 $0</RigidBody>
+33:33 $0</T.Group>
+39:8 RigidBody>
+41:25 $0</T.Mesh>
+44:8 RigidBody>
+48:7 $0</T.Mesh>
+55:8 RigidBody>
+56:6 T.Group>
+57:4 CollisionGroups>
+
+=== 224 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</T.PerspectiveCamera>
+49:43 $0</T.Group>
+50:17 $0</RigidBody>
+55:27 $0</T.Mesh>
+58:10 RigidBody>
+59:8 T.Group>
+64:33 $0</T.Group>
+65:26 $0</RigidBody>
+70:26 $0</T.Mesh>
+73:6 RigidBody>
+74:4 T.Group>
+
+=== 119 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	tag-close.txt
+0:8 $0</script>
+15:1 $0</Pane>
+36:5 $0</div>
+37:38 $0</Canvas>
+38:11 $0</World>
+44:6 Canvas>
+45:4 div>
+48:7 $0</style>
+
+=== 104 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	tag-close.txt
+0:18 $0</script>
+92:5 $0</RigidBody>
+96:7 $0</Collider>
+98:8 RigidBody>
+99:6 T.Group>
+103:8 $0</T.Mesh>
+
+=== 226 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+34:1 $0</T.PerspectiveCamera>
+50:1 $0</T.Mesh>
+58:30 $0</T.Mesh>
+63:27 $0</T.Mesh>
+68:30 $0</AutoColliders>
+69:35 $0</T.Mesh>
+72:4 AutoColliders>
+75:30 $0</AutoColliders>
+76:34 $0</T.Mesh>
+79:4 AutoColliders>
+
+=== 174 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Pane>
+25:5 $0</div>
+26:10 $0</Canvas>
+27:11 $0</World>
+34:24 $0</HTML>
+35:29 $0</p>
+39:12 HTML>
+40:10 World>
+42:6 Canvas>
+43:4 div>
+46:7 $0</style>
+
+=== 371 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	tag-close.txt
+0:18 $0</script>
+44:1 $0</CollisionGroups>
+45:32 $0</T.Group>
+49:5 $0</RigidBody>
+50:14 $0</T.Mesh>
+53:8 RigidBody>
+54:6 T.Group>
+55:4 CollisionGroups>
+58:59 $0</T.Group>
+63:7 $0</RigidBody>
+69:27 $0</T.Mesh>
+72:10 RigidBody>
+73:8 T.Group>
+74:6 CollisionGroups>
+77:87 $0</T.Group>
+82:5 $0</RigidBody>
+88:25 $0</T.Mesh>
+95:8 RigidBody>
+96:6 T.Group>
+97:4 CollisionGroups>
+
+=== 224 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</T.PerspectiveCamera>
+49:40 $0</T.Group>
+50:17 $0</RigidBody>
+55:27 $0</T.Mesh>
+58:10 RigidBody>
+59:8 T.Group>
+64:33 $0</T.Group>
+65:26 $0</RigidBody>
+70:26 $0</T.Mesh>
+73:6 RigidBody>
+74:4 T.Group>
+
+=== 106 apps/docs/src/examples/rapier/pachinko/App.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</Pane>
+49:10 $0</Canvas>
+50:33 $0</World>
+52:6 Canvas>
+53:4 div>
+56:7 $0</style>
+
+=== 135 apps/docs/src/examples/rapier/pachinko/Ball.svelte	tag-close.txt
+3:1 $0</script>
+15:18 $0</script>
+61:1 $0</CollisionGroups>
+62:22 $0</T.Group>
+72:5 $0</RigidBody>
+86:6 T.Group>
+87:4 CollisionGroups>
+
+=== 17 apps/docs/src/examples/rapier/pachinko/Balls.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 276 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	tag-close.txt
+3:1 $0</script>
+18:18 $0</script>
+37:36 $0</T.Group>
+42:3 $0</T.Mesh>
+44:4 T.Group>
+50:3 $0</T.Mesh>
+52:4 T.Group>
+57:63 $0</T.Group>
+62:5 $0</T.Mesh>
+64:6 T.Group>
+70:5 $0</T.Mesh>
+72:6 T.Group>
+80:1 $0</T.Group>
+86:3 $0</T.Mesh>
+88:4 T.Group>
+94:3 $0</T.Mesh>
+96:4 T.Group>
+
+=== 352 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	tag-close.txt
+0:18 $0</script>
+29:1 $0</T.Group>
+35:3 $0</HTML>
+36:28 $0</div>
+37:31 $0</div>
+37:38 div>
+38:31 $0</div>
+38:67 div>
+44:9 $0</div>
+46:10 div>
+48:6 HTML>
+49:4 T.Group>
+56:3 $0</HTML>
+57:23 $0</div>
+58:31 $0</div>
+60:33 $0</span>
+60:44 div>
+64:20 $0</kbd>
+64:27 div>
+66:8 div>
+67:29 $0</div>
+72:11 div>
+73:8 div>
+74:6 HTML>
+75:4 T.Group>
+78:7 $0</style>
+
+=== 462 apps/docs/src/examples/rapier/pachinko/Frame.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</T.Mesh>
+24:24 $0</RigidBody>
+26:37 $0</T.Group>
+31:23 $0</T.Mesh>
+38:6 T.Group>
+39:4 RigidBody>
+42:36 $0</T.Group>
+47:23 $0</T.Mesh>
+54:6 T.Group>
+55:4 RigidBody>
+58:36 $0</T.Group>
+63:23 $0</T.Mesh>
+70:6 T.Group>
+71:4 RigidBody>
+74:37 $0</T.Group>
+79:23 $0</T.Mesh>
+86:6 T.Group>
+87:4 RigidBody>
+93:88 $0</T.Group>
+98:23 $0</T.Mesh>
+105:6 T.Group>
+106:4 RigidBody>
+112:3 $0</T.Group>
+117:23 $0</T.Mesh>
+124:6 T.Group>
+125:4 RigidBody>
+
+=== 221 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	tag-close.txt
+0:18 $0</script>
+106:45 $0</T.Group>
+110:3 $0</RigidBody>
+111:23 $0</T.Mesh>
+118:6 RigidBody>
+119:4 T.Group>
+123:59 $0</T.Group>
+131:3 $0</RigidBody>
+139:23 $0</T.Mesh>
+148:6 RigidBody>
+149:4 T.Group>
+153:50 $0</T.Group>
+
+=== 90 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	tag-close.txt
+3:1 $0</script>
+12:18 $0</script>
+88:24 $0</RigidBody>
+93:5 $0</T.Group>
+107:6 RigidBody>
+
+=== 210 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	tag-close.txt
+0:18 $0</script>
+51:24 $0</RigidBody>
+55:72 $0</T.Group>
+60:27 $0</T.Mesh>
+67:10 T.Group>
+68:8 RigidBody>
+75:45 $0</T.Group>
+82:39 $0</T.Mesh>
+91:6 T.Group>
+96:62 $0</T.Group>
+102:48 $0</T.Mesh>
+111:4 T.Group>
+
+=== 34 apps/docs/src/examples/rapier/pachinko/Scene.svelte	tag-close.txt
+0:18 $0</script>
+52:1 $0</Bounds>
+
+=== 104 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	tag-close.txt
+0:18 $0</script>
+28:20 $0</T.Group>
+33:3 $0</RigidBody>
+40:4 T.Group>
+50:3 $0</RigidBody>
+63:4 T.Group>
+
+=== 34 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	tag-close.txt
+3:1 $0</script>
+22:18 $0</script>
+
+=== 174 apps/docs/src/examples/rapier/rigid-body/App.svelte	tag-close.txt
+0:18 $0</script>
+12:1 $0</Pane>
+21:5 $0</div>
+22:10 $0</Canvas>
+23:11 $0</World>
+27:24 $0</HTML>
+28:13 $0</p>
+31:12 HTML>
+32:10 World>
+34:6 Canvas>
+35:4 div>
+38:7 $0</style>
+
+=== 17 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 110 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	tag-close.txt
+0:18 $0</script>
+5:33 $0</T.Group>
+6:34 $0</AutoColliders>
+7:26 $0</T.Mesh>
+10:6 AutoColliders>
+11:4 T.Group>
+
+=== 85 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	tag-close.txt
+3:1 $0</script>
+9:18 $0</script>
+52:1 $0</T.Group>
+56:3 $0</RigidBody>
+79:4 T.Group>
+
+=== 47 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</T.PerspectiveCamera>
+
+=== 104 apps/docs/src/examples/rapier/rocketry/App.svelte	tag-close.txt
+0:18 $0</script>
+7:6 $0</main>
+8:10 $0</Canvas>
+12:5 $0</World>
+16:6 Canvas>
+17:4 main>
+20:7 $0</style>
+
+=== 35 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	tag-close.txt
+0:18 $0</script>
+25:19 $0</Portal>
+
+=== 145 apps/docs/src/examples/rapier/rocketry/Goal.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</T.Group>
+19:28 $0</T.Group>
+26:4 T.Group>
+28:17 $0</AutoColliders>
+29:12 $0</T.Mesh>
+32:6 AutoColliders>
+33:4 T.Group>
+
+=== 84 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	tag-close.txt
+0:18 $0</script>
+57:1 $0</T.Line>
+73:1 $0</T>
+86:1 $0</T>
+87:45 $0</T.Mesh>
+94:4 T>
+
+=== 17 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 140 apps/docs/src/examples/rapier/rocketry/Level.svelte	tag-close.txt
+0:18 $0</script>
+24:1 $0</Start>
+32:4 Start>
+47:3 $0</T.Group>
+48:19 $0</AutoColliders>
+49:14 $0</T.Mesh>
+56:8 AutoColliders>
+57:6 T.Group>
+
+=== 53 apps/docs/src/examples/rapier/rocketry/Player.svelte	tag-close.txt
+0:18 $0</script>
+81:1 $0</T.Group>
+91:19 $0</Portal>
+
+=== 148 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	tag-close.txt
+0:18 $0</script>
+58:1 $0</RigidBody>
+78:7 $0</Player>
+82:8 RigidBody>
+85:19 $0</AutoColliders>
+89:7 $0</T.Mesh>
+96:8 AutoColliders>
+97:6 RigidBody>
+
+=== 17 apps/docs/src/examples/rapier/rocketry/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 112 apps/docs/src/examples/rapier/rocketry/Start.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</T.Group>
+19:17 $0</AutoColliders>
+20:36 $0</T.Mesh>
+23:6 AutoColliders>
+24:4 T.Group>
+
+=== 116 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	tag-close.txt
+0:18 $0</script>
+52:37 $0</T.Group>
+85:5 $0</ParticleSystem>
+92:6 T.Group>
+130:5 $0</ParticleSystem>
+137:6 T.Group>
+
+=== 17 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 76 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	tag-close.txt
+0:18 $0</script>
+12:15 $0</div>
+13:10 $0</Canvas>
+17:4 div>
+20:7 $0</style>
+
+=== 33 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	tag-close.txt
+0:18 $0</script>
+15:7 $0</style>
+
+=== 43 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</div>
+29:3 $0</T>
+
+=== 121 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	tag-close.txt
+0:18 $0</script>
+83:1 $0</T.PerspectiveCamera>
+89:23 $0</T.Mesh>
+98:3 $0</CssObject>
+103:12 $0</T.Mesh>
+106:6 CssObject>
+
+=== 56 apps/docs/src/examples/renderers/WebGPU/App.svelte	tag-close.txt
+0:18 $0</script>
+8:5 $0</div>
+19:4 div>
+22:7 $0</style>
+
+=== 48 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	tag-close.txt
+0:18 $0</script>
+103:1 $0</T.PerspectiveCamera>
+
+=== 197 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	tag-close.txt
+0:18 $0</script>
+6:21 $0</div>
+7:10 $0</Canvas>
+11:4 div>
+13:27 $0</div>
+14:7 $0</p>
+15:14 $0</strong>
+15:30 p>
+16:6 div>
+17:7 $0</p>
+18:14 $0</strong>
+18:21 p>
+19:6 div>
+20:4 div>
+23:7 $0</style>
+
+=== 32 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	tag-close.txt
+0:18 $0</script>
+26:1 $0</Pane>
+
+=== 79 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</T.PerspectiveCamera>
+29:25 $0</T.Mesh>
+35:4 T.Group>
+
+=== 97 apps/docs/src/examples/shaders/interactiveShader/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+9:72 $0</span>
+9:94 div>
+12:7 $0</style>
+
+=== 47 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	tag-close.txt
+0:18 $0</script>
+37:1 $0</T.PerspectiveCamera>
+
+=== 209 apps/docs/src/examples/shaders/useFboScope/App.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+6:10 $0</Canvas>
+8:4 div>
+9:6 $0</ul>
+10:8 $0</li>
+10:17 $0</b>
+10:20 li>
+10:46 ul>
+11:8 $0</li>
+11:11 $0</b>
+11:23 li>
+11:32 $0</b>
+11:37 li>
+11:63 ul>
+12:4 div>
+15:7 $0</style>
+
+=== 34 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	tag-close.txt
+3:1 $0</script>
+14:18 $0</script>
+
+=== 89 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	tag-close.txt
+0:18 $0</script>
+19:1 $0</T.PerspectiveCamera>
+20:9 $0</Scope>
+24:4 T.PerspectiveCamera>
+
+=== 34 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	tag-close.txt
+0:18 $0</script>
+68:1 $0</T.Mesh>
+
+=== 29 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	tag-close.txt
+9:18 $0</script>
+47:1 $0</T>
+
+=== 118 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	tag-close.txt
+9:18 $0</script>
+40:1 $0</T.Group>
+44:41 $0</InstancedMeshes>
+53:11 $0</T.Group>
+59:12 InstancedMeshes>
+62:6 T.Group>
+
+=== 17 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 61 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	tag-close.txt
+0:18 $0</script>
+26:1 $0</Pane>
+31:27 $0</Folder>
+50:4 Pane>
+
+=== 92 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	tag-close.txt
+0:18 $0</script>
+52:1 $0</T.PerspectiveCamera>
+78:3 $0</T>
+91:1 $0</T>
+99:5 $0</T>
+110:6 T>
+
+=== 33 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	tag-close.txt
+3:1 $0</script>
+9:18 $0</script>
+
+=== 32 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</Pane>
+
+=== 42 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	tag-close.txt
+0:18 $0</script>
+57:1 $0</T>
+64:14 $0</T>
+
+=== 113 apps/docs/src/examples/studio/getting-started/App.svelte	tag-close.txt
+0:8 $0</script>
+7:5 $0</div>
+8:10 $0</Canvas>
+9:22 $0</Studio>
+12:6 Canvas>
+13:4 div>
+15:26 div>
+18:7 $0</style>
+
+=== 84 apps/docs/src/examples/studio/getting-started/Scene.svelte	tag-close.txt
+0:8 $0</script>
+33:1 $0</T.Mesh>
+43:1 $0</T.Mesh>
+53:1 $0</T.Mesh>
+66:1 $0</T.Mesh>
+
+=== 305 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	tag-close.txt
+0:18 $0</script>
+19:30 $0</Portal>
+20:24 $0</div>
+25:5 $0</div>
+32:7 $0</svg>
+33:26 $0</mask>
+52:10 svg>
+77:8 div>
+78:6 div>
+85:7 $0</div>
+90:11 $0</div>
+94:12 div>
+98:13 div>
+100:8 div>
+110:7 $0</div>
+115:11 $0</div>
+119:12 div>
+121:8 div>
+126:5 $0</div>
+135:10 div>
+137:71 div>
+139:6 div>
+140:4 Portal>
+
+=== 81 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	tag-close.txt
+0:18 $0</script>
+9:33 $0</div>
+10:62 $0</h2>
+10:73 div>
+12:70 $0</div>
+14:4 div>
+
+=== 205 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	tag-close.txt
+0:18 $0</script>
+18:33 $0</div>
+20:64 $0</h2>
+22:6 div>
+29:5 $0</div>
+31:6 div>
+37:5 $0</div>
+40:7 $0</div>
+45:11 $0</svg>
+47:14 div>
+49:8 div>
+51:6 div>
+55:44 $0</div>
+57:6 div>
+64:5 $0</small>
+66:6 div>
+
+=== 102 apps/docs/src/examples/studio/static-state-gap/App.svelte	tag-close.txt
+0:8 $0</script>
+7:5 $0</div>
+8:38 $0</Canvas>
+9:22 $0</Studio>
+11:6 Canvas>
+12:4 div>
+15:7 $0</style>
+
+=== 34 apps/docs/src/examples/studio/static-state-gap/Box.svelte	tag-close.txt
+0:18 $0</script>
+8:19 $0</T.Mesh>
+
+=== 34 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</T.Mesh>
+
+=== 17 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	tag-close.txt
+0:18 $0</script>
+7:19 $0</T.Mesh>
+
+=== 35 apps/docs/src/examples/studio/static-state/Box.svelte	tag-close.txt
+0:18 $0</script>
+11:19 $0</T.Mesh>
+
+=== 35 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	tag-close.txt
+0:18 $0</script>
+10:19 $0</T.Mesh>
+
+=== 17 apps/docs/src/examples/studio/static-state/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 apps/docs/src/examples/studio/static-state/Sphere.svelte	tag-close.txt
+0:18 $0</script>
+10:19 $0</T.Mesh>
+
+=== 90 apps/docs/src/examples/template/App.svelte	tag-close.txt
+0:18 $0</script>
+11:1 $0</Pane>
+15:5 $0</div>
+16:10 $0</Canvas>
+20:4 div>
+23:7 $0</style>
+
+=== 17 apps/docs/src/examples/template/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 65 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	tag-close.txt
+0:18 $0</script>
+9:28 $0</Project>
+10:9 $0</Sheet>
+13:4 Project>
+
+=== 57 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	tag-close.txt
+0:18 $0</script>
+10:5 $0</div>
+24:4 div>
+27:7 $0</style>
+
+=== 13 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	tag-close.txt
+3:1 $0</svg>
+
+=== 13 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	tag-close.txt
+3:1 $0</svg>
+
+=== 138 apps/docs/src/examples/theatre/sequence/App.svelte	tag-close.txt
+0:18 $0</script>
+15:5 $0</div>
+16:10 $0</Canvas>
+17:43 $0</Project>
+18:13 $0</Sheet>
+32:8 Project>
+33:6 Canvas>
+34:4 div>
+44:7 $0</style>
+
+=== 107 apps/docs/src/examples/theatre/sequence/Controller.svelte	tag-close.txt
+0:18 $0</script>
+26:6 $0</menu>
+30:6 menu>
+34:6 menu>
+38:4 menu>
+46:7 $0</div>
+46:24 menu>
+49:7 $0</style>
+
+=== 158 apps/docs/src/examples/theatre/sequence/Scene.svelte	tag-close.txt
+0:18 $0</script>
+6:23 $0</SheetObject>
+8:15 $0</Transform>
+12:7 $0</T.Mesh>
+14:32 $0</T.MeshStandardMaterial>
+19:10 T.Mesh>
+20:8 Transform>
+21:6 SheetObject>
+
+=== 137 apps/docs/src/examples/theatre/sheet-object/App.svelte	tag-close.txt
+0:18 $0</script>
+7:5 $0</div>
+8:10 $0</Canvas>
+13:5 $0</Theatre>
+17:7 $0</Sequence>
+19:8 Theatre>
+20:6 Canvas>
+21:4 div>
+24:7 $0</style>
+
+=== 352 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	tag-close.txt
+0:18 $0</script>
+11:37 $0</SheetObject>
+13:15 $0</Transform>
+14:37 $0</T.DirectionalLight>
+19:8 Transform>
+20:6 SheetObject>
+24:33 $0</SheetObject>
+26:20 $0</T.AmbientLight>
+31:6 SheetObject>
+43:23 $0</SheetObject>
+45:15 $0</Transform>
+52:7 $0</T.Mesh>
+54:44 $0</T.MeshStandardMaterial>
+65:10 T.Mesh>
+66:8 Transform>
+67:6 SheetObject>
+75:1 $0</T.Mesh>
+
+=== 136 apps/docs/src/examples/theatre/use-sequence/App.svelte	tag-close.txt
+0:18 $0</script>
+8:5 $0</div>
+9:10 $0</Canvas>
+10:32 $0</Project>
+11:13 $0</Sheet>
+13:8 Project>
+14:6 Canvas>
+15:4 div>
+18:7 $0</style>
+
+=== 93 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	tag-close.txt
+0:18 $0</script>
+31:29 $0</SheetObject>
+33:17 $0</Transform>
+35:8 SheetObject>
+37:4 T.Group>
+
+=== 17 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 71 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</div>
+6:29 $0</Canvas>
+8:4 div>
+11:7 $0</style>
+
+=== 48 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	tag-close.txt
+0:18 $0</script>
+132:1 $0</T.PerspectiveCamera>
+
+=== 41 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	tag-close.txt
+0:18 $0</script>
+67:3 $0</InstancedMesh>
+
+=== 99 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	tag-close.txt
+8:18 $0</script>
+48:1 $0</T.Group>
+56:5 $0</T.Group>
+74:9 $0</T.Mesh>
+84:10 T.Group>
+86:6 T.Group>
+
+=== 72 apps/docs/src/examples/xr/ar-button/App.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+7:10 $0</Canvas>
+9:4 div>
+13:7 $0</style>
+
+=== 47 apps/docs/src/examples/xr/ar-button/Scene.svelte	tag-close.txt
+0:18 $0</script>
+92:28 $0</VirtualEnvironment>
+
+=== 41 apps/docs/src/examples/xr/ar-button/Stars.svelte	tag-close.txt
+0:18 $0</script>
+68:3 $0</InstancedMesh>
+
+=== 102 apps/docs/src/examples/xr/bonksaber/App.svelte	tag-close.txt
+0:18 $0</script>
+7:5 $0</div>
+8:10 $0</Canvas>
+9:31 $0</World>
+11:6 Canvas>
+12:4 div>
+16:7 $0</style>
+
+=== 119 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	tag-close.txt
+0:18 $0</script>
+89:32 $0</InstancedMesh>
+106:5 $0</T.Group>
+107:48 $0</RigidBody>
+114:8 T.Group>
+115:6 InstancedMesh>
+
+=== 137 apps/docs/src/examples/xr/bonksaber/Menu.svelte	tag-close.txt
+0:18 $0</script>
+15:35 $0</T.Group>
+29:3 $0</Container>
+34:5 $0</Content>
+44:6 Container>
+53:5 $0</Button>
+59:6 Container>
+60:4 T.Group>
+
+=== 66 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	tag-close.txt
+0:18 $0</script>
+22:1 $0</T.Mesh>
+32:37 $0</T.Mesh>
+36:6 T.Group>
+
+=== 254 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	tag-close.txt
+0:18 $0</script>
+44:10 $0</T.Mesh>
+49:52 $0</T.Mesh>
+58:10 $0</T.Mesh>
+69:17 $0</Controller>
+74:3 $0</T>
+76:4 Controller>
+79:18 $0</Controller>
+84:3 $0</T>
+86:4 Controller>
+89:11 $0</Hand>
+95:5 $0</T>
+97:6 Hand>
+101:12 $0</Hand>
+107:5 $0</T>
+109:6 Hand>
+
+=== 157 apps/docs/src/examples/xr/bonksaber/Scene.svelte	tag-close.txt
+0:18 $0</script>
+37:4 $0</XR>
+92:24 $0</T.Mesh>
+112:32 $0</VirtualEnvironment>
+119:4 VirtualEnvironment>
+127:4 VirtualEnvironment>
+135:4 VirtualEnvironment>
+
+=== 72 apps/docs/src/examples/xr/controller/App.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+7:10 $0</Canvas>
+9:4 div>
+13:7 $0</style>
+
+=== 39 apps/docs/src/examples/xr/controller/Controller.svelte	tag-close.txt
+0:18 $0</script>
+110:1 $0</Controller>
+
+=== 30 apps/docs/src/examples/xr/controller/Scene.svelte	tag-close.txt
+0:18 $0</script>
+12:4 $0</XR>
+
+=== 61 apps/docs/src/examples/xr/hands/Scene.svelte	tag-close.txt
+0:18 $0</script>
+33:4 $0</XR>
+65:40 $0</T.Mesh>
+74:14 $0</T>
+
+=== 94 apps/docs/src/examples/xr/headset/Microphone.svelte	tag-close.txt
+0:18 $0</script>
+8:18 $0</T.Mesh>
+23:3 $0</T.Mesh>
+36:5 $0</T.Mesh>
+45:6 T.Mesh>
+46:4 T.Mesh>
+
+=== 111 apps/docs/src/examples/xr/headset/Scene.svelte	tag-close.txt
+0:18 $0</script>
+18:4 $0</XR>
+19:11 $0</Headset>
+24:4 XR>
+32:9 $0</Headset>
+40:1 $0</T.Mesh>
+48:1 $0</T.Group>
+
+=== 99 apps/docs/src/examples/xr/pointer-controls/App.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+7:10 $0</Canvas>
+10:8 $0</XR>
+20:6 Canvas>
+27:4 div>
+31:7 $0</style>
+
+=== 219 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+95:17 $0</Controller>
+102:28 $0</T.Line>
+104:6 Controller>
+108:18 $0</Controller>
+110:28 $0</T.Line>
+112:6 Controller>
+123:1 $0</T.Group>
+136:3 $0</T>
+147:6 T>
+156:6 T>
+167:6 T>
+178:6 T>
+179:4 T.Group>
+
+=== 90 apps/docs/src/examples/xr/teleport-controls/App.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</Pane>
+24:5 $0</div>
+25:10 $0</Canvas>
+30:4 div>
+34:7 $0</style>
+
+=== 39 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+52:4 $0</XR>
+70:6 XR>
+
+=== 17 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 99 apps/docs/src/examples/xr/touch-controls/App.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+7:10 $0</Canvas>
+10:8 $0</XR>
+20:6 Canvas>
+27:4 div>
+31:7 $0</style>
+
+=== 17 apps/docs/src/examples/xr/touch-controls/Button.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 apps/docs/src/examples/xr/touch-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+41:1 $0</T.Mesh>
+
+=== 17 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	tag-close.txt
+5:18 $0</script>
+
+=== 115 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	tag-close.txt
+0:18 $0</script>
+9:32 $0</T.Group>
+10:25 $0</InstancedMesh>
+18:17 $0</RigidBody>
+24:8 InstancedMesh>
+26:4 T.Group>
+
+=== 37 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	tag-close.txt
+0:18 $0</script>
+34:3 $0</RigidBody>
+
+=== 30 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	tag-close.txt
+0:18 $0</script>
+17:4 $0</XR>
+
+=== 54 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	tag-close.txt
+0:18 $0</script>
+44:4 $0</XR>
+60:1 $0</T>
+73:1 $0</T>
+
+=== 17 apps/docs/src/examples/xr/vr-button/Random.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 64 apps/docs/src/examples/xr/vr-button/Scene.svelte	tag-close.txt
+0:18 $0</script>
+12:1 $0</T.PerspectiveCamera>
+29:1 $0</T.Mesh>
+
+=== 67 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	tag-close.txt
+0:18 $0</script>
+33:28 $0</InstancedMesh>
+56:28 $0</InstancedMesh>
+
+=== 62 apps/docs/src/examples/xr/xr-factory/Scene.svelte	tag-close.txt
+0:18 $0</script>
+18:18 $0</XR>
+45:40 $0</T.Mesh>
+54:14 $0</T>
+
+=== 99 apps/docs/src/examples/xr/xr-origin/App.svelte	tag-close.txt
+0:18 $0</script>
+6:21 $0</div>
+7:19 $0</div>
+10:4 div>
+12:10 $0</Canvas>
+14:4 div>
+19:7 $0</style>
+
+=== 125 apps/docs/src/examples/xr/xr-origin/Pad.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</T.Group>
+22:3 $0</T.Mesh>
+31:4 T.Group>
+36:3 $0</T.Mesh>
+45:4 T.Group>
+59:4 T.Group>
+70:4 T.Group>
+
+=== 213 apps/docs/src/examples/xr/xr-origin/Scene.svelte	tag-close.txt
+0:18 $0</script>
+48:4 $0</XR>
+61:6 XR>
+67:3 $0</T.Group>
+80:6 T.Group>
+91:6 T.Group>
+93:14 $0</XROrigin>
+98:6 T.Group>
+99:4 XR>
+102:19 $0</T>
+114:4 T>
+125:4 T>
+131:1 $0</T.Mesh>
+151:35 $0</T.Group>
+163:4 T.Group>
+
+=== 17 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 107 packages/core/src/lib/Canvas.svelte	tag-close.txt
+0:18 $0</script>
+16:21 $0</div>
+17:29 $0</canvas>
+23:7 $0</Context>
+25:8 canvas>
+27:4 div>
+30:7 $0</style>
+
+=== 35 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	tag-close.txt
+0:18 $0</script>
+13:18 $0</Canvas>
+
+=== 17 packages/core/src/lib/components/Context/Context.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/core/src/lib/components/T/Camera.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/core/src/lib/components/T/T.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 36 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	tag-close.txt
+0:18 $0</script>
+14:23 $0</T.Group>
+
+=== 17 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 46 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	tag-close.txt
+0:18 $0</script>
+4:33 $0</T.DirectionalLight>
+
+=== 17 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	tag-close.txt
+0:18 $0</script>
+11:8 $0</T.Mesh>
+
+=== 171 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	tag-close.txt
+0:18 $0</script>
+4:9 $0</T.Group>
+5:21 $0</T.Mesh>
+7:25 $0</T.MeshBasicMaterial>
+9:6 T.Mesh>
+11:13 $0</T.Group>
+12:27 $0</T.Mesh>
+15:8 T.Group>
+16:6 T.Mesh>
+17:4 T.Group>
+
+=== 35 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	tag-close.txt
+0:18 $0</script>
+11:30 $0</T.Mesh>
+
+=== 64 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	tag-close.txt
+0:18 $0</script>
+4:24 $0</T.Mesh>
+8:18 $0</T.Mesh>
+11:4 T.Mesh>
+
+=== 17 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	tag-close.txt
+0:18 $0</script>
+6:14 $0</T>
+
+=== 145 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	tag-close.txt
+0:18 $0</script>
+28:21 $0</T.Group>
+29:27 $0</T.Group>
+33:7 $0</T.Mesh>
+35:45 $0</T.MeshBasicMaterial>
+40:10 T.Mesh>
+41:8 T.Group>
+42:6 T.Group>
+
+=== 17 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 74 packages/core/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:6 $0</main>
+6:30 $0</Canvas>
+8:4 main>
+11:7 $0</style>
+
+=== 128 packages/core/src/routes/scene.svelte	tag-close.txt
+0:18 $0</script>
+44:8 $0</T.Mesh>
+50:17 $0</T.BoxGeometry>
+51:30 $0</T.Mesh>
+54:6 T.BoxGeometry>
+55:4 T.Mesh>
+59:10 $0</T.Mesh>
+
+=== 29 packages/extras/src/lib/audio/Audio/Audio.svelte	tag-close.txt
+0:18 $0</script>
+49:3 $0</T>
+
+=== 29 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	tag-close.txt
+0:18 $0</script>
+49:1 $0</T>
+
+=== 29 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	tag-close.txt
+0:18 $0</script>
+82:3 $0</T>
+
+=== 109 packages/extras/src/lib/components/Align/Align.svelte	tag-close.txt
+0:18 $0</script>
+114:1 $0</T>
+115:21 $0</T>
+116:23 $0</T>
+120:7 $0</InjectPlugin>
+122:8 T>
+123:6 T>
+124:4 T>
+
+=== 17 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 50 packages/extras/src/lib/components/Billboard/Billboard.svelte	tag-close.txt
+0:18 $0</script>
+34:1 $0</T>
+35:16 $0</T>
+37:4 T>
+
+=== 29 packages/extras/src/lib/components/Bounds/Bounds.svelte	tag-close.txt
+0:18 $0</script>
+62:1 $0</T>
+
+=== 17 packages/extras/src/lib/components/CSM/CSM.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 47 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	tag-close.txt
+3:1 $0</script>
+49:18 $0</script>
+159:1 $0</T>
+
+=== 59 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	tag-close.txt
+0:18 $0</script>
+206:1 $0</T>
+207:36 $0</T.Group>
+219:4 T>
+
+=== 50 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	tag-close.txt
+0:18 $0</script>
+78:1 $0</T>
+80:16 $0</T>
+88:4 T>
+
+=== 56 packages/extras/src/lib/components/Decal/Decal.svelte	tag-close.txt
+3:1 $0</script>
+22:18 $0</script>
+168:3 $0</T>
+179:8 T>
+
+=== 29 packages/extras/src/lib/components/Detailed/Detailed.svelte	tag-close.txt
+0:18 $0</script>
+76:1 $0</T>
+
+=== 29 packages/extras/src/lib/components/Edges/Edges.svelte	tag-close.txt
+0:18 $0</script>
+30:1 $0</T>
+
+=== 29 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	tag-close.txt
+0:18 $0</script>
+57:1 $0</T>
+
+=== 49 packages/extras/src/lib/components/Float/Float.svelte	tag-close.txt
+0:18 $0</script>
+66:1 $0</T>
+70:3 $0</T>
+72:4 T>
+
+=== 29 packages/extras/src/lib/components/GLTF/GLTF.svelte	tag-close.txt
+0:18 $0</script>
+89:3 $0</T>
+
+=== 17 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	tag-close.txt
+0:18 $0</script>
+75:1 $0</T>
+
+=== 29 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	tag-close.txt
+0:18 $0</script>
+84:1 $0</T>
+
+=== 30 packages/extras/src/lib/components/Grid/Grid.svelte	tag-close.txt
+1:18 $0</script>
+199:1 $0</T>
+
+=== 222 packages/extras/src/lib/components/HTML/HTML.svelte	tag-close.txt
+3:1 $0</script>
+30:18 $0</script>
+323:1 $0</T>
+329:5 $0</T>
+351:6 T>
+367:1 $0</svelte:element>
+378:5 $0</div>
+383:7 $0</div>
+387:9 $0</div>
+389:10 div>
+390:8 div>
+391:6 svelte:element>
+402:5 $0</div>
+404:6 svelte:element>
+
+=== 29 packages/extras/src/lib/components/HUD/HUD.svelte	tag-close.txt
+0:18 $0</script>
+47:1 $0</T>
+
+=== 30 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	tag-close.txt
+0:18 $0</script>
+203:1 $0</T>
+
+=== 18 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	tag-close.txt
+12:18 $0</script>
+
+=== 30 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	tag-close.txt
+0:18 $0</script>
+140:1 $0</T>
+
+=== 17 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/extras/src/lib/components/Instancing/Api.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 packages/extras/src/lib/components/Instancing/Instance.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</T>
+
+=== 39 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	tag-close.txt
+0:18 $0</script>
+33:3 $0</Api>
+35:4 T>
+
+=== 76 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	tag-close.txt
+0:18 $0</script>
+22:3 $0</InstancedMesh>
+27:5 $0</Self>
+29:6 InstancedMesh>
+
+=== 47 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	tag-close.txt
+3:1 $0</script>
+50:1 $0</InnerInstancedMeshes>
+
+=== 29 packages/extras/src/lib/components/Mask/Mask.svelte	tag-close.txt
+0:18 $0</script>
+41:1 $0</T>
+
+=== 44 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</T.ShaderMaterial>
+
+=== 31 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	tag-close.txt
+10:18 $0</script>
+140:1 $0</T>
+
+=== 30 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	tag-close.txt
+0:18 $0</script>
+100:1 $0</T>
+
+=== 17 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 53 packages/extras/src/lib/components/Outlines/Outlines.svelte	tag-close.txt
+0:18 $0</script>
+110:1 $0</T>
+111:15 $0</T>
+114:4 T>
+
+=== 17 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 46 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	tag-close.txt
+3:1 $0</script>
+40:18 $0</script>
+48:1 $0</T>
+
+=== 122 packages/extras/src/lib/components/Resize/Resize.svelte	tag-close.txt
+3:1 $0</script>
+8:18 $0</script>
+97:1 $0</T>
+98:16 $0</T>
+99:18 $0</T>
+103:7 $0</InjectPlugin>
+105:8 T>
+106:6 T>
+107:4 T>
+
+=== 29 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	tag-close.txt
+0:18 $0</script>
+54:1 $0</T>
+
+=== 34 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	tag-close.txt
+3:1 $0</script>
+72:18 $0</script>
+
+=== 46 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	tag-close.txt
+3:1 $0</script>
+15:18 $0</script>
+50:1 $0</T>
+
+=== 30 packages/extras/src/lib/components/Sky/Sky.svelte	tag-close.txt
+0:18 $0</script>
+118:1 $0</T>
+
+=== 35 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	tag-close.txt
+29:1 $0</script>
+47:18 $0</script>
+
+=== 30 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	tag-close.txt
+0:18 $0</script>
+194:1 $0</T>
+
+=== 30 packages/extras/src/lib/components/Stars/Stars.svelte	tag-close.txt
+0:18 $0</script>
+139:1 $0</T>
+
+=== 136 packages/extras/src/lib/components/Svg/Svg.svelte	tag-close.txt
+0:18 $0</script>
+65:1 $0</T.Group>
+66:24 $0</T.Group>
+73:11 $0</T.Mesh>
+83:12 T.Group>
+94:13 $0</T.Mesh>
+103:14 T.Group>
+108:4 T.Group>
+
+=== 29 packages/extras/src/lib/components/Text/Text.svelte	tag-close.txt
+0:18 $0</script>
+85:1 $0</T>
+
+=== 29 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	tag-close.txt
+0:18 $0</script>
+70:3 $0</T>
+
+=== 46 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	tag-close.txt
+3:1 $0</script>
+20:18 $0</script>
+37:1 $0</T>
+
+=== 17 packages/extras/src/lib/components/View/InnerView.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 37 packages/extras/src/lib/components/View/View.svelte	tag-close.txt
+0:18 $0</script>
+11:3 $0</InnerView>
+
+=== 34 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	tag-close.txt
+3:1 $0</script>
+49:18 $0</script>
+
+=== 35 packages/extras/src/lib/components/Wobble/Wobble.svelte	tag-close.txt
+3:1 $0</script>
+291:18 $0</script>
+
+=== 29 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	tag-close.txt
+0:18 $0</script>
+58:1 $0</T>
+
+=== 31 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	tag-close.txt
+37:18 $0</script>
+103:1 $0</T>
+
+=== 30 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	tag-close.txt
+0:18 $0</script>
+177:1 $0</T>
+
+=== 34 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	tag-close.txt
+3:1 $0</script>
+10:18 $0</script>
+
+=== 34 packages/extras/src/lib/components/environment/Environment/Environment.svelte	tag-close.txt
+3:1 $0</script>
+11:18 $0</script>
+
+=== 29 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	tag-close.txt
+0:18 $0</script>
+75:1 $0</T>
+
+=== 17 packages/extras/src/lib/components/portals/Portal.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/extras/src/lib/components/portals/PortalTarget.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	tag-close.txt
+0:18 $0</script>
+44:1 $0</T.Group>
+
+=== 17 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 packages/extras/src/lib/suspense/Suspense.svelte	tag-close.txt
+0:18 $0</script>
+62:1 $0</T>
+
+=== 74 packages/extras/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:6 $0</main>
+6:10 $0</Canvas>
+8:4 main>
+11:7 $0</style>
+
+=== 17 packages/extras/src/routes/Gamepad.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/extras/src/routes/MountedGamepad.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 packages/extras/src/routes/Scene.svelte	tag-close.txt
+0:18 $0</script>
+43:23 $0</T.Mesh>
+
+=== 43 packages/flex/src/lib/Box/Box.svelte	tag-close.txt
+0:18 $0</script>
+99:14 $0</T>
+106:1 $0</T>
+
+=== 37 packages/flex/src/lib/Flex/Flex.svelte	tag-close.txt
+0:18 $0</script>
+21:3 $0</InnerFlex>
+
+=== 31 packages/flex/src/lib/Flex/InnerFlex.svelte	tag-close.txt
+0:18 $0</script>
+204:12 $0</T>
+
+=== 182 packages/flex/src/routes/Gizmo.svelte	tag-close.txt
+0:18 $0</script>
+26:10 $0</T.Mesh>
+34:32 $0</T.Mesh>
+44:52 $0</T.Mesh>
+52:8 T.Mesh>
+59:32 $0</T.Mesh>
+64:52 $0</T.Mesh>
+67:8 T.Mesh>
+74:32 $0</T.Mesh>
+84:52 $0</T.Mesh>
+92:8 T.Mesh>
+
+=== 49 packages/flex/src/routes/examples/01 - basic/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 82 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Flex>
+15:7 $0</Box>
+22:4 Flex>
+23:7 $0</Box>
+30:4 Flex>
+
+=== 49 packages/flex/src/routes/examples/02 - flex/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 83 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+14:1 $0</Flex>
+15:7 $0</Box>
+22:4 Flex>
+24:16 $0</Box>
+30:4 Flex>
+
+=== 49 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 82 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</Flex>
+16:7 $0</Box>
+23:4 Flex>
+25:7 $0</Box>
+32:4 Flex>
+
+=== 49 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 82 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</Flex>
+17:7 $0</Box>
+24:4 Flex>
+26:7 $0</Box>
+33:4 Flex>
+
+=== 49 packages/flex/src/routes/examples/05 - gap/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 82 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Flex>
+18:7 $0</Box>
+25:4 Flex>
+27:7 $0</Box>
+34:4 Flex>
+
+=== 49 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 82 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Flex>
+21:3 $0</Box>
+30:4 Flex>
+35:3 $0</Box>
+44:4 Flex>
+
+=== 49 packages/flex/src/routes/examples/07 - auto/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 82 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</Flex>
+23:3 $0</Box>
+32:4 Flex>
+38:3 $0</Box>
+47:4 Flex>
+
+=== 49 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:5 div>
+15:22 $0</style>
+
+=== 84 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</Flex>
+17:27 $0</Box>
+26:4 Flex>
+28:22 $0</Box>
+37:4 Flex>
+
+=== 83 packages/flex/src/routes/examples/09 - nested/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:5 div>
+12:3 $0</div>
+16:7 div>
+20:7 div>
+21:4 div>
+24:22 $0</style>
+
+=== 130 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</Flex>
+23:3 $0</Box>
+32:4 Flex>
+40:3 $0</Box>
+53:7 $0</Box>
+62:8 Box>
+69:7 $0</Box>
+78:8 Box>
+80:4 Flex>
+
+=== 141 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	tag-close.txt
+3:1 $0</div>
+7:3 $0</div>
+11:7 div>
+16:5 $0</div>
+20:9 div>
+21:6 div>
+22:4 div>
+27:3 $0</div>
+31:7 div>
+35:7 div>
+36:4 div>
+39:22 $0</style>
+
+=== 209 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	tag-close.txt
+0:18 $0</script>
+18:1 $0</Flex>
+26:3 $0</Box>
+39:7 $0</Box>
+48:8 Box>
+56:7 $0</Box>
+68:11 $0</Box>
+77:12 Box>
+79:8 Box>
+81:4 Flex>
+89:3 $0</Box>
+102:7 $0</Box>
+111:8 Box>
+118:7 $0</Box>
+127:8 Box>
+129:4 Flex>
+
+=== 17 packages/flex/src/routes/examples/Common.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 55 packages/rapier/src/lib/components/Attractor/Attractor.svelte	tag-close.txt
+0:18 $0</script>
+68:1 $0</T>
+72:12 $0</T.Mesh>
+79:6 T>
+
+=== 16 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 16 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 16 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 29 packages/rapier/src/lib/components/Debug/Debug.svelte	tag-close.txt
+0:18 $0</script>
+49:1 $0</T>
+
+=== 17 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/rapier/src/lib/components/World/InnerWorld.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 38 packages/rapier/src/lib/components/World/World.svelte	tag-close.txt
+0:18 $0</script>
+9:24 $0</InnerWorld>
+
+=== 214 packages/rapier/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+36:6 $0</main>
+39:20 $0</div>
+42:6 div>
+43:10 $0</span>
+45:6 div>
+46:10 $0</span>
+48:6 div>
+49:4 main>
+55:5 $0</div>
+66:27 $0</World>
+69:10 Canvas>
+70:8 div>
+71:6 main>
+75:38 main>
+79:7 $0</style>
+
+=== 66 packages/rapier/src/routes/ReqAnim.svelte	tag-close.txt
+0:18 $0</script>
+39:1 $0</div>
+40:7 $0</div>
+40:37 div>
+51:4 div>
+
+=== 300 packages/rapier/src/routes/Scene.svelte	tag-close.txt
+0:18 $0</script>
+40:33 $0</T.Group>
+47:19 $0</AutoColliders>
+51:7 $0</T.Mesh>
+54:8 AutoColliders>
+55:6 RigidBody>
+56:4 T.Group>
+62:1 $0</T.Group>
+69:19 $0</AutoColliders>
+73:7 $0</T.Mesh>
+76:8 AutoColliders>
+77:6 RigidBody>
+78:4 T.Group>
+81:30 $0</AutoColliders>
+85:3 $0</T.Mesh>
+88:4 AutoColliders>
+
+=== 125 packages/studio/src/lib/components/DropDownPane.svelte	tag-close.txt
+0:18 $0</script>
+108:23 $0</div>
+116:4 div>
+122:3 $0</div>
+128:5 $0</Pane>
+130:6 div>
+134:7 div>
+135:4 div>
+138:7 $0</style>
+
+=== 46 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+10:7 $0</style>
+
+=== 63 packages/studio/src/lib/components/Icon.svelte	tag-close.txt
+3:1 $0</script>
+8:18 $0</script>
+40:3 $0</svg>
+45:7 $0</style>
+
+=== 52 packages/studio/src/lib/components/IconButton.svelte	tag-close.txt
+0:18 $0</script>
+108:1 $0</button>
+115:7 $0</style>
+
+=== 82 packages/studio/src/lib/components/NestedComponents.svelte	tag-close.txt
+0:18 $0</script>
+15:11 $0</Extension>
+17:50 $0</NestedComponents>
+19:6 Extension>
+
+=== 48 packages/studio/src/lib/components/Portal.svelte	tag-close.txt
+3:1 $0</script>
+44:18 $0</script>
+63:1 $0</div>
+
+=== 45 packages/studio/src/lib/components/Studio.svelte	tag-close.txt
+0:18 $0</script>
+84:47 $0</NestedComponents>
+
+=== 140 packages/studio/src/lib/components/Toolbar.svelte	tag-close.txt
+0:18 $0</script>
+17:1 $0</Pane>
+18:11 $0</Element>
+19:36 $0</div>
+20:54 div>
+21:56 div>
+22:55 div>
+23:6 Element>
+24:4 Pane>
+27:7 $0</style>
+
+=== 67 packages/studio/src/lib/components/ToolbarButton.svelte	tag-close.txt
+0:18 $0</script>
+44:11 $0</Tooltip>
+47:12 $0</span>
+47:27 Tooltip>
+
+=== 35 packages/studio/src/lib/components/ToolbarItem.svelte	tag-close.txt
+0:18 $0</script>
+10:43 $0</Portal>
+
+=== 81 packages/studio/src/lib/components/Tooltip.svelte	tag-close.txt
+0:18 $0</script>
+61:1 $0</div>
+68:3 $0</div>
+74:7 div>
+75:4 div>
+78:7 $0</style>
+
+=== 34 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	tag-close.txt
+3:1 $0</script>
+23:18 $0</script>
+
+=== 112 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	tag-close.txt
+0:18 $0</script>
+154:8 $0</Portal>
+166:3 $0</Pane>
+167:13 $0</Element>
+171:9 Element>
+172:6 Pane>
+173:4 Portal>
+
+=== 175 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	tag-close.txt
+0:18 $0</script>
+155:29 $0</ToolbarItem>
+156:25 $0</HorizontalButtonGroup>
+173:35 $0</DropDownPane>
+188:6 HorizontalButtonGroup>
+189:4 ToolbarItem>
+194:36 $0</T>
+211:5 $0</T>
+
+=== 145 packages/studio/src/lib/extensions/grid/Grid.svelte	tag-close.txt
+0:18 $0</script>
+68:29 $0</ToolbarItem>
+69:25 $0</HorizontalButtonGroup>
+80:40 $0</DropDownPane>
+100:6 HorizontalButtonGroup>
+101:4 ToolbarItem>
+
+=== 17 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	tag-close.txt
+3:1 $0</script>
+45:18 $0</script>
+
+=== 110 packages/studio/src/lib/extensions/helpers/Helpers.svelte	tag-close.txt
+0:18 $0</script>
+79:29 $0</ToolbarItem>
+80:25 $0</HorizontalButtonGroup>
+88:4 ToolbarItem>
+98:29 $0</Mounter>
+
+=== 30 packages/studio/src/lib/extensions/helpers/Mounter.svelte	tag-close.txt
+0:18 $0</script>
+21:30 $0</T>
+
+=== 51 packages/studio/src/lib/extensions/inspector/Bindings.svelte	tag-close.txt
+0:18 $0</script>
+30:7 $0</Folder>
+49:3 $0</Folder>
+
+=== 115 packages/studio/src/lib/extensions/inspector/Inspector.svelte	tag-close.txt
+0:18 $0</script>
+59:30 $0</ToolbarItem>
+76:3 $0</Pane>
+78:15 $0</Element>
+79:78 $0</div>
+89:10 Element>
+90:8 Pane>
+
+=== 17 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 66 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	tag-close.txt
+0:18 $0</script>
+33:1 $0</Folder>
+131:5 $0</Folder>
+133:6 Folder>
+
+=== 130 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	tag-close.txt
+0:18 $0</script>
+49:1 $0</Folder>
+250:3 $0</Folder>
+348:4 Folder>
+382:3 $0</Folder>
+403:4 Folder>
+408:3 $0</Folder>
+449:4 Folder>
+
+=== 17 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	tag-close.txt
+0:18 $0</script>
+79:3 $0</Folder>
+
+=== 34 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	tag-close.txt
+3:1 $0</script>
+26:18 $0</script>
+
+=== 17 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 94 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	tag-close.txt
+0:18 $0</script>
+112:13 $0</ToolbarItem>
+113:25 $0</HorizontalButtonGroup>
+133:4 ToolbarItem>
+
+=== 31 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	tag-close.txt
+2:18 $0</script>
+153:41 $0</T>
+
+=== 34 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	tag-close.txt
+0:18 $0</script>
+145:7 $0</style>
+
+=== 17 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 94 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	tag-close.txt
+0:18 $0</script>
+104:29 $0</ToolbarItem>
+105:25 $0</HorizontalButtonGroup>
+133:4 ToolbarItem>
+
+=== 116 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	tag-close.txt
+0:18 $0</script>
+55:30 $0</ToolbarItem>
+65:10 $0</Portal>
+72:5 $0</Pane>
+73:15 $0</Element>
+75:8 Pane>
+76:6 Portal>
+
+=== 17 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 143 packages/studio/src/lib/extensions/snapping/Snapping.svelte	tag-close.txt
+0:18 $0</script>
+53:13 $0</ToolbarItem>
+54:25 $0</HorizontalButtonGroup>
+62:44 $0</DropDownPane>
+88:6 HorizontalButtonGroup>
+89:4 ToolbarItem>
+
+=== 91 packages/studio/src/lib/extensions/space/Space.svelte	tag-close.txt
+0:18 $0</script>
+35:13 $0</ToolbarItem>
+36:25 $0</HorizontalButtonGroup>
+55:4 ToolbarItem>
+
+=== 249 packages/studio/src/lib/extensions/static-state/StaticState.svelte	tag-close.txt
+0:18 $0</script>
+115:29 $0</ToolbarItem>
+116:25 $0</HorizontalButtonGroup>
+124:4 ToolbarItem>
+134:3 $0</Pane>
+138:43 $0</Folder>
+150:12 Pane>
+154:15 $0</Element>
+155:13 $0</div>
+156:13 $0</p>
+156:37 div>
+157:10 Element>
+158:8 Pane>
+165:7 $0</style>
+
+=== 17 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 94 packages/studio/src/lib/extensions/transactions/Changes.svelte	tag-close.txt
+0:18 $0</script>
+15:5 $0</div>
+18:8 $0</ul>
+20:12 $0</li>
+22:10 ul>
+24:6 div>
+30:7 $0</style>
+
+=== 265 packages/studio/src/lib/extensions/transactions/Transactions.svelte	tag-close.txt
+0:18 $0</script>
+152:30 $0</ToolbarItem>
+153:25 $0</HorizontalButtonGroup>
+169:40 $0</DropDownPane>
+187:15 $0</Element>
+189:8 DropDownPane>
+190:6 HorizontalButtonGroup>
+191:4 ToolbarItem>
+194:30 $0</ToolbarItem>
+195:25 $0</HorizontalButtonGroup>
+210:4 ToolbarItem>
+
+=== 17 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 146 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	tag-close.txt
+0:18 $0</script>
+89:29 $0</ToolbarItem>
+90:25 $0</HorizontalButtonGroup>
+121:35 $0</DropDownPane>
+133:6 HorizontalButtonGroup>
+134:4 ToolbarItem>
+
+=== 103 packages/studio/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+7:5 $0</div>
+8:38 $0</Canvas>
+9:12 $0</Studio>
+11:6 Canvas>
+12:4 div>
+15:7 $0</style>
+
+=== 74 packages/studio/src/routes/Scene.svelte	tag-close.txt
+0:8 $0</script>
+44:44 $0</T.Group>
+45:17 $0</InstancedMesh>
+62:4 T.Group>
+
+=== 17 packages/theatre/src/lib/project/Project.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/theatre/src/lib/sheet/Sheet.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/theatre/src/lib/sheetObject/SheetObject.svelte	tag-close.txt
+8:1 $0</script>
+
+=== 16 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 16 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	tag-close.txt
+3:1 $0</script>
+
+=== 30 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	tag-close.txt
+3:1 $0</script>
+167:17 $0</T>
+
+=== 34 packages/theatre/src/lib/studio/InnerStudio.svelte	tag-close.txt
+3:1 $0</script>
+11:18 $0</script>
+
+=== 46 packages/theatre/src/lib/studio/Studio.svelte	tag-close.txt
+0:18 $0</script>
+16:30 $0</Component.default>
+
+=== 98 packages/theatre/src/lib/theatre/Theatre.svelte	tag-close.txt
+0:18 $0</script>
+17:20 $0</Studio>
+18:20 $0</Project>
+19:11 $0</Sheet>
+21:6 Project>
+22:4 Studio>
+
+=== 106 packages/theatre/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:6 $0</main>
+7:10 $0</Canvas>
+8:13 $0</Theatre>
+10:6 Canvas>
+11:4 main>
+14:7 $0</style>
+
+=== 189 packages/theatre/src/routes/scene.svelte	tag-close.txt
+0:18 $0</script>
+9:1 $0</T.PerspectiveCamera>
+14:23 $0</SheetObject>
+16:15 $0</Transform>
+21:7 $0</T.Mesh>
+23:48 $0</T.MeshStandardMaterial>
+29:10 T.Mesh>
+30:8 Transform>
+31:6 SheetObject>
+
+=== 18 packages/xr/src/lib/components/ARButton.svelte	tag-close.txt
+11:18 $0</script>
+
+=== 43 packages/xr/src/lib/components/Controller.svelte	tag-close.txt
+3:18 $0</script>
+107:3 $0</T>
+122:3 $0</T>
+
+=== 56 packages/xr/src/lib/components/Hand.svelte	tag-close.txt
+0:18 $0</script>
+106:3 $0</T>
+116:5 $0</T>
+124:3 $0</T>
+
+=== 29 packages/xr/src/lib/components/Headset.svelte	tag-close.txt
+0:18 $0</script>
+19:1 $0</T>
+
+=== 18 packages/xr/src/lib/components/VRButton.svelte	tag-close.txt
+11:18 $0</script>
+
+=== 35 packages/xr/src/lib/components/XR.svelte	tag-close.txt
+22:1 $0</script>
+30:18 $0</script>
+
+=== 18 packages/xr/src/lib/components/XRButton.svelte	tag-close.txt
+19:18 $0</script>
+
+=== 30 packages/xr/src/lib/components/XROrigin.svelte	tag-close.txt
+21:18 $0</script>
+79:1 $0</T>
+
+=== 35 packages/xr/src/lib/components/internal/Cursor.svelte	tag-close.txt
+0:18 $0</script>
+55:21 $0</T.Mesh>
+
+=== 46 packages/xr/src/lib/components/internal/PointerCursor.svelte	tag-close.txt
+3:1 $0</script>
+11:18 $0</script>
+77:1 $0</T>
+
+=== 67 packages/xr/src/lib/components/internal/ShortRay.svelte	tag-close.txt
+0:18 $0</script>
+37:19 $0</T.Group>
+44:5 $0</T.Mesh>
+51:6 T.Group>
+
+=== 46 packages/xr/src/lib/components/internal/TeleportCursor.svelte	tag-close.txt
+3:1 $0</script>
+11:18 $0</script>
+69:1 $0</T>
+
+=== 46 packages/xr/src/lib/components/internal/TeleportRay.svelte	tag-close.txt
+3:1 $0</script>
+14:18 $0</script>
+96:3 $0</T>
+
+=== 74 packages/xr/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:6 $0</main>
+7:10 $0</Canvas>
+9:4 main>
+19:7 $0</style>
+
+=== 17 packages/xr/src/routes/Gamepad.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/xr/src/routes/Teleport.svelte	tag-close.txt
+0:18 $0</script>
+23:1 $0</T.Mesh>
+
+=== 99 packages/xr/src/routes/pointer-controls/+page.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+7:10 $0</Canvas>
+10:8 $0</XR>
+20:6 Canvas>
+27:4 div>
+31:7 $0</style>
+
+=== 219 packages/xr/src/routes/pointer-controls/Scene.svelte	tag-close.txt
+0:18 $0</script>
+95:17 $0</Controller>
+102:28 $0</T.Line>
+104:6 Controller>
+108:18 $0</Controller>
+110:28 $0</T.Line>
+112:6 Controller>
+123:1 $0</T.Group>
+136:3 $0</T>
+147:6 T>
+156:6 T>
+167:6 T>
+178:6 T>
+179:4 T.Group>
+
+=== 319 packages/xr/src/routes/scene.svelte	tag-close.txt
+0:18 $0</script>
+28:9 $0</Headset>
+29:28 $0</T.Mesh>
+32:4 Headset>
+35:4 $0</XR>
+41:12 $0</T.Mesh>
+44:6 Controller>
+47:14 $0</T.Mesh>
+50:8 Controller>
+54:14 $0</T.Mesh>
+57:8 Controller>
+59:4 XR>
+67:13 $0</Hand>
+69:14 $0</T.Mesh>
+72:8 Hand>
+74:4 XR>
+76:14 $0</Hand>
+77:12 $0</T.Mesh>
+80:6 Hand>
+81:4 XR>
+96:1 $0</T.Mesh>
+
