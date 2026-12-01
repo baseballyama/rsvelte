@@ -6,8 +6,9 @@
 
 use oxc_allocator::{Allocator, TakeIn};
 use oxc_ast::ast::{
-    ArrowFunctionExpression, AssignmentTarget, ChainElement, ExportDefaultDeclarationKind,
-    Expression, ExpressionStatement, MemberExpression, SimpleAssignmentTarget,
+    ArrowFunctionExpression, AssignmentTarget, CallExpression, ChainElement,
+    ExportDefaultDeclarationKind, Expression, ExpressionStatement, MemberExpression,
+    SimpleAssignmentTarget,
 };
 use oxc_ast::builder::AstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
@@ -54,7 +55,9 @@ const fn is_assertion(expression: &Expression<'_>) -> bool {
     )
 }
 
-/// Adds the pairs TypeScript's factory adds once the types are gone.
+/// Adds the pairs TypeScript's factory adds once the types are gone, and joins an optional chain
+/// to the optional link its dropped pair came before, as `parenthesizeLeftSideOfAccess`
+/// adds no pair there.
 ///
 /// Those are `parenthesizeExpressionOfExpressionStatement` (435-457),
 /// `parenthesizeConciseBodyOfArrowFunction` (461-469) and `parenthesizeExpressionOfExportDefault`
@@ -74,6 +77,16 @@ impl<'a> Factory<'a> {
         let inner = expression.take_in(&self.allocator);
         let builder = AstBuilder::new(self.allocator);
         *expression = Expression::new_parenthesized_expression(inner.span(), inner, &builder);
+    }
+
+    fn join(&self, before_link: &mut Expression<'a>) {
+        if let Expression::ChainExpression(chain) = before_link {
+            *before_link = match chain.expression.take_in(&self.allocator) {
+                ChainElement::CallExpression(call) => Expression::CallExpression(call),
+                ChainElement::TSNonNullExpression(e) => Expression::TSNonNullExpression(e),
+                element => element.into_member_expression().into(),
+            };
+        }
     }
 }
 
@@ -107,6 +120,20 @@ impl<'a> VisitMut<'a> for Factory<'a> {
             Expression::ObjectExpression(_) | Expression::FunctionExpression(_)
         ) {
             self.wrap(&mut it.expression);
+        }
+    }
+
+    fn visit_call_expression(&mut self, it: &mut CallExpression<'a>) {
+        walk_mut::walk_call_expression(self, it);
+        if it.optional {
+            self.join(&mut it.callee);
+        }
+    }
+
+    fn visit_member_expression(&mut self, it: &mut MemberExpression<'a>) {
+        walk_mut::walk_member_expression(self, it);
+        if it.optional() {
+            self.join(it.object_mut());
         }
     }
 

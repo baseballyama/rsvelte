@@ -27,8 +27,8 @@ pub(super) fn erase<'a>(
     } else {
         ModuleErasure::new(allocator)
     };
-    erasure.visit_program(program);
     OriginalText::new(allocator).visit_program(program);
+    erasure.visit_program(program);
     keep_module(allocator, program, module);
     erasure.erased()
 }

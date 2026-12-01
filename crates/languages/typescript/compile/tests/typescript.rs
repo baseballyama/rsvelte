@@ -259,6 +259,92 @@ fn a_number_a_property_access_follows_prints_as_typescripts_emit_prints_it() {
     }
 }
 
+#[test]
+fn a_number_whose_dropped_parentheses_come_before_a_property_access_gets_its_dot() {
+    // TypeScript 6.0.3's `transpileModule`.
+    for (written, printed) in [
+        ("(1 as any).x", "1..x"),
+        ("(1 as any).toString()", "1..toString()"),
+        ("((1 as any)).x", "1..x"),
+        ("(<any>1).x", "1..x"),
+        ("(1 satisfies any).x", "1..x"),
+        ("1!.x", "1..x"),
+        ("(1 as any)!.x", "1..x"),
+        ("((1 as any)! as any).x", "1..x"),
+        ("(1 as any as b).x", "1..x"),
+        ("(1 as any.b).x", "1..x"),
+        ("(1 as /*c*/ any).x", "1..x"),
+        ("(1 as any\n).x", "1..x"),
+        ("((1 as any)\n).x", "1..x"),
+        ("(1_0 as any).x", "1_0..x"),
+        ("(1.5 as any).x", "1.5.x"),
+        ("(0x1 as any).x", "0x1.x"),
+        ("(1 as any)?.x", "1?.x"),
+        ("(1).x", "(1).x"),
+        ("((1) as any).x", "(1).x"),
+        ("(<any>(1)).x", "(1).x"),
+        ("(1!).x", "(1).x"),
+        ("((1 as any)!).x", "(1).x"),
+    ] {
+        assert_eq!(emitted(written), printed, "{written}");
+    }
+    // TypeScript writes a comment or a line break before the dot of each, and no second dot.
+    for written in [
+        "(1 as any /*c*/).x",
+        "(1 /*c*/ as any).x",
+        "(1 as any) /*c*/.x",
+        "(1 as any)\n.x",
+        "(1 as any\n/*c*/).x",
+        "((1 as any) /*c*/).x",
+        "(1 /*c*/! as any).x",
+        "(1 as any)!\n.x",
+    ] {
+        assert!(!emitted(written).contains(".."), "{written}");
+    }
+}
+
+#[test]
+fn an_optional_chain_whose_dropped_parentheses_come_before_an_optional_link_joins_it() {
+    // TypeScript 6.0.3's `transpileModule`.
+    for (written, printed) in [
+        ("(x?.y as any)?.()", "x?.y?.()"),
+        ("(x?.y as any)?.z", "x?.y?.z"),
+        ("(x?.y as any)?.[z]", "x?.y?.[z]"),
+        ("(x?.y as any)?.z.w", "x?.y?.z.w"),
+        ("(x?.() as any)?.()", "x?.()?.()"),
+        ("(<any>x?.y)?.()", "x?.y?.()"),
+        ("(x?.y as any)!?.()", "x?.y?.()"),
+        ("((x?.y as any)?.z as any)?.w", "x?.y?.z?.w"),
+        ("((x?.y as any).z as any)?.w", "(x?.y).z?.w"),
+        ("(a?.b as any)?.c(d?.e)", "a?.b?.c(d?.e)"),
+        ("delete (x?.y as any)?.z", "delete x?.y?.z"),
+        ("(x?.y as any)?.<T>()", "x?.y?.()"),
+        ("(x?.y as any).z", "(x?.y).z"),
+        ("(x?.y as any)[z]", "(x?.y)[z]"),
+        ("(x?.y as any)()", "(x?.y)()"),
+        ("new (x?.y as any)()", "new (x?.y)()"),
+        ("((x?.y) as any)?.()", "(x?.y)?.()"),
+        ("(x?.y)?.()", "(x?.y)?.()"),
+        ("(x?.y!)?.()", "(x?.y)?.()"),
+        ("((x?.y as any)!)?.()", "(x?.y)?.()"),
+    ] {
+        assert_eq!(emitted(written), printed, "{written}");
+    }
+}
+
+/// What the emit writes the expression `written` as.
+fn emitted(written: &str) -> String {
+    let allocator = Allocator::default();
+    let source_text = format!("export const a = {written};\n");
+    let parsed = Parser::new(&allocator, &source_text, SourceType::ts()).parse();
+    assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
+    let text = emit(&parsed.program);
+    let expression = text
+        .strip_prefix("export const a = ")
+        .expect("the declaration");
+    expression.trim_end().trim_end_matches(';').to_owned()
+}
+
 /// A source written around a number.
 type Shape = fn(&str) -> String;
 

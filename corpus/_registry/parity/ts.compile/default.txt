@@ -1,4 +1,4 @@
-# ts.compile/default: 9910 match
+# ts.compile/default: 9914 match
 svelte/appwrite-console/src/lib/actions/analytics.ts	refused
 svelte/appwrite-console/src/lib/charts/config.ts	refused
 svelte/appwrite-console/src/lib/components/filters/store.ts	refused
@@ -139,7 +139,6 @@ svelte/language-tools/packages/language-server/src/plugins/typescript/service.ts
 svelte/language-tools/packages/language-server/src/server.ts	refused
 svelte/language-tools/packages/language-server/src/svelte-check.ts	refused
 svelte/language-tools/packages/language-server/test/plugins/typescript/features/CodeActionsProvider.test.ts	mismatch
-svelte/language-tools/packages/language-server/test/plugins/typescript/features/CompletionProvider.test.ts	mismatch
 svelte/language-tools/packages/language-server/test/plugins/typescript/module-loader.test.ts	mismatch
 svelte/language-tools/packages/svelte-check/src/index.ts	refused
 svelte/language-tools/packages/svelte-check/src/writers.ts	refused
@@ -268,7 +267,6 @@ svelte/language-tools/packages/typescript-plugin/src/module-loader.ts	refused
 svelte/language-tools/packages/typescript-plugin/src/project-svelte-files.ts	refused
 svelte/language-tools/packages/typescript-plugin/src/svelte-snapshots.ts	refused
 svelte/layerchart/bundle-analyzer/bundle-scenarios.ts	mismatch
-svelte/layerchart/docs/src/lib/llms/utils.ts	mismatch
 svelte/layerchart/docs/src/routes/docs/showcase/dependency.remote.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Highlight/Highlight.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/TransformContext.svelte.test.ts	mismatch
@@ -398,7 +396,6 @@ svelte/skeleton/sites/plus.skeleton.dev/src/lib/navigation/routes.ts	mismatch
 svelte/skeleton/sites/plus.skeleton.dev/src/lib/remote/templates/get-templates.remote.ts	mismatch
 svelte/skeleton/sites/skeleton.dev/src/pages/api/og-image/index.ts	mismatch
 svelte/svar-grid/store/src/DataStore.ts	mismatch
-svelte/svar-grid/store/test/datastore.spec.ts	mismatch
 svelte/svelte-command-palette/src/tests/utils/runAction.test.ts	mismatch
 svelte/svelte-eslint-parser/src/parser/analyze-scope.ts	mismatch
 svelte/svelte-eslint-parser/src/parser/style-context.ts	mismatch
@@ -440,7 +437,6 @@ svelte/svelte-material-ui/packages/tooltip/src/mdc/foundation.ts	refused
 svelte/svelte-put/sites/docs/src/lib/popover/compute.ts	mismatch
 svelte/svelte-toolbelt/src/lib/utils/is.test.ts	mismatch
 svelte/svelte-virtuallists/src/lib/index.ts	refused
-svelte/sveltepress/packages/theme-blog/src/rehype-figure.ts	mismatch
 svelte/sveltepress/packages/twoslash/src/components/types.ts	refused
 svelte/sveltepress/packages/twoslash/src/renderer-floating-svelte/index.ts	mismatch
 svelte/svelteui/packages/svelteui-composables/src/actions/use-download/use-download.ts	mismatch
