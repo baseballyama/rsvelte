@@ -27,8 +27,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 40678177,
-	"alloc_bytes": 12204293186,
+	"allocs": 40678661,
+	"alloc_bytes": 12205424103,
 	"peak_live_growth_bytes": 4863807,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -98,8 +98,8 @@
 		},
 		"svelte.format/default": {
 			"calls": 37707,
-			"allocs": 3785314,
-			"alloc_bytes": 261266795
+			"allocs": 3785798,
+			"alloc_bytes": 262397712
 		},
 		"svelte.lint.legacy_reactivity": {
 			"calls": 595,
@@ -408,10 +408,10 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 4516451595
+		"arm64-linux": 4530005993
 	},
 	"load_instructions": {
-		"arm64-linux": 201058054
+		"arm64-linux": 201171556
 	},
 	"instruction_sample": {
 		"every": 20,
