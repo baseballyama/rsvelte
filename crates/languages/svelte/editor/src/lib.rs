@@ -8,6 +8,7 @@ pub mod completion;
 mod elements;
 pub mod folding;
 pub mod hover;
+pub mod linked_editing;
 pub mod markup;
 mod outline;
 pub mod selection;
@@ -36,6 +37,7 @@ pub fn register(registry: &mut Registry) {
     registry.task(stylesheet::symbols::StylesheetSymbols);
     registry.task(folding::Folding);
     registry.task(hover::Hovers);
+    registry.task(linked_editing::LinkedEditing);
     registry.task(selection::Selections);
     registry.task(symbols::Symbols);
 }

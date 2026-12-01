@@ -352,3 +352,35 @@ fn a_component_grows_a_selection_as_the_official_language_server_does() {
     assert_eq!(ranges(&mut client, 1, 2), json!(null));
     client.exit();
 }
+
+#[test]
+fn a_component_links_an_elements_tag_names_as_the_official_language_server_does() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
+    assert_eq!(
+        initialized["capabilities"]["linkedEditingRangeProvider"],
+        true
+    );
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let linked = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/linkedEditingRange",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    // The paragraph's two names, from either tag, as svelte-language-server 0.18.6 gives them.
+    let names = json!([
+        { "start": { "line": 7, "character": 1 }, "end": { "line": 7, "character": 2 } },
+        { "start": { "line": 9, "character": 2 }, "end": { "line": 9, "character": 3 } },
+    ]);
+    for (line, character) in [(7, 1), (9, 3)] {
+        let found = linked(&mut client, line, character);
+        assert_eq!(found["ranges"], names);
+        assert!(found["wordPattern"].is_string());
+    }
+    // Inside the element but outside its names.
+    assert_eq!(linked(&mut client, 8, 1), json!(null));
+    client.exit();
+}

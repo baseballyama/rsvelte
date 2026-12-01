@@ -500,6 +500,7 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         .compare("svelte.css-selection/default")
         .compare("svelte.css-symbols/default")
         .compare("svelte.hover/default")
+        .compare("svelte.linked-editing/default")
         .compare("svelte.selection/default")
         .compare("svelte.symbols/default")
         .compare("svelte.lint/default")

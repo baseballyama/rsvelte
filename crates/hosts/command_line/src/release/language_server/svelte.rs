@@ -22,13 +22,14 @@ use tower_lsp_server::gen_lsp_types::{
     DocumentHighlight, DocumentHighlightKind, DocumentHighlightParams, DocumentSymbol,
     DocumentSymbolParams, DocumentSymbolResponse, Documentation, FoldingRange, FoldingRangeKind,
     FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult, InsertTextFormat,
-    Location, MarkupContent, MarkupKind, SelectionRange, SelectionRangeParams, ServerCapabilities,
-    SymbolInformation, SymbolKind, TextDocumentContentChangeEvent, TextDocumentPositionParams,
-    TextEdit, Uri,
+    LinkedEditingRangeParams, LinkedEditingRanges, Location, MarkupContent, MarkupKind,
+    SelectionRange, SelectionRangeParams, ServerCapabilities, SymbolInformation, SymbolKind,
+    TextDocumentContentChangeEvent, TextDocumentPositionParams, TextEdit, Uri,
 };
 use tower_lsp_server::jsonrpc::Result;
 
 mod colors;
+mod linked_editing;
 mod selection;
 
 pub(super) use colors::service;
@@ -43,6 +44,7 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/colorPresentation",
     "textDocument/documentHighlight",
     "textDocument/selectionRange",
+    "textDocument/linkedEditingRange",
 ];
 
 /// The capabilities that tell the editor the server answers [`METHODS`].
@@ -54,6 +56,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "colorProvider",
     "documentHighlightProvider",
     "selectionRangeProvider",
+    "linkedEditingRangeProvider",
 ];
 
 /// The characters the official server's HTML part completes after.
@@ -119,6 +122,7 @@ impl LanguageServer for Svelte {
                 color_provider: Some(true.into()),
                 document_highlight_provider: Some(true.into()),
                 selection_range_provider: Some(true.into()),
+                linked_editing_range_provider: Some(true.into()),
                 completion_provider: Some(CompletionOptions {
                     trigger_characters: Some(
                         TRIGGER_CHARACTERS.iter().map(|&c| c.to_owned()).collect(),
@@ -253,6 +257,16 @@ impl LanguageServer for Svelte {
         }: SelectionRangeParams,
     ) -> impl Future<Output = Result<Option<Vec<SelectionRange>>>> + Send {
         std::future::ready(Ok(self.selection_ranges(&text_document.uri, &positions)))
+    }
+
+    fn linked_editing_range(
+        &self,
+        LinkedEditingRangeParams {
+            text_document_position_params: at,
+            ..
+        }: LinkedEditingRangeParams,
+    ) -> impl Future<Output = Result<Option<LinkedEditingRanges>>> + Send {
+        std::future::ready(Ok(self.linked_ranges(&at)))
     }
 
     fn document_highlight(
