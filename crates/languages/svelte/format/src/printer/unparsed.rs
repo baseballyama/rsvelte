@@ -61,7 +61,10 @@ fn thrown_scripts(c: &Component, source_text: &str) -> R<Vec<Span>> {
         let reader = reader(script, source_text);
         let whitespace = (c.javascript.non_ecmascript_whitespace().iter())
             .any(|&at| body.start_offset <= at && at < body.end_offset);
-        if whitespace && reader.throws_on_non_ecmascript_whitespace() {
+        let program = c.javascript.get_program(script.program);
+        if (whitespace && reader.throws_on_non_ecmascript_whitespace())
+            || reader.throws_on_program(program)
+        {
             thrown.push(body);
             continue;
         }
@@ -70,7 +73,7 @@ fn thrown_scripts(c: &Component, source_text: &str) -> R<Vec<Span>> {
             continue;
         };
         // oxc recovered no program from an error that stopped it, and neither parser reads on.
-        let recovered = !c.javascript.get_program(script.program).span.is_empty();
+        let recovered = !program.span.is_empty();
         let tokens: Vec<Recorded> = (c.tokens.iter())
             .filter(|token| {
                 body.start_offset <= token.span.start_offset

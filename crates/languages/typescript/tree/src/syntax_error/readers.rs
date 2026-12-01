@@ -5,8 +5,11 @@ use oxc_ast::AstKind;
 use oxc_ast::ast::{Program, Statement};
 use oxc_ast_visit::Visit;
 use oxc_parser::Kind;
+use oxc_span::GetSpan;
 
+use super::locator::governed;
 use super::typescript_eslint::{checks, thrown};
+use super::word::Home;
 use super::{
     SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, Unreserved, UnreservedWords, typescript_eslint_check,
 };
@@ -237,7 +240,55 @@ fn arguments_in_class(program: &Program<'_>, at: u32) -> bool {
     find.found
 }
 
+/// Whether Babel throws on an `arguments` in `program`, which no error of oxc's names in every
+/// case: one it reads, as a name or a binding, where the nearest function an arrow does not stand
+/// in for is a class field's initializer or a class static block, as `checkReservedWord` does.
+fn babel_rejects_arguments(program: &Program<'_>) -> bool {
+    struct Find {
+        /// The functions, class static blocks and class field initializers around, outermost
+        /// first, and whether each is an arrow function.
+        around: Vec<(oxc_span::Span, Home, bool)>,
+        found: bool,
+    }
+    impl<'a> Visit<'a> for Find {
+        fn enter_node(&mut self, kind: AstKind<'a>) {
+            let span = kind.span();
+            while (self.around.last()).is_some_and(|&(around, ..)| around.end <= span.start) {
+                self.around.pop();
+            }
+            let arrow = matches!(kind, AstKind::ArrowFunctionExpression(_));
+            self.around
+                .extend(governed(kind).map(|(span, home)| (span, home, arrow)));
+            let name = match kind {
+                AstKind::IdentifierReference(it) => it.name,
+                AstKind::BindingIdentifier(it) => it.name,
+                _ => return,
+            };
+            self.found |= name == "arguments"
+                && (self.around.iter().rev())
+                    .filter(|(around, ..)| around.contains_inclusive(span))
+                    .find(|&&(.., arrow)| !arrow)
+                    .is_some_and(|&(_, home, _)| {
+                        matches!(home, Home::Initializer | Home::StaticBlock)
+                    });
+        }
+    }
+    let mut find = Find {
+        around: Vec::new(),
+        found: false,
+    };
+    find.visit_program(program);
+    find.found
+}
+
 impl Reader {
+    /// Whether it throws on `program` whatever oxc reported in it: Babel on an `arguments` its
+    /// rules for a class reject.
+    #[must_use]
+    pub fn throws_on_program(self, program: &Program<'_>) -> bool {
+        matches!(self, Self::BabelTypescript) && babel_rejects_arguments(program)
+    }
+
     /// Whether it throws on whitespace between tokens that ECMAScript does not allow, as Babel
     /// does; typescript-estree reads it as tsc does.
     #[must_use]

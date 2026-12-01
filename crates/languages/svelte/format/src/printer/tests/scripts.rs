@@ -198,6 +198,25 @@ fn arguments_in_a_class_keeps_a_script_babel_reads_and_formats_one_typescript_re
         ("x = arguments", "x = arguments;"),
         ("x = () => arguments", "x = () => arguments;"),
         ("static { arguments; }", "static {\n      arguments;\n    }"),
+        ("accessor x = arguments", "accessor x = arguments;"),
+        ("x = (arguments = 1)", "x = (arguments = 1);"),
+        (
+            "static { (() => arguments); }",
+            "static {\n      () => arguments;\n    }",
+        ),
+        (
+            "static { var arguments; }",
+            "static {\n      var arguments;\n    }",
+        ),
+        (
+            "static { try {} catch (arguments) {} }",
+            "static {\n      try {\n      } catch (arguments) {}\n    }",
+        ),
+        ("x = class arguments {}", "x = class arguments {};"),
+        (
+            "static { function arguments() {} }",
+            "static {\n      function arguments() {}\n    }",
+        ),
     ] {
         for open in ["<script>", "<script module>"] {
             let script = format!("{open}\n\tclass A {{ {member} }}\n\tlet   x =  1\n</script>\n");
