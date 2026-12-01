@@ -2349,6 +2349,7 @@ dependencies = [
  "rsvelte_vue_lint",
  "rsvelte_vue_semantic",
  "rsvelte_vue_to_svelte",
+ "rustc-hash",
  "serde",
  "serde_json",
  "tokio",

@@ -49,6 +49,17 @@ pub fn format(file_name: String, source: String, options: String) -> format::For
     format::format(&file_name, source, &options)
 }
 
+/// Lints `source` as the file `file_name` with `configuration`, the text of an `.oxlintrc.json`,
+/// and returns the diagnostics `rsvelte lint --format json` prints, as JSON text.
+///
+/// # Errors
+/// A configuration that does not parse, or names a rule or option the linter does not know.
+#[napi]
+pub fn lint(file_name: String, source: String, configuration: String) -> napi::Result<String> {
+    rsvelte_command_line::lint_document(file_name.as_ref(), &source, &configuration)
+        .map_err(|e| napi::Error::from_reason(e.to_string()))
+}
+
 /// Runs the `rsvelte` command with `arguments`, its other programs in the directory `programs`,
 /// and returns its exit status.
 #[napi]

@@ -16,6 +16,8 @@
 		"compiler.d.ts",
 		"format.js",
 		"format.d.ts",
+		"lint.js",
+		"lint.d.ts",
 		"generated/wasm/rsvelte.js",
 		"generated/wasm/rsvelte_bg.wasm"
 	],
@@ -32,6 +34,10 @@
 		"./format": {
 			"types": "./format.d.ts",
 			"default": "./format.js"
+		},
+		"./lint": {
+			"types": "./lint.d.ts",
+			"default": "./lint.js"
 		},
 		"./package.json": "./package.json"
 	},
