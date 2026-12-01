@@ -1,0 +1,1468 @@
+# rsvelte pack 1
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/headline.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/lead.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/toolbar.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/trail.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/fallback.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/image.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/autoplay-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/next-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/prev-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/progress-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/clear-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group-label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/positioner.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/month-select.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/next-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/positioner.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/preset-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/prev-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/range-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-body.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-head.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-header.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-row.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/year-select.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/backdrop.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/close-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/description.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/positioner.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/title.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/clear-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/dropzone.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/hidden-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-delete-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-name.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-size-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/body.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/close-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/drag-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/header.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/positioner.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/resize-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/stage-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/title.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group-label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/edge.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/viewport.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow-tip.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/context-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group-label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/option-item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/positioner.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/separator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger-item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/footer.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/header.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/menu.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-anchor.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/ellipsis.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/first-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/last-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/next-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/prev-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/anchor.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow-tip.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/close-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/description.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/positioner.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/title.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/portal/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-range.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-track.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/range.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/track.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/value-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/download-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/frame.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/overlay.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/pattern.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/hidden-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-hidden-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/hidden-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/range.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/thumb.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/track.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/value-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/list.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/next-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/prev-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/separator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/hidden-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/thumb.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/list.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/clear-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/hidden-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-delete-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-preview.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/action-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/close-trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/description.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/message.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/title.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow-tip.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/positioner.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/trigger.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-content.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indent-guide.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indicator.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-text.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/item.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/label.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-context.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-provider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/tree.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/calendar.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/check.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-down.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-left.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-right.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-empty.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-full.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-half.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/x.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/accordion.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/app-bar.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/avatar.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/carousel.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/collapsible.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/combobox.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/date-picker.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/dialog.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/file-upload.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/floating-panel.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/listbox.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/menu.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/navigation.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/pagination.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/popover.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/portal.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/progress.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/qr-code.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/rating-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/segmented-control.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/slider.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/steps.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/switch.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/tabs.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/tags-input.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/toast.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/toggle-group.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/tooltip.svelte	hover.txt
+
+=== 0 packages/skeleton-svelte/test/components/tree-view.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+layout.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/accordion/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/app-bar/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/avatar/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/carousel/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/collapsible/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/combobox/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/date-picker/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/dialog/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/file-upload/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/floating-panel/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/listbox/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/marquee/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/menu/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/pagination/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/popover/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-circular/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-linear/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/qr-code/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/rating-group/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/segmented-control/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/slider/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/steps/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/switch/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tabs/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tags-input/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toast/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toggle-group/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tooltip/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tree-view/+page.svelte	hover.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/light-switch.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/auth-carousel.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/link-account-button.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-in-button.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-out-button.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/unlink-account-button.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/branding/skeleton.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/decor-corners.svelte	hover.txt
+
+=== 963 sites/plus.skeleton.dev/src/lib/components/layout/decor-stripes.svelte	hover.txt
+17:1 17:1-17:9 marked 88285c9009cfcf9f
+17:9 17:1-17:9 marked 88285c9009cfcf9f
+18:2 18:2-18:20 markdown 087030378d355ce5
+18:10 18:2-18:20 markdown 087030378d355ce5
+19:2 19:2-19:20 markdown 9e99135ba49b0ae5
+19:11 19:2-19:20 markdown 9e99135ba49b0ae5
+21:1 21:1-21:17 marked 55918510d1e423db
+21:9 21:1-21:17 marked 55918510d1e423db
+21:17 21:1-21:17 marked 55918510d1e423db
+22:2 22:2-22:13 markdown 5bfde335f709dfb9
+22:9 22:2-22:13 markdown 5bfde335f709dfb9
+23:2 23:2-23:20 markdown 087030378d355ce5
+23:10 23:2-23:20 markdown 087030378d355ce5
+24:2 24:2-24:10 markdown 3f24076fde06b08e
+24:7 24:2-24:10 markdown 3f24076fde06b08e
+25:2 25:2-25:13 markdown 59cc5244bbbbd2dd
+25:9 25:2-25:13 markdown 59cc5244bbbbd2dd
+26:2 26:2-26:48 markdown 4ce119a38252a035
+26:18 26:2-26:48 markdown 4ce119a38252a035
+27:2 27:2-27:189 markdown 7078ba8f8c8b8fdb
+27:12 27:2-27:189 markdown 7078ba8f8c8b8fdb
+28:2 28:2-28:21 markdown d53e9b8a9ec37130
+28:13 28:2-28:21 markdown d53e9b8a9ec37130
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/page-header.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/a.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/blockquote.svelte	hover.txt
+
+=== 835 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/code.svelte	hover.txt
+15:1 15:1-15:16 marked df05b1e1374b868f
+15:16 15:1-15:16 marked df05b1e1374b868f
+16:2 16:2-16:43 markdown 4ce119a38252a035
+16:18 16:2-16:43 markdown 4ce119a38252a035
+17:2 17:2-17:40 markdown 7ce2b98c1401a900
+17:15 17:2-17:40 markdown 7ce2b98c1401a900
+18:2 18:2-18:15 markdown c5cde87b0f1ea3bd
+18:9 18:2-18:15 markdown c5cde87b0f1ea3bd
+19:2 19:2-19:27 markdown f5d87eb78f886392
+19:11 19:2-19:27 markdown f5d87eb78f886392
+22:2 22:2-22:17 marked b1bb758990f0d18c
+22:17 22:2-22:17 marked b1bb758990f0d18c
+23:3 23:3-23:56 markdown 4ce119a38252a035
+23:19 23:3-23:56 markdown 4ce119a38252a035
+24:3 24:3-24:38 markdown 8e6072be2336815a
+24:8 24:3-24:38 markdown 8e6072be2336815a
+26:2 26:2-26:22 marked b1bb758990f0d18c
+26:22 26:2-26:22 marked b1bb758990f0d18c
+27:3 27:3-27:38 markdown 8e6072be2336815a
+27:8 27:3-27:38 markdown 8e6072be2336815a
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h1.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h2.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h3.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h4.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h5.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h6.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/hr.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/li.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/mark.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ol.svelte	hover.txt
+
+=== 420 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte	hover.txt
+52:1 52:1-52:43 marked df05b1e1374b868f
+52:43 52:1-52:43 marked df05b1e1374b868f
+53:2 53:2-53:48 markdown 4ce119a38252a035
+53:18 53:2-53:48 markdown 4ce119a38252a035
+54:2 54:2-54:26 markdown 17e4e10758d72b88
+54:7 54:2-54:26 markdown 17e4e10758d72b88
+55:2 55:2-55:20 markdown d29c9ffd973369cc
+55:13 55:2-55:20 markdown d29c9ffd973369cc
+56:2 56:2-56:20 markdown 408b020db3c45d32
+56:14 56:2-56:20 markdown 408b020db3c45d32
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/table.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ul.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/marquee/themes-marquee.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/utlity/preview.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+layout.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/api/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/billing/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/notifications/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/team/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/mesh/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/presets/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/themes/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/themes/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/ui-kit/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/license/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/privacy/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/terms/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/about/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/pricing/+page.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+error.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+layout.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/+layout.svelte	hover.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/sign-in/+page.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/iconography/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/spacing/default.svelte	hover.txt
+
+=== 2497 sites/skeleton.dev/src/components/examples/design/typography/semantic.svelte	hover.txt
+90:1 90:1-90:23 marked 1609fd3361dc385d
+90:23 90:1-90:23 marked 1609fd3361dc385d
+91:1 91:1-91:23 marked 00abe95d3961846f
+91:23 91:1-91:23 marked 00abe95d3961846f
+92:1 92:1-92:23 marked fc7270cdd5f4cc77
+92:23 92:1-92:23 marked fc7270cdd5f4cc77
+93:1 93:1-93:23 marked 5bc1a1e6b13597cd
+93:23 93:1-93:23 marked 5bc1a1e6b13597cd
+94:1 94:1-94:22 marked 8b12740374affc8d
+94:22 94:1-94:22 marked 8b12740374affc8d
+95:1 95:1-95:19 marked 287ce5990667f788
+95:19 95:1-95:19 marked 287ce5990667f788
+96:1 96:1-96:22 marked 29b5444b0ea94f88
+96:22 96:1-96:22 marked 29b5444b0ea94f88
+97:1 97:1-97:21 marked d9b4536a431d192d
+97:21 97:1-97:21 marked d9b4536a431d192d
+98:1 98:1-98:18 marked 444ece08225dc29e
+98:18 98:1-98:18 marked 444ece08225dc29e
+99:1 99:1-99:20 marked 51be6659031f60b7
+99:20 99:1-99:20 marked 51be6659031f60b7
+100:2 100:2-100:41 markdown 8e6072be2336815a
+100:7 100:2-100:41 markdown 8e6072be2336815a
+101:2 101:2-101:47 markdown 7c07cbf22aac3117
+101:13 101:2-101:47 markdown 7c07cbf22aac3117
+102:2 102:2-102:47 markdown 84ea4dcc11995a85
+102:13 102:2-102:47 markdown 84ea4dcc11995a85
+109:1 109:1-109:20 marked 551d343eaa55088f
+109:20 109:1-109:20 marked 551d343eaa55088f
+110:1 110:1-110:20 marked bc8f56cff7daf670
+110:20 110:1-110:20 marked bc8f56cff7daf670
+111:1 111:1-111:21 marked d9b4536a431d192d
+111:21 111:1-111:21 marked d9b4536a431d192d
+112:1 112:1-112:18 marked 444ece08225dc29e
+112:18 112:1-112:18 marked 444ece08225dc29e
+113:1 113:1-113:20 marked 51be6659031f60b7
+113:20 113:1-113:20 marked 51be6659031f60b7
+114:2 114:2-114:41 markdown 8e6072be2336815a
+114:7 114:2-114:41 markdown 8e6072be2336815a
+121:1 121:1-121:23 marked 1609fd3361dc385d
+121:23 121:1-121:23 marked 1609fd3361dc385d
+122:2 122:2-122:28 markdown f5d87eb78f886392
+122:11 122:2-122:28 markdown f5d87eb78f886392
+127:1 127:1-127:23 marked 00abe95d3961846f
+127:23 127:1-127:23 marked 00abe95d3961846f
+128:2 128:2-128:28 markdown f5d87eb78f886392
+128:11 128:2-128:28 markdown f5d87eb78f886392
+133:1 133:1-133:23 marked fc7270cdd5f4cc77
+133:23 133:1-133:23 marked fc7270cdd5f4cc77
+134:2 134:2-134:28 markdown f5d87eb78f886392
+134:11 134:2-134:28 markdown f5d87eb78f886392
+139:1 139:1-139:23 marked 5bc1a1e6b13597cd
+139:23 139:1-139:23 marked 5bc1a1e6b13597cd
+140:2 140:2-140:28 markdown f5d87eb78f886392
+140:11 140:2-140:28 markdown f5d87eb78f886392
+145:1 145:1-145:22 marked 8b12740374affc8d
+145:22 145:1-145:22 marked 8b12740374affc8d
+146:2 146:2-146:28 markdown f5d87eb78f886392
+146:11 146:2-146:28 markdown f5d87eb78f886392
+
+=== 0 sites/skeleton.dev/src/components/examples/design/typography/typescale.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/collapsible.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/controlled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/indicator.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/multiple.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/orientation.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/centered.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/extended.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/responsive.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/fallback.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/filter.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/orientation.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/overlap.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/text.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/alignment.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/controlled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/indicator.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/auto-highlight.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/custom-filter.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/disabled-item.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/group.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/multiple.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/controlled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/inline.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/min-max.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/presets.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/range.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/with-selects.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/alert-dialog.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/drawer.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/interaction.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/z-index.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/button.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/anchor-position.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/controlled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-dragging.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-resizing.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/resize-triggers.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/size-constraints.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled-item.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/group.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/multiple.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/search.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/marquee/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/context.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/group.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/nested.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/option.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dynamic-page-size.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/anchor.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/arrow.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/provider-pattern.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/z-index.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/portal/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/centered-content.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/color.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/custom-value-text.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/format.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/indeterminate.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/size.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/color.svelte	hover.txt
+
+=== 593 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/custom-animation.svelte	hover.txt
+13:3 13:3-13:15 markdown 367b9617ade7dddf
+13:8 13:3-13:15 markdown 367b9617ade7dddf
+14:3 14:3-14:31 markdown 44cd664ae6669b6b
+14:12 14:3-14:31 markdown 44cd664ae6669b6b
+17:3 17:3-17:29 markdown 44cd664ae6669b6b
+17:12 17:3-17:29 markdown 44cd664ae6669b6b
+20:3 20:3-20:30 markdown 44cd664ae6669b6b
+20:12 20:3-20:30 markdown 44cd664ae6669b6b
+23:3 23:3-23:30 markdown 44cd664ae6669b6b
+23:12 23:3-23:30 markdown 44cd664ae6669b6b
+26:3 26:3-26:15 markdown 367b9617ade7dddf
+26:8 26:3-26:15 markdown 367b9617ade7dddf
+27:3 27:3-27:30 markdown 44cd664ae6669b6b
+27:12 27:3-27:30 markdown 44cd664ae6669b6b
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/height.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/indeterminate.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/native.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/orientation.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/clickable-download.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/frame-colors.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/overlay.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/custom-icons.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/half.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/label.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled-item.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/icons.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/orientation.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/read-only.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/color.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/disabled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/multiple-thumbs.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/readonly.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/controlled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/vertical.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/colors.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/list.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/thumb-icons.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/controlled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/fluid.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/navigation.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/vertical.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/color.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/custom-icon.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/provider.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/action.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/closable.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/meta.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/overlap.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/placement.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/promise.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/type.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/controlled.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/orientation.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/arrow.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/dir.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/provider-pattern.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/z-index.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/collapse-expand.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/lazy-loading.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/multiple-selection.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/colors.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/icons.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/bubbles.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/columns.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/feed.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/rows.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/input.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/popover.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/tooltip.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/featured.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/grid.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/masonry.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/quad.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-one.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-three.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-two.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/sticky-header.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/rows.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/carousel.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/multi-column.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/component.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/step-one.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/svg-filters/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/table-of-contents/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/page.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/buttons/svelte/group.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/assist.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/filter.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/input.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/suggestion.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/alertdialog.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/animation.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/fullscreen.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/lightdismiss.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/nonmodal.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/result.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-utilities/masks/default.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/component-grid.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/design-system.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/tailwind-and-framework-components.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/drawer.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/framework.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/plus.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/search.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/sponsor.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/theme.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/version.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/large-language-models.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/open-in-stackblitz.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/preview.svelte	hover.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/table-of-contents.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppFooter/AppFooter.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppHeader/AppHeader.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/CodeBlock/CodeBlock.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/LightSwitch/LightSwitch.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/Logo/Logo.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/Controls.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBackgrounds.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBrand.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColors.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsCore.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsEdges.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsSpacing.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/EdgeOption.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/Edges.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/ExampleChart/ExampleChart.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/Preview.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewComponents.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewPalette.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewTypography.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+layout.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+page.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/themes/import/+page.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+layout.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+page.svelte	hover.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/+layout.svelte	hover.txt
+

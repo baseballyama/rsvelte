@@ -11,6 +11,7 @@ use rsvelte_svelte_editor::folding::{self, FoldingKind};
 use rsvelte_svelte_editor::hover::{self, Contents};
 use rsvelte_svelte_editor::markup::Markup;
 use rsvelte_svelte_editor::stylesheet;
+use rsvelte_svelte_editor::stylesheet::hover::Marked;
 use rsvelte_svelte_editor::symbols::{self, Symbol};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use tower_lsp_server::LanguageServer;
@@ -234,27 +235,68 @@ impl Svelte {
         self.answer(uri, |component, text| {
             let lines = super::convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            let found = hover::hover(&Markup::new(component, text), text, offset, markdown)?;
-            let contents = match found.contents {
-                Contents::Markup { markdown, value } => {
-                    HoverContents::MarkupContent(MarkupContent {
-                        kind: if markdown {
-                            MarkupKind::Markdown
-                        } else {
-                            MarkupKind::PlainText
-                        },
-                        value,
-                    })
-                }
-                // The official server answers a character reference with a bare string.
-                Contents::Text(value) => HoverContents::MarkedString(value.into()),
+            // The official server asks its HTML part first, then its CSS part.
+            let markup = hover::hover(&Markup::new(component, text), text, offset, markdown);
+            let (contents, span) = if let Some(found) = markup {
+                (markup_contents(found.contents), found.span)
+            } else {
+                let sheet = stylesheet::of(component, text).ok().flatten()?;
+                let found = stylesheet::hover::hover(sheet, text, offset, markdown)?;
+                (stylesheet_contents(found.contents), found.span)
             };
             Some(Hover {
                 contents,
-                range: Some(super::convert::range(&lines, found.span)),
+                range: Some(super::convert::range(&lines, span)),
             })
         })
         .flatten()
+    }
+}
+
+const fn markup_kind(markdown: bool) -> MarkupKind {
+    if markdown {
+        MarkupKind::Markdown
+    } else {
+        MarkupKind::PlainText
+    }
+}
+
+fn markup_contents(contents: Contents) -> HoverContents {
+    match contents {
+        Contents::Markup { markdown, value } => HoverContents::MarkupContent(MarkupContent {
+            kind: markup_kind(markdown),
+            value,
+        }),
+        // The official server answers a character reference with a bare string.
+        Contents::Text(value) => HoverContents::MarkedString(value.into()),
+    }
+}
+
+#[expect(
+    deprecated,
+    reason = "the official server answers a selector with marked strings"
+)]
+fn stylesheet_contents(contents: stylesheet::hover::Contents) -> HoverContents {
+    use tower_lsp_server::gen_lsp_types::{MarkedString, MarkedStringWithLanguage};
+
+    match contents {
+        stylesheet::hover::Contents::Markup { markdown, value } => {
+            HoverContents::MarkupContent(MarkupContent {
+                kind: markup_kind(markdown),
+                value,
+            })
+        }
+        stylesheet::hover::Contents::Marked(items) => HoverContents::MarkedStringList(
+            items
+                .into_iter()
+                .map(|item| match item {
+                    Marked::Code { language, value } => MarkedString::MarkedStringWithLanguage(
+                        MarkedStringWithLanguage::new(language.to_owned(), value),
+                    ),
+                    Marked::Text(value) => MarkedString::String(value),
+                })
+                .collect(),
+        ),
     }
 }
 
@@ -290,11 +332,7 @@ fn completion_item(lines: &LineIndex, item: Completion) -> CompletionItem {
     };
     let documentation = item.documentation.map(|contents| match contents {
         Contents::Markup { markdown, value } => Documentation::MarkupContent(MarkupContent {
-            kind: if markdown {
-                MarkupKind::Markdown
-            } else {
-                MarkupKind::PlainText
-            },
+            kind: markup_kind(markdown),
             value,
         }),
         Contents::Text(value) => Documentation::String(value),

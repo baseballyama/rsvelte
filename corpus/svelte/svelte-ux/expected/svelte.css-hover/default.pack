@@ -1,0 +1,161 @@
+# rsvelte pack 1
+=== 0 packages/svelte-ux/src/docs/Blockquote.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/docs/Layout.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/lib/components/ThemeInit.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/lib/components/TogglePanel.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/lib/components/ViewportCenter.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/_NavMenu.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/changelog/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/customization/+layout.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/AppBar/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Avatar/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Badge/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/BarStack/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Breadcrumb/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Button/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ButtonGroup/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Card/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Checkbox/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Collapse/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/CopyButton/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DateField/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DatePickerField/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DateRange/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/DateRangeField/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Dialog/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Drawer/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Duration/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ExpansionPanel/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Field/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Form/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Grid/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/GridTailwind/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Icon/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/InfiniteScroll/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Input/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Lazy/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ListItem/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Menu/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MenuButton/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MenuField/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MenuItem/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Month/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MonthList/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/MonthListByYear/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/NavItem/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Notification/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/NumberStepper/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Overflow/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Overlay/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Popover/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Progress/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ProgressCircle/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Radio/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/RangeField/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/RangeSlider/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ResponsiveMenu/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ScrollContainer/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Selection/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Settings/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Shine/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/SpringValue/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Stack/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/StackTailwind/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Steps/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/StoreSubscribe/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Switch/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Table/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TableOfContents/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Tabs/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TextField/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ThemeInit/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ThemeSwitch/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Tilt/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Timeline/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ToggleButton/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/ToggleGroup/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/Tooltip/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TreeList/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/TweenedValue/+page.svelte	hover.txt
+
+=== 0 packages/svelte-ux/src/routes/docs/components/YearList/+page.svelte	hover.txt
+

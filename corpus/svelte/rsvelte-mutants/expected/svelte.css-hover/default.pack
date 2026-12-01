@@ -1,0 +1,477 @@
+# rsvelte pack 1
+=== 0 animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	hover.txt
+
+=== 0 animotion/bind-sum/bind_invalid_expression/1aebddc9b32ae8b0.svelte	hover.txt
+
+=== 0 animotion/const-at-root/const_tag_invalid_placement/b399d6e564b0e75d.svelte	hover.txt
+
+=== 0 animotion/const-at-root/const_tag_invalid_placement/fbdc205b3b1919c1.svelte	hover.txt
+
+=== 56 animotion/drop-close/block_unclosed/257243e1793b9e85.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 animotion/drop-close/block_unclosed/3b318146e67b6801.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 animotion/drop-close/block_unclosed/66eeea51011c5566.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 animotion/drop-close/block_unclosed/bb8e0555be00a0a9.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 animotion/drop-close/block_unclosed/bc3529d510fb02f9.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 60 animotion/drop-close/element_unclosed/298b13dadbbb1994.svelte	error.txt
+`<div>` was left open
+https://svelte.dev/e/element_unclosed
+
+=== 62 animotion/drop-close/element_unclosed/4b1c8b9edfc6e77f.svelte	error.txt
+`<aside>` was left open
+https://svelte.dev/e/element_unclosed
+
+=== 70 animotion/duplicate-attribute/attribute_duplicate/0a8d05b68f7173bc.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 animotion/duplicate-attribute/attribute_duplicate/179533f38d9f3bee.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 animotion/duplicate-attribute/attribute_duplicate/37a8468299cb0fbf.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 animotion/duplicate-attribute/attribute_duplicate/4881734dd963ad28.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 animotion/duplicate-attribute/attribute_duplicate/a97fd4980c668486.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 animotion/duplicate-attribute/attribute_duplicate/c59c7906f2eac7f3.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 53 animotion/open-expression/expected_token/04a37a070739638b.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 animotion/open-expression/expected_token/4e279d268823aae0.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 65 animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	error.txt
+Unterminated string constant
+https://svelte.dev/e/js_parse_error
+
+=== 65 animotion/open-expression/js_parse_error/bf2dfbcca3b401fb.svelte	error.txt
+Unterminated string constant
+https://svelte.dev/e/js_parse_error
+
+=== 0 animotion/rune-in-template/state_invalid_placement/42391e3708aa7376.svelte	hover.txt
+
+=== 0 animotion/rune-in-template/state_invalid_placement/db5c203aaf8c5ef6.svelte	hover.txt
+
+=== 149 animotion/script-twice/script_duplicate/10566a228261770d.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 149 animotion/script-twice/script_duplicate/6b7b9879b366a353.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 54 animotion/swap-close/expected_token/41b1591f38d47f2f.svelte	error.txt
+Expected token if
+https://svelte.dev/e/expected_token
+
+=== 54 animotion/swap-close/expected_token/6aca7567d443f784.svelte	error.txt
+Expected token if
+https://svelte.dev/e/expected_token
+
+=== 56 animotion/swap-close/expected_token/72d2e2ad3b4a8060.svelte	error.txt
+Expected token each
+https://svelte.dev/e/expected_token
+
+=== 56 animotion/swap-close/expected_token/f82b6982cba413c7.svelte	error.txt
+Expected token each
+https://svelte.dev/e/expected_token
+
+=== 70 attractions/duplicate-attribute/attribute_duplicate/5ff1e1e04aad50be.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 attractions/duplicate-attribute/attribute_duplicate/aa679f9a03e81487.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 attractions/duplicate-attribute/attribute_duplicate/d3a4439dd06d6ad5.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 57 attractions/swap-close/expected_token/bc5f2234497403b0.svelte	error.txt
+Expected token await
+https://svelte.dev/e/expected_token
+
+=== 0 bits-ui/bind-sum/attribute_invalid_name/06880dae52249363.svelte	hover.txt
+
+=== 0 bits-ui/bind-sum/attribute_invalid_name/5591bc9ac0badcba.svelte	hover.txt
+
+=== 53 bits-ui/bind-sum/expected_token/f1c641d58729022f.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 56 bits-ui/drop-close/block_unclosed/04a0cecbbef640d1.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 bits-ui/drop-close/block_unclosed/0c0c1f0cf4f5aab0.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 bits-ui/drop-close/block_unclosed/52d8f12f9f89e4b2.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 bits-ui/drop-close/block_unclosed/53b47a9ebb0d59b8.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 bits-ui/drop-close/block_unclosed/edb20c83971d75fc.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 60 bits-ui/drop-close/expected_token/7152e920ef7ae04b.svelte	error.txt
+Expected token </style>
+https://svelte.dev/e/expected_token
+
+=== 60 bits-ui/drop-close/expected_token/9f40e77af21cc25d.svelte	error.txt
+Expected token </style>
+https://svelte.dev/e/expected_token
+
+=== 70 bits-ui/duplicate-attribute/attribute_duplicate/00775f1dd4da52f1.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 bits-ui/duplicate-attribute/attribute_duplicate/741147987ead288f.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 bits-ui/duplicate-attribute/attribute_duplicate/b47955a9b98ec15a.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 bits-ui/duplicate-attribute/attribute_duplicate/c1c2a259a99bfce6.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 bits-ui/duplicate-attribute/attribute_duplicate/f4f6da9a10d043e2.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 53 bits-ui/rune-in-template/expected_token/dc16ebc7943acc57.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 bits-ui/rune-in-template/expected_token/ece97342cd6fa900.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 59 bits-ui/swap-close/expected_token/1b7b7ce7f43051af.svelte	error.txt
+Expected token snippet
+https://svelte.dev/e/expected_token
+
+=== 55 bits-ui/swap-close/expected_token/2bd46aed566d11bc.svelte	error.txt
+Expected token key
+https://svelte.dev/e/expected_token
+
+=== 59 bits-ui/swap-close/expected_token/32c51c45000f5b2a.svelte	error.txt
+Expected token snippet
+https://svelte.dev/e/expected_token
+
+=== 55 bits-ui/swap-close/expected_token/c4fb13497ae43160.svelte	error.txt
+Expected token key
+https://svelte.dev/e/expected_token
+
+=== 117 cnblocks/drop-close/element_invalid_closing_tag/7bafc6617a5157e6.svelte	error.txt
+`</svelte:element>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 114 cnblocks/drop-close/element_invalid_closing_tag/fce097ac761af9df.svelte	error.txt
+`</svelte:head>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 60 cnblocks/drop-close/unexpected_eof/0c3e1a6ec645c96d.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 cnblocks/drop-close/unexpected_eof/23b79150accab06b.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 cnblocks/duplicate-attribute/expected_token/13ac5e85dcdb0ab7.svelte	error.txt
+Expected token =
+https://svelte.dev/e/expected_token
+
+=== 53 cnblocks/duplicate-attribute/expected_token/1ffa51762f62b706.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 cnblocks/duplicate-attribute/expected_token/7a556e431c90630e.svelte	error.txt
+Expected token =
+https://svelte.dev/e/expected_token
+
+=== 53 cnblocks/duplicate-attribute/expected_token/974dfe20e053c714.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 cnblocks/duplicate-attribute/expected_token/a22d6c3178e84aac.svelte	error.txt
+Expected token =
+https://svelte.dev/e/expected_token
+
+=== 68 cnblocks/script-twice/js_parse_error/5556caa365c1a1d9.svelte	error.txt
+Unterminated regular expression
+https://svelte.dev/e/js_parse_error
+
+=== 68 cnblocks/script-twice/js_parse_error/d18921f6ddf6dbf3.svelte	error.txt
+Unterminated regular expression
+https://svelte.dev/e/js_parse_error
+
+=== 70 edra/duplicate-attribute/attribute_duplicate/9c4d455d8348b5f1.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 108 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/5b0c8da3d20fe1a9.svelte	error.txt
+`<svelte:head>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 108 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/f07052f296a83c32.svelte	error.txt
+`<svelte:head>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 70 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/2cc474032a381180.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/95f644cb0ac55354.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/b214083851676a5c.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/ba965b44a8b21b2d.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/beaec40f4153cde7.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 0 eslint-plugin-svelte/duplicate-attribute/declaration_duplicate/c83689e9c0d7cc37.svelte	hover.txt
+
+=== 0 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/13ea2106dfb5027e.svelte	hover.txt
+
+=== 0 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/5b60fbfa5f089339.svelte	hover.txt
+
+=== 303 eslint-plugin-svelte/rune-in-template/svelte_options_invalid_customelement/9885ce99e4c41e74.svelte	error.txt
+"customElement" must be a string literal defining a valid custom element name or an object of the form { tag?: string; shadow?: "open" | "none" | `ShadowRootInit`; props?: { [key: string]: { attribute?: string; reflect?: boolean; type: .. } } }
+https://svelte.dev/e/svelte_options_invalid_customelement
+
+=== 57 eslint-plugin-svelte/swap-close/expected_token/a9278f39f5409db0.svelte	error.txt
+Expected token await
+https://svelte.dev/e/expected_token
+
+=== 0 flowbite-svelte/bind-sum/illegal_element_attribute/d373cfe71c3a6c7c.svelte	hover.txt
+
+=== 0 flowbite-svelte/duplicate-attribute/transition_duplicate/69f152299ced34d9.svelte	hover.txt
+
+=== 2752 joy-of-code/bind-sum/illegal_element_attribute/347b4013f7479821.svelte	hover.txt
+32:1 32:1-32:7 marked dc48135abb2e10ca
+32:7 32:1-32:7 marked dc48135abb2e10ca
+33:2 33:2-33:18 markdown 087030378d355ce5
+33:10 33:2-33:18 markdown 087030378d355ce5
+34:2 34:2-34:11 markdown 4887be07b242adaa
+34:5 34:2-34:11 markdown 4887be07b242adaa
+35:2 35:2-35:12 markdown 17e4e10758d72b88
+35:7 35:2-35:12 markdown 17e4e10758d72b88
+36:2 36:2-36:18 markdown 9b5b93cc6befd3e1
+36:11 36:2-36:18 markdown 9b5b93cc6befd3e1
+37:2 37:2-37:21 markdown 8a24fb45524924b4
+37:15 37:2-37:21 markdown 8a24fb45524924b4
+38:2 38:2-38:46 markdown c5cde87b0f1ea3bd
+38:9 38:2-38:46 markdown c5cde87b0f1ea3bd
+39:2 39:2-39:27 markdown f5d87eb78f886392
+39:11 39:2-39:27 markdown f5d87eb78f886392
+40:2 40:2-40:21 markdown 7ce2b98c1401a900
+40:15 40:2-40:21 markdown 7ce2b98c1401a900
+41:2 41:2-41:13 markdown 59cc5244bbbbd2dd
+41:9 41:2-41:13 markdown 59cc5244bbbbd2dd
+42:2 42:2-42:30 markdown 97a5fdcb7781b62c
+42:22 42:2-42:30 markdown 97a5fdcb7781b62c
+43:2 43:2-47:28 markdown 76405ffbd7d7428e
+43:12 43:2-47:28 markdown 76405ffbd7d7428e
+49:2 49:2-49:12 marked 0a8cba5023bf4651
+49:3 49:2-49:12 marked 0a8cba5023bf4651
+49:12 49:2-49:12 marked 0a8cba5023bf4651
+50:3 50:3-50:41 markdown 4ce119a38252a035
+50:19 50:3-50:41 markdown 4ce119a38252a035
+51:3 51:3-51:28 markdown 8e6072be2336815a
+51:8 51:3-51:28 markdown 8e6072be2336815a
+52:3 52:3-52:46 markdown a5301faf44e8d91a
+52:13 52:3-52:46 markdown a5301faf44e8d91a
+53:3 53:3-53:30 markdown 733b90eada2e757e
+53:18 53:3-53:30 markdown 733b90eada2e757e
+57:1 57:1-57:11 marked ba4729d635342b56
+57:11 57:1-57:11 marked ba4729d635342b56
+58:2 58:2-58:25 markdown 1a651cd6b9e94074
+58:17 58:2-58:25 markdown 1a651cd6b9e94074
+59:2 59:2-59:15 markdown 9c48a48d1ce19a1f
+59:9 59:2-59:15 markdown 9c48a48d1ce19a1f
+60:2 60:2-60:32 markdown 5d9092f96c57ea16
+60:17 60:2-60:32 markdown 5d9092f96c57ea16
+62:2 62:2-62:7 marked 30d70201ede8a8f6
+62:7 62:2-62:7 marked 30d70201ede8a8f6
+63:3 63:3-63:16 markdown 9c48a48d1ce19a1f
+63:10 63:3-63:16 markdown 9c48a48d1ce19a1f
+64:3 64:3-64:22 markdown 22bd5b873879e966
+64:14 64:3-64:22 markdown 22bd5b873879e966
+65:3 65:3-65:24 markdown 8f5b6e8f47444608
+65:6 65:3-65:24 markdown 8f5b6e8f47444608
+67:3 67:3-67:4 marked 5d5c12dc015cea59
+67:4 67:3-67:4 marked 5d5c12dc015cea59
+68:4 68:4-68:38 markdown 522fceb72b9f0d4d
+68:12 68:4-68:38 markdown 522fceb72b9f0d4d
+71:3 71:3-71:12 marked b7dbd28b810aff84
+71:4 71:3-71:12 marked b7dbd28b810aff84
+71:12 71:3-71:12 marked b7dbd28b810aff84
+72:4 72:4-72:17 markdown 5bfde335f709dfb9
+72:11 72:4-72:17 markdown 5bfde335f709dfb9
+76:2 76:2-76:5 marked 9594d887f54f5b04
+76:5 76:2-76:5 marked 9594d887f54f5b04
+77:3 77:3-77:16 markdown 9c48a48d1ce19a1f
+77:10 77:3-77:16 markdown 9c48a48d1ce19a1f
+78:3 78:3-78:24 markdown 8f5b6e8f47444608
+78:6 78:3-78:24 markdown 8f5b6e8f47444608
+
+=== 56 language-tools/drop-close/block_unclosed/43bd7f768610379b.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 56 language-tools/drop-close/block_unclosed/ebc798d0bcf81db0.svelte	error.txt
+Block was left open
+https://svelte.dev/e/block_unclosed
+
+=== 118 language-tools/drop-close/element_invalid_closing_tag/a5ca1f1b91573063.svelte	error.txt
+`</svelte:boundary>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 0 language-tools/duplicate-attribute/animation_duplicate/1ba73d2c465732ff.svelte	hover.txt
+
+=== 0 language-tools/duplicate-attribute/animation_duplicate/b0d71e2b6a1ed6ee.svelte	hover.txt
+
+=== 70 language-tools/duplicate-attribute/attribute_duplicate/492063be357dc570.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 language-tools/duplicate-attribute/attribute_duplicate/a0983945ad9573b4.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 0 language-tools/duplicate-attribute/declaration_duplicate/14a274839779d4b7.svelte	hover.txt
+
+=== 0 language-tools/duplicate-attribute/declaration_duplicate/f2387ee60051463c.svelte	hover.txt
+
+=== 110 layerchart/drop-close/svelte_meta_invalid_placement/541d4997192da810.svelte	error.txt
+`<svelte:window>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 108 originui-svelte/drop-close/svelte_meta_invalid_placement/d2e0fd2ece014682.svelte	error.txt
+`<svelte:head>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 53 shadcn-svelte/bind-sum/expected_token/ea39f15a51c4a775.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 108 svar-core/drop-close/svelte_meta_invalid_placement/5b881f08a9559cbd.svelte	error.txt
+`<svelte:head>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 108 svar-core/drop-close/svelte_meta_invalid_placement/5e682366181f7c35.svelte	error.txt
+`<svelte:head>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 108 svelte-bits/drop-close/svelte_meta_invalid_placement/d491bbb413e9d28f.svelte	error.txt
+`<svelte:head>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 87 svelte-eslint-parser/drop-close/tag_invalid_placement/aed3d470dae0873b.svelte	error.txt
+{@html ...} tag cannot be inside <textarea>
+https://svelte.dev/e/tag_invalid_placement
+
+=== 0 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/d3c6daadd11cfea8.svelte	hover.txt
+
+=== 0 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/da8d54d13a6ba686.svelte	hover.txt
+
+=== 106 svelte/drop-close/element_invalid_closing_tag/4f9ef3d5db8771f5.svelte	error.txt
+`</div>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 114 svelte/drop-close/element_invalid_closing_tag/87cd4e17776319cc.svelte	error.txt
+`</svelte:head>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 118 svelte/drop-close/element_invalid_closing_tag/ac13a599d66140ab.svelte	error.txt
+`</svelte:boundary>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 118 svelte/drop-close/element_invalid_closing_tag/c638d1ba9ae7923f.svelte	error.txt
+`</svelte:boundary>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 53 svelte/drop-close/js_parse_error/8ba02cb57beef12d.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 svelte/drop-close/node_invalid_placement/57677e348b5302b3.svelte	hover.txt
+
+=== 108 svelte/drop-close/svelte_meta_invalid_placement/da76a605eaf94d39.svelte	error.txt
+`<svelte:head>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 70 svelte/duplicate-attribute/attribute_duplicate/102b73aa6481d468.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 svelte/duplicate-attribute/attribute_duplicate/4bbd3e078729b0e5.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 svelte/duplicate-attribute/attribute_duplicate/783f314da31e52c7.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 70 svelte/duplicate-attribute/attribute_duplicate/f90ee7029ad30d7f.svelte	error.txt
+Attributes need to be unique
+https://svelte.dev/e/attribute_duplicate
+
+=== 102 svelte/rune-in-template/svelte_options_invalid_attribute_value/3192d662d0ff7a0c.svelte	error.txt
+Value must be true or false, if specified
+https://svelte.dev/e/svelte_options_invalid_attribute_value
+
+=== 102 svelte/rune-in-template/svelte_options_invalid_attribute_value/e9c2fb78b09368dc.svelte	error.txt
+Value must be true or false, if specified
+https://svelte.dev/e/svelte_options_invalid_attribute_value
+
+=== 303 svelte/rune-in-template/svelte_options_invalid_customelement/d283efd45d300c0f.svelte	error.txt
+"customElement" must be a string literal defining a valid custom element name or an object of the form { tag?: string; shadow?: "open" | "none" | `ShadowRootInit`; props?: { [key: string]: { attribute?: string; reflect?: boolean; type: .. } } }
+https://svelte.dev/e/svelte_options_invalid_customelement
+

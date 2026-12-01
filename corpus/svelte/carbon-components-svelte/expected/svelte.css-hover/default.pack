@@ -1,0 +1,1381 @@
+# rsvelte pack 1
+=== 0 docs/src/App.svelte	hover.txt
+
+=== 0 docs/src/components/ComponentTocLabel.svelte	hover.txt
+
+=== 0 docs/src/components/HomePageActions.svelte	hover.txt
+
+=== 0 docs/src/pages/[...404].svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Accordion/BatchDisableAccordion.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Accordion/ExpandableAccordion.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/BadgeIndicator/FormattedCount.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Breadcrumbs/Breadcrumbs.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/Breakpoint.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Breakpoint/BreakpointObserver.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Button/AdjacentIconOnlyButtons.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Button/ProgrammaticFocus.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Button/SelectedIconOnlyButton.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxGroupReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Checkbox/CheckboxReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Checkbox/MultipleCheckboxes.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ClickableTile/ReactiveClickableTile.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetAsync.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetCustomText.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetDisabledMulti.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetExpanded.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetFeedback.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideButtons.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideCopyButton.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetHideShowMore.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetInModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetMultiLine.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetOverride.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetPortalTooltip.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetRowCounts.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetSyntaxHighlight.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipAlignment.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipPosition.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CodeSnippet/CodeSnippetWrapText.svelte	hover.txt
+
+=== 163 docs/src/pages/framed/CodeSnippet/HiddenCodeSnippet.svelte	hover.txt
+26:2 26:2-26:9 marked 74389ccc0f7a0a21
+26:9 26:2-26:9 marked 74389ccc0f7a0a21
+27:4 27:4-27:17 markdown 9c48a48d1ce19a1f
+27:11 27:4-27:17 markdown 9c48a48d1ce19a1f
+
+=== 0 docs/src/pages/framed/ComboBox/AllowCustomValue.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ClearFilterOnOpen.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxClear.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxHighlightMatch.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ComboBoxPortalMenu.svelte	hover.txt
+
+=== 247 docs/src/pages/framed/ComboBox/ComboBoxSlot.svelte	hover.txt
+27:2 27:2-27:35 marked df05b1e1374b868f
+27:35 27:2-27:35 marked df05b1e1374b868f
+28:2 28:2-28:43 marked df05b1e1374b868f
+28:43 28:2-28:43 marked df05b1e1374b868f
+29:4 29:4-29:16 markdown 3afd81d167474656
+29:10 29:4-29:16 markdown 3afd81d167474656
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBox.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/FilterableComboBoxCustomLabel.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ReactiveComboBox.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/ScrollEndComboBox.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadComboBox.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/TypeaheadCustomFilter.svelte	hover.txt
+
+=== 247 docs/src/pages/framed/ComboBox/VirtualizeItemHeight.svelte	hover.txt
+31:2 31:2-31:35 marked df05b1e1374b868f
+31:35 31:2-31:35 marked df05b1e1374b868f
+32:2 32:2-32:43 marked df05b1e1374b868f
+32:43 32:2-32:43 marked df05b1e1374b868f
+33:4 33:4-33:16 markdown 3afd81d167474656
+33:10 33:4-33:16 markdown 3afd81d167474656
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeOverscan.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ComboBox/VirtualizeThreshold.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherConditional.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContentSwitcher/ContentSwitcherReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenu.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuNested.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuOptionProps.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuPreventDefault.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuRadioGroupNested.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuSelectableNested.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTarget.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ContextMenu/ContextMenuTargets.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonAsync.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonInModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonOverride.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CopyButton/CopyButtonPortalTooltip.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputAsync.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputInModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/CopyInput/CopyInputPortalTooltip.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableAppendColumns.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableColumnVisibility.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableCustomCellRowState.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCells.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableEditableCellsRefreshCells.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandIcon.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExpandableZebra.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableExport.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFilterMode.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableFooter.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableHeaderWidth.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonExpandableRows.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableNonSelectableRows.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTablePagination.svelte	hover.txt
+
+=== 332 docs/src/pages/framed/DataTable/DataTableRowClass.svelte	hover.txt
+76:2 76:2-76:20 marked df05b1e1374b868f
+76:20 76:2-76:20 marked df05b1e1374b868f
+77:4 77:4-77:39 markdown d7ed7b708bc8a5e3
+77:11 77:4-77:39 markdown d7ed7b708bc8a5e3
+80:2 80:2-80:52 marked df05b1e1374b868f
+80:52 80:2-80:52 marked df05b1e1374b868f
+81:4 81:4-81:52 markdown a0b141eb9b64695b
+81:15 81:4-81:52 markdown a0b141eb9b64695b
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortPreventDefault.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/DataTableSortProp.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/StickyHeaderMaxHeight.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeMaxVisibleRows.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizeOverscan.svelte	hover.txt
+
+=== 166 docs/src/pages/framed/DataTable/VirtualizeRowHeight.svelte	hover.txt
+42:2 42:2-42:65 marked df05b1e1374b868f
+42:65 42:2-42:65 marked df05b1e1374b868f
+43:4 43:4-43:16 markdown 3afd81d167474656
+43:10 43:4-43:16 markdown 3afd81d167474656
+
+=== 0 docs/src/pages/framed/DataTable/VirtualizedDataTable.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerAllowInput.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCalendarInstance.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCloseOnSelect.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerCustomFormat.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDialog.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerDisableAnimation.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerFlatpickrProps.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerLocale.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMinMax.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonth.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthCustomFormat.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerMonthProgrammatic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerNonEnglishLocale.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerPopover.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerProgrammatic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerRange.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerSingle.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYear.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/DatePicker/DatePickerYearProgrammatic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Dialog/Dialog.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogCloseTriggers.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Dialog/DialogPreventOutsideClick.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Dialog/ModalDialog.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Disclosure/ReactiveDisclosure.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Dropdown/DropdownPortalMenu.svelte	hover.txt
+
+=== 247 docs/src/pages/framed/Dropdown/DropdownSlot.svelte	hover.txt
+27:2 27:2-27:35 marked df05b1e1374b868f
+27:35 27:2-27:35 marked df05b1e1374b868f
+28:2 28:2-28:43 marked df05b1e1374b868f
+28:43 28:2-28:43 marked df05b1e1374b868f
+29:4 29:4-29:16 markdown 3afd81d167474656
+29:10 29:4-29:16 markdown 3afd81d167474656
+
+=== 0 docs/src/pages/framed/Dropdown/ScrollToSelected.svelte	hover.txt
+
+=== 247 docs/src/pages/framed/Dropdown/VirtualizeItemHeight.svelte	hover.txt
+26:2 26:2-26:35 marked df05b1e1374b868f
+26:35 26:2-26:35 marked df05b1e1374b868f
+27:2 27:2-27:43 marked df05b1e1374b868f
+27:43 27:2-27:43 marked df05b1e1374b868f
+28:4 28:4-28:16 markdown 3afd81d167474656
+28:10 28:4-28:16 markdown 3afd81d167474656
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeOverscan.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Dropdown/VirtualizeThreshold.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ExpandableTile/ExpandableTileReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderClearFiles.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderDropContainerValidation.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderMaxFileSize.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesCustom.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesPrepend.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPerFileStatus.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderPreventDuplicate.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FileUploader/FileUploaderProgrammaticInputAccess.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalBasic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDialog.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalDirection.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicAlign.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicWidth.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalOverflow.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalPopover.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FloatingPortal/FloatingPortalSlotDirection.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/FluidForm/FluidFormModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/AspectRatioColumns.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/CondensedGrid.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/FullWidthGrid.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/Grid.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/NarrowGrid.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/OffsetColumns.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/PaddedGrid.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Grid/ResponsiveGrid.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ImageLoader/ProgrammaticImageLoader.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/InlineNotification/InlineNotificationReusable.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Loading/Loading.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuBasic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuDirection.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicAlign.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuIntrinsicWidth.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDanger.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemDividers.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemIcons.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemNested.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuItemShortcuts.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuScrollable.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeLarge.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Menu/MenuSizeMedium.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonKeepOpen.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonRadioGroup.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MenuButton/MenuButtonScrollable.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonComposedModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/3ButtonModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalHideCloseButton.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPreventClose.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ComposedModalPrimaryButtonLoading.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerComposedModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/DangerModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthComposedModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/FullWidthModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/Modal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalButtonWithIcon.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalCustomFocus.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalExtraSmall.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalHideCloseButton.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalLarge.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalMultiple.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventClose.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPreventOutsideClick.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalPrimaryButtonLoading.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalScrollingContent.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalSmall.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithDropdowns.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ModalWithForm.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/PassiveModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Modal/ProgressModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectFuzzyFilter.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectHighlightMatch.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectPortalMenu.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSelectAll.svelte	hover.txt
+
+=== 413 docs/src/pages/framed/MultiSelect/MultiSelectSlot.svelte	hover.txt
+27:2 27:2-27:35 marked df05b1e1374b868f
+27:35 27:2-27:35 marked df05b1e1374b868f
+28:2 28:2-28:43 marked df05b1e1374b868f
+28:43 28:2-28:43 marked df05b1e1374b868f
+29:4 29:4-29:16 markdown 3afd81d167474656
+29:10 29:4-29:16 markdown 3afd81d167474656
+32:2 32:2-32:35 marked df05b1e1374b868f
+32:35 32:2-32:35 marked df05b1e1374b868f
+33:4 33:4-33:18 markdown 9c48a48d1ce19a1f
+33:11 33:4-33:18 markdown 9c48a48d1ce19a1f
+
+=== 0 docs/src/pages/framed/MultiSelect/MultiSelectSortedItems.svelte	hover.txt
+
+=== 413 docs/src/pages/framed/MultiSelect/VirtualizeItemHeight.svelte	hover.txt
+27:2 27:2-27:35 marked df05b1e1374b868f
+27:35 27:2-27:35 marked df05b1e1374b868f
+28:2 28:2-28:43 marked df05b1e1374b868f
+28:43 28:2-28:43 marked df05b1e1374b868f
+29:4 29:4-29:16 markdown 3afd81d167474656
+29:10 29:4-29:16 markdown 3afd81d167474656
+32:2 32:2-32:35 marked df05b1e1374b868f
+32:35 32:2-32:35 marked df05b1e1374b868f
+33:4 33:4-33:18 markdown 9c48a48d1ce19a1f
+33:11 33:4-33:18 markdown 9c48a48d1ce19a1f
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeOverscan.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/MultiSelect/VirtualizeThreshold.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueBasic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueDeduplication.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueMax.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueOffsets.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePersistent.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueuePosition.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueRemove.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NotificationQueue/NotificationQueueUpdate.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputDecimal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputEmpty.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/NumberInput/NumberInputStepperEvents.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuCancelableClose.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPortalMenu.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuPreventDefault.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/OverflowMenu/OverflowMenuScrollable.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Pagination/PageWindow.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/PaginationNav/PaginationNavReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/PasswordInput/ResetPasswordModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputBindable.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputProgrammatic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/PinCodeInput/PinCodeInputUx.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Popover/WithButton.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Portal/BasicPortal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Portal/ComposedModalPortal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTagPortal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Portal/CustomTargetPortal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Portal/ModalPortal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Portal/MultiplePortals.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ProgressIndicator/ProgrammaticProgressIndicator.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RadioButton/RadioButtonStandalone.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RadioTile/RadioTileReactiveOneWay.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveList.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListExpressive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListFlatArray.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrdered.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListOrderedNative.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/RecursiveList/RecursiveListStableKeys.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Search/SearchExpandableReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Search/SearchReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFilter.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/CustomFuzzyOptions.svelte	hover.txt
+
+=== 247 docs/src/pages/framed/SearchMenu/CustomHighlight.svelte	hover.txt
+47:2 47:2-47:6 marked 8aeccbf1ed16e0bf
+47:6 47:2-47:6 marked 8aeccbf1ed16e0bf
+48:4 48:4-48:23 markdown 9658abd1483a3653
+48:14 48:4-48:23 markdown 9658abd1483a3653
+49:4 49:4-49:18 markdown 8e6072be2336815a
+49:9 49:4-49:18 markdown 8e6072be2336815a
+
+=== 0 docs/src/pages/framed/SearchMenu/DefaultSearchMenu.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/DisabledItems.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/GroupedResults.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/RecentSearches.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SearchInputSkeleton.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeDecoupled.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraLarge.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeExtraSmall.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeLarge.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SizeSmall.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SearchMenu/SkeletonState.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Select/SelectReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SelectableTile/SelectableTileReactiveOneWay.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/SessionStorage/SessionStorageObject.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Stack/StackHorizontalGap.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Stack/StackVerticalGap.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/StructuredList/StructuredListMultiSelect.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsConditional.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissible.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleContainer.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsDismissibleIcons.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsNavigation.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflow.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowContainer.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowDismissible.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowIconOnly.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsOverflowTall.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tabs/TabsVerticalOverflow.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagIconReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tag/SelectableTagReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetCustomOverflowTooltip.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetDismissible.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetGap.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMaxVisible.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetMultiline.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TagSet/TagSetOverflow.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/Theme.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdown.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeDropdownCustom.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemePersist.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelect.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeSelectCustom.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggle.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeToggleCustom.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Theme/ThemeTokens.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/ToastNotification/ToastNotificationReusable.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Toggle/ToggleReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Toggletip/ToggletipReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchClear.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Toolbar/ToolbarSearchReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/Tooltip/TooltipReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionEvents.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TooltipIcon/TooltipIconReactive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeView.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewActive.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewAutoCollapse.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckbox.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxCompact.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCheckboxIndependent.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseAll.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCollapseNodes.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewCompact.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewEvents.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandAll.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpandNodes.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewExpanded.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterById.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFilterNodes.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewIcons.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewInlineEditing.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLazyLoad.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewLinks.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectDeep.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectNode.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewMultiselectShallow.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewPerformance.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNode.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewShowNodeOptions.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewSlot.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/TreeView/TreeViewVirtualizeLazy.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/Header.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderMultipleSwitcher.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNav.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavClassic.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavCustomBreakpoint.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavExternalLinks.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavFixed.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderNavRail.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSearchMenu.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSideNavItems.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderSwitcher.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderUtilities.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithModal.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/HeaderWithToast.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/PersistedHamburgerMenu.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenu.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuDefaultAvatar.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UIShell/ProfileMenuSimple.svelte	hover.txt
+
+=== 0 docs/src/pages/framed/UserAvatar/UserAvatarModal.svelte	hover.txt
+
+=== 0 docs/src/pages/index.svelte	hover.txt
+
+=== 0 e2e/fixtures/AccordionFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/AccordionNestedFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/BreadcrumbFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/BreakpointFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ButtonFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/CheckboxFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/CheckboxGroupFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ClickableTileFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ComboBoxFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ComboButtonFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ComposedModalFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ContainedListFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ContentSwitcherFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ContextMenuFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/CopyButtonFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/DataTableFixture.svelte	hover.txt
+
+=== 335 e2e/fixtures/DataTableOverflowMenuFixture.svelte	hover.txt
+69:2 69:2-69:11 marked 344b75dbbd20dd28
+69:11 69:2-69:11 marked 344b75dbbd20dd28
+70:4 70:4-70:17 markdown 9c48a48d1ce19a1f
+70:11 70:4-70:17 markdown 9c48a48d1ce19a1f
+71:4 71:4-71:15 markdown 8f5b6e8f47444608
+71:7 71:4-71:15 markdown 8f5b6e8f47444608
+72:4 72:4-72:23 markdown b8a696511dba3e3a
+72:17 72:4-72:23 markdown b8a696511dba3e3a
+
+=== 0 e2e/fixtures/DataTableVirtualFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/DatePickerFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/DatePickerTopLayerFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/DialogFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/DropdownFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ExpandableTileFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/FileUploaderAdvancedFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/FileUploaderFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/FloatingPortalDialogFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/FloatingPortalFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/FloatingPortalIntrinsicFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/FloatingPortalPopoverFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/InlineNotificationFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ItemsResyncFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/LinkFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/LocalStorageFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/MenuButtonFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ModalFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ModalWithDropdownsFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/MultiSelectFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/NotificationQueueFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/NumberInputFixture.svelte	hover.txt
+
+=== 421 e2e/fixtures/OverflowMenuFixture.svelte	hover.txt
+28:2 28:2-28:21 marked 9f711640022ea2b7
+28:21 28:2-28:21 marked 9f711640022ea2b7
+29:4 29:4-29:17 markdown c5cde87b0f1ea3bd
+29:11 29:4-29:17 markdown c5cde87b0f1ea3bd
+30:4 30:4-30:23 markdown 9658abd1483a3653
+30:14 30:4-30:23 markdown 9658abd1483a3653
+31:4 31:4-31:19 markdown 731e040c59d9c4eb
+31:10 31:4-31:19 markdown 731e040c59d9c4eb
+32:4 32:4-32:22 markdown 7ce2b98c1401a900
+32:17 32:4-32:22 markdown 7ce2b98c1401a900
+
+=== 0 e2e/fixtures/PaginationFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/PaginationNavFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/PasswordInputFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/PinCodeInputFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/PopoverFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/PortalFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ProgressIndicatorFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/RadioButtonGroupFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/RadioTileFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/RangeSliderFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/SearchFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/SearchMenuFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/SelectFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/SelectableTileFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/SessionStorageFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/SliderFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/StructuredListFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TabsFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TabsOverflowFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TagFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TextAreaFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TextInputFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ThemeFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TimePickerFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ToastNotificationFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/ToggleFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TooltipDefinitionModalFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TooltipFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TooltipIconFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TooltipIconModalFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TooltipIconReactiveFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TooltipNarrowContainerFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TreeViewFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TreeViewMultiselectFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/TreeViewVirtualizeFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/UIShellFixture.svelte	hover.txt
+
+=== 0 e2e/fixtures/UserAvatarGroupFixture.svelte	hover.txt
+
+=== 0 examples/rollup/src/App.svelte	hover.txt
+
+=== 0 examples/sveltekit/src/routes/+layout.svelte	hover.txt
+
+=== 0 examples/sveltekit/src/routes/+page.svelte	hover.txt
+
+=== 0 examples/vite/src/App.svelte	hover.txt
+
+=== 0 src/ContextMenu/ContextMenuDivider.svelte	hover.txt
+
+=== 0 src/UIShell/HeaderPanelDivider.svelte	hover.txt
+
+=== 0 src/UIShell/HeaderPanelLinks.svelte	hover.txt
+
+=== 0 src/UIShell/HeaderUtilities.svelte	hover.txt
+
+=== 0 src/UIShell/ProfileMenuDivider.svelte	hover.txt
+
+=== 0 src/UIShell/SideNavItems.svelte	hover.txt
+
+=== 0 tests/Accordion/Accordion.disabled.test.svelte	hover.txt
+
+=== 0 tests/Accordion/Accordion.programmatic.test.svelte	hover.txt
+
+=== 0 tests/Accordion/Accordion.single.test.svelte	hover.txt
+
+=== 0 tests/AspectRatio/AspectRatio.test.svelte	hover.txt
+
+=== 0 tests/BadgeIndicator/BadgeIndicator.test.svelte	hover.txt
+
+=== 0 tests/Box/Box.test.svelte	hover.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.ariaCurrent.test.svelte	hover.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.labelText.test.svelte	hover.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.noTrailingSlash.test.svelte	hover.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.size.test.svelte	hover.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton-sm.test.svelte	hover.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.skeleton.test.svelte	hover.txt
+
+=== 0 tests/Breadcrumb/Breadcrumb.test.svelte	hover.txt
+
+=== 0 tests/Breakpoint/Breakpoints.test.svelte	hover.txt
+
+=== 0 tests/Button/Button.test.svelte	hover.txt
+
+=== 0 tests/Button/ButtonPortalAdjacent.test.svelte	hover.txt
+
+=== 0 tests/Button/HeaderGlobalActionPortal.test.svelte	hover.txt
+
+=== 0 tests/Checkbox/Checkbox.skeleton.test.svelte	hover.txt
+
+=== 0 tests/Checkbox/Checkbox.slot.test.svelte	hover.txt
+
+=== 0 tests/Checkbox/CheckboxGroupStaticSelected.test.svelte	hover.txt
+
+=== 0 tests/Checkbox/CheckboxReadonlyChange.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCopyButton.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetCustomEvents.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandable.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetExpandedByDefault.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetInline.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetMultiline.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsButton.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSingle.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetRestPropsSpan.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithCustomCopyText.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithHideShowMore.test.svelte	hover.txt
+
+=== 0 tests/CodeSnippet/CodeSnippetWithWrapText.test.svelte	hover.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/ComboBox/ComboBox.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/ComboBox/ComboBox.slot.test.svelte	hover.txt
+
+=== 0 tests/ComboBox/ComboBoxDuplicateIds.test.svelte	hover.txt
+
+=== 0 tests/ComboBox/ComboBoxGenerics.test.svelte	hover.txt
+
+=== 0 tests/ComboBox/ComboBoxIconSlots.test.svelte	hover.txt
+
+=== 0 tests/ComboBox/ComboBoxItemIcon.test.svelte	hover.txt
+
+=== 0 tests/ComboButton/ComboButton.slot.test.svelte	hover.txt
+
+=== 0 tests/ComposedModal/ComposedModalFocusReturn.test.svelte	hover.txt
+
+=== 0 tests/ComposedModal/ComposedModalStacked.test.svelte	hover.txt
+
+=== 0 tests/ContainedList/ContainedList.labelChildren.test.svelte	hover.txt
+
+=== 0 tests/ContainedList/ContainedListItem.action.test.svelte	hover.txt
+
+=== 0 tests/ContainedList/ContainedListItem.href.test.svelte	hover.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.custom.test.svelte	hover.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.disabled.test.svelte	hover.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.iconOnlyMixed.test.svelte	hover.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrast.test.svelte	hover.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.lowContrastIconOnly.test.svelte	hover.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.nested.test.svelte	hover.txt
+
+=== 0 tests/ContentSwitcher/ContentSwitcher.size.test.svelte	hover.txt
+
+=== 0 tests/ContextMenu/ContextMenu.target.test.svelte	hover.txt
+
+=== 0 tests/ContextMenu/ContextMenuOption.slot.test.svelte	hover.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/CopyInput/CopyInput.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableCustomBoth.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableCustomDescription.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableCustomSlots.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableDeepNesting.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableExpandIcon.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableExpandableDuplicateIds.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableExplicitGenerics.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableHiddenColumnSearch.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableRefilterOnRowsChange.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DataTableSkeleton.test.svelte	hover.txt
+
+=== 0 tests/DataTable/DuplicateDataTables.test.svelte	hover.txt
+
+=== 0 tests/DataTable/ToolbarSearchGenerics.test.svelte	hover.txt
+
+=== 0 tests/DatePicker/DatePicker.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/DatePicker/DatePickerInput.slot.test.svelte	hover.txt
+
+=== 0 tests/Disclosure/DisclosureSummaryProp.test.svelte	hover.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/Dropdown/Dropdown.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/Dropdown/Dropdown.slot.test.svelte	hover.txt
+
+=== 0 tests/Dropdown/DropdownDuplicateIds.test.svelte	hover.txt
+
+=== 0 tests/Dropdown/DropdownGenerics.test.svelte	hover.txt
+
+=== 0 tests/Dropdown/DropdownIconSlots.test.svelte	hover.txt
+
+=== 0 tests/Dropdown/DropdownItemIcon.test.svelte	hover.txt
+
+=== 0 tests/FileUploader/FileUploaderButton.slot.test.svelte	hover.txt
+
+=== 0 tests/FileUploader/FileUploaderDropContainer.slot.test.svelte	hover.txt
+
+=== 0 tests/Heading/Heading.test.svelte	hover.txt
+
+=== 0 tests/IconIndicator/IconIndicator.test.svelte	hover.txt
+
+=== 0 tests/InlineLoading/InlineLoading.test.svelte	hover.txt
+
+=== 0 tests/InlineNotification/InlineNotificationActionHref.test.svelte	hover.txt
+
+=== 0 tests/InlineNotification/InlineNotificationCustom.test.svelte	hover.txt
+
+=== 0 tests/InlineNotification/InlineNotificationSubtitleSlot.test.svelte	hover.txt
+
+=== 0 tests/InlineNotification/InlineNotificationTitleSlot.test.svelte	hover.txt
+
+=== 0 tests/Link/Link.test.svelte	hover.txt
+
+=== 0 tests/Link/OutboundLink.test.svelte	hover.txt
+
+=== 0 tests/Loading/Loading.test.svelte	hover.txt
+
+=== 0 tests/LocalStorage/LocalStorage.test.svelte	hover.txt
+
+=== 0 tests/Menu/MenuItem.slot.test.svelte	hover.txt
+
+=== 0 tests/Menu/MenuItem.test.svelte	hover.txt
+
+=== 0 tests/MenuButton/MenuButton.slot.test.svelte	hover.txt
+
+=== 0 tests/Modal/ModalFocusReturn.test.svelte	hover.txt
+
+=== 0 tests/Modal/ModalStacked.test.svelte	hover.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/MultiSelect/MultiSelect.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/MultiSelect/MultiSelect.slot.test.svelte	hover.txt
+
+=== 0 tests/MultiSelect/MultiSelectDuplicateIds.test.svelte	hover.txt
+
+=== 0 tests/MultiSelect/MultiSelectGenerics.test.svelte	hover.txt
+
+=== 0 tests/MultiSelect/MultiSelectItemToStringId.test.svelte	hover.txt
+
+=== 0 tests/NumberInput/NumberInput.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/NumberInput/NumberInputCustom.test.svelte	hover.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.allDisabled.test.svelte	hover.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabled.test.svelte	hover.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.disabledLink.test.svelte	hover.txt
+
+=== 0 tests/OverflowMenu/OverflowMenu.preventDefault.test.svelte	hover.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuItem.icons.test.svelte	hover.txt
+
+=== 0 tests/OverflowMenu/OverflowMenuPrimaryFocus.test.svelte	hover.txt
+
+=== 0 tests/PasswordInput/PasswordInput.slot.test.svelte	hover.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/PinCodeInput/PinCodeInput.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/Portal/Portal.multiple.test.svelte	hover.txt
+
+=== 0 tests/ProgressBar/ProgressBar.slot.test.svelte	hover.txt
+
+=== 0 tests/ProgressBar/ProgressBar.test.svelte	hover.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepIconSlot.test.svelte	hover.txt
+
+=== 0 tests/ProgressIndicator/ProgressStepStandalone.test.svelte	hover.txt
+
+=== 0 tests/RadioButton/RadioButtonCustom.test.svelte	hover.txt
+
+=== 0 tests/RadioButton/RadioButtonReadonlyChange.test.svelte	hover.txt
+
+=== 0 tests/RadioTile/RadioTile.group.test.svelte	hover.txt
+
+=== 0 tests/RadioTile/RadioTile.single.test.svelte	hover.txt
+
+=== 0 tests/RadioTile/RadioTileCustom.test.svelte	hover.txt
+
+=== 0 tests/RecursiveList/RecursiveList.hierarchy.test.svelte	hover.txt
+
+=== 0 tests/RecursiveList/RecursiveList.test.svelte	hover.txt
+
+=== 0 tests/Search/Search.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/Search/Search.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/Search/Search.slot.test.svelte	hover.txt
+
+=== 0 tests/Search/SearchSkeleton.test.svelte	hover.txt
+
+=== 0 tests/SearchMenu/SearchMenuSkeleton.test.svelte	hover.txt
+
+=== 0 tests/Select/Select.falsy.test.svelte	hover.txt
+
+=== 0 tests/Select/Select.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/Select/Select.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/Select/Select.skeleton.test.svelte	hover.txt
+
+=== 0 tests/Select/Select.slot.test.svelte	hover.txt
+
+=== 0 tests/SessionStorage/SessionStorage.test.svelte	hover.txt
+
+=== 0 tests/ShapeIndicator/ShapeIndicator.test.svelte	hover.txt
+
+=== 0 tests/Snippets/Snippets.test.svelte	hover.txt
+
+=== 0 tests/Stack/Stack.test.svelte	hover.txt
+
+=== 0 tests/StructuredList/StructuredListCustom.test.svelte	hover.txt
+
+=== 0 tests/StructuredList/StructuredListCustomIcon.test.svelte	hover.txt
+
+=== 0 tests/StructuredList/StructuredListInputStandalone.test.svelte	hover.txt
+
+=== 0 tests/Tabs/TabIconSecondaryLabel.test.svelte	hover.txt
+
+=== 0 tests/Tabs/TabSecondaryLabel.test.svelte	hover.txt
+
+=== 0 tests/Tabs/TabsAllDisabled.test.svelte	hover.txt
+
+=== 0 tests/Tag/SelectableTag.test.svelte	hover.txt
+
+=== 0 tests/Tag/Tag.test.svelte	hover.txt
+
+=== 0 tests/TagSet/TagSet.customTooltip.test.svelte	hover.txt
+
+=== 0 tests/Text/Text.test.svelte	hover.txt
+
+=== 0 tests/TextArea/TextArea.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/TextArea/TextArea.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/TextArea/TextAreaCustom.test.svelte	hover.txt
+
+=== 0 tests/TextInput/TextInput.fluidSkeleton.test.svelte	hover.txt
+
+=== 0 tests/TextInput/TextInputCustom.test.svelte	hover.txt
+
+=== 0 tests/TextInput/TextInputInlineLabelChildren.test.svelte	hover.txt
+
+=== 0 tests/Theme/ThemeDropdown.test.svelte	hover.txt
+
+=== 0 tests/Theme/ThemeDropdownCustom.test.svelte	hover.txt
+
+=== 0 tests/Theme/ThemeSelect.test.svelte	hover.txt
+
+=== 0 tests/Theme/ThemeSelectCustom.test.svelte	hover.txt
+
+=== 0 tests/Theme/ThemeSelectExported.svelte	hover.txt
+
+=== 0 tests/Theme/ThemeToggle.test.svelte	hover.txt
+
+=== 0 tests/Theme/ThemeToggleCustom.test.svelte	hover.txt
+
+=== 0 tests/Tile/RadioTileStandalone.test.svelte	hover.txt
+
+=== 0 tests/Tile/SelectableTileGroup.slot.test.svelte	hover.txt
+
+=== 0 tests/Tile/SelectableTileStandalone.test.svelte	hover.txt
+
+=== 0 tests/Tile/Tile.test.svelte	hover.txt
+
+=== 0 tests/Tile/TileGroup.slot.test.svelte	hover.txt
+
+=== 0 tests/TimePicker/TimePicker.fluidForm.test.svelte	hover.txt
+
+=== 0 tests/TimePicker/TimePickerSelect.slot.test.svelte	hover.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCaptionSlot.test.svelte	hover.txt
+
+=== 0 tests/ToastNotification/ToastNotificationCustom.test.svelte	hover.txt
+
+=== 0 tests/ToastNotification/ToastNotificationSubtitleSlot.test.svelte	hover.txt
+
+=== 0 tests/ToastNotification/ToastNotificationTitleSlot.test.svelte	hover.txt
+
+=== 0 tests/Toggle/ToggleSkeleton.slot.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipAlignments.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipCustomContent.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipCustomIcon.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipDefault.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipDirections.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipEvents.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipFooterFocus.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipFooterStandalone.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipHideIcon.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipNoLabel.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipOpen.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipPortalDirections.test.svelte	hover.txt
+
+=== 0 tests/Tooltip/TooltipTwoInstancesFocus.test.svelte	hover.txt
+
+=== 0 tests/TooltipDefinition/TooltipDefinitionPortal.test.svelte	hover.txt
+
+=== 0 tests/TooltipIcon/TooltipIconPortal.test.svelte	hover.txt
+
+=== 0 tests/TreeView/TreeView.getNode.test.svelte	hover.txt
+
+=== 0 tests/TreeView/TreeView.showNode.idEscape.test.svelte	hover.txt
+
+=== 0 tests/TreeView/TreeView.slot.test.svelte	hover.txt
+
+=== 0 tests/TreeView/TreeViewDuplicateIds.test.svelte	hover.txt
+
+=== 0 tests/UIShell/Header.slot.test.svelte	hover.txt
+
+=== 0 tests/UIShell/HeaderAction.slot.test.svelte	hover.txt
+
+=== 0 tests/UIShell/HeaderGlobalAction.badge.test.svelte	hover.txt
+
+=== 0 tests/UIShell/HeaderNavItemIcon.test.svelte	hover.txt
+
+=== 0 tests/UIShell/HeaderNavKeyboard.test.svelte	hover.txt
+
+=== 0 tests/UIShell/HeaderSearchIcon.test.svelte	hover.txt
+
+=== 0 tests/UIShell/HeaderSwitcher.test.svelte	hover.txt
+
+=== 0 tests/UIShell/HeaderUtilities.test.svelte	hover.txt
+
+=== 0 tests/UIShell/ProfileMenuHeader.test.svelte	hover.txt
+
+=== 0 tests/UIShell/ProfileMenuItem.test.svelte	hover.txt
+
+=== 0 tests/UIShell/ProfileMenuList.test.svelte	hover.txt
+
+=== 0 tests/UserAvatar/UserAvatar.test.svelte	hover.txt
+
+=== 0 tests/UserAvatarGroup/UserAvatarGroup.test.svelte	hover.txt
+

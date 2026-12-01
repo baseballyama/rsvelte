@@ -1,0 +1,33 @@
+# rsvelte pack 1
+=== 0 src/routes/+layout.svelte	hover.txt
+
+=== 0 src/routes/+page.svelte	hover.txt
+
+=== 0 src/routes/components/sections/additional-styling.svelte	hover.txt
+
+=== 0 src/routes/components/sections/animating-icons.svelte	hover.txt
+
+=== 0 src/routes/components/sections/basic-use.svelte	hover.txt
+
+=== 0 src/routes/components/sections/duotone-icons.svelte	hover.txt
+
+=== 0 src/routes/components/sections/installation.svelte	hover.txt
+
+=== 0 src/routes/components/sections/layering-and-text.svelte	hover.txt
+
+=== 0 src/routes/components/sections/power-transforms.svelte	hover.txt
+
+=== 0 src/routes/docs.svelte	hover.txt
+
+=== 447 src/routes/showcase.svelte	hover.txt
+180:2 180:2-180:6 marked 610fa02daef6ec9f
+180:6 180:2-180:6 marked 610fa02daef6ec9f
+181:4 181:4-181:18 markdown 8e6072be2336815a
+181:9 181:4-181:18 markdown 8e6072be2336815a
+182:4 182:4-182:38 markdown 11ff9b2a2d5e623e
+182:13 182:4-182:38 markdown 11ff9b2a2d5e623e
+187:6 187:6-187:30 markdown ec71819de422c546
+187:12 187:6-187:30 markdown ec71819de422c546
+191:6 191:6-191:33 markdown ec71819de422c546
+191:12 191:6-191:33 markdown ec71819de422c546
+

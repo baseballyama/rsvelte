@@ -1,0 +1,41 @@
+# rsvelte pack 1
+=== 0 examples/basic-routing/src/App.svelte	hover.txt
+
+=== 0 examples/basic-routing/src/routes/Home.svelte	hover.txt
+
+=== 0 examples/basic-routing/src/routes/Name.svelte	hover.txt
+
+=== 0 examples/basic-routing/src/routes/NotFound.svelte	hover.txt
+
+=== 0 examples/basic-routing/src/routes/Wild.svelte	hover.txt
+
+=== 0 examples/dynamic-imports/src/App.svelte	hover.txt
+
+=== 0 examples/dynamic-imports/src/routes/Home.svelte	hover.txt
+
+=== 0 examples/dynamic-imports/src/routes/Loading.svelte	hover.txt
+
+=== 0 examples/dynamic-imports/src/routes/Wild.svelte	hover.txt
+
+=== 0 src/Router.svelte	hover.txt
+
+=== 0 test/app/src/routes/Catalog.svelte	hover.txt
+
+=== 0 test/app/src/routes/Foo.svelte	hover.txt
+
+=== 0 test/app/src/routes/Home.svelte	hover.txt
+
+=== 0 test/app/src/routes/Loading.svelte	hover.txt
+
+=== 0 test/app/src/routes/Lucky.svelte	hover.txt
+
+=== 0 test/app/src/routes/Name.svelte	hover.txt
+
+=== 0 test/app/src/routes/Nested.svelte	hover.txt
+
+=== 0 test/app/src/routes/NotFound.svelte	hover.txt
+
+=== 0 test/app/src/routes/Regex.svelte	hover.txt
+
+=== 0 test/app/src/routes/Wild.svelte	hover.txt
+

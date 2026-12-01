@@ -27,6 +27,7 @@ pub fn register(registry: &mut Registry) {
     rsvelte_svelte_syntax::register(registry);
     registry.task(completion::Completions);
     registry.task(stylesheet::folding::StylesheetFolding);
+    registry.task(stylesheet::hover::StylesheetHovers);
     registry.task(stylesheet::symbols::StylesheetSymbols);
     registry.task(folding::Folding);
     registry.task(hover::Hovers);

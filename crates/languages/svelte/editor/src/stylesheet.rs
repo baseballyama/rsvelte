@@ -2,10 +2,13 @@
 //! part shows it.
 
 use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_svelte_syntax::syntax_tree::Component;
 
+mod facts;
 pub mod folding;
+pub mod hover;
 pub mod symbols;
 
 /// The style sheet the server reads as CSS; `Ok(None)` without a `<style>`.
@@ -33,6 +36,26 @@ pub fn of<'c>(component: &'c Component, text: &str) -> Result<Option<&'c StyleSh
         ));
     }
     style.sheet.as_ref().map(Some).map_err(Clone::clone)
+}
+
+/// `span` from its first token that is not a comment, where the server's node starts.
+fn without_leading_comments(span: Span, sheet: &StyleSheet) -> Span {
+    let mut start = span.start_offset;
+    let first = sheet.comments.partition_point(|c| c.start_offset < start);
+    for comment in &sheet.comments[first..] {
+        if comment.start_offset != start || comment.end_offset > span.end_offset {
+            break;
+        }
+        start = comment.end_offset;
+        // The whitespace after the comment.
+        if let Ok(space) = sheet
+            .whitespace
+            .binary_search_by_key(&start, |w| w.start_offset)
+        {
+            start = sheet.whitespace[space].end_offset.min(span.end_offset);
+        }
+    }
+    Span::new(start, span.end_offset)
 }
 
 #[cfg(test)]

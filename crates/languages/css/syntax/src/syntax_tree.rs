@@ -154,7 +154,7 @@ pub enum Simple {
     Attribute {
         span: Span,
         name: Span,
-        matcher: Option<(AttributeOperator, Span)>,
+        matcher: Option<Matcher>,
         insensitive: Option<bool>,
     },
     PseudoClass {
@@ -169,6 +169,16 @@ pub enum Simple {
         /// Its argument, which only lint reads: the compiler leaves it as Svelte does.
         selectors: Box<[ComplexSelector]>,
     },
+}
+
+/// The operator of an attribute selector and the value it compares with.
+#[derive(Debug, Clone, Copy)]
+pub struct Matcher {
+    pub operator: AttributeOperator,
+    /// Without the quotes of a string.
+    pub value: Span,
+    /// The value is a string, as an editor's preview shows it without reading its escapes.
+    pub quoted: bool,
 }
 
 #[derive(Debug, Clone, Copy)]

@@ -85,7 +85,7 @@ fn visit(
                 keyframes,
                 ..
             } => {
-                let prelude = without_leading_comments(*prelude, sheet).text(text);
+                let prelude = super::without_leading_comments(*prelude, sheet).text(text);
                 let named = match name.text(text) {
                     "media" => Some((format!("@media {prelude}"), SymbolKind::Module)),
                     "scope" if prelude.is_empty() => {
@@ -107,25 +107,4 @@ fn visit(
         let in_style_rule = matches!(rule.kind, RuleKind::Style { .. });
         visit(&rule.children, sheet, text, in_style_rule, out);
     }
-}
-
-/// `prelude` from its first token that is not a comment, where the server's media list starts.
-fn without_leading_comments(prelude: Span, sheet: &StyleSheet) -> Span {
-    let mut start = prelude.start_offset;
-    let first = sheet.comments.partition_point(|c| c.start_offset < start);
-    for comment in &sheet.comments[first..] {
-        if comment.start_offset != start || comment.end_offset > prelude.end_offset {
-            break;
-        }
-        start = comment.end_offset;
-        // The whitespace after the comment.
-        if let Ok(space) = sheet
-            .whitespace
-            .binary_search_by_key(&start, |w| w.start_offset)
-        {
-            let space = sheet.whitespace[space];
-            start = space.end_offset.min(prelude.end_offset);
-        }
-    }
-    Span::new(start, prelude.end_offset)
 }
