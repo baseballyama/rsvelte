@@ -69,6 +69,14 @@ interface HtmlPlugin {
 	doHover(document: ServerDocument, position: Position): Hover | null;
 }
 
+/** The plugin that reads a component's markup with the Svelte compiler. */
+interface SveltePlugin {
+	getSelectionRange(document: ServerDocument, position: Position): Promise<SelectionRange | null>;
+	getSvelteDoc(document: ServerDocument): Promise<{ getCompiled(): Promise<unknown> }>;
+	/** Each document's compiled component, which the plugin keeps until it is cleared. */
+	docManager: Map<ServerDocument, unknown>;
+}
+
 /** The plugin that reads a component's style sheet. */
 export interface CssPlugin {
 	getFoldingRanges(document: ServerDocument): FoldingRange[];
@@ -122,6 +130,7 @@ interface Modules {
 	documents: Documents;
 	html: HtmlPlugin;
 	css: CssPlugin;
+	svelte: SveltePlugin;
 }
 
 let modules: Modules | undefined;
@@ -160,6 +169,9 @@ function server(): Modules {
 			services: unknown,
 		) => CssPlugin;
 	};
+	const { SveltePlugin } = load(path.join(SOURCE, 'plugins/svelte/SveltePlugin.js')) as {
+		SveltePlugin: new (config: unknown) => SveltePlugin;
+	};
 	const { createLanguageServices } = load(path.join(SOURCE, 'plugins/css/service.js')) as {
 		createLanguageServices: (options: { clientCapabilities: unknown }) => unknown;
 	};
@@ -184,6 +196,7 @@ function server(): Modules {
 		documents,
 		html: new HTMLPlugin(documents, config, undefined, []),
 		css: new CSSPlugin(documents, config, [], services),
+		svelte: new SveltePlugin(config),
 	};
 	return modules;
 }
@@ -227,14 +240,15 @@ export async function withDocumentAsync<T>(
 export async function withDocumentLater<T>(
 	filename: string,
 	text: string,
-	read: (html: HtmlPlugin, opened: ServerDocument) => Promise<T>,
+	read: (html: HtmlPlugin, opened: ServerDocument, svelte: SveltePlugin) => Promise<T>,
 ): Promise<T> {
-	const { documents, html } = server();
+	const { documents, html, svelte } = server();
 	const uri = pathToFileURL(path.resolve(import.meta.dirname, '../generated/units', filename)).href;
 	const opened = documents.openClientDocument({ uri, text });
 	try {
-		return await read(html, opened);
+		return await read(html, opened, svelte);
 	} finally {
+		svelte.docManager.delete(opened);
 		documents.closeDocument(uri);
 	}
 }
