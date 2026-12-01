@@ -36,7 +36,7 @@ const version = (installed: string): string =>
 	JSON.parse(readFileSync(path.join(installed, 'package.json'), 'utf8')).version;
 
 // A Rust string literal: JSON's escapes, with each `\uXXXX` and `\b` or `\f` spelled as Rust does.
-const string = (text: string): string =>
+export const string = (text: string): string =>
 	`"${[...text]
 		.map((c) => {
 			if (c === '"' || c === '\\') return `\\${c}`;

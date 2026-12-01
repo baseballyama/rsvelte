@@ -3,8 +3,8 @@
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_stylesheet_syntax::syntax_tree::{
-    AttributeOperator, Combinator, ComplexSelector, Declaration, RelativeSelector, Rule, RuleKind,
-    Simple,
+    AttributeOperator, Combinator, ComplexSelector, Declaration, Matcher, RelativeSelector, Rule,
+    RuleKind, Simple,
 };
 
 use super::Printer;
@@ -241,7 +241,10 @@ impl Printer<'_> {
             } => {
                 self.out.key("type").string("AttributeSelector");
                 self.out.key("name").string(sheet.text(*name, source));
-                if let Some((operator, value)) = matcher {
+                if let Some(Matcher {
+                    operator, value, ..
+                }) = matcher
+                {
                     let operator = match operator {
                         AttributeOperator::Equal => "=",
                         AttributeOperator::Includes => "~=",

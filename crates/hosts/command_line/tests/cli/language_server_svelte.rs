@@ -109,6 +109,56 @@ fn an_element_shows_the_documentation_the_official_language_server_shows() {
 }
 
 #[test]
+fn a_style_sheet_shows_what_the_official_language_server_shows() {
+    let root = Scratch::new(&[("src/App.svelte", APP)]);
+    let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
+    let app = root.join("src/App.svelte");
+    client.open(&app, APP);
+    let hover = |client: &mut Client, line: u32, character: u32| {
+        client.request(
+            "textDocument/hover",
+            &json!({ "textDocument": { "uri": uri(&app) },
+                     "position": { "line": line, "character": character } }),
+        )
+    };
+    let range = |start: [u32; 2], end: [u32; 2]| {
+        json!({ "start": { "line": start[0], "character": start[1] },
+                "end": { "line": end[0], "character": end[1] } })
+    };
+    // What svelte-language-server 0.18.6 answers a client that shows no markdown: a selector's
+    // element and specificity, and a property's documentation over its declaration.
+    assert_eq!(
+        hover(&mut client, 12, 1),
+        json!({
+            "contents": [
+                "<p>",
+                concat!(
+                    "[Selector Specificity]",
+                    "(https://developer.mozilla.org/docs/Web/CSS/Specificity)",
+                    ": (0, 0, 1)",
+                ),
+            ],
+            "range": range([12, 1], [12, 2]),
+        }),
+    );
+    assert_eq!(
+        hover(&mut client, 13, 2),
+        json!({
+            "contents": {
+                "kind": "plaintext",
+                "value": "Sets the color of an element's text\n\nWidely available across major \
+                          browsers (Baseline since 2015)\n\nSyntax: <color>\n\nMDN Reference: \
+                          https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/color",
+            },
+            "range": range([13, 2], [13, 12]),
+        }),
+    );
+    // Between the selector and its block, the server's CSS part shows nothing.
+    assert_eq!(hover(&mut client, 12, 3), json!(null));
+    client.exit();
+}
+
+#[test]
 fn an_element_completes_as_the_official_language_server_completes_it() {
     const TYPED: &str = "<div>\n\t<d\n</div>\n";
     let root = Scratch::new(&[("src/App.svelte", APP), ("src/Typed.svelte", TYPED)]);

@@ -169,14 +169,9 @@ impl Task for Hovers {
     }
 }
 
-/// Each hover at the places the oracle asks at, a line each: where it was asked, the text it
-/// covers, its kind and the sha256 of its contents, as the oracle writes them.
+/// Each hover at the places the oracle asks at, a line each, as [`line`] writes it.
 fn listed(component: &Component, text: &str) -> String {
     let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
-    let at = |byte: u32| {
-        let at = lines.line_column(byte);
-        format!("{}:{}", at.line - 1, at.column)
-    };
     let markup = Markup::new(component, text);
     let mut out = String::new();
     for offset in crate::asked::asked(component, text) {
@@ -194,15 +189,32 @@ fn listed(component: &Component, text: &str) -> String {
             } => ("plaintext", value),
             Contents::Text(value) => ("text", value),
         };
-        let (start, end) = (at(span.start_offset), at(span.end_offset));
-        // Writing to a `String` cannot fail.
-        _ = write!(out, "{} {start}-{end} {kind} ", at(offset));
-        for byte in &Sha256::digest(value.as_bytes())[..8] {
-            _ = write!(out, "{byte:02x}");
-        }
-        out.push('\n');
+        line(&mut out, &lines, offset, span, kind, value);
     }
     out
+}
+
+/// A hover's line, as the oracle writes it: where it was asked, the text it covers, its kind and
+/// the sha256 of its contents.
+pub(crate) fn line(
+    out: &mut String,
+    lines: &LineIndex,
+    offset: u32,
+    span: Span,
+    kind: &str,
+    value: &str,
+) {
+    let at = |byte: u32| {
+        let at = lines.line_column(byte);
+        format!("{}:{}", at.line - 1, at.column)
+    };
+    let (start, end) = (at(span.start_offset), at(span.end_offset));
+    // Writing to a `String` cannot fail.
+    _ = write!(out, "{} {start}-{end} {kind} ", at(offset));
+    for byte in &Sha256::digest(value.as_bytes())[..8] {
+        _ = write!(out, "{byte:02x}");
+    }
+    out.push('\n');
 }
 
 #[cfg(test)]
