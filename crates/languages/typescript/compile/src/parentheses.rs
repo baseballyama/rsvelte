@@ -6,8 +6,9 @@
 
 use oxc_allocator::{Allocator, TakeIn};
 use oxc_ast::ast::{
-    ArrowFunctionExpression, AssignmentTarget, ChainElement, ExportDefaultDeclarationKind,
-    Expression, ExpressionStatement, MemberExpression, SimpleAssignmentTarget,
+    ArrowFunctionExpression, AssignmentTarget, CallExpression, ChainElement,
+    ExportDefaultDeclarationKind, Expression, ExpressionStatement, MemberExpression,
+    SimpleAssignmentTarget,
 };
 use oxc_ast::builder::AstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
@@ -16,7 +17,9 @@ use oxc_span::GetSpan;
 /// Drops each pair TypeScript's `visitParenthesizedExpression` drops.
 ///
 /// That is one whose expression, through more pairs, is an `as`, a `<T>` or a `satisfies`
-/// (`src/compiler/transformers/ts.ts:1691-1720`). It runs before the types go, as it reads them.
+/// (`src/compiler/transformers/ts.ts:1691-1720`). An optional chain a pair was dropped around joins
+/// an optional link after it, as `parenthesizeLeftSideOfAccess` adds no pair there. It runs before
+/// the types go, as it reads them.
 pub struct AroundAssertions<'a> {
     allocator: &'a Allocator,
 }
@@ -25,6 +28,29 @@ impl<'a> AroundAssertions<'a> {
     #[must_use]
     pub const fn new(allocator: &'a Allocator) -> Self {
         Self { allocator }
+    }
+}
+
+impl<'a> AroundAssertions<'a> {
+    /// Joins the optional chain that `object`, the left side of an optional link, asserts a type
+    /// of. An instantiation is no left-hand side to TypeScript, which adds a pair around it.
+    fn join(&self, object: &mut Expression<'a>) {
+        let asserted = match object {
+            Expression::TSAsExpression(e) => &mut e.expression,
+            Expression::TSSatisfiesExpression(e) => &mut e.expression,
+            Expression::TSNonNullExpression(e) => &mut e.expression,
+            Expression::TSTypeAssertion(e) => &mut e.expression,
+            Expression::ChainExpression(chain) => {
+                *object = match chain.expression.take_in(&self.allocator) {
+                    ChainElement::CallExpression(call) => Expression::CallExpression(call),
+                    ChainElement::TSNonNullExpression(e) => Expression::TSNonNullExpression(e),
+                    element => element.into_member_expression().into(),
+                };
+                return;
+            }
+            _ => return,
+        };
+        self.join(asserted);
     }
 }
 
@@ -42,6 +68,20 @@ impl<'a> VisitMut<'a> for AroundAssertions<'a> {
             *it = parenthesized.expression.take_in(&self.allocator);
         }
         walk_mut::walk_expression(self, it);
+    }
+
+    fn visit_call_expression(&mut self, it: &mut CallExpression<'a>) {
+        walk_mut::walk_call_expression(self, it);
+        if it.optional {
+            self.join(&mut it.callee);
+        }
+    }
+
+    fn visit_member_expression(&mut self, it: &mut MemberExpression<'a>) {
+        walk_mut::walk_member_expression(self, it);
+        if it.optional() {
+            self.join(it.object_mut());
+        }
     }
 }
 
