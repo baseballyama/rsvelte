@@ -220,10 +220,14 @@ const RECOVERED_WHOLE: [u32; 20] = [
 ];
 
 /// Whether oxc's `program` recovered from an error of tsc's `code` at `at` holds all of the code.
-/// A function declared as a statement's body, which oxc reports without a code, stays in it.
+/// A function declared as a statement's body and a regular expression's pattern, which oxc reports
+/// without a code, stay in it.
 fn recovered_whole(code: Option<u32>, at: u32, program: &Program<'_>) -> bool {
     code.map_or_else(
-        || rsvelte_typescript_tree::function_as_body(program, at).is_some(),
+        || {
+            rsvelte_typescript_tree::function_as_body(program, at).is_some()
+                || rsvelte_typescript_tree::in_pattern(program, at)
+        },
         |code| RECOVERED_WHOLE.contains(&code),
     )
 }

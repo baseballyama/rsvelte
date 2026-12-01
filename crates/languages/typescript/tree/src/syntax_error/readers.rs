@@ -202,6 +202,8 @@ enum Codeless {
     FunctionAsBody { is_async: bool },
     /// `arguments` in a class field's initializer or a class static block.
     ArgumentsInClass,
+    /// A regular expression's pattern, which neither parser checks.
+    Pattern,
 }
 
 impl Codeless {
@@ -213,6 +215,7 @@ impl Codeless {
         function_as_body(program, at)
             .map(|is_async| Self::FunctionAsBody { is_async })
             .or_else(|| arguments_in_class(program, at).then_some(Self::ArgumentsInClass))
+            .or_else(|| in_pattern(program, at).then_some(Self::Pattern))
     }
 }
 
@@ -245,14 +248,35 @@ fn arguments_in_class(program: &Program<'_>, at: u32) -> bool {
     find.found
 }
 
+/// Whether `at` is inside a regular expression's pattern in `program`.
+#[must_use]
+pub fn in_pattern(program: &Program<'_>, at: u32) -> bool {
+    struct Find {
+        at: u32,
+        found: bool,
+    }
+    impl<'a> Visit<'a> for Find {
+        fn enter_node(&mut self, kind: AstKind<'a>) {
+            if let AstKind::RegExpLiteral(literal) = kind {
+                let pattern = literal.span.start + 1;
+                let end = pattern + literal.regex.pattern.text.len() as u32;
+                self.found |= (pattern..=end).contains(&self.at);
+            }
+        }
+    }
+    let mut find = Find { at, found: false };
+    find.visit_program(program);
+    find.found
+}
+
 impl Reader {
     /// Whether it throws on `error`, which oxc reports in `program` without tsc's code; `None`
     /// where that is not known. Babel throws on an async function as a statement's body and on
-    /// `arguments` in a class; typescript-estree throws on neither.
+    /// `arguments` in a class; typescript-estree throws on neither, and neither on a pattern.
     #[must_use]
     pub fn throws_without_code(self, program: &Program<'_>, error: &SyntaxError) -> Option<bool> {
         Some(match (self, Codeless::of(program, error)?) {
-            (Self::TypescriptEstree, _) => false,
+            (Self::TypescriptEstree, _) | (Self::BabelTypescript, Codeless::Pattern) => false,
             (Self::BabelTypescript, Codeless::FunctionAsBody { is_async }) => is_async,
             (Self::BabelTypescript, Codeless::ArgumentsInClass) => true,
         })

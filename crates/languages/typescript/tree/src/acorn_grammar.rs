@@ -361,6 +361,10 @@ fn whitespace(text: &str, irregular: &[oxc_span::Span], shift: u32) -> Option<St
 /// ECMAScript does not allow, for a host that has no tree of it.
 #[must_use]
 pub fn holds_non_ecmascript_whitespace(text: &str, source_type: oxc_span::SourceType) -> bool {
+    // Neither character is ASCII.
+    if text.is_ascii() {
+        return false;
+    }
     let allocator = oxc_allocator::Allocator::default();
     let parsed = oxc_parser::Parser::new(&allocator, text, source_type.with_module(true)).parse();
     (parsed.irregular_whitespaces.iter())
