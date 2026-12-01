@@ -6,6 +6,7 @@
 pub use parser::{ParseError, nth_of_selectors, parse, parse_for_lint, parse_until};
 pub use syntax_tree::StyleSheet;
 
+pub mod language_service;
 pub(crate) mod parser;
 pub mod postcss;
 pub mod properties;

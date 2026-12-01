@@ -143,7 +143,10 @@ function server(): Modules {
 	const config = new LSConfigManager();
 	config.updateClientCapabilities(capabilities);
 	// rsvelte does not expand Emmet abbreviations.
-	config.update({ html: { completions: { emmet: false } }, css: { completions: { emmet: false } } });
+	config.update({
+		html: { completions: { emmet: false } },
+		css: { completions: { emmet: false } },
+	});
 	// Without a Svelte configuration, which the server would look for beside the file.
 	const documents = new DocumentManager((item) => new Document(item.uri, item.text, true));
 	const services = createLanguageServices({ clientCapabilities: capabilities });

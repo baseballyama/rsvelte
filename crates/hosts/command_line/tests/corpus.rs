@@ -494,6 +494,7 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         .compare("svelte.completion/default")
         .compare("svelte.css-folding/default")
         .compare("svelte.css-hover/default")
+        .compare("svelte.css-completion/default")
         .compare("svelte.css-symbols/default")
         .compare("svelte.hover/default")
         .compare("svelte.symbols/default")

@@ -6,9 +6,13 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_svelte_syntax::syntax_tree::Component;
 
+pub mod completion;
 mod facts;
 pub mod folding;
 pub mod hover;
+mod nodes;
+mod places;
+mod reading;
 pub mod symbols;
 
 /// The style sheet the server reads as CSS; `Ok(None)` without a `<style>`.
@@ -56,6 +60,26 @@ fn without_leading_comments(span: Span, sheet: &StyleSheet) -> Span {
         }
     }
     Span::new(start, span.end_offset)
+}
+
+/// `span` to the end of its last token that is not a comment, where the server's node ends.
+fn without_trailing_comments(span: Span, sheet: &StyleSheet) -> Span {
+    let mut end = span.end_offset;
+    let last = sheet.comments.partition_point(|c| c.end_offset <= end);
+    for comment in sheet.comments[..last].iter().rev() {
+        if comment.end_offset != end || comment.start_offset < span.start_offset {
+            break;
+        }
+        end = comment.start_offset;
+        // The whitespace before the comment.
+        if let Ok(space) = sheet
+            .whitespace
+            .binary_search_by_key(&end, |w| w.end_offset)
+        {
+            end = sheet.whitespace[space].start_offset.max(span.start_offset);
+        }
+    }
+    Span::new(span.start_offset, end)
 }
 
 #[cfg(test)]
