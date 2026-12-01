@@ -1,0 +1,1042 @@
+# rsvelte pack 1
+=== 168 packages/avatar/src/Avatar.svelte	completion.txt
+57:1 377 0 7423406bd566ae2a
+57:36 377 0 7423406bd566ae2a
+58:2 888 0 cad6d484d0cd5d27
+58:14 888 0 cad6d484d0cd5d27
+58:16 6 0 f0f0ac0232bb7427
+58:21 6 0 96127ef957be9e22
+
+=== 908 packages/preprocess-markdown/src/enhance-code-block/ButtonCollapse.svelte	completion.txt
+34:2 402 0 fc6baf34152b79ab
+35:2 402 0 9292bc48454bcc22
+36:2 402 0 0e468db71bd9c2dc
+38:2 402 0 361c198b0fd74872
+40:1 377 0 99bb71cf1d7ae8c0
+40:6 377 0 99bb71cf1d7ae8c0
+41:2 888 0 e11e036c187eddd8
+41:11 888 0 e11e036c187eddd8
+41:13 28 0 baac6bf7c2ede07a
+41:27 0 0 e3b0c44298fc1c14
+42:2 888 0 18f8f05f0b34813c
+42:9 888 0 18f8f05f0b34813c
+42:11 54 0 d1906cda5a6f3faa
+42:15 54 0 d1906cda5a6f3faa
+43:2 888 0 1ebb1e57a30d24ac
+43:12 888 0 1ebb1e57a30d24ac
+43:14 43 0 2e3d941b6e4ec2b5
+43:38 43 0 68c5449d7510e00d
+45:2 1087 0 9599dbe5342f1708
+45:34 1087 0 f801a69cae74a0e8
+45:35 1087 0 cd066468681dcd3c
+46:3 888 0 f14ec54f2a2b80c6
+46:10 888 0 f14ec54f2a2b80c6
+46:12 54 0 ce114dc3bb24f96b
+46:17 54 0 ce114dc3bb24f96b
+49:2 1087 0 197f024fd299ea61
+49:21 1087 0 1dafd69ceeb1a156
+49:22 1087 0 008e1db064722deb
+50:3 888 0 66f2f0a1333ac9b2
+50:12 888 0 66f2f0a1333ac9b2
+50:14 28 0 f169a2d465cc89e9
+50:26 0 0 e3b0c44298fc1c14
+
+=== 256 packages/preprocess-markdown/src/enhance-code-block/ButtonCopy.svelte	completion.txt
+88:1 377 0 c0dd9193eb096003
+88:7 377 0 c0dd9193eb096003
+89:2 1087 0 9d8987e8e482e943
+89:3 1087 0 20ff5a500ae6d2b7
+89:12 1087 0 4d10474580cf327d
+91:3 888 0 c175e56436505819
+91:9 888 0 c175e56436505819
+91:11 50 0 f574a5d2fd65d4c7
+91:18 50 0 f574a5d2fd65d4c7
+
+=== 1115 packages/preprocess-markdown/src/enhance-code-block/ButtonFullScreen.svelte	completion.txt
+81:2 404 0 8fb893d412787606
+82:2 404 0 125731be7c49ed22
+84:2 404 0 45b6cafb8453de97
+87:1 379 0 167eefc5de4da56d
+87:10 378 0 9ba96c9fa154d0d8
+88:2 888 0 6c0df4ab195da80d
+88:9 888 0 6c0df4ab195da80d
+88:11 54 0 2ded28c923fc5208
+88:15 54 0 2ded28c923fc5208
+91:1 379 0 d5dda9f17dc512f0
+91:23 379 0 ba363c05d9138b46
+91:28 379 0 ba363c05d9138b46
+92:2 888 0 aefb9ad8182f1ef8
+92:9 888 0 aefb9ad8182f1ef8
+92:11 238 0 18efaf1a1e7a8f5b
+92:47 0 0 e3b0c44298fc1c14
+93:2 888 0 2549e2b4c8398c99
+93:16 888 0 2549e2b4c8398c99
+93:18 49 0 e265f78a321297e5
+93:22 49 0 02816d79b5111a20
+96:1 379 0 b4463d1455ab899f
+96:16 379 0 b4463d1455ab899f
+97:1 379 0 9ebdfd201f353d1b
+97:6 379 0 9ebdfd201f353d1b
+97:50 379 0 e9e6bb4ef3a5ad38
+98:2 1089 0 5b4da931b276f482
+98:4 1089 0 f1b3fa4912b2ce45
+98:13 1088 0 77ff31f1b323c2cf
+99:3 888 0 8c2b6aacdefaf19b
+99:10 888 0 8c2b6aacdefaf19b
+99:12 54 0 1d56202198c8bb41
+99:16 54 0 1d56202198c8bb41
+102:2 1089 0 56851b9cec951e16
+102:4 1089 0 6100f67ed3d39c0b
+102:13 1088 0 51d142ded574f3ff
+103:3 888 0 afb2aa3fc421647f
+103:10 888 0 afb2aa3fc421647f
+103:12 54 0 ef2dbc57ab870668
+103:17 54 0 ef2dbc57ab870668
+
+=== 2336 packages/preprocess-markdown/src/enhance-code-block/CodeBlock.svelte	completion.txt
+135:2 412 0 faf6224884cb98c9
+136:2 412 0 85b1327c286b8a48
+137:2 412 0 2c8246181d8badac
+138:2 412 0 94ee83cef33f4ddf
+141:2 412 0 4a69bacf618618de
+143:2 412 0 6dfc663f7b6b14ab
+147:2 412 0 8d53db1fbf107e66
+149:2 412 0 daa790236d28246d
+152:2 412 0 a6dfceb04c6d2f7b
+155:2 412 0 6341b09ba98d6cff
+156:2 412 0 4383ce0abeb0ad66
+158:2 412 0 137c892d604caab0
+159:2 412 0 ea5114bcb2d722b4
+162:2 412 0 fc123f0a36feb9ec
+165:1 387 0 d4bc3ac46a3fc5cf
+165:11 386 0 5487aede0b84f83a
+166:2 888 0 4be37455f9948ec0
+166:19 888 0 4be37455f9948ec0
+166:21 1 0 789dd23bcfafe149
+166:37 0 0 e3b0c44298fc1c14
+168:2 888 0 892edb725c3b372c
+168:10 888 0 892edb725c3b372c
+168:12 14 0 61854b980eccdef7
+168:20 14 0 61854b980eccdef7
+170:2 888 0 106fb7592b1ba20e
+170:10 888 0 106fb7592b1ba20e
+170:12 12 0 8b97b876dadc6c97
+170:18 12 0 8b97b876dadc6c97
+171:2 888 0 a53b7b49dcb2dabb
+171:9 888 0 a53b7b49dcb2dabb
+171:11 55 0 9cc0d650ec5e4755
+171:15 55 0 9cc0d650ec5e4755
+172:2 888 0 8c8699d9e71a5736
+172:23 888 0 8c8699d9e71a5736
+172:25 59 0 c6bbb3b009e495bd
+172:28 59 0 5dfd0e12705944ab
+173:2 888 0 80a9b428c1e82d88
+173:20 888 0 80a9b428c1e82d88
+173:22 59 0 a17fa707a93ad517
+173:30 59 0 58961d841528a7e0
+175:2 888 0 e98155e38c0b960b
+175:14 888 0 e98155e38c0b960b
+175:16 7 0 7d6b4bac08ae6fd2
+175:20 7 0 7d6b4bac08ae6fd2
+177:2 888 0 87300f9f01b6bc46
+177:14 888 0 87300f9f01b6bc46
+177:16 53 0 ae450fc36d8da4f4
+177:19 53 0 58506a789e0765f0
+178:2 888 0 ef1d426a57f7d65f
+178:15 888 0 ef1d426a57f7d65f
+178:17 52 0 226b5d5ec0c3862c
+178:25 52 0 a9c9279aff5305e2
+180:2 1097 0 f27a86397094b38c
+180:3 1097 0 5fb4c0d3f45625c7
+180:11 1097 0 ba67114e1cf5c444
+181:3 888 0 83f08facb7976ca8
+181:10 888 0 83f08facb7976ca8
+181:12 55 0 37ffb2cd05e1c5cc
+181:31 55 0 ecfa31134d30ff97
+184:2 1097 0 64196779fb4fd4e4
+184:24 1097 0 e66ef3767e513f51
+185:3 888 0 112ed87ce9c2d345
+185:16 888 0 112ed87ce9c2d345
+185:18 52 0 978783b56851da16
+185:19 52 0 978783b56851da16
+189:1 387 0 d3ff0dc7cd46aa26
+189:11 386 0 0eae4adb2ff460e6
+189:33 387 0 7e03251987471156
+190:1 387 0 c7ffa847fd6d69d0
+190:16 387 0 c7ffa847fd6d69d0
+191:2 888 0 8c691cd6842abbef
+191:10 888 0 8c691cd6842abbef
+191:12 14 0 8052618603efa9d1
+191:17 14 0 8052618603efa9d1
+192:2 888 0 780cb17089b31dac
+192:9 888 0 780cb17089b31dac
+192:11 8 0 a686bd54213967b4
+192:33 0 0 e3b0c44298fc1c14
+193:2 888 0 1d31200548e831a5
+193:7 888 0 1d31200548e831a5
+
+=== 1873 packages/preprocess-markdown/src/enhance-code-block/CodeBlockGroup.svelte	completion.txt
+141:1 379 0 4e8cf959bfba92d1
+141:25 378 0 efd164406ff34487
+142:2 888 0 e0320f0a53a30aaa
+142:10 888 0 e0320f0a53a30aaa
+142:12 13 0 f57d509a69b8e39d
+142:20 13 0 f57d509a69b8e39d
+144:2 888 0 7b8449d18309a733
+144:13 888 0 7b8449d18309a733
+144:15 8 0 4279dbd8b3aea452
+144:17 8 0 4279dbd8b3aea452
+146:2 888 0 e1a26ee9c0750b92
+146:18 888 0 e1a26ee9c0750b92
+146:20 180 0 a362d1349cf99f7c
+146:35 0 0 e3b0c44298fc1c14
+147:2 888 0 9085795778ebc7e9
+147:14 888 0 9085795778ebc7e9
+147:16 180 0 7b977fa41db8e685
+147:36 0 0 e3b0c44298fc1c14
+148:2 888 0 f440fb66c4754aaf
+148:14 888 0 f440fb66c4754aaf
+148:16 16 0 a29e64efd3df7807
+148:21 16 0 a29e64efd3df7807
+149:2 888 0 52c50d58195057bb
+149:25 888 0 52c50d58195057bb
+149:27 51 0 2c281b69bd56bc47
+149:30 51 0 b85ea8bdd501ebd0
+152:1 379 0 bf581a8d043d7b6b
+152:17 378 0 ae84e8b4fb97c201
+153:2 888 0 9735cb0472b1e731
+153:10 888 0 9735cb0472b1e731
+153:12 13 0 0b58ddb85538e419
+153:20 13 0 0b58ddb85538e419
+155:2 888 0 acf0c58fe43904ba
+155:10 888 0 acf0c58fe43904ba
+155:12 11 0 13c0e491cbd22e69
+155:16 11 0 13c0e491cbd22e69
+156:2 888 0 27fbb54ede9626d2
+156:9 888 0 27fbb54ede9626d2
+156:11 54 0 ced086bdce02e08a
+156:15 54 0 ced086bdce02e08a
+157:2 888 0 ab7ee205ab5a1757
+157:23 888 0 ab7ee205ab5a1757
+157:25 58 0 a8f89ceff9699e98
+157:54 58 0 2ca6fff3d0097db3
+158:2 888 0 6e82b88843976a83
+158:20 888 0 6e82b88843976a83
+158:22 58 0 93f1d4a13c11cb4c
+158:30 58 0 4befc74c9e4e9f29
+160:2 888 0 fb5a2fd4b7ea7bdc
+160:11 888 0 fb5a2fd4b7ea7bdc
+160:13 55 0 a7f01064194d7140
+160:17 55 0 d5e14071c6dd9fcc
+161:2 888 0 995e5b43a4024ca2
+161:14 888 0 995e5b43a4024ca2
+161:16 6 0 3402bb909254952f
+161:20 6 0 3402bb909254952f
+163:2 1089 0 ca9cbc7ff085bca7
+163:3 1089 0 774a30e87dcf0f89
+163:44 1089 0 7471571a33bf306b
+163:68 1088 0 1fec76dda71a7ca7
+164:3 888 0 68bcb4adb72d3251
+164:15 888 0 68bcb4adb72d3251
+164:17 52 0 d824eb3d36c9e0fe
+164:28 52 0 028a94744b6e9565
+
+=== 633 packages/preprocess-markdown/src/enhance-code-block/FileIcon.svelte	completion.txt
+97:1 377 0 169f5561f070ed0e
+97:4 377 0 169f5561f070ed0e
+98:2 888 0 83965e146c8e6247
+98:9 888 0 83965e146c8e6247
+98:11 54 0 6eae7990cd359b07
+98:23 54 0 6eae7990cd359b07
+100:2 888 0 de14a0f550b54ae8
+100:7 888 0 de14a0f550b54ae8
+100:9 55 0 c175d587770d27bf
+100:13 55 0 ab8a27b76ca74446
+101:2 888 0 14ad967a6e0d4676
+101:8 888 0 14ad967a6e0d4676
+101:10 55 0 589f87d0eae3525b
+101:14 55 0 bf1d3c4923f3d547
+102:2 888 0 692d06361476bb41
+102:14 888 0 692d06361476bb41
+102:16 52 0 bb024267111e912f
+102:19 52 0 54f750a1de2d90d7
+104:2 888 0 c8fb940873e591dc
+104:16 888 0 c8fb940873e591dc
+104:18 61 0 2d6c951bf6f0529b
+104:24 61 0 2d6c951bf6f0529b
+
+=== 0 packages/qr/src/img/QR.svelte	completion.txt
+
+=== 0 packages/qr/src/svg/QR.svelte	completion.txt
+
+=== 1591 sites/docs/src/lib/components/color-scheme-menu/ColorSchemeMenu.svelte	completion.txt
+81:1 380 0 7998bec343522350
+81:14 379 0 6f5c02ad28e94606
+82:2 888 0 f5a57fbd563a82d6
+82:10 888 0 f5a57fbd563a82d6
+82:12 13 0 08374c9c9d13dd7c
+82:20 13 0 08374c9c9d13dd7c
+83:2 888 0 2dc00d2403130bbc
+83:9 888 0 2dc00d2403130bbc
+83:11 7 0 fdd2b0c745a3f5a3
+83:31 0 0 e3b0c44298fc1c14
+84:2 888 0 4fe83960140f4a7d
+84:5 888 0 4fe83960140f4a7d
+84:7 52 0 ad85e3dcdcaca368
+84:38 0 0 e3b0c44298fc1c14
+85:2 888 0 f5bfe42e4dbda7b7
+85:7 888 0 f5bfe42e4dbda7b7
+85:9 52 0 5b88ee0a41e62e00
+85:10 52 0 5b88ee0a41e62e00
+87:2 888 0 7ea58607e41c529b
+87:9 888 0 7ea58607e41c529b
+87:11 54 0 c73520aee9b30b46
+87:15 54 0 c73520aee9b30b46
+88:2 888 0 2c390267dc02c41d
+88:20 888 0 2c390267dc02c41d
+88:22 58 0 b9cc036b09e457aa
+88:25 58 0 b9cc036b09e457aa
+90:2 888 0 68e21eb940b2357b
+90:7 888 0 68e21eb940b2357b
+90:9 55 0 d75dab4242e7314c
+90:20 55 0 d75dab4242e7314c
+92:2 888 0 a0f153fd4ed43d23
+92:12 888 0 a0f153fd4ed43d23
+92:14 43 0 1d5e26936218d988
+92:80 0 0 e3b0c44298fc1c14
+94:2 1090 0 4b13e61e4f845e68
+94:6 1090 0 d12c818b3b202f5d
+94:39 1090 0 27a848d7890be4a1
+94:40 1090 0 4892290444f5fbdd
+95:3 888 0 155a81082193dfd7
+95:21 888 0 155a81082193dfd7
+95:23 58 0 a84f32d2691a2bc4
+95:26 58 0 23642d7c6e97a70a
+99:1 380 0 38a37e5708bfad2a
+99:11 379 0 bb9bc386c7c7736c
+100:2 888 0 f140a16e157dc86f
+100:12 888 0 f140a16e157dc86f
+100:14 43 0 20915f82a5a9f102
+100:71 0 0 e3b0c44298fc1c14
+102:2 1090 0 45a372c9b22b44f4
+102:6 1090 0 dfc9fa06f4bd6352
+102:39 1090 0 3c1f30df47076bb2
+102:40 1090 0 7ae0349d56e8ac81
+103:3 888 0 1d7614f3960facf5
+103:12 888 0 1d7614f3960facf5
+103:14 28 0 7546ad0d079c6b8c
+103:28 0 0 e3b0c44298fc1c14
+
+=== 167 sites/docs/src/lib/components/connected-list/ConnectedList.svelte	completion.txt
+13:1 377 0 bcc9d95305b4aa43
+13:3 377 0 bcc9d95305b4aa43
+14:2 888 0 6975fe8916b7df6c
+14:15 888 0 6975fe8916b7df6c
+14:17 7 0 54c4fd434cf8852c
+14:31 7 0 54c4fd434cf8852c
+
+=== 308 sites/docs/src/lib/components/connected-list/ConnectedListItem.svelte	completion.txt
+28:1 378 0 5bcd21dec33954fc
+28:16 378 0 6d85716a219c8049
+28:23 378 0 6d85716a219c8049
+29:2 888 0 ad80415d8d4d2e84
+29:9 888 0 ad80415d8d4d2e84
+29:11 12 0 89f49cda7f161391
+29:34 0 0 e3b0c44298fc1c14
+30:2 888 0 5aac3af19d49e29b
+30:19 888 0 5aac3af19d49e29b
+30:21 7 0 fbc19bdf0da19021
+30:35 7 0 fbc19bdf0da19021
+
+=== 0 sites/docs/src/lib/components/menu-label/MenuLabel.svelte	completion.txt
+
+=== 0 sites/docs/src/lib/components/page-load-indicator/PageLoadIndicator.svelte	completion.txt
+
+=== 0 sites/docs/src/lib/components/runes/Runes.svelte	completion.txt
+
+=== 0 sites/docs/src/lib/components/status-badge/StatusBadge.svelte	completion.txt
+
+=== 2237 sites/docs/src/lib/notifications/components/BaseNotification.svelte	completion.txt
+68:1 379 0 552a5dc66ee7bd92
+68:8 379 0 552a5dc66ee7bd92
+69:2 888 0 00a85c5405dd9846
+69:19 888 0 00a85c5405dd9846
+69:21 9 0 64b105a64fbc6693
+69:36 0 0 e3b0c44298fc1c14
+70:2 888 0 4071ad5da84e72d0
+70:23 888 0 4071ad5da84e72d0
+70:25 9 0 e91b6fdec9b31eec
+70:44 0 0 e3b0c44298fc1c14
+71:2 888 0 d5d5d5114e6fcb18
+71:17 888 0 d5d5d5114e6fcb18
+71:19 9 0 78392c4f149d5d2a
+71:34 0 0 e3b0c44298fc1c14
+72:2 888 0 1892ca6d6cedf44d
+72:17 888 0 1892ca6d6cedf44d
+72:19 9 0 1a5c69239b53de2e
+72:34 0 0 e3b0c44298fc1c14
+74:2 888 0 50398847afdf95c9
+74:7 888 0 50398847afdf95c9
+74:9 184 0 6beafad8102c66d2
+74:29 0 0 e3b0c44298fc1c14
+75:2 888 0 e9f3541afe0b2079
+75:18 888 0 e9f3541afe0b2079
+75:20 184 0 8bb23cc170a3bf88
+75:40 0 0 e3b0c44298fc1c14
+77:2 1089 0 8c0a35267e56f96d
+77:3 1089 0 33bada785aa281a1
+77:23 1089 0 06b04e4fd52ef31d
+78:3 888 0 51f6669026d2e5a4
+78:20 888 0 51f6669026d2e5a4
+78:22 9 0 29c91807030afb69
+78:42 0 0 e3b0c44298fc1c14
+79:3 888 0 61b0d29db9658d5c
+79:24 888 0 61b0d29db9658d5c
+79:26 9 0 3fa0b86d58790421
+79:50 0 0 e3b0c44298fc1c14
+80:3 888 0 660483b4720c8953
+80:18 888 0 660483b4720c8953
+80:20 9 0 28b773a9b7b97b76
+80:40 0 0 e3b0c44298fc1c14
+81:3 888 0 9c1030374c8e97b5
+81:18 888 0 9c1030374c8e97b5
+81:20 9 0 651a1972c66a3f4c
+81:40 0 0 e3b0c44298fc1c14
+84:2 1089 0 ed6fd76872240439
+84:3 1089 0 63ea87ee250a8e88
+84:26 1089 0 c99a62545d793183
+85:3 888 0 990b08ad5f5decbe
+85:20 888 0 990b08ad5f5decbe
+85:22 9 0 b65736c826310a13
+85:45 0 0 e3b0c44298fc1c14
+86:3 888 0 d9a2a47bb152f34b
+86:24 888 0 d9a2a47bb152f34b
+86:26 9 0 6176622c38efb764
+86:53 0 0 e3b0c44298fc1c14
+87:3 888 0 2c8406551638ccd9
+87:18 888 0 2c8406551638ccd9
+87:20 9 0 39f4a392144d3f31
+87:43 0 0 e3b0c44298fc1c14
+88:3 888 0 ceef9281a450020e
+88:18 888 0 ceef9281a450020e
+88:20 9 0 f6fa09b9a07c0f0b
+88:43 0 0 e3b0c44298fc1c14
+91:2 1089 0 350cb81e26617129
+91:3 1089 0 55a2fb5549cf9f96
+91:26 1089 0 543ed3ee5ffe2ef1
+92:3 888 0 b3c61a309a0bd753
+92:20 888 0 b3c61a309a0bd753
+92:22 9 0 f57bac2039e672fc
+92:45 0 0 e3b0c44298fc1c14
+93:3 888 0 05b9199c88c39b71
+93:24 888 0 05b9199c88c39b71
+93:26 9 0 c546bf9a8bab3280
+93:53 0 0 e3b0c44298fc1c14
+94:3 888 0 30472e843d150e58
+94:18 888 0 30472e843d150e58
+94:20 9 0 aa00f17c2a750bd1
+94:43 0 0 e3b0c44298fc1c14
+95:3 888 0 f2e1d5e92582a752
+
+=== 1126 sites/docs/src/lib/notifications/components/NotificationPortal.svelte	completion.txt
+127:1 377 0 d94265df1ea20a61
+127:3 377 0 d94265df1ea20a61
+128:2 888 0 c14f8c6c24cf1031
+128:7 888 0 c14f8c6c24cf1031
+128:9 55 0 a73bf48766a1e480
+128:38 0 0 e3b0c44298fc1c14
+129:2 888 0 c33cff8c57dd2fad
+129:21 888 0 c33cff8c57dd2fad
+129:23 8 0 540278a982f7796a
+129:28 8 0 58f56ca3c0f70a8a
+131:2 1087 0 92bc37123da3c0c6
+131:3 1087 0 f4ee02ed1dc21d00
+131:9 1087 0 c012bb29fadfa37b
+132:3 888 0 afd90923113177a1
+132:22 888 0 afd90923113177a1
+132:24 8 0 2f98940839e971b2
+132:29 8 0 b7a143a5fc54d1a2
+136:1 377 0 8119198aa2fac0ac
+136:3 377 0 8119198aa2fac0ac
+137:2 888 0 3e7f2fdab08007fc
+137:13 888 0 3e7f2fdab08007fc
+137:15 8 0 1c0ccb5812d08d3c
+137:16 8 0 1c0ccb5812d08d3c
+138:2 888 0 0f05f0bfdb2958db
+138:10 888 0 0f05f0bfdb2958db
+138:12 8 0 5846539cf75fdc00
+138:13 8 0 5846539cf75fdc00
+140:2 888 0 d60682ec8a336162
+140:28 888 0 d60682ec8a336162
+140:30 39 0 b2348ed83a9ed06c
+140:71 0 0 e3b0c44298fc1c14
+141:2 888 0 469b1bac899a2992
+141:21 888 0 469b1bac899a2992
+141:23 8 0 f55404e2f1443d67
+141:30 8 0 f55404e2f1443d67
+142:2 888 0 3a69995f7cb5efb6
+142:21 888 0 3a69995f7cb5efb6
+142:23 8 0 46ba466a84f772ff
+142:32 8 0 46ba466a84f772ff
+
+=== 0 sites/docs/src/lib/notifications/components/Svelte5.svelte	completion.txt
+
+=== 0 sites/docs/src/lib/notifications/components/Toast.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/await.svelte	completion.txt
+
+=== 619 sites/docs/src/packages/async-stack/_page/examples/comprehensive/Notification.svelte	completion.txt
+49:1 379 0 f6a9eb9b2465e0eb
+49:10 378 0 182fccff06229b80
+50:2 888 0 d3029e914dea52ad
+50:11 888 0 d3029e914dea52ad
+50:13 50 0 3a0c94b69b5c0a92
+50:53 50 0 3d6a41b57fb7845c
+53:1 379 0 eb81027f70c736a1
+53:10 378 0 70dda275f892b9d3
+53:17 378 0 1c1db6d777a877d7
+54:2 888 0 6e6a135e40136201
+54:22 888 0 6e6a135e40136201
+54:24 8 0 e1f8615845d3f139
+54:30 8 0 e1f8615845d3f139
+57:2 404 0 b09b2ab2f4eb0a30
+59:3 888 0 56a95caec97f8da4
+59:12 888 0 56a95caec97f8da4
+59:14 28 0 a8dba73dbcc5c691
+59:23 0 0 e3b0c44298fc1c14
+63:3 888 0 9b9cb67ce03110fc
+63:12 888 0 9b9cb67ce03110fc
+63:14 28 0 bccb568eb43aa74b
+63:23 0 0 e3b0c44298fc1c14
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/NotificationPortal.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/interactive/InteractiveNotification.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	completion.txt
+
+=== 1980 sites/docs/src/packages/async-stack/_page/examples/modal/ConfirmationModal.svelte	completion.txt
+44:1 377 0 ebc875e6c7b3e719
+44:7 377 0 ebc875e6c7b3e719
+45:2 888 0 20f07bf2f793d263
+45:7 888 0 20f07bf2f793d263
+45:9 6 0 9e3fbff0f630f3a0
+45:10 6 0 9e3fbff0f630f3a0
+47:2 888 0 867ea51916808b60
+47:9 888 0 867ea51916808b60
+47:11 54 0 7efd8732fabb108a
+47:16 54 0 7efd8732fabb108a
+49:2 888 0 4a9cfba354010fd2
+49:8 888 0 4a9cfba354010fd2
+49:10 52 0 6e9bb2407e796196
+49:14 52 0 6e9bb2407e796196
+51:2 888 0 e1695dcdae79f825
+51:16 888 0 e1695dcdae79f825
+51:18 7 0 2c8b82633088a4b2
+51:30 7 0 2c8b82633088a4b2
+52:2 888 0 ec7f32bbf68c8a47
+52:20 888 0 ec7f32bbf68c8a47
+52:22 8 0 85ecd25f2595c72a
+52:27 8 0 e0f1d5739d1bd6cb
+53:2 888 0 bd04abaa5fdce615
+53:27 888 0 bd04abaa5fdce615
+53:29 39 0 b9cb644efece58cf
+53:70 0 0 e3b0c44298fc1c14
+54:2 888 0 9f1f53e53c3eeceb
+54:21 888 0 9f1f53e53c3eeceb
+54:23 10 0 9a2fff720d8de440
+54:31 10 0 9a2fff720d8de440
+57:1 377 0 532dd257bd37523a
+57:7 377 0 532dd257bd37523a
+57:13 377 0 61610fb601e6f32a
+58:2 888 0 495181ecd26aff5e
+58:16 888 0 495181ecd26aff5e
+58:18 7 0 bbeeafd35ede6eb4
+58:27 7 0 bbeeafd35ede6eb4
+61:2 402 0 d683eadf65f39869
+63:3 888 0 9b9cb67ce03110fc
+63:12 888 0 9b9cb67ce03110fc
+63:14 28 0 6464c9dbd888ed8f
+63:30 0 0 e3b0c44298fc1c14
+64:3 888 0 b9967737a8123acb
+64:10 888 0 b9967737a8123acb
+64:12 6 0 775beafc703266f2
+64:13 6 0 775beafc703266f2
+68:3 888 0 bfc2a92dca4cf8f8
+68:12 888 0 bfc2a92dca4cf8f8
+68:14 28 0 2f6e77396c228ad6
+68:27 0 0 e3b0c44298fc1c14
+69:3 888 0 e0ddfcc96c49bd85
+69:10 888 0 e0ddfcc96c49bd85
+69:12 6 0 4b5e0dea067cd572
+69:13 6 0 4b5e0dea067cd572
+73:2 402 0 dacdf1cffaa2b19a
+75:3 888 0 78045c99db5ca5ab
+75:12 888 0 78045c99db5ca5ab
+75:14 28 0 5de02a6f56896422
+75:27 0 0 e3b0c44298fc1c14
+76:3 888 0 c561f9845f084aef
+76:10 888 0 c561f9845f084aef
+76:12 6 0 1874133549e6376c
+76:13 6 0 1874133549e6376c
+80:3 888 0 432fba6f1f4fc4ef
+80:12 888 0 432fba6f1f4fc4ef
+80:14 28 0 1c0cf99d14a11122
+80:30 0 0 e3b0c44298fc1c14
+81:3 888 0 b9628772edb01368
+81:10 888 0 b9628772edb01368
+81:12 6 0 d331563d88721588
+81:13 6 0 d331563d88721588
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/ModalPortal.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	completion.txt
+
+=== 2243 sites/docs/src/packages/async-stack/_page/examples/toast/Toast.svelte	completion.txt
+65:1 379 0 78dbcedb48f42886
+65:8 379 0 78dbcedb48f42886
+66:2 888 0 14bcd560c1124142
+66:7 888 0 14bcd560c1124142
+66:9 184 0 33492a9be1424972
+66:30 0 0 e3b0c44298fc1c14
+67:2 888 0 1db065fd56dd6c78
+67:18 888 0 1db065fd56dd6c78
+67:20 184 0 35b4cce31683b13f
+67:41 0 0 e3b0c44298fc1c14
+69:2 1089 0 45257a96abeb1e2e
+69:3 1089 0 424d0e0f6a6095c1
+69:23 1089 0 7dfe95e7f143bf05
+70:3 888 0 6adf3f57cfed42b3
+70:21 888 0 6adf3f57cfed42b3
+70:23 8 0 0c1937102a0c86b1
+70:43 0 0 e3b0c44298fc1c14
+71:3 888 0 d597e4b96a0b9861
+71:25 888 0 d597e4b96a0b9861
+71:27 8 0 39395eb10b4a13d2
+71:51 0 0 e3b0c44298fc1c14
+72:3 888 0 18295ac3a5d5a219
+72:19 888 0 18295ac3a5d5a219
+72:21 8 0 1ce7e22691a85440
+72:41 0 0 e3b0c44298fc1c14
+73:3 888 0 84dd283fb338d2af
+73:19 888 0 84dd283fb338d2af
+73:21 8 0 a4af21ee0f043d21
+73:41 0 0 e3b0c44298fc1c14
+76:2 1089 0 5abaa2bc04be89cb
+76:3 1089 0 abe8d5d09ec98e77
+76:26 1089 0 30fe9b5a6e9c2fbb
+77:3 888 0 21eeca821e4bf13f
+77:21 888 0 21eeca821e4bf13f
+77:23 8 0 caa70274d154fc16
+77:46 0 0 e3b0c44298fc1c14
+78:3 888 0 26c864893d7280ea
+78:25 888 0 26c864893d7280ea
+78:27 8 0 f2e92de049c8287d
+78:54 0 0 e3b0c44298fc1c14
+79:3 888 0 1c7982d38f5f95fd
+79:19 888 0 1c7982d38f5f95fd
+79:21 8 0 8a4e9ca72268882a
+79:44 0 0 e3b0c44298fc1c14
+80:3 888 0 b0978ec5ca9d7dee
+80:19 888 0 b0978ec5ca9d7dee
+80:21 8 0 680c284913230c65
+80:44 0 0 e3b0c44298fc1c14
+83:2 1089 0 27275cff4d7623ff
+83:3 1089 0 19b430d1b282d674
+83:26 1089 0 164e879652918e60
+84:3 888 0 b9c96d2ae8713a59
+84:21 888 0 b9c96d2ae8713a59
+84:23 8 0 3bd85956a1f31a09
+84:46 0 0 e3b0c44298fc1c14
+85:3 888 0 9f73a982d334e471
+85:25 888 0 9f73a982d334e471
+85:27 8 0 fb2f00ac0a7eca5f
+85:54 0 0 e3b0c44298fc1c14
+86:3 888 0 7d578a53dbc16590
+86:19 888 0 7d578a53dbc16590
+86:21 8 0 ccc13ef96a53cc74
+86:44 0 0 e3b0c44298fc1c14
+87:3 888 0 c9990a5a3f8a1c56
+87:19 888 0 c9990a5a3f8a1c56
+87:21 8 0 d4a3eb7d7ed47227
+87:44 0 0 e3b0c44298fc1c14
+90:2 1089 0 e0088d549df4b63e
+90:3 1089 0 475428fad63d3a96
+90:24 1089 0 b778c1bd81c3a216
+91:3 888 0 be854d313aedff8d
+91:21 888 0 be854d313aedff8d
+91:23 8 0 3dc5f8989c488cf5
+91:44 0 0 e3b0c44298fc1c14
+92:3 888 0 ac62862413fb73df
+92:25 888 0 ac62862413fb73df
+92:27 8 0 31604326dcfb01ee
+92:52 0 0 e3b0c44298fc1c14
+93:3 888 0 60d679f0da9dc4e5
+93:19 888 0 60d679f0da9dc4e5
+
+=== 1126 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	completion.txt
+126:1 377 0 d709e458a0486b6e
+126:3 377 0 d709e458a0486b6e
+127:2 888 0 12a9d170de4dc492
+127:7 888 0 12a9d170de4dc492
+127:9 55 0 421b5d3be54345ec
+127:38 0 0 e3b0c44298fc1c14
+128:2 888 0 003efc6455c1d494
+128:21 888 0 003efc6455c1d494
+128:23 8 0 cae91e5021b98c83
+128:28 8 0 f5a7b41fd1beadd6
+130:2 1087 0 f526dfec10dd5101
+130:3 1087 0 c4be3e0956ed4e6b
+130:9 1087 0 693a2bc117b3c941
+131:3 888 0 55ba9aae0804eb9d
+131:22 888 0 55ba9aae0804eb9d
+131:24 8 0 e7832e912de658e4
+131:29 8 0 341a6cb15b80c17d
+135:1 377 0 4a40916de7d0e0e8
+135:3 377 0 4a40916de7d0e0e8
+136:2 888 0 d398da910f497083
+136:13 888 0 d398da910f497083
+136:15 8 0 37b72474c7f50670
+136:16 8 0 37b72474c7f50670
+137:2 888 0 7275c9a28cacaba2
+137:10 888 0 7275c9a28cacaba2
+137:12 8 0 69046141ab321085
+137:13 8 0 69046141ab321085
+139:2 888 0 506e174ae017182c
+139:28 888 0 506e174ae017182c
+139:30 39 0 f38aa990020909fd
+139:71 0 0 e3b0c44298fc1c14
+140:2 888 0 de72b285800c4ff1
+140:21 888 0 de72b285800c4ff1
+140:23 8 0 d4115d307220ee66
+140:30 8 0 d4115d307220ee66
+141:2 888 0 469b1bac899a2992
+141:21 888 0 469b1bac899a2992
+141:23 8 0 c3b6c9225f55b7a0
+141:32 8 0 c3b6c9225f55b7a0
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	completion.txt
+
+=== 53 sites/docs/src/packages/async-stack/docs.md.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/custom.markup.svelte	completion.txt
+
+=== 283 sites/docs/src/packages/avatar/_page/examples/custom.styling.svelte	completion.txt
+15:1 377 0 381dc4cd73849926
+15:24 377 0 381dc4cd73849926
+16:2 888 0 2ee82f586f13f3d2
+16:8 888 0 2ee82f586f13f3d2
+16:10 241 0 42b6d44c4adb4c83
+16:39 241 0 ab39c75ab02d9e3d
+17:2 888 0 5c770675ecf43c1e
+17:12 888 0 5c770675ecf43c1e
+18:3 230 0 6dddfc1a663def0c
+22:30 0 0 e3b0c44298fc1c14
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/direct-url.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.helper.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.minimal.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.verbose.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/multiple.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.helper.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.minimal.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.verbose.svelte	completion.txt
+
+=== 149 sites/docs/src/packages/avatar/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/demo.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/exclude.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/quick-start.svelte	completion.txt
+
+=== 149 sites/docs/src/packages/clickoutside/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/cloudflare-turnstile/_page/examples/quick-start.svelte	completion.txt
+
+=== 152 sites/docs/src/packages/cloudflare-turnstile/docs.md.svelte	error.txt
+Expected a valid element or component name. Components must have a valid variable name or dot notation expression
+https://svelte.dev/e/tag_invalid_name
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-event.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-text.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-trigger.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/no-parameters.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/synthetic-copy.svelte	completion.txt
+
+=== 53 sites/docs/src/packages/copy/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/limitation-scroll-snap.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/no-parameters.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/option-axis.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/dragscroll/docs.md.svelte	completion.txt
+
+=== 196 sites/docs/src/packages/inline-svg/_page/examples/action.svelte	completion.txt
+11:1 377 0 b4608679279e40ac
+11:4 377 0 b4608679279e40ac
+11:11 377 0 d6c6225a1f92d2bb
+12:2 888 0 1ad1ced0386e5b19
+12:8 888 0 1ad1ced0386e5b19
+12:10 18 0 c22c5db55921138c
+12:53 0 0 e3b0c44298fc1c14
+
+=== 53 sites/docs/src/packages/inline-svg/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/event-intersect.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/event-intersectonce.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/initialization-options.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/quick-start.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/intersect/docs.md.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/quick-start.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/scroll-container.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/svelte-rune.svelte	completion.txt
+
+=== 108 sites/docs/src/packages/lockscroll/docs.md.svelte	error.txt
+`<svelte:body>` tags cannot be inside elements or blocks
+https://svelte.dev/e/svelte_meta_invalid_placement
+
+=== 0 sites/docs/src/packages/modal/docs.md.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/handle.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/ignore.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-ancestor.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-delta.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-screen.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-single-axis.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/quick-start.svelte	completion.txt
+
+=== 53 sites/docs/src/packages/movable/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 149 sites/docs/src/packages/noti/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/popover/_page/examples/quick-start.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/popover/_page/examples/tooltip/HintedText.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/popover/_page/examples/tooltip/usage.svelte	completion.txt
+
+=== 53 sites/docs/src/packages/popover/docs.md.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 sites/docs/src/packages/preaction/_page/examples/demo.svelte	completion.txt
+
+=== 149 sites/docs/src/packages/preaction/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 53 sites/docs/src/packages/preprocess-auto-slug/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 sites/docs/src/packages/preprocess-external-link/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 53 sites/docs/src/packages/preprocess-inline-svg/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-action.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-background-fill.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-component-with-snippet.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-component.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-action.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-component-with-snippet.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-component.svelte	completion.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-headless.svelte	completion.txt
+
+=== 53 sites/docs/src/packages/qr/docs.md.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 0 sites/docs/src/packages/resize/_page/examples/example.svelte	completion.txt
+
+=== 149 sites/docs/src/packages/resize/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 149 sites/docs/src/packages/shortcut/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/swipeable/_page/examples/demo.svelte	completion.txt
+
+=== 149 sites/docs/src/packages/swipeable/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 149 sites/docs/src/packages/toc/docs.md.svelte	error.txt
+A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element
+https://svelte.dev/e/script_duplicate
+
+=== 0 sites/docs/src/packages/tooltip/docs.md.svelte	completion.txt
+
+=== 2326 sites/docs/src/routes/(site)/+layout.svelte	completion.txt
+209:2 406 0 f301390e3f66e19d
+211:1 381 0 ca1c7f6d158fe2f0
+211:6 381 0 ca1c7f6d158fe2f0
+212:2 888 0 636fbb90e4c81a0a
+212:18 888 0 636fbb90e4c81a0a
+212:20 1 0 00a56b53e143d8d1
+212:76 0 0 e3b0c44298fc1c14
+215:1 381 0 3f7101ea3e32f7a7
+215:7 381 0 3f7101ea3e32f7a7
+216:2 888 0 87c2647437d5f219
+216:18 888 0 87c2647437d5f219
+216:20 181 0 05ea1799523ac0e1
+216:41 0 0 e3b0c44298fc1c14
+219:1 381 0 47e8ddf118611d3f
+219:9 380 0 1cf820d40f2cf27d
+220:2 888 0 e2daef2e13efa2cd
+220:13 888 0 e2daef2e13efa2cd
+220:15 7 0 af117049cfce3f70
+220:16 7 0 af117049cfce3f70
+222:2 888 0 2d319c0f348f8092
+222:7 888 0 2d319c0f348f8092
+222:9 56 0 71c5b210fe495076
+222:31 0 0 e3b0c44298fc1c14
+224:2 888 0 5e3d63a2f20e9059
+224:11 888 0 5e3d63a2f20e9059
+224:13 61 0 9fc145d79bda3931
+224:27 0 0 e3b0c44298fc1c14
+226:2 888 0 3689138dcea83fb2
+226:28 888 0 3689138dcea83fb2
+226:30 40 0 74405b85d5a83c18
+226:71 0 0 e3b0c44298fc1c14
+227:2 888 0 dcb3e8428d99fccc
+227:21 888 0 dcb3e8428d99fccc
+227:23 9 0 249fb6e5bddc75d4
+227:28 9 0 c3c3c45ff12150dd
+228:2 888 0 367b5a1c2be262da
+228:21 888 0 367b5a1c2be262da
+228:23 9 0 9e4db2ff363003c2
+228:41 9 0 21e204a5d690e18e
+230:2 1091 0 a11331f9868ee8fa
+230:4 1091 0 131074bdf74ac278
+230:20 1090 0 3fd3875710abe964
+231:3 888 0 ed43b7806ce8d702
+231:11 888 0 ed43b7806ce8d702
+231:13 14 0 c666a60179479c8b
+231:19 14 0 c666a60179479c8b
+232:3 888 0 e894af7e58a6fc1f
+232:6 888 0 e894af7e58a6fc1f
+232:8 53 0 cbd33de0f17c542c
+232:29 0 0 e3b0c44298fc1c14
+233:3 888 0 ec6a5c3a33fe6c96
+233:11 888 0 ec6a5c3a33fe6c96
+233:13 12 0 461e961a9987176b
+233:17 12 0 461e961a9987176b
+234:3 888 0 898f7593fdaf819f
+234:16 888 0 898f7593fdaf819f
+234:18 7 0 f9a331527bba3eae
+234:43 0 0 e3b0c44298fc1c14
+237:2 1091 0 edd4bdb1f5294edc
+237:3 1091 0 a39de951ad681ad3
+237:16 1091 0 aefb834abf6356cc
+238:3 1091 0 3f19d08e441865f3
+238:5 1091 0 2c7d28fa591b3fed
+238:21 1090 0 0462095b20de50b3
+239:4 888 0 7d4bcf813a13233b
+239:14 888 0 7d4bcf813a13233b
+239:16 56 0 36367975ab703a1e
+239:52 0 0 e3b0c44298fc1c14
+240:4 888 0 8affb53fd3bb8a99
+240:18 888 0 8affb53fd3bb8a99
+240:20 7 0 f3850918043f10a9
+240:44 0 0 e3b0c44298fc1c14
+243:4 888 0 b12ec0d904634876
+244:4 888 0 a1acb0b79cd9e977
+244:12 888 0 a1acb0b79cd9e977
+244:14 14 0 32d100ccffbce246
+244:19 14 0 32d100ccffbce246
+245:4 888 0 5e77c38afc87590c
+245:11 888 0 5e77c38afc87590c
+245:13 8 0 f60b8a916cd6c2f2
+
+=== 0 sites/docs/src/routes/(site)/docs/+page.md.svelte	completion.txt
+
+=== 292 sites/docs/src/routes/(site)/docs/[id=pkg]/+page.svelte	completion.txt
+99:1 377 0 c2a91e1c3be289f6
+99:3 377 0 c2a91e1c3be289f6
+100:2 888 0 d2943273fc60ddb5
+100:15 888 0 d2943273fc60ddb5
+100:17 52 0 9ad1dced6628f05d
+100:18 52 0 9ad1dced6628f05d
+101:2 888 0 c67ac89a73eda77f
+101:15 888 0 c67ac89a73eda77f
+101:17 236 0 7025c0999f6d74ed
+101:18 236 0 7025c0999f6d74ed
+
+=== 0 sites/docs/src/routes/(site)/docs/architecture/+page.md.svelte	completion.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/contributing/+page.md.svelte	completion.txt
+
+=== 152 sites/docs/src/routes/(site)/docs/guidelines/+page.md.svelte	error.txt
+Expected a valid element or component name. Components must have a valid variable name or dot notation expression
+https://svelte.dev/e/tag_invalid_name
+
+=== 0 sites/docs/src/routes/(site)/search/+page.svelte	completion.txt
+
+=== 0 sites/docs/src/routes/+layout.svelte	completion.txt
+
+=== 0 sites/docs/src/routes/+page.svelte	completion.txt
+
+=== 0 sites/docs/src/routes/design/+page.svelte	completion.txt
+
+=== 0 sites/docs/src/routes/design/button/+page.svelte	completion.txt
+
+=== 0 sites/docs/src/routes/design/callout/+page.svelte	completion.txt
+

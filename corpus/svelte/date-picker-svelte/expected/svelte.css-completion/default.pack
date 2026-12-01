@@ -1,0 +1,60 @@
+# rsvelte pack 1
+=== 77 src/lib/DateInput.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/DatePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/TimePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/+layout.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 550 src/routes/+page.svelte	completion.txt
+119:1 378 0 81fd682284146fa1
+119:9 377 0 77f9e360b29f2a1c
+120:2 888 0 fd54b94a6ebfb057
+120:9 888 0 fd54b94a6ebfb057
+120:11 54 0 9d25589d2dcb64b2
+120:15 54 0 9d25589d2dcb64b2
+121:2 888 0 b0cdb7bcc9e31764
+121:5 888 0 b0cdb7bcc9e31764
+121:7 6 0 a728c7df47e1d6c6
+121:11 6 0 a728c7df47e1d6c6
+122:2 888 0 2f472426bd95b671
+122:12 888 0 2f472426bd95b671
+122:14 50 0 97dc56795106c1c3
+122:18 50 0 0a9a354694d0b95d
+123:3 888 0 70a5931265e1f301
+124:3 888 0 3677433b2834f55b
+124:24 888 0 3677433b2834f55b
+124:26 58 0 1d182b0433e8eab2
+124:33 58 0 4fee924116ec2113
+
+=== 0 src/routes/404/+page.svelte	completion.txt
+
+=== 0 src/routes/DemoDateInput.svelte	completion.txt
+
+=== 0 src/routes/DemoDatePicker.svelte	completion.txt
+
+=== 0 src/routes/bug/+page.svelte	completion.txt
+
+=== 0 src/routes/bug/isdisableddate/+page.svelte	completion.txt
+
+=== 0 src/routes/bug/timeprecision/+page.svelte	completion.txt
+
+=== 0 src/routes/demo/+page.svelte	completion.txt
+
+=== 77 src/routes/prop.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/split.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+

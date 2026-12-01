@@ -1,0 +1,42 @@
+# rsvelte pack 1
+=== 0 src/routes/+layout.svelte	completion.txt
+
+=== 0 src/routes/+page.svelte	completion.txt
+
+=== 0 src/routes/components/sections/additional-styling.svelte	completion.txt
+
+=== 0 src/routes/components/sections/animating-icons.svelte	completion.txt
+
+=== 0 src/routes/components/sections/basic-use.svelte	completion.txt
+
+=== 0 src/routes/components/sections/duotone-icons.svelte	completion.txt
+
+=== 0 src/routes/components/sections/installation.svelte	completion.txt
+
+=== 0 src/routes/components/sections/layering-and-text.svelte	completion.txt
+
+=== 0 src/routes/components/sections/power-transforms.svelte	completion.txt
+
+=== 0 src/routes/docs.svelte	completion.txt
+
+=== 552 src/routes/showcase.svelte	completion.txt
+180:2 378 0 44647ff1cfb8bb83
+180:6 377 0 0f938847858c98b7
+181:4 888 0 2ffb354d22c6ab35
+181:9 888 0 2ffb354d22c6ab35
+181:11 180 0 3b6482e15b8a8448
+181:18 0 0 e3b0c44298fc1c14
+182:4 888 0 f910c59cdefd42a4
+182:13 888 0 f910c59cdefd42a4
+182:15 50 0 76a4bbccbd790dc6
+182:38 50 0 71e565c296315d83
+185:3 403 0 e44fd187cbb903a3
+187:6 888 0 a08044beaf2ca8cf
+187:12 888 0 a08044beaf2ca8cf
+187:14 18 0 055630fc1e1ce75d
+187:30 0 0 e3b0c44298fc1c14
+191:6 888 0 65720c07cd1b4625
+191:12 888 0 65720c07cd1b4625
+191:14 18 0 181c256ada405d65
+191:33 0 0 e3b0c44298fc1c14
+

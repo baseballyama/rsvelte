@@ -18,13 +18,16 @@ const LIMIT = 80;
 /**
  * Where an editor asks: at the start and the end of each selector of a rule and at each simple
  * selector in it, at the start and the end of each declaration's property, and in each at-rule's
- * name, as Svelte's parser places them. A keyframe's selectors are no selectors to the editor.
- * Only the first {@link LIMIT} in the sheet.
+ * name, as Svelte's parser places them, and with `values` at the start and the end of each value.
+ * A keyframe's selectors are no selectors to the editor. Only the first {@link LIMIT} in the sheet.
  */
-export function stylesheetPlaces(text: string): number[] {
+export function stylesheetPlaces(text: string, values = false): number[] {
 	// The parser leaves out a leading U+FEFF, and its offsets with it.
 	const shift = text.startsWith('﻿') ? 1 : 0;
-	const ast = parse(text.slice(shift), { modern: true }) as unknown as { css: Node | null };
+	const source = text.slice(shift);
+	const ast = parse(source, { modern: true }) as unknown as { css: Node | null };
+	// From a property's end to its value's start.
+	const gap = /\s*:\s*/y;
 	const offsets = new Set<number>();
 	const visit = (nodes: Node[], keyframes: boolean): void => {
 		for (const node of nodes) {
@@ -50,9 +53,17 @@ export function stylesheetPlaces(text: string): number[] {
 				const inner = name.replace(/^-(webkit|moz|o|ms)-/, '') === 'keyframes';
 				visit(block?.children ?? [], inner);
 			} else if (node.type === 'Declaration') {
-				const { property } = node as unknown as { property: string };
+				const { property, value } = node as unknown as { property: string; value: string };
 				offsets.add(node.start);
 				offsets.add(node.start + property.length);
+				if (values) {
+					gap.lastIndex = node.start + property.length;
+					const start = gap.exec(source) ? gap.lastIndex : -1;
+					if (start >= 0 && source.startsWith(value, start)) {
+						offsets.add(start);
+						offsets.add(start + value.length);
+					}
+				}
 			}
 		}
 	};
