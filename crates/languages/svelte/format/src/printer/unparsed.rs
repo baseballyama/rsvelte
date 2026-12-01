@@ -263,6 +263,12 @@ fn arguments_in_class_scripts<'c>(
     }
     impl<'a> Visit<'a> for Find {
         fn visit_function(&mut self, it: &Function<'a>, flags: ScopeFlags) {
+            // Babel reads a declaration's name before it enters the function.
+            if it.is_declaration()
+                && let Some(id) = &it.id
+            {
+                self.visit_binding_identifier(id);
+            }
             self.scopes.push(false);
             walk::walk_function(self, it, flags);
             self.scopes.pop();
