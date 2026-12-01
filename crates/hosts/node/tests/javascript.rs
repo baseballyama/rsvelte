@@ -17,9 +17,13 @@ fn built() -> (PathBuf, PathBuf) {
         "rsvelte_node",
         "--package",
         "rsvelte_command_line",
+        "--package",
+        "rsvelte_svelte_typescript_projection",
         "--lib",
         "--bin",
         "rsvelte",
+        "--bin",
+        "rsvelte-svelte-content-mapper",
         "--message-format=json-render-diagnostics",
     ]);
     if !cfg!(debug_assertions) {
@@ -52,6 +56,7 @@ fn the_package_does_what_svelte_compiler_and_the_executable_do() {
     let output = Command::new("node")
         .args([
             "--test",
+            "check.test.ts",
             "compiler.test.ts",
             "command.test.ts",
             "format.test.ts",

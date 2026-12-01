@@ -14,6 +14,8 @@
 		"wasm-binding.js",
 		"source-map.js",
 		"compiler.d.ts",
+		"check.js",
+		"check.d.ts",
 		"format.js",
 		"format.d.ts",
 		"lint.js",
@@ -30,6 +32,10 @@
 			"types": "./compiler.d.ts",
 			"browser": "./compiler.browser.js",
 			"default": "./compiler.js"
+		},
+		"./check": {
+			"types": "./check.d.ts",
+			"default": "./check.js"
 		},
 		"./format": {
 			"types": "./format.d.ts",

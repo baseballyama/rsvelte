@@ -9,6 +9,8 @@ use rsvelte_plugin_interface::{Extension, Selection};
 use crate::commands::typecheck;
 use crate::{Installation, configuration, configured_registry, usage};
 
+mod check_document;
+pub use check_document::check_document;
 mod combined;
 mod format;
 pub use format::format_document;
@@ -57,9 +59,14 @@ pub fn release() -> ExitCode {
 /// `rsvelte` with `arguments`, for a host that runs it inside its own process, such as Node.js,
 /// and installs the other programs in `programs`.
 pub fn release_with(arguments: &[String], programs: PathBuf) -> ExitCode {
-    // A second run in the same process keeps the first directory, which names the same install.
-    crate::PROGRAMS.get_or_init(|| Some(programs));
+    install_programs(programs);
     run(arguments)
+}
+
+/// Names the directory of the programs a release installs, for a host that is not the command.
+/// A second call in the same process keeps the first directory, which names the same install.
+pub fn install_programs(programs: PathBuf) {
+    crate::PROGRAMS.get_or_init(|| Some(programs));
 }
 
 fn run(arguments: &[String]) -> ExitCode {
