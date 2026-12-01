@@ -20,6 +20,7 @@ import svelteSymbols from './tasks/svelte-symbols.ts';
 import svelteFormat from './tasks/svelte-format.ts';
 import svelteLint from './tasks/svelte-lint.ts';
 import svelteParse from './tasks/svelte-parse.ts';
+import svelteSelection from './tasks/svelte-selection.ts';
 import tsCompile from './tasks/ts-compile.ts';
 import vueCheck from './tasks/vue-check.ts';
 import vueCompile from './tasks/vue-compile.ts';
@@ -48,6 +49,7 @@ export const TASKS: Task[] = [
 	svelteFormat,
 	svelteLint,
 	svelteParse,
+	svelteSelection,
 	svueCompile,
 	tsCompile,
 	vueCheck,

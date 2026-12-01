@@ -307,7 +307,7 @@ fn a_style_sheet_highlights_as_the_official_language_server_does() {
 }
 
 #[test]
-fn a_style_sheet_grows_a_selection_as_the_official_language_server_does() {
+fn a_component_grows_a_selection_as_the_official_language_server_does() {
     let root = Scratch::new(&[("src/App.svelte", APP)]);
     let (mut client, initialized) = Client::start_with(&root, false, &["--no-typescript"]);
     assert_eq!(initialized["capabilities"]["selectionRangeProvider"], true);
@@ -340,7 +340,15 @@ fn a_style_sheet_grows_a_selection_as_the_official_language_server_does() {
             Some(range)
         });
     assert_eq!(ranges(&mut client, 13, 2), json!([expected]));
-    // Outside the style sheet the CSS part answers nothing, and no other part runs here.
-    assert_eq!(ranges(&mut client, 8, 2), json!(null));
+    // In the markup, the `{a}` and the paragraph around it.
+    let markup = json!({ "range": { "start": { "line": 8, "character": 2 },
+                                    "end": { "line": 8, "character": 3 } },
+                         "parent": { "range": { "start": { "line": 8, "character": 1 },
+                                                "end": { "line": 8, "character": 4 } },
+                                     "parent": { "range": { "start": { "line": 7, "character": 0 },
+                                                            "end": { "line": 9, "character": 4 } } } } });
+    assert_eq!(ranges(&mut client, 8, 2), json!([markup]));
+    // A script is another part's to answer, and no other part runs here.
+    assert_eq!(ranges(&mut client, 1, 2), json!(null));
     client.exit();
 }
