@@ -132,6 +132,31 @@ impl Configuration {
         self.push(definition.name, definition.files, severity, rule)
     }
 
+    /// Turns on rule `name` as oxlint runs it, for a host that stands in for oxlint: as
+    /// [`Configuration::rule`], except that `no-unused-vars` follows typescript-eslint's rule, as
+    /// oxlint's own does.
+    ///
+    /// # Errors
+    ///
+    /// No rule has the name, the rule is already on, or it rejects the options.
+    pub fn oxlint_rule(
+        &mut self,
+        name: &str,
+        severity: Severity,
+        options: &[Box<RawValue>],
+    ) -> Result<&mut Self, String> {
+        let definition = &crate::rules::TYPESCRIPT_NO_UNUSED_VARIABLES;
+        if name != definition.name {
+            return self.rule(name, severity, options, &[]);
+        }
+        let rule = (definition.configure)(&RuleOptions {
+            options,
+            settings: &self.settings,
+        })
+        .map_err(|e| format!("rule `{name}`: {e}"))?;
+        self.push(definition.name, definition.files, severity, rule)
+    }
+
     /// Rule `name`, a built-in rule or one of the plugins configuration named, configured with
     /// `options`, as a configuration comment sets it for one file.
     pub(crate) fn configure_again(
