@@ -55,11 +55,11 @@
 		"@types/node": "26.6.6",
 		"acorn": "8.19.0",
 		"esbuild": "0.28.2",
-		"svelte": "5.59.1",
+		"svelte": "5.60.2",
 		"vite": "8.3.8"
 	},
 	"peerDependencies": {
-		"svelte": "5.59.1"
+		"svelte": "5.60.2"
 	},
 	"engines": {
 		"node": ">=26"
