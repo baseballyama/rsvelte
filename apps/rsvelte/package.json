@@ -52,11 +52,11 @@
 	},
 	"devDependencies": {
 		"@jridgewell/trace-mapping": "0.3.31",
-		"@types/node": "26.6.6",
+		"@types/node": "26.6.11",
 		"acorn": "8.19.0",
 		"esbuild": "0.28.2",
 		"svelte": "5.59.1",
-		"vite": "8.3.8"
+		"vite": "8.4.2"
 	},
 	"peerDependencies": {
 		"svelte": "5.59.1"
