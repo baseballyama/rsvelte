@@ -1,6 +1,11 @@
+use rsvelte_kernel::diagnostics::Severity;
 use rsvelte_kernel::source::positions::LineIndex;
 
 fn lint(source_text: &str) -> String {
+    lint_with(&crate::Configuration::default(), source_text)
+}
+
+fn lint_with(configuration: &crate::Configuration, source_text: &str) -> String {
     use rsvelte_kernel::computation::database::DocumentContext;
     use rsvelte_kernel::computation::registry::Registry;
     use rsvelte_kernel::source::document::Document;
@@ -9,8 +14,7 @@ fn lint(source_text: &str) -> String {
     let document =
         Document::new("test.svelte".to_owned(), source_text.to_owned()).expect("valid source");
     let context = DocumentContext::new(&document, registry.artifacts());
-    let configuration = crate::Configuration::default();
-    let findings = crate::lint(&context, &configuration).expect("source parses");
+    let findings = crate::lint(&context, configuration).expect("source parses");
     let rules = configuration
         .rules()
         .iter()
@@ -503,6 +507,65 @@ fn a_let_name_under_a_default_is_assigned_a_value() {
         [
             "'b' is assigned a value but never used.",
             "'d' is assigned a value but never used.",
+        ]
+    );
+}
+
+/// Each finding's message, with `no-unused-vars` turned on as oxlint's, alone.
+fn unused_as_oxlint(source_text: &str) -> Vec<String> {
+    let mut configuration = crate::Configuration::new(crate::LintSettings::default());
+    configuration
+        .oxlint_rule("no-unused-vars", Severity::Error, &[])
+        .expect("the rule takes no options");
+    lint_with(&configuration, source_text)
+        .lines()
+        .filter_map(|l| l.trim().strip_prefix("\"message\": \""))
+        .map(|m| m.trim_end_matches("\",").to_owned())
+        .collect()
+}
+
+// Expected values from ESLint with svelte-eslint-parser and typescript-eslint's parser,
+// `svelteFeatures.runes: true`: `@typescript-eslint/no-unused-vars` alone for oxlint's rule, and
+// `no-unused-vars` alone for the core rule.
+#[test]
+fn oxlint_rule_does_not_report_the_parameters_of_a_signature() {
+    let script = |body: &str| format!("<script lang=\"ts\">\n{body}\n</script>\n");
+    let callback = format!(
+        "{}<button type=\"button\" onclick={{() => onSelect('a')}}>Select</button>\n",
+        script("let { onSelect }: { onSelect: (id: string) => void } = $props();")
+    );
+    let signatures = script(
+        "type Api = { load(id: string): void; make: new (name: string) => object };\n\
+         let api: Api = $props();\nconsole.log(api);",
+    );
+    assert_eq!(unused_as_oxlint(&callback), Vec::<String>::new());
+    assert_eq!(unused_as_oxlint(&signatures), Vec::<String>::new());
+    assert_eq!(unused(&callback), ["'id' is defined but never used."]);
+    assert_eq!(
+        unused(&signatures),
+        [
+            "'id' is defined but never used.",
+            "'name' is defined but never used."
+        ]
+    );
+}
+
+#[test]
+fn oxlint_rule_reports_what_is_unused() {
+    let source = "<script lang=\"ts\">\n\
+                  import { resolve } from '$app/paths';\n\
+                  const unused = 1;\n\
+                  function handler(event: Event, extra: number) {\n\
+                  return event;\n\
+                  }\n\
+                  </script>\n";
+    assert_eq!(
+        unused_as_oxlint(source),
+        [
+            "'resolve' is defined but never used.",
+            "'unused' is assigned a value but never used.",
+            "'handler' is defined but never used.",
+            "'extra' is defined but never used."
         ]
     );
 }

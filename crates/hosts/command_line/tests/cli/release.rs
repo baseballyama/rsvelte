@@ -139,6 +139,34 @@ fn lint_is_oxlint_with_svelte_files_linted_natively() {
 }
 
 #[test]
+fn lint_follows_oxlint_no_unused_vars_in_a_typescript_component() {
+    let project = Project::new(&[
+        (
+            "a.ts",
+            "export type Props = { onSelect: (id: string) => void };\n",
+        ),
+        (
+            "B.svelte",
+            concat!(
+                "<script lang=\"ts\">\n",
+                "\tlet { onSelect }: { onSelect: (id: string) => void } = $props();\n",
+                "\tconst unused = 1;\n",
+                "</script>\n",
+                "<button type=\"button\" onclick={() => onSelect('a')}>x</button>\n",
+            ),
+        ),
+    ]);
+    let lint = project.rsvelte(&["lint", "-f", "unix"]);
+    let report = text(&lint.stdout);
+    // oxlint's rule follows typescript-eslint's, which does not read a signature's parameters.
+    assert!(!report.contains("'id'"), "{report}");
+    assert!(
+        report.contains("B.svelte:3:8: 'unused' is assigned a value but never used."),
+        "{report}"
+    );
+}
+
+#[test]
 fn lint_applies_directive_comments_to_svelte_findings_as_oxlint_does() {
     let project = Project::new(&[
         (

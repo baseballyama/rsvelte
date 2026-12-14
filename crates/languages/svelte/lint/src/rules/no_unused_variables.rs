@@ -8,6 +8,7 @@ use rsvelte_lint_runner::catalog::Category;
 use rsvelte_lint_runner::rule::Reporter;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{AttributeValue, ElementKind, NodeKind};
 use rsvelte_svelte_semantic::resolve::TemplateScope;
+use rsvelte_typescript_lint::Dialect;
 use rsvelte_typescript_tree::document_span;
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -27,20 +28,38 @@ pub(super) static RULE: RuleDefinition = RuleDefinition {
     configure: without_options::<NoUnusedVariables>,
 };
 
+/// The same rule as typescript-eslint's, which oxlint's `no-unused-vars` follows, under the core
+/// rule's name: a host that stands in for oxlint turns it on in the core rule's place.
+pub(crate) static TYPESCRIPT_RULE: RuleDefinition = RuleDefinition {
+    name: "no-unused-vars",
+    files: Files::Components,
+    category: Category::Correctness,
+    configure: without_options::<TypeScriptNoUnusedVariables>,
+};
+
 #[derive(Debug, Default)]
 struct NoUnusedVariables;
 
 impl SvelteRule for NoUnusedVariables {
     fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
-        check(file, reporter);
+        check(file, Dialect::Core, reporter);
     }
 }
 
-/// The core rule, without the names `svelte-eslint-parser` marks used: `$bindable()` props,
-/// names a re-export lists, subscribed stores, snippets passed to a component, and one of two
-/// top-level names the scripts share. Its reads include the scripts' references to top-level
+#[derive(Debug, Default)]
+struct TypeScriptNoUnusedVariables;
+
+impl SvelteRule for TypeScriptNoUnusedVariables {
+    fn check(&self, file: &File<'_>, reporter: &mut Reporter<'_>) {
+        check(file, Dialect::TypeScriptEslint, reporter);
+    }
+}
+
+/// The rule of `dialect`, without the names `svelte-eslint-parser` marks used: `$bindable()`
+/// props, names a re-export lists, subscribed stores, snippets passed to a component, and one of
+/// two top-level names the scripts share. Its reads include the scripts' references to top-level
 /// snippets.
-fn check(file: &File<'_>, reporter: &mut Reporter<'_>) {
+fn check(file: &File<'_>, dialect: Dialect, reporter: &mut Reporter<'_>) {
     let mut skipped = FxHashSet::default();
     let runes = file.runes() != Some(false);
     virtually_read(file, runes, &mut skipped);
@@ -57,7 +76,7 @@ fn check(file: &File<'_>, reporter: &mut Reporter<'_>) {
     let defaulted_lets = std::cell::OnceCell::new();
     rsvelte_typescript_lint::no_unused_variables(
         file.semantic(),
-        rsvelte_typescript_lint::Dialect::Core,
+        dialect,
         |symbol| !skipped.contains(&symbol),
         |symbol| reads.get(&symbol).map_or(&[], Vec::as_slice),
         |symbol| bodies.get(&symbol).copied(),

@@ -109,6 +109,8 @@ mod valid_each_key;
 mod valid_prop_names_in_kit_pages;
 mod valid_style_parse;
 
+pub(crate) use no_unused_variables::TYPESCRIPT_RULE as TYPESCRIPT_NO_UNUSED_VARIABLES;
+
 /// Every built-in rule.
 pub(crate) static BUILT_IN: &[&RuleDefinition] = &[
     &no_unused_variables::RULE,
