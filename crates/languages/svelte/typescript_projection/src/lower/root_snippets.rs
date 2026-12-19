@@ -108,23 +108,22 @@ impl Builder<'_> {
         // Where the template reads a value svelte2tsx disallows, in source order.
         let mut reads: Vec<u32> = Vec::new();
         let mut disallowed: Vec<&str> = Vec::new();
-        for symbol in scoping
-            .get_bindings(resolution.instance_scope())
-            .values()
-            .copied()
-        {
-            let import = matches!(
-                resolution.declaration(symbol),
-                AstKind::ImportSpecifier(_)
-                    | AstKind::ImportDefaultSpecifier(_)
-                    | AstKind::ImportNamespaceSpecifier(_)
-            );
-            if import || is_snippet(symbol) {
-                continue;
-            }
-            disallowed.push(scoping.symbol_name(symbol));
-            for &reference in scoping.get_resolved_reference_ids(symbol) {
-                reads.push(resolution.reference_span(reference).start);
+        // Without an instance script, instance_scope() falls back to the module scope.
+        if self.component.instance.is_some() {
+            for &symbol in scoping.get_bindings(resolution.instance_scope()).values() {
+                let import = matches!(
+                    resolution.declaration(symbol),
+                    AstKind::ImportSpecifier(_)
+                        | AstKind::ImportDefaultSpecifier(_)
+                        | AstKind::ImportNamespaceSpecifier(_)
+                );
+                if import || is_snippet(symbol) {
+                    continue;
+                }
+                disallowed.push(scoping.symbol_name(symbol));
+                for &reference in scoping.get_resolved_reference_ids(symbol) {
+                    reads.push(resolution.reference_span(reference).start);
+                }
             }
         }
         for (name, references) in scoping.root_unresolved_references() {
