@@ -9,6 +9,8 @@ use oxc_ast::ast::{
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::Span;
 
+use crate::instantiation::Instantiation;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Feature {
     Enum,
@@ -60,6 +62,7 @@ fn find(program: &Program<'_>, host: Host, wanted: fn(Feature) -> bool) -> Optio
     let mut finder = Finder {
         found: None,
         host,
+        instantiation: (host == Host::Erasure).then(|| Instantiation::new(program)),
         namespaces: 0,
         wanted,
     };
@@ -70,6 +73,8 @@ fn find(program: &Program<'_>, host: Host, wanted: fn(Feature) -> bool) -> Optio
 struct Finder {
     found: Option<(Feature, Span)>,
     host: Host,
+    /// The namespaces TypeScript emits, for the host that erases the others.
+    instantiation: Option<Instantiation>,
     /// How many namespace bodies the walk is in.
     namespaces: u32,
     wanted: fn(Feature) -> bool,
@@ -83,22 +88,19 @@ impl Finder {
     }
 
     /// A namespace, module or global declaration at `span`: `walk` walks what it holds, and
-    /// it is refused once that is walked if its block holds a value.
+    /// it is refused once that is walked if `emitted`, or else if its block holds a value.
     fn namespace(
         &mut self,
         span: Span,
         block: Option<&TSModuleBlock<'_>>,
+        emitted: Option<bool>,
         walk: impl FnOnce(&mut Self),
     ) {
         self.namespaces += 1;
         walk(self);
         self.namespaces -= 1;
-        // TypeScript emits a namespace that holds an ambient value, which erasing it cannot.
-        let value = match self.host {
-            Host::Erasure => crate::strip::instantiates_namespace,
-            Host::Svelte | Host::Printer => |s: &Statement<'_>| !crate::strip::is_type_only(s),
-        };
-        if block.is_some_and(|block| block.body.iter().any(value)) {
+        let value = |s: &Statement<'_>| !crate::strip::is_type_only(s);
+        if block.is_some_and(|block| emitted.unwrap_or_else(|| block.body.iter().any(value))) {
             self.found(Feature::NamespaceWithValues, span);
         }
     }
@@ -137,14 +139,16 @@ impl<'a> Visit<'a> for Finder {
             TSNamespaceDeclarationBody::TSModuleBlock(block) => Some(&**block),
             TSNamespaceDeclarationBody::TSNamespaceDeclaration(_) => None,
         };
-        self.namespace(it.span, block, |this| {
+        // TypeScript emits a namespace that holds an ambient value, which erasing it cannot.
+        let emitted = (self.instantiation.as_ref()).map(|instantiation| instantiation.emits(it));
+        self.namespace(it.span, block, emitted, |this| {
             walk::walk_ts_namespace_declaration(this, it);
         });
     }
 
     fn visit_ts_external_module_declaration(&mut self, it: &TSExternalModuleDeclaration<'a>) {
         if self.host == Host::Svelte {
-            self.namespace(it.span, it.body.as_deref(), |this| {
+            self.namespace(it.span, it.body.as_deref(), None, |this| {
                 walk::walk_ts_external_module_declaration(this, it);
             });
         }
@@ -152,7 +156,7 @@ impl<'a> Visit<'a> for Finder {
 
     fn visit_ts_global_declaration(&mut self, it: &TSGlobalDeclaration<'a>) {
         if self.host == Host::Svelte {
-            self.namespace(it.span, Some(&it.body), |this| {
+            self.namespace(it.span, Some(&it.body), None, |this| {
                 walk::walk_ts_global_declaration(this, it);
             });
         }

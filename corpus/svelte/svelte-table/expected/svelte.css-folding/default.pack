@@ -1,0 +1,11 @@
+# rsvelte pack 1
+=== 65 example/Example1.svelte	folding.json
+[{"startLine":133,"endLine":134},{"startLine":136,"endLine":137}]
+=== 65 example/Example5.svelte	folding.json
+[{"startLine":169,"endLine":170},{"startLine":172,"endLine":173}]
+=== 61 example/Example6.svelte	folding.json
+[{"startLine":83,"endLine":84},{"startLine":86,"endLine":87}]
+=== 65 example/Example8.svelte	folding.json
+[{"startLine":129,"endLine":130},{"startLine":133,"endLine":134}]
+=== 2 example/example6/HelpButtonComponent.svelte	folding.json
+[]

@@ -1,0 +1,310 @@
+# rsvelte pack 1
+=== 0 example/src/routes/+page.svelte	hover.txt
+
+=== 77 src/lib/Splitpanes.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/internal/GatheringRound.svelte	hover.txt
+
+=== 3513 src/routes/+layout.svelte	hover.txt
+82:2 82:2-82:15 marked df05b1e1374b868f
+82:15 82:2-82:15 marked df05b1e1374b868f
+83:4 83:4-83:45 markdown 7c07cbf22aac3117
+83:15 83:4-83:45 markdown 7c07cbf22aac3117
+84:4 84:4-84:30 markdown 8e6072be2336815a
+84:9 84:4-84:30 markdown 8e6072be2336815a
+85:4 85:4-85:13 markdown 32217843fc8d8176
+85:10 85:4-85:13 markdown 32217843fc8d8176
+86:4 86:4-86:25 markdown daf059db50984691
+86:19 86:4-86:25 markdown daf059db50984691
+87:4 87:4-87:51 markdown 76054b4f493d54ed
+87:19 87:4-87:51 markdown 76054b4f493d54ed
+90:2 90:2-90:16 marked df05b1e1374b868f
+90:16 90:2-90:16 marked df05b1e1374b868f
+91:4 91:4-91:15 markdown 8e6072be2336815a
+91:9 91:4-91:15 markdown 8e6072be2336815a
+94:2 94:2-94:12 marked df05b1e1374b868f
+94:12 94:2-94:12 marked df05b1e1374b868f
+95:4 95:4-95:15 markdown 8e6072be2336815a
+95:9 95:4-95:15 markdown 8e6072be2336815a
+96:4 96:4-96:21 markdown f5d87eb78f886392
+96:13 96:4-96:21 markdown f5d87eb78f886392
+97:4 97:4-97:20 markdown 53e57813aa84c143
+97:15 97:4-97:20 markdown 53e57813aa84c143
+98:4 98:4-98:23 markdown b2825af07f0ef024
+98:18 98:4-98:23 markdown b2825af07f0ef024
+99:4 99:4-99:22 markdown 6c3c80e0efa9d724
+99:14 99:4-99:22 markdown 6c3c80e0efa9d724
+102:2 102:2-102:28 marked df05b1e1374b868f
+102:28 102:2-102:28 marked df05b1e1374b868f
+103:4 103:4-103:27 markdown 5d9092f96c57ea16
+103:19 103:4-103:27 markdown 5d9092f96c57ea16
+104:4 104:4-104:23 markdown 22bd5b873879e966
+104:15 104:4-104:23 markdown 22bd5b873879e966
+105:4 105:4-105:35 markdown 8e6072be2336815a
+105:9 105:4-105:35 markdown 8e6072be2336815a
+106:4 106:4-106:17 markdown 9c48a48d1ce19a1f
+106:11 106:4-106:17 markdown 9c48a48d1ce19a1f
+107:4 107:4-107:22 markdown 087030378d355ce5
+107:12 107:4-107:22 markdown 087030378d355ce5
+108:4 108:4-108:18 markdown f5d87eb78f886392
+108:13 108:4-108:18 markdown f5d87eb78f886392
+111:2 111:2-111:19 marked df05b1e1374b868f
+111:19 111:2-111:19 marked df05b1e1374b868f
+112:4 112:4-112:20 markdown f5d87eb78f886392
+112:13 112:4-112:20 markdown f5d87eb78f886392
+113:4 113:4-113:18 markdown 06d3875bec6ca1a4
+113:15 113:4-113:18 markdown 06d3875bec6ca1a4
+114:4 114:4-114:22 markdown 087030378d355ce5
+114:12 114:4-114:22 markdown 087030378d355ce5
+115:4 115:4-115:15 markdown 8e6072be2336815a
+115:9 115:4-115:15 markdown 8e6072be2336815a
+116:4 116:4-116:17 markdown 2430b544c97c32b7
+116:10 116:4-116:17 markdown 2430b544c97c32b7
+117:4 117:4-117:11 markdown c2f1e7ef90f7b85d
+117:8 117:4-117:11 markdown c2f1e7ef90f7b85d
+118:4 118:4-118:12 markdown 54d427c4395bf48b
+118:9 118:4-118:12 markdown 54d427c4395bf48b
+119:4 119:4-119:22 markdown 5b618f05c79b9be3
+119:14 119:4-119:22 markdown 5b618f05c79b9be3
+120:4 120:4-120:20 markdown f5d87eb78f886392
+120:13 120:4-120:20 markdown f5d87eb78f886392
+124:2 124:2-124:20 marked df05b1e1374b868f
+124:20 124:2-124:20 marked df05b1e1374b868f
+125:4 125:4-125:15 markdown a86388eac9b2de7b
+125:12 125:4-125:15 markdown a86388eac9b2de7b
+128:2 128:2-128:17 marked 35e7d097c9347888
+128:17 128:2-128:17 marked 35e7d097c9347888
+129:4 129:4-129:18 markdown 9c48a48d1ce19a1f
+129:11 129:4-129:18 markdown 9c48a48d1ce19a1f
+130:4 130:4-130:19 markdown f5d87eb78f886392
+130:13 130:4-130:19 markdown f5d87eb78f886392
+131:4 131:4-131:15 markdown 17e4e10758d72b88
+131:9 131:4-131:15 markdown 17e4e10758d72b88
+134:2 134:2-134:6 marked 5666fcb334a72a58
+134:6 134:2-134:6 marked 5666fcb334a72a58
+135:4 135:4-135:21 markdown 9b5b93cc6befd3e1
+135:13 135:4-135:21 markdown 9b5b93cc6befd3e1
+136:4 136:4-136:21 markdown d29c9ffd973369cc
+136:15 136:4-136:21 markdown d29c9ffd973369cc
+
+=== 0 src/routes/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/add-remove-panes/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/change-orientation/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/change-orientation/code.svelte	hover.txt
+
+=== 0 src/routes/examples/default-size/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/default-size/code.svelte	hover.txt
+
+=== 0 src/routes/examples/disable-dbl-click/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/disable-dbl-click/code.svelte	hover.txt
+
+=== 0 src/routes/examples/listen-to-events/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/listen-to-events/code.svelte	hover.txt
+
+=== 0 src/routes/examples/lock-layout/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/lock-layout/code.svelte	hover.txt
+
+=== 0 src/routes/examples/min-max/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/min-max/code.svelte	hover.txt
+
+=== 0 src/routes/examples/prog-resize/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/prog-resize/code.svelte	hover.txt
+
+=== 0 src/routes/examples/push-other-panes/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/push-other-panes/code.svelte	hover.txt
+
+=== 0 src/routes/examples/reordering-panes/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/reordering-panes/code.svelte	hover.txt
+
+=== 0 src/routes/examples/snap/middle/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/snap/middle/code.svelte	hover.txt
+
+=== 0 src/routes/examples/snap/min-max/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/snap/min-max/code.svelte	hover.txt
+
+=== 0 src/routes/examples/snap/simple/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/snap/simple/code.svelte	hover.txt
+
+=== 0 src/routes/examples/styling/app-layout/+page.svelte	hover.txt
+
+=== 3328 src/routes/examples/styling/app-layout/code.svelte	hover.txt
+38:2 38:2-38:26 marked 73a40c9edc5272e0
+38:13 38:2-38:26 marked 73a40c9edc5272e0
+38:26 38:2-38:26 marked 73a40c9edc5272e0
+39:4 39:4-39:21 marked b1bb8a0c20a44205
+39:21 39:4-39:21 marked b1bb8a0c20a44205
+40:6 40:6-40:31 markdown 4ce119a38252a035
+40:22 40:6-40:31 markdown 4ce119a38252a035
+42:4 42:4-42:25 marked 6318a883543856db
+42:25 42:4-42:25 marked 6318a883543856db
+43:6 43:6-43:28 markdown 4ce119a38252a035
+43:22 43:6-43:28 markdown 4ce119a38252a035
+44:6 44:6-44:24 markdown 087030378d355ce5
+44:14 44:6-44:24 markdown 087030378d355ce5
+46:6 46:6-46:14 marked af79f4963e3f3342
+46:7 46:6-46:14 marked af79f4963e3f3342
+46:14 46:6-46:14 marked af79f4963e3f3342
+47:8 47:8-47:19 markdown 5bfde335f709dfb9
+47:15 47:8-47:19 markdown 5bfde335f709dfb9
+48:8 48:8-48:26 markdown 087030378d355ce5
+48:16 48:8-48:26 markdown 087030378d355ce5
+49:8 49:8-49:15 markdown c2f1e7ef90f7b85d
+49:12 49:8-49:15 markdown c2f1e7ef90f7b85d
+50:8 50:8-50:14 markdown 4887be07b242adaa
+50:11 50:8-50:14 markdown 4887be07b242adaa
+51:8 51:8-51:32 markdown 76405ffbd7d7428e
+51:18 51:8-51:32 markdown 76405ffbd7d7428e
+52:8 52:8-52:33 markdown 4ce119a38252a035
+52:24 52:8-52:33 markdown 4ce119a38252a035
+53:8 53:8-53:18 markdown 6061fd0400350d9e
+53:15 53:8-53:18 markdown 6061fd0400350d9e
+54:8 54:8-54:18 markdown 59cc5244bbbbd2dd
+54:15 54:8-54:18 markdown 59cc5244bbbbd2dd
+56:6 56:6-56:20 marked b6b02fa10c290b38
+56:7 56:6-56:20 marked b6b02fa10c290b38
+56:13 56:6-56:20 marked b6b02fa10c290b38
+56:20 56:6-56:20 marked b6b02fa10c290b38
+57:8 57:8-57:18 markdown 6061fd0400350d9e
+57:15 57:8-57:18 markdown 6061fd0400350d9e
+59:6 59:6-59:36 marked 911266a7cde3540d
+59:7 59:6-59:36 marked 911266a7cde3540d
+59:36 59:6-59:36 marked 911266a7cde3540d
+60:8 60:8-60:18 markdown 59cc5244bbbbd2dd
+60:15 60:8-60:18 markdown 59cc5244bbbbd2dd
+64:2 64:2-64:15 marked f5a85c95cd484f60
+64:15 64:2-64:15 marked f5a85c95cd484f60
+65:4 65:4-65:57 marked 03f2512c0cce3fdb
+65:5 65:4-65:57 marked 03f2512c0cce3fdb
+65:29 65:4-65:57 marked 03f2512c0cce3fdb
+65:50 65:4-65:57 marked 03f2512c0cce3fdb
+65:57 65:4-65:57 marked 03f2512c0cce3fdb
+66:6 66:6-66:16 markdown c2f1e7ef90f7b85d
+66:10 66:6-66:16 markdown c2f1e7ef90f7b85d
+67:6 67:6-67:17 markdown 54d427c4395bf48b
+67:11 67:6-67:17 markdown 54d427c4395bf48b
+68:6 68:6-68:18 markdown 3afd81d167474656
+68:12 68:6-68:18 markdown 3afd81d167474656
+69:6 69:6-69:24 markdown 731e040c59d9c4eb
+69:12 69:6-69:24 markdown 731e040c59d9c4eb
+71:4 71:4-71:59 marked 4d2118535d12738c
+71:5 71:4-71:59 marked 4d2118535d12738c
+71:31 71:4-71:59 marked 4d2118535d12738c
+71:52 71:4-71:59 marked 4d2118535d12738c
+71:59 71:4-71:59 marked 4d2118535d12738c
+72:6 72:6-72:15 markdown 4887be07b242adaa
+72:9 72:6-72:15 markdown 4887be07b242adaa
+73:6 73:6-73:18 markdown 2430b544c97c32b7
+73:12 73:6-73:18 markdown 2430b544c97c32b7
+74:6 74:6-74:17 markdown 17e4e10758d72b88
+74:11 74:6-74:17 markdown 17e4e10758d72b88
+75:6 75:6-75:24 markdown 731e040c59d9c4eb
+75:12 75:6-75:24 markdown 731e040c59d9c4eb
+79:2 79:2-79:25 marked 6f96f4d14cf8930c
+79:13 79:2-79:25 marked 6f96f4d14cf8930c
+79:25 79:2-79:25 marked 6f96f4d14cf8930c
+80:4 80:4-80:21 marked 3c3361fa4201631d
+80:21 80:4-80:21 marked 3c3361fa4201631d
+81:6 81:6-81:31 markdown 4ce119a38252a035
+81:22 81:6-81:31 markdown 4ce119a38252a035
+83:4 83:4-83:25 marked 85392e73457f4b81
+83:25 83:4-83:25 marked 85392e73457f4b81
+
+=== 0 src/routes/examples/styling/splitters/+page.svelte	hover.txt
+
+=== 2959 src/routes/examples/styling/splitters/code.svelte	hover.txt
+29:2 29:2-29:22 marked b8c3b838ccc0aff1
+29:13 29:2-29:22 marked b8c3b838ccc0aff1
+29:22 29:2-29:22 marked b8c3b838ccc0aff1
+30:4 30:4-30:21 marked c566ba431b4ecd4b
+30:21 30:4-30:21 marked c566ba431b4ecd4b
+31:6 31:6-31:31 markdown 4ce119a38252a035
+31:22 31:6-31:31 markdown 4ce119a38252a035
+33:4 33:4-33:25 marked 8dc30565b4ebb54e
+33:25 33:4-33:25 marked 8dc30565b4ebb54e
+34:6 34:6-34:28 markdown 4ce119a38252a035
+34:22 34:6-34:28 markdown 4ce119a38252a035
+35:6 35:6-35:24 markdown 087030378d355ce5
+35:14 35:6-35:24 markdown 087030378d355ce5
+36:6 36:6-36:14 marked 5629d60af1b50b40
+36:7 36:6-36:14 marked 5629d60af1b50b40
+36:14 36:6-36:14 marked 5629d60af1b50b40
+37:8 37:8-37:19 markdown 5bfde335f709dfb9
+37:15 37:8-37:19 markdown 5bfde335f709dfb9
+38:8 38:8-38:26 markdown 087030378d355ce5
+38:16 38:8-38:26 markdown 087030378d355ce5
+39:8 39:8-39:15 markdown c2f1e7ef90f7b85d
+39:12 39:8-39:15 markdown c2f1e7ef90f7b85d
+40:8 40:8-40:14 markdown 4887be07b242adaa
+40:11 40:8-40:14 markdown 4887be07b242adaa
+41:8 41:8-41:32 markdown 76405ffbd7d7428e
+41:18 41:8-41:32 markdown 76405ffbd7d7428e
+42:8 42:8-42:46 markdown 4ce119a38252a035
+42:24 42:8-42:46 markdown 4ce119a38252a035
+43:8 43:8-43:18 markdown 6061fd0400350d9e
+43:15 43:8-43:18 markdown 6061fd0400350d9e
+44:8 44:8-44:18 markdown 59cc5244bbbbd2dd
+44:15 44:8-44:18 markdown 59cc5244bbbbd2dd
+46:6 46:6-46:20 marked 72a31554500457c9
+46:7 46:6-46:20 marked 72a31554500457c9
+46:13 46:6-46:20 marked 72a31554500457c9
+46:20 46:6-46:20 marked 72a31554500457c9
+47:8 47:8-47:18 markdown 6061fd0400350d9e
+47:15 47:8-47:18 markdown 6061fd0400350d9e
+49:6 49:6-49:36 marked e4b6350886a94c27
+49:7 49:6-49:36 marked e4b6350886a94c27
+49:36 49:6-49:36 marked e4b6350886a94c27
+50:8 50:8-50:18 markdown 59cc5244bbbbd2dd
+50:15 50:8-50:18 markdown 59cc5244bbbbd2dd
+54:2 54:2-54:11 marked 4bfd46f122865b0a
+54:11 54:2-54:11 marked 4bfd46f122865b0a
+55:4 55:4-55:57 marked dcea0f9f205c7070
+55:5 55:4-55:57 marked dcea0f9f205c7070
+55:29 55:4-55:57 marked dcea0f9f205c7070
+55:50 55:4-55:57 marked dcea0f9f205c7070
+55:57 55:4-55:57 marked dcea0f9f205c7070
+56:6 56:6-56:17 markdown c2f1e7ef90f7b85d
+56:10 56:6-56:17 markdown c2f1e7ef90f7b85d
+57:6 57:6-57:18 markdown 54d427c4395bf48b
+57:11 57:6-57:18 markdown 54d427c4395bf48b
+58:6 58:6-58:18 markdown 3afd81d167474656
+58:12 58:6-58:18 markdown 3afd81d167474656
+59:6 59:6-59:24 markdown 731e040c59d9c4eb
+59:12 59:6-59:24 markdown 731e040c59d9c4eb
+61:4 61:4-61:59 marked 9cd75c2da0e66ad5
+61:5 61:4-61:59 marked 9cd75c2da0e66ad5
+61:31 61:4-61:59 marked 9cd75c2da0e66ad5
+61:52 61:4-61:59 marked 9cd75c2da0e66ad5
+61:59 61:4-61:59 marked 9cd75c2da0e66ad5
+62:6 62:6-62:16 markdown 4887be07b242adaa
+62:9 62:6-62:16 markdown 4887be07b242adaa
+63:6 63:6-63:19 markdown 2430b544c97c32b7
+63:12 63:6-63:19 markdown 2430b544c97c32b7
+64:6 64:6-64:17 markdown 17e4e10758d72b88
+64:11 64:6-64:17 markdown 17e4e10758d72b88
+65:6 65:6-65:24 markdown 731e040c59d9c4eb
+65:12 65:6-65:24 markdown 731e040c59d9c4eb
+
+=== 0 src/routes/examples/toggle-panes/+page.svelte	hover.txt
+
+=== 0 src/routes/examples/toggle-panes/code.svelte	hover.txt
+
+=== 0 src/routes/minified-size/+page.svelte	hover.txt
+
+=== 0 src/routes/test/+page.svelte	hover.txt
+

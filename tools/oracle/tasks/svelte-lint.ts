@@ -2,7 +2,14 @@ import { type ESLint, Linter } from 'eslint';
 import sveltePlugin from 'eslint-plugin-svelte';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import * as tsParser from '@typescript-eslint/parser';
-import { CORE_RECOMMENDED, declaredGlobals, enabledRules, lintArtifacts } from './eslint.ts';
+import {
+	CORE_RECOMMENDED,
+	declaredGlobals,
+	enabledRules,
+	lintCwdProblem,
+	LINT_CWD,
+	lintUnit,
+} from './eslint.ts';
 import type { Task } from '../types.ts';
 
 // Every plugin rule, so expected output does not depend on which rules rsvelte has ported: the
@@ -34,7 +41,7 @@ const CONFIG: Linter.Config[] = [
 // rsvelte names the rule `no-unused-vars`, as oxlint does, whose rule of that name is the same.
 const rsvelteName = (rule: string): string => (rule === UNUSED_VARS ? 'no-unused-vars' : rule);
 const ENABLED = enabledRules(CONFIG).map(rsvelteName);
-const linter = new Linter({ configType: 'flat' });
+const linter = new Linter({ configType: 'flat', cwd: LINT_CWD });
 
 const task: Task = {
 	id: 'svelte.lint',
@@ -49,10 +56,7 @@ const task: Task = {
 	appliesTo: (unit) => ['svelte', 'svelte-module-js', 'svelte-module-ts'].includes(unit.lang),
 	// rsvelte's corpus test declares these globals, so the two sides read one list.
 	lock: { rules: ENABLED, globals: declaredGlobals(CONFIG) },
-	run: (unit, src) => {
-		const messages = linter.verify(src, CONFIG, { filename: unit.path });
-		for (const m of messages) if (m.ruleId) m.ruleId = rsvelteName(m.ruleId);
-		return lintArtifacts(messages);
-	},
+	unreproducible: () => lintCwdProblem(),
+	run: (unit, src) => lintUnit(linter, CONFIG, unit, src, rsvelteName),
 };
 export default task;

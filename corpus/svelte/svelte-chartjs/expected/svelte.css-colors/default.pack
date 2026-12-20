@@ -1,0 +1,84 @@
+# rsvelte pack 1
+=== 0 sandboxes/bar/App.svelte	colors.txt
+
+=== 0 sandboxes/bar/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/bubble/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/doughnut/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/events/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/line/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/pie/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/polar/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/radar/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/ref/components/Chart.svelte	colors.txt
+
+=== 0 sandboxes/scatter/components/Chart.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/Header.svelte	colors.txt
+
+=== 171 sites/docs/src/lib/components/Sidebar.svelte	colors.txt
+142:18-142:36 0 0 0 0.4	rgba(0, 0, 0, 0.4)	#00000066	hsla(0, 0%, 0%, 0.4)	hwb(0 0% 100% / 0.4)	lab(0% 0 0 / 0.4)	lch(0% 0 0 / 0.4)	oklab(0% 0 0 / 0.4)	oklch(0% 0 0 / 0.4)
+
+=== 0 sites/docs/src/lib/components/TableOfContents.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/ThemeToggle.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/BarDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/BubbleDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/DoughnutDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/EventsDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/GradientDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/HorizontalBarDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/LineDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/MultitypeDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/PieDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/PolarDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/RadarDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/ReactiveDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/RefDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/ScatterDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/demos/StackedBarDemo.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/layouts/DocPage.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/+layout.svelte	colors.txt
+
+=== 0 src/Bar.svelte	colors.txt
+
+=== 0 src/Bubble.svelte	colors.txt
+
+=== 0 src/Chart.svelte	colors.txt
+
+=== 0 src/Doughnut.svelte	colors.txt
+
+=== 0 src/Line.svelte	colors.txt
+
+=== 0 src/Pie.svelte	colors.txt
+
+=== 0 src/PolarArea.svelte	colors.txt
+
+=== 0 src/Radar.svelte	colors.txt
+
+=== 0 src/Scatter.svelte	colors.txt
+

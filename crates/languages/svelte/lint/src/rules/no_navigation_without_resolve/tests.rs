@@ -181,3 +181,52 @@ fn a_nullish_item_beside_resolve_is_accepted() {
     let template = "{#each links as link}<a href={link.href}>x</a>{/each}";
     assert_eq!(reported_lines(declarations, template), NONE);
 }
+
+/// typescript-eslint gives each of these `ResolvedPathname` through what the file declares.
+#[test]
+fn a_value_declared_resolved_pathname_is_accepted() {
+    let declarations = concat!(
+        "\timport type { ResolvedPathname as Resolved } from '$app/types';\n",
+        "\timport { goto } from '$app/navigation';\n",
+        "\ttype Href = Resolved;\n",
+        "\tinterface Link { href: Href; label: string }\n",
+        "\tfunction home(): Resolved { return resolve('/'); }\n",
+        "\tconst settings = (): Href => resolve('/settings');\n",
+        "\tconst link: Link = { href: resolve('/'), label: 'Home' };\n",
+        "\tconst first = home();\n",
+        "\tgoto(first);\n",
+        "\tgoto(settings());\n",
+        "\tgoto(link.href);\n",
+        "\tgoto('/x' as Resolved);",
+    );
+    assert_eq!(
+        reported_lines(declarations, "<a href={link.href}>x</a>"),
+        NONE
+    );
+}
+
+/// typescript-eslint's type of each reported value is not `ResolvedPathname` alone. An index
+/// signature beside a property does not change the property's type, nor does extending the
+/// interface that declares it.
+#[test]
+fn a_value_declared_otherwise_is_reported() {
+    let declarations = concat!(
+        "\timport type { ResolvedPathname, Pathname } from '$app/types';\n",
+        "\timport { goto } from '$app/navigation';\n",
+        "\tinterface Open { href: ResolvedPathname; [key: string]: string }\n",
+        "\tinterface Wide extends Open { label: string }\n",
+        "\tfunction maybe(): ResolvedPathname | undefined { return undefined; }\n",
+        "\tfunction plain(): Pathname { return '/'; }\n",
+        "\tfunction later(open: Open, wide: Wide, optional?: ResolvedPathname) {\n",
+        "\t\tgoto(open.href);\n",
+        "\t\tgoto(wide.href);\n",
+        "\t\tgoto(optional);\n",
+        "\t}\n",
+        "\tgoto(maybe());\n",
+        "\tgoto(plain());",
+    );
+    assert_eq!(
+        reported_lines(declarations, "<a href={maybe()}>x</a>"),
+        [12, 14, 15]
+    );
+}

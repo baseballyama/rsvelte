@@ -1,0 +1,5063 @@
+# rsvelte pack 1
+=== 161 packages/language-server/test/plugins/svelte/testfiles/diagnostics-module.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:17 0 0 e3b0c44298fc1c14
+0:25 259 0 f50aee69e9923a9b
+0:31 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 215 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action-rel.svelte	completion.txt
+0:1 132 0 eeb475fe27c35a01
+0:3 254 0 57b93cd5f2c98415
+0:9 0 0 e3b0c44298fc1c14
+0:29 254 0 18fa12521705c3e1
+0:37 4 0 15a74f8ae2761c24
+0:45 254 0 29de7ad44c93369c
+0:50 0 0 e3b0c44298fc1c14
+0:68 127 0 8c35ceb9b4fef9be
+
+=== 161 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action.svelte	completion.txt
+0:1 132 0 eeb475fe27c35a01
+0:3 255 0 f18d1ea9d97083da
+0:9 0 0 e3b0c44298fc1c14
+0:29 255 0 c14d8ebb68659297
+0:37 4 0 15a74f8ae2761c24
+0:53 127 0 491c34e1a2a35284
+
+=== 302 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action-ts.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 869b3088e91bd138
+10:5 131 0 5f02c1a2edaced16
+10:9 127 0 fa5add872e992b9d
+12:5 131 0 2c0eca1b5846bf6f
+13:8 256 0 a17e98c0929c70a7
+13:14 0 0 e3b0c44298fc1c14
+14:12 127 0 3550efd3467b90df
+
+=== 245 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+3:5 131 0 41c88bb9d00dba33
+3:9 127 0 dbd2148f4f6ed20e
+5:5 131 0 c581125faa7fb337
+6:8 256 0 f2da5cca058ac665
+6:14 0 0 e3b0c44298fc1c14
+7:12 127 0 9bb3fb4c7379fedb
+10:1 131 0 dfef3acbe35eb644
+14:2 127 0 39baea348829c5a9
+
+=== 271 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+1:2 127 0 e0bdbfa317f9ec11
+3:1 131 0 a5889609c072631c
+3:5 127 0 198b30d06988eb05
+5:1 131 0 64df42f82b099970
+8:2 127 0 dda03110749dbb7a
+10:1 131 0 dfae1c2a33af2270
+10:5 127 0 7a3e192d2fddafb4
+
+=== 259 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events-usage/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+5:1 0 0 e3b0c44298fc1c14
+5:8 0 0 e3b0c44298fc1c14
+5:26 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:8 0 0 e3b0c44298fc1c14
+7:24 0 0 e3b0c44298fc1c14
+
+=== 193 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+14:2 127 0 39baea348829c5a9
+16:1 131 0 fceb0bd3f236ea8e
+16:8 261 0 48b0cb2c8b5e1de7
+16:24 127 0 a633bbd12320c0f0
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$generic-filter-out-unused/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 630 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props-usage/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+7:1 0 0 e3b0c44298fc1c14
+7:7 0 0 e3b0c44298fc1c14
+7:18 0 0 e3b0c44298fc1c14
+7:25 0 0 e3b0c44298fc1c14
+7:36 0 0 e3b0c44298fc1c14
+7:43 0 0 e3b0c44298fc1c14
+7:54 0 0 e3b0c44298fc1c14
+8:1 0 0 e3b0c44298fc1c14
+8:15 0 0 e3b0c44298fc1c14
+10:1 0 0 e3b0c44298fc1c14
+10:7 0 0 e3b0c44298fc1c14
+10:24 0 0 e3b0c44298fc1c14
+10:35 0 0 e3b0c44298fc1c14
+11:1 0 0 e3b0c44298fc1c14
+11:7 0 0 e3b0c44298fc1c14
+11:18 0 0 e3b0c44298fc1c14
+11:25 0 0 e3b0c44298fc1c14
+11:36 0 0 e3b0c44298fc1c14
+11:43 0 0 e3b0c44298fc1c14
+12:1 0 0 e3b0c44298fc1c14
+
+=== 211 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:7 0 0 e3b0c44298fc1c14
+4:14 0 0 e3b0c44298fc1c14
+4:21 127 0 4cedc3f82d740e57
+
+=== 427 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots-usage/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:7 0 0 e3b0c44298fc1c14
+4:18 0 0 e3b0c44298fc1c14
+4:42 0 0 e3b0c44298fc1c14
+8:5 132 0 942fa7a114716880
+8:9 248 0 d8e7c37d2a4be133
+8:15 0 0 e3b0c44298fc1c14
+8:20 248 0 c2c38a569ecb756e
+8:31 248 0 a0faad2ee39fec4c
+8:55 248 0 c70713e399679047
+12:6 1 0 74d39d0926f30347
+13:2 127 0 48e505e432aa9300
+
+=== 672 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+13:1 131 0 9689ab431895f89b
+13:6 250 0 16d61ff5178f6797
+13:20 250 0 c7e0e42a28cd2b4c
+14:1 131 0 7c0ce679d2b3fd5a
+14:6 250 0 399644226b4e8d3f
+14:20 250 0 abf2cbb63f8c1cfc
+15:1 131 0 a5848675754183b6
+15:6 249 0 175d6ef93e65999d
+15:12 0 0 e3b0c44298fc1c14
+15:17 249 0 b12157edd5037902
+15:31 249 0 ba7af3dcc600d2a0
+16:1 131 0 d929ca0a94cf6fdb
+16:6 249 0 dda0c752a4ecdc15
+16:12 0 0 e3b0c44298fc1c14
+16:17 249 0 29b01a6397184766
+16:31 249 0 b39972397dea77f8
+17:1 131 0 daef151c0620b55c
+17:6 249 0 42258c7322f93ae2
+17:12 0 0 e3b0c44298fc1c14
+17:21 249 0 5bf0f149355675c6
+
+=== 192 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$bindable-reassign.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+11:1 131 0 2929525bb32d8bc5
+11:8 261 0 b02d13d6680d3cef
+11:36 127 0 dbaa6ac3eac20b16
+
+=== 543 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-bind/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+11:1 131 0 80607036ab4beb6d
+11:5 248 0 8fdd03729a5ec4c5
+12:1 0 0 e3b0c44298fc1c14
+12:11 0 0 e3b0c44298fc1c14
+13:1 131 0 b29795e5a5bb350b
+13:5 248 0 02593c93e6f36821
+14:1 0 0 e3b0c44298fc1c14
+14:11 0 0 e3b0c44298fc1c14
+17:1 131 0 120a8a234bb3537d
+17:5 248 0 d5f9a88244e28da1
+18:1 0 0 e3b0c44298fc1c14
+18:11 0 0 e3b0c44298fc1c14
+19:1 131 0 4b8c012bd7e5c830
+19:5 248 0 d52e5eb488516e7c
+20:1 0 0 e3b0c44298fc1c14
+20:11 0 0 e3b0c44298fc1c14
+
+=== 269 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-control-flow/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+0:27 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+31:2 127 0 a7ac93fdfcb94204
+
+=== 108 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-undefined/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+13:2 127 0 cb98c6b6d0a1a6db
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-uninitialized/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+
+=== 268 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+0:27 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 500 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+9:1 131 0 5c5ddae86af58bee
+9:5 249 0 ba946311d2e2fafa
+9:23 127 0 2be782da9696bda6
+10:1 131 0 1a8871625d4e9ad0
+10:6 249 0 9eb7c5f16a5b6f4f
+10:24 127 0 893fcd1a1c37430a
+12:1 131 0 cfc8de04688baa32
+12:3 249 0 1978254ffef7db77
+12:18 127 0 de7f1287969b7f67
+14:1 131 0 a0f25222e1cb41d2
+14:3 249 0 3f46d55d6ad94af6
+14:16 127 0 f9c3d831785c1b74
+15:1 131 0 36bb47771440987a
+15:7 287 0 9ba90ae15379d9da
+
+=== 504 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+19:2 127 0 40ebd8ac082fd04d
+22:1 131 0 8aabb9194c0afc6c
+22:5 249 0 b7d0d0799e946097
+22:16 249 0 627a07a61f632cae
+22:21 0 0 e3b0c44298fc1c14
+22:28 249 0 3f602571a91b9712
+25:1 131 0 ea2a1dfaa84c625e
+25:5 249 0 8eba3aa75ecb735f
+25:16 249 0 83ddc374960632a2
+25:24 249 0 9aeff379cfe8fdca
+26:1 131 0 3e1a173f40ec25e4
+26:5 249 0 717a374400b1bdd5
+26:16 249 0 955460061197e7c9
+26:21 0 0 e3b0c44298fc1c14
+26:28 249 0 ddf9d7f9ed0e3739
+
+=== 298 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bind-union/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 4639d4a527a53838
+7:7 285 0 01abfe412d4e80ac
+7:13 23 0 94928c31256a2c8a
+7:23 285 0 7bde8bffa6788be5
+17:1 0 0 e3b0c44298fc1c14
+17:11 0 0 e3b0c44298fc1c14
+17:24 127 0 d0050c9b37cccd96
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/Runes.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 161 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/RunesGeneric.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 787 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+14:2 127 0 39baea348829c5a9
+17:1 0 0 e3b0c44298fc1c14
+17:8 0 0 e3b0c44298fc1c14
+18:1 0 0 e3b0c44298fc1c14
+18:8 0 0 e3b0c44298fc1c14
+19:1 0 0 e3b0c44298fc1c14
+19:8 0 0 e3b0c44298fc1c14
+20:1 0 0 e3b0c44298fc1c14
+20:8 0 0 e3b0c44298fc1c14
+21:1 0 0 e3b0c44298fc1c14
+21:7 0 0 e3b0c44298fc1c14
+22:1 0 0 e3b0c44298fc1c14
+22:7 0 0 e3b0c44298fc1c14
+23:1 0 0 e3b0c44298fc1c14
+23:7 0 0 e3b0c44298fc1c14
+26:1 0 0 e3b0c44298fc1c14
+26:7 0 0 e3b0c44298fc1c14
+27:1 0 0 e3b0c44298fc1c14
+27:7 0 0 e3b0c44298fc1c14
+28:1 0 0 e3b0c44298fc1c14
+28:7 0 0 e3b0c44298fc1c14
+30:1 0 0 e3b0c44298fc1c14
+30:14 0 0 e3b0c44298fc1c14
+31:1 0 0 e3b0c44298fc1c14
+31:14 0 0 e3b0c44298fc1c14
+32:1 0 0 e3b0c44298fc1c14
+32:14 0 0 e3b0c44298fc1c14
+
+=== 158 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/boolean-literal-props/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:11 0 0 e3b0c44298fc1c14
+
+=== 1082 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-js/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+6:1 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:10 0 0 e3b0c44298fc1c14
+8:1 0 0 e3b0c44298fc1c14
+8:10 0 0 e3b0c44298fc1c14
+8:25 0 0 e3b0c44298fc1c14
+8:41 0 0 e3b0c44298fc1c14
+8:57 0 0 e3b0c44298fc1c14
+9:1 0 0 e3b0c44298fc1c14
+9:10 0 0 e3b0c44298fc1c14
+9:26 0 0 e3b0c44298fc1c14
+9:43 0 0 e3b0c44298fc1c14
+10:1 0 0 e3b0c44298fc1c14
+11:1 0 0 e3b0c44298fc1c14
+11:10 0 0 e3b0c44298fc1c14
+12:1 0 0 e3b0c44298fc1c14
+12:10 0 0 e3b0c44298fc1c14
+12:26 0 0 e3b0c44298fc1c14
+12:43 0 0 e3b0c44298fc1c14
+15:1 0 0 e3b0c44298fc1c14
+15:10 0 0 e3b0c44298fc1c14
+16:1 0 0 e3b0c44298fc1c14
+16:10 0 0 e3b0c44298fc1c14
+16:25 0 0 e3b0c44298fc1c14
+16:41 0 0 e3b0c44298fc1c14
+17:1 0 0 e3b0c44298fc1c14
+17:10 0 0 e3b0c44298fc1c14
+17:25 0 0 e3b0c44298fc1c14
+17:41 0 0 e3b0c44298fc1c14
+18:1 0 0 e3b0c44298fc1c14
+18:10 0 0 e3b0c44298fc1c14
+19:1 0 0 e3b0c44298fc1c14
+19:10 0 0 e3b0c44298fc1c14
+19:25 0 0 e3b0c44298fc1c14
+19:41 0 0 e3b0c44298fc1c14
+20:1 0 0 e3b0c44298fc1c14
+20:10 0 0 e3b0c44298fc1c14
+20:25 0 0 e3b0c44298fc1c14
+20:41 0 0 e3b0c44298fc1c14
+
+=== 1135 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-ts/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+6:1 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:10 0 0 e3b0c44298fc1c14
+8:1 0 0 e3b0c44298fc1c14
+8:10 0 0 e3b0c44298fc1c14
+8:25 0 0 e3b0c44298fc1c14
+8:41 0 0 e3b0c44298fc1c14
+8:57 0 0 e3b0c44298fc1c14
+9:1 0 0 e3b0c44298fc1c14
+9:10 0 0 e3b0c44298fc1c14
+9:26 0 0 e3b0c44298fc1c14
+9:43 0 0 e3b0c44298fc1c14
+10:1 0 0 e3b0c44298fc1c14
+11:1 0 0 e3b0c44298fc1c14
+11:10 0 0 e3b0c44298fc1c14
+12:1 0 0 e3b0c44298fc1c14
+12:10 0 0 e3b0c44298fc1c14
+12:26 0 0 e3b0c44298fc1c14
+12:43 0 0 e3b0c44298fc1c14
+15:1 0 0 e3b0c44298fc1c14
+15:10 0 0 e3b0c44298fc1c14
+16:1 0 0 e3b0c44298fc1c14
+16:10 0 0 e3b0c44298fc1c14
+16:25 0 0 e3b0c44298fc1c14
+16:41 0 0 e3b0c44298fc1c14
+17:1 0 0 e3b0c44298fc1c14
+17:10 0 0 e3b0c44298fc1c14
+17:25 0 0 e3b0c44298fc1c14
+17:41 0 0 e3b0c44298fc1c14
+18:1 0 0 e3b0c44298fc1c14
+18:10 0 0 e3b0c44298fc1c14
+19:1 0 0 e3b0c44298fc1c14
+19:10 0 0 e3b0c44298fc1c14
+19:25 0 0 e3b0c44298fc1c14
+19:41 0 0 e3b0c44298fc1c14
+20:1 0 0 e3b0c44298fc1c14
+20:10 0 0 e3b0c44298fc1c14
+20:25 0 0 e3b0c44298fc1c14
+20:41 0 0 e3b0c44298fc1c14
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+7:2 127 0 b877984208b9a78a
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+2:2 127 0 6513f8836a6883e7
+
+=== 61 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	error.txt
+Unexpected character ' '
+https://svelte.dev/e/js_parse_error
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	completion.txt
+0:1 132 0 eeb475fe27c35a01
+0:7 127 0 f3456a788163b326
+
+=== 209 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-slot-prop-in-snippet.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+5:1 0 0 e3b0c44298fc1c14
+7:9 0 0 e3b0c44298fc1c14
+7:21 0 0 e3b0c44298fc1c14
+7:27 0 0 e3b0c44298fc1c14
+7:36 1 0 47265c6a69e40140
+9:2 127 0 48f4a22a6121dcc7
+
+=== 307 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+13:5 131 0 d572c4b137284faa
+13:58 127 0 6371055ace9dbcf6
+15:5 131 0 989006df3eb51b28
+15:12 261 0 87b9528f40ae198d
+15:72 127 0 43e088f37f089c5e
+25:5 131 0 eb063d2a3b4308b6
+25:52 127 0 c2a44269de419b04
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 1049 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/custom-types/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:20 127 0 0a089fa0f9ad77e1
+3:1 131 0 3e258d56b2b80c28
+3:5 249 0 2512d8bd8fbc8b4d
+3:21 0 0 e3b0c44298fc1c14
+4:1 131 0 07e8793218da97e9
+4:5 249 0 eb7707d3a677baaf
+6:1 131 0 9fdd05d4a49242e3
+6:13 249 0 953b5da74fef40ce
+6:24 0 0 e3b0c44298fc1c14
+8:1 131 0 fe206e89d3460283
+8:22 249 0 c02943bc68b77f0d
+8:33 0 0 e3b0c44298fc1c14
+11:1 131 0 80607036ab4beb6d
+11:5 249 0 08e0a68b81d75943
+11:14 0 0 e3b0c44298fc1c14
+12:1 131 0 1ed3a1226e2d704c
+12:5 249 0 81611c32e19cde7e
+15:1 131 0 53f17b474fb6b7b9
+15:13 249 0 3e9b3a82fa31f878
+16:1 131 0 cc71d6c77763e8ba
+16:13 249 0 d74818214ab3e801
+16:25 0 0 e3b0c44298fc1c14
+19:1 131 0 4b8c012bd7e5c830
+19:5 249 0 62e08bd63880ec6e
+20:1 131 0 5641c9763753ed33
+20:5 249 0 3488ffd734c42b06
+21:1 131 0 5f296fdd34079bff
+21:5 249 0 3d7b105c48ce8eb1
+22:1 131 0 8aabb9194c0afc6c
+22:5 249 0 b7d0d0799e946097
+24:1 131 0 c9666f2b77bbcd6e
+24:22 249 0 f3d55da4e78e1689
+25:1 131 0 e16ab30cbcb97339
+25:22 249 0 274fc1f77b62a329
+25:34 0 0 e3b0c44298fc1c14
+
+=== 220 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/declaration-tag.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+14:5 131 0 9593c70ae634aa78
+14:44 127 0 3f498f949740a624
+15:5 131 0 8ea8da9b03e19008
+18:6 127 0 4f35cb255e944a2d
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/deprecated-unused-hints/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+
+=== 450 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+13:2 127 0 cb98c6b6d0a1a6db
+17:3 131 0 c817d1925e073f35
+17:22 127 0 bc4d9861163df03f
+20:3 131 0 bd0a6cb37e8bff81
+20:22 127 0 7c1bb111e9782f75
+25:3 131 0 9c615a573784949a
+25:66 127 0 83f2c1773581157f
+30:3 131 0 a5ce7949d794ca96
+30:21 127 0 ea71901911f7d1c5
+34:3 131 0 d9614c03305c8a18
+34:21 127 0 9766819fd9ff320d
+39:3 131 0 01388d0027e6195e
+39:22 127 0 86f02953551c1cfa
+
+=== 379 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-attributes/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 261 0 bc6d707d3de88447
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+5:1 131 0 82cec6a267d3bff6
+5:5 249 0 4b70523be2f8d820
+5:14 249 0 cfc67f95359b9957
+6:1 131 0 2ca47527f892a2e1
+6:5 250 0 7cb99f28fdbdb706
+9:1 131 0 5c5ddae86af58bee
+9:5 251 0 e031c05cd98e0837
+9:14 0 0 e3b0c44298fc1c14
+10:1 131 0 076ce9580371cb07
+10:5 251 0 d30e2957df7c55e2
+
+=== 182 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/exports-map-svelte/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+6:1 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+8:1 0 0 e3b0c44298fc1c14
+
+=== 161 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/ValueComponent.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 264 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+7:1 0 0 e3b0c44298fc1c14
+7:16 0 0 e3b0c44298fc1c14
+7:24 0 0 e3b0c44298fc1c14
+10:1 0 0 e3b0c44298fc1c14
+10:16 0 0 e3b0c44298fc1c14
+10:24 0 0 e3b0c44298fc1c14
+
+=== 666 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+5:1 0 0 e3b0c44298fc1c14
+5:10 0 0 e3b0c44298fc1c14
+5:25 0 0 e3b0c44298fc1c14
+5:38 0 0 e3b0c44298fc1c14
+5:48 0 0 e3b0c44298fc1c14
+5:81 0 0 e3b0c44298fc1c14
+5:87 0 0 e3b0c44298fc1c14
+7:2 127 0 48f51c96cfabef09
+10:1 0 0 e3b0c44298fc1c14
+10:10 0 0 e3b0c44298fc1c14
+10:27 0 0 e3b0c44298fc1c14
+10:37 0 0 e3b0c44298fc1c14
+10:44 0 0 e3b0c44298fc1c14
+10:76 0 0 e3b0c44298fc1c14
+12:2 127 0 563c669067ec8d18
+14:1 0 0 e3b0c44298fc1c14
+14:10 0 0 e3b0c44298fc1c14
+14:25 0 0 e3b0c44298fc1c14
+14:38 0 0 e3b0c44298fc1c14
+14:48 0 0 e3b0c44298fc1c14
+16:2 127 0 4d594fb0e1a7e948
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/component-with-getters.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+6:2 127 0 01f0e27f3ae630d6
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 189 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/diagnostics-if-control-flow-imported.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 635b0c214ff4e852
+4:6 250 0 cf9369c60905fe85
+4:12 250 0 f6ab62887fb513e0
+
+=== 190 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+10:2 127 0 eae3fe223ad9320c
+28:9 0 0 e3b0c44298fc1c14
+28:14 0 0 e3b0c44298fc1c14
+35:10 127 0 4813b2f8f1436095
+
+=== 190 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+33:9 0 0 e3b0c44298fc1c14
+33:14 0 0 e3b0c44298fc1c14
+40:10 127 0 c4fad80444e09927
+
+=== 238 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+14:1 0 0 e3b0c44298fc1c14
+15:2 0 0 e3b0c44298fc1c14
+15:11 0 0 e3b0c44298fc1c14
+16:2 0 0 e3b0c44298fc1c14
+19:2 0 0 e3b0c44298fc1c14
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/SnippetParent.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 160 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+10:2 127 0 5e886dc65e45831e
+
+=== 160 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/import-precedence/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+13:1 0 0 e3b0c44298fc1c14
+14:1 0 0 e3b0c44298fc1c14
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/invalid-import/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+
+=== 211 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/js-untyped/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:9 0 0 e3b0c44298fc1c14
+4:24 0 0 e3b0c44298fc1c14
+4:63 127 0 100a165325149918
+
+=== 162 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/modulescript-boolean-not-assignable-to-string/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:17 0 0 e3b0c44298fc1c14
+0:25 259 0 f50aee69e9923a9b
+0:31 0 0 e3b0c44298fc1c14
+0:66 127 0 b5e4a6765e4690fd
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/no-typechecks-for-js/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 95 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	error.txt
+A component can have a single top-level `<style>` element
+https://svelte.dev/e/style_duplicate
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/paths/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 861 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/props-untyped/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:11 0 0 e3b0c44298fc1c14
+4:34 0 0 e3b0c44298fc1c14
+5:1 0 0 e3b0c44298fc1c14
+5:11 0 0 e3b0c44298fc1c14
+5:29 0 0 e3b0c44298fc1c14
+6:1 0 0 e3b0c44298fc1c14
+6:11 0 0 e3b0c44298fc1c14
+6:29 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:11 0 0 e3b0c44298fc1c14
+7:28 0 0 e3b0c44298fc1c14
+8:1 0 0 e3b0c44298fc1c14
+8:11 0 0 e3b0c44298fc1c14
+8:23 0 0 e3b0c44298fc1c14
+8:31 0 0 e3b0c44298fc1c14
+8:40 0 0 e3b0c44298fc1c14
+9:1 0 0 e3b0c44298fc1c14
+9:11 0 0 e3b0c44298fc1c14
+9:41 0 0 e3b0c44298fc1c14
+10:1 0 0 e3b0c44298fc1c14
+10:11 0 0 e3b0c44298fc1c14
+10:44 0 0 e3b0c44298fc1c14
+11:1 0 0 e3b0c44298fc1c14
+11:11 0 0 e3b0c44298fc1c14
+11:46 0 0 e3b0c44298fc1c14
+12:1 0 0 e3b0c44298fc1c14
+12:11 0 0 e3b0c44298fc1c14
+12:46 0 0 e3b0c44298fc1c14
+
+=== 216 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 1c1ccf36b8bf0a77
+7:10 248 0 30345b711600e314
+7:16 0 0 e3b0c44298fc1c14
+10:2 127 0 4670b2a60983485c
+
+=== 53 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+8:2 127 0 dda03110749dbb7a
+
+=== 108 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/script-boolean-not-assignable-to-string/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:49 127 0 d46055072b1a8f4c
+
+=== 569 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/slot-typechecks/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:7 0 0 e3b0c44298fc1c14
+4:27 0 0 e3b0c44298fc1c14
+7:3 132 0 d8d1d59273f72871
+7:5 248 0 e732adb825d4822d
+7:11 0 0 e3b0c44298fc1c14
+7:18 248 0 0e0837b5bb62c722
+7:36 248 0 bf150afa02d7c9af
+11:4 1 0 c874f234b1883ce6
+13:3 132 0 d32a98f7d6255a9a
+13:5 248 0 c05743fc00380cd6
+13:11 0 0 e3b0c44298fc1c14
+13:19 248 0 b42cc048030d983c
+13:25 248 0 ca45540010d35af7
+13:35 248 0 1a1af46a7e84218a
+18:4 1 0 8c8763c41cd615bd
+19:2 127 0 3e5659d3803afc3d
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-js.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 162 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-scope.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+6:1 131 0 2ca47527f892a2e1
+10:2 127 0 e0f7edf2cf3602cf
+
+=== 235 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+5:1 0 0 e3b0c44298fc1c14
+5:14 0 0 e3b0c44298fc1c14
+5:30 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:14 0 0 e3b0c44298fc1c14
+
+=== 163 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 8b43fe5b271a5430
+7:8 261 0 1331378579ab981c
+7:24 127 0 c0941844eeceb2df
+
+=== 685 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+6:1 131 0 2ca47527f892a2e1
+6:5 249 0 4d1443ea22c81fc9
+7:1 131 0 869b3088e91bd138
+7:5 249 0 57f8573f2ee01f5b
+8:1 131 0 770dd88ba9266eaa
+8:5 249 0 c7fc774d7fde2aef
+9:1 131 0 5c5ddae86af58bee
+9:5 249 0 ba946311d2e2fafa
+9:18 0 0 e3b0c44298fc1c14
+10:1 131 0 076ce9580371cb07
+10:5 249 0 93dc8ce2267cec8d
+11:1 131 0 80607036ab4beb6d
+11:5 249 0 08e0a68b81d75943
+12:1 131 0 1ed3a1226e2d704c
+12:5 249 0 81611c32e19cde7e
+13:1 131 0 b29795e5a5bb350b
+13:5 249 0 23171055496c1bad
+16:1 131 0 616458dac70d0243
+16:5 249 0 2735b25c65518508
+17:1 131 0 120a8a234bb3537d
+17:5 249 0 7327080eefe77055
+
+=== 479 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+13:2 127 0 cb98c6b6d0a1a6db
+16:1 131 0 b8a4096cf437bacc
+17:1 131 0 2888ddd405887c03
+17:34 127 0 60f958aa24bb7fe6
+18:1 131 0 b5c82d7bfd54d5b1
+18:27 247 0 3f6231d2e706b9ae
+18:50 247 0 ca66f5c2627bc521
+19:1 131 0 3285305019e00dbf
+19:33 247 0 4a7c6a06a03c83f1
+19:58 247 0 085f9b10b87afdcc
+22:1 131 0 ef8db1259cd135e0
+22:27 248 0 28b281fdbc0893b6
+23:1 131 0 3a1ac33bd146f371
+23:27 249 0 22f7685f94460342
+
+=== 758 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-native/input.svelte	completion.txt
+0:1 132 0 1716028a50c53668
+1:5 132 0 0b74926653f44be6
+1:11 250 0 c232342989f7dcf0
+1:18 0 0 e3b0c44298fc1c14
+1:24 250 0 a5fff0a78b3b470f
+1:45 0 0 e3b0c44298fc1c14
+1:53 250 0 c6a120acff492201
+1:72 0 0 e3b0c44298fc1c14
+1:80 250 0 62a55c0a0100b4e0
+1:90 0 0 e3b0c44298fc1c14
+2:9 132 0 bfdd7824a7e646f1
+3:13 132 0 77700ba49a5831b1
+3:18 248 0 15b5e459b5a89b6c
+3:25 0 0 e3b0c44298fc1c14
+3:30 248 0 7932e6eee5a7a1bc
+3:36 0 0 e3b0c44298fc1c14
+4:13 132 0 41629597d9d5c2cf
+4:18 249 0 6088617ed0a776ad
+5:10 1 0 c027efac8f3dbd96
+6:6 1 0 08e16c93d60f8bfb
+7:5 132 0 03c1a4f776d65f08
+7:9 249 0 97b7ddf72cc6b2ef
+7:14 0 0 e3b0c44298fc1c14
+8:2 127 0 fd012dde79a4ab88
+10:1 131 0 dfef3acbe35eb644
+10:8 259 0 b6ecb34d7106b979
+10:14 0 0 e3b0c44298fc1c14
+12:2 127 0 1ad891879e538ccc
+
+=== 107 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-ts-file/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 132 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings-arrow/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+
+=== 159 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+5:1 0 0 e3b0c44298fc1c14
+5:8 127 0 e895007788370b6c
+
+=== 381 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/tags-without-attrs/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:20 127 0 0a089fa0f9ad77e1
+2:1 131 0 2da147433ab1c43e
+2:7 127 0 75923b31df3e1ba2
+3:1 131 0 3e258d56b2b80c28
+3:7 127 0 ed1f2d1d34c0c34a
+4:1 131 0 4b24e203d3b50696
+4:17 127 0 252f2d3d3a85ab9b
+5:1 131 0 749eee1eabe15927
+5:15 127 0 b3b57cba53c3c1de
+6:1 131 0 9fdd05d4a49242e3
+6:15 127 0 fb871c1d1084ad90
+
+=== 163 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/transition-options/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+10:1 131 0 076ce9580371cb07
+10:5 249 0 93dc8ce2267cec8d
+
+=== 188 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ts-ignore-attribute.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 07e8793218da97e9
+6:4 248 0 58edee7eb31e3a0d
+7:3 127 0 8a956ba61108ab5c
+
+=== 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/typechecks-js-with-ts-check/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 158 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/undeclared-component/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:20 127 0 0a089fa0f9ad77e1
+2:1 0 0 e3b0c44298fc1c14
+3:1 0 0 e3b0c44298fc1c14
+
+=== 110 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:25 127 0 37f5a84f5e1eb9a7
+7:5 131 0 efad1f342ac9b12c
+7:25 127 0 c1c7f6edd23a1e28
+
+=== 222 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:25 127 0 37f5a84f5e1eb9a7
+3:5 131 0 095ce8ba0f19eb00
+3:33 127 0 fa4824abb1998248
+7:5 131 0 efad1f342ac9b12c
+7:25 127 0 c1c7f6edd23a1e28
+10:5 131 0 1056779d8ae6499a
+10:33 127 0 19f04c03e10425af
+
+=== 55 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:17 127 0 b19edc42d2cb611d
+
+=== 334 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:25 127 0 37f5a84f5e1eb9a7
+3:5 131 0 095ce8ba0f19eb00
+3:34 127 0 b7162cb8484bd975
+5:5 131 0 f600c9d0e47e0644
+5:33 127 0 1cf37903f40a1495
+9:5 131 0 3e7a63a552c1f65a
+9:25 127 0 f31f061a03344eab
+12:5 131 0 cbf159f586f11564
+12:34 127 0 725ace537132088b
+15:5 131 0 ca40f74b33c450aa
+15:33 127 0 3bf30d2ba10d715d
+
+=== 110 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:25 127 0 37f5a84f5e1eb9a7
+3:5 131 0 095ce8ba0f19eb00
+3:33 127 0 fa4824abb1998248
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	completion.txt
+
+=== 110 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:25 127 0 37f5a84f5e1eb9a7
+7:5 131 0 efad1f342ac9b12c
+7:25 127 0 c1c7f6edd23a1e28
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-block/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-else/input.svelte	completion.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-keyed/input.svelte	completion.txt
+
+=== 334 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/if-block/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:23 127 0 f30f638c22698d33
+3:5 131 0 095ce8ba0f19eb00
+3:23 127 0 f693a8bfc19abcee
+5:5 131 0 f600c9d0e47e0644
+5:21 127 0 8d52dd908322a222
+9:5 131 0 3e7a63a552c1f65a
+9:21 127 0 526916808b31e04d
+13:5 131 0 f2d2127dd0cb6001
+13:12 127 0 8f99c9982e736c40
+15:5 131 0 ca40f74b33c450aa
+15:15 127 0 a05c54ea85e8d139
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	completion.txt
+
+=== 53 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	error.txt
+Expected token }
+https://svelte.dev/e/expected_token
+
+=== 107 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 164 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:10 127 0 879a0c17b4509cf9
+3:5 131 0 a6f1dccf445be620
+3:10 132 0 2f99c98da1ab4632
+3:17 1 0 18df7f260ff2640a
+3:24 127 0 8fc25ed7ab3a2ed7
+
+=== 54 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$store/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 218 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 262 0 877b3599a9c03318
+4:21 127 0 76791ddb05687f17
+5:1 131 0 64df42f82b099970
+5:8 262 0 4fb0b46ff0c50d55
+5:32 127 0 cf33253f89a30a1f
+
+=== 136 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/animation/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+7:5 131 0 7bc7f38c4dfc5243
+7:9 249 0 97b7ddf72cc6b2ef
+7:24 127 0 cb8198440dacf5ba
+
+=== 265 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/component-handler/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+8:1 0 0 e3b0c44298fc1c14
+8:11 0 0 e3b0c44298fc1c14
+8:22 127 0 36322a03f284ef52
+9:1 0 0 e3b0c44298fc1c14
+9:11 0 0 e3b0c44298fc1c14
+9:36 127 0 f787b3b9f566a5b3
+
+=== 107 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-argument-name-match/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 107 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-type-name-match/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 107 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/each/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 271 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 261 0 df0f584809cfda25
+4:19 127 0 2fb0bb1b9f141330
+5:1 131 0 64df42f82b099970
+5:8 261 0 4922c2d4bd673488
+5:33 127 0 c89e50863af3a548
+
+=== 186 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/function-call-in-props/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+7:1 0 0 e3b0c44298fc1c14
+7:11 0 0 e3b0c44298fc1c14
+7:27 127 0 4589f90117ae054a
+
+=== 107 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/property-declaration/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 25 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/snippet.v5/input.svelte	completion.txt
+2:5 0 0 e3b0c44298fc1c14
+
+=== 382 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/transition/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 07e8793218da97e9
+4:5 249 0 eb7707d3a677baaf
+4:29 127 0 e34481fe783543d4
+5:1 131 0 82cec6a267d3bff6
+5:5 249 0 4b70523be2f8d820
+5:21 127 0 41f931b211b1d3da
+6:1 131 0 2ca47527f892a2e1
+6:5 249 0 4d1443ea22c81fc9
+6:22 127 0 6c78bc9e9b6aa795
+7:1 131 0 869b3088e91bd138
+7:5 249 0 57f8573f2ee01f5b
+7:49 127 0 22eb410ab0a09ad2
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/another-ref-format-date.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 108 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/call-hierarchy-import.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+10:2 127 0 eae3fe223ad9320c
+
+=== 133 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/outgoing-component.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+10:1 0 0 e3b0c44298fc1c14
+
+=== 50 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+1:1 0 0 e3b0c44298fc1c14
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 132 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+
+=== 190 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+9:5 131 0 3c16ccda8c663587
+9:12 261 0 5272feef6422b9b2
+9:39 127 0 fb96df2cd0971032
+
+=== 157 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+5:1 0 0 e3b0c44298fc1c14
+
+=== 132 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component2.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+5:1 0 0 e3b0c44298fc1c14
+
+=== 185 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component3.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+5:1 0 0 e3b0c44298fc1c14
+5:20 127 0 49bc640ae768533c
+
+=== 157 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component4.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+5:1 0 0 e3b0c44298fc1c14
+
+=== 157 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component5.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+5:1 0 0 e3b0c44298fc1c14
+
+=== 157 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+7:1 0 0 e3b0c44298fc1c14
+8:1 0 0 e3b0c44298fc1c14
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 190 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+10:2 127 0 eae3fe223ad9320c
+12:1 0 0 e3b0c44298fc1c14
+13:1 131 0 1bc8c65feef6986d
+13:8 261 0 39fb0c895814db4f
+
+=== 89 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	error.txt
+Cannot use keyword 'await' outside an async function
+https://svelte.dev/e/js_parse_error
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 261 0 df0f584809cfda25
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 332 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+8:2 127 0 dda03110749dbb7a
+10:1 131 0 dfae1c2a33af2270
+10:17 127 0 49cfd960c1a2acb1
+11:1 131 0 54f112626377674c
+11:18 127 0 e74a76029a120a5c
+12:1 131 0 cfc8de04688baa32
+12:18 127 0 de7f1287969b7f67
+
+=== 242 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+1:2 127 0 e0bdbfa317f9ec11
+3:1 131 0 2571546be672ca85
+3:8 259 0 fc1be67391c6b5b9
+3:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged1.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged2.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 268 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-with-module.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+5:1 131 0 64df42f82b099970
+5:8 259 0 0a3fcef961e47163
+5:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+10:1 0 0 e3b0c44298fc1c14
+10:8 127 0 99c953ce3f5806fa
+
+=== 55 packages/language-server/test/plugins/typescript/testfiles/code-actions/remove-imports-inline.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:56 127 0 5ed22dd6f7de2248
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/codelens/importing.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+4:1 0 0 e3b0c44298fc1c14
+4:14 127 0 6e6551c38edf1757
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/codelens/references.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 55 packages/language-server/test/plugins/typescript/testfiles/completions/ScndImport.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:10 127 0 879a0c17b4509cf9
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 71 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	error.txt
+Declaration cannot be empty
+https://svelte.dev/e/css_empty_declaration
+
+=== 291 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:14 0 0 e3b0c44298fc1c14
+4:19 127 0 a3f038766af7d5ee
+5:1 0 0 e3b0c44298fc1c14
+5:14 0 0 e3b0c44298fc1c14
+5:20 127 0 2b7583c4438df00e
+6:1 0 0 e3b0c44298fc1c14
+6:15 0 0 e3b0c44298fc1c14
+6:20 127 0 bfca0864f4f5f2c4
+
+=== 259 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+5:1 0 0 e3b0c44298fc1c14
+5:7 0 0 e3b0c44298fc1c14
+5:12 0 0 e3b0c44298fc1c14
+5:17 0 0 e3b0c44298fc1c14
+6:1 0 0 e3b0c44298fc1c14
+6:7 0 0 e3b0c44298fc1c14
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-event-dispatcher.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-interface.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 157 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-completion-rune.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+5:1 0 0 e3b0c44298fc1c14
+6:1 0 0 e3b0c44298fc1c14
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 82 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 262 0 8189ad7ff4151645
+0:17 127 0 f9cd87f39c1c5bab
+
+=== 130 packages/language-server/test/plugins/typescript/testfiles/completions/emptytext-importer.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:8 0 0 e3b0c44298fc1c14
+4:14 0 0 e3b0c44298fc1c14
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-2nd-import.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 321 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+5:1 131 0 82cec6a267d3bff6
+6:3 127 0 ec6f49036e5e75cc
+7:1 131 0 869b3088e91bd138
+7:7 127 0 434ea5b65e8a5616
+8:1 0 0 e3b0c44298fc1c14
+9:3 127 0 3f82aff72ab97412
+10:1 0 0 e3b0c44298fc1c14
+10:8 127 0 ef69f0cbc6571473
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+8:2 127 0 dda03110749dbb7a
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions8.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+8:2 127 0 dda03110749dbb7a
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 60 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 568 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+9:1 0 0 e3b0c44298fc1c14
+9:27 0 0 e3b0c44298fc1c14
+9:38 127 0 fb5dfe681af5562f
+10:1 0 0 e3b0c44298fc1c14
+10:28 0 0 e3b0c44298fc1c14
+10:39 127 0 5896446cb8734b7c
+11:1 0 0 e3b0c44298fc1c14
+11:28 0 0 e3b0c44298fc1c14
+11:39 127 0 af25b24b1bb40f7b
+12:1 0 0 e3b0c44298fc1c14
+12:38 0 0 e3b0c44298fc1c14
+12:49 127 0 e292e30380f5e41d
+13:1 0 0 e3b0c44298fc1c14
+13:38 0 0 e3b0c44298fc1c14
+13:43 0 0 e3b0c44298fc1c14
+13:45 0 0 e3b0c44298fc1c14
+13:56 127 0 1c71a8fd82e88cee
+
+=== 108 packages/language-server/test/plugins/typescript/testfiles/completions/object-member.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+15:2 127 0 0acfce1272dd511e
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/completions/string-completion.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/completions/ts-directive-comment.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/declaration-map/import-from-base64-sourcemap.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/declaration-map/importing.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 160 packages/language-server/test/plugins/typescript/testfiles/definition/definition-rune.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:16 127 0 03b7744d29d8f946
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/definition/imported-rune.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 163 packages/language-server/test/plugins/typescript/testfiles/definitions.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+12:1 0 0 e3b0c44298fc1c14
+12:16 127 0 35e36af6c0d34973
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics-imported-js-update.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 108 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:49 127 0 d46055072b1a8f4c
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 53 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport2.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/document-highlight/document-highlight.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+6:2 127 0 01f0e27f3ae630d6
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/documentation.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 106 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-no-final-newline.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:9 127 0 9e952502c21b405a
+
+=== 321 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-snippets.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+12:1 0 0 e3b0c44298fc1c14
+14:9 0 0 e3b0c44298fc1c14
+14:15 0 0 e3b0c44298fc1c14
+16:2 127 0 49b2f5015abd1376
+18:1 0 0 e3b0c44298fc1c14
+20:9 0 0 e3b0c44298fc1c14
+20:15 0 0 e3b0c44298fc1c14
+22:2 127 0 5492a0805f2c41cf
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/find-component-references-child.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 326 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:15 259 0 14eb8f02ee7308f9
+0:21 0 0 e3b0c44298fc1c14
+16:2 127 0 d16fdcc151744f9c
+18:1 0 0 e3b0c44298fc1c14
+20:1 0 0 e3b0c44298fc1c14
+21:3 132 0 62d78cc3af120412
+21:11 1 0 db23e1b14442b8f6
+22:3 132 0 4b688e991041ae27
+22:11 1 0 c025de91fded0e02
+23:2 127 0 1f96f3c9975311ca
+
+=== 135 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent2.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:15 259 0 14eb8f02ee7308f9
+0:21 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/find-file-references-parent.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+7:2 127 0 b877984208b9a78a
+9:1 0 0 e3b0c44298fc1c14
+9:27 127 0 b99357a67b20d332
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/find-references-$store-other.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/find-references-$store.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+8:2 127 0 dda03110749dbb7a
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/hover/hover-$store.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+
+=== 108 packages/language-server/test/plugins/typescript/testfiles/hover/hover-events-interface.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+12:2 127 0 1ad891879e538ccc
+
+=== 221 packages/language-server/test/plugins/typescript/testfiles/hover/hoverinfo.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+10:2 127 0 eae3fe223ad9320c
+12:1 0 0 e3b0c44298fc1c14
+12:22 0 0 e3b0c44298fc1c14
+13:1 131 0 b81df11e5192827f
+13:16 249 0 d826b3201e38e71f
+13:21 0 0 e3b0c44298fc1c14
+13:28 127 0 9bb66de33271b3d5
+
+=== 436 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+14:2 127 0 39baea348829c5a9
+16:1 131 0 616458dac70d0243
+16:5 248 0 29963c3ce3e8ca6f
+17:5 132 0 17f37f127656ff58
+17:20 1 0 8dc6697bbfa7d5b2
+18:5 132 0 435c4121f18f8524
+19:2 127 0 a5b4b4d742f9aaa3
+21:1 0 0 e3b0c44298fc1c14
+22:4 0 0 e3b0c44298fc1c14
+23:4 0 0 e3b0c44298fc1c14
+28:5 132 0 7176ede19ed37b24
+28:22 1 0 80f36dd42fa23e1f
+29:2 127 0 dfea18d9d124de9f
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action-outside-root.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/preferences/imports.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 160 packages/language-server/test/plugins/typescript/testfiles/preferences/module-specifier-js.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:11 127 0 64eb26fe90a53b7d
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/preferences/with-context-module.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+0:27 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 208 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes-importer.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+6:1 0 0 e3b0c44298fc1c14
+6:13 0 0 e3b0c44298fc1c14
+6:19 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:13 0 0 e3b0c44298fc1c14
+7:23 0 0 e3b0c44298fc1c14
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 184 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-events-importer.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:3 0 0 e3b0c44298fc1c14
+4:12 0 0 e3b0c44298fc1c14
+4:30 0 0 e3b0c44298fc1c14
+4:49 127 0 894a20010b737289
+
+=== 158 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:3 0 0 e3b0c44298fc1c14
+4:13 0 0 e3b0c44298fc1c14
+4:29 127 0 4735185c9445aeb7
+
+=== 343 packages/language-server/test/plugins/typescript/testfiles/rename/rename2.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+5:1 0 0 e3b0c44298fc1c14
+5:8 0 0 e3b0c44298fc1c14
+5:27 127 0 9b140292fc681b41
+6:1 0 0 e3b0c44298fc1c14
+6:9 0 0 e3b0c44298fc1c14
+6:34 127 0 f15b8e9b18e433aa
+7:1 131 0 869b3088e91bd138
+7:5 248 0 075e89f97e69e781
+7:12 0 0 e3b0c44298fc1c14
+
+=== 184 packages/language-server/test/plugins/typescript/testfiles/rename/rename4.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+6:1 131 0 2b710dabe84737ea
+7:5 0 0 e3b0c44298fc1c14
+7:11 0 0 e3b0c44298fc1c14
+8:5 0 0 e3b0c44298fc1c14
+9:2 127 0 ca8c37176733e281
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/rename/rename5.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 161 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 869b3088e91bd138
+7:5 249 0 57f8573f2ee01f5b
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range-import.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 108 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 771d1216b22b680a
+6:2 127 0 2df710c5e4dd26ff
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/semantic-tokens/jsToken.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 108 packages/language-server/test/plugins/typescript/testfiles/signature-help/signature-help.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+16:2 127 0 d16fdcc151744f9c
+
+=== 107 packages/language-server/test/plugins/typescript/testfiles/typedefinition/typedefinition.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/update-imports/+page.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 54 packages/language-server/test/plugins/typescript/testfiles/update-imports/updateimports.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 160 packages/language-server/test/plugins/typescript/testfiles/workspace-symbols/workspace-symbols.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+6:1 0 0 e3b0c44298fc1c14
+6:13 127 0 a85def1cb83e5fbf
+
+=== 191 packages/svelte-check/test-error/Index.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+12:2 127 0 1ad891879e538ccc
+14:1 131 0 a0f25222e1cb41d2
+14:12 127 0 3550efd3467b90df
+15:1 0 0 e3b0c44298fc1c14
+
+=== 54 packages/svelte-check/test-success/Index.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 54 packages/svelte-vscode/test/grammar/samples/action/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 287 0 50117bdd0822cbe5
+
+=== 164 packages/svelte-vscode/test/grammar/samples/animation/input.svelte	completion.txt
+1:2 131 0 148f9e5fcc1ab4aa
+1:5 251 0 1cef8ec64420e35a
+1:26 127 0 9494373b9bc694ec
+5:2 131 0 1cb0152702c4e22d
+5:5 251 0 5a306efb31effc9a
+5:43 127 0 333dcf6d058b5d7f
+
+=== 0 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	completion.txt
+
+=== 158 packages/svelte-vscode/test/grammar/samples/bind/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 771d1216b22b680a
+4:7 286 0 5894746e6cc18845
+6:1 0 0 e3b0c44298fc1c14
+6:7 0 0 e3b0c44298fc1c14
+
+=== 164 packages/svelte-vscode/test/grammar/samples/class-directive/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:20 127 0 26d2669edb3aa464
+2:1 131 0 2da147433ab1c43e
+2:5 249 0 92cb68d6f378f288
+2:30 127 0 647768957f1c829e
+
+=== 0 packages/svelte-vscode/test/grammar/samples/component-docs/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/const/input.svelte	completion.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	completion.txt
+
+=== 110 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:17 127 0 42475c092cb3a8c2
+3:5 131 0 a6f1dccf445be620
+3:11 127 0 2b768c245151435c
+
+=== 216 packages/svelte-vscode/test/grammar/samples/element-namespace/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:18 0 0 e3b0c44298fc1c14
+0:25 127 0 f1916a013af88637
+1:1 131 0 03334e2814b77af2
+1:3 257 0 ac5b74364fcd5282
+1:15 0 0 e3b0c44298fc1c14
+1:22 127 0 e6467a4dc13dfb84
+
+=== 513 packages/svelte-vscode/test/grammar/samples/elements/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:10 0 0 e3b0c44298fc1c14
+0:22 127 0 eeb2660b26dc0730
+1:1 131 0 eed409f81611bc5a
+1:10 131 0 775b3431654c8e33
+1:16 127 0 fa57c0b6071da6f9
+2:1 131 0 cd9928296ae24a17
+2:9 0 0 e3b0c44298fc1c14
+2:21 127 0 21d5c15419f3e0b9
+3:1 0 0 e3b0c44298fc1c14
+3:13 127 0 510263531588939d
+3:24 0 0 e3b0c44298fc1c14
+3:36 127 0 ccfb41a578b73357
+4:1 131 0 07e8793218da97e9
+4:7 127 0 d26e671a6d9648af
+4:12 131 0 0256d22f3805dfab
+4:16 127 0 c48a8e34706572de
+5:1 0 0 e3b0c44298fc1c14
+5:5 127 0 0320cc50ba62748c
+
+=== 161 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 248 0 7613e28207f0ac50
+0:42 127 0 d8aed0e3adbb3735
+2:1 0 0 e3b0c44298fc1c14
+2:11 0 0 e3b0c44298fc1c14
+2:46 127 0 7933881267908fe7
+
+=== 55 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:16 127 0 fa57c0b6071da6f9
+
+=== 73 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	error.txt
+Unexpected block closing tag
+https://svelte.dev/e/block_unexpected_close
+
+=== 0 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	completion.txt
+
+=== 318 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:12 127 0 8ea75eeba1a05acb
+1:1 0 0 e3b0c44298fc1c14
+1:21 127 0 d34d5c560cc9a0f0
+2:1 0 0 e3b0c44298fc1c14
+2:25 127 0 2c47083bf92823af
+3:1 0 0 e3b0c44298fc1c14
+3:12 127 0 b4e60a1c107aa33d
+4:1 0 0 e3b0c44298fc1c14
+4:21 127 0 c5c5ee94796da652
+5:1 0 0 e3b0c44298fc1c14
+5:25 127 0 56e3288880108fe0
+
+=== 1027 packages/svelte-vscode/test/grammar/samples/props/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 286 0 3d346c317698cf38
+0:14 0 0 e3b0c44298fc1c14
+1:1 131 0 eed409f81611bc5a
+1:7 286 0 48fecccbdc9211cd
+2:1 131 0 77c42dc95c98c653
+2:7 286 0 3823aecdbe928fa4
+3:1 131 0 db98e73e3b30d1e2
+3:7 286 0 7b864b8771123d61
+5:1 131 0 4463717cb7b8053d
+5:7 285 0 3820440f83704618
+5:19 285 0 194e94f4a7126308
+7:1 131 0 869b3088e91bd138
+7:5 248 0 9328f3735bfe918f
+7:15 0 0 e3b0c44298fc1c14
+8:1 131 0 770dd88ba9266eaa
+8:5 248 0 8901daea3535013d
+9:1 131 0 5c5ddae86af58bee
+9:5 248 0 a28f0c1128f8434e
+10:1 131 0 076ce9580371cb07
+10:5 248 0 93b39ee7cc1b0d75
+10:18 127 0 459cc88e56db5c6a
+11:1 131 0 80607036ab4beb6d
+11:5 248 0 0da7be5ee248a6ef
+13:1 0 0 e3b0c44298fc1c14
+13:7 0 0 e3b0c44298fc1c14
+13:14 0 0 e3b0c44298fc1c14
+14:1 0 0 e3b0c44298fc1c14
+14:7 0 0 e3b0c44298fc1c14
+15:1 0 0 e3b0c44298fc1c14
+15:7 0 0 e3b0c44298fc1c14
+17:1 131 0 120a8a234bb3537d
+17:5 248 0 04acd5f3f9e1b831
+18:29 127 0 f83d59123e88e2b4
+20:1 0 0 e3b0c44298fc1c14
+20:7 0 0 e3b0c44298fc1c14
+20:21 0 0 e3b0c44298fc1c14
+20:28 0 0 e3b0c44298fc1c14
+
+=== 107 packages/svelte-vscode/test/grammar/samples/script-coffee/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 161 packages/svelte-vscode/test/grammar/samples/script-context-lang/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:17 0 0 e3b0c44298fc1c14
+0:25 259 0 f50aee69e9923a9b
+0:31 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 161 packages/svelte-vscode/test/grammar/samples/script-type-no-semicolon/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:17 0 0 e3b0c44298fc1c14
+0:25 259 0 f50aee69e9923a9b
+0:31 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 270 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:17 0 0 e3b0c44298fc1c14
+0:25 259 0 f50aee69e9923a9b
+0:31 0 0 e3b0c44298fc1c14
+0:48 127 0 763bfb763e2d185b
+1:1 131 0 a8845d0b6cc6ee3e
+1:8 259 0 7b765a732300ae78
+1:14 0 0 e3b0c44298fc1c14
+1:20 127 0 a84b6e897d51367e
+
+=== 54 packages/svelte-vscode/test/grammar/samples/store/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 272 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:33 127 0 2e5d66822a6c3105
+2:1 131 0 2da147433ab1c43e
+2:5 249 0 92cb68d6f378f288
+2:22 127 0 2ccc6b60ac08bcbc
+4:1 131 0 07e8793218da97e9
+4:5 249 0 eb7707d3a677baaf
+4:21 0 0 e3b0c44298fc1c14
+4:33 127 0 da815eef20791416
+
+=== 107 packages/svelte-vscode/test/grammar/samples/style-less/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 251 0 3a588214b58f737f
+0:13 0 0 e3b0c44298fc1c14
+2:2 127 0 35d2279abff56c09
+
+=== 107 packages/svelte-vscode/test/grammar/samples/style-postcss/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 251 0 3a588214b58f737f
+0:13 0 0 e3b0c44298fc1c14
+2:2 127 0 35d2279abff56c09
+
+=== 105 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:25 0 0 e3b0c44298fc1c14
+0:34 127 0 3dfe48e482d98e98
+
+=== 77 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 107 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 251 0 3a588214b58f737f
+0:13 0 0 e3b0c44298fc1c14
+2:2 127 0 35d2279abff56c09
+
+=== 108 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 252 0 acc308fa8935919c
+0:12 0 0 e3b0c44298fc1c14
+0:31 127 0 238c270b1aa34ae0
+
+=== 77 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 54 packages/svelte-vscode/test/grammar/samples/style/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+2:2 127 0 35d2279abff56c09
+
+=== 108 packages/svelte-vscode/test/grammar/samples/template-pug/input.svelte	completion.txt
+0:1 132 0 0ad63d14a3d49712
+0:10 248 0 db7ea67928c6c6bb
+0:16 0 0 e3b0c44298fc1c14
+2:2 127 0 4335a9f3ce432bee
+
+=== 246 packages/svelte-vscode/test/grammar/samples/transition/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:23 127 0 1fc1e7c9a6f34f48
+2:1 131 0 2da147433ab1c43e
+2:5 249 0 92cb68d6f378f288
+2:15 127 0 5e75ef8ebe34f413
+4:1 131 0 07e8793218da97e9
+4:5 249 0 eb7707d3a677baaf
+4:16 127 0 1ec199c615b82a02
+
+=== 245 packages/svelte2tsx/repl/index.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:15 259 0 14eb8f02ee7308f9
+0:21 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+5:5 131 0 92a82cdbe779bec1
+5:16 127 0 66048477504b8a21
+9:5 131 0 14cd25a7815b3b61
+9:16 127 0 bfe1392d20548aee
+
+=== 53 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 107 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 108 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 248 0 7613e28207f0ac50
+1:5 132 0 f34042375d045ae7
+2:2 127 0 6513f8836a6883e7
+
+=== 53 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 162 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+6:1 131 0 04f3f766eb000c05
+6:15 127 0 c5fc85cc7deb1ac7
+
+=== 161 packages/svelte2tsx/test/emitDts/samples/typescript-runes-generics.v5/src/TestRunes.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 107 packages/svelte2tsx/test/emitDts/samples/typescript-runes.v5/src/TestRunes2.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+
+=== 108 packages/svelte2tsx/test/emitDts/samples/typescript/src/Interfaces.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/action-bare/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:21 127 0 4cdd0608371d3ef0
+
+=== 378 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:21 127 0 b4ecdc2c4d0c4b79
+1:1 131 0 d46e9640b92fae67
+1:5 249 0 60f3f3af5b018a0b
+2:3 132 0 b890d7dd2e5bb9a8
+2:9 287 0 be8e1b18b0679991
+3:3 132 0 9bf23dd842f32b0d
+3:5 249 0 2512d8bd8fbc8b4d
+3:19 1 0 c207d3bb4571e3a0
+4:3 132 0 8df489877304ca02
+4:14 249 0 767ade59e75e77c6
+4:34 1 0 d9204899fa1f7e21
+5:2 127 0 000d9be4ade8403d
+
+=== 246 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:29 127 0 4b5c657a5ea116aa
+1:1 131 0 a59ead3b706286ad
+1:4 249 0 521250b2041af3a2
+1:31 127 0 b92a63114ec6d099
+2:1 131 0 47489c148639e5f3
+2:4 249 0 3b3f5cfee16da551
+2:31 127 0 57d4bc70f04e1ef5
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	completion.txt
+0:1 132 0 7376ac2abf2ba17e
+0:13 249 0 e97ab52968345684
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:25 127 0 f4ad11a660775ae1
+
+=== 246 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:50 127 0 babc6085e9d8a659
+1:1 131 0 a59ead3b706286ad
+1:4 249 0 521250b2041af3a2
+1:52 127 0 864c5fccf59722e0
+2:1 131 0 47489c148639e5f3
+2:4 249 0 3b3f5cfee16da551
+2:52 127 0 072e9065296a3c2b
+
+=== 216 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:19 127 0 1202400620d6cb72
+1:1 131 0 d46e9640b92fae67
+1:30 127 0 2f9d0248018c416b
+3:1 0 0 e3b0c44298fc1c14
+3:20 127 0 9658e115e7acab58
+4:1 0 0 e3b0c44298fc1c14
+4:31 127 0 18bdda1898321c28
+
+=== 187 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-bare/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+1:1 131 0 eed409f81611bc5a
+1:7 286 0 080d6073a8390282
+4:1 131 0 07e8793218da97e9
+4:5 248 0 6d70f64197bb8e38
+4:15 127 0 0997165b15106600
+
+=== 136 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-data/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:21 249 0 6217baca14b02da5
+0:31 249 0 24844114cc8244af
+0:41 0 0 e3b0c44298fc1c14
+
+=== 246 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-element/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:23 127 0 1fc1e7c9a6f34f48
+1:1 131 0 d46e9640b92fae67
+1:5 249 0 60f3f3af5b018a0b
+1:25 127 0 1b15df1566ab7df0
+2:1 131 0 2da147433ab1c43e
+2:5 249 0 92cb68d6f378f288
+2:41 127 0 57b44e1913d0325d
+
+=== 212 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+0:25 0 0 e3b0c44298fc1c14
+0:31 0 0 e3b0c44298fc1c14
+1:1 131 0 1d11f15f735593ee
+1:13 249 0 49638dba89b77424
+1:23 0 0 e3b0c44298fc1c14
+1:29 249 0 605cfd4bd1acbc19
+
+=== 212 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:7 0 0 e3b0c44298fc1c14
+0:14 0 0 e3b0c44298fc1c14
+0:21 127 0 2df896a66c34ff7c
+1:1 131 0 d46e9640b92fae67
+1:5 249 0 60f3f3af5b018a0b
+1:20 0 0 e3b0c44298fc1c14
+1:27 127 0 0186cca36199bcc4
+
+=== 421 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:6 0 0 e3b0c44298fc1c14
+0:21 0 0 e3b0c44298fc1c14
+2:1 0 0 e3b0c44298fc1c14
+2:6 0 0 e3b0c44298fc1c14
+2:21 0 0 e3b0c44298fc1c14
+4:1 0 0 e3b0c44298fc1c14
+4:6 0 0 e3b0c44298fc1c14
+8:1 131 0 770dd88ba9266eaa
+8:5 249 0 c7fc774d7fde2aef
+8:20 0 0 e3b0c44298fc1c14
+10:1 131 0 076ce9580371cb07
+10:5 249 0 93dc8ce2267cec8d
+10:20 0 0 e3b0c44298fc1c14
+12:1 131 0 1ed3a1226e2d704c
+12:5 249 0 81611c32e19cde7e
+
+=== 51 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-nullish-coalescing/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+
+=== 325 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-number/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+0:25 0 0 e3b0c44298fc1c14
+1:1 131 0 d46e9640b92fae67
+1:5 247 0 8c0e6ab54d671e66
+1:15 0 0 e3b0c44298fc1c14
+1:18 247 0 ec415a9ace876948
+1:30 247 0 3e3a9384fcd5d7b6
+1:44 247 0 f67d0c2dda1506be
+1:55 247 0 f9163eb221c55e1e
+1:61 109 0 1b4144a4c4a79bdb
+1:69 127 0 7ff5b8475d236429
+
+=== 51 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-optional-chaining/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+
+=== 102 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-quoted/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+1:1 0 0 e3b0c44298fc1c14
+1:15 0 0 e3b0c44298fc1c14
+
+=== 51 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-shorthand/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+
+=== 103 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-text/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:15 0 0 e3b0c44298fc1c14
+0:21 0 0 e3b0c44298fc1c14
+0:27 0 0 e3b0c44298fc1c14
+
+=== 540 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-value-escape/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 248 0 8c4c5def1381c8e2
+0:12 0 0 e3b0c44298fc1c14
+0:22 127 0 609907f68d9e8d56
+1:1 131 0 d46e9640b92fae67
+1:5 248 0 3220c816700052bd
+1:12 0 0 e3b0c44298fc1c14
+1:20 127 0 6d4bd405dbc6d2a2
+2:1 131 0 2da147433ab1c43e
+2:5 248 0 ac93cca753607edf
+2:12 0 0 e3b0c44298fc1c14
+2:20 127 0 19e2c2d0d8b8bc5d
+3:1 131 0 3e258d56b2b80c28
+3:5 248 0 7a197fed123a5f1d
+3:12 0 0 e3b0c44298fc1c14
+3:18 127 0 dd773f6311940240
+5:1 131 0 82cec6a267d3bff6
+5:5 248 0 73b7099867d95127
+5:12 0 0 e3b0c44298fc1c14
+5:22 127 0 1f614ebacc43bc1d
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:26 127 0 9494373b9bc694ec
+3:5 131 0 095ce8ba0f19eb00
+3:25 127 0 30df00f0086a5ca5
+
+=== 165 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:26 127 0 9494373b9bc694ec
+5:5 131 0 f600c9d0e47e0644
+5:20 127 0 b1306d7094c55bfd
+7:5 131 0 efad1f342ac9b12c
+7:26 127 0 a4542eddb53a193b
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	completion.txt
+
+=== 165 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:21 127 0 9adca4e242e20be2
+5:3 131 0 12acc78f6996e363
+5:19 127 0 4e7ed52ffd785995
+7:3 131 0 fbf5a2d665c58021
+7:21 127 0 89b4e9e93b4fcb2b
+
+=== 165 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:26 127 0 9494373b9bc694ec
+5:5 131 0 f600c9d0e47e0644
+5:20 127 0 b1306d7094c55bfd
+7:5 131 0 efad1f342ac9b12c
+7:26 127 0 a4542eddb53a193b
+
+=== 165 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:25 127 0 37f5a84f5e1eb9a7
+3:5 131 0 095ce8ba0f19eb00
+3:34 127 0 b7162cb8484bd975
+5:5 131 0 f600c9d0e47e0644
+5:33 127 0 1cf37903f40a1495
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:25 127 0 37f5a84f5e1eb9a7
+3:5 131 0 095ce8ba0f19eb00
+3:34 127 0 b7162cb8484bd975
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	completion.txt
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:26 127 0 9494373b9bc694ec
+
+=== 422 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 285 0 2f7421c2dd580dba
+0:13 23 0 cbed8a150385c1d0
+0:19 285 0 6ad18bed2d429ce3
+1:1 131 0 eed409f81611bc5a
+1:7 285 0 213f352fd29f938c
+1:13 23 0 b7daee9ace9c5646
+1:23 285 0 ca6f587202984cc1
+3:1 0 0 e3b0c44298fc1c14
+3:7 0 0 e3b0c44298fc1c14
+3:13 0 0 e3b0c44298fc1c14
+3:19 0 0 e3b0c44298fc1c14
+4:1 0 0 e3b0c44298fc1c14
+4:7 0 0 e3b0c44298fc1c14
+4:13 0 0 e3b0c44298fc1c14
+4:23 0 0 e3b0c44298fc1c14
+
+=== 316 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 286 0 cb0ce61a64b13163
+1:1 131 0 eed409f81611bc5a
+1:7 286 0 ee0d96d635badd98
+3:1 131 0 3e258d56b2b80c28
+3:5 248 0 e90a38467d2c8636
+4:1 131 0 07e8793218da97e9
+4:5 248 0 03c31703b1cf1fb5
+6:1 0 0 e3b0c44298fc1c14
+6:7 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:7 0 0 e3b0c44298fc1c14
+
+=== 326 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 284 0 3aab548bc7002c77
+0:13 23 0 0241ef26b497c42e
+0:20 284 0 a4cd42db270a80e3
+0:31 284 0 cc891657955b3ff8
+0:38 0 0 e3b0c44298fc1c14
+1:1 131 0 eed409f81611bc5a
+1:7 284 0 42aebab605a3faaa
+1:13 23 0 1bc2d2f8c5648ec6
+1:20 284 0 02b505d52a51b747
+1:27 0 0 e3b0c44298fc1c14
+1:34 284 0 b9e0bd02bf4d4ab1
+
+=== 163 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 284 0 3aab548bc7002c77
+0:13 23 0 0241ef26b497c42e
+0:20 284 0 a4cd42db270a80e3
+0:42 284 0 d58103c73883b1b6
+0:49 0 0 e3b0c44298fc1c14
+
+=== 437 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 245 0 5fd1bb66068481c2
+0:11 0 0 e3b0c44298fc1c14
+1:4 245 0 6e6aed94ff4aa50f
+2:4 245 0 edc2abe73d898516
+3:4 245 0 bec896d195791325
+4:4 245 0 21450b9363e7b8c8
+7:1 131 0 4639d4a527a53838
+8:4 267 0 aa73cd074fb8764b
+9:4 267 0 e7660f3563734604
+10:4 267 0 49ec1180e270ce87
+11:4 267 0 411fab5dad3b13f9
+12:4 267 0 17e8a194ec5e8338
+13:4 267 0 73e2a4381b9a1ad3
+14:4 267 0 02ea758c2802b02f
+15:3 127 0 800a47e4de4dafc6
+
+=== 155 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:17 0 0 e3b0c44298fc1c14
+0:24 0 0 e3b0c44298fc1c14
+0:44 0 0 e3b0c44298fc1c14
+0:51 0 0 e3b0c44298fc1c14
+
+=== 320 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-get-set.v5/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 248 0 4688e6839e0cab98
+0:29 127 0 b57a566762ab0b6c
+1:1 131 0 d46e9640b92fae67
+1:5 248 0 f8274b9f0f711157
+1:44 127 0 c7a020dbc22da73a
+3:1 0 0 e3b0c44298fc1c14
+3:7 0 0 e3b0c44298fc1c14
+3:31 127 0 178ac4c10f33a0ea
+4:1 0 0 e3b0c44298fc1c14
+4:7 0 0 e3b0c44298fc1c14
+4:46 127 0 1f1efa9ddd17bc3b
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-body/input.svelte	completion.txt
+0:1 132 0 7376ac2abf2ba17e
+0:13 248 0 c4bf3483be56bdb7
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-component/input.svelte	completion.txt
+0:1 132 0 4ebed9a853c26467
+0:27 248 0 ce24a7025f9cfda9
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-self/input.svelte	completion.txt
+1:5 131 0 1d8e6013ee294fc3
+1:17 248 0 8ab692d473773d04
+
+=== 163 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 284 0 4371b3b8cc87eb09
+0:13 23 0 0241ef26b497c42e
+0:20 284 0 86a4ccd7b14eac64
+0:40 284 0 9f35cc25eba09fbd
+0:47 0 0 e3b0c44298fc1c14
+
+=== 763 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 285 0 2f7421c2dd580dba
+0:13 23 0 cbed8a150385c1d0
+0:19 285 0 6ad18bed2d429ce3
+1:1 131 0 eed409f81611bc5a
+1:7 285 0 4c08d75e4469f21d
+1:13 23 0 9fad8aa02cf62db7
+1:19 285 0 7cf3b297d6addcae
+2:1 131 0 77c42dc95c98c653
+2:7 285 0 dcdc66ea8bbea7cf
+2:13 23 0 6eace438555f0602
+2:19 285 0 a13d12c9f02798f0
+4:1 0 0 e3b0c44298fc1c14
+4:7 0 0 e3b0c44298fc1c14
+4:13 0 0 e3b0c44298fc1c14
+4:19 0 0 e3b0c44298fc1c14
+5:1 0 0 e3b0c44298fc1c14
+5:7 0 0 e3b0c44298fc1c14
+5:13 0 0 e3b0c44298fc1c14
+5:19 0 0 e3b0c44298fc1c14
+6:1 0 0 e3b0c44298fc1c14
+6:7 0 0 e3b0c44298fc1c14
+6:13 0 0 e3b0c44298fc1c14
+6:19 0 0 e3b0c44298fc1c14
+7:1 0 0 e3b0c44298fc1c14
+7:7 0 0 e3b0c44298fc1c14
+7:13 0 0 e3b0c44298fc1c14
+7:19 0 0 e3b0c44298fc1c14
+7:39 127 0 ef0c378c6dcd14a1
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	completion.txt
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/class-bare/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:24 127 0 e73195fb9f3a3b6a
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:43 127 0 01404941a142119e
+
+=== 164 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:41 127 0 90abda6c974cc636
+1:1 131 0 a59ead3b706286ad
+1:4 249 0 521250b2041af3a2
+1:43 127 0 6d10a1fef3e9b831
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/comment/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:11 127 0 44f31d13d396d2ef
+
+=== 160 packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+2:7 132 0 e8d23d0eab425733
+2:18 1 0 ce96adec49796f13
+4:7 132 0 e88225301f055e8f
+4:22 1 0 56ee22b15d0531c2
+6:5 127 0 3b46d600fa8fed3e
+
+=== 105 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-empty/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:29 0 0 e3b0c44298fc1c14
+0:45 127 0 d6428d36794b27af
+
+=== 131 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+1:5 132 0 2ce43e263205d83e
+1:21 1 0 34c0199b5010d5c4
+2:2 127 0 ead300c413a537d9
+
+=== 157 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:24 0 0 e3b0c44298fc1c14
+1:5 132 0 2ce43e263205d83e
+1:27 1 0 7230401455757320
+2:2 127 0 ead300c413a537d9
+
+=== 105 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+1:5 132 0 2ce43e263205d83e
+1:15 1 0 c6cce41f2cc82c2c
+2:2 127 0 ead300c413a537d9
+
+=== 777 packages/svelte2tsx/test/htmlx2jsx/samples/component-multi-slot/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+1:5 132 0 2ce43e263205d83e
+1:25 1 0 b0ab381489e64ba3
+2:5 132 0 93ac773389541582
+2:9 248 0 60a66b01c9de620f
+2:15 0 0 e3b0c44298fc1c14
+2:25 248 0 62cb8f1e4c9f0daf
+2:46 248 0 fa72e954e887ff53
+3:9 132 0 29edb8ced201342d
+3:30 1 0 94868808e0ea95ca
+4:6 1 0 f40192613a3b1cda
+5:5 132 0 c935868c6d37bb52
+5:9 248 0 35a74523b1b96a2a
+5:15 0 0 e3b0c44298fc1c14
+5:36 248 0 251822f9284bb568
+5:48 248 0 efab5599ced99529
+5:64 1 0 c796a9664901ca29
+6:5 132 0 b5d96a1a3b849790
+6:9 248 0 a97f760c605eac63
+6:15 0 0 e3b0c44298fc1c14
+6:37 248 0 3cc33ac7f8a96924
+6:45 248 0 0f480d229b22c2fd
+6:53 248 0 e1e577d71eaedf27
+6:74 1 0 8adecec9e8981d8e
+7:5 132 0 bc70a2c9a1f960dd
+7:7 248 0 5a24a85b9674a03d
+9:6 1 0 1c03350b83eff107
+10:2 127 0 005a7b1d373a5471
+
+=== 78 packages/svelte2tsx/test/htmlx2jsx/samples/component-name-dot/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+1:1 0 0 e3b0c44298fc1c14
+1:24 127 0 a4bce25cfc519ce9
+
+=== 307 packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:8 0 0 e3b0c44298fc1c14
+0:16 0 0 e3b0c44298fc1c14
+1:5 0 0 e3b0c44298fc1c14
+1:15 0 0 e3b0c44298fc1c14
+1:21 0 0 e3b0c44298fc1c14
+1:28 0 0 e3b0c44298fc1c14
+3:6 1 0 193a0afd35303017
+4:5 0 0 e3b0c44298fc1c14
+4:15 0 0 e3b0c44298fc1c14
+6:6 1 0 5dd4482ee54a76fd
+7:2 127 0 b877984208b9a78a
+
+=== 130 packages/svelte2tsx/test/htmlx2jsx/samples/component-no-slots/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:29 127 0 98730e1ba8ffb2ad
+1:1 0 0 e3b0c44298fc1c14
+1:11 0 0 e3b0c44298fc1c14
+
+=== 284 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-attribute-as-prop.v5/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+2:9 0 0 e3b0c44298fc1c14
+2:21 0 0 e3b0c44298fc1c14
+2:27 0 0 e3b0c44298fc1c14
+3:9 0 0 e3b0c44298fc1c14
+4:13 0 0 e3b0c44298fc1c14
+4:21 0 0 e3b0c44298fc1c14
+4:27 0 0 e3b0c44298fc1c14
+4:34 0 0 e3b0c44298fc1c14
+5:10 1 0 9a7eee5912c07e18
+7:2 127 0 b877984208b9a78a
+
+=== 626 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:8 0 0 e3b0c44298fc1c14
+0:13 0 0 e3b0c44298fc1c14
+0:25 0 0 e3b0c44298fc1c14
+0:36 0 0 e3b0c44298fc1c14
+0:43 0 0 e3b0c44298fc1c14
+0:49 0 0 e3b0c44298fc1c14
+0:66 0 0 e3b0c44298fc1c14
+0:77 0 0 e3b0c44298fc1c14
+0:79 0 0 e3b0c44298fc1c14
+0:94 0 0 e3b0c44298fc1c14
+0:113 0 0 e3b0c44298fc1c14
+0:127 0 0 e3b0c44298fc1c14
+0:150 0 0 e3b0c44298fc1c14
+0:168 0 0 e3b0c44298fc1c14
+0:173 0 0 e3b0c44298fc1c14
+1:5 0 0 e3b0c44298fc1c14
+1:15 0 0 e3b0c44298fc1c14
+1:21 0 0 e3b0c44298fc1c14
+1:28 0 0 e3b0c44298fc1c14
+3:6 1 0 193a0afd35303017
+4:5 132 0 75a075f8f267a80d
+6:6 1 0 5dd4482ee54a76fd
+7:2 127 0 b877984208b9a78a
+
+=== 789 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+1:4 0 0 e3b0c44298fc1c14
+2:4 0 0 e3b0c44298fc1c14
+3:4 0 0 e3b0c44298fc1c14
+4:4 0 0 e3b0c44298fc1c14
+5:4 0 0 e3b0c44298fc1c14
+6:4 0 0 e3b0c44298fc1c14
+7:4 0 0 e3b0c44298fc1c14
+8:4 0 0 e3b0c44298fc1c14
+9:4 0 0 e3b0c44298fc1c14
+10:4 0 0 e3b0c44298fc1c14
+11:4 0 0 e3b0c44298fc1c14
+13:5 132 0 8e86759dc77ab825
+13:7 248 0 adc160b01a8e697b
+13:13 0 0 e3b0c44298fc1c14
+13:19 248 0 b42cc048030d983c
+13:51 1 0 2cceaf47c1b579d6
+15:5 0 0 e3b0c44298fc1c14
+15:9 0 0 e3b0c44298fc1c14
+15:15 0 0 e3b0c44298fc1c14
+15:21 0 0 e3b0c44298fc1c14
+15:32 0 0 e3b0c44298fc1c14
+15:45 0 0 e3b0c44298fc1c14
+15:82 1 0 d78a310f4f937a0d
+17:5 0 0 e3b0c44298fc1c14
+17:9 0 0 e3b0c44298fc1c14
+17:20 0 0 e3b0c44298fc1c14
+17:33 0 0 e3b0c44298fc1c14
+17:70 1 0 293ea487f753d328
+18:2 127 0 6936b60a6ebcdd3e
+
+=== 243 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	completion.txt
+0:1 132 0 a70c6e1143696894
+0:16 249 0 03a85bdda9ec8555
+0:27 0 0 e3b0c44298fc1c14
+0:33 249 0 1f1c35c0fbce1b24
+0:45 0 0 e3b0c44298fc1c14
+0:51 249 0 683395eaf92168a2
+0:63 0 0 e3b0c44298fc1c14
+0:69 249 0 3595213b3636002a
+0:81 0 0 e3b0c44298fc1c14
+
+=== 295 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 248 0 91dcfb966a146422
+0:9 0 0 e3b0c44298fc1c14
+0:25 248 0 f207c9b7fa95a4c6
+0:36 0 0 e3b0c44298fc1c14
+0:42 248 0 db144b477faa64e8
+0:54 0 0 e3b0c44298fc1c14
+0:60 248 0 ccc29a68660e02ee
+0:72 0 0 e3b0c44298fc1c14
+0:78 248 0 461a70d5adfa8e1d
+0:90 0 0 e3b0c44298fc1c14
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	completion.txt
+
+=== 403 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 248 0 07939fdf7b984929
+0:49 127 0 9c3794a7e93f0e07
+1:1 0 0 e3b0c44298fc1c14
+1:11 0 0 e3b0c44298fc1c14
+2:1 131 0 2da147433ab1c43e
+2:5 266 0 9872b88fb25ecd10
+3:1 131 0 3e258d56b2b80c28
+3:5 266 0 b06031c6cdc38256
+4:1 131 0 07e8793218da97e9
+4:5 266 0 35ea820a62f32d96
+5:1 131 0 82cec6a267d3bff6
+5:5 266 0 ebed1fc035d83ecf
+6:1 131 0 2ca47527f892a2e1
+6:5 266 0 7700e247f4f8537d
+
+=== 263 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:10 0 0 e3b0c44298fc1c14
+1:1 131 0 e29238321c3d841a
+1:6 251 0 d9d2e3c6c382ed82
+1:12 0 0 e3b0c44298fc1c14
+2:1 132 0 d7d8b8034cccf127
+3:5 132 0 97976bcdea79c854
+3:16 1 0 5d5ffaf5f1eadaef
+4:2 1 0 816ef05da71f1911
+5:2 127 0 d1d26c42736678f2
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic-sequence/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:17 127 0 42475c092cb3a8c2
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:17 127 0 42475c092cb3a8c2
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-index/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:20 127 0 6d4bd405dbc6d2a2
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key-else/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:20 127 0 6d4bd405dbc6d2a2
+3:5 131 0 a6f1dccf445be620
+3:19 127 0 0177efd5aa9462ec
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:20 127 0 6d4bd405dbc6d2a2
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-nullish-coalescing/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:17 127 0 42475c092cb3a8c2
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-optional-chaining/input.svelte	completion.txt
+1:5 131 0 1731790c2986850f
+1:17 127 0 42475c092cb3a8c2
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	completion.txt
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 106 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	error.txt
+`</div>` attempted to close an element that was not open
+https://svelte.dev/e/element_invalid_closing_tag
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 53 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	error.txt
+Expected token >
+https://svelte.dev/e/expected_token
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:11 127 0 44f31d13d396d2ef
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 248 0 07939fdf7b984929
+0:20 127 0 d7853b33f47a73fe
+
+=== 51 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-bare/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+
+=== 420 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:16 0 0 e3b0c44298fc1c14
+0:28 0 0 e3b0c44298fc1c14
+0:39 0 0 e3b0c44298fc1c14
+0:46 0 0 e3b0c44298fc1c14
+0:52 0 0 e3b0c44298fc1c14
+0:69 0 0 e3b0c44298fc1c14
+0:80 0 0 e3b0c44298fc1c14
+0:82 0 0 e3b0c44298fc1c14
+0:97 0 0 e3b0c44298fc1c14
+0:116 0 0 e3b0c44298fc1c14
+0:130 0 0 e3b0c44298fc1c14
+0:153 0 0 e3b0c44298fc1c14
+0:171 0 0 e3b0c44298fc1c14
+0:176 0 0 e3b0c44298fc1c14
+
+=== 77 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:36 0 0 e3b0c44298fc1c14
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-customname/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:21 249 0 6217baca14b02da5
+0:59 127 0 e0cbe15871169d20
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-modifiers/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:59 127 0 e0cbe15871169d20
+
+=== 164 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-quoted/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 261 0 25202cea74d42eca
+0:33 127 0 82f86fcd289549d3
+1:1 131 0 a8845d0b6cc6ee3e
+1:8 261 0 fc8bc18266764b47
+1:33 127 0 8df061f9dcb2fd22
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	completion.txt
+0:1 132 0 4ebed9a853c26467
+0:34 248 0 e9d981e79a6bbd00
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/expression-nullish-coalescing-optional-chaining/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:37 127 0 9366cc59308bc537
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/html-block/input.svelte	completion.txt
+
+=== 165 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	completion.txt
+2:5 131 0 0c3588921f2aca20
+2:23 127 0 6177dbaf30c198a2
+5:5 131 0 f600c9d0e47e0644
+5:23 127 0 813c094ad3a72932
+8:5 131 0 32ea168ef98fea94
+8:23 127 0 7d3d9b759a05ea15
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/if-block/input.svelte	completion.txt
+1:1 131 0 a59ead3b706286ad
+1:18 127 0 cb3afd461841a902
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/if-comma-block/input.svelte	completion.txt
+1:1 131 0 a59ead3b706286ad
+1:18 127 0 cb3afd461841a902
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block-nested/input.svelte	completion.txt
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:22 127 0 4b7d017656a7b678
+3:5 131 0 095ce8ba0f19eb00
+3:22 127 0 9eb67d9fd45cfe2f
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-block/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:23 127 0 f30f638c22698d33
+3:5 131 0 095ce8ba0f19eb00
+3:23 127 0 f693a8bfc19abcee
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-nullish-coalescing/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:23 127 0 f30f638c22698d33
+3:5 131 0 095ce8ba0f19eb00
+3:23 127 0 f693a8bfc19abcee
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-optional-chaining/input.svelte	completion.txt
+1:5 131 0 69a13a4671656522
+1:23 127 0 f30f638c22698d33
+3:5 131 0 095ce8ba0f19eb00
+3:23 127 0 f693a8bfc19abcee
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	completion.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	completion.txt
+
+=== 229 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block-shadowed/input.svelte	completion.txt
+2:9 131 0 bf1deded8373c665
+2:25 127 0 5ac332a920ca1d35
+23:13 131 0 58b30ddbd341813a
+23:24 127 0 d423c73ea593f686
+31:13 131 0 f66658bd0d917e2e
+31:31 127 0 71c763bf1700e5a8
+35:13 131 0 60d4df4635f64a2b
+35:26 127 0 9577b4bc8e579d34
+
+=== 283 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block/input.svelte	completion.txt
+2:9 131 0 bf1deded8373c665
+2:24 127 0 e349898281c59642
+6:13 131 0 bf0e7c7baec4cc9e
+6:25 127 0 8d2271f7b4fa59bf
+8:13 131 0 ef68ade1a07cf8f2
+8:19 127 0 63e7ec95668226d1
+12:13 131 0 fc56c21936172b74
+12:28 127 0 62921c5907a80b03
+16:13 131 0 ca190784e2a72110
+16:25 127 0 97ea74c5d21db004
+
+=== 1863 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let-shadowed/input.svelte	completion.txt
+1:5 0 0 e3b0c44298fc1c14
+1:10 0 0 e3b0c44298fc1c14
+3:9 0 0 e3b0c44298fc1c14
+3:14 0 0 e3b0c44298fc1c14
+7:10 1 0 f61c0e99b87b7e22
+8:9 0 0 e3b0c44298fc1c14
+8:14 0 0 e3b0c44298fc1c14
+8:22 0 0 e3b0c44298fc1c14
+12:10 1 0 08017183f5431ba2
+13:9 132 0 e5c285d52518345d
+13:25 248 0 ca45540010d35af7
+13:31 0 0 e3b0c44298fc1c14
+13:39 248 0 9478bf51cbbf00e6
+17:10 1 0 f8333791e69ad8da
+18:9 132 0 6a1cfdeedd13379f
+18:11 248 0 6092b8325f03a98d
+18:17 0 0 e3b0c44298fc1c14
+18:25 248 0 20cf6e96a1404143
+22:10 1 0 354e29755eb22807
+23:9 0 0 e3b0c44298fc1c14
+23:14 0 0 e3b0c44298fc1c14
+23:20 0 0 e3b0c44298fc1c14
+23:28 0 0 e3b0c44298fc1c14
+27:10 1 0 455e47f6c53abc14
+29:13 0 0 e3b0c44298fc1c14
+29:18 0 0 e3b0c44298fc1c14
+33:14 1 0 4c97700711d10c3f
+34:13 0 0 e3b0c44298fc1c14
+34:18 0 0 e3b0c44298fc1c14
+39:14 1 0 538dfed30e1686c0
+41:6 127 0 5f9e972c5cd819e1
+43:9 0 0 e3b0c44298fc1c14
+43:14 0 0 e3b0c44298fc1c14
+45:10 127 0 794318b85e319dca
+47:9 0 0 e3b0c44298fc1c14
+48:13 132 0 2f0c8d0baaa0bd09
+48:17 248 0 a1db5535f784fa79
+48:23 0 0 e3b0c44298fc1c14
+48:30 248 0 fa172fcb03fc6f32
+48:39 248 0 0504ce928ecbbc6a
+50:14 1 0 065123dfa328c928
+51:10 127 0 ea75d2f09bf322a4
+53:9 0 0 e3b0c44298fc1c14
+54:13 132 0 2296c14d7f17658d
+54:17 248 0 92b30658385c9248
+54:23 0 0 e3b0c44298fc1c14
+54:30 248 0 fb8bd7593e4356f0
+54:46 248 0 815b20ec64ed4ce5
+56:14 1 0 f88578d6bd6701f9
+57:10 127 0 06679671c2405e54
+61:1 0 0 e3b0c44298fc1c14
+61:6 0 0 e3b0c44298fc1c14
+69:5 132 0 dd838ee0f3e5cbca
+69:21 248 0 242bc9831d4d25e1
+69:27 0 0 e3b0c44298fc1c14
+69:35 248 0 c0adb5336b5f781a
+77:6 1 0 05dcd42dc793fc1b
+78:5 132 0 90f081a647cc6825
+78:7 248 0 ddbef886a1e739d5
+78:13 0 0 e3b0c44298fc1c14
+78:21 248 0 dcc940f87d1d1355
+86:6 1 0 9dbf8c378f25de19
+87:5 132 0 e954001dd2bba251
+87:7 248 0 3d09fd7e6d468639
+87:13 0 0 e3b0c44298fc1c14
+87:21 248 0 ae6cd1abe8c0e9c0
+96:6 1 0 670b4810ce539f10
+97:2 127 0 16f7fb7b2d13967f
+
+=== 577 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	completion.txt
+1:5 0 0 e3b0c44298fc1c14
+1:10 0 0 e3b0c44298fc1c14
+3:6 127 0 4c76d215d5f6509d
+5:9 0 0 e3b0c44298fc1c14
+5:14 0 0 e3b0c44298fc1c14
+7:10 127 0 e07e38b7faebdf5e
+9:9 0 0 e3b0c44298fc1c14
+10:13 132 0 b986068abeab8349
+10:17 248 0 72f14b1ba30a26c0
+10:23 0 0 e3b0c44298fc1c14
+10:30 248 0 9eb975b92c6552f7
+10:38 248 0 0e08648823e3cb0c
+12:14 1 0 70521d92e06ac25a
+13:10 127 0 6d833c0e80e56ac2
+15:9 0 0 e3b0c44298fc1c14
+16:13 132 0 52c56c2920d755be
+16:17 248 0 ad4f71c432d47d51
+16:23 0 0 e3b0c44298fc1c14
+16:30 248 0 bcbcb88d142d7ae9
+18:14 1 0 6cf9207d896fc926
+19:10 127 0 103f9259ca1a3065
+
+=== 165 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	completion.txt
+1:5 131 0 f8639b8a40d3cf64
+1:14 127 0 5dc436ace7d7f4d2
+4:5 131 0 ce2f56eaf51f311a
+4:14 127 0 554d98d144a40c25
+7:5 131 0 bcfa5d78d0d5d19f
+7:14 127 0 01f6ad4fd05cb8ea
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	completion.txt
+
+=== 54 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	completion.txt
+1:1 131 0 d46e9640b92fae67
+1:5 249 0 60f3f3af5b018a0b
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-if-else-if-and-each-block/input.svelte	completion.txt
+
+=== 110 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	completion.txt
+27:1 131 0 64b4b467610aee10
+30:2 127 0 ed9b2669b8c956b0
+32:1 0 0 e3b0c44298fc1c14
+35:2 127 0 0af2e1d88aaacbf1
+
+=== 206 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:24 0 0 e3b0c44298fc1c14
+0:27 0 0 e3b0c44298fc1c14
+1:1 0 0 e3b0c44298fc1c14
+1:11 0 0 e3b0c44298fc1c14
+1:24 0 0 e3b0c44298fc1c14
+1:27 0 0 e3b0c44298fc1c14
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	completion.txt
+0:1 132 0 eeb475fe27c35a01
+0:3 257 0 22273e4f696c22fb
+0:21 127 0 9d141a213b70c701
+
+=== 82 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-prefetch/input.svelte	completion.txt
+0:1 132 0 eeb475fe27c35a01
+0:3 257 0 22273e4f696c22fb
+0:21 127 0 9d141a213b70c701
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/simple-expression/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:18 127 0 73a7264ddb8917ae
+
+=== 600 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	completion.txt
+1:2 131 0 e72515a6c66681d9
+1:14 127 0 c2833b0936ea3017
+5:2 131 0 2989ea33119fa16d
+5:11 127 0 681cd623cd7b1051
+13:2 131 0 db98b3989ff6aa0e
+13:14 127 0 7c7436cb53fadc02
+20:1 0 0 e3b0c44298fc1c14
+21:2 132 0 cf0ec7ddc36bba5c
+21:13 1 0 a4b56a885407fba6
+23:3 132 0 801b4ca7018110dd
+23:15 1 0 2c7305f964fe2e2d
+25:2 127 0 79ef818b5cdabb88
+27:1 0 0 e3b0c44298fc1c14
+27:6 0 0 e3b0c44298fc1c14
+34:2 127 0 2cd0cbb8f9855e0c
+36:1 0 0 e3b0c44298fc1c14
+38:2 127 0 fa10802acc4d745b
+40:1 0 0 e3b0c44298fc1c14
+40:6 0 0 e3b0c44298fc1c14
+44:2 132 0 2cc9ba9abfc8056a
+44:27 1 0 43343914fb2d3a0a
+48:2 127 0 5afd29206fef1014
+
+=== 987 packages/svelte2tsx/test/htmlx2jsx/samples/style-directive/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:28 127 0 8c0de95c73afe7f5
+1:1 131 0 d46e9640b92fae67
+1:5 249 0 60f3f3af5b018a0b
+1:31 127 0 d801dd260db35bdd
+2:1 131 0 2da147433ab1c43e
+2:5 249 0 92cb68d6f378f288
+2:32 127 0 28841e22f0619095
+3:1 131 0 3e258d56b2b80c28
+3:5 249 0 2512d8bd8fbc8b4d
+3:33 127 0 a3c3313e0102c70f
+4:1 131 0 07e8793218da97e9
+4:5 249 0 eb7707d3a677baaf
+4:17 0 0 e3b0c44298fc1c14
+4:32 127 0 6545c439cae59872
+5:1 131 0 82cec6a267d3bff6
+5:5 249 0 4b70523be2f8d820
+5:30 127 0 3dd63246498a4f72
+6:1 131 0 2ca47527f892a2e1
+6:5 249 0 4d1443ea22c81fc9
+6:39 127 0 76eb0595250cbf95
+7:1 131 0 869b3088e91bd138
+7:5 249 0 57f8573f2ee01f5b
+7:37 127 0 ee0a8b64c7906787
+8:1 131 0 770dd88ba9266eaa
+8:5 249 0 c7fc774d7fde2aef
+8:39 127 0 22e7d689e4bd7cc6
+9:1 131 0 5c5ddae86af58bee
+9:5 249 0 ba946311d2e2fafa
+9:45 127 0 47203560f4af299d
+10:1 131 0 076ce9580371cb07
+10:5 249 0 93dc8ce2267cec8d
+10:46 127 0 cb8c719e15f68407
+12:1 131 0 1ed3a1226e2d704c
+12:5 249 0 81611c32e19cde7e
+
+=== 158 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-boundary.v5/input.svelte	completion.txt
+0:1 132 0 4654ce1bdcfd4a17
+0:17 1 0 f55ae058b349c903
+1:5 0 0 e3b0c44298fc1c14
+3:9 132 0 8769131681b055aa
+3:23 1 0 43722c342f601ccd
+5:2 127 0 32a351a91d526482
+
+=== 760 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-fragment/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+1:5 132 0 72856215cfb6c2e9
+2:9 132 0 c206f625019529d7
+2:15 1 0 651931429fd3e4ed
+3:6 1 0 b77ee16a0c6c67c5
+5:5 132 0 070111c0dc9e3172
+5:21 248 0 05fcfe21fa78f322
+5:27 0 0 e3b0c44298fc1c14
+6:9 132 0 557eaf32f55e395a
+6:15 1 0 90c8037e2e83ea78
+7:6 1 0 5c89dd9fb7466b5c
+8:2 127 0 0cd47dd85d77e865
+10:1 0 0 e3b0c44298fc1c14
+11:5 132 0 efeac8babe367501
+11:21 249 0 baeb129cd6a8a661
+11:29 249 0 eaa810b9813b49b7
+12:9 132 0 792c7966be6acdb6
+12:24 1 0 0d9d1108ef20716f
+13:6 1 0 133f43b885cfb78c
+15:5 132 0 8149771835853ac1
+15:21 248 0 f9b31ceb98896d12
+15:27 0 0 e3b0c44298fc1c14
+15:34 248 0 f5514988e8bee6c6
+15:42 248 0 db2335f0bcb3e805
+16:9 132 0 46b3e55348729237
+16:24 1 0 6cfac7aa0135132c
+17:6 1 0 ec81071529456317
+18:2 127 0 6936b60a6ebcdd3e
+
+=== 107 packages/svelte2tsx/test/htmlx2jsx/samples/sveltehead-title/input.svelte	completion.txt
+0:1 132 0 7376ac2abf2ba17e
+1:2 132 0 c8cc36c5b0dd99b9
+1:14 1 0 e3778413ac899cf0
+2:2 127 0 3ef1c62760fa0b72
+
+=== 575 packages/svelte2tsx/test/htmlx2jsx/samples/sveltekit-anchor-attrs/input.svelte	completion.txt
+0:1 132 0 eeb475fe27c35a01
+0:3 256 0 07d9a227b19a3e05
+0:30 127 0 e1de01f5c5e07db6
+1:1 131 0 03334e2814b77af2
+1:3 256 0 c48fa794095e6c0b
+1:29 127 0 3f613e332812907a
+2:1 131 0 b2d6890472edff5d
+2:3 256 0 f15ab0e7cf5454cd
+2:33 127 0 d22afd66ca8a1174
+3:1 131 0 a5889609c072631c
+3:3 256 0 e9ae299f856f2fac
+3:33 127 0 cf548ded246d217c
+4:1 131 0 c182bc2179b1632c
+4:3 256 0 e308b6c13f7e3f8f
+4:27 127 0 1166765a7adce81c
+5:1 131 0 0175815b0ebd7d75
+5:3 256 0 f94cee9017aa422a
+5:33 127 0 3afc39f2241a2c83
+6:1 131 0 e879d33a121b5ada
+6:25 248 0 8c002d158b484448
+6:55 127 0 e85bb6e043dfa541
+
+=== 216 packages/svelte2tsx/test/htmlx2jsx/samples/svg-attributes/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+0:12 0 0 e3b0c44298fc1c14
+0:16 249 0 03a85bdda9ec8555
+0:24 0 0 e3b0c44298fc1c14
+0:28 249 0 3a9ab02f52e7d8d5
+0:37 0 0 e3b0c44298fc1c14
+0:50 127 0 f48b2b3e31b988f9
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	completion.txt
+
+=== 1081 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	completion.txt
+1:1 131 0 a59ead3b706286ad
+1:4 249 0 521250b2041af3a2
+1:27 127 0 b6763c4f47438d39
+2:1 131 0 47489c148639e5f3
+2:4 249 0 3b3f5cfee16da551
+2:27 127 0 c81034eb0f40e9c3
+3:1 131 0 9891ce30d1232522
+3:4 249 0 87472ade19520b22
+3:26 127 0 5cea092d31132c49
+4:1 131 0 e495b274888836a8
+4:4 249 0 553af1d68422ec0e
+4:28 127 0 c465da85a54a171b
+5:1 131 0 5646fd0c83509313
+5:4 249 0 5bbcca5022739365
+5:28 127 0 8744648183ebc038
+6:1 131 0 7c475a6b99dda754
+6:4 249 0 d529a9604b47325d
+6:27 127 0 8b1fbfb23d791a58
+8:1 131 0 45d8ad7652e73666
+8:4 249 0 a2bd6ad52c8e6f35
+8:19 127 0 7f615e5d6383e49c
+9:1 131 0 dbe8d8f0b3c207fa
+9:4 249 0 4b2beb382e90df94
+9:20 127 0 6b92e00dd30814df
+11:1 131 0 c13ac88767733eeb
+11:4 249 0 ebae08fbbcb6b4d1
+11:24 127 0 bdd61345f8449e4b
+13:1 131 0 a0b71adc85b52c0d
+13:4 249 0 ad89d3e667196cc4
+13:26 127 0 d9628da90d8c63f9
+14:1 131 0 ab57894b55efb6eb
+14:4 249 0 05b360b95491b646
+14:18 127 0 d8db649842b0c878
+15:1 131 0 8502cab17627edd4
+15:4 249 0 ab470390216170c7
+15:19 127 0 a08a58d6d7037a24
+16:1 131 0 92d0d9f3612236dc
+16:4 249 0 84cb9791f8c1fffa
+16:23 127 0 32beaa7a7ac6aad2
+
+=== 246 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:28 127 0 cd29cced5d6247d3
+1:1 131 0 a59ead3b706286ad
+1:4 249 0 521250b2041af3a2
+1:20 127 0 6e177f90c91b5f57
+2:1 131 0 47489c148639e5f3
+2:4 249 0 3b3f5cfee16da551
+2:21 127 0 7ed22cb2d3b191ab
+
+=== 81 packages/svelte2tsx/test/htmlx2jsx/samples/transition-modifiers/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 249 0 6f5d0924f45c561e
+2:2 127 0 6513f8836a6883e7
+
+=== 410 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 249 0 debb856855e7e46a
+0:53 127 0 374fc2f6f25ffaf6
+1:1 131 0 a59ead3b706286ad
+1:4 249 0 521250b2041af3a2
+1:45 127 0 079b8f772afc82cd
+2:1 131 0 47489c148639e5f3
+2:4 249 0 3b3f5cfee16da551
+2:46 127 0 db7d24c66a010f97
+3:1 131 0 9891ce30d1232522
+3:4 249 0 87472ade19520b22
+3:48 127 0 75e7cff64d0c18ca
+4:1 131 0 e495b274888836a8
+4:4 249 0 553af1d68422ec0e
+4:48 127 0 ae3bfc5842d9c2b6
+
+=== 440 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:20 127 0 0a089fa0f9ad77e1
+54:1 131 0 c05d1a46803fcd62
+54:8 261 0 fcfcd2c17a1fb8f7
+54:50 127 0 f8acdf28720103fc
+55:1 0 0 e3b0c44298fc1c14
+55:11 0 0 e3b0c44298fc1c14
+56:1 131 0 5d92b6679946b28e
+56:7 250 0 9187e6d7c350f96b
+56:18 127 0 9ed5d554c4f3002e
+57:1 0 0 e3b0c44298fc1c14
+57:11 0 0 e3b0c44298fc1c14
+58:1 131 0 0f7f32354c24bd87
+58:5 248 0 7d36e5aaeef66ea1
+
+=== 382 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	completion.txt
+0:1 132 0 1716028a50c53668
+1:1 131 0 e29238321c3d841a
+2:1 131 0 47489c148639e5f3
+3:1 131 0 3e258d56b2b80c28
+4:1 131 0 771d1216b22b680a
+5:1 131 0 5646fd0c83509313
+6:1 131 0 2ca47527f892a2e1
+7:1 131 0 4639d4a527a53838
+8:1 131 0 4ecb226f53bb1074
+9:1 131 0 3f91981315ecea35
+10:1 131 0 edcee62ae1256776
+11:1 131 0 2929525bb32d8bc5
+12:1 131 0 e9316eda7570ecbc
+13:1 131 0 b29795e5a5bb350b
+
+=== 328 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	completion.txt
+0:1 132 0 8b5452a5ed65aed5
+0:9 249 0 78295dfe323c26d7
+2:1 131 0 fd2624ce2d7e7ca7
+3:1 249 0 02b12aac7e645092
+6:1 131 0 e163f239fe8013c2
+6:9 249 0 b0869db3e75d1c71
+8:1 131 0 3b23b5db49e173e5
+9:1 249 0 4a45d4209d1c4041
+12:1 131 0 739066be1787e6b9
+13:1 249 0 a233e2b927edb6bb
+16:1 131 0 7ed4bcfdfbe38782
+17:1 249 0 a1bea8be2d985abd
+
+=== 137 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	completion.txt
+1:5 131 0 d8724a11d1f07dd5
+1:13 249 0 49638dba89b77424
+5:2 131 0 c9e4ef4658799204
+7:2 131 0 c0491c5dc41370c9
+11:2 131 0 e14f58f355779b51
+
+=== 308 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+2:1 0 0 e3b0c44298fc1c14
+2:11 0 0 e3b0c44298fc1c14
+2:16 0 0 e3b0c44298fc1c14
+2:21 0 0 e3b0c44298fc1c14
+4:1 0 0 e3b0c44298fc1c14
+6:1 0 0 e3b0c44298fc1c14
+10:1 0 0 e3b0c44298fc1c14
+11:1 0 0 e3b0c44298fc1c14
+14:1 0 0 e3b0c44298fc1c14
+15:1 0 0 e3b0c44298fc1c14
+
+=== 584 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	completion.txt
+1:2 131 0 148f9e5fcc1ab4aa
+1:31 127 0 b92a63114ec6d099
+5:2 131 0 1cb0152702c4e22d
+5:40 127 0 bb4eac8fa4c7564e
+9:2 131 0 501e5294c9e7f778
+9:30 127 0 907bd359721e2843
+13:2 131 0 89bc8d9fbdeeb3a8
+13:6 132 0 7637f2e095ad7479
+13:17 1 0 c5ec7ef99cb00e40
+13:23 0 0 e3b0c44298fc1c14
+13:48 127 0 ed44bf9d54461720
+17:2 131 0 f5b41266f9f261b9
+17:6 132 0 28f8bcf9efc74786
+17:17 1 0 09b48832fe342b7d
+17:23 0 0 e3b0c44298fc1c14
+17:35 0 0 e3b0c44298fc1c14
+17:52 127 0 8c5130116034af68
+21:2 131 0 c877c536b112c09b
+21:17 127 0 b22c715006e28d41
+23:2 131 0 a6c221f1a0910a06
+23:21 127 0 3bcb3e1edec9edaf
+
+=== 133 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+1:1 131 0 a8845d0b6cc6ee3e
+1:8 261 0 fc8bc18266764b47
+1:52 127 0 7af4af0e5fed118c
+
+=== 137 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	completion.txt
+1:2 131 0 5cb82786d320f138
+4:11 131 0 8b15dffdc0d7495b
+7:2 131 0 c0491c5dc41370c9
+9:2 131 0 fb90f05bff20550d
+11:2 131 0 e14f58f355779b51
+
+=== 53 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 82 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 262 0 8189ad7ff4151645
+0:24 127 0 a63c81a40c20b51c
+
+=== 55 packages/svelte2tsx/test/sourcemaps/samples/simple-element/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:17 127 0 1c30dea650a05f8c
+
+=== 130 packages/svelte2tsx/test/sourcemaps/samples/slot-let/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:18 0 0 e3b0c44298fc1c14
+0:33 0 0 e3b0c44298fc1c14
+2:2 127 0 ead300c413a537d9
+
+=== 517 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	completion.txt
+0:1 132 0 1716028a50c53668
+2:1 131 0 cd9928296ae24a17
+2:6 249 0 a79f6acec5bb85a6
+2:12 0 0 e3b0c44298fc1c14
+2:27 127 0 55c6b1672326bf7c
+4:1 131 0 635b0c214ff4e852
+4:6 249 0 68dfb0f9d14d43aa
+4:16 249 0 09c02541fb79b6fa
+4:22 0 0 e3b0c44298fc1c14
+4:27 249 0 1c35600d3d472e1d
+4:33 249 0 be8fe6fc9fb7ee00
+4:48 127 0 8bb7548bdda34e61
+6:1 131 0 2b710dabe84737ea
+7:1 249 0 dd443aaa322d2f31
+7:11 249 0 122f8309bfe408b8
+7:17 0 0 e3b0c44298fc1c14
+8:1 249 0 48903d589437b1e4
+9:1 249 0 4a45d4209d1c4041
+10:2 127 0 fab98cc1f0cf937f
+
+=== 248 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+6:2 127 0 01f0e27f3ae630d6
+8:1 131 0 770dd88ba9266eaa
+9:4 249 0 4b2beb382e90df94
+10:4 249 0 cdc02cffad66c7c7
+11:4 249 0 ebae08fbbcb6b4d1
+12:4 249 0 3e902c6013125859
+13:4 249 0 ad89d3e667196cc4
+15:2 127 0 a4dea7f3cefadd02
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+21:2 127 0 292ca73e0bbb1f34
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	completion.txt
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+25:2 127 0 cf63455800a9ac7c
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+6:2 127 0 01f0e27f3ae630d6
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:14 127 0 f0a456e2279c16c4
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:17 127 0 f9cd87f39c1c5bab
+
+=== 265 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	completion.txt
+0:1 132 0 8b5452a5ed65aed5
+0:9 249 0 78295dfe323c26d7
+0:19 0 0 e3b0c44298fc1c14
+0:23 249 0 defe244282cddad7
+0:43 0 0 e3b0c44298fc1c14
+0:57 127 0 9ace9d263fa32cd0
+1:1 0 0 e3b0c44298fc1c14
+1:11 0 0 e3b0c44298fc1c14
+1:21 0 0 e3b0c44298fc1c14
+1:24 0 0 e3b0c44298fc1c14
+
+=== 109 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+6:2 131 0 1b4f2a628520f969
+6:13 127 0 da1ad69a93f5df46
+
+=== 324 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+0:5 248 0 fb0f5dc8a55db12c
+1:1 131 0 d46e9640b92fae67
+1:5 248 0 114682876ae1851a
+2:1 131 0 2da147433ab1c43e
+2:5 248 0 3d057b9f87372249
+3:1 131 0 3e258d56b2b80c28
+3:5 248 0 0c36e32e0361cfd0
+4:1 131 0 07e8793218da97e9
+4:5 249 0 eb7707d3a677baaf
+5:1 131 0 82cec6a267d3bff6
+5:5 249 0 4b70523be2f8d820
+
+=== 217 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 283 0 8d4df17e7d9d1db7
+0:11 0 0 e3b0c44298fc1c14
+0:22 283 0 1708eaf2d23c2f97
+0:28 23 0 87f94aeed0d7212d
+0:35 283 0 5d258ba44f1de22d
+0:74 283 0 c460ed133579b1f7
+0:81 0 0 e3b0c44298fc1c14
+
+=== 1070 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	completion.txt
+8:1 131 0 d9abccc9c01f212f
+65:2 127 0 8afbeea1346613f2
+67:1 131 0 e9bf2c096b695dcc
+99:2 127 0 6f929f90e7e6424e
+101:1 131 0 87672f8e031d6f8f
+101:5 248 0 0774cf57d7143486
+101:12 0 0 e3b0c44298fc1c14
+102:2 132 0 9b3857588ce15a5d
+102:9 260 0 7fdd79c4bd1c905b
+102:39 260 0 f60e5d71401c1f21
+102:66 1 0 8357e9b0bceaffe3
+103:2 132 0 921a23dd0fd86288
+103:9 260 0 0b443d9c8a8b500f
+103:39 260 0 f1b345467a63ab3f
+103:84 1 0 7e7c67231987f786
+104:2 127 0 27de0c0359f577a8
+106:1 131 0 1fc9c98739de628e
+106:5 248 0 e482759a40e5c2bd
+108:3 132 0 d06111d7afa95b18
+108:10 248 0 c316ed57092b1597
+108:25 248 0 6b7d157b820fb9a6
+108:40 248 0 9baff02e848b5f39
+109:3 248 0 c3c527d6107ad957
+110:3 248 0 73282e9a9b9e0eca
+114:3 248 0 2044705cb313b946
+117:2 127 0 9e1602760d8e99f1
+120:2 131 0 0a90b7e72f37bf3a
+120:6 248 0 11cadc3c8d57a2cc
+120:13 0 0 e3b0c44298fc1c14
+121:3 132 0 85b3306e582ff031
+121:64 1 0 6d3fe010c4cddac6
+122:3 132 0 4295288a10dc016b
+122:9 284 0 1d885c3db8e452be
+122:15 23 0 ef1c5fe8cc3cba24
+122:22 284 0 914d1b7c11d6a311
+122:41 284 0 3375ebee929bb9f6
+123:3 127 0 e5044afd7211b49d
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 670 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 07e8793218da97e9
+6:4 247 0 575b0c4889361e98
+6:9 0 0 e3b0c44298fc1c14
+7:4 247 0 02cc472c02a7d213
+9:4 247 0 b4fdba39a5f6f881
+9:9 0 0 e3b0c44298fc1c14
+11:4 247 0 a387d9ec5328c4d3
+13:4 247 0 c84373bd6355dfd6
+15:4 247 0 6e3c52b66b87734f
+17:4 247 0 7ac780680c38bac3
+21:4 247 0 ab0473ca8146a2c6
+24:4 247 0 c6cb1cecf5c4dbfc
+25:3 127 0 74846bf55f4ee1c9
+27:1 0 0 e3b0c44298fc1c14
+29:4 0 0 e3b0c44298fc1c14
+29:9 0 0 e3b0c44298fc1c14
+31:4 0 0 e3b0c44298fc1c14
+31:9 0 0 e3b0c44298fc1c14
+33:4 0 0 e3b0c44298fc1c14
+37:4 0 0 e3b0c44298fc1c14
+41:4 0 0 e3b0c44298fc1c14
+42:4 0 0 e3b0c44298fc1c14
+44:3 127 0 be1fb83a66ecb53a
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+3:1 131 0 3e258d56b2b80c28
+4:5 132 0 611176536fe2d074
+4:10 250 0 32e3737c8469c13a
+4:23 1 0 dee57bc131c7200f
+5:2 127 0 000d9be4ade8403d
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-constant/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-dispatcher/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+13:2 127 0 cb98c6b6d0a1a6db
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-string-literals/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 163 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 8b43fe5b271a5430
+7:8 261 0 1331378579ab981c
+7:20 127 0 129fea8cb9801fd5
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/component-events-type/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 459 packages/svelte2tsx/test/svelte2tsx/samples/component-multiple-slots/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+5:1 131 0 82cec6a267d3bff6
+6:5 132 0 b01671944a7464e5
+6:10 250 0 7e162bac205fb663
+6:23 1 0 93feab1bc436340f
+7:5 132 0 6b7df45be173261c
+7:10 249 0 a70f32e6224c2d28
+7:16 0 0 e3b0c44298fc1c14
+7:22 249 0 43d75846c0e397e9
+7:28 249 0 aed9c0913d8f8b15
+7:34 1 0 3973a78a4d84a25e
+8:5 132 0 69be39860e916459
+8:10 249 0 8466ff5c68edb863
+8:16 0 0 e3b0c44298fc1c14
+8:31 1 0 42b3451769abb70b
+9:2 127 0 e331b361ce9b9117
+
+=== 334 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-interface/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+10:2 127 0 eae3fe223ad9320c
+12:1 131 0 1ed3a1226e2d704c
+13:5 132 0 124483f1d573961f
+13:10 250 0 248f9090ce9f9876
+14:5 132 0 7deed30b27fd921d
+14:10 249 0 d58c43c73da0b09b
+14:16 0 0 e3b0c44298fc1c14
+14:21 249 0 ffd5d6e242962074
+15:2 127 0 a4dea7f3cefadd02
+
+=== 334 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-type/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+10:2 127 0 eae3fe223ad9320c
+12:1 131 0 1ed3a1226e2d704c
+13:5 132 0 124483f1d573961f
+13:10 250 0 248f9090ce9f9876
+14:5 132 0 7deed30b27fd921d
+14:10 249 0 d58c43c73da0b09b
+14:16 0 0 e3b0c44298fc1c14
+14:21 249 0 ffd5d6e242962074
+15:2 127 0 a4dea7f3cefadd02
+
+=== 301 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-crazy-attributes/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+3:1 131 0 3e258d56b2b80c28
+4:5 132 0 611176536fe2d074
+4:10 250 0 32e3737c8469c13a
+4:16 250 0 e43cecc4d79947ca
+4:20 250 0 27fd6c91e85a5c98
+4:24 250 0 425f7226bd94468f
+4:33 250 0 e4faebf0289a55b9
+4:49 1 0 72596fa88ad85ae2
+5:2 127 0 000d9be4ade8403d
+
+=== 350 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-fallback/input.svelte	completion.txt
+0:1 132 0 1716028a50c53668
+0:7 133 0 9472af2abba509c4
+0:29 1 0 9b66831895f30f37
+0:35 127 0 9307db1a74659a2b
+1:1 131 0 e29238321c3d841a
+1:6 249 0 297cc96357a64366
+1:12 0 0 e3b0c44298fc1c14
+1:17 249 0 96cd316b00a8fcb6
+1:23 249 0 a8d87d7f34d639c3
+1:28 0 0 e3b0c44298fc1c14
+2:5 132 0 4b6ff9e511533e1b
+2:17 1 0 5be08e6c267e793d
+3:2 127 0 536d59344aa3e45f
+
+=== 288 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:8 0 0 e3b0c44298fc1c14
+0:14 0 0 e3b0c44298fc1c14
+0:22 0 0 e3b0c44298fc1c14
+0:33 0 0 e3b0c44298fc1c14
+0:40 0 0 e3b0c44298fc1c14
+0:46 0 0 e3b0c44298fc1c14
+0:63 0 0 e3b0c44298fc1c14
+1:5 132 0 7c136720c1a9b900
+1:10 250 0 8a0cc9aded98ed5b
+2:2 127 0 74e7c4816e86ba72
+
+=== 357 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	completion.txt
+1:5 131 0 2ba311b03f0fcfe5
+1:10 250 0 8a0cc9aded98ed5b
+1:27 127 0 c611039b69fcb1d9
+3:5 131 0 7531430d2f14e00a
+3:10 249 0 3e970cf4f9e09962
+3:16 0 0 e3b0c44298fc1c14
+3:21 249 0 445b79e063654766
+3:38 127 0 21a2940163bb2b83
+6:5 131 0 6d5f53e1c3c11feb
+6:10 249 0 55490e6c6116c570
+6:16 0 0 e3b0c44298fc1c14
+6:24 249 0 b1c31cc2e6e3fd07
+6:37 127 0 a3597ebd4da421c5
+
+=== 220 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-each/input.svelte	completion.txt
+1:5 131 0 2ba311b03f0fcfe5
+1:10 250 0 8a0cc9aded98ed5b
+1:26 127 0 04c3df4d91b0d789
+4:5 131 0 c7852fc53da6c0b6
+4:10 249 0 79e21fd2943909c5
+4:16 0 0 e3b0c44298fc1c14
+4:24 249 0 a5cc13d9b0301104
+4:35 127 0 4f3d1dd7d40cda5c
+
+=== 266 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+1:5 132 0 a30c92640ecc87b8
+1:9 248 0 e9bd4e22bb43322c
+1:15 0 0 e3b0c44298fc1c14
+1:18 248 0 0b42b1733395ca85
+2:9 132 0 73fd76b69a6205e4
+2:14 250 0 2fcb051b8edc3717
+2:20 1 0 3eddf906d643c28f
+3:6 1 0 b77ee16a0c6c67c5
+4:2 127 0 bfa38386a9376fe1
+
+=== 241 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:24 0 0 e3b0c44298fc1c14
+0:34 0 0 e3b0c44298fc1c14
+1:5 132 0 da079fdf78bde83d
+1:10 250 0 8a0cc9aded98ed5b
+1:14 250 0 7878b88e5cb54443
+1:22 250 0 7625d6327cba5222
+2:2 127 0 ead300c413a537d9
+
+=== 469 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	completion.txt
+2:9 131 0 f4299a3192d82b47
+2:14 250 0 2fcb051b8edc3717
+2:25 127 0 63efd9021d488c40
+4:5 131 0 c7852fc53da6c0b6
+4:10 249 0 79e21fd2943909c5
+4:16 0 0 e3b0c44298fc1c14
+4:24 249 0 a5cc13d9b0301104
+4:32 127 0 3b75991e44a737dc
+6:1 0 0 e3b0c44298fc1c14
+6:11 0 0 e3b0c44298fc1c14
+6:24 127 0 d0b955b439c8cd3d
+10:1 131 0 1a8871625d4e9ad0
+10:6 249 0 9eb7c5f16a5b6f4f
+10:12 0 0 e3b0c44298fc1c14
+10:19 249 0 c66e2247dfb31898
+10:23 249 0 d1c8992010785e4f
+10:29 127 0 badec8e5db14afb0
+
+=== 186 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 07e8793218da97e9
+4:6 0 0 e3b0c44298fc1c14
+4:11 0 0 e3b0c44298fc1c14
+4:21 1 0 4caee6e00d1dfc44
+4:28 127 0 841467cb67096b43
+
+=== 224 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	completion.txt
+1:5 131 0 2ba311b03f0fcfe5
+1:10 250 0 8a0cc9aded98ed5b
+1:19 250 0 8ad6d07417e10a45
+1:32 250 0 b9ea8a2319e6ef15
+1:57 250 0 744d74133784b2a4
+1:76 250 0 f6b0862f6cc1bdf8
+1:86 250 0 dd768dbf947154d7
+1:122 127 0 535aab8aaaa5b048
+
+=== 83 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	completion.txt
+1:5 131 0 2ba311b03f0fcfe5
+1:10 250 0 8a0cc9aded98ed5b
+1:27 127 0 c611039b69fcb1d9
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/component-with-documentation/input.svelte	completion.txt
+2:1 131 0 cd9928296ae24a17
+2:32 127 0 e57659ee3bdf8890
+
+=== 57 packages/svelte2tsx/test/svelte2tsx/samples/component-with-indented-multiline-documentation/input.svelte	completion.txt
+15:1 131 0 a5848675754183b6
+15:32 127 0 60edfc1d154f57a2
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/component-with-multiline-documentation/input.svelte	completion.txt
+9:1 131 0 3f91981315ecea35
+9:32 127 0 30bc7ad603705efd
+
+=== 110 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 261 0 25202cea74d42eca
+0:18 133 0 4239261ac9835775
+0:27 127 0 fd5be84e6c9f9ba2
+
+=== 125 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+1:2 0 0 e3b0c44298fc1c14
+2:2 0 0 e3b0c44298fc1c14
+3:2 0 0 e3b0c44298fc1c14
+4:2 0 0 e3b0c44298fc1c14
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	completion.txt
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 4639d4a527a53838
+7:7 286 0 62216b4fe8bc0515
+
+=== 156 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:8 0 0 e3b0c44298fc1c14
+0:19 127 0 199a2a0ebeab29b0
+1:1 0 0 e3b0c44298fc1c14
+1:7 0 0 e3b0c44298fc1c14
+1:18 127 0 98b7b65aa0c8c41d
+
+=== 207 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:11 0 0 e3b0c44298fc1c14
+0:17 0 0 e3b0c44298fc1c14
+0:25 0 0 e3b0c44298fc1c14
+0:36 0 0 e3b0c44298fc1c14
+0:43 0 0 e3b0c44298fc1c14
+0:49 0 0 e3b0c44298fc1c14
+0:66 0 0 e3b0c44298fc1c14
+
+=== 78 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:8 0 0 e3b0c44298fc1c14
+0:19 127 0 199a2a0ebeab29b0
+
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 261 0 25202cea74d42eca
+0:19 127 0 199a2a0ebeab29b0
+
+=== 166 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-svelte-element/input.svelte	completion.txt
+0:1 132 0 7376ac2abf2ba17e
+0:13 248 0 b6a76bd876a590c4
+0:24 127 0 a39214bf036f362e
+1:1 131 0 877af2d32d21b758
+1:15 255 0 05f58bcffa755573
+1:27 127 0 ca05ce9959ac7c22
+
+=== 140 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events-alias/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+12:2 127 0 1ad891879e538ccc
+14:1 131 0 042eb75f6811dd79
+14:8 261 0 3539d91412bf4a91
+14:47 127 0 b7fadf98c16b46e7
+
+=== 140 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+12:2 127 0 1ad891879e538ccc
+14:1 131 0 042eb75f6811dd79
+14:8 261 0 3539d91412bf4a91
+14:47 127 0 b7fadf98c16b46e7
+
+=== 139 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+9:2 127 0 48f4a22a6121dcc7
+11:1 131 0 2929525bb32d8bc5
+11:8 261 0 7ba8ce6aebb52bc9
+11:19 127 0 addd3e1a6dd2b977
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/export-class/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/export-const-array-destructuring/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/export-const-object-destructuring/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+13:2 127 0 cb98c6b6d0a1a6db
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/export-list-runes.v5/input.svelte	completion.txt
+2:1 131 0 9ba817f13039ff4a
+18:2 127 0 1287dc593605e7ab
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/export-list/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+16:2 127 0 d16fdcc151744f9c
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/generics-attribute.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 ff54962140e7b3af
+0:18 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/import-leading-comment/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+
+=== 157 packages/svelte2tsx/test/svelte2tsx/samples/import-single-quote/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:6 0 0 e3b0c44298fc1c14
+0:9 0 0 e3b0c44298fc1c14
+0:15 127 0 100f48b95bbc5746
+1:1 131 0 a8845d0b6cc6ee3e
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 161 packages/svelte2tsx/test/svelte2tsx/samples/imports-module-instance/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/js-jsdoc-before-first-import/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-runes.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-sveltekit-autotypes-runes.v5/+page.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 248 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-various.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 ff54962140e7b3af
+0:18 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+10:1 131 0 076ce9580371cb07
+10:5 248 0 666e6c25b0e6d272
+10:31 127 0 d08e60778359e87f
+11:1 131 0 c7bbb0f6bc602c3d
+11:8 127 0 f6a7126fb6f22925
+
+=== 185 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+9:3 0 0 e3b0c44298fc1c14
+9:8 0 0 e3b0c44298fc1c14
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+21:2 127 0 292ca73e0bbb1f34
+
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:4 248 0 07939fdf7b984929
+24:7 127 0 117914dfe23520dc
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-not-$props-init.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-spread.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 82 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	error.txt
+Identifier 'count3' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	completion.txt
+2:1 131 0 9ba817f13039ff4a
+6:2 127 0 01f0e27f3ae630d6
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 246 packages/svelte2tsx/test/svelte2tsx/samples/rewrite-imports/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+9:1 131 0 d3e44a4494d0a1d1
+18:2 127 0 1287dc593605e7ab
+20:1 131 0 62ac0121e77cdebe
+21:4 261 0 2ea6a010e8d6c76a
+28:8 127 0 75d1517e98a40f02
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/runes-best-effort-types.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable-reserved-name.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/runes-looking-like-stores.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/runes-only-export.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 136 packages/svelte2tsx/test/svelte2tsx/samples/runes-with-slots.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 9d3e8561080dff38
+7:6 250 0 979a40b7389e0b20
+7:10 250 0 8ff13e8abf04e64a
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/runes.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/script-in-rawhtml/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 460 packages/svelte2tsx/test/svelte2tsx/samples/script-inside-head-after-toplevel-script/input.svelte	completion.txt
+0:1 132 0 120ccb7d317d18f1
+1:3 132 0 d52fb590e8273c29
+1:36 1 0 92ff974e7165470f
+2:2 127 0 6513f8836a6883e7
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+8:1 131 0 a790e9db90d5d7c5
+9:3 132 0 5250879bb2f31b2b
+9:8 258 0 cb0d110eb8565ff7
+9:13 0 0 e3b0c44298fc1c14
+9:25 258 0 eb4984866bc142d0
+9:31 0 0 e3b0c44298fc1c14
+10:3 132 0 d1cce744e9cdb56c
+10:10 259 0 b580b0787c6b3777
+10:15 0 0 e3b0c44298fc1c14
+12:4 1 0 1e67bd3994828423
+13:2 127 0 09698ec58bcf14a8
+
+=== 161 packages/svelte2tsx/test/svelte2tsx/samples/script-tag-in-style-comment-with-real-script/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+2:2 127 0 35d2279abff56c09
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 216 packages/svelte2tsx/test/svelte2tsx/samples/script-with-src/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 44993049e82aefa2
+0:13 0 0 e3b0c44298fc1c14
+0:25 127 0 99b42bda68e17c75
+1:1 131 0 eed409f81611bc5a
+1:7 252 0 ba6c1047175386c4
+1:12 0 0 e3b0c44298fc1c14
+1:24 127 0 70c579b217b1fd80
+
+=== 129 packages/svelte2tsx/test/svelte2tsx/samples/self-closing-component/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:6 0 0 e3b0c44298fc1c14
+0:9 0 0 e3b0c44298fc1c14
+1:1 131 0 a8845d0b6cc6ee3e
+4:2 127 0 f027846f1403675f
+
+=== 55 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:11 127 0 44f31d13d396d2ef
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	completion.txt
+0:1 132 0 1716028a50c53668
+0:6 248 0 d4bbcb7819f30749
+0:12 0 0 e3b0c44298fc1c14
+0:15 248 0 23b7a81607082940
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 730 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+10:5 131 0 aafd376830199647
+10:16 127 0 7200c056ce32e33e
+14:5 131 0 8b2547837adb1b68
+14:16 127 0 ac0c4538c00cfd61
+18:5 131 0 c4777758de054a16
+18:16 127 0 41296f0598cd4f3b
+22:5 131 0 191b662296680e9c
+22:16 127 0 30d57bc6f28f2890
+26:5 131 0 f8af5bad61c82ce8
+26:12 261 0 0bed660e67b83495
+26:36 127 0 01a646f8be57bca1
+30:5 131 0 daea2b558444266f
+30:19 127 0 9f8d8b2d9dfa0a5e
+34:5 131 0 259813765d24616a
+34:21 127 0 9766819fd9ff320d
+38:5 131 0 ebc2d6457d972a8a
+38:19 127 0 8dfeb23e4bba6708
+51:5 131 0 4847c837637485a3
+51:16 127 0 21774248b6c87f34
+
+=== 219 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-2.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+6:5 131 0 0e93930694b30c3a
+6:16 127 0 d5b62d32c2904954
+10:5 131 0 aafd376830199647
+10:16 127 0 7200c056ce32e33e
+
+=== 301 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-4.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:15 259 0 14eb8f02ee7308f9
+0:21 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+9:5 131 0 14cd25a7815b3b61
+9:16 127 0 bfe1392d20548aee
+21:2 131 0 e554de306f6334a5
+21:15 127 0 411e3c3a8a63159d
+
+=== 81 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-5.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+
+=== 81 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-6.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+
+=== 135 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-7.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+6:2 127 0 01f0e27f3ae630d6
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+
+=== 275 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+0:17 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+6:1 131 0 fc0df9cf4c47ae90
+9:2 127 0 48f4a22a6121dcc7
+11:1 131 0 54f112626377674c
+11:14 127 0 5b5c463b416457e9
+12:1 131 0 cfc8de04688baa32
+12:14 127 0 e56bfa729316c515
+
+=== 219 packages/svelte2tsx/test/svelte2tsx/samples/store-import/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+4:2 127 0 f027846f1403675f
+6:1 131 0 04f3f766eb000c05
+6:14 127 0 9e6b82958d9303e8
+7:1 131 0 6695c001b67090df
+7:14 127 0 01f6ad4fd05cb8ea
+8:1 131 0 e18293251f5655d2
+8:14 127 0 595b31ec8cbe2e4c
+
+=== 568 packages/svelte2tsx/test/svelte2tsx/samples/store-property-access/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+11:2 127 0 be706533cf817aef
+12:1 131 0 cfc8de04688baa32
+12:13 127 0 e9e791ac9bde8b35
+13:1 131 0 f49c98a4d693ec76
+13:18 127 0 2f9c77e08e9d95d0
+14:1 131 0 a0f25222e1cb41d2
+14:21 127 0 19cfa2eb2e48a86b
+15:1 131 0 c1a3f61f19aaa507
+15:30 127 0 6e421f9d1ddf8e24
+16:1 131 0 9e557614b414cf00
+16:33 127 0 eff01a79d891fac3
+17:1 131 0 aa74817505aab985
+17:33 127 0 a321d04f70c3bbc4
+18:1 131 0 943d9ab1816e3a00
+18:36 127 0 7c0997c3f44d5151
+19:1 131 0 30a27eccb0919e80
+19:31 127 0 7f12e9956f5d6b83
+20:1 131 0 6314be7018a0bf25
+20:32 127 0 d04a32ea3601bebd
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+7:2 127 0 b877984208b9a78a
+
+=== 50 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	completion.txt
+0:1 0 0 e3b0c44298fc1c14
+0:4 0 0 e3b0c44298fc1c14
+
+=== 134 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 261 0 d29549283495ba1d
+0:13 0 0 e3b0c44298fc1c14
+1:1 131 0 eed409f81611bc5a
+5:2 127 0 e5b96214d00c3bc2
+
+=== 81 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute-bare/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 252 0 acc308fa8935919c
+4:2 127 0 c12721a089df6fc3
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+0:7 251 0 3a588214b58f737f
+0:13 0 0 e3b0c44298fc1c14
+4:2 127 0 c12721a089df6fc3
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/style-in-script/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+7:2 127 0 b877984208b9a78a
+
+=== 162 packages/svelte2tsx/test/svelte2tsx/samples/style-tag-in-script-comment-with-real-style/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 771d1216b22b680a
+4:21 127 0 4cedc3f82d740e57
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/style/input.svelte	completion.txt
+0:1 132 0 d26ad4d776264be1
+4:2 127 0 c12721a089df6fc3
+
+=== 354 packages/svelte2tsx/test/svelte2tsx/samples/svelte-element/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 c06f40b0b0db01b7
+5:1 131 0 f836ed52fc4db5ca
+6:1 131 0 e879d33a121b5ada
+7:1 131 0 724d4b7411ff95eb
+7:34 127 0 8b56b5b7f1d83c04
+8:1 131 0 e7607aaea8e2bddd
+8:27 248 0 15df4fae099eb345
+9:1 131 0 c0e54e52fb4f51f4
+9:27 248 0 51cd67c6c1e9fe12
+9:55 248 0 bd4d28d211595ea4
+9:61 0 0 e3b0c44298fc1c14
+
+=== 193 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+10:5 131 0 5bfdff5c50d29228
+10:17 249 0 2be5b087b7ed2de9
+10:26 127 0 949e94ddc1222c4f
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune-no-changes.v5/+page.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 80 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	error.txt
+Identifier 'form' has already been declared
+https://svelte.dev/e/js_parse_error
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 220 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+14:5 131 0 9593c70ae634aa78
+14:26 127 0 39779efc8860a249
+15:5 131 0 8ea8da9b03e19008
+18:6 127 0 4f35cb255e944a2d
+
+=== 193 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+17:2 127 0 3f79df28789bc2dc
+19:1 131 0 b7c040d98b2268e7
+19:8 261 0 5ca2edb2d6916d1d
+19:47 127 0 e3b70a81045d8c56
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 72 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.txt
+The keyword 'interface' is reserved
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
+=== 161 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-generics.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-1.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+19:2 127 0 40ebd8ac082fd04d
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-2.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-4.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+10:2 127 0 eae3fe223ad9320c
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-5.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+14:2 127 0 39baea348829c5a9
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-6.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-7.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+1:2 127 0 e0bdbfa317f9ec11
+3:1 131 0 2571546be672ca85
+3:8 259 0 fc1be67391c6b5b9
+3:14 0 0 e3b0c44298fc1c14
+12:2 127 0 1ad891879e538ccc
+
+=== 188 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-8.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+1:2 127 0 e0bdbfa317f9ec11
+3:1 131 0 2571546be672ca85
+3:8 259 0 fc1be67391c6b5b9
+3:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-1.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-10.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+12:2 127 0 1ad891879e538ccc
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-12.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+12:2 127 0 1ad891879e538ccc
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+4:2 127 0 f027846f1403675f
+6:1 131 0 fc0df9cf4c47ae90
+6:8 259 0 5919f9d0bccd8807
+6:14 0 0 e3b0c44298fc1c14
+12:2 127 0 1ad891879e538ccc
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+3:2 127 0 b33a8b9185ae0ff7
+5:1 131 0 64df42f82b099970
+5:8 259 0 0a3fcef961e47163
+5:14 0 0 e3b0c44298fc1c14
+11:2 127 0 be706533cf817aef
+
+=== 189 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 260 0 24a0386ddb7c0880
+1:2 127 0 e0bdbfa317f9ec11
+3:1 131 0 2571546be672ca85
+3:8 259 0 fc1be67391c6b5b9
+3:14 0 0 e3b0c44298fc1c14
+10:2 127 0 eae3fe223ad9320c
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-2.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+8:2 127 0 dda03110749dbb7a
+
+=== 296 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-3.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+3:2 127 0 b33a8b9185ae0ff7
+5:1 131 0 64df42f82b099970
+5:8 258 0 eff1df413f7bf918
+5:14 0 0 e3b0c44298fc1c14
+5:18 258 0 8450731d39d9a8db
+5:28 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 242 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-4.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 242 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-5.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-6.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-7.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 161 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-8.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+9:2 127 0 48f4a22a6121dcc7
+
+=== 161 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-9.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 243 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-with-slot.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 258 0 d2a83b44e668ac72
+0:14 0 0 e3b0c44298fc1c14
+0:18 258 0 93370b2f94f8bf5a
+0:28 0 0 e3b0c44298fc1c14
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 9d3e8561080dff38
+7:6 250 0 979a40b7389e0b20
+7:10 250 0 8ff13e8abf04e64a
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+
+=== 268 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+0:18 259 0 f483f1f95333f200
+0:27 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+4:1 131 0 da637925f529c060
+4:8 259 0 0c017e00ef467fa7
+4:14 0 0 e3b0c44298fc1c14
+6:2 127 0 01f0e27f3ae630d6
+
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+
+=== 107 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+4:2 127 0 f027846f1403675f
+
+=== 60 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	error.txt
+`<div>` was left open
+https://svelte.dev/e/element_unclosed
+
+=== 296 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+3:2 127 0 b33a8b9185ae0ff7
+5:1 131 0 5646fd0c83509313
+5:12 127 0 1fd27747109fe4f1
+6:1 131 0 2b710dabe84737ea
+6:6 249 0 ee7b9e5e1b9b3d90
+6:12 0 0 e3b0c44298fc1c14
+7:1 131 0 9d3e8561080dff38
+7:6 249 0 8f903f9aaab83e17
+7:12 0 0 e3b0c44298fc1c14
+8:1 131 0 4ecb226f53bb1074
+
+=== 297 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	completion.txt
+0:1 132 0 f4e386b7bbea1779
+0:19 127 0 bf19206501c62fe3
+1:1 131 0 a59ead3b706286ad
+1:30 127 0 fcad0816f445bc89
+3:1 131 0 14057b1d33c40479
+3:6 249 0 4fddd1aed99f76ce
+3:12 0 0 e3b0c44298fc1c14
+4:1 131 0 635b0c214ff4e852
+4:6 249 0 68dfb0f9d14d43aa
+4:12 0 0 e3b0c44298fc1c14
+5:1 131 0 109fbcd5ef869e8c
+
+=== 108 packages/svelte2tsx/test/svelte2tsx/samples/uses-$property/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+10:4 127 0 df48f4e06db2715a
+
+=== 1075 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-assignment-operators/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+16:2 127 0 d16fdcc151744f9c
+18:1 131 0 c5aa093fbc1ae1df
+18:8 261 0 663b323e6bbe8a02
+18:46 127 0 c487e1bf9d4886cb
+19:1 131 0 b7c040d98b2268e7
+19:8 261 0 5ca2edb2d6916d1d
+19:51 127 0 497c8d9c4985d1ea
+20:1 131 0 62ac0121e77cdebe
+20:8 261 0 c947462662486bce
+20:51 127 0 215057857853a844
+21:1 131 0 4262dae3cadd79c8
+21:8 261 0 8de91898473e9c72
+21:49 127 0 e2c517c1f653e2b9
+22:1 131 0 081e3e6f2e6a3876
+22:8 261 0 e5d6283c07941957
+22:52 127 0 3e841b91aa44ef15
+23:1 131 0 acaccd0ec3e58df4
+23:8 261 0 3562ce0dc562a900
+23:46 127 0 da5e0d3d16fcf2fa
+24:1 131 0 6c7da16b06dffd13
+24:8 261 0 c0e32b42ca04b7c3
+24:53 127 0 86cafeea579875f7
+25:1 131 0 f841282705ea3043
+25:8 261 0 1531ebf75ed57a33
+25:54 127 0 693f572d6da5c9dc
+26:1 131 0 78abeaa2bd086fdb
+26:8 261 0 0893862c5ed8db93
+26:64 127 0 3e3c1715826c8bed
+27:1 131 0 1f05436a9d35f646
+27:8 261 0 c2ce1bcff0b82d37
+27:46 127 0 82bc3660d4da15e8
+28:1 131 0 46d37e057a6e6435
+28:8 261 0 ebc869477e04a3d1
+28:46 127 0 ea26581aa65ccf52
+29:1 131 0 29bff438f5253059
+29:8 261 0 27184f97aaf9901b
+29:45 127 0 2ae5394ab718f2b4
+
+=== 300 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-increments/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+5:2 127 0 0916492d8e24cee2
+7:1 131 0 8b43fe5b271a5430
+7:8 261 0 1331378579ab981c
+7:39 127 0 30318c5e67d4d8b4
+8:1 131 0 d9abccc9c01f212f
+8:8 261 0 61935c2f8c06a407
+8:44 127 0 877898f701019abc
+9:1 131 0 d3e44a4494d0a1d1
+9:8 261 0 432065b95dc32548
+9:39 127 0 fb96df2cd0971032
+
+=== 391 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+7:2 127 0 b877984208b9a78a
+9:1 131 0 d3e44a4494d0a1d1
+9:8 261 0 432065b95dc32548
+9:38 127 0 80a1012dc824b712
+10:1 131 0 dfef3acbe35eb644
+10:8 261 0 7978c89c88d3f42e
+10:38 127 0 13b2c2e4c63b6f90
+11:1 131 0 2929525bb32d8bc5
+11:8 261 0 7ba8ce6aebb52bc9
+11:38 127 0 fd7f1f6128941a83
+12:1 131 0 53990c7d745fd5ed
+12:8 261 0 0ce5c0a06b48607c
+12:38 127 0 000945a449c725c1
+
+=== 137 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:25 127 0 99b42bda68e17c75
+1:1 131 0 a59ead3b706286ad
+1:4 248 0 c4ffddba05606712
+1:43 127 0 6d10a1fef3e9b831
+
+=== 274 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	completion.txt
+1:1 131 0 1d11f15f735593ee
+1:13 249 0 49638dba89b77424
+2:5 132 0 e0347a359e642852
+2:10 250 0 150883fc4184f519
+3:2 127 0 96cc26c9c5d422c1
+5:1 131 0 66acffeeb074c70e
+5:39 249 0 a2994d11267bc8cc
+6:5 132 0 59ae0ac1ac60f9f4
+6:10 250 0 7e162bac205fb663
+7:2 127 0 4c31c15de5963b62
+
+=== 549 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	completion.txt
+1:1 131 0 1d11f15f735593ee
+1:13 249 0 49638dba89b77424
+3:1 131 0 e307312b1cfa4e94
+3:39 249 0 c91c5e83c418d887
+4:5 132 0 cdd02eadd1e6bd92
+4:17 1 0 1cf9c3113ec36800
+5:2 127 0 ca6c3d912bad9e4c
+6:1 131 0 778fd850069a0293
+6:15 255 0 1cc9306eb4181e9b
+7:1 131 0 c1335348bb3255c5
+7:13 248 0 97d0e18c0f9f2b86
+8:1 131 0 a790e9db90d5d7c5
+9:5 132 0 ecdf5969fd0b4566
+9:12 1 0 31dbfd5f9183e6f3
+10:2 127 0 0f8bd3ddea8cdac4
+12:1 131 0 b83493e6d805d45c
+13:1 131 0 37130f9d78bd812b
+13:17 250 0 31dc0a7128b01d7f
+13:22 0 0 e3b0c44298fc1c14
+13:27 250 0 5086d6d1b732d8dd
+

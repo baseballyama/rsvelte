@@ -1,0 +1,1652 @@
+# rsvelte pack 1
+=== 0 src/lib/components/base/APITable.svelte	completion.txt
+
+=== 0 src/lib/components/base/ComponentDocPage.svelte	completion.txt
+
+=== 0 src/lib/components/base/InfoPopover.svelte	completion.txt
+
+=== 0 src/lib/components/base/InstallComponent.svelte	completion.txt
+
+=== 0 src/lib/components/base/PackageBadges.svelte	completion.txt
+
+=== 0 src/lib/components/base/TableOfContents.svelte	completion.txt
+
+=== 0 src/lib/components/base/toc/toc.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/github-icon.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/google-icon.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-01.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-02.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-03.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-04.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-05.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-06.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-07.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-08.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/login-09.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/login/logo-icon.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-01.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-02.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-03.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-04.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-05.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-06.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-07.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-09.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-13.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-14.svelte	completion.txt
+
+=== 0 src/lib/components/blocks-so/stats/stats-15.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/comparator/comparator-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/contact/contact-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/contact/contact-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/content/content-five.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/content/content-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/content/content-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/content/content-seven.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/content/content-six.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/content/content-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/content/content-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/cta/cta-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/cta/cta-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/cta/cta-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/faq/faq-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/faq/faq-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/faq/faq-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/faq/faq-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/card-decorator.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-card.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-eight.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-eleven.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-five.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-fourteen.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-nine.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-seven.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-six.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-ten.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-thirteen.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-twelve.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/feature/feature-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/footer/footer-five.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/footer/footer-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/footer/footer-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/footer/footer-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/footer/footer-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/forgot-password/forgot-password-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/forgot-password/forgot-password-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-eight.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-nine.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/header/hero-header-seven.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-eight.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-five.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-nine.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-seven.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-six.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/hero/hero-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-card.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv2.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv4.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv5.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv7.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/card/integration-cardv8.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-eight.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-five.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-seven.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-six.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/integration/integration-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/login/login-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/login/login-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/login/login-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logocloud/logocloud-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logos/Gemini.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logos/GooglePaLM.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logos/MagicUI.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logos/MediaWiki.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logos/Replit.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/logos/VSCodium.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-five.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/pricing/pricing-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/signup/signup-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/signup/signup-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/signup/signup-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/stats/stats-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/stats/stats-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/stats/stats-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/stats/stats-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/team/team-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/team/team-two.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-five.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-four.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-one.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-six.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-three.svelte	completion.txt
+
+=== 0 src/lib/components/blocks/testimonial/testimonial-two.svelte	completion.txt
+
+=== 0 src/lib/components/icons/code.svelte	completion.txt
+
+=== 0 src/lib/components/icons/css.svelte	completion.txt
+
+=== 0 src/lib/components/icons/github.svelte	completion.txt
+
+=== 0 src/lib/components/icons/linkedin.svelte	completion.txt
+
+=== 0 src/lib/components/icons/markdown.svelte	completion.txt
+
+=== 0 src/lib/components/icons/mcp.svelte	completion.txt
+
+=== 0 src/lib/components/icons/svelte.svelte	completion.txt
+
+=== 0 src/lib/components/icons/terminal.svelte	completion.txt
+
+=== 0 src/lib/components/icons/twitter.svelte	completion.txt
+
+=== 0 src/lib/components/icons/typescript.svelte	completion.txt
+
+=== 0 src/lib/components/icons/youtube.svelte	completion.txt
+
+=== 0 src/lib/components/layout/DocsPageShell.svelte	completion.txt
+
+=== 0 src/lib/components/layout/DocsSidebar.svelte	completion.txt
+
+=== 0 src/lib/components/layout/nav-main.svelte	completion.txt
+
+=== 0 src/lib/components/layout/nav-projects.svelte	completion.txt
+
+=== 0 src/lib/components/layout/nav-secondary.svelte	completion.txt
+
+=== 0 src/lib/components/layout/nav-user.svelte	completion.txt
+
+=== 0 src/lib/components/logos/azure-devops.svelte	completion.txt
+
+=== 0 src/lib/components/logos/bitbucket.svelte	completion.txt
+
+=== 0 src/lib/components/logos/bun.svelte	completion.txt
+
+=== 0 src/lib/components/logos/github.svelte	completion.txt
+
+=== 0 src/lib/components/logos/gitlab.svelte	completion.txt
+
+=== 0 src/lib/components/logos/npm.svelte	completion.txt
+
+=== 0 src/lib/components/logos/pnpm.svelte	completion.txt
+
+=== 0 src/lib/components/logos/registry-kit.svelte	completion.txt
+
+=== 0 src/lib/components/logos/yarn.svelte	completion.txt
+
+=== 0 src/lib/components/magic/CompareImgBlock.svelte	completion.txt
+
+=== 844 src/lib/components/magic/Marquee.svelte	completion.txt
+48:2 404 0 cadb8bd2580641c4
+50:3 888 0 66f2f0a1333ac9b2
+50:12 888 0 66f2f0a1333ac9b2
+50:14 28 0 4027a1e1140faa4a
+50:28 0 0 e3b0c44298fc1c14
+53:3 888 0 ed8d0c167a24ec70
+53:12 888 0 ed8d0c167a24ec70
+53:14 28 0 b395522f22bc65fa
+53:31 0 0 e3b0c44298fc1c14
+57:2 404 0 c09a971039bd0cf2
+59:3 888 0 56a95caec97f8da4
+59:12 888 0 56a95caec97f8da4
+59:14 28 0 f65ad6a8f993c9fd
+59:28 0 0 e3b0c44298fc1c14
+62:3 888 0 3e3043cf2cf15b3e
+62:12 888 0 3e3043cf2cf15b3e
+62:14 28 0 0de797c4275ad735
+62:31 0 0 e3b0c44298fc1c14
+66:1 379 0 b59bf4a9dbb218c0
+66:17 378 0 2135ae4d5b59e7ef
+67:2 888 0 a987c60912b12feb
+67:11 888 0 a987c60912b12feb
+67:13 50 0 36c88bb52810f83c
+67:52 50 0 5ed0c2e98ebba155
+70:1 379 0 271768adf3d68cd6
+70:26 378 0 910721d898094b1d
+71:2 888 0 63e63e0fab50becb
+71:11 888 0 63e63e0fab50becb
+71:13 50 0 8e872ea18f8ac2ca
+71:61 50 0 662435cb9077aaec
+
+=== 0 src/lib/components/magic/ProgressiveBlur.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Blockquote.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Divider.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/H1.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/H2.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/H3.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Link.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/ListItem.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/OrderedList.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Paragraph.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Step.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Steps.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Strong.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Table.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Tbody.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Td.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Th.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Thead.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/Tr.svelte	completion.txt
+
+=== 0 src/lib/components/markdown/UnorderedList.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcomparator/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcontact/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcontent/four.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcontent/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcontent/three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcontent/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcta/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcta/three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mcta/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/eight.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/eleven.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/feature-table.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/five.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/four.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/nine.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/seven.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/six.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/ten.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfeature/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfooter/four.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfooter/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfooter/three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mfooter/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mforgot-password/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/five/hero-five.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/four/header.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/four/hero-four.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/one/header.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/one/hero-one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/six/hero-six.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/three/hero-three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/two/header.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mhero/two/hero-two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mintegration/integration-card.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mintegration/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mintegration/three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mintegration/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mlogin/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mlogocloud/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mlogocloud/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mpricing/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mpricing/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/msignup/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mstats/four.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mstats/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mstats/three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mstats/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mteam/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mteam/two.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mtestimonial/five.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mtestimonial/four.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mtestimonial/one.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mtestimonial/three.svelte	completion.txt
+
+=== 0 src/lib/components/mist/mtestimonial/two.svelte	completion.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-agent-logo.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-agent-option.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-copy-init.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-docs-link.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-registry-option.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-group-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-provider.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add-registry-logo.svelte	completion.txt
+
+=== 0 src/lib/components/ui/add/add.svelte	completion.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	completion.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	completion.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	completion.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	completion.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	completion.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	completion.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	completion.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	completion.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb.svelte	completion.txt
+
+=== 0 src/lib/components/ui/button/animated-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/card/card-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/card/card-description.svelte	completion.txt
+
+=== 0 src/lib/components/ui/card/card-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/card/card-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/card/card-title.svelte	completion.txt
+
+=== 0 src/lib/components/ui/card/card.svelte	completion.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	completion.txt
+
+=== 0 src/lib/components/ui/code/code-copy-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/code/code-overflow.svelte	completion.txt
+
+=== 2255 src/lib/components/ui/code/code.svelte	completion.txt
+34:2 402 0 fc6baf34152b79ab
+36:1 377 0 a8162cdbf609bf33
+36:15 377 0 a8162cdbf609bf33
+37:2 1087 0 a688b390c799c3ff
+37:30 1087 0 01cd6013fc677695
+38:3 888 0 35ada895f3af4e13
+38:8 888 0 35ada895f3af4e13
+38:10 180 0 8c2e92854d28e745
+38:38 180 0 3e6f8ace309ea25c
+39:3 888 0 c5c416a3333921e1
+39:13 888 0 c5c416a3333921e1
+39:15 9 0 9919af791c3c034d
+39:54 9 0 786cbd75afea73a6
+40:3 888 0 35c0f717ab38ed81
+40:14 888 0 35c0f717ab38ed81
+40:16 19 0 f2573e8ff0403ea6
+40:56 19 0 62e55bcd45f669db
+41:3 888 0 548d6d19184f2e70
+41:18 888 0 548d6d19184f2e70
+41:20 189 0 249fbed081f9683e
+41:64 189 0 8c3a7682d7b8246d
+46:1 377 0 61d7d30fcc66fc30
+46:49 377 0 61d7d30fcc66fc30
+47:2 888 0 0bfcdbea46d60ebd
+47:7 888 0 0bfcdbea46d60ebd
+47:9 180 0 a4e9177a141eee23
+47:37 180 0 2818717289a527d3
+48:2 888 0 32d9daaabb003248
+48:12 888 0 32d9daaabb003248
+48:14 9 0 4369ad06149b32c8
+48:53 9 0 5ff231f961fb378c
+49:2 888 0 9b60ab6854ed0400
+49:13 888 0 9b60ab6854ed0400
+49:15 19 0 7929046a70a009dc
+49:55 19 0 27ba4ce28ac4b4e1
+50:2 888 0 73736cf5596634bd
+50:17 888 0 73736cf5596634bd
+50:19 189 0 1822fd63bb0e833b
+50:63 189 0 c591b1484f1bb678
+53:1 377 0 07e3bd57e8c1f441
+53:19 377 0 07e3bd57e8c1f441
+54:3 888 0 3d0b24f42940e408
+55:2 888 0 3a924795525974f0
+55:20 888 0 3a924795525974f0
+55:22 10 0 d335334c743ebc81
+55:26 10 0 d335334c743ebc81
+56:2 888 0 85da9e11d8212c38
+56:17 888 0 85da9e11d8212c38
+56:19 9 0 70c1753941b47f1a
+56:23 9 0 70c1753941b47f1a
+59:1 377 0 5026891925370d73
+59:73 377 0 5026891925370d73
+60:3 888 0 1e60a0f38860eb16
+61:2 888 0 908609370d033ba1
+61:12 888 0 908609370d033ba1
+61:14 55 0 6e986cdc4fab9469
+61:30 0 0 e3b0c44298fc1c14
+64:1 377 0 f26eaf543adcddf6
+64:24 377 0 f26eaf543adcddf6
+65:3 888 0 58fce0e55620733b
+66:2 888 0 a311e79fbe44967b
+66:15 888 0 a311e79fbe44967b
+66:17 7 0 4bcd092aa4373eed
+66:21 7 0 4bcd092aa4373eed
+67:2 888 0 dd5843f32a3af414
+67:22 888 0 dd5843f32a3af414
+67:24 8 0 da5c4ef126f25692
+67:29 8 0 da5c4ef126f25692
+70:1 377 0 02677135fee0d1cd
+70:26 377 0 02677135fee0d1cd
+71:2 888 0 7acefdd403d68a15
+71:15 888 0 7acefdd403d68a15
+71:17 7 0 040d2f82f2d517ff
+71:21 7 0 040d2f82f2d517ff
+72:2 888 0 c180a40cc43d0368
+72:19 888 0 c180a40cc43d0368
+72:21 7 0 e1ab0192132d3f0e
+72:27 7 0 6cd11022bbb3cb4f
+75:1 377 0 3b982cb7966c8963
+75:40 377 0 3b982cb7966c8963
+
+=== 0 src/lib/components/ui/code/multiple-code.svelte	completion.txt
+
+=== 0 src/lib/components/ui/code/single-code-filename.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	completion.txt
+
+=== 0 src/lib/components/ui/copy-button/copy-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/frame/frame-description.svelte	completion.txt
+
+=== 0 src/lib/components/ui/frame/frame-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/frame/frame-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/frame/frame-panel.svelte	completion.txt
+
+=== 0 src/lib/components/ui/frame/frame-title.svelte	completion.txt
+
+=== 0 src/lib/components/ui/frame/frame.svelte	completion.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	completion.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	completion.txt
+
+=== 0 src/lib/components/ui/mist/button/button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/mist/card/card-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/mist/card/card-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/mist/card/card.svelte	completion.txt
+
+=== 0 src/lib/components/ui/mist/textarea/textarea.svelte	completion.txt
+
+=== 281 src/lib/components/ui/pm-command/pm-command.svelte	completion.txt
+88:1 378 0 eb78b5f5f41e7acc
+88:14 377 0 7cbd8fa78da3c468
+89:2 888 0 4b5b16869bf92b49
+89:20 888 0 4b5b16869bf92b49
+89:22 10 0 baa7e9a68b9e9d19
+89:26 10 0 baa7e9a68b9e9d19
+90:2 888 0 690a8fd42a66ed73
+90:17 888 0 690a8fd42a66ed73
+90:19 9 0 71c7d019e28bdf87
+90:23 9 0 71c7d019e28bdf87
+
+=== 0 src/lib/components/ui/preview-component/preview-component.svelte	completion.txt
+
+=== 0 src/lib/components/ui/preview-component/preview-frame.svelte	completion.txt
+
+=== 0 src/lib/components/ui/progress/progress.svelte	completion.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	completion.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	completion.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table-body.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table-caption.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table-cell.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table-head.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table-row.svelte	completion.txt
+
+=== 0 src/lib/components/ui/table/table.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/toggle/toggle.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-provider.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip.svelte	completion.txt
+
+=== 0 src/lib/components/ui/veil/button/button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/veil/card/card-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/veil/card/card.svelte	completion.txt
+
+=== 0 src/lib/components/ui/veil/input/input.svelte	completion.txt
+
+=== 0 src/lib/components/ui/veil/textarea/textarea.svelte	completion.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-four.svelte	completion.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/call-to-action/call-to-action-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/comparator/comparator-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/contact/contact-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/contact/contact-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/content/content-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/content/content-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/content/content-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-four.svelte	completion.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/faqs/faqs-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/features/features-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/features/features-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/features/features-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/footer-five.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/footer-four.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/footer-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/footer-six.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/footer-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/footer-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/social-media-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/footer/theme-switcher.svelte	completion.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/forgot-password/forgot-password-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/header/header-four.svelte	completion.txt
+
+=== 0 src/lib/components/veil/header/header-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/header/header-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/hero/hero-five.svelte	completion.txt
+
+=== 0 src/lib/components/veil/hero/hero-four.svelte	completion.txt
+
+=== 0 src/lib/components/veil/hero/hero-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/hero/hero-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/hero/hero-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/integration/integration-illustration-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/integration/integration-illustration.svelte	completion.txt
+
+=== 0 src/lib/components/veil/integration/integration-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/integration/integration-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/login/login-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/login/login-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/login/login-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/logo-cloud/logo-cloud-one.svelte	completion.txt
+
+=== 866 src/lib/components/veil/logo-cloud/logo-cloud-two.svelte	completion.txt
+79:1 378 0 c5a7181c5d6efe5b
+79:11 377 0 e5bb6d340a275b1c
+80:2 888 0 d3dcb75ef9267884
+80:11 888 0 d3dcb75ef9267884
+80:13 50 0 4ec78fff922f2325
+80:65 50 0 c97cb2be88788555
+83:2 403 0 1b7dd353b0aaec9f
+85:3 888 0 7e1dda26ec66a553
+85:10 888 0 7e1dda26ec66a553
+85:12 6 0 2d0605d3f5e428f3
+85:13 6 0 2d0605d3f5e428f3
+86:3 888 0 2edccddcfe09cd58
+86:12 888 0 2edccddcfe09cd58
+86:14 28 0 bd0a01690ec92ce1
+86:30 0 0 e3b0c44298fc1c14
+87:3 888 0 c47332fe7e565682
+87:9 888 0 c47332fe7e565682
+87:11 18 0 802a7f094def4ee5
+87:20 0 0 e3b0c44298fc1c14
+91:3 888 0 00abd577f5c96f1d
+91:10 888 0 00abd577f5c96f1d
+91:12 6 0 8f5d6c59434cd643
+91:13 6 0 8f5d6c59434cd643
+92:3 888 0 015cdc52feb5ff45
+92:12 888 0 015cdc52feb5ff45
+92:14 28 0 3461e04140768b2b
+92:27 0 0 e3b0c44298fc1c14
+93:3 888 0 5b88e75f46e7b57a
+93:9 888 0 5b88e75f46e7b57a
+93:11 18 0 683a8b1c411c112d
+93:18 0 0 e3b0c44298fc1c14
+
+=== 0 src/lib/components/veil/pricing/pricing-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/pricing/pricing-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/pricing/pricing-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/signup/signup-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/signup/signup-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/signup/signup-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/stats/stats-four.svelte	completion.txt
+
+=== 0 src/lib/components/veil/stats/stats-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/stats/stats-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/stats/stats-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/team/team-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/team/team-two.svelte	completion.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-four.svelte	completion.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-one.svelte	completion.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-three.svelte	completion.txt
+
+=== 0 src/lib/components/veil/testimonial/testimonial-two.svelte	completion.txt
+
+=== 0 src/lib/components/web/BlockPreview.svelte	completion.txt
+
+=== 0 src/lib/components/web/CodeEditor.svelte	completion.txt
+
+=== 0 src/lib/components/web/Logo.svelte	completion.txt
+
+=== 0 src/lib/components/web/MistBlockPreview.svelte	completion.txt
+
+=== 0 src/lib/components/web/PreviewInstallAdd.svelte	completion.txt
+
+=== 0 src/lib/seo/SEO.svelte	completion.txt
+
+=== 0 src/lib/svgs/beacon.svelte	completion.txt
+
+=== 0 src/lib/svgs/bolt.svelte	completion.txt
+
+=== 0 src/lib/svgs/cisco.svelte	completion.txt
+
+=== 0 src/lib/svgs/claude.svelte	completion.txt
+
+=== 0 src/lib/svgs/clerk.svelte	completion.txt
+
+=== 0 src/lib/svgs/figma.svelte	completion.txt
+
+=== 0 src/lib/svgs/firebase-full.svelte	completion.txt
+
+=== 0 src/lib/svgs/firebase.svelte	completion.txt
+
+=== 0 src/lib/svgs/hulu.svelte	completion.txt
+
+=== 0 src/lib/svgs/linear.svelte	completion.txt
+
+=== 0 src/lib/svgs/send-feedback.svelte	completion.txt
+
+=== 0 src/lib/svgs/slack.svelte	completion.txt
+
+=== 0 src/lib/svgs/sponsor-project.svelte	completion.txt
+
+=== 0 src/lib/svgs/spotify.svelte	completion.txt
+
+=== 0 src/lib/svgs/supabase-full.svelte	completion.txt
+
+=== 0 src/lib/svgs/supabase.svelte	completion.txt
+
+=== 0 src/lib/svgs/svelte.svelte	completion.txt
+
+=== 0 src/lib/svgs/twilio.svelte	completion.txt
+
+=== 0 src/lib/svgs/vercel-full.svelte	completion.txt
+
+=== 0 src/lib/svgs/vercel.svelte	completion.txt
+
+=== 0 src/lib/web/docs/DocsCodeBlock.svelte	completion.txt
+
+=== 0 src/lib/web/docs/Sidebar.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/BlocksCards.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/CategoryNavigation.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/FeatureSection.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/FeatureSectionTwo.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/Header.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/Logo.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/MCPDialog.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/MistCategoryNav.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/SearchComponent.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/SiteFooter.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/SiteHero.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/ThemeToggle.svelte	completion.txt
+
+=== 0 src/lib/web/layouts/VeilCategoryNav.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/+layout.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/comparator/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/contact/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/content/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/cta/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/faq/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/feature/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/footer/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/forgot-password/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/hero/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/integration/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/login/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/logocloud/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/pricing/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/signup/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/stats/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/team/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/(comps)/testimonial/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/+layout.svelte	completion.txt
+
+=== 0 src/routes/(app)/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/docs/+layout.svelte	completion.txt
+
+=== 0 src/routes/(app)/docs/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/docs/installation/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/docs/mcp/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/docs/sponsors/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/+layout.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/comparator/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/contact/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/content/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/cta/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/feature/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/footer/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/forgot-password/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/hero/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/integrations/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/login/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/logocloud/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/pricing/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/signup/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/stats/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/team/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/mist/testimonials/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/templates/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/v2-docs/+layout.svelte	completion.txt
+
+=== 0 src/routes/(app)/v2-docs/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/v2-docs/installation/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/v2-docs/mcp/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/v2-docs/mist-theme/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/v2-docs/sponsors/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/v2-docs/veil-theme/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/+layout.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/call-to-action/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/comparator/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/contact/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/content/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/faqs/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/features/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/footer/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/forgot-password/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/header/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/hero/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/integration/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/login/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/logo-cloud/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/pricing/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/signup/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/stats/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/team/+page.svelte	completion.txt
+
+=== 0 src/routes/(app)/veil/testimonial/+page.svelte	completion.txt
+
+=== 0 src/routes/+layout.svelte	completion.txt
+
+=== 0 src/routes/preview/+layout.svelte	completion.txt
+
+=== 0 src/routes/preview/comparator/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/contact/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/contact/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/content/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/content/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/content/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/content/seven/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/content/six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/content/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/content/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/cta/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/cta/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/cta/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/faq/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/faq/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/faq/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/faq/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/eight/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/eleven/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/fourteen/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/nine/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/seven/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/ten/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/thirteen/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/twelve/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/feature/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/footer/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/footer/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/footer/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/footer/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/footer/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/forgot-password/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/forgot-password/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/eight/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/nine/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/seven/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/hero/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/eight/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/seven/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/integration/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/login/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/login/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/login/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/logocloud/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/logocloud/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/logocloud/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/comparator/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/contact/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/content/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/content/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/content/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/content/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/cta/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/cta/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/cta/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/eight/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/eleven/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/nine/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/seven/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/ten/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/feature/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/footer/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/footer/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/footer/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/footer/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/forgot-password/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/hero/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/hero/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/hero/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/hero/six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/hero/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/hero/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/integration/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/integration/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/integration/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/login/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/logocloud/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/logocloud/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/pricing/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/pricing/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/signup/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/stats/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/stats/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/stats/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/stats/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/team/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/team/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/testimonial/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/testimonial/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/testimonial/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/testimonial/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/mist/testimonial/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/pricing/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/pricing/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/pricing/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/pricing/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/pricing/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/signup/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/signup/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/signup/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/stats/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/stats/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/stats/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/stats/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/team/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/team/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/testimonial/five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/testimonial/four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/testimonial/one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/testimonial/six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/testimonial/three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/testimonial/two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/call-to-action/call-to-action-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/comparator/comparator-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/contact/contact-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/contact/contact-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/content/content-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/content/content-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/content/content-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/faqs/faqs-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/features/features-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/features/features-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/features/features-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/footer/footer-five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/footer/footer-four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/footer/footer-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/footer/footer-six/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/footer/footer-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/footer/footer-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/forgot-password/forgot-password-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/header/header-four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/header/header-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/header/header-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/header/header-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/hero/hero-five/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/hero/hero-four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/hero/hero-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/hero/hero-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/hero/hero-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/integration/integration-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/integration/integration-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/login/login-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/login/login-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/login/login-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/logo-cloud/logo-cloud-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/logo-cloud/logo-cloud-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/pricing/pricing-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/signup/signup-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/signup/signup-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/signup/signup-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/stats/stats-four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/stats/stats-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/stats/stats-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/stats/stats-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/team/team-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/team/team-two/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-four/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-one/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-three/+page.svelte	completion.txt
+
+=== 0 src/routes/preview/veil/testimonial/testimonial-two/+page.svelte	completion.txt
+

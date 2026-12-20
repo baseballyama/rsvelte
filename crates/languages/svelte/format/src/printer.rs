@@ -37,13 +37,13 @@ type R<T> = Result<T, Unsupported>;
 ///
 /// [`Unsupported`] if the component holds a construct this formatter does not print, or a
 /// flat-only layout that does not fit.
-/// `rejected` is the first error a module rejects that the parsers do not report, which the
-/// plugin's parse fails on.
+/// `rejected` are the errors a module rejects that the parsers do not report, in source order,
+/// which the plugin's parse of a script may fail on.
 pub(crate) fn print_component(
     c: &Component,
     source_text: &str,
     options: &Options,
-    rejected: Option<&SyntaxError>,
+    rejected: &[SyntaxError],
 ) -> R<String> {
     if let Some(name) = unported(options) {
         return Err(Unsupported::nowhere(name));
@@ -76,7 +76,7 @@ pub(crate) fn print_component(
                 Span::new(at, at + 1),
             )
         })?;
-        let rejected = first_module_syntax_error(&reparsed, &normalized.text);
+        let rejected = module_syntax_errors(&reparsed, &normalized.text);
         let options = Options {
             end_of_line: match options.end_of_line {
                 EndOfLine::Auto => guess_end_of_line(text),
@@ -84,7 +84,7 @@ pub(crate) fn print_component(
             },
             ..options.clone()
         };
-        return print_component(&reparsed, &normalized.text, &options, rejected.as_ref()).map_err(
+        return print_component(&reparsed, &normalized.text, &options, &rejected).map_err(
             |u| match u.source_location.span() {
                 Some(span) => Unsupported::at(u.what, normalized.original(span)),
                 None => u,
@@ -224,16 +224,30 @@ fn javascript_options(options: &Options, core: CoreFormatOptions) -> JsFormatOpt
 /// The plugin's `langTsRegex` (`/\slang=["']?ts["']?/`) on a `<script>` tag: its value starts
 /// with `ts`.
 fn is_typescript(c: &Component, source_text: &str) -> bool {
-    c.scripts().any(|script| in_typescript(script, source_text))
+    c.scripts().any(|script| {
+        script.attributes.iter().any(|&(name, value)| {
+            name.text(source_text) == "lang"
+                && value.is_some_and(|v| v.text(source_text).starts_with("ts"))
+        })
+    })
 }
 
-/// Whether the plugin reads `script` with Prettier's TypeScript parser: its `lang` starts with
-/// `ts`. Any other script goes to `babel-ts`.
+/// The plugin's `isTypeScript`: whether it reads `script` with Prettier's TypeScript parser, as
+/// its `lang`, or else its `type`, without a leading `text/`, is `typescript` or `ts`. Any other
+/// script goes to `babel-ts`.
 fn in_typescript(script: &Script, source_text: &str) -> bool {
-    script.attributes.iter().any(|&(name, value)| {
-        name.text(source_text) == "lang"
-            && value.is_some_and(|v| v.text(source_text).starts_with("ts"))
-    })
+    let value = |attribute: &str| {
+        (script.attributes.iter())
+            .find(|(name, _)| name.text(source_text) == attribute)
+            .and_then(|(_, value)| value.as_ref())
+            .map(|value| value.text(source_text))
+            .filter(|value| !value.is_empty())
+    };
+    let lang = value("lang").or_else(|| value("type")).unwrap_or_default();
+    matches!(
+        lang.strip_prefix("text/").unwrap_or(lang),
+        "typescript" | "ts"
+    )
 }
 
 /// The plugin's `hasPragma`: `/^\s*<!--\s*@(format|prettier)\W/`.
@@ -377,9 +391,9 @@ mod whitespace;
 #[cfg(test)]
 mod tests;
 
-/// The first error a module rejects in `c`, outside the artifact database.
-pub(crate) fn first_module_syntax_error(c: &Component, source_text: &str) -> Option<SyntaxError> {
-    rsvelte_svelte_semantic::resolve_alone(c, source_text)
-        .javascript_syntax_error()
-        .cloned()
+/// The errors a module rejects in `c`, in source order, outside the artifact database.
+pub(crate) fn module_syntax_errors(c: &Component, source_text: &str) -> Vec<SyntaxError> {
+    (rsvelte_svelte_semantic::resolve_alone(c, source_text).semantic())
+        .javascript_syntax_errors()
+        .to_vec()
 }

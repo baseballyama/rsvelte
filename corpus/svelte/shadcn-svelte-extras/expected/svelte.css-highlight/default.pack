@@ -1,0 +1,1530 @@
+# rsvelte pack 1
+=== 0 src/lib/components/add.svelte	highlight.txt
+
+=== 0 src/lib/components/button.svelte	highlight.txt
+
+=== 0 src/lib/components/carbon-ads.svelte	highlight.txt
+
+=== 0 src/lib/components/copy-markdown-button.svelte	highlight.txt
+
+=== 0 src/lib/components/delayed.svelte	highlight.txt
+
+=== 0 src/lib/components/demo.svelte	highlight.txt
+
+=== 0 src/lib/components/docs-sidebar.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/code.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/command/command.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/code-block.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/configure-device.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/editor-file-tree.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/file-drop-zone.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/github-merge.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/phone-number-setting.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/pm-command.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/review-form.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/signup-form.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/stepper-example.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/examples/terminal.svelte	highlight.txt
+
+=== 0 src/lib/components/docs/installation-setup-tabs.svelte	highlight.txt
+
+=== 269 src/lib/components/docs/jsrepo-command.svelte	highlight.txt
+100:1 100:1-100:8 1
+100:23
+101:2 101:2-101:20 1
+101:20 101:2-101:20 1
+101:22 101:22-101:26 1 102:19-102:23 1
+101:26 101:22-101:26 1 102:19-102:23 1
+102:2 102:2-102:17 1
+102:17 102:2-102:17 1
+102:19 101:22-101:26 1 102:19-102:23 1
+102:23 101:22-101:26 1 102:19-102:23 1
+
+=== 0 src/lib/components/icons/apple.svelte	highlight.txt
+
+=== 0 src/lib/components/icons/css.svelte	highlight.txt
+
+=== 0 src/lib/components/icons/github.svelte	highlight.txt
+
+=== 0 src/lib/components/icons/mcp.svelte	highlight.txt
+
+=== 0 src/lib/components/icons/svelte.svelte	highlight.txt
+
+=== 0 src/lib/components/icons/typescript.svelte	highlight.txt
+
+=== 0 src/lib/components/installation.svelte	highlight.txt
+
+=== 0 src/lib/components/layout-toggle.svelte	highlight.txt
+
+=== 0 src/lib/components/logo.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/anthropic.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/azure-devops.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/bitbucket.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/bun.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/finalchat.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/github.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/gitlab.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/jsrepo.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/markdown.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/npm.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/openai.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/pnpm.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/shadcn-svelte.svelte	highlight.txt
+
+=== 0 src/lib/components/logos/yarn.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/a.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/blockquote.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/blueprint.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/figcaption.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/h1.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/h2.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/h3.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/h4.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/h5.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/h6.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/hr.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/img.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/li.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/ol.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/p.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/pre.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/strong.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/table.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/td.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/th.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/tr.svelte	highlight.txt
+
+=== 0 src/lib/components/mdsx/ul.svelte	highlight.txt
+
+=== 0 src/lib/components/mobile-sheet.svelte	highlight.txt
+
+=== 0 src/lib/components/page-wrapper.svelte	highlight.txt
+
+=== 0 src/lib/components/playground.svelte	highlight.txt
+
+=== 0 src/lib/components/search-button.svelte	highlight.txt
+
+=== 0 src/lib/components/shadcn-svelte-extras.svelte	highlight.txt
+
+=== 0 src/lib/components/site-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/accordion/accordion.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-agent-logo.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-agent-option.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-copy-init.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-docs-link.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-installer-option.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-registry-option.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-dropdown.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-group-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-installer-logo.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-provider.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add-registry-logo.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/add/add.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-media.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert/alert-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert/alert-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert/alert-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/alert/alert.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/aspect-ratio/aspect-ratio.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-badge.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-fallback.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-group-count.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar-image.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/avatar/avatar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/badge/badge.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/breadcrumb/breadcrumb.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button-group/button-group-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button-group/button-group-text.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button-group/button-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-caption.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-day.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid-body.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid-head.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid-row.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-grid.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-head-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-heading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-month-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-month.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-months.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-nav.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-next-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-prev-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar-year-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/calendar/calendar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/card/card.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-next.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-previous.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/carousel/carousel.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chart/chart-container.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chart/chart-style.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chart/chart-tooltip.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chat/chat-bubble-avatar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chat/chat-bubble-message.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chat/chat-bubble.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/chat/chat-list.svelte	highlight.txt
+
+=== 1287 src/lib/components/ui/chat/loading-dots.svelte	highlight.txt
+15:1 15:1-15:5 3 22:1-22:5 2 26:1-26:5 2
+15:5 15:1-15:5 3 22:1-22:5 2 26:1-26:5 2
+16:2 16:2-16:16 2
+16:16 16:2-16:16 2
+16:18 16:18-16:30 2 30:12-30:24 3
+16:30 16:18-16:30 2 30:12-30:24 3
+17:2 17:2-17:20 2
+17:20 17:2-17:20 2
+17:22 17:22-17:26 2
+17:26 17:22-17:26 2
+18:2 18:2-18:27 2
+18:27 18:2-18:27 2
+18:29 18:29-18:37 2
+18:37 18:29-18:37 2
+19:2 19:2-19:21 2
+19:21 19:2-19:21 2
+19:23 19:23-19:27 2
+19:27 19:23-19:27 2
+22:1 15:1-15:5 3 22:1-22:5 2 26:1-26:5 2
+22:5 15:1-15:5 3 22:1-22:5 2 26:1-26:5 2
+22:20 22:5-22:20 2
+23:2 23:2-23:17 2 27:2-27:17 2
+23:17 23:2-23:17 2 27:2-27:17 2
+23:19 23:19-23:23 2
+23:23 23:19-23:23 2
+26:1 15:1-15:5 3 22:1-22:5 2 26:1-26:5 2
+26:5 15:1-15:5 3 22:1-22:5 2 26:1-26:5 2
+26:20 26:5-26:20 2
+27:2 23:2-23:17 2 27:2-27:17 2
+27:17 23:2-23:17 2 27:2-27:17 2
+27:19 27:19-27:23 2
+27:23 27:19-27:23 2
+30:2 30:1-30:11 3
+32:3 32:3-32:10 2 35:3-35:10 2 38:3-38:10 2
+32:10 32:3-32:10 2 35:3-35:10 2 38:3-38:10 2
+32:12 32:12-32:15 2 38:12-38:15 2
+32:15 32:12-32:15 2 38:12-38:15 2
+35:3 32:3-32:10 2 35:3-35:10 2 38:3-38:10 2
+35:10 32:3-32:10 2 35:3-35:10 2 38:3-38:10 2
+35:12 35:12-35:13 2
+35:13 35:12-35:13 2
+38:3 32:3-32:10 2 35:3-35:10 2 38:3-38:10 2
+38:10 32:3-32:10 2 35:3-35:10 2 38:3-38:10 2
+38:12 32:12-32:15 2 38:12-38:15 2
+38:15 32:12-32:15 2 38:12-38:15 2
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/code/code-copy-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/code/code-overflow.svelte	highlight.txt
+
+=== 4034 src/lib/components/ui/code/code.svelte	highlight.txt
+34:2 34:1-34:11 2
+36:1 36:1-36:15 3
+36:15 36:1-36:15 3
+37:2 37:2-37:30 3
+37:30 37:2-37:30 3
+38:3 38:3-38:8 2 47:2-47:7 2
+38:8 38:3-38:8 2 47:2-47:7 2
+38:10 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+38:38 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+39:3 39:3-39:13 2 48:2-48:12 2
+39:13 39:3-39:13 2 48:2-48:12 2
+39:15 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+39:54 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+40:3 40:3-40:14 2 49:2-49:13 2
+40:14 40:3-40:14 2 49:2-49:13 2
+40:16 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+40:56 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+41:3 41:3-41:18 2 50:2-50:17 2
+41:18 41:3-41:18 2 50:2-50:17 2
+41:20 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+41:64 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+46:1 46:1-46:49 3
+46:49 46:1-46:49 3
+47:2 38:3-38:8 2 47:2-47:7 2
+47:7 38:3-38:8 2 47:2-47:7 2
+47:9 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+47:37 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+48:2 39:3-39:13 2 48:2-48:12 2
+48:12 39:3-39:13 2 48:2-48:12 2
+48:14 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+48:53 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+49:2 40:3-40:14 2 49:2-49:13 2
+49:13 40:3-40:14 2 49:2-49:13 2
+49:15 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+49:55 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+50:2 41:3-41:18 2 50:2-50:17 2
+50:17 41:3-41:18 2 50:2-50:17 2
+50:19 38:10-38:13 2 39:15-39:18 2 40:16-40:19 2 41:20-41:23 2 47:9-47:12 2 48:14-48:17 2 49:15-49:18 2 50:19-50:22 2
+50:63 38:28-38:38 2 39:44-39:54 2 40:46-40:56 2 41:54-41:64 2 47:27-47:37 2 48:43-48:53 2 49:45-49:55 2 50:53-50:63 2
+53:1 53:1-53:19 3
+53:19 53:1-53:19 3
+54:3 54:2-54:8 2 58:2-58:8 2 63:2-63:8 2 83:2-83:8 2 87:2-87:8 2 91:2-91:8 2 95:2-95:8 2 99:2-99:8 2
+57:1 57:1-57:73 3
+57:73 57:1-57:73 3
+58:3 54:2-54:8 2 58:2-58:8 2 63:2-63:8 2 83:2-83:8 2 87:2-87:8 2 91:2-91:8 2 95:2-95:8 2 99:2-99:8 2
+59:2 59:2-59:12 2
+59:12 59:2-59:12 2
+59:14 59:14-59:17 2
+59:30 59:14-59:30 2
+62:1 62:1-62:24 3
+62:24 62:1-62:24 3
+63:3 54:2-54:8 2 58:2-58:8 2 63:2-63:8 2 83:2-83:8 2 87:2-87:8 2 91:2-91:8 2 95:2-95:8 2 99:2-99:8 2
+64:2 64:2-64:15 2 69:2-69:15 2
+64:15 64:2-64:15 2 69:2-69:15 2
+64:17 64:17-64:21 2 73:27-73:31 2 82:27-82:31 2 86:14-86:18 2 90:14-90:18 2 94:14-94:18 2 98:27-98:31 2
+64:21 64:17-64:21 2 73:27-73:31 2 82:27-82:31 2 86:14-86:18 2 90:14-90:18 2 94:14-94:18 2 98:27-98:31 2
+65:2 65:2-65:22 2
+65:22 65:2-65:22 2
+65:24 65:24-65:29 2
+65:29 65:24-65:29 2
+68:1 68:1-68:26 3
+68:26 68:1-68:26 3
+69:2 64:2-64:15 2 69:2-69:15 2
+69:15 64:2-64:15 2 69:2-69:15 2
+69:17 69:17-69:21 2 70:21-70:25 2 74:19-74:23 2 75:21-75:25 2
+69:21 69:17-69:21 2 70:21-70:25 2 74:19-74:23 2 75:21-75:25 2
+70:2 70:2-70:19 2 75:2-75:19 2
+70:19 70:2-70:19 2 75:2-75:19 2
+70:21 69:17-69:21 2 70:21-70:25 2 74:19-74:23 2 75:21-75:25 2
+70:27 70:26-70:27 2
+73:1 73:1-73:40 3 82:1-82:40 3
+73:40 73:1-73:40 3 82:1-82:40 3
+74:2 74:2-74:9 2
+74:9 74:2-74:9 2
+74:11 74:11-74:18 2
+74:24 74:11-74:24 2
+75:2 70:2-70:19 2 75:2-75:19 2
+75:19 70:2-70:19 2 75:2-75:19 2
+75:21 69:17-69:21 2 70:21-70:25 2 74:19-74:23 2 75:21-75:25 2
+75:25 69:17-69:21 2 70:21-70:25 2 74:19-74:23 2 75:21-75:25 2
+
+=== 0 src/lib/components/ui/collapsible/collapsible-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/collapsible/collapsible-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/collapsible/collapsible.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-loading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/confirm-delete-dialog/confirm-delete-dialog.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-checkbox-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-group-heading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-radio-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-radio-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-shortcut.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-sub-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-sub-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-sub.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/context-menu/context-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/copy-button/copy-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/data-table/flex-render.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-actions-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-code.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-fullscreen.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-group-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-refresh.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-size-desktop.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-size-mobile.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-control-size-tablet.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-preview.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo-tabs.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/demo/demo.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-close.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dialog/dialog.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-close.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-nested.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/drawer/drawer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-search.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-skin-tone-selector.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker-viewport.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/emoji-picker/emoji-picker.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/empty/empty-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/empty/empty-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/empty/empty-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/empty/empty-media.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/empty/empty-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/empty/empty.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field-set/field-set-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field-set/field-set-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field-set/field-set-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field-set/field-set.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-error.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-legend.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-set.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/field/field.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone-drag-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone-textarea.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/file-drop-zone/file-drop-zone.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-element-field.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-field-errors.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-field.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-fieldset.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/form/form-legend.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/github-button/github-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/hover-card/hover-card.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-cancel.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-controls.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-crop.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-cropper.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-dialog.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-preview.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper-upload-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/image-cropper/image-cropper.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-addon.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-text.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-textarea.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-group/input-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp-slot.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input-otp/input-otp.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	highlight.txt
+
+=== 367 src/lib/components/ui/ipv4address-input/ipv4address-input-input.svelte	highlight.txt
+127:1 127:1-127:11 1 128:1-128:11 1
+127:11 127:1-127:11 1 128:1-128:11 1
+127:38 127:11-127:38 1
+128:1 127:1-127:11 1 128:1-128:11 1
+128:11 127:1-127:11 1 128:1-128:11 1
+128:38 128:11-128:38 1
+129:2 129:2-129:20 1
+129:20 129:2-129:20 1
+129:22 129:22-129:26 1
+129:26 129:22-129:26 1
+130:2 130:2-130:8 1
+130:8 130:2-130:8 1
+130:10 130:10-130:11 1
+130:11 130:10-130:11 1
+
+=== 0 src/lib/components/ui/ipv4address-input/ipv4address-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-actions.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-media.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/item/item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/kbd/kbd-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/kbd/kbd.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/language-switcher/language-switcher.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/light-switch/light-switch.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/link/link.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-checkbox-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-group-heading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-radio-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-radio-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-shortcut.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-sub-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-sub-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-sub.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/menubar/menubar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/meter/meter.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal-nested-root.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/modal/modal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/native-select/native-select-opt-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/native-select/native-select-option.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/native-select/native-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-indicator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-link.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu-viewport.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/navigation-menu/navigation-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/nlp-date-input/nlp-date-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/number-field/number-field-decrement.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/number-field/number-field-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/number-field/number-field-increment.svelte	highlight.txt
+
+=== 782 src/lib/components/ui/number-field/number-field-input.svelte	highlight.txt
+23:1 23:1-23:6 2 28:1-28:6 2 29:1-29:6 2
+23:6 23:1-23:6 2 28:1-28:6 2 29:1-29:6 2
+23:21 23:6-23:21 2 28:6-28:21 2 29:6-29:21 2
+24:2 24:2-24:12 2
+24:12 24:2-24:12 2
+24:14 24:14-24:18 2 30:22-30:26 2
+24:18 24:14-24:18 2 30:22-30:26 2
+25:2 25:2-25:17 2
+25:17 25:2-25:17 2
+25:19 25:19-25:28 2
+25:28 25:19-25:28 2
+28:1 23:1-23:6 2 28:1-28:6 2 29:1-29:6 2
+28:6 23:1-23:6 2 28:1-28:6 2 29:1-29:6 2
+28:21 23:6-23:21 2 28:6-28:21 2 29:6-29:21 2
+28:48 28:23-28:48 2
+29:1 23:1-23:6 2 28:1-28:6 2 29:1-29:6 2
+29:6 23:1-23:6 2 28:1-28:6 2 29:1-29:6 2
+29:21 23:6-23:21 2 28:6-28:21 2 29:6-29:21 2
+29:48 29:23-29:48 2
+30:2 30:2-30:20 2
+30:20 30:2-30:20 2
+30:22 24:14-24:18 2 30:22-30:26 2
+30:26 24:14-24:18 2 30:22-30:26 2
+31:2 31:2-31:8 2
+31:8 31:2-31:8 2
+31:10 31:10-31:11 2
+31:11 31:10-31:11 2
+
+=== 0 src/lib/components/ui/number-field/number-field.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-ellipsis.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-link.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-next-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-next.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-prev-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination-previous.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/pagination/pagination.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/password/password-copy.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/password/password-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/password/password-strength.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/password/password-toggle-visibility.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/password/password.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/phone-input/country-selector.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/phone-input/flag.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/phone-input/phone-input.svelte	highlight.txt
+
+=== 247 src/lib/components/ui/pm-command/pm-command.svelte	highlight.txt
+88:1 88:1-88:14 3
+88:14 88:1-88:14 3
+89:2 89:2-89:20 2
+89:20 89:2-89:20 2
+89:22 89:22-89:26 2 90:19-90:23 2
+89:26 89:22-89:26 2 90:19-90:23 2
+90:2 90:2-90:17 2
+90:17 90:2-90:17 2
+90:19 89:22-89:26 2 90:19-90:23 2
+90:23 89:22-89:26 2 90:19-90:23 2
+
+=== 0 src/lib/components/ui/popover/popover-close.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/popover/popover.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/prev-next/next.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/prev-next/prev-next.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/prev-next/previous.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/progress/progress.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/radio-group/radio-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-caption.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-day.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-body.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-head.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid-row.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-grid.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-head-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-heading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-month-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-month.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-next-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-prev-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar-year-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/range-calendar/range-calendar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/rename/rename-cancel.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/rename/rename-edit.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/rename/rename-provider.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/rename/rename-save.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/rename/rename.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/resizable/resizable-handle.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/resizable/resizable-pane-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/scroll-area/scroll-area.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/select/select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/shadcn-svelte-spinner/spinner.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-close.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-overlay.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sheet/sheet.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group-label.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/slider/slider.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/snippet/snippet.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/sonner/sonner.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-select-action.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-select-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/split-button/split-button-select.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/split-button/split-button.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/star-rating/star-rating-star.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/star-rating/star-rating.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-description.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-indicator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-nav.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-next.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-previous.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-separator.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-title.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/stepper/stepper.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-body.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-caption.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-cell.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-footer.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-head.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-header.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table-row.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/table/table.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tabs/tabs.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tags-input/tags-input-suggestion.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tags-input/tags-input-tag.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tags-input/tags-input.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-animated-span.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-loading.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-loop.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/terminal/terminal-typing-animation.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/terminal/terminal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/theme-selector/theme-selector.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/toc/toc.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group-item.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/toggle-group/toggle-group.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/toggle/toggle.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-portal.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-provider.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tree-view/tree-view-file.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tree-view/tree-view-folder.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/tree-view/tree-view.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/underline-tabs/underline-tabs-content.svelte	highlight.txt
+
+=== 470 src/lib/components/ui/underline-tabs/underline-tabs-list.svelte	highlight.txt
+25:1 25:1-25:43 3
+25:43 25:1-25:43 3
+26:2 26:2-26:20 2
+26:20 26:2-26:20 2
+26:22 26:22-26:26 2 27:19-27:23 2 31:11-31:15 2
+26:26 26:22-26:26 2 27:19-27:23 2 31:11-31:15 2
+27:2 27:2-27:17 2
+27:17 27:2-27:17 2
+27:19 26:22-26:26 2 27:19-27:23 2 31:11-31:15 2
+27:23 26:22-26:26 2 27:19-27:23 2 31:11-31:15 2
+30:1 30:1-30:62 3
+30:62 30:1-30:62 3
+31:2 31:2-31:9 2
+31:9 31:2-31:9 2
+31:11 26:22-26:26 2 27:19-27:23 2 31:11-31:15 2
+31:15 26:22-26:26 2 27:19-27:23 2 31:11-31:15 2
+
+=== 0 src/lib/components/ui/underline-tabs/underline-tabs-trigger.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/underline-tabs/underline-tabs.svelte	highlight.txt
+
+=== 0 src/lib/components/ui/window/window.svelte	highlight.txt
+
+=== 0 src/lib/demos/active.svelte	highlight.txt
+
+=== 0 src/lib/demos/button-loading.svelte	highlight.txt
+
+=== 0 src/lib/demos/button-on-click-promise.svelte	highlight.txt
+
+=== 0 src/lib/demos/button.svelte	highlight.txt
+
+=== 0 src/lib/demos/chat.svelte	highlight.txt
+
+=== 0 src/lib/demos/code-block.svelte	highlight.txt
+
+=== 0 src/lib/demos/code-copy-button.svelte	highlight.txt
+
+=== 0 src/lib/demos/code-highlight-lines.svelte	highlight.txt
+
+=== 0 src/lib/demos/code-no-line-numbers.svelte	highlight.txt
+
+=== 0 src/lib/demos/code-overflow.svelte	highlight.txt
+
+=== 0 src/lib/demos/code-variants.svelte	highlight.txt
+
+=== 0 src/lib/demos/code.svelte	highlight.txt
+
+=== 0 src/lib/demos/confirm-delete-dialog-skip-confirmation.svelte	highlight.txt
+
+=== 0 src/lib/demos/confirm-delete-dialog-with-text.svelte	highlight.txt
+
+=== 0 src/lib/demos/confirm-delete-dialog.svelte	highlight.txt
+
+=== 0 src/lib/demos/copy-button-icon.svelte	highlight.txt
+
+=== 0 src/lib/demos/copy-button-with-text.svelte	highlight.txt
+
+=== 0 src/lib/demos/copy-button.svelte	highlight.txt
+
+=== 0 src/lib/demos/emoji-picker-footer.svelte	highlight.txt
+
+=== 0 src/lib/demos/emoji-picker-popover.svelte	highlight.txt
+
+=== 0 src/lib/demos/emoji-picker-recents.svelte	highlight.txt
+
+=== 0 src/lib/demos/emoji-picker-skin.svelte	highlight.txt
+
+=== 0 src/lib/demos/emoji-picker.svelte	highlight.txt
+
+=== 0 src/lib/demos/field-set-destructive.svelte	highlight.txt
+
+=== 0 src/lib/demos/field-set.svelte	highlight.txt
+
+=== 0 src/lib/demos/file-drop-zone-drag-overlay.svelte	highlight.txt
+
+=== 0 src/lib/demos/file-drop-zone-form.svelte	highlight.txt
+
+=== 0 src/lib/demos/file-drop-zone-paste-capture.svelte	highlight.txt
+
+=== 0 src/lib/demos/file-drop-zone-text-area.svelte	highlight.txt
+
+=== 0 src/lib/demos/file-drop-zone.svelte	highlight.txt
+
+=== 0 src/lib/demos/github-button-icon-only.svelte	highlight.txt
+
+=== 0 src/lib/demos/github-button.svelte	highlight.txt
+
+=== 0 src/lib/demos/image-cropper-custom-preview.svelte	highlight.txt
+
+=== 0 src/lib/demos/image-cropper-custom-trigger.svelte	highlight.txt
+
+=== 0 src/lib/demos/image-cropper-no-default-image.svelte	highlight.txt
+
+=== 0 src/lib/demos/image-cropper-square-preview.svelte	highlight.txt
+
+=== 0 src/lib/demos/image-cropper.svelte	highlight.txt
+
+=== 0 src/lib/demos/ipv4address-input-placeholder.svelte	highlight.txt
+
+=== 0 src/lib/demos/ipv4address-input-reactive.svelte	highlight.txt
+
+=== 0 src/lib/demos/ipv4address-input-valid.svelte	highlight.txt
+
+=== 0 src/lib/demos/ipv4address-input.svelte	highlight.txt
+
+=== 0 src/lib/demos/is-mac-keys.svelte	highlight.txt
+
+=== 0 src/lib/demos/is-mac.svelte	highlight.txt
+
+=== 0 src/lib/demos/language-switcher-paraglide.svelte	highlight.txt
+
+=== 0 src/lib/demos/language-switcher-variants.svelte	highlight.txt
+
+=== 0 src/lib/demos/language-switcher.svelte	highlight.txt
+
+=== 0 src/lib/demos/light-switch-variants.svelte	highlight.txt
+
+=== 0 src/lib/demos/light-switch.svelte	highlight.txt
+
+=== 0 src/lib/demos/link.svelte	highlight.txt
+
+=== 0 src/lib/demos/meter.svelte	highlight.txt
+
+=== 0 src/lib/demos/modal.svelte	highlight.txt
+
+=== 0 src/lib/demos/nlp-date-input-min-max.svelte	highlight.txt
+
+=== 0 src/lib/demos/nlp-date-input.svelte	highlight.txt
+
+=== 0 src/lib/demos/number-field-step.svelte	highlight.txt
+
+=== 0 src/lib/demos/number-field.svelte	highlight.txt
+
+=== 0 src/lib/demos/password-both.svelte	highlight.txt
+
+=== 0 src/lib/demos/password-copy.svelte	highlight.txt
+
+=== 0 src/lib/demos/password-strength.svelte	highlight.txt
+
+=== 0 src/lib/demos/password-toggle-visibility.svelte	highlight.txt
+
+=== 0 src/lib/demos/password.svelte	highlight.txt
+
+=== 0 src/lib/demos/phone-input-custom-ordering.svelte	highlight.txt
+
+=== 0 src/lib/demos/phone-input-default-country.svelte	highlight.txt
+
+=== 0 src/lib/demos/phone-input-default-value.svelte	highlight.txt
+
+=== 0 src/lib/demos/phone-input.svelte	highlight.txt
+
+=== 0 src/lib/demos/pm-command-commands.svelte	highlight.txt
+
+=== 0 src/lib/demos/pm-command-customize-agents.svelte	highlight.txt
+
+=== 0 src/lib/demos/pm-command-overflow.svelte	highlight.txt
+
+=== 0 src/lib/demos/pm-command-persisted-pm.svelte	highlight.txt
+
+=== 0 src/lib/demos/pm-command-variants.svelte	highlight.txt
+
+=== 0 src/lib/demos/pm-command.svelte	highlight.txt
+
+=== 0 src/lib/demos/rename-content-editable.svelte	highlight.txt
+
+=== 0 src/lib/demos/rename-context-menu.svelte	highlight.txt
+
+=== 0 src/lib/demos/rename-text-area.svelte	highlight.txt
+
+=== 0 src/lib/demos/rename.svelte	highlight.txt
+
+=== 0 src/lib/demos/shortcut.svelte	highlight.txt
+
+=== 0 src/lib/demos/snippet-multiline.svelte	highlight.txt
+
+=== 0 src/lib/demos/snippet-variants.svelte	highlight.txt
+
+=== 0 src/lib/demos/snippet.svelte	highlight.txt
+
+=== 0 src/lib/demos/split-button-variants.svelte	highlight.txt
+
+=== 0 src/lib/demos/split-button.svelte	highlight.txt
+
+=== 0 src/lib/demos/star-rating-custom-color.svelte	highlight.txt
+
+=== 0 src/lib/demos/star-rating-custom-size.svelte	highlight.txt
+
+=== 0 src/lib/demos/star-rating-custom-stars.svelte	highlight.txt
+
+=== 0 src/lib/demos/star-rating-disabled.svelte	highlight.txt
+
+=== 0 src/lib/demos/star-rating-half-rating.svelte	highlight.txt
+
+=== 0 src/lib/demos/star-rating-readonly.svelte	highlight.txt
+
+=== 0 src/lib/demos/star-rating.svelte	highlight.txt
+
+=== 0 src/lib/demos/stepper-form.svelte	highlight.txt
+
+=== 0 src/lib/demos/stepper-icon.svelte	highlight.txt
+
+=== 0 src/lib/demos/stepper-vertical.svelte	highlight.txt
+
+=== 0 src/lib/demos/stepper.svelte	highlight.txt
+
+=== 0 src/lib/demos/tags-input-autocomplete-restricted.svelte	highlight.txt
+
+=== 0 src/lib/demos/tags-input-autocomplete.svelte	highlight.txt
+
+=== 0 src/lib/demos/tags-input-lowercase.svelte	highlight.txt
+
+=== 0 src/lib/demos/tags-input.svelte	highlight.txt
+
+=== 0 src/lib/demos/terminal-loop.svelte	highlight.txt
+
+=== 0 src/lib/demos/terminal.svelte	highlight.txt
+
+=== 0 src/lib/demos/theme-selector-variants.svelte	highlight.txt
+
+=== 0 src/lib/demos/theme-selector.svelte	highlight.txt
+
+=== 0 src/lib/demos/toc.svelte	highlight.txt
+
+=== 0 src/lib/demos/tree-view-custom-icons.svelte	highlight.txt
+
+=== 0 src/lib/demos/tree-view.svelte	highlight.txt
+
+=== 0 src/lib/demos/underline-tabs-overflow.svelte	highlight.txt
+
+=== 0 src/lib/demos/underline-tabs.svelte	highlight.txt
+
+=== 0 src/lib/demos/use-frecency.svelte	highlight.txt
+
+=== 0 src/lib/demos/use-media-custom.svelte	highlight.txt
+
+=== 0 src/lib/demos/use-media.svelte	highlight.txt
+
+=== 0 src/lib/demos/use-promise.svelte	highlight.txt
+
+=== 0 src/lib/demos/window.svelte	highlight.txt
+
+=== 0 src/lib/docs/api-reference/api-reference.svelte	highlight.txt
+
+=== 1183 src/lib/docs/api-reference/reference-table.svelte	highlight.txt
+117:2 117:1-117:11 2
+119:1 119:1-119:49 3
+119:49 119:1-119:49 3
+120:2 120:2-120:7 2
+120:7 120:2-120:7 2
+120:9 120:9-120:12 2 122:14-122:17 2 123:15-123:18 2 124:19-124:22 2 128:20-128:23 2
+120:37 120:27-120:37 2 122:43-122:53 2 123:45-123:55 2 124:53-124:63 2 128:41-128:51 2
+122:2 122:2-122:12 2
+122:12 122:2-122:12 2
+122:14 120:9-120:12 2 122:14-122:17 2 123:15-123:18 2 124:19-124:22 2 128:20-128:23 2
+122:53 120:27-120:37 2 122:43-122:53 2 123:45-123:55 2 124:53-124:63 2 128:41-128:51 2
+123:2 123:2-123:13 2
+123:13 123:2-123:13 2
+123:15 120:9-120:12 2 122:14-122:17 2 123:15-123:18 2 124:19-124:22 2 128:20-128:23 2
+123:55 120:27-120:37 2 122:43-122:53 2 123:45-123:55 2 124:53-124:63 2 128:41-128:51 2
+124:2 124:2-124:17 2
+124:17 124:2-124:17 2
+124:19 120:9-120:12 2 122:14-122:17 2 123:15-123:18 2 124:19-124:22 2 128:20-128:23 2
+124:63 120:27-120:37 2 122:43-122:53 2 123:45-123:55 2 124:53-124:63 2 128:41-128:51 2
+127:1 127:1-127:77 3
+127:77 127:1-127:77 3
+128:2 128:2-128:18 2
+128:18 128:2-128:18 2
+128:20 120:9-120:12 2 122:14-122:17 2 123:15-123:18 2 124:19-124:22 2 128:20-128:23 2
+128:51 120:27-120:37 2 122:43-122:53 2 123:45-123:55 2 124:53-124:63 2 128:41-128:51 2
+
+=== 0 src/lib/docs/tree-view-file-custom.svelte	highlight.txt
+
+=== 0 src/routes/(app)/+layout.svelte	highlight.txt
+
+=== 0 src/routes/(app)/+page.svelte	highlight.txt
+
+=== 0 src/routes/(app)/actions/+page.svelte	highlight.txt
+
+=== 0 src/routes/(app)/components/+page.svelte	highlight.txt
+
+=== 0 src/routes/(app)/docs/[...slug]/+layout.svelte	highlight.txt
+
+=== 0 src/routes/(app)/docs/[...slug]/+page.svelte	highlight.txt
+
+=== 0 src/routes/(app)/hooks/+page.svelte	highlight.txt
+
+=== 0 src/routes/+layout.svelte	highlight.txt
+
+=== 0 src/routes/demos/[...path]/+layout@.svelte	highlight.txt
+
+=== 0 src/routes/demos/[...path]/+page.svelte	highlight.txt
+

@@ -434,6 +434,7 @@ impl<'a> RuneWalk<'a> {
                 );
             }
             AstKind::ImportDeclaration(import) => imports(import)?,
+            AstKind::ExportDefaultDeclaration(export) => self.check_default_export(export)?,
             AstKind::IdentifierReference(reference) => {
                 self.check_arguments(kind)?;
                 self.check_rune_reference(reference)?;

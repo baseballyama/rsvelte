@@ -8,7 +8,7 @@ use rsvelte_typescript_tree::{Holes, ProgramIdentifier, SyntaxError};
 
 use super::javascript::javascript_failure;
 use super::{ParseResult, Parser, Scripts};
-use crate::syntax_tree::{Script, Style, TagAttributes, TokenType};
+use crate::syntax_tree::{Script, Style, TagAttributes, TokenType, tag_attribute_end};
 
 /// The language a script element's attributes give it: `Some(true)` for `lang="ts"`, `None`
 /// without a `lang`.
@@ -66,6 +66,9 @@ fn is_module(source_text: &str, attributes: &[TagAttributes]) -> bool {
     })
 }
 
+/// The attribute names a script element may not carry, which Svelte keeps for itself.
+const RESERVED_SCRIPT_ATTRIBUTES: &[&str] = &["server", "client", "worker", "test", "default"];
+
 impl Parser<'_, '_> {
     pub(super) fn script_or_style(&mut self, start_offset: usize, name: &str) -> ParseResult<()> {
         let attributes = self.open_tag_attributes()?;
@@ -82,6 +85,9 @@ impl Parser<'_, '_> {
         loop {
             self.skip_ws();
             match self.peek() {
+                // Upstream reads no name at the end of the input, but for the loose parser, and
+                // then requires the `>`.
+                None if self.loose() => return self.expected_token(">"),
                 None => return self.unexpected_eof(),
                 Some(b'>') => {
                     self.eat_token(TokenType::TagEnd, 1);
@@ -95,36 +101,13 @@ impl Parser<'_, '_> {
                     }
                     let name = Span::new(name_start as u32, self.position as u32);
                     self.token(TokenType::AttributeName, name_start);
-                    let mut value = None;
-                    if self.peek() == Some(b'=') {
+                    let value = if self.peek() == Some(b'=') {
                         self.eat_token(TokenType::Eq, 1);
-                        if let Some(quote @ (b'"' | b'\'')) = self.peek() {
-                            let value_start = self.position + 1;
-                            let Some(len) = self.source_text[value_start..].find(quote as char)
-                            else {
-                                return self.unexpected_eof();
-                            };
-                            value = Some(Span::new(value_start as u32, (value_start + len) as u32));
-                            let quote = super::attribute::quote_token(quote);
-                            self.eat_token(quote, 1);
-                            self.position += len;
-                            self.words(TokenType::AttributeText, value_start);
-                            self.eat_token(quote, 1);
-                        } else {
-                            let value_start = self.position;
-                            let len = self
-                                .rest()
-                                .find(|c| is_ecmascript_whitespace(c) || c == '>')
-                                .unwrap_or_else(|| self.rest().len());
-                            if len == 0 {
-                                return self
-                                    .err("expected_attribute_value", "Expected attribute value");
-                            }
-                            value = Some(Span::new(value_start as u32, (value_start + len) as u32));
-                            self.position += len;
-                            self.words(TokenType::AttributeText, value_start);
-                        }
-                    }
+                        self.skip_ws();
+                        Some(self.static_attribute_value()?)
+                    } else {
+                        None
+                    };
                     let span = Span::new(name.start_offset, self.position as u32);
                     self.unique(super::attribute::Unique::Attribute, name, span)?;
                     attributes.push((name, value));
@@ -133,14 +116,93 @@ impl Parser<'_, '_> {
         }
     }
 
+    /// Upstream's `regex_attribute_value`, `/(?:"([^"]*)"|'([^'])*'|([^>\s]+))/y`: a quoted
+    /// value, else the text up to whitespace or a `>`, whose first and last characters it drops
+    /// when it starts with a quote.
+    fn static_attribute_value(&mut self) -> ParseResult<Span> {
+        let rest = self.rest();
+        let quote = rest
+            .as_bytes()
+            .first()
+            .copied()
+            .filter(|q| matches!(q, b'"' | b'\''));
+        let closed =
+            quote.and_then(|q| memchr::memchr(q, &rest.as_bytes()[1..]).map(|len| len + 2));
+        let len = closed.unwrap_or_else(|| {
+            rest.find(|c| is_ecmascript_whitespace(c) || c == '>')
+                .unwrap_or(rest.len())
+        });
+        if len == 0 {
+            return self.err("expected_attribute_value", "Expected attribute value");
+        }
+        let start = self.position;
+        let end = start + len;
+        let Some(q) = quote else {
+            self.position = end;
+            self.words(TokenType::AttributeText, start);
+            return Ok(Span::new(start as u32, end as u32));
+        };
+        let quote_token = super::attribute::quote_token(q);
+        self.eat_token(quote_token, 1);
+        self.position = (end - 1).max(start + 1);
+        self.words(TokenType::AttributeText, start + 1);
+        // The closing quote, or the character upstream drops in its place.
+        if end > self.position {
+            let last = if closed.is_some() {
+                quote_token
+            } else {
+                TokenType::AttributeText
+            };
+            self.eat_token(last, end - self.position);
+        }
+        let inner_end = (end - 1) as u32;
+        Ok(Span::new((start as u32 + 1).min(inner_end), inner_end))
+    }
+
+    /// Upstream `read_script`'s checks of each attribute, which it makes once the script parses:
+    /// a reserved name, a `module` with a value, and a `context` that is not `"module"`.
+    fn script_attributes(&self, attributes: &[TagAttributes]) -> ParseResult<()> {
+        for &(name, value) in attributes {
+            let text = name.text(self.source_text);
+            // A quoted value starts past `="`, and the attribute ends past its closing quote.
+            let span = Span::new(
+                name.start_offset,
+                tag_attribute_end(self.source_text, (name, value)),
+            );
+            if RESERVED_SCRIPT_ATTRIBUTES.contains(&text) {
+                return Self::err_at(
+                    span,
+                    "script_reserved_attribute",
+                    format!("The `{text}` attribute is reserved and cannot be used"),
+                );
+            }
+            if text == "module" && value.is_some() {
+                return Self::err_at(
+                    span,
+                    "script_invalid_attribute_value",
+                    "If the `module` attribute is supplied, it must be a boolean attribute",
+                );
+            }
+            if text == "context" && value.is_none_or(|v| v.text(self.source_text) != "module") {
+                return Self::err_at(
+                    span,
+                    "script_invalid_context",
+                    "If the context attribute is supplied, its value must be \"module\"",
+                );
+            }
+        }
+        Ok(())
+    }
+
     fn raw_text(&mut self, tag: &str) -> ParseResult<Span> {
         let close = match tag {
             "script" => "</script",
             "style" => "</style",
             _ => unreachable!("only script and style have raw top-level content"),
         };
-        // Upstream's `read_until` fails at the end of the input before it reads.
-        if self.rest().is_empty() {
+        // Upstream's `read_until` fails at the end of the input before it reads, but for the loose
+        // parser.
+        if self.rest().is_empty() && !self.loose() {
             return self.unexpected_eof();
         }
         let start_offset = self.position;
@@ -269,6 +331,7 @@ impl Parser<'_, '_> {
             Scripts::ReadAsChecked => Ok(self.program_read_as_checked(content)),
         }
         .map_err(javascript_failure)?;
+        self.script_attributes(&attributes)?;
         // Upstream parses the script before it checks for another.
         if duplicate {
             return Self::err_at(
@@ -286,7 +349,10 @@ impl Parser<'_, '_> {
                 let (_, value) = attributes
                     .iter()
                     .find(|(name, _)| name.text(self.source_text) == "generics")?;
-                self.builder.type_parameters((*value)?, source_type).ok()
+                let value = (*value)?;
+                (self.builder)
+                    .read_unread_by_acorn(|builder| builder.type_parameters(value, source_type))
+                    .ok()
             })
             .flatten();
         self.close_script();

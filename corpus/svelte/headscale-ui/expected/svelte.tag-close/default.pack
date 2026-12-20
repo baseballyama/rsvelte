@@ -1,0 +1,231 @@
+# rsvelte pack 1
+=== 16 src/lib/common/Stores.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 src/lib/common/apiFunctions.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 432 src/lib/common/nav.svelte	tag-close.txt
+0:18 $0</script>
+33:187 $0</nav>
+35:37 $0</div>
+37:128 $0</svg>
+39:6 button>
+40:55 $0</span>
+40:66 button>
+41:5 div>
+43:48 $0</a>
+44:128 $0</svg>
+46:6 a>
+47:27 $0</span>
+47:38 a>
+48:5 div>
+50:50 $0</a>
+51:146 $0</svg>
+57:7 a>
+58:28 $0</span>
+58:40 a>
+59:6 div>
+61:50 $0</a>
+62:145 $0</svg>
+64:6 a>
+65:27 $0</span>
+65:40 a>
+66:5 div>
+67:51 $0</a>
+68:145 $0</svg>
+75:6 a>
+76:27 $0</span>
+76:37 a>
+77:5 div>
+78:4 nav>
+82:22 $0</style>
+
+=== 17 src/lib/common/searching.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 17 src/lib/common/sorting.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 17 src/lib/devices/DeviceCard/DeviceRoutes/DeviceRouteAPI.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 225 src/lib/devices/SortDevices.svelte	tag-close.txt
+0:18 $0</script>
+14:19 $0</span>
+24:130 $0</svg>
+26:5 button>
+29:130 $0</svg>
+31:5 button>
+33:3 span>
+35:25 $0</span>
+36:134 $0</button>
+36:138 span>
+37:159 $0</button>
+37:172 span>
+38:157 $0</button>
+38:168 span>
+39:3 span>
+
+=== 95 src/lib/settings/DevSettings.svelte	tag-close.txt
+0:18 $0</script>
+7:26 $0</div>
+7:70 $0</h1>
+7:298 div>
+9:21 $0</div>
+10:54 $0</h2>
+10:168 div>
+
+=== 366 src/lib/settings/ServerSettings.svelte	tag-close.txt
+0:18 $0</script>
+35:6 $0</form>
+36:45 $0</h1>
+36:62 form>
+37:70 $0</label>
+37:87 form>
+39:56 $0</p>
+39:96 form>
+40:75 $0</label>
+47:3 form>
+48:28 $0</div>
+60:6 $0</svg>
+60:364 button>
+64:138 $0</svg>
+67:6 button>
+69:4 div>
+71:3 form>
+72:56 $0</p>
+72:124 form>
+74:122 form>
+76:122 form>
+78:127 form>
+79:127 form>
+81:170 $0</svg>
+83:4 form>
+86:168 $0</svg>
+88:4 form>
+
+=== 66 src/lib/settings/ServerSettings/APIKeyTimeLeft.svelte	tag-close.txt
+0:18 $0</script>
+42:61 $0</button>
+44:174 $0</svg>
+44:279 button>
+
+=== 77 src/lib/settings/ThemeSettings.svelte	tag-close.txt
+0:18 $0</script>
+5:44 $0</h1>
+6:90 $0</select>
+8:29 $0</option>
+8:43 select>
+
+=== 225 src/lib/users/SortUsers.svelte	tag-close.txt
+0:18 $0</script>
+14:19 $0</span>
+24:130 $0</svg>
+26:5 button>
+29:130 $0</svg>
+31:5 button>
+33:3 span>
+35:25 $0</span>
+36:128 $0</button>
+36:132 span>
+37:143 $0</button>
+37:154 span>
+38:153 $0</button>
+38:168 span>
+39:3 span>
+
+=== 120 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+11:53 $0</main>
+13:11 main>
+14:19 $0</div>
+18:56 $0</div>
+23:8 $0</div>
+25:5 div>
+26:4 div>
+27:3 main>
+
+=== 17 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 353 src/routes/devices.html/+page.svelte	tag-close.txt
+1:18 $0</script>
+43:21 $0</div>
+44:40 $0</div>
+45:42 $0</h1>
+45:55 div>
+46:4 div>
+49:10 $0</table>
+51:6 $0</tr>
+52:7 $0</td>
+53:23 $0</div>
+55:133 div>
+57:141 div>
+59:8 td>
+59:14 tr>
+60:10 $0</td>
+60:27 tr>
+60:34 $0</td>
+60:53 tr>
+60:58 table>
+62:5 div>
+66:36 $0</div>
+72:5 div>
+75:110 $0</div>
+76:7 $0</p>
+76:189 $0</a>
+76:199 p>
+76:208 div>
+77:5 div>
+
+=== 83 src/routes/groups.html/+page.svelte	tag-close.txt
+0:18 $0</script>
+16:6 $0</body>
+18:88 $0</div>
+19:43 $0</h1>
+19:55 div>
+20:4 body>
+
+=== 128 src/routes/settings.html/+page.svelte	tag-close.txt
+0:18 $0</script>
+21:6 $0</body>
+22:87 $0</div>
+27:46 $0</h1>
+27:55 div>
+28:5 $0</b>
+28:21 div>
+29:22 div>
+30:17 div>
+31:3 body>
+
+=== 353 src/routes/users.html/+page.svelte	tag-close.txt
+1:18 $0</script>
+33:21 $0</div>
+34:25 $0</div>
+35:42 $0</h1>
+35:53 div>
+36:4 div>
+39:10 $0</table>
+41:6 $0</tr>
+42:7 $0</td>
+43:23 $0</div>
+45:129 div>
+47:137 div>
+49:8 td>
+49:14 tr>
+50:10 $0</td>
+50:25 tr>
+50:32 $0</td>
+50:49 tr>
+50:54 table>
+52:5 div>
+55:36 $0</div>
+61:5 div>
+64:110 $0</div>
+65:7 $0</p>
+65:189 $0</a>
+65:199 p>
+65:208 div>
+66:5 div>
+

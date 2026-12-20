@@ -1,0 +1,277 @@
+# rsvelte pack 1
+=== 0 src/lib/components/AiSettingsView.svelte	hover.txt
+
+=== 0 src/lib/components/AppList.svelte	hover.txt
+
+=== 0 src/lib/components/BaseList.svelte	hover.txt
+
+=== 0 src/lib/components/Calculator.svelte	hover.txt
+
+=== 0 src/lib/components/ClipboardHistoryView.svelte	hover.txt
+
+=== 0 src/lib/components/CommandDeeplinkConfirm.svelte	hover.txt
+
+=== 0 src/lib/components/Extensions.svelte	hover.txt
+
+=== 0 src/lib/components/FileSearchView.svelte	hover.txt
+
+=== 0 src/lib/components/HeaderInput.svelte	hover.txt
+
+=== 0 src/lib/components/Icon.svelte	hover.txt
+
+=== 0 src/lib/components/ImportSnippets.svelte	hover.txt
+
+=== 0 src/lib/components/InfoList.svelte	hover.txt
+
+=== 0 src/lib/components/KeyboardShortcut.svelte	hover.txt
+
+=== 0 src/lib/components/LoadingIndicator.svelte	hover.txt
+
+=== 0 src/lib/components/NodeRenderer.svelte	hover.txt
+
+=== 0 src/lib/components/OAuthView.svelte	hover.txt
+
+=== 0 src/lib/components/PasswordInput.svelte	hover.txt
+
+=== 0 src/lib/components/PluginRunner.svelte	hover.txt
+
+=== 0 src/lib/components/QuicklinkForm.svelte	hover.txt
+
+=== 0 src/lib/components/SearchSnippets.svelte	hover.txt
+
+=== 0 src/lib/components/SettingsView.svelte	hover.txt
+
+=== 0 src/lib/components/SnippetForm.svelte	hover.txt
+
+=== 0 src/lib/components/command-palette/ActionBar.svelte	hover.txt
+
+=== 0 src/lib/components/command-palette/CommandPalette.svelte	hover.txt
+
+=== 0 src/lib/components/extensions/CategoryFilter.svelte	hover.txt
+
+=== 0 src/lib/components/extensions/ExtensionDetailView.svelte	hover.txt
+
+=== 0 src/lib/components/extensions/ExtensionInstallConfirm.svelte	hover.txt
+
+=== 0 src/lib/components/extensions/ExtensionListItem.svelte	hover.txt
+
+=== 0 src/lib/components/extensions/ExtensionListView.svelte	hover.txt
+
+=== 0 src/lib/components/extensions/ImageLightbox.svelte	hover.txt
+
+=== 0 src/lib/components/layout/Content.svelte	hover.txt
+
+=== 0 src/lib/components/layout/Header.svelte	hover.txt
+
+=== 0 src/lib/components/layout/MainLayout.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/Grid.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/GridEmptyView.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/GridItem.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/GridSection.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/List.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/ListItem.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/ListSection.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/detail/Detail.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/detail/Metadata.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLabel.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLink.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataSeparator.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagList.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagListItem.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/form/Description.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/form/Dropdown.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/form/Form.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/form/LinkAccessory.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/form/TextArea.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/form/TextField.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/list/ItemDetail.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/shared/AccessoryDropdown.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/shared/ActionBar.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/shared/ActionMenu.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownItem.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownSection.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/shared/ListItemBase.svelte	hover.txt
+
+=== 0 src/lib/components/nodes/shared/Toast.svelte	hover.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/accordion/accordion.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	hover.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-next.svelte	hover.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-previous.svelte	hover.txt
+
+=== 0 src/lib/components/ui/carousel/carousel.svelte	hover.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	hover.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-close.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	hover.txt
+
+=== 0 src/lib/components/ui/kbd/kbd.svelte	hover.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	hover.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/popover/popover-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-group.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-label.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	hover.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	hover.txt
+
+=== 0 src/lib/components/ui/tabs/tabs.svelte	hover.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	hover.txt
+
+=== 0 src/routes/+layout.svelte	hover.txt
+
+=== 0 src/routes/+page.svelte	hover.txt
+
+=== 166 src/routes/hud/+page.svelte	hover.txt
+42:1 42:1-42:14 marked df05b1e1374b868f
+42:14 42:1-42:14 marked df05b1e1374b868f
+43:2 43:2-43:31 markdown 4ce119a38252a035
+43:18 43:2-43:31 markdown 4ce119a38252a035
+

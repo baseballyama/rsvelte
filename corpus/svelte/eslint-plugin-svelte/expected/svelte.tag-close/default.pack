@@ -1,0 +1,4760 @@
+# rsvelte pack 1
+=== 536 docs-svelte-kit/src/lib/header/Header.svelte	tag-close.txt
+0:8 $0</script>
+14:8 $0</header>
+15:21 $0</div>
+29:4 $0</svg>
+34:5 div>
+35:4 div>
+36:43 $0</a>
+38:4 div>
+39:3 header>
+41:6 $0</nav>
+42:44 $0</svg>
+44:4 nav>
+45:6 $0</ul>
+46:43 $0</li>
+47:27 $0</a>
+47:33 li>
+48:5 ul>
+49:54 $0</li>
+50:38 $0</a>
+50:50 li>
+51:5 ul>
+52:49 $0</li>
+53:33 $0</a>
+53:40 li>
+54:5 ul>
+55:7 $0</li>
+60:5 $0</a>
+62:6 li>
+63:5 ul>
+64:4 nav>
+65:25 $0</div>
+66:26 $0</a>
+66:78 div>
+67:4 nav>
+68:44 $0</svg>
+70:4 nav>
+71:3 header>
+73:21 $0</div>
+80:3 $0</a>
+88:5 $0</svg>
+93:5 a>
+94:4 div>
+95:3 header>
+98:7 $0</style>
+
+=== 125 docs-svelte-kit/src/routes/+error.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h1>
+6:12 $0</blockquote>
+7:4 $0</p>
+7:27 blockquote>
+8:4 $0</p>
+8:35 $0</a>
+8:41 p>
+8:45 blockquote>
+
+=== 141 docs-svelte-kit/src/routes/404/+page.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:12 $0</blockquote>
+6:4 $0</p>
+6:15 blockquote>
+7:4 $0</p>
+7:35 $0</a>
+7:41 p>
+7:45 blockquote>
+10:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/@typescript-eslint/no-unnecessary-condition/valid/template01-input.svelte	tag-close.txt
+0:18 $0</script>
+9:7 $0</div>
+13:7 $0</div>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/enforce/no-script01-input.svelte	tag-close.txt
+0:3 $0</b>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/javascript/javascript-as-style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/javascript/js01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/javascript/null01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/javascript/ts01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/javascript/typescript01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/js/javascript01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/js/js-as-style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/module-context/javascript01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/module-context/js01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/module-context/null01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/module-context/ts-as-style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/module-context/typescript01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/multiple/null-as-style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/multiple/ts-as-style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/multiple/typescript-as-style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/shorthand/ts-as-style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/script/typescript/typescript-as-style-lang01-input.svelte	tag-close.txt
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/style/enforce/no-style01-input.svelte	tag-close.txt
+2:3 $0</b>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/style/null/null-as-script-lang01-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/style/null/sass01-input.svelte	tag-close.txt
+0:19 $0</style>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/style/null/scss01-input.svelte	tag-close.txt
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/style/sass/sass-as-script-lang01-input.svelte	tag-close.txt
+0:20 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/invalid/style/scss/scss-as-script-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/javascript/correct-lang01-input.svelte	tag-close.txt
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/javascript/no-script01-input.svelte	tag-close.txt
+0:3 $0</b>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/javascript/style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/js/style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/multiple/correct-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/multiple/style-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/null/no-lang01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/ts/correct-lang02-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/script/ts/style-lang02-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/style/sass/correct-lang01-input.svelte	tag-close.txt
+2:19 $0</style>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/block-lang/valid/style/sass/script-lang01-input.svelte	tag-close.txt
+2:19 $0</style>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/button-has-type/invalid/button-false/invalid-button-input.svelte	tag-close.txt
+0:22 $0</button>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/button-has-type/invalid/reset-false/invalid-reset-input.svelte	tag-close.txt
+0:21 $0</button>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/button-has-type/invalid/submit-false/invalid-submit-input.svelte	tag-close.txt
+0:22 $0</button>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/button-has-type/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</button>
+1:16 $0</button>
+2:13 $0</button>
+3:19 $0</button>
+
+=== 100 packages/eslint-plugin-svelte/tests/fixtures/rules/button-has-type/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:22 $0</button>
+6:22 $0</button>
+7:21 $0</button>
+8:26 $0</button>
+9:8 $0</Button>
+
+=== 62 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/global/should-be-id01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:3 $0</a>
+4:16 $0</b>
+6:18 $0</b>
+8:7 $0</style>
+
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/global/should-be-type01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:16 $0</b>
+6:31 $0</b>
+8:15 $0</i>
+10:7 $0</style>
+
+=== 74 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/id-class-type/should-be-id-combination01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:3 $0</a>
+4:16 $0</b>
+6:18 $0</b>
+8:3 $0</i>
+10:7 $0</style>
+
+=== 74 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/id-class-type/should-be-id01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:3 $0</a>
+4:16 $0</b>
+6:18 $0</b>
+8:3 $0</i>
+10:7 $0</style>
+
+=== 63 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/id-type-class/should-be-type01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:16 $0</b>
+6:31 $0</b>
+8:7 $0</style>
+
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/type-class-id/should-be-type01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:16 $0</b>
+6:31 $0</b>
+8:15 $0</i>
+10:7 $0</style>
+
+=== 126 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/type-id-class/should-be-id-with-components01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:16 $0</a>
+6:26 $0</MyComponent>
+8:3 $0</a>
+10:16 $0</b>
+12:26 $0</MyComponent>
+14:18 $0</b>
+16:7 $0</style>
+
+=== 62 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/type-id-class/should-be-id01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:3 $0</a>
+4:16 $0</b>
+6:18 $0</b>
+8:7 $0</style>
+
+=== 163 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/invalid/type-id-class/should-be-type-with-components01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:16 $0</a>
+6:16 $0</a>
+8:26 $0</MyComponent>
+10:16 $0</b>
+12:31 $0</b>
+14:26 $0</MyComponent>
+16:15 $0</i>
+18:25 $0</MyComponent>
+20:7 $0</style>
+
+=== 51 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/class-id-type/class-scss01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</b>
+4:3 $0</b>
+6:19 $0</style>
+
+=== 51 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/class-id-type/class01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</b>
+4:18 $0</b>
+6:7 $0</style>
+
+=== 171 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-class-type/class01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:16 $0</b>
+6:16 $0</b>
+8:18 $0</b>
+10:28 $0</b>
+13:30 $0</span>
+16:17 $0</CustomComponent>
+17:35 $0</span>
+17:43 CustomComponent>
+20:7 $0</style>
+
+=== 51 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-class-type/id-scss01-input.svelte	tag-close.txt
+0:13 $0</a>
+2:13 $0</b>
+4:3 $0</b>
+6:19 $0</style>
+
+=== 51 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-class-type/id01-input.svelte	tag-close.txt
+0:13 $0</a>
+2:13 $0</b>
+4:18 $0</b>
+6:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-class-type/svelte-5/class01-input.svelte	tag-close.txt
+0:6 $0</span>
+3:33 $0</span>
+6:7 $0</style>
+
+=== 97 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-type-class/class01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:19 $0</span>
+4:16 $0</b>
+6:21 $0</strong>
+8:18 $0</b>
+10:28 $0</b>
+12:7 $0</style>
+
+=== 72 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/id-type-class/type01-input.svelte	tag-close.txt
+0:3 $0</a>
+2:3 $0</a>
+4:3 $0</b>
+6:3 $0</b>
+8:18 $0</b>
+10:7 $0</style>
+
+=== 89 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-class-id/class01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:16 $0</b>
+6:16 $0</b>
+8:18 $0</b>
+10:28 $0</b>
+12:7 $0</style>
+
+=== 38 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-class-id/type-scss01-input.svelte	tag-close.txt
+0:3 $0</a>
+2:3 $0</b>
+4:19 $0</style>
+
+=== 120 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/class-dynamic-prefix01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</a>
+8:31 $0</a>
+10:31 $0</a>
+12:31 $0</a>
+14:31 $0</a>
+16:19 $0</a>
+18:19 $0</a>
+20:7 $0</style>
+
+=== 133 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/class-dynamic-suffix01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</a>
+8:31 $0</a>
+10:31 $0</a>
+12:31 $0</a>
+14:31 $0</a>
+17:19 $0</a>
+19:19 $0</a>
+22:29 $0</b>
+25:7 $0</style>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/class-dynamic-universal01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</a>
+6:17 $0</a>
+8:17 $0</a>
+10:7 $0</style>
+
+=== 127 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/class01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:3 $0</a>
+6:16 $0</b>
+8:16 $0</b>
+10:18 $0</b>
+12:28 $0</b>
+14:27 $0</b>
+16:32 $0</b>
+18:7 $0</style>
+
+=== 74 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/global01-input.svelte	tag-close.txt
+0:13 $0</a>
+2:3 $0</a>
+4:13 $0</b>
+6:3 $0</b>
+8:18 $0</b>
+10:7 $0</style>
+
+=== 81 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/id-dynamic-prefix01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</a>
+8:28 $0</a>
+10:28 $0</a>
+12:16 $0</a>
+14:7 $0</style>
+
+=== 81 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/id-dynamic-suffix01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</a>
+8:28 $0</a>
+10:28 $0</a>
+12:16 $0</a>
+14:7 $0</style>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/id-dynamic-universal01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</a>
+6:14 $0</a>
+8:14 $0</a>
+10:7 $0</style>
+
+=== 62 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/id01-input.svelte	tag-close.txt
+0:13 $0</a>
+2:3 $0</a>
+4:13 $0</b>
+6:18 $0</b>
+8:7 $0</style>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/recursive-loop01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:16 $0</a>
+
+=== 101 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id/class01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:3 $0</a>
+6:16 $0</b>
+8:16 $0</b>
+10:18 $0</b>
+12:27 $0</b>
+14:7 $0</style>
+
+=== 114 packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type/class01-input.svelte	tag-close.txt
+0:16 $0</a>
+2:16 $0</a>
+4:3 $0</a>
+6:18 $0</a>
+8:16 $0</b>
+10:16 $0</b>
+12:18 $0</b>
+14:28 $0</b>
+16:7 $0</style>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-slot-types/invalid/no-slot-types01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-slot-types/valid/has-slot-types-with-alias01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-slot-types/valid/has-slot-types01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-slot-types/valid/named-slot01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-slot-types/valid/no-slots01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-slot-types/valid/no-typescript01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-strict-events/valid/has-events-interface01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-strict-events/valid/has-events-type-alias01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-strict-events/valid/has-strict-events01-input.svelte	tag-close.txt
+0:31 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-strict-events/valid/no-typescript01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/experimental-require-strict-events/valid/script-module-context01-input.svelte	tag-close.txt
+0:35 $0</script>
+3:31 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/first-attribute-linebreak/invalid/below/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/first-attribute-linebreak/invalid/below/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/first-attribute-linebreak/invalid/beside/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/first-attribute-linebreak/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/first-attribute-linebreak/valid/below/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/first-attribute-linebreak/valid/beside/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/first-attribute-linebreak/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/multiline-never/test01-input.svelte	tag-close.txt
+7:1 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/multiline-never/test01-output.svelte	tag-close.txt
+5:12 $0</div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/self-closing/always/test-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/self-closing/always/test-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/self-closing/never/test-output.svelte	tag-close.txt
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/singleline-always/test01-input.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/singleline-always/test01-output.svelte	tag-close.txt
+3:1 $0</div>
+
+=== 35 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/test01-input.svelte	tag-close.txt
+0:5 $0</div>
+1:7 $0</div>
+2:4 div>
+
+=== 35 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/test01-output.svelte	tag-close.txt
+0:5 $0</div>
+1:7 $0</div>
+2:4 div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/test02-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/invalid/test02-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-new-line/valid/test01-input.svelte	tag-close.txt
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/invalid/closing-ignore/closing-ignore-input.svelte	tag-close.txt
+1:5 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/invalid/closing-ignore/closing-ignore-output.svelte	tag-close.txt
+1:3 $0</p>
+
+=== 22 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/invalid/end-ignore/end-ignore-input.svelte	tag-close.txt
+1:5 $0</p>
+2:3 $0</p>
+
+=== 22 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/invalid/end-ignore/end-ignore-output.svelte	tag-close.txt
+1:3 $0</p>
+2:3 $0</p>
+
+=== 22 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/invalid/start-ignore/start-ignore-output.svelte	tag-close.txt
+1:5 $0</p>
+2:3 $0</p>
+
+=== 24 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/invalid/test-01-input.svelte	tag-close.txt
+1:5 $0</p>
+6:1 $0</div>
+
+=== 24 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/invalid/test-01-output.svelte	tag-close.txt
+1:3 $0</p>
+6:1 $0</div>
+
+=== 24 packages/eslint-plugin-svelte/tests/fixtures/rules/html-closing-bracket-spacing/valid/test-01-input.svelte	tag-close.txt
+0:3 $0</p>
+7:3 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/all-quotes/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/all-quotes/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/all-quotes/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/all-quotes/test02-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/avoid-invalid-unquoted-in-html/inline-handlers-input.svelte	tag-close.txt
+0:8 $0</script>
+8:7 $0</style>
+
+=== 45 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/avoid-invalid-unquoted-in-html/inline-handlers-output.svelte	tag-close.txt
+0:8 $0</script>
+4:66 $0</div>
+8:7 $0</style>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/avoid-invalid-unquoted-in-html/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/avoid-invalid-unquoted-in-html/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/avoid-invalid-unquoted-in-html/test02-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/single/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/html-quotes/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/component-never/component-never-input.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/component-never/component-never-output.svelte	tag-close.txt
+1:5 $0</div>
+2:20 div>
+3:17 div>
+
+=== 27 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/math-never/svelte-never-input.svelte	tag-close.txt
+1:5 $0</svg>
+2:6 $0</math>
+
+=== 38 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/math-never/svelte-never-output.svelte	tag-close.txt
+1:5 $0</svg>
+2:6 $0</math>
+2:15 math>
+
+=== 22 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/normal-always/component-never-input.svelte	tag-close.txt
+1:5 $0</div>
+2:9 div>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/normal-always/component-never-output.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 22 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/normal-ignore/normal-any-input.svelte	tag-close.txt
+1:5 $0</div>
+3:9 div>
+
+=== 22 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/normal-ignore/normal-any-output.svelte	tag-close.txt
+1:5 $0</div>
+3:9 div>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/normal-never/component-never-input.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 23 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/normal-never/component-never-output.svelte	tag-close.txt
+1:5 $0</div>
+2:10 div>
+
+=== 70 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/presets/html/preset-html-input.svelte	tag-close.txt
+1:5 $0</div>
+5:7 $0</svg>
+5:15 svg>
+5:22 div>
+6:8 $0</math>
+6:17 div>
+
+=== 91 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/presets/html/preset-html-output.svelte	tag-close.txt
+1:5 $0</div>
+2:10 div>
+4:20 div>
+5:7 $0</svg>
+5:16 div>
+6:8 $0</math>
+6:16 math>
+6:23 div>
+
+=== 60 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/presets/none/preset-none-input.svelte	tag-close.txt
+1:5 $0</div>
+5:7 $0</svg>
+5:17 div>
+6:8 $0</math>
+6:18 div>
+
+=== 101 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/presets/none/preset-none-output.svelte	tag-close.txt
+1:5 $0</div>
+2:10 div>
+3:20 div>
+5:7 $0</svg>
+5:16 svg>
+5:23 div>
+6:8 $0</math>
+6:17 math>
+6:24 div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/svelte-never/svelte-never-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/svelte-never/svelte-never-output.svelte	tag-close.txt
+
+=== 38 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/svg-never/svelte-never-input.svelte	tag-close.txt
+1:5 $0</svg>
+2:6 $0</math>
+2:14 math>
+
+=== 48 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/svg-never/svelte-never-output.svelte	tag-close.txt
+1:5 $0</svg>
+1:14 svg>
+2:6 $0</math>
+2:14 math>
+
+=== 47 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/test01-input.svelte	tag-close.txt
+1:5 $0</div>
+3:17 $0</CustomElement>
+3:20 div>
+
+=== 22 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/test01-output.svelte	tag-close.txt
+1:5 $0</div>
+2:9 div>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/void-never/void-never-input.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/invalid/void-never/void-never-output.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/html-self-closing/valid/test01-input.svelte	tag-close.txt
+0:19 $0</div>
+1:8 div>
+2:6 $0</div>
+2:13 div>
+4:6 $0</svg>
+4:16 div>
+5:7 $0</math>
+5:15 math>
+5:22 div>
+
+=== 163 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/4-indent/test01-input.svelte	tag-close.txt
+1:8 $0</script>
+24:11 $0</button>
+30:1 $0</div>
+33:1 $0</div>
+36:1 $0</div>
+71:1 $0</button>
+74:2 div>
+76:2 div>
+78:2 div>
+82:1 $0</div>
+83:2 div>
+91:7 $0</style>
+
+=== 166 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/4-indent/test01-output.svelte	tag-close.txt
+1:8 $0</script>
+24:15 $0</button>
+30:1 $0</div>
+33:5 $0</div>
+36:9 $0</div>
+71:13 $0</button>
+74:14 div>
+76:10 div>
+78:6 div>
+82:5 $0</div>
+83:6 div>
+91:7 $0</style>
+
+=== 37 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/align-attributes-vertically/attrs01-input.svelte	tag-close.txt
+8:2 $0</div>
+19:2 $0</div>
+21:2 div>
+
+=== 37 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/align-attributes-vertically/attrs01-output.svelte	tag-close.txt
+8:7 $0</div>
+19:9 $0</div>
+21:4 div>
+
+=== 12 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-input.svelte	tag-close.txt
+14:3 $0</p>
+
+=== 12 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/declaration-tag-output.svelte	tag-close.txt
+14:5 $0</p>
+
+=== 142 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	tag-close.txt
+1:8 $0</script>
+9:4 $0</h1>
+12:4 $0</ul>
+14:4 $0</li>
+14:67 $0</a>
+16:2 li>
+16:6 ul>
+20:4 $0</ul>
+32:4 $0</li>
+32:67 $0</a>
+34:2 li>
+34:6 ul>
+
+=== 144 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-output.svelte	tag-close.txt
+1:8 $0</script>
+9:4 $0</h1>
+12:4 $0</ul>
+14:8 $0</li>
+14:71 $0</a>
+16:6 li>
+16:10 ul>
+20:4 $0</ul>
+32:8 $0</li>
+32:71 $0</a>
+34:6 li>
+34:10 ul>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/html-text02-input.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/html-text02-output.svelte	tag-close.txt
+1:5 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/import-declaration01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/import-declaration01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/indent-script/indent-script-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/indent-script/indent-script-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-array01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-array01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary02-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary02-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary03-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary03-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-block01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-block01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-break01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-break01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-call01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-call01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-class01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-class01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-conditional01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-conditional01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-do-while01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-do-while01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-input.svelte	tag-close.txt
+1:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-output.svelte	tag-close.txt
+1:25 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-expr01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-expr01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-for01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-for01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-function01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-function01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-if01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-if01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import01-input.svelte	tag-close.txt
+1:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import01-output.svelte	tag-close.txt
+1:25 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import02-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import02-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-member01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-member01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-methods01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-methods01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-prop01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-prop01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-switch01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-switch01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-try01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-try01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-unary01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-unary01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-yield-expression01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-yield-expression01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 85 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/style-directive01-input.svelte	tag-close.txt
+1:8 $0</script>
+8:1 $0</div>
+19:1 $0</div>
+28:1 $0</div>
+35:1 $0</div>
+44:1 $0</div>
+
+=== 85 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/style-directive01-output.svelte	tag-close.txt
+1:8 $0</script>
+8:1 $0</div>
+19:1 $0</div>
+28:1 $0</div>
+35:1 $0</div>
+44:1 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/switch-case/script-switch01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/switch-case/script-switch01-output.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 163 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test01-input.svelte	tag-close.txt
+1:8 $0</script>
+24:11 $0</button>
+30:1 $0</div>
+33:1 $0</div>
+36:1 $0</div>
+71:1 $0</button>
+74:2 div>
+76:2 div>
+78:2 div>
+82:1 $0</div>
+83:2 div>
+91:7 $0</style>
+
+=== 163 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test01-output.svelte	tag-close.txt
+1:8 $0</script>
+24:12 $0</button>
+30:1 $0</div>
+33:2 $0</div>
+36:3 $0</div>
+71:4 $0</button>
+74:5 div>
+76:4 div>
+78:3 div>
+82:2 $0</div>
+83:3 div>
+91:7 $0</style>
+
+=== 166 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test02-input.svelte	tag-close.txt
+1:8 $0</script>
+24:15 $0</button>
+30:1 $0</div>
+33:5 $0</div>
+36:9 $0</div>
+71:13 $0</button>
+74:14 div>
+76:10 div>
+78:6 div>
+82:5 $0</div>
+83:6 div>
+91:7 $0</style>
+
+=== 163 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test02-output.svelte	tag-close.txt
+1:8 $0</script>
+24:12 $0</button>
+30:1 $0</div>
+33:2 $0</div>
+36:3 $0</div>
+71:4 $0</button>
+74:5 div>
+76:4 div>
+78:3 div>
+82:2 $0</div>
+83:3 div>
+91:7 $0</style>
+
+=== 163 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/test01-input.svelte	tag-close.txt
+1:8 $0</script>
+24:11 $0</button>
+30:1 $0</div>
+33:1 $0</div>
+36:1 $0</div>
+71:1 $0</button>
+74:2 div>
+76:2 div>
+78:2 div>
+82:1 $0</div>
+83:2 div>
+91:7 $0</style>
+
+=== 163 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/test01-output.svelte	tag-close.txt
+1:8 $0</script>
+24:13 $0</button>
+30:1 $0</div>
+33:3 $0</div>
+36:5 $0</div>
+71:7 $0</button>
+74:8 div>
+76:6 div>
+78:4 div>
+82:3 $0</div>
+83:4 div>
+91:7 $0</style>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion04-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion04-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes04-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes04-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-instantiation-expression01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-instantiation-expression01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-satisfies-operators01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-satisfies-operators01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-export01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-export01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-static-block01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-static-block01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-template-literal-type01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-template-literal-type01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union02-output.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 37 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/valid/inline-style-tag-input.svelte	tag-close.txt
+0:5 $0</svg>
+1:9 $0</style>
+6:4 svg>
+
+=== 35 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/valid/pug01-input.svelte	tag-close.txt
+1:8 $0</script>
+5:21 $0</template>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/max-attributes-per-line/invalid/max3/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+10:25 $0</button>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/max-attributes-per-line/invalid/max3/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+11:25 $0</button>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/max-attributes-per-line/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+13:11 $0</button>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/max-attributes-per-line/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+19:13 $0</button>
+
+=== 71 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/invalid/all-blocks-exceed/all01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:5 $0</div>
+7:5 $0</div>
+8:5 $0</div>
+10:7 $0</style>
+
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/invalid/mixed-comment-code/mixed01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:7 $0</style>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/invalid/script-too-long/script01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:4 $0</h1>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/invalid/skip-not-enough/skip01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:5 $0</div>
+
+=== 43 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/invalid/style-too-long/style01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+6:7 $0</style>
+
+=== 111 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/invalid/template-too-long/template01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+5:3 $0</p>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+12:7 $0</style>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/valid/default-input.svelte	tag-close.txt
+0:8 $0</script>
+7:29 $0</button>
+11:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/valid/empty-block/empty01-input.svelte	tag-close.txt
+0:8 $0</script>
+3:5 $0</div>
+5:7 $0</style>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/valid/no-style/no-style01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 45 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/valid/only-style/only-style01-input.svelte	tag-close.txt
+0:8 $0</script>
+12:4 $0</h1>
+14:7 $0</style>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/valid/skip-blank-lines/skip-blank01-input.svelte	tag-close.txt
+0:8 $0</script>
+10:29 $0</button>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/valid/skip-both/skip-both01-input.svelte	tag-close.txt
+0:8 $0</script>
+14:29 $0</button>
+16:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/max-lines-per-block/valid/skip-comments/skip-comments01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:5 $0</div>
+8:7 $0</style>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/snippet-render01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/snippet-render01-output.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/snippet-render01-output.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/declaration-tag-output.svelte	tag-close.txt
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+18:5 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+18:5 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/valid/always/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+18:5 $0</div>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/no-add-event-listener/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+36:26 $0</button>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-add-event-listener/invalid/typescript01-input.svelte	tag-close.txt
+0:18 $0</script>
+9:5 $0</div>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/no-add-event-listener/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+18:26 $0</button>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-const-tags/invalid/const01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-const-tags/invalid/const01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-const-tags/valid/declaration-tag-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug01-input.svelte	tag-close.txt
+0:8 $0</script>
+12:4 $0</h1>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-at-debug-tags/invalid/debug02-input.svelte	tag-close.txt
+0:8 $0</script>
+12:4 $0</h1>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/invalid/checkbox-bind-value-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/invalid/radio-bind-value-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-checked.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/checkbox-bind-group.svelte	tag-close.txt
+0:8 $0</script>
+5:8 $0</label>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/dynamic-type.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/no-bind.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/other-input-type.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-bind-value-on-checkable-inputs/valid/radio-bind-group.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/cjs/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/cts/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/js/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/jsx/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/mjs/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/mts/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/ts/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/invalid/tsx/Foo.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 11 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/valid/declaration-sibling-d-svelte/Bar.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 27 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/valid/different-module/Foo.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 27 packages/eslint-plugin-svelte/tests/fixtures/rules/no-conflicting-module-names/valid/no-sibling/Foo.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</p>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/invalid/chain01-input.svelte	tag-close.txt
+0:8 $0</script>
+11:19 $0</p>
+
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/invalid/remove-text01-input.svelte	tag-close.txt
+0:8 $0</script>
+11:21 $0</div>
+
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/invalid/remove01-input.svelte	tag-close.txt
+0:8 $0</script>
+12:22 $0</div>
+
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/invalid/well-known-method01-input.svelte	tag-close.txt
+0:8 $0</script>
+23:21 $0</div>
+
+=== 31 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/invalid/well-known-prop01-input.svelte	tag-close.txt
+0:8 $0</script>
+11:21 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/computed-member01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:21 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/non-bind-this01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/non-element01-input.svelte	tag-close.txt
+0:8 $0</script>
+11:29 $0</MyComponent>
+12:53 $0</svelte:component>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/remove-text01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:21 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/remove01-input.svelte	tag-close.txt
+0:8 $0</script>
+9:22 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/unknown-method01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:21 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/unknown-prop01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:21 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dom-manipulating/valid/unknown-var01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 42 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-else-if-blocks/invalid/simple-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:6 $0</div>
+7:6 $0</div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/inline-expression-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/modifier-input.svelte	tag-close.txt
+
+=== 61 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/multiple-element-input.svelte	tag-close.txt
+0:31 $0</div>
+1:32 $0</div>
+7:3 div>
+8:19 $0</div>
+14:3 div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/invalid/test02-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-on-directives/valid/test02-input.svelte	tag-close.txt
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-style-properties/invalid/ternary01-input.svelte	tag-close.txt
+0:8 $0</script>
+9:1 $0</div>
+
+=== 73 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-style-properties/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:57 $0</div>
+6:62 $0</div>
+9:51 $0</div>
+10:56 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-style-properties/valid/empty01-input.svelte	tag-close.txt
+0:8 $0</script>
+3:14 $0</div>
+4:11 $0</div>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-style-properties/valid/ternary01-input.svelte	tag-close.txt
+0:8 $0</script>
+9:1 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-style-properties/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:57 $0</div>
+6:62 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-style-properties/valid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+4:60 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/inline-expression-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/multiple-element-input.svelte	tag-close.txt
+0:8 $0</script>
+4:21 $0</div>
+5:22 $0</div>
+11:3 div>
+12:14 $0</div>
+18:3 div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/invalid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/inline-expression-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dupe-use-directives/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/bool-slot01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/literal-slot01-output.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/multi-report01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/recursive-loop01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-dynamic-slot-name/invalid/var-slot01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/invalid/svelte-config-from-parser-options/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/invalid/test02/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test01/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test02/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test03/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test04/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test05/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test06/+page.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test07/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test08/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test09/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-export-load-in-svelte-module-in-kit-pages/valid/test10/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-goto-without-base/invalid/aliased-goto01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-goto-without-base/invalid/base-not-prefixed01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-goto-without-base/invalid/no-base01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-goto-without-base/valid/absolute-uri01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-goto-without-base/valid/base-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-goto-without-base/valid/base-prefixed01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-ignored-unsubscribe/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-ignored-unsubscribe/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-ignored-unsubscribe/valid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-ignored-unsubscribe/valid/test03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 46 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inline-styles/invalid/disallowed-transitions/transition01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:22 $0</span>
+6:50 $0</span>
+
+=== 15 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inline-styles/invalid/style-attribute01-input.svelte	tag-close.txt
+0:30 $0</span>
+
+=== 15 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inline-styles/valid/class-attribute01-input.svelte	tag-close.txt
+0:23 $0</span>
+
+=== 15 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inline-styles/valid/class-directive01-input.svelte	tag-close.txt
+0:23 $0</span>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inner-declarations/invalid/both/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inner-declarations/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-inspect/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/goto-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/goto-no-base01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/link-base-not-as-prefix01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:25 $0</a>
+5:25 $0</a>
+
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/link-no-base01-input.svelte	tag-close.txt
+0:8 $0</script>
+3:15 $0</a>
+4:17 $0</a>
+5:22 $0</a>
+6:16 $0</a>
+7:21 $0</a>
+
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/link-with-fragment01-input.svelte	tag-close.txt
+0:8 $0</script>
+3:23 $0</a>
+4:25 $0</a>
+5:30 $0</a>
+6:16 $0</a>
+7:28 $0</a>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/pushState-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/pushState-base-not-as-prefix01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/pushState-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/pushState-no-base01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/replaceState-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/replaceState-base-not-as-prefix01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/replaceState-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/invalid/replaceState-no-base01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/goto-base-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/goto-base-prefixed01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/ignoreGoto/goto-ignored01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 36 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/ignoreLinks/link-ignored01-input.svelte	tag-close.txt
+0:15 $0</a>
+1:17 $0</a>
+2:22 $0</a>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/ignorePushState/pushState-ignored01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/ignoreReplaceState/replaceState-ignored01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 153 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/link-absolute-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:28 $0</a>
+5:29 $0</a>
+6:30 $0</a>
+7:31 $0</a>
+8:35 $0</a>
+9:36 $0</a>
+10:35 $0</a>
+11:36 $0</a>
+12:37 $0</a>
+13:34 $0</a>
+14:25 $0</a>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/link-base-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:26 $0</a>
+5:26 $0</a>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/link-base-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:31 $0</a>
+5:31 $0</a>
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/link-base-prefixed01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:25 $0</a>
+8:25 $0</a>
+9:17 $0</a>
+10:17 $0</a>
+
+=== 101 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/link-fragment-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:12 $0</a>
+5:19 $0</a>
+6:21 $0</a>
+7:26 $0</a>
+8:24 $0</a>
+9:24 $0</a>
+10:21 $0</a>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/pushState-base-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/pushState-base-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/pushState-base-prefixed01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/pushState-empty-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/replaceState-base-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/replaceState-base-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/replaceState-base-prefixed01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-base/valid/replaceState-empty-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-nullish-resolved-pathname-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-partial-resolve01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-resolved-pathname-wrong-module01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-string-prop01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-ternary-resolve-absolute01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-ternary-resolve-empty01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-ternary-resolve-plain01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/goto-unresolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 36 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-absolute-url-invalid-operator01-input.svelte	tag-close.txt
+0:41 $0</a>
+1:41 $0</a>
+2:37 $0</a>
+
+=== 24 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-fragment-url-invalid-operator01-input.svelte	tag-close.txt
+0:30 $0</a>
+1:30 $0</a>
+
+=== 141 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-nullish-like-literal01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:20 $0</a>
+6:15 $0</a>
+7:14 $0</a>
+8:14 $0</a>
+9:22 $0</a>
+10:17 $0</a>
+11:25 $0</a>
+12:20 $0</a>
+13:19 $0</a>
+14:19 $0</a>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-partial-asset01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:33 $0</a>
+5:33 $0</a>
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-partial-resolve01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:35 $0</a>
+8:35 $0</a>
+9:16 $0</a>
+10:10 $0</a>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-resolved-pathname-wrong-module01-input.svelte	tag-close.txt
+0:18 $0</script>
+10:10 $0</a>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-string-prop01-input.svelte	tag-close.txt
+0:18 $0</script>
+8:10 $0</a>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-ternary-asset-plain01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:45 $0</a>
+7:45 $0</a>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-ternary-resolve-plain01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:47 $0</a>
+9:47 $0</a>
+10:38 $0</a>
+11:14 $0</a>
+12:46 $0</a>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-unresolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+10:10 $0</a>
+
+=== 89 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-with-fragment01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:23 $0</a>
+6:25 $0</a>
+7:30 $0</a>
+8:16 $0</a>
+9:10 $0</a>
+10:28 $0</a>
+
+=== 89 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/link-without-resolve01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:15 $0</a>
+6:17 $0</a>
+7:22 $0</a>
+8:16 $0</a>
+9:10 $0</a>
+10:21 $0</a>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/pushState-partial-resolve01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/pushState-resolved-pathname-wrong-module01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/pushState-string-prop01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/pushState-ternary-resolve-absolute01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/pushState-ternary-resolve-plain01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/pushState-unresolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/recursive-loop01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:16 $0</a>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/replaceState-partial-resolve01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/replaceState-resolved-pathname-wrong-module01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/replaceState-string-prop01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/replaceState-ternary-resolve-absolute01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/replaceState-ternary-resolve-plain01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/invalid/replaceState-unresolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/goto-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/goto-resolve-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/goto-resolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/goto-resolved-pathname02-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/goto-resolved01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/goto-ternary-both-resolve01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 182 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-absolute-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:28 $0</a>
+8:29 $0</a>
+9:30 $0</a>
+10:31 $0</a>
+11:35 $0</a>
+12:36 $0</a>
+13:35 $0</a>
+14:36 $0</a>
+15:37 $0</a>
+16:34 $0</a>
+17:25 $0</a>
+18:16 $0</a>
+19:10 $0</a>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-asset-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:25 $0</a>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-asset01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:25 $0</a>
+7:16 $0</a>
+
+=== 130 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-fragment-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:12 $0</a>
+8:19 $0</a>
+9:21 $0</a>
+10:26 $0</a>
+11:24 $0</a>
+12:24 $0</a>
+13:21 $0</a>
+14:16 $0</a>
+15:10 $0</a>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:33 $0</a>
+
+=== 69 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-nullish-resolved-pathname-input.svelte	tag-close.txt
+0:18 $0</script>
+13:14 $0</a>
+14:14 $0</a>
+15:16 $0</a>
+16:10 $0</a>
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-nullish01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:20 $0</a>
+7:15 $0</a>
+8:14 $0</a>
+9:14 $0</a>
+10:10 $0</a>
+
+=== 56 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-nullish02-input.svelte	tag-close.txt
+0:18 $0</script>
+10:14 $0</a>
+11:14 $0</a>
+12:10 $0</a>
+
+=== 117 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-rel-external01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:34 $0</a>
+8:36 $0</a>
+9:31 $0</a>
+10:25 $0</a>
+11:36 $0</a>
+12:34 $0</a>
+13:25 $0</a>
+14:54 $0</a>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-resolve-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:25 $0</a>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-resolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+10:10 $0</a>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-resolved-pathname02-input.svelte	tag-close.txt
+0:18 $0</script>
+6:10 $0</a>
+
+=== 52 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-resolved01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:27 $0</a>
+8:16 $0</a>
+9:10 $0</a>
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-ternary-absolute-fragment01-input.svelte	tag-close.txt
+0:8 $0</script>
+6:57 $0</a>
+7:40 $0</a>
+8:51 $0</a>
+9:14 $0</a>
+10:42 $0</a>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-ternary-resolve-absolute01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:62 $0</a>
+9:62 $0</a>
+10:66 $0</a>
+11:14 $0</a>
+12:47 $0</a>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-ternary-resolve-asset01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:54 $0</a>
+9:54 $0</a>
+10:52 $0</a>
+11:14 $0</a>
+12:49 $0</a>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-ternary-resolve-fragment01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:51 $0</a>
+9:51 $0</a>
+10:44 $0</a>
+11:14 $0</a>
+12:49 $0</a>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/link-ternary-resolve-nullish01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:45 $0</a>
+9:45 $0</a>
+10:39 $0</a>
+11:14 $0</a>
+12:48 $0</a>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/pushState-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/pushState-resolve-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/pushState-resolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/pushState-resolved-pathname02-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/pushState-resolved01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/pushState-ternary-resolve-empty01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/replaceState-namespace-import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/replaceState-resolve-aliased01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/replaceState-resolved-pathname01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/replaceState-resolved-pathname02-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/replaceState-resolved01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-navigation-without-resolve/valid/replaceState-ternary-resolve-empty01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 38 packages/eslint-plugin-svelte/tests/fixtures/rules/no-nested-style-tag/invalid/nested-in-element-input.svelte	tag-close.txt
+0:5 $0</div>
+1:8 $0</style>
+1:27 div>
+
+=== 15 packages/eslint-plugin-svelte/tests/fixtures/rules/no-nested-style-tag/invalid/nested-in-snippet-input.svelte	tag-close.txt
+1:8 $0</style>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/no-nested-style-tag/valid/no-style-input.svelte	tag-close.txt
+0:5 $0</div>
+1:4 $0</p>
+1:11 div>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/no-nested-style-tag/valid/top-level-style-input.svelte	tag-close.txt
+0:5 $0</div>
+1:4 $0</p>
+1:11 div>
+4:7 $0</style>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/array01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/class01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/object01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/string01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/svelte5/array01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/svelte5/class01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/svelte5/object01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/svelte5/string01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/svelte5/value01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/invalid/value01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/bind01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/function01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/null01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/svelte5/function01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-not-function-handler/valid/svelte5/null01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-object-in-text-mustaches/invalid/array01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-object-in-text-mustaches/invalid/class01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-object-in-text-mustaches/invalid/function01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-object-in-text-mustaches/invalid/object01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-object-in-text-mustaches/valid/object01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-object-in-text-mustaches/valid/string01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-raw-special-elements/invalid/test01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-raw-special-elements/invalid/test01-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-raw-special-elements/valid/test01-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-reactive-functions/valid/test01-input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 72 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/invalid/array-input.svelte	tag-close.txt
+0:4 $0</h1>
+1:4 $0</h2>
+2:4 $0</h3>
+3:4 $0</h4>
+4:4 $0</h5>
+5:4 $0</h6>
+
+=== 242 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/invalid/object-input.svelte	tag-close.txt
+0:4 $0</h1>
+1:4 $0</h2>
+2:4 $0</h3>
+3:4 $0</h4>
+4:4 $0</h5>
+5:4 $0</h6>
+7:9 $0</marquee>
+9:24 $0</marquee>
+11:93 $0</marquee>
+12:31 $0</marquee>
+12:56 marquee>
+15:5 $0</div>
+16:10 $0</marquee>
+16:52 div>
+19:5 $0</div>
+20:5 $0</h6>
+20:26 div>
+
+=== 304 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/valid/array-input.svelte	tag-close.txt
+0:48 $0</div>
+1:50 $0</div>
+2:3 $0</p>
+3:4 $0</ul>
+4:5 $0</li>
+4:14 ul>
+5:5 $0</li>
+5:18 ul>
+7:7 $0</table>
+8:5 $0</tr>
+9:6 $0</td>
+9:20 tr>
+10:6 $0</td>
+10:20 tr>
+11:3 table>
+12:5 $0</tr>
+13:6 $0</td>
+13:20 tr>
+14:6 $0</td>
+14:20 tr>
+15:3 table>
+17:30 $0</a>
+18:6 $0</form>
+19:20 $0</label>
+19:33 form>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/invalid/ternary01-input.svelte	tag-close.txt
+0:8 $0</script>
+9:1 $0</div>
+
+=== 102 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:63 $0</div>
+5:61 $0</div>
+11:1 $0</div>
+19:1 $0</div>
+22:64 $0</div>
+23:64 $0</div>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/valid/ternary01-input.svelte	tag-close.txt
+0:8 $0</script>
+9:1 $0</div>
+
+=== 87 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:28 $0</div>
+5:31 $0</div>
+6:69 $0</div>
+12:1 $0</div>
+15:70 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-shorthand-style-property-overrides/valid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+4:68 $0</div>
+5:68 $0</div>
+
+=== 95 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-input.svelte	tag-close.txt
+1:5 $0</div>
+2:19 div>
+3:18 div>
+4:20 div>
+6:13 div>
+8:15 div>
+9:18 div>
+10:16 div>
+11:16 div>
+
+=== 93 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/invalid/test01-output.svelte	tag-close.txt
+1:5 $0</div>
+2:17 div>
+3:17 div>
+4:17 div>
+5:17 div>
+6:17 div>
+7:17 div>
+8:15 div>
+9:15 div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-spaces-around-equal-signs-in-attribute/valid/test-01-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal04-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal05-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal06-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/invalid/no-svelte-internal07-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-svelte-internal/valid/no-svelte-internal01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 76 packages/eslint-plugin-svelte/tests/fixtures/rules/no-target-blank/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:46 $0</a>
+5:71 $0</a>
+6:39 $0</a>
+7:31 $0</a>
+8:61 $0</a>
+
+=== 12 packages/eslint-plugin-svelte/tests/fixtures/rules/no-target-blank/valid/allow-referrer/allow-referrer-test01-input.svelte	tag-close.txt
+0:61 $0</a>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/no-target-blank/valid/enforce-dynamic-links/enforce-dynamic-links-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:31 $0</a>
+
+=== 151 packages/eslint-plugin-svelte/tests/fixtures/rules/no-target-blank/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</a>
+5:8 $0</a>
+6:10 $0</a>
+7:30 $0</a>
+8:15 $0</a>
+9:57 $0</a>
+10:72 $0</a>
+11:31 $0</a>
+12:57 $0</a>
+13:34 $0</a>
+14:60 $0</a>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/env01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/env02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/env03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards04-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards05-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards06-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards07-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/guards08-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/in-template01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/invalid/test03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/complex-guards01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:6 $0</div>
+
+=== 42 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/complex-guards02-input.svelte	tag-close.txt
+0:8 $0</script>
+6:6 $0</div>
+9:6 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/effect01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/env-guards01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/env01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/env02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/env03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards04-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards05-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards06-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards07-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/guards08-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/in-template01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/in-template02-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/in-template03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/on-mount01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/state-generic-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-top-level-browser-globals/valid/ts01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/ignoreComments/test01-input.svelte	tag-close.txt
+1:8 $0</script>
+22:6 $0</span>
+25:6 $0</span>
+29:6 $0</span>
+32:6 $0</span>
+33:10 $0</span>
+33:17 span>
+
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/ignoreComments/test01-output.svelte	tag-close.txt
+1:8 $0</script>
+22:6 $0</span>
+25:6 $0</span>
+29:6 $0</span>
+32:6 $0</span>
+33:10 $0</span>
+33:17 span>
+
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/skipBlankLines/test01-output.svelte	tag-close.txt
+1:8 $0</script>
+22:6 $0</span>
+25:6 $0</span>
+29:6 $0</span>
+32:6 $0</span>
+33:10 $0</span>
+33:17 span>
+
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/test01-output.svelte	tag-close.txt
+1:8 $0</script>
+22:6 $0</span>
+25:6 $0</span>
+29:6 $0</span>
+32:6 $0</span>
+33:10 $0</span>
+33:17 span>
+
+=== 61 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+21:6 $0</span>
+24:6 $0</span>
+28:6 $0</span>
+
+=== 133 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unknown-style-directive-property/invalid/ignoreProperties/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:31 $0</div>
+8:19 $0</div>
+9:21 $0</div>
+10:15 $0</div>
+11:21 $0</div>
+12:15 $0</div>
+13:25 $0</div>
+14:25 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unknown-style-directive-property/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:31 $0</div>
+6:19 $0</div>
+
+=== 88 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unknown-style-directive-property/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:23 $0</div>
+6:17 $0</div>
+7:32 $0</div>
+8:25 $0</div>
+10:7 $0</style>
+
+=== 86 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unknown-style-directive-property/valid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+4:38 $0</div>
+5:37 $0</div>
+6:36 $0</div>
+7:41 $0</div>
+8:21 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/invalid/additional-class-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/invalid/allow-reassign-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/invalid/basic-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/invalid/import-alias-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/valid/additional-class-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/valid/allow-reassign-bind1-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/valid/allow-reassign-bind2-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/valid/allow-reassign-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unnecessary-state-wrap/valid/basic-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/allowed-class-names/partially-allowed-class-name01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:20 $0</span>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/class-directive01-input.svelte	tag-close.txt
+0:24 $0</div>
+2:27 $0</span>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/duplicated-class-name-input.svelte	tag-close.txt
+0:23 $0</div>
+2:24 $0</span>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/multiline-class-names01-input.svelte	tag-close.txt
+1:37 $0</div>
+8:4 $0</span>
+11:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/multiple-class-names01-input.svelte	tag-close.txt
+0:37 $0</div>
+2:57 $0</span>
+4:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/same-name-id01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:7 $0</style>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/unused-class-name01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/invalid/used-unrelated-class-name01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/adjacent-sibling-combinator01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/allowed-class-names/allowed-class-name01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:18 $0</span>
+
+=== 53 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/child-combinator01-input.svelte	tag-close.txt
+0:23 $0</div>
+1:24 $0</div>
+1:31 div>
+4:7 $0</style>
+
+=== 53 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/descendant-combinator01-input.svelte	tag-close.txt
+0:23 $0</div>
+1:24 $0</div>
+1:31 div>
+4:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/general-sibling-combinator01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:7 $0</style>
+
+=== 78 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/invalid-style01-input.svelte	tag-close.txt
+0:23 $0</div>
+1:25 $0</div>
+1:32 div>
+3:27 $0</span>
+3:35 div>
+6:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/multiple-class-names01-input.svelte	tag-close.txt
+0:37 $0</div>
+2:40 $0</span>
+4:7 $0</style>
+
+=== 27 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/no-class-name01-input.svelte	tag-close.txt
+0:5 $0</div>
+2:6 $0</span>
+
+=== 59 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/pseudo-classes01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:29 $0</span>
+4:29 $0</span>
+6:7 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/pseudo-elements01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:7 $0</style>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/scss-class-name01-input.svelte	tag-close.txt
+0:23 $0</div>
+1:24 $0</div>
+1:31 div>
+3:26 $0</span>
+3:34 div>
+6:19 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/selector-list01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:7 $0</style>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/unknown-lang01-input.svelte	tag-close.txt
+0:23 $0</div>
+1:25 $0</div>
+1:32 div>
+3:27 $0</span>
+3:35 div>
+6:27 $0</style>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-class-name/valid/used-class-name01-input.svelte	tag-close.txt
+0:23 $0</div>
+2:25 $0</span>
+4:7 $0</style>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/alias-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/builtin-shadow-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/builtin-types-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/class-props-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/custom-config-combination-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/extends-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/generic-props-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/ignore-external-type-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/ignore-property-patterns-custom-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/ignored-type-patterns-custom-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/imported-type-check-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/imported-type-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/index-signature-no-rest-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/intersection-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/multiple-extends-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/nested-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/optional-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/parent-interface-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/simple-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/unused-index-signature-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/alias-input.svelte	tag-close.txt
+0:18 $0</script>
+9:4 $0</h1>
+10:28 $0</div>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/any-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/assignment-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/basic-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/bindable-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/builtin-types-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/component-props-any-input.svelte	tag-close.txt
+0:18 $0</script>
+10:3 $0</p>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/computed-member-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/computed-property-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/conditional-type-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/custom-config-combination-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 54 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/default-value-input.svelte	tag-close.txt
+0:18 $0</script>
+8:27 $0</div>
+9:6 $0</div>
+12:3 div>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/extends-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignore-external-type-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignore-property-patterns-custom-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignore-property-patterns-default-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignored-type-patterns-custom-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignored-type-patterns-custom2-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/imported-type-default-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/index-signature-rest-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/intersection-type-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/js-basic-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/js-jsdoc-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/js-no-types-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/member-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/module-script-input.svelte	tag-close.txt
+0:25 $0</script>
+7:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/multiple-index-signatures-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/nested-props-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 42 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/nested-props2-input.svelte	tag-close.txt
+0:18 $0</script>
+13:26 $0</GenericPopout>
+
+=== 42 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/nested-props3-input.svelte	tag-close.txt
+0:18 $0</script>
+15:43 $0</GenericPopout>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/nested-props4-input.svelte	tag-close.txt
+0:18 $0</script>
+15:38 $0</GenericPopout>
+16:43 $0</GenericPopout>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/nested-unused2-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/new-expression-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/optional-props-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/record-type-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/recursive-type-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/rename-unused-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/rest-and-index-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/rest-with-index-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested1-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested2-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested3-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested5-input.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-root1-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-root3-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 77 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/template-usage-input.svelte	tag-close.txt
+0:18 $0</script>
+9:4 $0</h1>
+10:3 $0</p>
+11:4 $0</ul>
+13:6 $0</li>
+13:14 ul>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ts-basic-input.svelte	tag-close.txt
+0:18 $0</script>
+14:3 $0</p>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/typed-props-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/union-type-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/used-index-signature-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/html-comment-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/html-comment-svelte4-input.svelte	tag-close.txt
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore01-input.svelte	tag-close.txt
+0:5 $0</div>
+5:22 $0</label>
+5:29 div>
+6:21 div>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore01-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+5:22 $0</label>
+5:29 div>
+6:21 div>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore02-input.svelte	tag-close.txt
+0:5 $0</div>
+5:22 $0</label>
+5:29 div>
+6:21 div>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore02-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+5:22 $0</label>
+5:29 div>
+6:21 div>
+
+=== 138 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore03-input.svelte	tag-close.txt
+0:5 $0</div>
+4:22 $0</label>
+4:29 div>
+5:21 div>
+8:22 $0</label>
+8:29 div>
+9:21 div>
+12:5 $0</div>
+16:22 $0</label>
+16:29 div>
+17:21 div>
+
+=== 138 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore03-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+4:22 $0</label>
+4:29 div>
+5:21 div>
+8:22 $0</label>
+8:29 div>
+9:21 div>
+12:5 $0</div>
+16:22 $0</label>
+16:29 div>
+17:21 div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/missing-code-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/script-comment01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang01-input.svelte	tag-close.txt
+0:17 $0</div>
+5:22 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang02-input.svelte	tag-close.txt
+0:17 $0</div>
+5:22 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang03-input.svelte	tag-close.txt
+0:17 $0</div>
+5:19 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang04-input.svelte	tag-close.txt
+0:17 $0</div>
+5:19 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang05-input.svelte	tag-close.txt
+0:17 $0</div>
+5:19 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/style-lang06-input.svelte	tag-close.txt
+0:17 $0</div>
+5:21 $0</style>
+
+=== 48 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/transform-test-input.svelte	tag-close.txt
+0:8 $0</script>
+11:17 $0</div>
+16:22 $0</style>
+
+=== 48 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/transform-test-svelte4-input.svelte	tag-close.txt
+0:8 $0</script>
+11:17 $0</div>
+16:22 $0</style>
+
+=== 26 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/element-ignore01-input.svelte	tag-close.txt
+1:19 $0</span>
+2:25 span>
+
+=== 26 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/element-ignore01-svelte4-input.svelte	tag-close.txt
+1:19 $0</span>
+2:25 span>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/has-error-svelte4-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/html-comment-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/html-comment-svelte4-input.svelte	tag-close.txt
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/reactive-component-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/script-comment-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 15 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang01-input.svelte	tag-close.txt
+3:7 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang02-input.svelte	tag-close.txt
+0:17 $0</div>
+5:22 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang03-input.svelte	tag-close.txt
+0:17 $0</div>
+5:19 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang04-input.svelte	tag-close.txt
+0:17 $0</div>
+5:19 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang05-input.svelte	tag-close.txt
+0:17 $0</div>
+5:19 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang06-input.svelte	tag-close.txt
+0:17 $0</div>
+5:21 $0</style>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/style-lang07-input.svelte	tag-close.txt
+0:17 $0</div>
+5:22 $0</style>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore-comma-separated-input.svelte	tag-close.txt
+1:22 $0</div>
+2:21 $0</label>
+2:28 div>
+3:20 div>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore-note-input.svelte	tag-close.txt
+1:22 $0</div>
+2:21 $0</label>
+2:28 div>
+3:20 div>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore01-input.svelte	tag-close.txt
+1:22 $0</div>
+2:21 $0</label>
+2:28 div>
+3:20 div>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore01-svelte4-input.svelte	tag-close.txt
+1:22 $0</div>
+2:21 $0</label>
+2:28 div>
+3:20 div>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore02-input.svelte	tag-close.txt
+2:22 $0</div>
+3:21 $0</label>
+3:28 div>
+4:20 div>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore02-svelte4-input.svelte	tag-close.txt
+2:22 $0</div>
+3:21 $0</label>
+3:28 div>
+4:20 div>
+
+=== 101 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore03-input.svelte	tag-close.txt
+2:22 $0</div>
+3:21 $0</label>
+3:28 div>
+4:20 div>
+8:22 $0</div>
+9:21 $0</label>
+9:28 div>
+10:20 div>
+
+=== 101 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore03-svelte4-input.svelte	tag-close.txt
+2:22 $0</div>
+3:21 $0</label>
+3:28 div>
+4:20 div>
+8:22 $0</div>
+9:21 $0</label>
+9:28 div>
+10:20 div>
+
+=== 111 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore04-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+7:5 $0</div>
+12:9 div>
+13:22 $0</label>
+13:29 div>
+14:21 div>
+
+=== 111 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore04-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+7:5 $0</div>
+12:9 div>
+13:22 $0</label>
+13:29 div>
+14:21 div>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore05-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore05-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+
+=== 111 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore06-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+7:5 $0</div>
+12:9 div>
+13:22 $0</label>
+13:29 div>
+14:21 div>
+
+=== 111 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore06-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+7:5 $0</div>
+12:9 div>
+13:22 $0</label>
+13:29 div>
+14:21 div>
+
+=== 377 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore07-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+7:5 $0</div>
+10:22 $0</label>
+10:29 div>
+11:21 div>
+13:22 $0</label>
+13:29 div>
+14:21 div>
+16:22 $0</label>
+16:29 div>
+17:21 div>
+20:5 $0</div>
+23:22 $0</label>
+23:29 div>
+24:21 div>
+26:22 $0</label>
+26:29 div>
+27:21 div>
+30:5 $0</div>
+33:22 $0</label>
+33:29 div>
+34:21 div>
+37:5 $0</div>
+40:22 $0</label>
+40:29 div>
+41:21 div>
+
+=== 377 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore07-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+3:22 $0</label>
+3:29 div>
+4:21 div>
+7:5 $0</div>
+10:22 $0</label>
+10:29 div>
+11:21 div>
+13:22 $0</label>
+13:29 div>
+14:21 div>
+16:22 $0</label>
+16:29 div>
+17:21 div>
+20:5 $0</div>
+23:22 $0</label>
+23:29 div>
+24:21 div>
+26:22 $0</label>
+26:29 div>
+27:21 div>
+30:5 $0</div>
+33:22 $0</label>
+33:29 div>
+34:21 div>
+37:5 $0</div>
+40:22 $0</label>
+40:29 div>
+41:21 div>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/ts-lang01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-children-snippet/invalid/children-snippet01-input.svelte	tag-close.txt
+0:5 $0</Foo>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-children-snippet/valid/implicit-snippet01-input.svelte	tag-close.txt
+0:5 $0</Foo>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-children-snippet/valid/named-snippet01-input.svelte	tag-close.txt
+0:5 $0</Foo>
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-children-snippet/valid/snippet-with-params01-input.svelte	tag-close.txt
+0:5 $0</Foo>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-children-snippet/valid/standalone-snippet01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/comments01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/escape-test01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/escape-test01-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/invalid-test01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/quote-test01-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/quote-test02-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/quote-test02-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/spaces-test01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/spaces-test01-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/tag-test01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/invalid/tag-test01-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/valid/ignore-string-escape/escape-test01-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/valid/valid-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/no-useless-mustaches/valid/valid-test02-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-attribute-interpolation/invalid/template-literal-attribute-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-attribute-interpolation/valid/boundaries-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 96 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/empty/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:43 $0</button>
+6:49 $0</button>
+7:50 $0</button>
+9:50 $0</div>
+10:52 $0</div>
+
+=== 82 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/empty/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+5:34 $0</button>
+6:46 $0</button>
+7:46 $0</button>
+10:49 $0</div>
+
+=== 32 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/simple-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+10:7 $0</style>
+
+=== 32 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/simple-test01-output.svelte	tag-close.txt
+0:8 $0</script>
+10:7 $0</style>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/svelte-element01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/svelte-element01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:43 $0</button>
+5:49 $0</button>
+6:50 $0</button>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+4:34 $0</button>
+5:46 $0</button>
+6:46 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+7:87 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test02-output.svelte	tag-close.txt
+0:8 $0</script>
+7:98 $0</button>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test03-input.svelte	tag-close.txt
+0:8 $0</script>
+6:31 $0</button>
+7:35 $0</button>
+8:30 $0</button>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/test03-output.svelte	tag-close.txt
+0:8 $0</script>
+6:20 $0</button>
+7:35 $0</button>
+8:30 $0</button>
+
+=== 85 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:34 $0</button>
+8:34 $0</button>
+9:40 $0</button>
+10:50 $0</button>
+
+=== 85 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test01-output.svelte	tag-close.txt
+0:8 $0</script>
+7:37 $0</button>
+8:36 $0</button>
+9:31 $0</button>
+10:58 $0</button>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test02-input.svelte	tag-close.txt
+0:8 $0</script>
+7:54 $0</button>
+8:54 $0</button>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/transform-test02-output.svelte	tag-close.txt
+0:8 $0</script>
+7:64 $0</button>
+8:61 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:79 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01-output.svelte	tag-close.txt
+0:8 $0</script>
+5:76 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-input.svelte	tag-close.txt
+0:8 $0</script>
+5:65 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/invalid/trim-test01.2-output.svelte	tag-close.txt
+0:8 $0</script>
+5:56 $0</button>
+
+=== 84 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/empty/ignore-test05-input.svelte	tag-close.txt
+0:8 $0</script>
+6:30 $0</button>
+7:31 $0</button>
+8:37 $0</button>
+9:60 $0</button>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/ignore-component01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/ignore-svelte-self01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</div>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/ignore-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:47 $0</button>
+5:47 $0</button>
+6:49 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/ignore-test02-input.svelte	tag-close.txt
+0:8 $0</script>
+5:44 $0</button>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/ignore-test03-input.svelte	tag-close.txt
+0:8 $0</script>
+7:44 $0</button>
+8:31 $0</button>
+
+=== 33 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-class-directive/valid/ignore-test04-input.svelte	tag-close.txt
+0:8 $0</script>
+7:86 $0</button>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/option1/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/option1/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/option2/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/valid/1238/input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-const/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/invalid/arrow-block-return-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/invalid/arrow-block-return-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/invalid/arrow-concise-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/invalid/function-expression-return-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/valid/arrow-with-params-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/valid/async-arrow-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/valid/conditional-return-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/valid/generator-function-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/valid/multi-statement-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/fixer-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/member01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/module-input.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/runes-with-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/invalid/test02-input.svelte	tag-close.txt
+
+=== 13 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/builtin-vars01-input.svelte	tag-close.txt
+0:5 $0</div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-destructured-store-props/valid/test01-input.svelte	tag-close.txt
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/complex-test01-input.svelte	tag-close.txt
+0:28 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/complex-test01-output.svelte	tag-close.txt
+0:27 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/svelte-element01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/svelte-element01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary01-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary02-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary02-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary03-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary03-output.svelte	tag-close.txt
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary04-input.svelte	tag-close.txt
+0:40 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/ternary04-output.svelte	tag-close.txt
+0:38 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test01-input.svelte	tag-close.txt
+1:8 $0</script>
+6:23 $0</div>
+9:27 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test01-output.svelte	tag-close.txt
+1:8 $0</script>
+6:23 $0</div>
+9:25 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test02-input.svelte	tag-close.txt
+0:39 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test02-output.svelte	tag-close.txt
+0:45 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test03-input.svelte	tag-close.txt
+0:25 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test03-output.svelte	tag-close.txt
+0:23 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test04-input.svelte	tag-close.txt
+0:47 $0</div>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/invalid/test04-output.svelte	tag-close.txt
+0:54 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/valid/ignore-component01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/valid/ignore-svelte-self01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/valid/invalid-style01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:13 $0</div>
+6:21 $0</div>
+
+=== 30 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-style-directive/valid/test01-input.svelte	tag-close.txt
+1:8 $0</script>
+5:23 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setDate01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setFullYear01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setFullYear02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setFullYear03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setHours01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setHours02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setHours03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setHours04-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setMilliseconds01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setMinutes01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setMinutes02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setMinutes03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setMonth01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setMonth02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setSeconds01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setSeconds02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setTime01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCDate01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCFullYear01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCFullYear02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCFullYear03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCHours01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCHours02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCHours03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCHours04-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCMilliseconds01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCMinutes01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCMinutes02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCMinutes03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCMonth01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCMonth02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCSeconds01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setUTCSeconds02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/date/setYear01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/map/clear01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/map/delete01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/map/set01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/set/add01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/set/clear01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/set/delete01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url-search-params/append01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url-search-params/delete01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url-search-params/delete02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url-search-params/set01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url-search-params/sort01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/hash01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/host01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/hostname01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/href01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/password01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/pathname01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/port01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/protocol01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/search01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/invalid/url/username01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/aliased-date01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/aliased-map01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/aliased-set01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/aliased-url-search-params01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/aliased-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/date01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/map01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/set01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/svelte-date01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/svelte-map01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/svelte-set01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/svelte-url-search-params01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/svelte-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/unrelated-date01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/unrelated-map01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/unrelated-set01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/unrelated-url-search-params01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/unrelated-url01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/url-search-params01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-svelte-reactivity/valid/url01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/basic1-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/basic2-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/effect-pre1-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/effect-pre2-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign1-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign2-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/invalid/multiple-reassign3-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/valid/condition1-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-writable-derived/valid/condition2-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/require-each-key/invalid/each-block-without-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+16:31 $0</button>
+
+=== 34 packages/eslint-plugin-svelte/tests/fixtures/rules/require-each-key/valid/keyed-each-block01-input.svelte	tag-close.txt
+0:8 $0</script>
+16:31 $0</button>
+
+=== 14 packages/eslint-plugin-svelte/tests/fixtures/rules/require-each-key/valid/svelte5/each-blocks-without-an-item-input.svelte	tag-close.txt
+0:25 $0</div>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-dispatcher-types/invalid/import-alias01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-dispatcher-types/invalid/no-types01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-dispatcher-types/valid/has-types01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-dispatcher-types/valid/no-typescript01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-dispatcher-types/valid/non-svelte-dispatcher01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/invalid/checkAsyncFunctions/async-arrow01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/invalid/checkAsyncFunctions/async01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/invalid/no-prefix-arrow01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/invalid/no-prefix-inline-type01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/invalid/no-prefix01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/valid/any01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/valid/non-function01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-event-prefix/valid/with-prefix01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-optimized-style-attribute/invalid/comment01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-optimized-style-attribute/invalid/key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-callbacks-use-set-param/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-callbacks-use-set-param/invalid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-callbacks-use-set-param/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-callbacks-use-set-param/valid/test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/attrs-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/attrs-store01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/await01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/await01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/calc01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/calc01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/directives-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/directives-store01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/for-in01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/for-in01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/for-of01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/for-of01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-block01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-block01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-statement01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/if-statement01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/import01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/import01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/props-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/props-store01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/spread01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/spread01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-component01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-component01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/svelte-element01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/switch01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/switch01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/tagged01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/tagged01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 122 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+11:3 $0</p>
+12:3 $0</p>
+13:3 $0</p>
+16:3 $0</p>
+17:3 $0</p>
+18:3 $0</p>
+
+=== 122 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+11:3 $0</p>
+12:3 $0</p>
+13:3 $0</p>
+16:3 $0</p>
+17:3 $0</p>
+18:3 $0</p>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-class-directives01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-class-directives01-output.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-i18n-input.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+
+=== 29 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-i18n-output.svelte	tag-close.txt
+0:18 $0</script>
+4:4 $0</h1>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-if-block01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-if-block01-output.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 84 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-stores01-input.svelte	tag-close.txt
+0:18 $0</script>
+5:3 $0</p>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+
+=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-test01-input.svelte	tag-close.txt
+0:18 $0</script>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+11:3 $0</p>
+12:3 $0</p>
+13:3 $0</p>
+14:3 $0</p>
+15:3 $0</p>
+16:3 $0</p>
+19:3 $0</p>
+20:3 $0</p>
+21:3 $0</p>
+22:3 $0</p>
+23:3 $0</p>
+24:3 $0</p>
+
+=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-test01-output.svelte	tag-close.txt
+0:18 $0</script>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+11:3 $0</p>
+12:3 $0</p>
+13:3 $0</p>
+14:3 $0</p>
+15:3 $0</p>
+16:3 $0</p>
+19:3 $0</p>
+20:3 $0</p>
+21:3 $0</p>
+22:3 $0</p>
+23:3 $0</p>
+24:3 $0</p>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/attrs-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/directives-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/if-statement01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/import01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/props-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/svelte-element01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 88 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+11:3 $0</p>
+12:3 $0</p>
+13:3 $0</p>
+14:3 $0</p>
+15:3 $0</p>
+16:3 $0</p>
+
+=== 101 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-non-store01-input.svelte	tag-close.txt
+0:18 $0</script>
+14:3 $0</p>
+15:3 $0</p>
+16:3 $0</p>
+17:3 $0</p>
+18:3 $0</p>
+19:3 $0</p>
+20:3 $0</p>
+
+=== 97 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-non-store02-input.svelte	tag-close.txt
+0:18 $0</script>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+11:3 $0</p>
+12:3 $0</p>
+
+=== 84 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-stores01-input.svelte	tag-close.txt
+0:18 $0</script>
+5:3 $0</p>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+
+=== 145 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-test01-input.svelte	tag-close.txt
+0:18 $0</script>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+10:3 $0</p>
+11:3 $0</p>
+12:3 $0</p>
+13:3 $0</p>
+14:3 $0</p>
+15:3 $0</p>
+16:3 $0</p>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/unknown-values01-input.svelte	tag-close.txt
+0:8 $0</script>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-stores-init/invalid/no-init01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-stores-init/valid/has-init01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-stores-init/valid/no-svelte-store01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/require-stores-init/valid/spread01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 139 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-attribute/invalid/always/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:28 $0</button>
+6:19 $0</button>
+9:32 $0</button>
+10:19 $0</button>
+12:30 $0</button>
+14:34 $0</button>
+16:36 $0</button>
+
+=== 139 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-attribute/invalid/always/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+5:19 $0</button>
+6:19 $0</button>
+9:19 $0</button>
+10:19 $0</button>
+12:19 $0</button>
+14:19 $0</button>
+16:36 $0</button>
+
+=== 85 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-attribute/invalid/never/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:28 $0</button>
+6:19 $0</button>
+9:32 $0</button>
+10:19 $0</button>
+
+=== 85 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-attribute/invalid/never/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+5:28 $0</button>
+6:28 $0</button>
+9:32 $0</button>
+10:28 $0</button>
+
+=== 85 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-attribute/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+5:19 $0</button>
+6:19 $0</button>
+9:19 $0</button>
+10:19 $0</button>
+
+=== 67 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-attribute/valid/always/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+4:19 $0</button>
+5:37 $0</button>
+6:29 $0</button>
+
+=== 50 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-attribute/valid/never/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+5:28 $0</button>
+8:32 $0</button>
+
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/always/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:18 $0</div>
+9:17 $0</div>
+15:27 $0</div>
+17:25 $0</div>
+20:29 $0</div>
+22:27 $0</div>
+
+=== 104 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/always/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+8:18 $0</div>
+9:17 $0</div>
+15:18 $0</div>
+17:17 $0</div>
+20:18 $0</div>
+22:17 $0</div>
+
+=== 74 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/never/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:18 $0</div>
+9:17 $0</div>
+15:27 $0</div>
+17:25 $0</div>
+
+=== 74 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/never/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+8:27 $0</div>
+9:25 $0</div>
+15:27 $0</div>
+17:25 $0</div>
+
+=== 74 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/invalid/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+8:18 $0</div>
+9:17 $0</div>
+15:18 $0</div>
+17:17 $0</div>
+
+=== 44 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/always/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+8:18 $0</div>
+9:17 $0</div>
+
+=== 46 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/never/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+10:27 $0</div>
+12:25 $0</div>
+
+=== 105 packages/eslint-plugin-svelte/tests/fixtures/rules/shorthand-directive/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+9:18 $0</div>
+10:17 $0</div>
+13:24 $0</div>
+14:23 $0</div>
+15:26 $0</div>
+16:23 $0</div>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/alphabetical-test-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/alphabetical-test-output.svelte	tag-close.txt
+
+=== 32 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/attach-tag-input.svelte	tag-close.txt
+0:18 $0</script>
+13:32 $0</div>
+
+=== 32 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/attach-tag-output.svelte	tag-close.txt
+0:18 $0</script>
+13:32 $0</div>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/class-test-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix1-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix2-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix3-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/default-test01fix4-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/in-out-test-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/in-out-test-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 168 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/let-test-input.svelte	tag-close.txt
+0:8 $0</script>
+5:48 $0</FancyList>
+6:6 $0</div>
+6:20 FancyList>
+9:48 $0</FancyList>
+10:6 $0</div>
+10:20 FancyList>
+13:48 $0</FancyList>
+14:6 $0</div>
+14:20 FancyList>
+
+=== 168 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/let-test-output.svelte	tag-close.txt
+0:8 $0</script>
+5:48 $0</FancyList>
+6:6 $0</div>
+6:20 FancyList>
+9:48 $0</FancyList>
+10:6 $0</div>
+10:20 FancyList>
+13:48 $0</FancyList>
+14:6 $0</div>
+14:20 FancyList>
+
+=== 94 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-input.svelte	tag-close.txt
+0:8 $0</script>
+5:19 $0</FancyList>
+6:40 $0</div>
+6:53 FancyList>
+7:33 $0</p>
+7:41 FancyList>
+
+=== 94 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/slot-test-output.svelte	tag-close.txt
+0:8 $0</script>
+5:19 $0</FancyList>
+6:40 $0</div>
+6:53 FancyList>
+7:33 $0</p>
+7:41 FancyList>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test02-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test03-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/spread-test03-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/style-ptops-test-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/style-ptops-test-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/use-test-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/default/use-test-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/ignore-no-order-test-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/ignore-no-order-test-output.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/ignore-no-order-with-spread-test-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/ignore-no-order-with-spread-test-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix1-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix2-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix3-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix4-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix5-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix6-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/invalid/order/test01fix7-output.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/alphabetical-test-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/bind-on-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/class-test-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/default-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/ignore-spread-test-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 65 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/let-test-input.svelte	tag-close.txt
+0:8 $0</script>
+5:48 $0</FancyList>
+6:6 $0</div>
+6:20 FancyList>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/spread-test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/default/style-test-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/sort-attributes/valid/ignore-no-order-test-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/spaced-html-comment/invalid/always/always-invalid-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/spaced-html-comment/invalid/always/always-invalid-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/spaced-html-comment/invalid/never/never-invalid-output.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/spaced-html-comment/valid/always/test01-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/spaced-html-comment/valid/never/test01-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/a11y01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/custom_element_props_identifier-input.svelte	tag-close.txt
+2:8 $0</script>
+
+=== 49 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/invalid-svelte-ignore02-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+5:22 $0</label>
+5:29 div>
+6:21 div>
+
+=== 138 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/invalid-svelte-ignore03-svelte4-input.svelte	tag-close.txt
+0:5 $0</div>
+4:22 $0</label>
+4:29 div>
+5:21 div>
+8:22 $0</label>
+8:29 div>
+9:21 div>
+12:5 $0</div>
+16:22 $0</label>
+16:29 div>
+17:21 div>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/style-lang01-input.svelte	tag-close.txt
+0:17 $0</div>
+1:20 div>
+4:22 $0</style>
+
+=== 15 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/style-without-global-01-input.svelte	tag-close.txt
+0:7 $0</style>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/svelte-config-custom-warn/a11y-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/svelte-config-custom-warn/a11y-svelte4-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/ts/enum01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/class01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/global-style-input.svelte	tag-close.txt
+0:14 $0</style>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/no-false-custom_element_props_identifier-warning-without-custom-element-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 15 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/style-lang01-input.svelte	tag-close.txt
+2:7 $0</style>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/style-lang02-input.svelte	tag-close.txt
+0:17 $0</div>
+1:20 div>
+4:22 $0</style>
+
+=== 40 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/style-lang03-input.svelte	tag-close.txt
+0:17 $0</div>
+1:20 div>
+4:19 $0</style>
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte-options-custom-element-input.svelte	tag-close.txt
+
+=== 0 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	tag-close.txt
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/ts/class01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/ts/test01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/ts/ts-unused-in-script-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/ts/type-only-import01-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/ts/type-only-import02-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/undef01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/unuse01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/valid-custom-element-with-props-identifier-input.svelte	tag-close.txt
+2:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/invalid/const-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/invalid/out-vars-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/valid/call-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/valid/destructure-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/valid/expression-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/valid/expression-key02-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/valid/index-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-each-key/valid/member-key01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/invalid/svelte5-children-in-page/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/invalid/svelte5-error-invalid-prop/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/invalid/svelte5/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/not-page/svelte5/test01-input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 28 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/svelte5-error/+error.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 16 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/svelte5-layout/+layout.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/svelte5-typescript/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 73 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/svelte5/+page.svelte	tag-close.txt
+0:8 $0</script>
+14:4 $0</p>
+17:20 $0</form>
+19:9 $0</button>
+19:23 form>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test002-1/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test002-2/+page.svelte	tag-close.txt
+0:15 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test003-1/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test003-2/+page.svelte	tag-close.txt
+0:15 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test004-1/+page.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-prop-names-in-kit-pages/valid/test004-2/+page.svelte	tag-close.txt
+0:15 $0</script>
+
+=== 79 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/invalid/invalid-scss01-input.svelte	tag-close.txt
+0:23 $0</div>
+1:25 $0</div>
+1:32 div>
+3:27 $0</span>
+3:35 div>
+6:19 $0</style>
+
+=== 27 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/valid/no-style01-input.svelte	tag-close.txt
+0:29 $0</a>
+2:33 $0</span>
+

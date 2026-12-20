@@ -32,6 +32,7 @@ use oxc_syntax::scope::ScopeFlags;
 pub use patterns::is_expression_async;
 pub(super) use program::{ScriptContext, lower_declaration_tag, lower_script, props_id};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
+use rsvelte_typescript_compile::strip::Strip;
 use rustc_hash::FxHashMap;
 use statements::{Inspect, inspect, inspects_with, removed_on_server};
 pub(super) use writes::mutates_signal;
@@ -308,6 +309,15 @@ impl<'o> ScriptRewrite<'_, 'o> {
         it: &mut Expression<'o>,
         f: impl FnOnce(&mut Self, &mut Expression<'o>) -> R,
     ) -> R {
+        // Upstream erases types before it reads a write, so the write's target is bare.
+        let mut strip = Strip::new(self.b.allocator());
+        match it {
+            Expression::AssignmentExpression(a) => strip.visit_assignment_target(&mut a.left),
+            Expression::UpdateExpression(u) => {
+                strip.visit_simple_assignment_target(&mut u.argument);
+            }
+            _ => {}
+        }
         let depth = self.held.len();
         for member in held_members(it).into_iter().flatten() {
             if let Some((rest, _)) = self.rest_prop(member.object()) {
@@ -365,12 +375,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
 /// The members a write holds directly as its target or its value, which upstream sees as a
 /// member whose parent is the assignment or the update.
 fn held_members<'e, 'o>(it: &'e Expression<'o>) -> [Option<&'e MemberExpression<'o>>; 2] {
-    let target = |target: &'e SimpleAssignmentTarget<'o>| {
-        (target.as_member_expression()).or_else(|| {
-            let e = target.get_expression()?;
-            e.get_inner_expression().as_member_expression()
-        })
-    };
+    let target = SimpleAssignmentTarget::as_member_expression;
     match it {
         Expression::AssignmentExpression(assignment) => [
             assignment

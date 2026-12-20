@@ -1,0 +1,45 @@
+# rsvelte pack 1
+=== 356 example/Example1.svelte	hover.txt
+133:2 133:2-133:23 marked df05b1e1374b868f
+133:23 133:2-133:23 marked df05b1e1374b868f
+134:4 134:4-134:22 markdown 5b618f05c79b9be3
+134:14 134:4-134:22 markdown 5b618f05c79b9be3
+136:2 136:2-136:21 marked df05b1e1374b868f
+136:21 136:2-136:21 marked df05b1e1374b868f
+137:4 137:4-137:20 markdown 5b618f05c79b9be3
+137:14 137:4-137:20 markdown 5b618f05c79b9be3
+
+=== 442 example/Example5.svelte	hover.txt
+169:2 169:2-169:27 marked 1abd069741fea01c
+169:6 169:2-169:27 marked 1abd069741fea01c
+169:27 169:2-169:27 marked 1abd069741fea01c
+170:4 170:4-170:22 markdown 5b618f05c79b9be3
+170:14 170:4-170:22 markdown 5b618f05c79b9be3
+172:2 172:2-172:25 marked 1abd069741fea01c
+172:6 172:2-172:25 marked 1abd069741fea01c
+172:25 172:2-172:25 marked 1abd069741fea01c
+173:4 173:4-173:20 markdown 5b618f05c79b9be3
+173:14 173:4-173:20 markdown 5b618f05c79b9be3
+
+=== 332 example/Example6.svelte	hover.txt
+83:2 83:2-83:23 marked df05b1e1374b868f
+83:23 83:2-83:23 marked df05b1e1374b868f
+84:4 84:4-84:22 markdown 5b618f05c79b9be3
+84:14 84:4-84:22 markdown 5b618f05c79b9be3
+86:2 86:2-86:21 marked df05b1e1374b868f
+86:21 86:2-86:21 marked df05b1e1374b868f
+87:4 87:4-87:20 markdown 5b618f05c79b9be3
+87:14 87:4-87:20 markdown 5b618f05c79b9be3
+
+=== 356 example/Example8.svelte	hover.txt
+129:2 129:2-129:26 marked df05b1e1374b868f
+129:26 129:2-129:26 marked df05b1e1374b868f
+130:4 130:4-130:40 markdown 9658abd1483a3653
+130:14 130:4-130:40 markdown 9658abd1483a3653
+133:2 133:2-133:29 marked df05b1e1374b868f
+133:29 133:2-133:29 marked df05b1e1374b868f
+134:4 134:4-134:35 markdown 9658abd1483a3653
+134:14 134:4-134:35 markdown 9658abd1483a3653
+
+=== 0 example/example6/HelpButtonComponent.svelte	hover.txt
+

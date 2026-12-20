@@ -1,0 +1,67 @@
+# rsvelte pack 1
+=== 0 src/routes/(admin)/account/(menu)/+layout.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/billing/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/change_email/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/change_email_subscription/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/change_password/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/delete_account/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/edit_profile/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/reset_password/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/+layout.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/create_profile/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/select_plan/+page.svelte	colors.txt
+
+=== 0 src/routes/(admin)/account/sign_out/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/+layout.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/blog/(posts)/+layout.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/blog/(posts)/awesome_post/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/blog/(posts)/how_we_built_our_41kb_saas_website/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/blog/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/contact_us/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/login/+layout.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/login/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/login/current_password_error/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/login/forgot_password/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/login/sign_in/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/login/sign_up/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/pricing/+page.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/pricing/pricing_module.svelte	colors.txt
+
+=== 0 src/routes/(marketing)/search/+page.svelte	colors.txt
+
+=== 0 src/routes/+error.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+

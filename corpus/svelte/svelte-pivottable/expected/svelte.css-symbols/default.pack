@@ -1,0 +1,31 @@
+# rsvelte pack 1
+=== 2 src/lib/PivotTable.svelte	symbols.json
+[]
+=== 2 src/lib/PivotTableUI.svelte	symbols.json
+[]
+=== 2 src/lib/PlotlyRenderer.svelte	symbols.json
+[]
+=== 2 src/lib/ScatterRenderer.svelte	symbols.json
+[]
+=== 2 src/lib/TSVExportRenderer.svelte	symbols.json
+[]
+=== 2 src/lib/TableRenderer.svelte	symbols.json
+[]
+=== 2 src/lib/UI/Aggregators.svelte	symbols.json
+[]
+=== 2 src/lib/UI/DnDCell.svelte	symbols.json
+[]
+=== 123 src/lib/UI/Draggable.svelte	symbols.json
+[{"name":".draggable","containerName":"style","range":{"start":{"line":49,"character":4},"end":{"line":53,"character":5}}}]
+=== 2 src/lib/UI/DraggableAttribute.svelte	symbols.json
+[]
+=== 2 src/lib/UI/Dropdown.svelte	symbols.json
+[]
+=== 2 src/lib/UI/FilterBox.svelte	symbols.json
+[]
+=== 2 src/lib/UI/MainTable.svelte	symbols.json
+[]
+=== 2 src/lib/UI/Plotly.svelte	symbols.json
+[]
+=== 1117 src/routes/+page.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":130,"character":4},"end":{"line":133,"character":5}}},{"name":":global(.pvtUi)","containerName":"style","range":{"start":{"line":134,"character":4},"end":{"line":136,"character":5}}},{"name":"p","containerName":"style","range":{"start":{"line":137,"character":4},"end":{"line":142,"character":5}}},{"name":".navbar","containerName":"style","range":{"start":{"line":138,"character":4},"end":{"line":142,"character":5}}},{"name":".navbar","containerName":"style","range":{"start":{"line":144,"character":4},"end":{"line":146,"character":5}}},{"name":".jumbotron","containerName":"style","range":{"start":{"line":147,"character":4},"end":{"line":151,"character":5}}},{"name":".jumbotron h1","containerName":"style","range":{"start":{"line":153,"character":4},"end":{"line":157,"character":5}}},{"name":".jumbotron p","containerName":"style","range":{"start":{"line":159,"character":4},"end":{"line":162,"character":5}}},{"name":".btn-primary","containerName":"style","range":{"start":{"line":170,"character":4},"end":{"line":173,"character":5}}}]

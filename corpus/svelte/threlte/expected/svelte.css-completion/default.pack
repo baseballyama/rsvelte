@@ -1,0 +1,4400 @@
+# rsvelte pack 1
+=== 451 apps/docs/scripts/example-template/App.svelte	completion.txt
+12:2 377 0 81e1dc1b3bf9327f
+12:15 377 0 81e1dc1b3bf9327f
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 52 0 70a45278c07cd111
+13:13 52 0 70a45278c07cd111
+16:2 377 0 3712ec7cbe908f12
+16:5 377 0 3712ec7cbe908f12
+17:4 888 0 0519452f16d28372
+17:9 888 0 0519452f16d28372
+17:11 55 0 1867cd926bce436c
+17:15 55 0 a8a8773c21c2efb7
+18:4 888 0 c413f7e8e791a471
+18:10 888 0 c413f7e8e791a471
+18:12 55 0 23a2178951c43af5
+18:16 55 0 70bace50cebcc777
+
+=== 0 apps/docs/scripts/example-template/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Button/Button.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Code/CopyCodeButton.svelte	completion.txt
+
+=== 1252 apps/docs/src/components/ContactForm/ContactForm.svelte	completion.txt
+103:2 378 0 34886c7ae253390e
+103:9 377 0 8ca581f85b21bf06
+104:4 888 0 86c403426d5818fd
+104:9 888 0 86c403426d5818fd
+104:11 55 0 85c3f479694db3e6
+104:15 55 0 317cd26daa860024
+105:4 888 0 adfa3186ff6afad7
+105:10 888 0 adfa3186ff6afad7
+105:12 55 0 c0b262835db2db82
+105:16 55 0 06d7d5dfe3063dca
+106:4 888 0 86b9d534160de54c
+106:10 888 0 86b9d534160de54c
+106:12 238 0 4d6a073ad02fcab3
+106:26 0 0 e3b0c44298fc1c14
+107:4 888 0 77729f38d9f10586
+107:23 888 0 77729f38d9f10586
+107:25 181 0 85e414680dd5bff0
+107:32 0 0 e3b0c44298fc1c14
+108:4 888 0 36e751d3e9a776fc
+108:17 888 0 36e751d3e9a776fc
+108:19 51 0 38d714a18189b69a
+108:22 51 0 09bf23e4c2da5b35
+109:4 888 0 6982f7ac2a511889
+109:11 888 0 6982f7ac2a511889
+109:13 54 0 c81bc80b5399e6a9
+109:25 54 0 c81bc80b5399e6a9
+110:4 888 0 2f2eeeac4adec67c
+110:14 888 0 2f2eeeac4adec67c
+110:16 8 0 33496e7c9876d003
+110:26 8 0 33496e7c9876d003
+111:4 888 0 dfa1d13d352141ea
+111:13 888 0 dfa1d13d352141ea
+111:15 50 0 21c7cf2c79c26373
+111:42 50 0 87d4fa5f772ac3c8
+114:3 403 0 9f6e8f53e04990f9
+116:6 888 0 fdadbdf350db3269
+116:15 888 0 fdadbdf350db3269
+116:17 28 0 4ec6120cb4c69cae
+116:29 0 0 e3b0c44298fc1c14
+119:6 888 0 2bdbdbebd091066b
+119:15 888 0 2bdbdbebd091066b
+119:17 28 0 50a4392ad3187fa1
+119:31 0 0 e3b0c44298fc1c14
+
+=== 728 apps/docs/src/components/ContactForm/Form.svelte	completion.txt
+66:2 377 0 0c355deb78f89b0c
+66:6 377 0 0c355deb78f89b0c
+67:4 888 0 822b4e3847c2df1b
+67:11 888 0 822b4e3847c2df1b
+67:13 54 0 0039f9e0b5c83bf7
+67:17 54 0 0039f9e0b5c83bf7
+68:4 888 0 94c27dae72094db7
+68:18 888 0 94c27dae72094db7
+68:20 10 0 174ebd435ff2fe97
+68:26 10 0 174ebd435ff2fe97
+69:4 888 0 ed3ffff7c7c7099b
+69:7 888 0 ed3ffff7c7c7099b
+69:9 6 0 9744c50e8a00fd21
+69:13 6 0 9744c50e8a00fd21
+70:4 888 0 165bfe922d6d2df7
+70:11 888 0 165bfe922d6d2df7
+70:13 51 0 a913fe62b725964d
+70:14 51 0 a913fe62b725964d
+71:4 888 0 2c2b9631e5c81cc0
+71:11 888 0 2c2b9631e5c81cc0
+71:13 7 0 50916ee307903070
+71:16 7 0 50916ee307903070
+72:4 888 0 ceed954a2faa2822
+72:10 888 0 ceed954a2faa2822
+72:12 52 0 db593831baf812a2
+72:17 52 0 ae65dcf3cabdfc77
+
+=== 0 apps/docs/src/components/ContactForm/fields/EmailField.svelte	completion.txt
+
+=== 2260 apps/docs/src/components/ContactForm/fields/Field.svelte	completion.txt
+29:2 377 0 d52f52d61453d005
+29:5 377 0 d52f52d61453d005
+30:4 888 0 c92746f6d37a8a28
+30:20 888 0 c92746f6d37a8a28
+30:22 182 0 7be6b404da66770b
+30:27 182 0 7be6b404da66770b
+31:4 888 0 8bebbf7082ca97e3
+31:11 888 0 8bebbf7082ca97e3
+31:13 6 0 ff4382d683de337e
+31:17 6 0 ff4382d683de337e
+32:4 888 0 c5ad18729bc3473b
+32:13 888 0 c5ad18729bc3473b
+32:15 6 0 20cd85f7cb4acfde
+32:16 6 0 20cd85f7cb4acfde
+33:4 888 0 6729c4e2fc1d8d74
+33:11 888 0 6729c4e2fc1d8d74
+33:13 54 0 4106f9fdbd4a6dd9
+33:17 54 0 4106f9fdbd4a6dd9
+34:4 888 0 9fc03b8a4aa9aa9e
+34:13 888 0 9fc03b8a4aa9aa9e
+34:15 13 0 f78d048eb6651612
+34:28 13 0 6fd01bff2f9191c2
+35:4 888 0 c3ddb6e56e4c485f
+35:7 888 0 c3ddb6e56e4c485f
+35:9 6 0 bcc429738a8aee95
+35:14 6 0 bcc429738a8aee95
+36:4 888 0 c810eeb7eee4a852
+36:11 888 0 c810eeb7eee4a852
+36:13 51 0 c2926d9f4ee78a7f
+36:18 51 0 5c88fd0d6383222a
+37:4 888 0 2072f692f99e1917
+37:17 888 0 2072f692f99e1917
+37:19 51 0 22c4666d6d06895c
+37:25 51 0 c16e93578ae05945
+39:2 377 0 9f55f52b2a22eedb
+39:5 377 0 9f55f52b2a22eedb
+39:18 377 0 3860c02fc38f5839
+40:4 888 0 b2913e6cc01babd6
+40:11 888 0 b2913e6cc01babd6
+40:13 240 0 f943599151d62aa9
+40:30 0 0 e3b0c44298fc1c14
+43:2 377 0 cae735d33ace90d8
+43:6 377 0 a45f31897fdafd5e
+43:16 377 0 a45f31897fdafd5e
+44:4 888 0 ee9d6a4ce840a877
+44:9 888 0 ee9d6a4ce840a877
+44:11 181 0 4b1178d67a8c1055
+44:15 0 0 e3b0c44298fc1c14
+46:2 377 0 30b37045c73d6e82
+46:6 377 0 062e300d8100934e
+46:20 377 0 062e300d8100934e
+47:4 888 0 729f61159081b138
+47:20 888 0 729f61159081b138
+47:22 182 0 cb5a6aab1ddf949b
+47:33 182 0 cb5a6aab1ddf949b
+48:4 888 0 6f01f914c8d3699c
+48:10 888 0 6f01f914c8d3699c
+48:12 238 0 a0d0b9840024ad35
+48:16 238 0 a0d0b9840024ad35
+49:4 888 0 aab7eb4ea6b07742
+49:9 888 0 aab7eb4ea6b07742
+49:11 55 0 ec6afe733a16bb4c
+49:15 55 0 e3a56d3d2f3d6a93
+50:4 888 0 2fd65716b921beef
+50:15 888 0 2fd65716b921beef
+50:17 52 0 4cdc65648c6a7337
+50:21 52 0 45f2fec73fed64fc
+52:2 377 0 77bc485c4207fb2b
+52:6 377 0 a64f3efc6f9bcb41
+52:23 377 0 a64f3efc6f9bcb41
+53:4 888 0 c8e16934a40ea7bb
+53:20 888 0 c8e16934a40ea7bb
+53:22 182 0 d6fc629fa92be814
+53:33 182 0 d6fc629fa92be814
+54:4 888 0 7c61df398b55b109
+54:10 888 0 7c61df398b55b109
+54:12 238 0 04800cfddc83fd37
+54:16 238 0 04800cfddc83fd37
+56:2 377 0 60542a964b99fe61
+56:6 377 0 e8e3e2fd0a30f0ce
+
+=== 2260 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	completion.txt
+24:2 380 0 282037be38763cdb
+24:10 380 0 282037be38763cdb
+25:4 888 0 942ffbb3fea95932
+25:11 888 0 942ffbb3fea95932
+25:13 54 0 be79d5bf4c3b2b2d
+25:17 54 0 be79d5bf4c3b2b2d
+26:4 888 0 5f47dcf9497fb8c2
+26:13 888 0 5f47dcf9497fb8c2
+26:15 13 0 e287e35de6ebc58b
+26:23 13 0 24671a33c9b6a32a
+27:4 888 0 22db405072f51281
+27:15 888 0 22db405072f51281
+27:17 21 0 35da350b812af457
+27:24 21 0 35da350b812af457
+28:4 888 0 90272fe61d91ac5f
+28:7 888 0 90272fe61d91ac5f
+28:9 6 0 8fd20324b7cdb212
+28:13 6 0 8fd20324b7cdb212
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 52 0 21c2e520352dc6bd
+29:13 52 0 21c2e520352dc6bd
+30:4 888 0 b5b589f5dde1cce8
+30:11 888 0 b5b589f5dde1cce8
+30:13 51 0 cdf03fbdc2214789
+30:14 51 0 cdf03fbdc2214789
+31:4 888 0 0cd5d20b8b57c696
+31:10 888 0 0cd5d20b8b57c696
+31:12 236 0 d8a9fd79d995c872
+31:13 236 0 d8a9fd79d995c872
+34:2 380 0 f0dac0e6b48b20e4
+34:9 379 0 a9ea6ab5c4ca4d59
+35:4 888 0 92a98cf8c0500db4
+35:13 888 0 92a98cf8c0500db4
+35:15 9 0 68ab44ab7c51ab7b
+35:21 9 0 68ab44ab7c51ab7b
+38:2 380 0 f4bc8cc45807182e
+38:10 380 0 981d5b18dbe49957
+38:20 380 0 981d5b18dbe49957
+39:4 888 0 30c08906e59d33bc
+39:13 888 0 30c08906e59d33bc
+39:15 9 0 efc70187fda652b5
+39:21 9 0 efc70187fda652b5
+42:2 380 0 3184c56906b9c317
+42:9 379 0 ec7b0d2eee3b169d
+43:4 888 0 3efdae3260c93e3f
+43:19 888 0 3efdae3260c93e3f
+43:21 22 0 193e5c49d34c664c
+43:27 22 0 193e5c49d34c664c
+46:2 380 0 93f4666aa03cf124
+46:8 379 0 cdb3b15f416d64a4
+47:4 888 0 64b6231c924ab773
+47:18 888 0 64b6231c924ab773
+47:20 10 0 86411538dfb93497
+47:31 10 0 86411538dfb93497
+50:2 380 0 97daf08b931892cc
+50:8 380 0 97daf08b931892cc
+51:4 888 0 319fbaac255aa30f
+51:15 888 0 319fbaac255aa30f
+51:17 19 0 45943c0385934ac9
+51:21 19 0 45943c0385934ac9
+52:4 888 0 dadee1f92830644b
+52:10 888 0 dadee1f92830644b
+52:12 52 0 835a2317cc5ae941
+52:27 52 0 5858fe4296f99bb0
+53:4 888 0 4b360f1d25ff0944
+53:11 888 0 4b360f1d25ff0944
+53:13 51 0 c1cd174ddacf7c78
+53:14 51 0 c1cd174ddacf7c78
+56:3 405 0 e2a8f981b93b89cf
+57:4 1090 0 d0fa9471cf87f4ba
+57:12 1090 0 c0a34653bb276980
+58:6 888 0 4f875bbd8c6dbdd3
+58:20 888 0 4f875bbd8c6dbdd3
+58:22 10 0 2133a8dc6d6c27a0
+58:28 10 0 2133a8dc6d6c27a0
+61:4 1090 0 cd86d94c88f0954e
+61:13 1090 0 3a1d5c31d6db6597
+61:28 1090 0 d4c1a2e465b17f49
+62:6 888 0 1a707b661f2b6626
+
+=== 0 apps/docs/src/components/ContactForm/fields/NumberField.svelte	completion.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	completion.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextField.svelte	completion.txt
+
+=== 2244 apps/docs/src/components/ContactForm/toast/Toast.svelte	completion.txt
+55:2 380 0 9864a462f664b6fd
+55:7 380 0 9864a462f664b6fd
+56:4 888 0 a0fe25821690c844
+56:19 888 0 a0fe25821690c844
+56:21 1 0 a817e99f5f733276
+56:24 0 0 e3b0c44298fc1c14
+59:2 380 0 8d752da8e19260a1
+59:9 380 0 8d752da8e19260a1
+60:4 888 0 842026df49cac525
+60:13 888 0 842026df49cac525
+60:15 7 0 0f86ba044828175a
+60:16 7 0 0f86ba044828175a
+61:4 888 0 9ddc4bff87581b23
+61:11 888 0 9ddc4bff87581b23
+61:13 52 0 ed39861bb2ed0a9e
+61:18 52 0 5d3bd6ff60f5f120
+62:4 888 0 bee8c15c91b0d581
+62:10 888 0 bee8c15c91b0d581
+62:12 53 0 b20cc90666451b20
+62:13 53 0 b20cc90666451b20
+63:4 888 0 332463f2ac2dcd9b
+63:11 888 0 332463f2ac2dcd9b
+63:13 55 0 10191fbf98037f6c
+63:17 55 0 10191fbf98037f6c
+64:4 888 0 f29e7ac51a13f0d0
+64:7 888 0 f29e7ac51a13f0d0
+64:9 7 0 061017e1fc9bb64d
+64:14 7 0 061017e1fc9bb64d
+65:4 888 0 2e764508b6f85ed7
+65:13 888 0 2e764508b6f85ed7
+65:15 14 0 a828beda1e598592
+65:18 14 0 a828beda1e598592
+66:4 888 0 4cc43fc7f8ced5cf
+66:15 888 0 4cc43fc7f8ced5cf
+66:17 22 0 aea1c7c9ecd8f3d5
+66:23 22 0 aea1c7c9ecd8f3d5
+67:4 888 0 db3b3a208aaf2359
+67:19 888 0 db3b3a208aaf2359
+67:21 23 0 8f4a98e402287f65
+67:34 23 0 8f4a98e402287f65
+70:2 380 0 6488141806a71341
+70:6 380 0 6488141806a71341
+71:4 888 0 2c2b9631e5c81cc0
+71:11 888 0 2c2b9631e5c81cc0
+71:13 55 0 664449925cc66227
+71:17 55 0 664449925cc66227
+72:4 888 0 226fdfae3423e839
+72:15 888 0 226fdfae3423e839
+72:17 22 0 1286f973007323ab
+72:23 22 0 1286f973007323ab
+73:4 888 0 87c74603f68c7f0d
+73:13 888 0 87c74603f68c7f0d
+73:15 61 0 9d25d98a9172a0aa
+73:22 61 0 9d25d98a9172a0aa
+74:4 888 0 dbc911e73a9f7649
+74:7 888 0 dbc911e73a9f7649
+74:9 7 0 b48146bc8185a61e
+74:14 7 0 b48146bc8185a61e
+75:4 888 0 84518177aea218d2
+75:17 888 0 84518177aea218d2
+75:19 9 0 d4076b927a375b4a
+75:27 9 0 d4076b927a375b4a
+78:2 380 0 934bf45e7dd3b477
+78:8 379 0 2b26abf14e86d373
+79:4 888 0 3e515fb897d2cd6e
+79:20 888 0 3e515fb897d2cd6e
+79:22 183 0 e33241509dce8f61
+79:60 0 0 e3b0c44298fc1c14
+82:2 380 0 c2cd51da04d5f98d
+82:10 379 0 e8c95f2b858e553d
+83:4 888 0 83bd966432b34c52
+83:20 888 0 83bd966432b34c52
+83:22 183 0 c008a1053e0c2963
+83:61 0 0 e3b0c44298fc1c14
+86:2 380 0 c7a496ac15ec436f
+86:7 379 0 95b65fa9ca77c1b8
+87:4 888 0 d4c1f8699066d85d
+87:20 888 0 d4c1f8699066d85d
+87:22 183 0 4c350a9f99790d45
+87:60 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	completion.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	completion.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	completion.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Example/CodeExplorer.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Example/CodeWrapper.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Example/Directory.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Example/File.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Example/OpenInStackblitz.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Example/SvelteWrapper.svelte	completion.txt
+
+=== 675 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	completion.txt
+9:2 377 0 634b07e8d55324d0
+9:21 377 0 634b07e8d55324d0
+10:4 888 0 b6db735cc6a22bbb
+10:10 888 0 b6db735cc6a22bbb
+10:12 52 0 cc7e137536e0261d
+10:13 52 0 cc7e137536e0261d
+13:2 377 0 fe48e348f3a217bd
+13:5 377 0 fe48e348f3a217bd
+14:4 888 0 ae23883bb3fb1179
+14:12 888 0 ae23883bb3fb1179
+14:14 13 0 c5a989dba04ed244
+14:22 13 0 c5a989dba04ed244
+15:4 888 0 6b5043f8166b3858
+15:10 888 0 6b5043f8166b3858
+15:12 55 0 5bd29e76658af0fb
+15:16 55 0 faa3125a44e2eabc
+16:4 888 0 5ab423bf5258cad9
+16:9 888 0 5ab423bf5258cad9
+16:11 55 0 c145e35723021659
+16:15 55 0 720dd5a41ffc948d
+17:4 888 0 2d47e666bc8523fd
+17:20 888 0 2d47e666bc8523fd
+17:22 180 0 dee7f37fd2826de1
+17:29 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/components/Hero/AnimatableCube.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/AnimatableStarField.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/App.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/FadeOut.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/HeroWrapper.svelte	completion.txt
+
+=== 672 apps/docs/src/components/Hero/Intro/Intro.svelte	completion.txt
+126:3 405 0 b56768adefc41913
+128:6 888 0 80d8cb801edff962
+128:13 888 0 80d8cb801edff962
+128:15 6 0 b7da468b557d7761
+128:16 6 0 b7da468b557d7761
+131:2 380 0 8dc8954858e98825
+131:10 379 0 7867077913fe6ced
+132:4 888 0 55aa022b54f26f3e
+132:13 888 0 55aa022b54f26f3e
+132:15 50 0 594a83579d0e9609
+132:68 50 0 1373db81389b8c5e
+134:2 380 0 0d8d6aa529b1a93b
+134:10 379 0 1d9dbdeb3e28a309
+135:4 888 0 6aefd71793a2565e
+135:13 888 0 6aefd71793a2565e
+135:15 50 0 1e4fee53cb0f3b2f
+135:73 50 0 cce7d165e280565a
+137:2 380 0 edaedc8f20cb1e2b
+137:10 379 0 86c761bfcca03eea
+138:4 888 0 aed4a12110fc8764
+138:13 888 0 aed4a12110fc8764
+138:15 50 0 d3d9d764e79af451
+138:73 50 0 87714d132291893c
+
+=== 0 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/KeyboardControls.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/PostProcessing.svelte	completion.txt
+
+=== 838 apps/docs/src/components/Hero/Reveal.svelte	completion.txt
+24:2 378 0 825fc53976c831fe
+24:9 377 0 265962663d5e27a3
+25:4 888 0 942ffbb3fea95932
+25:11 888 0 942ffbb3fea95932
+25:13 2 0 49b845c387863886
+25:41 0 0 e3b0c44298fc1c14
+26:4 888 0 788d678bac7c0ba9
+26:11 888 0 788d678bac7c0ba9
+26:13 2 0 3f36ad2fc56c436b
+26:38 0 0 e3b0c44298fc1c14
+27:4 888 0 b5caf14e022f4305
+27:17 888 0 b5caf14e022f4305
+27:19 58 0 7a13fe627edb63dd
+27:25 58 0 7a13fe627edb63dd
+28:4 888 0 0b0ac9467ee0784d
+28:27 888 0 0b0ac9467ee0784d
+28:29 8 0 1ff7bb114cae4a26
+28:35 8 0 1ff7bb114cae4a26
+29:4 888 0 1673a3e8bad6a8af
+29:27 888 0 1673a3e8bad6a8af
+29:29 8 0 6b2fe22ce0302040
+29:35 8 0 6b2fe22ce0302040
+30:4 888 0 be3ad4b146c80cf8
+30:13 888 0 be3ad4b146c80cf8
+30:15 56 0 ce5c0c8701f7979f
+30:20 56 0 ce5c0c8701f7979f
+31:4 888 0 ced728f59b740f37
+31:14 888 0 ced728f59b740f37
+31:16 32 0 7c26ae5427bd5b1f
+31:83 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/components/Hero/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/ScrollSheet.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/StarField/StarField.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/TextEffect.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/Trigger.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	completion.txt
+
+=== 169 apps/docs/src/components/Icons/inline/Discord.svelte	completion.txt
+13:2 377 0 fe48e348f3a217bd
+13:5 377 0 fe48e348f3a217bd
+14:4 888 0 0352ebafa82e0ebc
+14:11 888 0 0352ebafa82e0ebc
+14:13 54 0 5b5de69ebb575634
+14:25 54 0 5b5de69ebb575634
+
+=== 169 apps/docs/src/components/Icons/inline/Github.svelte	completion.txt
+13:2 377 0 fe48e348f3a217bd
+13:5 377 0 fe48e348f3a217bd
+14:4 888 0 0352ebafa82e0ebc
+14:11 888 0 0352ebafa82e0ebc
+14:13 54 0 5b5de69ebb575634
+14:25 54 0 5b5de69ebb575634
+
+=== 0 apps/docs/src/components/Intro/IntroExample.svelte	completion.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	completion.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Menu/BurgerIcon.svelte	completion.txt
+
+=== 427 apps/docs/src/components/Menu/Details.svelte	completion.txt
+68:2 377 0 31fc2b7dad559fc8
+68:12 377 0 c5d93f39ad6c048e
+68:19 377 0 c5d93f39ad6c048e
+69:4 888 0 be4358322db557d5
+69:14 888 0 be4358322db557d5
+69:16 47 0 d31fc17fe0691c20
+69:20 47 0 d31fc17fe0691c20
+71:2 377 0 1380014d551942e9
+71:12 377 0 d17c6ec94097e22a
+71:19 377 0 d17c6ec94097e22a
+71:43 377 0 4e60a0b9f2c840c5
+72:4 888 0 05fda660c6e9840d
+72:11 888 0 05fda660c6e9840d
+72:13 54 0 a7f672726e5b7b80
+72:17 54 0 a7f672726e5b7b80
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Menu/MobileDocsNav.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Menu/MobileMainNav.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Menu/MobileNav.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	completion.txt
+
+=== 0 apps/docs/src/components/Search/Search.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 55 0 45ed51eea090aa08
+13:16 55 0 26f8c8764d649b7e
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	completion.txt
+15:2 377 0 869e36ef9c90a970
+15:5 377 0 869e36ef9c90a970
+16:4 888 0 95231c27f9b2e337
+16:10 888 0 95231c27f9b2e337
+16:12 55 0 7ef435068621e997
+16:16 55 0 1bc68dec0f6d6036
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	completion.txt
+16:2 377 0 3712ec7cbe908f12
+16:5 377 0 3712ec7cbe908f12
+17:4 888 0 1a083b454d6cbbc3
+17:10 888 0 1a083b454d6cbbc3
+17:12 55 0 3e33c63819744e15
+17:16 55 0 53f3ebf14530724b
+
+=== 169 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	completion.txt
+21:2 377 0 7b0cc49fe6bace3c
+21:5 377 0 7b0cc49fe6bace3c
+22:4 888 0 e4ef19d4d871fe97
+22:10 888 0 e4ef19d4d871fe97
+22:12 55 0 3ff0b643d51290ea
+22:16 55 0 24139863844b3986
+
+=== 169 apps/docs/src/examples/animation/transitions/App.svelte	completion.txt
+40:2 377 0 9066b2a201c1e3d6
+40:5 377 0 9066b2a201c1e3d6
+41:4 888 0 b9d29aedaa474ebb
+41:10 888 0 b9d29aedaa474ebb
+41:12 55 0 facbf46c745bc1b7
+41:16 55 0 ccd621f735485740
+
+=== 0 apps/docs/src/examples/animation/transitions/Character.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/animation/transitions/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/blog/gltf/App.svelte	completion.txt
+71:2 377 0 9a331e9b39d98eb2
+71:5 377 0 9a331e9b39d98eb2
+72:4 888 0 ceed954a2faa2822
+72:10 888 0 ceed954a2faa2822
+72:12 55 0 8803ecae256a95ca
+72:16 55 0 4407503e76759186
+
+=== 0 apps/docs/src/examples/blog/gltf/Mesh.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/blog/gltf/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/align/App.svelte	completion.txt
+63:2 377 0 f45ab206afcfc369
+63:5 377 0 f45ab206afcfc369
+64:4 888 0 7388638c7a580f36
+64:10 888 0 7388638c7a580f36
+64:12 55 0 34f489f540274cb1
+64:16 55 0 b635f100b8883f3d
+
+=== 0 apps/docs/src/examples/extras/align/Scene.svelte	completion.txt
+
+=== 284 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 94e3819e30be574b
+13:20 888 0 94e3819e30be574b
+13:22 180 0 aaab85da0fa9fd5e
+13:27 180 0 aaab85da0fa9fd5e
+14:4 888 0 f814d3b76ded7e61
+14:10 888 0 f814d3b76ded7e61
+14:12 55 0 687eb0e168c5090d
+14:16 55 0 f336facc766cea8f
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	completion.txt
+18:2 377 0 d711a830ce4b52da
+18:5 377 0 d711a830ce4b52da
+19:4 888 0 e846d15dd005760b
+19:10 888 0 e846d15dd005760b
+19:12 55 0 0aad7d4352746c70
+19:16 55 0 0c8b6b99b1d0ca8d
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	completion.txt
+108:2 377 0 1350ee2a81311212
+108:5 377 0 1350ee2a81311212
+109:4 888 0 506f86c3e2ea186d
+109:10 888 0 506f86c3e2ea186d
+109:12 55 0 b4837f669dc8fcd5
+109:16 55 0 f3891a2490e25f48
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	completion.txt
+36:2 377 0 9061f3bf5e519785
+36:5 377 0 9061f3bf5e519785
+37:4 888 0 3618944da7688db2
+37:10 888 0 3618944da7688db2
+37:12 55 0 44564217ce95f06b
+37:16 55 0 6293c85b61ed0241
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/backdrop/App.svelte	completion.txt
+51:2 377 0 2ff45e8e3f0718ed
+51:5 377 0 2ff45e8e3f0718ed
+52:4 888 0 dadee1f92830644b
+52:10 888 0 dadee1f92830644b
+52:12 55 0 d5907841428ba310
+52:16 55 0 910c845910d2e753
+
+=== 0 apps/docs/src/examples/extras/backdrop/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	completion.txt
+25:2 377 0 8c18dffbdb86593c
+25:5 377 0 8c18dffbdb86593c
+26:4 888 0 423dd1f5443d8590
+26:10 888 0 423dd1f5443d8590
+26:12 55 0 7132cd76d86d580a
+26:16 55 0 e4ccde7a864973a7
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 55 0 45ed51eea090aa08
+13:16 55 0 26f8c8764d649b7e
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/bounds/App.svelte	completion.txt
+72:2 377 0 ed7036d159019740
+72:5 377 0 ed7036d159019740
+73:4 888 0 5a8d60b2d583151e
+73:10 888 0 5a8d60b2d583151e
+73:12 55 0 886b1a91068ffe8e
+73:16 55 0 14d50d184a461d44
+
+=== 0 apps/docs/src/examples/extras/bounds/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/Scene.svelte	completion.txt
+
+=== 282 apps/docs/src/examples/extras/contact-shadows/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 55 0 45ed51eea090aa08
+13:16 55 0 26f8c8764d649b7e
+14:4 888 0 5932cb2b18b25558
+14:20 888 0 5932cb2b18b25558
+14:22 180 0 4dbc4d15611702ce
+14:44 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/csm/App.svelte	completion.txt
+55:2 377 0 23fd40376fa9d85c
+55:5 377 0 23fd40376fa9d85c
+56:4 888 0 69077938be8ae29e
+56:10 888 0 69077938be8ae29e
+56:12 55 0 34eca1797223798c
+56:16 55 0 2507e78096a6f2e0
+
+=== 0 apps/docs/src/examples/extras/csm/Scene.svelte	completion.txt
+
+=== 173 apps/docs/src/examples/extras/cube-camera/App.svelte	completion.txt
+99:2 377 0 0cc5f3bfeff55a9c
+99:5 377 0 0cc5f3bfeff55a9c
+100:4 888 0 074dda74a50bf299
+100:10 888 0 074dda74a50bf299
+100:12 55 0 997554d0fde44963
+100:16 55 0 8c5a7bbb934c37df
+
+=== 0 apps/docs/src/examples/extras/cube-camera/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	completion.txt
+87:2 377 0 3c284f1fb867f7c1
+87:5 377 0 3c284f1fb867f7c1
+88:4 888 0 976c69bdddaf6ae2
+88:10 888 0 976c69bdddaf6ae2
+88:12 55 0 84cb3c748aceb186
+88:16 55 0 7dce8b3e9ba4ace7
+
+=== 0 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/decal/App.svelte	completion.txt
+39:2 377 0 9f55f52b2a22eedb
+39:5 377 0 9f55f52b2a22eedb
+40:4 888 0 3d8abbad1419d1d9
+40:10 888 0 3d8abbad1419d1d9
+40:12 55 0 e25404d63a165be1
+40:16 55 0 9b1b395d39e780b9
+
+=== 0 apps/docs/src/examples/extras/decal/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/detailed/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 55 0 45ed51eea090aa08
+13:16 55 0 26f8c8764d649b7e
+
+=== 0 apps/docs/src/examples/extras/detailed/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/edges/Scene.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/environment/basic/App.svelte	completion.txt
+122:2 377 0 388d8b57dc1654d5
+122:5 377 0 388d8b57dc1654d5
+123:4 888 0 85fc70ab1c30f81e
+123:10 888 0 85fc70ab1c30f81e
+123:12 55 0 f958cdaf477c6314
+123:16 55 0 5b969399d4bcba77
+
+=== 0 apps/docs/src/examples/extras/environment/basic/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	completion.txt
+25:2 377 0 8c18dffbdb86593c
+25:5 377 0 8c18dffbdb86593c
+26:4 888 0 423dd1f5443d8590
+26:10 888 0 423dd1f5443d8590
+26:12 55 0 7132cd76d86d580a
+26:16 55 0 e4ccde7a864973a7
+
+=== 0 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	completion.txt
+48:2 377 0 88d4157595ec62e9
+48:5 377 0 88d4157595ec62e9
+49:4 888 0 2c40bb9e04746506
+49:10 888 0 2c40bb9e04746506
+49:12 55 0 c5f7de1855b8e06b
+49:16 55 0 930758d048dfc396
+
+=== 0 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/float/Blob.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/float/Scene.svelte	completion.txt
+
+=== 525 apps/docs/src/examples/extras/gizmo/App.svelte	completion.txt
+128:2 377 0 fd800560cf828c8b
+128:5 377 0 fd800560cf828c8b
+129:4 888 0 2928e537e550b452
+129:12 888 0 2928e537e550b452
+129:14 13 0 351421c75f22796e
+129:22 13 0 351421c75f22796e
+130:4 888 0 09e08b05ae2bf5ad
+130:10 888 0 09e08b05ae2bf5ad
+130:12 55 0 81a14ad347f4c9e7
+130:16 55 0 16d430cc3e94deb7
+131:4 888 0 dc11515083bee059
+131:9 888 0 dc11515083bee059
+131:11 55 0 dd851c1093c09fe3
+131:15 55 0 2e16e170002f25c5
+132:4 888 0 dd0cea09242aec52
+132:20 888 0 dd0cea09242aec52
+132:22 180 0 42cbd98116f15d7b
+132:37 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/gizmo/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/gltf/Scene.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	completion.txt
+195:2 377 0 81480c963318319c
+195:5 377 0 81480c963318319c
+196:4 888 0 3dc8e32424f09906
+196:10 888 0 3dc8e32424f09906
+196:12 55 0 b3b3c57c2c9e6dd7
+196:16 55 0 e36ed9b905091952
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	completion.txt
+194:2 377 0 b0935fa3242e61e3
+194:5 377 0 b0935fa3242e61e3
+195:4 888 0 e691da527cf64545
+195:10 888 0 e691da527cf64545
+195:12 55 0 ecfe954a07d6fb96
+195:16 55 0 9ef6d6ff107c618c
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/grid/App.svelte	completion.txt
+273:2 377 0 8d8111d549b6cc5a
+273:5 377 0 8d8111d549b6cc5a
+274:4 888 0 e2f88ebe0666cb1c
+274:10 888 0 e2f88ebe0666cb1c
+274:12 55 0 eac1754f7afc2f98
+274:16 55 0 afe415b43205a639
+
+=== 0 apps/docs/src/examples/extras/grid/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/html/basic/App.svelte	completion.txt
+22:2 377 0 f2cdf13e334f9eda
+22:5 377 0 f2cdf13e334f9eda
+23:4 888 0 91bbeb82eba7e497
+23:10 888 0 91bbeb82eba7e497
+23:12 55 0 cb742a1f1cf31266
+23:16 55 0 15346a4af9ed1a52
+
+=== 0 apps/docs/src/examples/extras/html/basic/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/html/phone/Geometries.svelte	completion.txt
+
+=== 621 apps/docs/src/examples/extras/html/phone/Scene.svelte	completion.txt
+79:2 378 0 e50227ef23efdd7c
+79:16 377 0 450410ba9b29aca6
+80:4 888 0 e6ee01e82bd3cbc7
+80:10 888 0 e6ee01e82bd3cbc7
+80:12 55 0 063d8b202983cd95
+80:17 55 0 3715e50b525b85e5
+81:4 888 0 b3ca2fc4bd23fdc9
+81:9 888 0 b3ca2fc4bd23fdc9
+81:11 55 0 667e318bee94821f
+81:16 55 0 a7b7864a45437c5b
+82:4 888 0 2d7b677ca7eadcc6
+82:17 888 0 2d7b677ca7eadcc6
+82:19 51 0 8c7302b445e66a1c
+82:23 51 0 48efc1549628ec87
+83:4 888 0 e39f8f712a863718
+83:12 888 0 e39f8f712a863718
+83:14 11 0 01a9b6d6dec5afb1
+83:20 11 0 01a9b6d6dec5afb1
+84:4 888 0 d4b1d8f98a62e791
+84:10 888 0 d4b1d8f98a62e791
+84:12 237 0 f568e68ab0e15cee
+84:40 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/hud/simple/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/instanced-sprite/App.svelte	completion.txt
+33:2 377 0 df207f327fe3fe8f
+33:5 377 0 df207f327fe3fe8f
+34:4 888 0 a10971cc0aa867b5
+34:10 888 0 a10971cc0aa867b5
+34:12 55 0 b2458073cc365dcc
+34:16 55 0 f6cbdb313d897fec
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/interactivity/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/mask/App.svelte	completion.txt
+17:2 377 0 1a10771b48fb071e
+17:5 377 0 1a10771b48fb071e
+18:4 888 0 c413f7e8e791a471
+18:10 888 0 c413f7e8e791a471
+18:12 55 0 23a2178951c43af5
+18:16 55 0 70bace50cebcc777
+
+=== 0 apps/docs/src/examples/extras/mask/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/mesh-bounds/App.svelte	completion.txt
+25:2 377 0 8c18dffbdb86593c
+25:5 377 0 8c18dffbdb86593c
+26:4 888 0 423dd1f5443d8590
+26:10 888 0 423dd1f5443d8590
+26:12 55 0 7132cd76d86d580a
+26:16 55 0 e4ccde7a864973a7
+
+=== 0 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/meshline-geometry/App.svelte	completion.txt
+47:2 377 0 7a9899d5bbc0e338
+47:5 377 0 7a9899d5bbc0e338
+48:4 888 0 6f01f914c8d3699c
+48:10 888 0 6f01f914c8d3699c
+48:12 55 0 e393e0f3f895b793
+48:16 55 0 cf1c51d6c1c91b4b
+
+=== 0 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	completion.txt
+65:2 377 0 ff26c817c0cd18fd
+65:5 377 0 ff26c817c0cd18fd
+66:4 888 0 46fc9b6736517ac3
+66:10 888 0 46fc9b6736517ac3
+66:12 55 0 edabe8be53dd9c4e
+66:16 55 0 abcb299c937925d7
+
+=== 0 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	completion.txt
+
+=== 507 apps/docs/src/examples/extras/orbit-controls/App.svelte	completion.txt
+43:2 377 0 cae735d33ace90d8
+43:5 377 0 cae735d33ace90d8
+44:4 888 0 5475e0c37a293359
+44:12 888 0 5475e0c37a293359
+44:14 13 0 92d5dd5abb17986e
+44:22 13 0 92d5dd5abb17986e
+45:4 888 0 350d6ad784c27634
+45:10 888 0 350d6ad784c27634
+45:12 55 0 9c4213fbbb8e2715
+45:16 55 0 33acce102cb76376
+46:4 888 0 c412beb104ba5d7a
+46:9 888 0 c412beb104ba5d7a
+46:11 55 0 8cb6ae13b9a0a076
+46:15 55 0 e81c92ba332ebf6e
+47:4 888 0 729f61159081b138
+47:20 888 0 729f61159081b138
+47:22 180 0 900de1268756919b
+47:37 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/outlines/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/perf-monitor/App.svelte	completion.txt
+14:2 377 0 af877be1c29f7c0d
+14:5 377 0 af877be1c29f7c0d
+15:4 888 0 6b5043f8166b3858
+15:10 888 0 6b5043f8166b3858
+15:12 55 0 5bd29e76658af0fb
+15:16 55 0 faa3125a44e2eabc
+
+=== 0 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/points-material/Scene.svelte	completion.txt
+
+=== 282 apps/docs/src/examples/extras/portals/basic/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 55 0 45ed51eea090aa08
+13:16 55 0 26f8c8764d649b7e
+14:4 888 0 5932cb2b18b25558
+14:20 888 0 5932cb2b18b25558
+14:22 180 0 4dbc4d15611702ce
+14:43 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/portals/basic/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/portals/helper/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Button.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Disc.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	completion.txt
+25:2 377 0 8c18dffbdb86593c
+25:5 377 0 8c18dffbdb86593c
+26:4 888 0 423dd1f5443d8590
+26:10 888 0 423dd1f5443d8590
+26:12 55 0 7132cd76d86d580a
+26:16 55 0 e4ccde7a864973a7
+
+=== 0 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/resize/plugin/App.svelte	completion.txt
+34:2 377 0 585310518f21bc99
+34:5 377 0 585310518f21bc99
+35:4 888 0 1660a045804865ab
+35:10 888 0 1660a045804865ab
+35:12 55 0 45df1510eb6918d0
+35:16 55 0 60078b85e148f682
+
+=== 0 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/shadow-alpha/App.svelte	completion.txt
+45:2 377 0 1717e99a48d0ace5
+45:5 377 0 1717e99a48d0ace5
+46:4 888 0 e9011e12d6068ec4
+46:10 888 0 e9011e12d6068ec4
+46:12 55 0 bb4454c1dd255df2
+46:16 55 0 e64f87f1060b5432
+
+=== 0 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/sky/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/sky/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/soft-shadows/App.svelte	completion.txt
+54:2 377 0 e850dd05b1e8f12f
+54:5 377 0 e850dd05b1e8f12f
+55:4 888 0 d0d5800ca91e5037
+55:10 888 0 d0d5800ca91e5037
+55:12 55 0 24d196629e16acbc
+55:16 55 0 fb66b7873d4cdef8
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Sphere.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/stars/App.svelte	completion.txt
+111:2 377 0 0a2d52f9a4d216d9
+111:5 377 0 0a2d52f9a4d216d9
+112:4 888 0 b46b91196c0d8ea6
+112:10 888 0 b46b91196c0d8ea6
+112:12 55 0 786914a2d046334f
+112:16 55 0 17babfe530fb11c1
+
+=== 0 apps/docs/src/examples/extras/stars/Scene.svelte	completion.txt
+
+=== 284 apps/docs/src/examples/extras/suspense/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 55 0 45ed51eea090aa08
+13:16 55 0 26f8c8764d649b7e
+14:4 888 0 5932cb2b18b25558
+14:20 888 0 5932cb2b18b25558
+14:22 180 0 2e270fb89409eddf
+14:27 180 0 2e270fb89409eddf
+
+=== 0 apps/docs/src/examples/extras/suspense/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Spaceship.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Star.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/svg/App.svelte	completion.txt
+31:2 377 0 5a676a04ba2d4cec
+31:5 377 0 5a676a04ba2d4cec
+32:4 888 0 67fc537e9e41352c
+32:10 888 0 67fc537e9e41352c
+32:12 55 0 9f8db6b52afc2a47
+32:16 55 0 59b20177d7ed1ace
+
+=== 0 apps/docs/src/examples/extras/svg/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	completion.txt
+91:2 377 0 7cb6c3fc3439bba0
+91:5 377 0 7cb6c3fc3439bba0
+92:4 888 0 eb5fe56f72338b91
+92:10 888 0 eb5fe56f72338b91
+92:12 55 0 4e1261554b403493
+92:16 55 0 6d08c74051e092bd
+
+=== 0 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	completion.txt
+
+=== 292 apps/docs/src/examples/extras/text/App.svelte	completion.txt
+233:2 377 0 4818d82cfb48e5fd
+233:5 377 0 4818d82cfb48e5fd
+234:4 888 0 05c38b5827c2f647
+234:10 888 0 05c38b5827c2f647
+234:12 55 0 57a77040a62493a8
+234:16 55 0 0cdca64ed9f15215
+235:4 888 0 a1eb50dbc3963349
+235:20 888 0 a1eb50dbc3963349
+235:22 180 0 14831adf0a0df515
+235:41 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/text/Scene.svelte	completion.txt
+
+=== 507 apps/docs/src/examples/extras/trackball-controls/App.svelte	completion.txt
+40:2 377 0 9066b2a201c1e3d6
+40:5 377 0 9066b2a201c1e3d6
+41:4 888 0 f708b73ab5759297
+41:12 888 0 f708b73ab5759297
+41:14 13 0 a95ffb7f54b20bca
+41:22 13 0 a95ffb7f54b20bca
+42:4 888 0 8f9797f72f67efb1
+42:10 888 0 8f9797f72f67efb1
+42:12 55 0 4dff8f4a1d38181f
+42:16 55 0 69d685072990a915
+43:4 888 0 9fdfa51c8388fa9a
+43:9 888 0 9fdfa51c8388fa9a
+43:11 55 0 01438a1c3c74d853
+43:15 55 0 ccbc6302f1d19013
+44:4 888 0 828c46ba0f2e349f
+44:20 888 0 828c46ba0f2e349f
+44:22 180 0 37895188aedc3213
+44:37 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	completion.txt
+
+=== 507 apps/docs/src/examples/extras/transform-controls/App.svelte	completion.txt
+27:2 377 0 2a6452ac0893bdf8
+27:5 377 0 2a6452ac0893bdf8
+28:4 888 0 a25eedbdc7005558
+28:12 888 0 a25eedbdc7005558
+28:14 13 0 aa08055817882e92
+28:22 13 0 aa08055817882e92
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 55 0 91e0e1af0e272d65
+29:16 55 0 17bb35525b0cb8b7
+30:4 888 0 26d7cd1a8b5c455f
+30:9 888 0 26d7cd1a8b5c455f
+30:11 55 0 7583fdd26b3dd2a8
+30:15 55 0 727f8e96eb86911a
+31:4 888 0 6d7afbfdb6beaf54
+31:20 888 0 6d7afbfdb6beaf54
+31:22 180 0 70ce17b0f86e3056
+31:37 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Settings.svelte	completion.txt
+
+=== 451 apps/docs/src/examples/extras/transitions/App.svelte	completion.txt
+37:2 377 0 6b38c4e8a8c66ac7
+37:15 377 0 6b38c4e8a8c66ac7
+38:4 888 0 aacda398ec61332d
+38:10 888 0 aacda398ec61332d
+38:12 52 0 e1e32579082787d0
+38:13 52 0 e1e32579082787d0
+41:2 377 0 3bb7116c4416bdec
+41:5 377 0 3bb7116c4416bdec
+42:4 888 0 759bcdc8c05574e6
+42:9 888 0 759bcdc8c05574e6
+42:11 55 0 558af8c43c74e9f3
+42:15 55 0 4d7b896b1da5141c
+43:4 888 0 89ad1fca200dc14c
+43:10 888 0 89ad1fca200dc14c
+43:12 55 0 1874dd43e1a231f3
+43:16 55 0 e70b28dddd8b2a6a
+
+=== 0 apps/docs/src/examples/extras/transitions/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/use-cursor/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/use-fbo/Scene.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/use-follow/App.svelte	completion.txt
+312:2 377 0 08a6bb7d9368f980
+312:5 377 0 08a6bb7d9368f980
+313:4 888 0 d89c4ea30c2240d6
+313:10 888 0 d89c4ea30c2240d6
+313:12 55 0 c472d33c48865382
+313:16 55 0 d4776f9482cc5157
+
+=== 0 apps/docs/src/examples/extras/use-follow/Character.svelte	completion.txt
+
+=== 2331 apps/docs/src/examples/extras/use-follow/Scene.svelte	completion.txt
+280:2 383 0 f2516c408d560fd0
+280:10 382 0 01421423a2a7f4d4
+281:4 888 0 624e07133b201a82
+281:15 888 0 624e07133b201a82
+281:17 24 0 ba82c14dbca4fe99
+281:47 24 0 c84ea564788c36f2
+282:4 888 0 137d74efdfe0d590
+282:9 888 0 137d74efdfe0d590
+282:11 183 0 7ca4ad1efaedf49a
+282:16 183 0 7ca4ad1efaedf49a
+283:4 888 0 05ea33124f8414ab
+283:14 888 0 05ea33124f8414ab
+283:16 12 0 2fdd611d1434ec58
+283:22 12 0 2fdd611d1434ec58
+284:4 888 0 b040a46fc4ec89b4
+284:15 888 0 b040a46fc4ec89b4
+284:17 11 0 3aea1604849f957e
+284:21 11 0 3aea1604849f957e
+285:4 888 0 25be8cdecccb07e1
+285:18 888 0 25be8cdecccb07e1
+285:20 15 0 6a9b7df765f4ae9b
+285:24 15 0 6a9b7df765f4ae9b
+286:4 888 0 08c83c5a62279914
+286:9 888 0 08c83c5a62279914
+286:11 55 0 d3672d9993774d00
+286:16 55 0 694c380c5ebb838b
+287:4 888 0 f82835f6e50db7fc
+287:15 888 0 f82835f6e50db7fc
+287:17 227 0 bbd6d88db6e52724
+287:45 0 0 e3b0c44298fc1c14
+290:2 383 0 461673e7b5aa48c4
+290:7 382 0 0fca3bd66e612b30
+291:4 888 0 149d88002968b540
+291:13 888 0 149d88002968b540
+291:15 60 0 3a25759a20d1441d
+291:19 60 0 e7d24ace607cd796
+292:4 888 0 3ee00771c88ea5b4
+292:11 888 0 3ee00771c88ea5b4
+292:13 6 0 96ec7dc292f321c5
+292:16 6 0 96ec7dc292f321c5
+293:4 888 0 30a71d27a1f13800
+293:10 888 0 30a71d27a1f13800
+293:12 52 0 102be951ef763cfe
+293:19 52 0 a5e12354b12a7ee7
+296:2 383 0 aad93bad286ecfb4
+296:8 382 0 d525c99f8c94b4aa
+297:4 888 0 0eeeb380ae369a84
+297:11 888 0 0eeeb380ae369a84
+297:13 54 0 0214301adb2f9631
+297:17 54 0 0214301adb2f9631
+298:4 888 0 fc6adaab5d810f70
+298:15 888 0 fc6adaab5d810f70
+298:17 21 0 130a5ff0697720b8
+298:23 21 0 130a5ff0697720b8
+299:4 888 0 935b4ef3aaedf964
+299:19 888 0 935b4ef3aaedf964
+299:21 22 0 779d1955eecb7277
+299:27 22 0 779d1955eecb7277
+300:4 888 0 97588da062efc173
+300:7 888 0 97588da062efc173
+300:9 6 0 c8949254927c83af
+300:12 6 0 c8949254927c83af
+301:4 888 0 3787b02569641d23
+301:13 888 0 3787b02569641d23
+301:15 60 0 2550251d89d84bf4
+301:19 60 0 b985d23cc1673041
+302:4 888 0 24a963bdc26be6df
+302:11 888 0 24a963bdc26be6df
+302:13 6 0 db943625e1a45d11
+302:16 6 0 db943625e1a45d11
+305:2 383 0 1fc1ad23ad819c21
+305:8 382 0 e7265476e68b4347
+306:4 888 0 c9898c8113a71349
+306:15 888 0 c9898c8113a71349
+306:17 24 0 9224775d7be7a239
+306:44 24 0 8f2d1acca0abb16c
+309:2 383 0 87ea283eec05370b
+309:8 382 0 6b254a55a25c0122
+310:4 888 0 83c0f9b0de268b0d
+310:11 888 0 83c0f9b0de268b0d
+
+=== 169 apps/docs/src/examples/extras/use-gamepad/App.svelte	completion.txt
+91:2 377 0 7cb6c3fc3439bba0
+91:5 377 0 7cb6c3fc3439bba0
+92:4 888 0 eb5fe56f72338b91
+92:10 888 0 eb5fe56f72338b91
+92:12 55 0 4e1261554b403493
+92:16 55 0 6d08c74051e092bd
+
+=== 2101 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	completion.txt
+335:2 381 0 d06dad233d00480f
+335:9 380 0 3279397246f1be47
+336:4 888 0 6a7108bd3875cc36
+336:14 888 0 6a7108bd3875cc36
+336:16 55 0 cb23bac7bca29321
+336:20 55 0 1a7bb3c35ec7a2ce
+337:4 888 0 503d73db5899f888
+337:11 888 0 503d73db5899f888
+337:13 54 0 bb6cae613f474e9f
+337:17 54 0 bb6cae613f474e9f
+338:4 888 0 4e875bfbb15e2bad
+338:17 888 0 4e875bfbb15e2bad
+338:19 24 0 8cad2c7d96071359
+338:25 24 0 8cad2c7d96071359
+339:4 888 0 d334c34fae22e719
+339:15 888 0 d334c34fae22e719
+339:17 24 0 87960da059540f13
+339:47 24 0 abf96743e1a44343
+340:4 888 0 e888d1992ccf396e
+340:15 888 0 e888d1992ccf396e
+340:17 11 0 81a086c35e939e89
+340:21 11 0 81a086c35e939e89
+341:4 888 0 b8d6fe0ee0e2c3b9
+341:18 888 0 b8d6fe0ee0e2c3b9
+341:20 15 0 273997f72a155d3f
+341:24 15 0 273997f72a155d3f
+344:2 381 0 592686e249fc8497
+344:8 380 0 9d75c2905f462831
+345:4 888 0 aa09bb3e92c207d1
+345:12 888 0 aa09bb3e92c207d1
+345:14 8 0 1e87ee3d50b755ad
+345:15 8 0 1e87ee3d50b755ad
+346:4 888 0 86a36a1cfc5df85d
+346:15 888 0 86a36a1cfc5df85d
+346:17 8 0 e9a50f7c850a74f1
+346:18 8 0 e9a50f7c850a74f1
+347:4 888 0 44c80ed8ca30bc8f
+347:13 888 0 44c80ed8ca30bc8f
+347:15 60 0 d99e4abba0238b66
+347:19 60 0 a4b5728135ea492d
+348:4 888 0 ee556cb608a31d89
+348:11 888 0 ee556cb608a31d89
+348:13 51 0 d6b8478e28920b0f
+348:20 51 0 0b6716d1b3de5b76
+349:4 888 0 a27af8bf2217b281
+349:17 888 0 a27af8bf2217b281
+349:19 51 0 dc04d6d2d45a5230
+349:22 51 0 203b557643db2c1f
+350:4 888 0 6540d1dcaeb73293
+350:15 888 0 6540d1dcaeb73293
+350:17 19 0 116ccafd6f51c02a
+350:20 19 0 116ccafd6f51c02a
+351:4 888 0 c71317a192976da6
+351:9 888 0 c71317a192976da6
+351:11 182 0 7180466e4df6cc2e
+351:16 182 0 7180466e4df6cc2e
+352:4 888 0 1a291361a1d4f7f7
+352:15 888 0 1a291361a1d4f7f7
+352:17 6 0 177da6163b1033dc
+352:23 6 0 177da6163b1033dc
+355:2 381 0 a5f75e6644f027c0
+355:15 380 0 6c824aa762ea63fb
+356:4 888 0 db6c1be820cce312
+356:14 888 0 db6c1be820cce312
+356:16 266 0 dcfd00723709766d
+356:37 0 0 e3b0c44298fc1c14
+359:2 381 0 3b539bc580d30d47
+359:16 380 0 b08d48ed22681ad9
+360:4 888 0 25533f2d7ec040a5
+360:14 888 0 25533f2d7ec040a5
+360:16 266 0 fd1199cb52096528
+360:37 0 0 e3b0c44298fc1c14
+
+=== 169 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	completion.txt
+56:2 377 0 60542a964b99fe61
+56:5 377 0 60542a964b99fe61
+57:4 888 0 4eccfac9176d129e
+57:10 888 0 4eccfac9176d129e
+57:12 55 0 ba337037880c0900
+57:16 55 0 62756d9594df9151
+
+=== 0 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/use-gltf/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/extras/use-input-map/App.svelte	completion.txt
+40:2 377 0 9066b2a201c1e3d6
+40:5 377 0 9066b2a201c1e3d6
+41:4 888 0 b9d29aedaa474ebb
+41:10 888 0 b9d29aedaa474ebb
+41:12 55 0 facbf46c745bc1b7
+41:16 55 0 ccd621f735485740
+
+=== 0 apps/docs/src/examples/extras/use-input-map/Character.svelte	completion.txt
+
+=== 2330 apps/docs/src/examples/extras/use-input-map/Scene.svelte	completion.txt
+167:2 385 0 79db9a445f285978
+167:10 384 0 5fe52647be0f7b9e
+168:4 888 0 5ea394aba69ec5c8
+168:15 888 0 5ea394aba69ec5c8
+168:17 24 0 323684206da1f512
+168:47 24 0 5137f9c970dce194
+169:4 888 0 d310c1455a5cc063
+169:9 888 0 d310c1455a5cc063
+169:11 183 0 78c6396a30cc0b5b
+169:16 183 0 78c6396a30cc0b5b
+170:4 888 0 3d6ac654f64ad29a
+170:14 888 0 3d6ac654f64ad29a
+170:16 12 0 65854320b1c70e4e
+170:22 12 0 65854320b1c70e4e
+171:4 888 0 098581f605d82775
+171:15 888 0 098581f605d82775
+171:17 11 0 44f5aa52ca38e0eb
+171:21 11 0 44f5aa52ca38e0eb
+172:4 888 0 8d7b74cbe0be3bb9
+172:18 888 0 8d7b74cbe0be3bb9
+172:20 15 0 47b39be5089f07c7
+172:24 15 0 47b39be5089f07c7
+173:4 888 0 678f90829670f1b6
+173:9 888 0 678f90829670f1b6
+173:11 55 0 e04439a7adc8ba84
+173:16 55 0 0158391a195a8e9c
+176:2 385 0 3762d0813ef5c277
+176:7 384 0 18e003636fd80ff6
+177:4 888 0 0c01b54461170fae
+177:13 888 0 0c01b54461170fae
+177:15 60 0 2da89eb0ca3afac8
+177:19 60 0 138e5072f705e40a
+178:4 888 0 fa8700476ee632aa
+178:11 888 0 fa8700476ee632aa
+178:13 6 0 7f3eee62c79beca0
+178:16 6 0 7f3eee62c79beca0
+179:4 888 0 5cc4f1abef84233a
+179:10 888 0 5cc4f1abef84233a
+179:12 52 0 84514efc065c3b95
+179:19 52 0 80cf13fd75c95c8c
+182:2 385 0 5b73d65df62aad9a
+182:7 384 0 4cc309a958f111ff
+183:4 888 0 ff9562e84cdd05c5
+183:11 888 0 ff9562e84cdd05c5
+183:13 54 0 e50541b5d3d50c1a
+183:17 54 0 e50541b5d3d50c1a
+184:4 888 0 0f1789f98fcc2fee
+184:15 888 0 0f1789f98fcc2fee
+184:17 21 0 537ebb448129300b
+184:23 21 0 537ebb448129300b
+185:4 888 0 a10847d13c21904c
+185:19 888 0 a10847d13c21904c
+185:21 22 0 f6148ae7c03acddb
+185:27 22 0 f6148ae7c03acddb
+186:4 888 0 6cc2f955a5482dac
+186:7 888 0 6cc2f955a5482dac
+186:9 6 0 0a3d2b5b9a61796d
+186:12 6 0 0a3d2b5b9a61796d
+187:4 888 0 58443c9cd1042b05
+187:13 888 0 58443c9cd1042b05
+187:15 60 0 47a96c9aa4f06e66
+187:19 60 0 67b99ff0b69bd6d1
+190:2 385 0 ec60222e2a5b057c
+190:8 384 0 4c2c9c369e07d9e4
+191:4 888 0 103416c56fb8e25a
+191:11 888 0 103416c56fb8e25a
+191:13 6 0 ec17d5f62c37964f
+191:16 6 0 ec17d5f62c37964f
+192:4 888 0 7ae19701c98a6143
+192:15 888 0 7ae19701c98a6143
+192:17 19 0 5c41b13164affa24
+192:20 19 0 5c41b13164affa24
+195:2 385 0 a11cb75101577496
+195:8 384 0 d3becd0bdc70d4d0
+196:4 888 0 7f9f4443aa52ed7e
+196:15 888 0 7f9f4443aa52ed7e
+196:17 24 0 58dd51e3846ba0a2
+196:44 24 0 7286fe535f870390
+199:2 385 0 d53917f5501d35bc
+199:8 384 0 6d590460121678d7
+
+=== 2101 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	completion.txt
+194:2 381 0 d022b82091ae0d62
+194:9 380 0 202b2d0795b51b4f
+195:4 888 0 86d6b0e634939fa4
+195:14 888 0 86d6b0e634939fa4
+195:16 55 0 db685cf3b90c08ad
+195:20 55 0 58d027c5a50e42c0
+196:4 888 0 b772cad0cc1ff0cd
+196:11 888 0 b772cad0cc1ff0cd
+196:13 54 0 e50edec9640db3da
+196:17 54 0 e50edec9640db3da
+197:4 888 0 df2d611bc5d8254e
+197:17 888 0 df2d611bc5d8254e
+197:19 24 0 593be5c1c7b5e7f4
+197:25 24 0 593be5c1c7b5e7f4
+198:4 888 0 f93a5df75302887c
+198:15 888 0 f93a5df75302887c
+198:17 24 0 690ed53a87edf65a
+198:47 24 0 2d27c1844afa8289
+199:4 888 0 6e4b7a708b484a03
+199:15 888 0 6e4b7a708b484a03
+199:17 11 0 67370b89697c653c
+199:21 11 0 67370b89697c653c
+200:4 888 0 cb7f03ae566114fc
+200:18 888 0 cb7f03ae566114fc
+200:20 15 0 931d99fcfb348672
+200:24 15 0 931d99fcfb348672
+203:2 381 0 a86669a5b8c70a5d
+203:8 380 0 444ba67b5fc25693
+204:4 888 0 ba887d763a34e057
+204:12 888 0 ba887d763a34e057
+204:14 8 0 174b680788b53ccb
+204:15 8 0 174b680788b53ccb
+205:4 888 0 59e84a38677dbf97
+205:15 888 0 59e84a38677dbf97
+205:17 8 0 d39bb570c54b3a1a
+205:18 8 0 d39bb570c54b3a1a
+206:4 888 0 ac462b491f7502d0
+206:13 888 0 ac462b491f7502d0
+206:15 60 0 64d0984e8cc9f37e
+206:19 60 0 ea842baf24d959f8
+207:4 888 0 29dcdc68de2abc2a
+207:11 888 0 29dcdc68de2abc2a
+207:13 51 0 ee18001a7a957ec6
+207:20 51 0 8933a9e7c43b6ec9
+208:4 888 0 e636f0c351c91c2b
+208:17 888 0 e636f0c351c91c2b
+208:19 51 0 2cb54523b8c23b3f
+208:22 51 0 ab5910b3729f51cb
+209:4 888 0 e78b807aced02d52
+209:15 888 0 e78b807aced02d52
+209:17 19 0 80e9e016fb23ff3f
+209:20 19 0 80e9e016fb23ff3f
+210:4 888 0 d33c96e3912e1c62
+210:9 888 0 d33c96e3912e1c62
+210:11 182 0 b2fb8db5b74094db
+210:16 182 0 b2fb8db5b74094db
+211:4 888 0 23292553af039a7e
+211:15 888 0 23292553af039a7e
+211:17 6 0 33732f4ccff0f6c1
+211:23 6 0 33732f4ccff0f6c1
+214:2 381 0 b3a82837bece3991
+214:15 380 0 33886b650de971be
+215:4 888 0 ebb5c246930569f8
+215:14 888 0 ebb5c246930569f8
+215:16 266 0 effd7ef24582cd32
+215:37 0 0 e3b0c44298fc1c14
+218:2 381 0 d6c55be63bdf356b
+218:16 380 0 35a1e15ad29b52d7
+219:4 888 0 dd4fa463e34501af
+219:14 888 0 dd4fa463e34501af
+219:16 266 0 a08c439688e68a4f
+219:37 0 0 e3b0c44298fc1c14
+
+=== 2257 apps/docs/src/examples/extras/use-progress/App.svelte	completion.txt
+43:2 381 0 dd3b57d9e2f999d9
+43:5 381 0 dd3b57d9e2f999d9
+43:10 381 0 9b5ab09d90b30a0d
+44:4 888 0 93e8547299a4b348
+44:10 888 0 93e8547299a4b348
+44:12 55 0 d94edfa0a3a89661
+44:16 55 0 85ee62a7afb19737
+46:2 381 0 24d52e1cc5adec7b
+46:10 380 0 650a349cc9f92db0
+47:4 888 0 182c5670e8196e9a
+47:12 888 0 182c5670e8196e9a
+47:14 13 0 e61dbbb0953c8d6e
+47:22 13 0 e61dbbb0953c8d6e
+48:4 888 0 b75734009d9ebaf5
+48:9 888 0 b75734009d9ebaf5
+48:11 55 0 2a44528fbc17150a
+48:15 55 0 17dee0fc65dccaf9
+49:4 888 0 2c40bb9e04746506
+49:10 888 0 2c40bb9e04746506
+49:12 55 0 c5f7de1855b8e06b
+49:16 55 0 930758d048dfc396
+50:4 888 0 8db0a2b5dfdd8c2a
+50:7 888 0 8db0a2b5dfdd8c2a
+50:9 52 0 1afafe7e2756dab0
+50:10 52 0 1afafe7e2756dab0
+51:4 888 0 d26fc86d46227b49
+51:8 888 0 d26fc86d46227b49
+51:10 52 0 9ed9add51810850d
+51:11 52 0 9ed9add51810850d
+52:4 888 0 0efad0dbab28b36f
+52:20 888 0 0efad0dbab28b36f
+52:22 180 0 a1626b2235feb685
+52:27 180 0 a1626b2235feb685
+53:4 888 0 4b360f1d25ff0944
+53:11 888 0 4b360f1d25ff0944
+53:13 54 0 53385c6582711358
+53:17 54 0 53385c6582711358
+54:4 888 0 d09f9224617bb55d
+54:18 888 0 d09f9224617bb55d
+54:20 10 0 a0d5ecd291d21366
+54:26 10 0 a0d5ecd291d21366
+55:4 888 0 91d6b9748f949d8a
+55:7 888 0 91d6b9748f949d8a
+55:9 6 0 fcc06bd55a79743e
+55:16 6 0 fcc06bd55a79743e
+56:4 888 0 aa1e97e849a1fdc3
+56:15 888 0 aa1e97e849a1fdc3
+56:17 21 0 074f40de58a592c3
+56:23 21 0 074f40de58a592c3
+57:4 888 0 7b502191ccaaeb95
+57:19 888 0 7b502191ccaaeb95
+57:21 22 0 9d781b3ddff17282
+57:27 22 0 9d781b3ddff17282
+58:4 888 0 57f96615e96efb56
+58:9 888 0 57f96615e96efb56
+58:11 180 0 5f098679d47a6e8b
+58:16 180 0 5f098679d47a6e8b
+61:2 381 0 138e1419d07fb261
+61:10 380 0 4505960afa0da6d6
+62:4 888 0 fef784d6ab3fccd7
+62:13 888 0 fef784d6ab3fccd7
+62:15 60 0 25bb631e79cc9876
+62:23 60 0 51899840124e64c9
+63:4 888 0 b0fbd41ec9129201
+63:15 888 0 b0fbd41ec9129201
+63:17 52 0 bcd1694b6ba5cb3d
+63:24 52 0 abfb4fde37f13531
+66:2 381 0 7e7055b2c1236702
+66:14 380 0 e76ab8b9b3508b85
+67:4 888 0 d39bc9fc79e4519c
+67:9 888 0 d39bc9fc79e4519c
+67:11 55 0 bfc0dafbc92b2aa1
+67:21 55 0 cc9709ec52ff3d60
+68:4 888 0 7b116ffcaaeb3940
+68:10 888 0 7b116ffcaaeb3940
+68:12 55 0 1c18ab73d9a12fe9
+68:16 55 0 8132c698127ed61b
+69:4 888 0 9094447835b6d1bd
+69:10 888 0 9094447835b6d1bd
+69:12 236 0 900d1a34515cc639
+
+=== 0 apps/docs/src/examples/extras/use-progress/Scene.svelte	completion.txt
+
+=== 292 apps/docs/src/examples/extras/use-trail-texture/App.svelte	completion.txt
+114:2 377 0 faeeaa8ab7f9a71b
+114:5 377 0 faeeaa8ab7f9a71b
+115:4 888 0 0aaec8c37b7269c2
+115:10 888 0 0aaec8c37b7269c2
+115:12 55 0 e5b97e3f1453be9a
+115:16 55 0 15a08275121f1941
+116:4 888 0 b3569635379ed55d
+116:20 888 0 b3569635379ed55d
+116:22 180 0 3fc117146367cbfd
+116:29 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	completion.txt
+
+=== 292 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	completion.txt
+104:2 377 0 0bdfe3d6e8a0b171
+104:5 377 0 0bdfe3d6e8a0b171
+105:4 888 0 adfa3186ff6afad7
+105:10 888 0 adfa3186ff6afad7
+105:12 55 0 c0b262835db2db82
+105:16 55 0 e78495c33a69c1d5
+106:4 888 0 37fdbd23f4e876d6
+106:20 888 0 37fdbd23f4e876d6
+106:22 180 0 58b448fbec538eef
+106:35 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/use-viewport/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/Scene.svelte	completion.txt
+
+=== 2122 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	completion.txt
+64:2 377 0 cf00f3dacd244a22
+64:5 377 0 cf00f3dacd244a22
+64:15 377 0 6c7054d269127cc8
+65:4 888 0 7a82fcbd49f01550
+65:10 888 0 7a82fcbd49f01550
+65:12 55 0 4594bc991eef74af
+65:16 55 0 c0b8dc15b420bfa2
+66:4 888 0 4410bb3cf707e5e4
+66:14 888 0 4410bb3cf707e5e4
+66:16 268 0 6604ce88de6c7d70
+66:21 268 0 6604ce88de6c7d70
+68:2 377 0 2e66acc957fbcd87
+68:5 377 0 2e66acc957fbcd87
+68:13 377 0 8d74380256939e1b
+69:4 888 0 7c8eec375dd26da3
+69:12 888 0 7c8eec375dd26da3
+69:14 13 0 f315a5c7d66cc848
+69:22 13 0 f315a5c7d66cc848
+70:4 888 0 165bfe922d6d2df7
+70:11 888 0 165bfe922d6d2df7
+70:13 7 0 5fd308db9cf2849d
+70:14 7 0 5fd308db9cf2849d
+71:4 888 0 e3f47ea414faf1e6
+71:10 888 0 e3f47ea414faf1e6
+71:12 55 0 d661318e5802610e
+71:16 55 0 6c60378873d01c75
+72:4 888 0 ad574b284494b263
+72:14 888 0 ad574b284494b263
+72:16 10 0 f79e88aa7c668115
+72:22 10 0 f79e88aa7c668115
+74:2 377 0 a48fc9cbe9f12395
+74:5 377 0 a48fc9cbe9f12395
+74:10 377 0 e6b5ed6718819fde
+75:4 888 0 3f684cdf3fbf60cf
+75:10 888 0 3f684cdf3fbf60cf
+75:12 52 0 5398a4c2259ea3d3
+75:16 52 0 ded6ae6e1edeb615
+76:4 888 0 27bf0c4bb41ac52a
+76:11 888 0 27bf0c4bb41ac52a
+76:13 54 0 21847c997d97e90f
+76:25 54 0 21847c997d97e90f
+77:4 888 0 ff52fe7483b4d4f4
+77:11 888 0 ff52fe7483b4d4f4
+77:13 51 0 6cb8dce3404a4707
+77:17 51 0 2d7acb1183efb8f5
+78:4 888 0 da7b0bab96971b71
+78:14 888 0 da7b0bab96971b71
+79:6 228 0 8851af98ef215829
+82:41 228 0 e3ba0c032909861a
+84:2 377 0 fb1e75b3f1537c8b
+84:5 377 0 fb1e75b3f1537c8b
+84:13 377 0 4d87e9468856dd8e
+84:16 377 0 4d87e9468856dd8e
+84:28 377 0 0f9fb97fff62881c
+85:4 888 0 1dd8e8c7bbf70847
+85:10 888 0 1dd8e8c7bbf70847
+85:12 55 0 3e5f6b27c7363571
+85:17 55 0 df7c83f4e08316e2
+86:4 888 0 a0afd9c6e4077bbb
+86:9 888 0 a0afd9c6e4077bbb
+86:11 55 0 daa106bbe0ed4d58
+86:16 55 0 c1681bf1ae7a048f
+88:2 377 0 a2a2e93e4d21a685
+88:5 377 0 a2a2e93e4d21a685
+88:13 377 0 e4976908d9fdc5b0
+88:16 377 0 e4976908d9fdc5b0
+88:27 377 0 5133c1e33f536dcd
+89:4 888 0 49c30af9024fb1cc
+89:14 888 0 49c30af9024fb1cc
+89:16 52 0 aeb32189d86ccfc2
+89:22 52 0 6823b6f799edfb5b
+90:4 888 0 9d22bc0465ecb909
+90:9 888 0 9d22bc0465ecb909
+90:11 182 0 e3c3bce8ea554b47
+90:15 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	completion.txt
+
+=== 1181 apps/docs/src/examples/extras/view/shared-scene/App.svelte	completion.txt
+29:2 377 0 d52f52d61453d005
+29:5 377 0 d52f52d61453d005
+29:15 377 0 5e86fd6f3360dd95
+30:4 888 0 bfd9ccbdf71dbddf
+30:12 888 0 bfd9ccbdf71dbddf
+30:14 13 0 13b8cf2d190eb689
+30:22 13 0 13b8cf2d190eb689
+31:4 888 0 0cd5d20b8b57c696
+31:10 888 0 0cd5d20b8b57c696
+31:12 55 0 62f171a90c621e74
+31:16 55 0 d051184c861e8807
+34:2 377 0 585310518f21bc99
+34:5 377 0 585310518f21bc99
+34:13 377 0 8b868ef2aa40479f
+35:4 888 0 3cfaea35616574e6
+35:12 888 0 3cfaea35616574e6
+35:14 13 0 2603babf51618752
+35:22 13 0 2603babf51618752
+36:4 888 0 eefb16544098c676
+36:10 888 0 eefb16544098c676
+36:12 52 0 3e860b7d33362c47
+36:16 52 0 df46bd1649223117
+37:4 888 0 339ca43b90243303
+37:9 888 0 339ca43b90243303
+37:11 52 0 2ceec158b7eb959d
+37:15 52 0 80196be5fcbd668d
+38:4 888 0 50a82ff49860de34
+38:9 888 0 50a82ff49860de34
+38:11 55 0 247f54b2838f5942
+38:14 55 0 e8f26f2fa21a3706
+39:4 888 0 6e0f69bdba120b71
+39:16 888 0 6e0f69bdba120b71
+39:18 6 0 aff3576ce6b4a101
+39:19 6 0 aff3576ce6b4a101
+40:4 888 0 b2913e6cc01babd6
+40:11 888 0 b2913e6cc01babd6
+40:13 7 0 fde140b64a26628f
+40:14 7 0 fde140b64a26628f
+41:4 888 0 b9d29aedaa474ebb
+41:10 888 0 b9d29aedaa474ebb
+41:12 237 0 15cda81e8b3a342b
+41:26 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	completion.txt
+
+=== 396 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	completion.txt
+25:2 377 0 8c18dffbdb86593c
+25:5 377 0 8c18dffbdb86593c
+26:4 888 0 77bbaf37250fe7b9
+26:20 888 0 77bbaf37250fe7b9
+26:22 180 0 8cc9dfa591a5d8cb
+26:27 180 0 8cc9dfa591a5d8cb
+27:4 888 0 686da6def853ddf2
+27:9 888 0 686da6def853ddf2
+27:11 55 0 6db2cb190d710c7c
+27:15 55 0 33fafb9800489bdd
+28:4 888 0 be2bbe859b41369c
+28:10 888 0 be2bbe859b41369c
+28:12 55 0 0ca2a0c5010afdc2
+28:16 55 0 b90c070fd6408b2e
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	completion.txt
+
+=== 396 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 94e3819e30be574b
+13:20 888 0 94e3819e30be574b
+13:22 180 0 aaab85da0fa9fd5e
+13:27 180 0 aaab85da0fa9fd5e
+14:4 888 0 8dbf6656f5577ba0
+14:9 888 0 8dbf6656f5577ba0
+14:11 55 0 19ec8876d9ed7231
+14:15 55 0 ff96231b31a59e6d
+15:4 888 0 6b5043f8166b3858
+15:10 888 0 6b5043f8166b3858
+15:12 55 0 5bd29e76658af0fb
+15:16 55 0 faa3125a44e2eabc
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	completion.txt
+
+=== 396 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	completion.txt
+34:2 377 0 585310518f21bc99
+34:5 377 0 585310518f21bc99
+35:4 888 0 b7c4755f8f74ff4b
+35:20 888 0 b7c4755f8f74ff4b
+35:22 180 0 93bfb9ad626cffa5
+35:27 180 0 93bfb9ad626cffa5
+36:4 888 0 6c7630d867822a19
+36:9 888 0 6c7630d867822a19
+36:11 55 0 1a9f842d870853f1
+36:15 55 0 3a3ec7242518ec29
+37:4 888 0 3618944da7688db2
+37:10 888 0 3618944da7688db2
+37:12 55 0 44564217ce95f06b
+37:16 55 0 6293c85b61ed0241
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	completion.txt
+
+=== 408 apps/docs/src/examples/extras/wireframe/App.svelte	completion.txt
+114:2 377 0 faeeaa8ab7f9a71b
+114:5 377 0 faeeaa8ab7f9a71b
+115:4 888 0 30ee9cabd896197c
+115:12 888 0 30ee9cabd896197c
+115:14 13 0 112295b9a8b1ae3b
+115:22 13 0 112295b9a8b1ae3b
+116:4 888 0 643c863b509c031e
+116:10 888 0 643c863b509c031e
+116:12 55 0 48c4539d1428fbc2
+116:16 55 0 0da5a9b33fc653b4
+117:4 888 0 a29057d1c5424a19
+117:9 888 0 a29057d1c5424a19
+117:11 55 0 d469bd1213f6f4fb
+117:15 55 0 5142531eb354c012
+
+=== 0 apps/docs/src/examples/extras/wireframe/Character.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/extras/wireframe/Scene.svelte	completion.txt
+
+=== 175 apps/docs/src/examples/extras/wobble/App.svelte	completion.txt
+205:2 377 0 0d03aeb09a2ac0a6
+205:5 377 0 0d03aeb09a2ac0a6
+206:4 888 0 56add4f7dfc00c08
+206:10 888 0 56add4f7dfc00c08
+206:12 55 0 deacdae5f1dca19b
+206:16 55 0 2495d2ce08b7fedd
+
+=== 0 apps/docs/src/examples/extras/wobble/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-1/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-2/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-3/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-4/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-5/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-6/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-7/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	completion.txt
+
+=== 2324 apps/docs/src/examples/flex/examples/App.svelte	completion.txt
+93:2 381 0 b39aeeaa47807f59
+93:15 381 0 b39aeeaa47807f59
+94:4 888 0 317c98e414a069b3
+94:10 888 0 317c98e414a069b3
+94:12 52 0 cc8f91605aa40820
+94:13 52 0 cc8f91605aa40820
+97:2 381 0 a7af9967cda0fefb
+97:5 381 0 a7af9967cda0fefb
+98:4 888 0 326bac4ac7ac0f7e
+98:11 888 0 326bac4ac7ac0f7e
+98:13 51 0 99e0a8a8f7ed492e
+98:17 51 0 57c129a05767f0cc
+99:4 888 0 71d56210a1634490
+99:12 888 0 71d56210a1634490
+99:14 13 0 62f23a48b16fc0c0
+99:22 13 0 62f23a48b16fc0c0
+102:2 381 0 689f3a36141ebb4f
+102:13 380 0 c3767fa72c84eaa6
+103:4 888 0 e996f37ff6538369
+103:9 888 0 e996f37ff6538369
+103:11 55 0 9fa9c6b6ebda11b2
+103:16 55 0 5085397bc6bfd546
+104:4 888 0 c6aa4ac1a3302693
+104:11 888 0 c6aa4ac1a3302693
+104:13 54 0 658737706d994f21
+104:17 54 0 658737706d994f21
+105:4 888 0 d6cbf35722108204
+105:18 888 0 d6cbf35722108204
+105:20 10 0 1b0d1e2941ba8fd7
+105:23 10 0 1b0d1e2941ba8fd7
+108:2 381 0 1b91760da57256aa
+108:16 381 0 94d36394c0149a12
+108:17 381 0 94d36394c0149a12
+109:4 888 0 fa39ca8588007e93
+109:8 888 0 fa39ca8588007e93
+109:10 54 0 98080036c586fd95
+109:11 54 0 60421b7f4c0703e6
+112:2 381 0 51cf7031370c1485
+112:16 381 0 433f67baf8fbf179
+112:29 381 0 433f67baf8fbf179
+113:4 888 0 8d79bf276ddfc3b5
+113:15 888 0 8d79bf276ddfc3b5
+113:17 237 0 be1c34abaff86d93
+113:34 0 0 e3b0c44298fc1c14
+116:2 381 0 cf4cb03427d50ebe
+116:15 380 0 af56ad33b4242b89
+117:4 888 0 7b2fbae4a752c3ff
+117:12 888 0 7b2fbae4a752c3ff
+117:14 13 0 0c3c40c67c67881e
+117:22 13 0 0c3c40c67c67881e
+118:4 888 0 8a04bdf83110116c
+118:7 888 0 8a04bdf83110116c
+118:9 52 0 dbc96351caf29e55
+118:10 52 0 dbc96351caf29e55
+119:4 888 0 885a265db1c5f03d
+119:10 888 0 885a265db1c5f03d
+119:12 55 0 27d9692336a4ba7a
+119:17 55 0 1aa4d0d74a6fc2eb
+122:2 381 0 0cab4c34ef99cb4b
+122:10 380 0 2a15d776e5c9807d
+123:4 888 0 85fc70ab1c30f81e
+123:10 888 0 85fc70ab1c30f81e
+123:12 55 0 f958cdaf477c6314
+123:16 55 0 5b969399d4bcba77
+126:2 381 0 1e11b5d4ac6e1df6
+126:6 380 0 879126d776f3a2c0
+127:4 888 0 bb3b94fe6a2b2bde
+127:11 888 0 bb3b94fe6a2b2bde
+127:13 54 0 b34fb09a5362fe3f
+127:17 54 0 b34fb09a5362fe3f
+128:4 888 0 b22387c0e475fafd
+128:18 888 0 b22387c0e475fafd
+128:20 10 0 688710a7a56c3f80
+128:23 10 0 688710a7a56c3f80
+129:4 888 0 d20ed4ceae4a0ce9
+129:19 888 0 d20ed4ceae4a0ce9
+129:21 22 0 e6d84d7a1d674ec2
+129:27 22 0 e6d84d7a1d674ec2
+130:4 888 0 6f44f0fdefc9ec98
+130:15 888 0 6f44f0fdefc9ec98
+
+=== 0 apps/docs/src/examples/flex/examples/Gizmo.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/Plane.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/Common.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/flex/intro/App.svelte	completion.txt
+95:2 377 0 69607eef414f14cb
+95:5 377 0 69607eef414f14cb
+96:4 888 0 f3b489c112c3d16a
+96:10 888 0 f3b489c112c3d16a
+96:12 55 0 357473bdaeaa853e
+96:16 55 0 5f5e29d338e14558
+
+=== 0 apps/docs/src/examples/flex/intro/Button.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Circle.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Label.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Matcap.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Plane.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Window.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/geometry/physics-terrain/App.svelte	completion.txt
+40:2 377 0 9066b2a201c1e3d6
+40:5 377 0 9066b2a201c1e3d6
+41:4 888 0 b9d29aedaa474ebb
+41:10 888 0 b9d29aedaa474ebb
+41:12 55 0 facbf46c745bc1b7
+41:16 55 0 ccd621f735485740
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/points/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	completion.txt
+38:2 377 0 6a83abadd995206b
+38:5 377 0 6a83abadd995206b
+39:4 888 0 b40bad70c57a4ec4
+39:10 888 0 b40bad70c57a4ec4
+39:12 55 0 f9c06620d4c13179
+39:16 55 0 f5c84c1caa6751a4
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	completion.txt
+35:2 377 0 580f03f2f741edcf
+35:5 377 0 580f03f2f741edcf
+36:4 888 0 eefb16544098c676
+36:10 888 0 eefb16544098c676
+36:12 55 0 380dce8d2d5b9edf
+36:16 55 0 02ab29577386dba0
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	completion.txt
+28:2 377 0 a43223dd2b200163
+28:5 377 0 a43223dd2b200163
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 55 0 91e0e1af0e272d65
+29:16 55 0 17bb35525b0cb8b7
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/geometry/terrain/App.svelte	completion.txt
+36:2 377 0 9061f3bf5e519785
+36:5 377 0 9061f3bf5e519785
+37:4 888 0 3618944da7688db2
+37:10 888 0 3618944da7688db2
+37:12 55 0 44564217ce95f06b
+37:16 55 0 6293c85b61ed0241
+
+=== 0 apps/docs/src/examples/geometry/terrain/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	completion.txt
+39:2 377 0 9f55f52b2a22eedb
+39:5 377 0 9f55f52b2a22eedb
+40:4 888 0 3d8abbad1419d1d9
+40:10 888 0 3d8abbad1419d1d9
+40:12 55 0 e25404d63a165be1
+40:16 55 0 9b1b395d39e780b9
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	completion.txt
+67:2 377 0 abbd9f1c488aca4f
+67:5 377 0 abbd9f1c488aca4f
+68:4 888 0 7b116ffcaaeb3940
+68:10 888 0 7b116ffcaaeb3940
+68:12 55 0 1c18ab73d9a12fe9
+68:16 55 0 54475262d3a3552d
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	completion.txt
+
+=== 396 apps/docs/src/examples/meshline/cursor-lines/App.svelte	completion.txt
+12:2 377 0 2d6efceadfcac3bc
+12:3 377 0 2d6efceadfcac3bc
+13:4 888 0 95c9dc14df3c59d7
+13:9 888 0 95c9dc14df3c59d7
+13:11 180 0 1441078102bdcd3d
+13:16 180 0 1441078102bdcd3d
+14:4 888 0 ae23883bb3fb1179
+14:12 888 0 ae23883bb3fb1179
+14:14 13 0 57b1f6e6d75063f3
+14:19 13 0 57b1f6e6d75063f3
+15:4 888 0 5ea01569d4945ef1
+15:11 888 0 5ea01569d4945ef1
+15:13 51 0 33af9d5b8a0be773
+15:19 51 0 fb978eb9d8c105a7
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/plugins/lookAt/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	completion.txt
+
+=== 467 apps/docs/src/examples/rapier/attractor/App.svelte	completion.txt
+114:2 377 0 faeeaa8ab7f9a71b
+114:5 377 0 faeeaa8ab7f9a71b
+115:4 888 0 0aaec8c37b7269c2
+115:10 888 0 0aaec8c37b7269c2
+115:12 55 0 e5b97e3f1453be9a
+115:16 55 0 15a08275121f1941
+118:2 377 0 6027d063713e0631
+118:3 377 0 6027d063713e0631
+119:4 888 0 b198e27f718f038b
+119:13 888 0 b198e27f718f038b
+119:15 60 0 dbce285d7ddd6366
+119:22 60 0 b4c6a7625da4fe43
+120:4 888 0 e8cbe7e39af2363e
+120:15 888 0 e8cbe7e39af2363e
+120:17 52 0 0159ef76e8f22016
+120:21 52 0 c53604dded44bc7f
+
+=== 0 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/auto-colliders/App.svelte	completion.txt
+52:2 377 0 77bc485c4207fb2b
+52:5 377 0 77bc485c4207fb2b
+53:4 888 0 923b383468951112
+53:10 888 0 923b383468951112
+53:12 55 0 aecb468da1794b02
+53:16 55 0 186c943a788e03a0
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/collider/App.svelte	completion.txt
+61:2 377 0 ca95ab70af4caffa
+61:5 377 0 ca95ab70af4caffa
+62:4 888 0 bee8c15c91b0d581
+62:10 888 0 bee8c15c91b0d581
+62:12 55 0 f875d2fcb04d0bab
+62:16 55 0 b9f9b036e77a998d
+
+=== 0 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Emitter.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Particle.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Sensor.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/TestBed.svelte	completion.txt
+
+=== 451 apps/docs/src/examples/rapier/collision-groups/App.svelte	completion.txt
+40:2 377 0 9066b2a201c1e3d6
+40:5 377 0 9066b2a201c1e3d6
+41:4 888 0 b9d29aedaa474ebb
+41:10 888 0 b9d29aedaa474ebb
+41:12 55 0 facbf46c745bc1b7
+41:16 55 0 ccd621f735485740
+43:2 377 0 2a77e3fb62fc9231
+43:3 377 0 2a77e3fb62fc9231
+44:4 888 0 c59e8120b263ed7d
+44:13 888 0 c59e8120b263ed7d
+44:15 60 0 18dba938b5d02135
+44:22 60 0 6fdbad2998a3d8d3
+45:4 888 0 e4a2e8935228c434
+45:15 888 0 e4a2e8935228c434
+45:17 52 0 fd77f4b45e4e0731
+45:21 52 0 eb468c02c7a64546
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/debug/App.svelte	completion.txt
+48:2 377 0 88d4157595ec62e9
+48:5 377 0 88d4157595ec62e9
+49:4 888 0 2c40bb9e04746506
+49:10 888 0 2c40bb9e04746506
+49:12 55 0 c5f7de1855b8e06b
+49:16 55 0 930758d048dfc396
+
+=== 0 apps/docs/src/examples/rapier/debug/Scene.svelte	completion.txt
+
+=== 900 apps/docs/src/examples/rapier/framerate-debug/App.svelte	completion.txt
+40:2 377 0 c5bb5db1fd2e02fb
+40:15 377 0 c5bb5db1fd2e02fb
+41:4 888 0 b9d29aedaa474ebb
+41:10 888 0 b9d29aedaa474ebb
+41:12 52 0 737cb89ce101f9c9
+41:13 52 0 737cb89ce101f9c9
+42:4 888 0 96937716670dd690
+42:11 888 0 96937716670dd690
+42:13 51 0 237be5507537992b
+42:14 51 0 237be5507537992b
+45:2 377 0 c347bab681f1156d
+45:6 377 0 c347bab681f1156d
+46:4 888 0 fd7f137a83818088
+46:12 888 0 fd7f137a83818088
+46:14 13 0 2c58f17a0085c289
+46:22 13 0 2c58f17a0085c289
+47:4 888 0 76574e041daf1711
+47:7 888 0 76574e041daf1711
+47:9 52 0 15c26ccc79f033e4
+47:10 52 0 15c26ccc79f033e4
+48:4 888 0 03649877679c3b92
+48:8 888 0 03649877679c3b92
+48:10 52 0 0b55851b5edf389c
+48:11 52 0 0b55851b5edf389c
+49:4 888 0 aab7eb4ea6b07742
+49:9 888 0 aab7eb4ea6b07742
+49:11 55 0 ec6afe733a16bb4c
+49:15 55 0 e3a56d3d2f3d6a93
+50:4 888 0 3c9087c3e23b8296
+50:10 888 0 3c9087c3e23b8296
+50:12 55 0 8567efb96eab30bd
+50:16 55 0 eaf940524bb6563b
+
+=== 0 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	completion.txt
+
+=== 1429 apps/docs/src/examples/rapier/framerate/App.svelte	completion.txt
+111:2 377 0 bc1e17065b1dc0a6
+111:15 377 0 bc1e17065b1dc0a6
+112:4 888 0 b46b91196c0d8ea6
+112:10 888 0 b46b91196c0d8ea6
+112:12 52 0 4fbf7427113b5155
+112:13 52 0 4fbf7427113b5155
+113:4 888 0 cf14548db529af2b
+113:11 888 0 cf14548db529af2b
+113:13 51 0 9b0437f9d61fc113
+113:14 51 0 9b0437f9d61fc113
+116:2 377 0 c8864572cec66b20
+116:6 377 0 c8864572cec66b20
+117:4 888 0 c37311878799e948
+117:10 888 0 c37311878799e948
+117:12 55 0 9b7c87ac81d8647a
+117:18 55 0 186f97b362476277
+118:4 888 0 b289bdb520879470
+118:12 888 0 b289bdb520879470
+118:14 13 0 3e5cf278e6cda441
+118:22 13 0 3e5cf278e6cda441
+121:2 377 0 af8f9e6b27461ff2
+121:5 377 0 af8f9e6b27461ff2
+121:13 377 0 efd5b46fa9f118d0
+122:2 377 0 18376b177aaa04b1
+122:8 377 0 18376b177aaa04b1
+123:4 888 0 b1143a07983c1a2f
+123:12 888 0 b1143a07983c1a2f
+123:14 13 0 dff29b97cc34edf0
+123:22 13 0 dff29b97cc34edf0
+124:4 888 0 bc599309d40cb7ba
+124:7 888 0 bc599309d40cb7ba
+124:9 52 0 c275657b35dd5b5f
+124:10 52 0 c275657b35dd5b5f
+125:4 888 0 5d24088db1cd5971
+125:8 888 0 5d24088db1cd5971
+125:10 52 0 8db1971c09510c0f
+125:11 52 0 8db1971c09510c0f
+126:4 888 0 8117c09cc33ee825
+126:9 888 0 8117c09cc33ee825
+126:11 55 0 383c8c246c0305b2
+126:15 55 0 2f6d534b12df2ad2
+127:4 888 0 16d7692e7d2bcf54
+127:10 888 0 16d7692e7d2bcf54
+127:12 55 0 eb22bba41e368391
+127:16 55 0 52b733d5d179151e
+128:4 888 0 b22387c0e475fafd
+128:18 888 0 b22387c0e475fafd
+128:20 15 0 9fdf5771718ac102
+128:24 15 0 9fdf5771718ac102
+
+=== 0 apps/docs/src/examples/rapier/framerate/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	completion.txt
+47:2 377 0 7a9899d5bbc0e338
+47:5 377 0 7a9899d5bbc0e338
+48:4 888 0 6f01f914c8d3699c
+48:10 888 0 6f01f914c8d3699c
+48:12 55 0 e393e0f3f895b793
+48:16 55 0 cf1c51d6c1c91b4b
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	completion.txt
+47:2 377 0 7a9899d5bbc0e338
+47:5 377 0 7a9899d5bbc0e338
+48:4 888 0 6f01f914c8d3699c
+48:10 888 0 6f01f914c8d3699c
+48:12 55 0 e393e0f3f895b793
+48:16 55 0 cf1c51d6c1c91b4b
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	completion.txt
+47:2 377 0 7a9899d5bbc0e338
+47:5 377 0 7a9899d5bbc0e338
+48:4 888 0 6f01f914c8d3699c
+48:10 888 0 6f01f914c8d3699c
+48:12 55 0 e393e0f3f895b793
+48:16 55 0 cf1c51d6c1c91b4b
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	completion.txt
+49:2 377 0 a8c5513d0ddb6069
+49:5 377 0 a8c5513d0ddb6069
+50:4 888 0 3c9087c3e23b8296
+50:10 888 0 3c9087c3e23b8296
+50:12 55 0 8567efb96eab30bd
+50:16 55 0 eaf940524bb6563b
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	completion.txt
+47:2 377 0 7a9899d5bbc0e338
+47:5 377 0 7a9899d5bbc0e338
+48:4 888 0 6f01f914c8d3699c
+48:10 888 0 6f01f914c8d3699c
+48:12 55 0 e393e0f3f895b793
+48:16 55 0 cf1c51d6c1c91b4b
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	completion.txt
+
+=== 843 apps/docs/src/examples/rapier/pachinko/App.svelte	completion.txt
+57:2 377 0 57513860d8fdea64
+57:5 377 0 57513860d8fdea64
+58:4 888 0 98e5875f4a12e022
+58:12 888 0 98e5875f4a12e022
+58:14 13 0 42bbc9771955979d
+58:22 13 0 42bbc9771955979d
+59:4 888 0 15ba300ee8a90b12
+59:10 888 0 15ba300ee8a90b12
+59:12 55 0 ba21d6eb7afb3f8c
+59:16 55 0 71b64f19e641c999
+60:4 888 0 20d27a2f0d1967cc
+60:14 888 0 20d27a2f0d1967cc
+60:16 267 0 4671888822aeda53
+60:75 0 0 e3b0c44298fc1c14
+63:4 888 0 0340d935d93eee0f
+63:16 888 0 0340d935d93eee0f
+63:18 15 0 e8a0c6dc95089f01
+63:22 15 0 e8a0c6dc95089f01
+67:4 888 0 d9d74b2f961375aa
+67:15 888 0 d9d74b2f961375aa
+67:17 11 0 6bb87ac885baac79
+67:21 11 0 6bb87ac885baac79
+68:4 888 0 9f9de22b0ea40daa
+68:23 888 0 9f9de22b0ea40daa
+68:25 9 0 66b84ebca806dba1
+68:29 9 0 66b84ebca806dba1
+69:4 888 0 230baba8fb365311
+69:25 888 0 230baba8fb365311
+69:27 7 0 27279accd3ccdedd
+69:31 7 0 27279accd3ccdedd
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Ball.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Balls.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	completion.txt
+
+=== 2276 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	completion.txt
+79:2 388 0 8ffec3adbe35a07c
+79:13 387 0 c0cc49b3ff75151d
+80:4 888 0 4afab7ef3b66affd
+80:14 888 0 4afab7ef3b66affd
+80:16 282 0 91f145a0ead71dd3
+80:38 0 0 e3b0c44298fc1c14
+81:4 888 0 d67af21b03227103
+81:10 888 0 d67af21b03227103
+81:12 253 0 c376610e3d2e38bb
+81:46 0 0 e3b0c44298fc1c14
+82:4 888 0 2d7b677ca7eadcc6
+82:17 888 0 2d7b677ca7eadcc6
+82:19 51 0 052b32043c88ad9a
+82:22 51 0 3dbcdd980155c2aa
+83:4 888 0 8b7dba9dde34a188
+83:11 888 0 8b7dba9dde34a188
+83:13 51 0 be904bb12567f27a
+83:24 51 0 7639802d5e974c52
+84:4 888 0 e57fcf914f67eb66
+84:9 888 0 e57fcf914f67eb66
+84:11 197 0 92b597264575e041
+84:18 0 0 e3b0c44298fc1c14
+85:4 888 0 8b9ffa8a135f23ae
+85:15 888 0 8b9ffa8a135f23ae
+85:17 24 0 bebdc597566a129f
+85:63 24 0 d33035e9f2e58258
+86:4 888 0 a62d1e99e5b69dac
+86:14 888 0 a62d1e99e5b69dac
+86:16 242 0 084c1a74404b9b34
+86:50 0 0 e3b0c44298fc1c14
+87:4 888 0 dcc284c0b98e09f7
+87:9 888 0 dcc284c0b98e09f7
+87:11 55 0 d29edda460fd440a
+87:16 55 0 bb9a2217a1db914f
+90:2 388 0 29edcf28a65eb651
+90:14 387 0 e39fb92301a67857
+91:4 888 0 69e8921562779db9
+91:13 888 0 69e8921562779db9
+91:15 60 0 8d35b217b90785d5
+91:21 60 0 90b19fabed16353f
+92:4 888 0 2f97ece78cf0f9bd
+92:18 888 0 2f97ece78cf0f9bd
+92:20 10 0 5b71b5f33ac50f44
+92:29 10 0 5b71b5f33ac50f44
+93:4 888 0 65deb3748c0d3e49
+93:18 888 0 65deb3748c0d3e49
+93:20 50 0 9ae3ad90bc424129
+93:26 50 0 3a0355cd3ca198ee
+94:4 888 0 102160d049c45df5
+94:9 888 0 102160d049c45df5
+94:11 196 0 085e83abc6963e3a
+94:18 0 0 e3b0c44298fc1c14
+97:2 388 0 28652d00aa575221
+97:14 387 0 f294903b9115af2c
+98:4 888 0 fbe4f8768b5ef98e
+98:13 888 0 fbe4f8768b5ef98e
+98:15 60 0 644d32c95709ee06
+98:19 60 0 2ec70b7af6a4345a
+99:4 888 0 e66f0ef327f873cc
+99:15 888 0 e66f0ef327f873cc
+99:17 19 0 4ce5402bdfbc8e58
+99:20 19 0 4ce5402bdfbc8e58
+100:4 888 0 34b01f7f3ea85c6d
+100:9 888 0 34b01f7f3ea85c6d
+100:11 197 0 03cbfa12fdd7bf44
+100:18 0 0 e3b0c44298fc1c14
+101:4 888 0 35d0b47a861784ba
+101:15 888 0 35d0b47a861784ba
+101:17 241 0 37e95a16349c959d
+101:49 0 0 e3b0c44298fc1c14
+102:4 888 0 8ed5287dbc5d6955
+102:15 888 0 8ed5287dbc5d6955
+102:17 52 0 84796dfd1a3007af
+102:20 52 0 6fa85c53d302f44e
+105:2 388 0 4ed2b7ab493b6aae
+105:11 387 0 fde430f1a2d3a825
+106:4 888 0 0a58adcabff91192
+106:14 888 0 0a58adcabff91192
+106:16 52 0 1453992f5fe887c4
+106:23 52 0 eb4a35e007742a61
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Frame.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	completion.txt
+
+=== 451 apps/docs/src/examples/rapier/rigid-body/App.svelte	completion.txt
+39:2 377 0 9f55f52b2a22eedb
+39:5 377 0 9f55f52b2a22eedb
+40:4 888 0 3d8abbad1419d1d9
+40:10 888 0 3d8abbad1419d1d9
+40:12 55 0 e25404d63a165be1
+40:16 55 0 9b1b395d39e780b9
+42:2 377 0 67778a67b2b30eba
+42:3 377 0 67778a67b2b30eba
+43:4 888 0 0c7306177d3654b8
+43:13 888 0 0c7306177d3654b8
+43:15 60 0 41ca116407d8a7c4
+43:22 60 0 1544e71400c23006
+44:4 888 0 f80d8f32dcaf9999
+44:15 888 0 f80d8f32dcaf9999
+44:17 52 0 bad8f8b65f0b8291
+44:21 52 0 753577c99d2ab2df
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	completion.txt
+
+=== 900 apps/docs/src/examples/rapier/rocketry/App.svelte	completion.txt
+21:2 377 0 91353eb30db906dc
+21:15 377 0 91353eb30db906dc
+22:4 888 0 e4ef19d4d871fe97
+22:10 888 0 e4ef19d4d871fe97
+22:12 52 0 e8b77244d6b74f00
+22:13 52 0 e8b77244d6b74f00
+23:4 888 0 16a5702035800b64
+23:11 888 0 16a5702035800b64
+23:13 51 0 8dd1c6074f942c75
+23:14 51 0 8dd1c6074f942c75
+26:2 377 0 751c62c2d38ae2ad
+26:6 377 0 751c62c2d38ae2ad
+27:4 888 0 21b3d416006a8fa7
+27:12 888 0 21b3d416006a8fa7
+27:14 13 0 108a97bc7c84278a
+27:22 13 0 108a97bc7c84278a
+28:4 888 0 90272fe61d91ac5f
+28:7 888 0 90272fe61d91ac5f
+28:9 52 0 1955ed36b33e0561
+28:10 52 0 1955ed36b33e0561
+29:4 888 0 f0e958501c3255ce
+29:8 888 0 f0e958501c3255ce
+29:10 52 0 c30bd33761cc498c
+29:11 52 0 c30bd33761cc498c
+30:4 888 0 26d7cd1a8b5c455f
+30:9 888 0 26d7cd1a8b5c455f
+30:11 55 0 7583fdd26b3dd2a8
+30:15 55 0 727f8e96eb86911a
+31:4 888 0 0cd5d20b8b57c696
+31:10 888 0 0cd5d20b8b57c696
+31:12 55 0 62f171a90c621e74
+31:16 55 0 d051184c861e8807
+
+=== 0 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Goal.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Level.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Player.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Start.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	completion.txt
+
+=== 704 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	completion.txt
+21:2 377 0 7b0cc49fe6bace3c
+21:5 377 0 7b0cc49fe6bace3c
+21:10 377 0 4e2ae4bd4ad4bc42
+22:4 888 0 e4ef19d4d871fe97
+22:10 888 0 e4ef19d4d871fe97
+22:12 55 0 3ff0b643d51290ea
+22:16 55 0 24139863844b3986
+24:2 377 0 2974eee81a712f72
+24:22 377 0 2974eee81a712f72
+25:4 888 0 21fbf21e16c4ec49
+25:8 888 0 21fbf21e16c4ec49
+25:10 52 0 45f8c3ec43b767c7
+25:11 52 0 45f8c3ec43b767c7
+26:4 888 0 463ba57bbf6eebe0
+26:18 888 0 463ba57bbf6eebe0
+26:20 15 0 f5ef48f84ede47f5
+26:24 15 0 f5ef48f84ede47f5
+27:4 888 0 21b3d416006a8fa7
+27:12 888 0 21b3d416006a8fa7
+27:14 13 0 108a97bc7c84278a
+27:22 13 0 108a97bc7c84278a
+28:4 888 0 90272fe61d91ac5f
+28:7 888 0 90272fe61d91ac5f
+28:9 52 0 1955ed36b33e0561
+28:10 52 0 1955ed36b33e0561
+
+=== 620 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	completion.txt
+16:2 377 0 2935aa89ffcc463e
+16:8 377 0 2935aa89ffcc463e
+17:4 888 0 7aa1045fea4afa77
+17:15 888 0 7aa1045fea4afa77
+17:17 52 0 d99021bf23085d54
+17:24 52 0 bcb27eaadeb231d4
+18:4 888 0 81ac19f394bc50c5
+18:17 888 0 81ac19f394bc50c5
+18:19 51 0 ac8eefd28a65e888
+18:26 51 0 4072d5bc4106381c
+19:4 888 0 2bb40d0f73e29210
+19:11 888 0 2bb40d0f73e29210
+19:13 51 0 92b764fa3e20da98
+19:27 51 0 29081cf2b89684a4
+20:4 888 0 db7c3498396a3d05
+20:18 888 0 db7c3498396a3d05
+20:20 15 0 ffd0a72152f5b729
+20:24 15 0 ffd0a72152f5b729
+22:4 888 0 008ab02f827621dd
+22:20 888 0 008ab02f827621dd
+22:22 29 0 4a2c7a2e8ab521fd
+22:63 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/renderers/WebGPU/App.svelte	completion.txt
+23:2 377 0 698575c3b05d4e28
+23:5 377 0 698575c3b05d4e28
+24:4 888 0 b29030ae2c4480f6
+24:10 888 0 b29030ae2c4480f6
+24:12 55 0 1688f46a1a2e117e
+24:16 55 0 ea915433cb1c0925
+
+=== 0 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	completion.txt
+
+=== 844 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	completion.txt
+24:2 377 0 efde05608fbdb161
+24:5 377 0 efde05608fbdb161
+24:13 377 0 9f3583a856a7af14
+25:4 888 0 b9432464e0e3294d
+25:10 888 0 b9432464e0e3294d
+25:12 55 0 aeff231850526516
+25:16 55 0 66266b0eb5118464
+28:2 377 0 a43223dd2b200163
+28:5 377 0 a43223dd2b200163
+28:17 377 0 1f6bbaf8e3c16f03
+29:4 888 0 cc32605991067ae3
+29:12 888 0 cc32605991067ae3
+29:14 13 0 32f9fee6c142fa76
+29:22 13 0 32f9fee6c142fa76
+30:4 888 0 ba3f2f85b68c344a
+30:10 888 0 ba3f2f85b68c344a
+30:12 52 0 9dcf044939de2042
+30:16 52 0 03c9778326fa8c36
+31:4 888 0 1b488b386e3edfa0
+31:8 888 0 1b488b386e3edfa0
+31:10 52 0 acfbca61fd84d635
+31:14 52 0 8998e1e6030c7ee2
+32:4 888 0 52ba15ee858e71da
+32:11 888 0 52ba15ee858e71da
+32:13 7 0 a97f86692b371566
+32:15 7 0 a97f86692b371566
+33:4 888 0 11f06ac21cefe32e
+33:9 888 0 11f06ac21cefe32e
+33:11 180 0 1d6931d4cff345d9
+33:18 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/shaders/interactiveShader/App.svelte	completion.txt
+13:2 377 0 fe48e348f3a217bd
+13:5 377 0 fe48e348f3a217bd
+14:4 888 0 f814d3b76ded7e61
+14:10 888 0 f814d3b76ded7e61
+14:12 55 0 687eb0e168c5090d
+14:16 55 0 f336facc766cea8f
+
+=== 0 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	completion.txt
+
+=== 561 apps/docs/src/examples/shaders/useFboScope/App.svelte	completion.txt
+16:2 377 0 3d65165fa3109b1e
+16:4 377 0 3d65165fa3109b1e
+17:4 888 0 033844b41c99f749
+17:12 888 0 033844b41c99f749
+17:14 13 0 e155c0e19bd97010
+17:22 13 0 e155c0e19bd97010
+18:4 888 0 8b4f8cc5ac933e33
+18:7 888 0 8b4f8cc5ac933e33
+18:9 52 0 283e2728b4f89931
+18:13 52 0 a0456b076bff9897
+19:4 888 0 c7fd9809058c440b
+19:8 888 0 c7fd9809058c440b
+19:10 52 0 a4cd7d0e0f3ff002
+19:14 52 0 c9c8b9f8cfa5492c
+21:2 377 0 7b0cc49fe6bace3c
+21:5 377 0 7b0cc49fe6bace3c
+22:4 888 0 e4ef19d4d871fe97
+22:10 888 0 e4ef19d4d871fe97
+22:12 55 0 3ff0b643d51290ea
+22:16 55 0 24139863844b3986
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	completion.txt
+
+=== 451 apps/docs/src/examples/studio/getting-started/App.svelte	completion.txt
+19:2 377 0 15c9b1bf2e288377
+19:15 377 0 15c9b1bf2e288377
+20:4 888 0 943867df94c0990c
+20:10 888 0 943867df94c0990c
+20:12 52 0 2ae52c2cd77c0151
+20:13 52 0 2ae52c2cd77c0151
+23:2 377 0 698575c3b05d4e28
+23:5 377 0 698575c3b05d4e28
+24:4 888 0 a63859c27cd32015
+24:9 888 0 a63859c27cd32015
+24:11 55 0 1e31c8ba69c67503
+24:15 55 0 49b4d451b5c75557
+25:4 888 0 b9432464e0e3294d
+25:10 888 0 b9432464e0e3294d
+25:12 55 0 aeff231850526516
+25:16 55 0 66266b0eb5118464
+
+=== 0 apps/docs/src/examples/studio/getting-started/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	completion.txt
+
+=== 451 apps/docs/src/examples/studio/static-state-gap/App.svelte	completion.txt
+16:2 377 0 9413d2aace73ed7f
+16:15 377 0 9413d2aace73ed7f
+17:4 888 0 1a083b454d6cbbc3
+17:10 888 0 1a083b454d6cbbc3
+17:12 52 0 78a414b0e9df65b4
+17:13 52 0 78a414b0e9df65b4
+20:2 377 0 f72559d6af1b8443
+20:5 377 0 f72559d6af1b8443
+21:4 888 0 02ea3e0f12ed9a19
+21:9 888 0 02ea3e0f12ed9a19
+21:11 55 0 ebc749603bc2197f
+21:15 55 0 6c6d5ba0aeeec472
+22:4 888 0 e4ef19d4d871fe97
+22:10 888 0 e4ef19d4d871fe97
+22:12 55 0 3ff0b643d51290ea
+22:16 55 0 24139863844b3986
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Box.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Box.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Sphere.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/template/App.svelte	completion.txt
+24:2 377 0 efde05608fbdb161
+24:5 377 0 efde05608fbdb161
+25:4 888 0 b9432464e0e3294d
+25:10 888 0 b9432464e0e3294d
+25:12 55 0 aeff231850526516
+25:16 55 0 66266b0eb5118464
+
+=== 0 apps/docs/src/examples/template/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	completion.txt
+
+=== 1016 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	completion.txt
+28:2 377 0 a43223dd2b200163
+28:5 377 0 a43223dd2b200163
+29:4 888 0 704ea51031ea6f6b
+29:10 888 0 704ea51031ea6f6b
+29:12 55 0 91e0e1af0e272d65
+29:16 55 0 17bb35525b0cb8b7
+30:4 888 0 b5b589f5dde1cce8
+30:11 888 0 b5b589f5dde1cce8
+30:13 54 0 a765db93cbd9bb40
+30:17 54 0 a765db93cbd9bb40
+31:4 888 0 3eb0f55754095044
+31:15 888 0 3eb0f55754095044
+31:17 6 0 980ffc23f4c0522a
+31:23 6 0 980ffc23f4c0522a
+32:4 888 0 45093f7601c95858
+32:19 888 0 45093f7601c95858
+32:21 22 0 5f9e555509ff5ac0
+32:27 22 0 5f9e555509ff5ac0
+35:2 377 0 0accb03fdfaddfe3
+35:8 377 0 0accb03fdfaddfe3
+36:4 888 0 838c8a10e7fc638a
+36:20 888 0 838c8a10e7fc638a
+36:22 180 0 93276fcb844f2eb8
+36:27 180 0 93276fcb844f2eb8
+37:4 888 0 a00d0915d179767c
+37:11 888 0 a00d0915d179767c
+37:13 51 0 aa02d58b8eb95172
+37:19 51 0 c9b1d29c8730a015
+38:4 888 0 be22510aa1a045e8
+38:17 888 0 be22510aa1a045e8
+38:19 51 0 d58fcd9b4ec9711a
+38:25 51 0 5d134658b5766134
+39:4 888 0 b40bad70c57a4ec4
+39:10 888 0 b40bad70c57a4ec4
+39:12 55 0 7568fb27b121902c
+39:23 55 0 7568fb27b121902c
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/theatre/sequence/App.svelte	completion.txt
+45:2 377 0 1717e99a48d0ace5
+45:5 377 0 1717e99a48d0ace5
+46:4 888 0 e9011e12d6068ec4
+46:10 888 0 e9011e12d6068ec4
+46:12 55 0 bb4454c1dd255df2
+46:16 55 0 e64f87f1060b5432
+
+=== 2110 apps/docs/src/examples/theatre/sequence/Controller.svelte	completion.txt
+50:2 377 0 168f68f7e1e353f0
+50:6 377 0 168f68f7e1e353f0
+51:4 888 0 6a6bb5d2b4402d1c
+51:12 888 0 6a6bb5d2b4402d1c
+51:14 13 0 dcb6c03bae9a2ee5
+51:22 13 0 dcb6c03bae9a2ee5
+52:4 888 0 d9ee827e172f55ec
+52:7 888 0 d9ee827e172f55ec
+52:9 52 0 60ef5ce892f31eb3
+52:10 52 0 60ef5ce892f31eb3
+53:4 888 0 a29c243159872271
+53:9 888 0 a29c243159872271
+53:11 55 0 1f2048020015b7c6
+53:15 55 0 a27e27becaa90fbf
+54:4 888 0 2131326af693c120
+54:11 888 0 2131326af693c120
+54:13 54 0 25075cd617c16b8b
+54:17 54 0 25075cd617c16b8b
+55:4 888 0 9b3bb1e7c0711366
+55:13 888 0 9b3bb1e7c0711366
+55:15 13 0 864894279551661f
+55:18 13 0 864894279551661f
+56:4 888 0 aa1e97e849a1fdc3
+56:15 888 0 aa1e97e849a1fdc3
+56:17 21 0 074f40de58a592c3
+56:23 21 0 074f40de58a592c3
+57:4 888 0 228b90a39218ef87
+57:7 888 0 228b90a39218ef87
+57:9 6 0 89fb1b0c6d7847ad
+57:13 6 0 89fb1b0c6d7847ad
+58:4 888 0 c03636cc0dc08918
+58:11 888 0 c03636cc0dc08918
+58:13 51 0 8dd82853e72f6b79
+58:17 51 0 91aec03244bdf068
+59:4 888 0 f5a73ecb42d4ae20
+59:9 888 0 f5a73ecb42d4ae20
+59:11 180 0 e296729dc7f661b2
+59:16 180 0 e296729dc7f661b2
+60:4 888 0 7b2792d2c0b74555
+60:15 888 0 7b2792d2c0b74555
+60:17 19 0 c65d4637f8010b48
+60:21 19 0 c65d4637f8010b48
+63:2 377 0 95bc5cfbd18c27be
+63:7 377 0 ebd3845b0ffb7ca6
+63:19 377 0 ebd3845b0ffb7ca6
+64:4 888 0 79253856c4705434
+64:8 888 0 79253856c4705434
+64:10 182 0 00d458082b702cfb
+64:15 182 0 00d458082b702cfb
+65:4 888 0 381f0736ef8d7291
+65:9 888 0 381f0736ef8d7291
+65:11 55 0 d6ec7871e6eb4271
+65:15 55 0 fd2148766fa75680
+66:4 888 0 46fc9b6736517ac3
+66:10 888 0 46fc9b6736517ac3
+66:12 55 0 edabe8be53dd9c4e
+66:16 55 0 1dc041a083e45e98
+69:2 377 0 a3020a77b9ef8d55
+69:7 377 0 8a746a683676c9cd
+69:10 377 0 8a746a683676c9cd
+70:4 888 0 45c7f21d38f43197
+70:9 888 0 45c7f21d38f43197
+70:11 55 0 320799fc0d797239
+70:15 55 0 b3f8b699c78a87ab
+71:4 888 0 f0083db6d21c09ef
+71:13 888 0 f0083db6d21c09ef
+71:15 55 0 7c4c318f1f9e2f8b
+71:19 55 0 36e25c5fbb189c56
+74:2 377 0 cf8f24770cc3c4da
+74:7 377 0 dc2284c1b8a0788c
+74:12 377 0 dc2284c1b8a0788c
+75:4 888 0 2b0f2f8d08f5cf38
+75:13 888 0 2b0f2f8d08f5cf38
+75:15 6 0 2de10cb94993522c
+75:16 6 0 2de10cb94993522c
+
+=== 0 apps/docs/src/examples/theatre/sequence/Scene.svelte	completion.txt
+
+=== 281 apps/docs/src/examples/theatre/sheet-object/App.svelte	completion.txt
+25:2 377 0 8c18dffbdb86593c
+25:5 377 0 8c18dffbdb86593c
+26:4 888 0 9ca21eac4263b6fc
+26:9 888 0 9ca21eac4263b6fc
+26:11 55 0 e402904d0faf3e5f
+26:15 55 0 d829fbdfdbbf3a73
+27:4 888 0 6b27380a2caf9f38
+27:10 888 0 6b27380a2caf9f38
+27:12 55 0 4e68cc5a24322894
+27:16 55 0 22bcdeba9e351f34
+
+=== 0 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/theatre/use-sequence/App.svelte	completion.txt
+19:2 377 0 fceb575ecc22cd6f
+19:5 377 0 fceb575ecc22cd6f
+20:4 888 0 943867df94c0990c
+20:10 888 0 943867df94c0990c
+20:12 55 0 51e3c12a88f28846
+20:16 55 0 c87a34cdf07f4bc0
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	completion.txt
+
+=== 281 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	completion.txt
+12:2 377 0 8188dc0d56f1c7fd
+12:5 377 0 8188dc0d56f1c7fd
+13:4 888 0 95c9dc14df3c59d7
+13:9 888 0 95c9dc14df3c59d7
+13:11 55 0 0d2e0b3941a04d51
+13:15 55 0 08e2d64e66cf03b5
+14:4 888 0 f814d3b76ded7e61
+14:10 888 0 f814d3b76ded7e61
+14:12 55 0 687eb0e168c5090d
+14:16 55 0 f336facc766cea8f
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/xr/ar-button/App.svelte	completion.txt
+14:2 377 0 af877be1c29f7c0d
+14:5 377 0 af877be1c29f7c0d
+15:4 888 0 6b5043f8166b3858
+15:10 888 0 6b5043f8166b3858
+15:12 55 0 5bd29e76658af0fb
+15:16 55 0 faa3125a44e2eabc
+
+=== 0 apps/docs/src/examples/xr/ar-button/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/ar-button/Stars.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/xr/bonksaber/App.svelte	completion.txt
+17:2 377 0 1a10771b48fb071e
+17:5 377 0 1a10771b48fb071e
+18:4 888 0 c413f7e8e791a471
+18:10 888 0 c413f7e8e791a471
+18:12 55 0 23a2178951c43af5
+18:16 55 0 70bace50cebcc777
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Menu.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/xr/controller/App.svelte	completion.txt
+14:2 377 0 af877be1c29f7c0d
+14:5 377 0 af877be1c29f7c0d
+15:4 888 0 6b5043f8166b3858
+15:10 888 0 6b5043f8166b3858
+15:12 55 0 5bd29e76658af0fb
+15:16 55 0 faa3125a44e2eabc
+
+=== 0 apps/docs/src/examples/xr/controller/Controller.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/controller/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/hands/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Microphone.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/xr/pointer-controls/App.svelte	completion.txt
+32:2 377 0 5fa2beaad697b407
+32:5 377 0 5fa2beaad697b407
+33:4 888 0 dd2d6b00c643574b
+33:10 888 0 dd2d6b00c643574b
+33:12 55 0 59f20ad515f08cc7
+33:16 55 0 218ff8e5f995f5d1
+
+=== 0 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/xr/teleport-controls/App.svelte	completion.txt
+35:2 377 0 580f03f2f741edcf
+35:5 377 0 580f03f2f741edcf
+36:4 888 0 eefb16544098c676
+36:10 888 0 eefb16544098c676
+36:12 55 0 380dce8d2d5b9edf
+36:16 55 0 02ab29577386dba0
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	completion.txt
+
+=== 169 apps/docs/src/examples/xr/touch-controls/App.svelte	completion.txt
+32:2 377 0 5fa2beaad697b407
+32:5 377 0 5fa2beaad697b407
+33:4 888 0 dd2d6b00c643574b
+33:10 888 0 dd2d6b00c643574b
+33:12 55 0 59f20ad515f08cc7
+33:16 55 0 218ff8e5f995f5d1
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Button.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Random.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/xr-factory/Scene.svelte	completion.txt
+
+=== 1800 apps/docs/src/examples/xr/xr-origin/App.svelte	completion.txt
+20:2 379 0 a336d5b6e893fb36
+20:10 378 0 91121b7bad9ca75b
+21:4 888 0 7d44ee33b8e81a70
+21:12 888 0 7d44ee33b8e81a70
+21:14 13 0 7c27cd7d2f21e5b3
+21:22 13 0 7c27cd7d2f21e5b3
+22:4 888 0 e4ef19d4d871fe97
+22:10 888 0 e4ef19d4d871fe97
+22:12 55 0 3ff0b643d51290ea
+22:16 55 0 24139863844b3986
+25:2 379 0 7a8e5f5e494d8303
+25:6 378 0 ead1e6a1d94156af
+26:4 888 0 ec7916428c150f6c
+26:12 888 0 ec7916428c150f6c
+26:14 13 0 51957c728e717e1c
+26:22 13 0 51957c728e717e1c
+27:4 888 0 4bdbd9782519ea58
+27:7 888 0 4bdbd9782519ea58
+27:9 52 0 60c2488577b4630e
+27:16 52 0 35cdfc0cca7c561f
+28:4 888 0 a235eeb2c522cb35
+28:8 888 0 a235eeb2c522cb35
+28:10 52 0 4b92a762b4ef1464
+28:17 52 0 48df72eeb56fdaec
+29:4 888 0 49179be8392494e1
+29:11 888 0 49179be8392494e1
+29:13 7 0 558a773d98425fb5
+29:14 7 0 558a773d98425fb5
+30:4 888 0 be3ad4b146c80cf8
+30:13 888 0 be3ad4b146c80cf8
+30:15 55 0 2a832c18cd38d81e
+30:20 55 0 f49e633b5a58c7fa
+31:4 888 0 8bebbf7082ca97e3
+31:11 888 0 8bebbf7082ca97e3
+31:13 51 0 3cced469d7a311f7
+31:29 51 0 3547a9047b59cf36
+32:4 888 0 67fc537e9e41352c
+32:10 888 0 67fc537e9e41352c
+32:12 239 0 42b11c8d50a285bf
+32:45 0 0 e3b0c44298fc1c14
+33:4 888 0 e2c64efab37d71d8
+33:17 888 0 e2c64efab37d71d8
+33:19 51 0 3e728130e0a3ccb9
+33:26 51 0 e99eb182cdd77cfd
+34:4 888 0 d17e986666fb34f6
+34:14 888 0 d17e986666fb34f6
+34:16 267 0 8f1fabcd2729c8c0
+34:36 0 0 e3b0c44298fc1c14
+35:4 888 0 2251e27a9ef841d6
+35:9 888 0 2251e27a9ef841d6
+35:11 182 0 1204670ad6ba5752
+35:27 0 0 e3b0c44298fc1c14
+36:4 888 0 4667e8e15ab0bdfc
+36:13 888 0 4667e8e15ab0bdfc
+36:15 60 0 277555e2a7196e8e
+36:23 60 0 65192001c93a743b
+37:4 888 0 0489ad3b564054e7
+37:15 888 0 0489ad3b564054e7
+37:17 52 0 0893feb4964eac91
+37:20 52 0 92413aa9793e324b
+38:4 888 0 f2846446e6c5c722
+38:19 888 0 f2846446e6c5c722
+38:21 6 0 8a8ba35444ef9838
+38:31 0 0 e3b0c44298fc1c14
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Pad.svelte	completion.txt
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Scene.svelte	completion.txt
+
+=== 0 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	completion.txt
+
+=== 1014 packages/core/src/lib/Canvas.svelte	completion.txt
+31:2 377 0 5a676a04ba2d4cec
+31:5 377 0 5a676a04ba2d4cec
+32:4 888 0 e4f76cd20ed1615c
+32:12 888 0 e4f76cd20ed1615c
+32:14 13 0 636ff91c6b9fba07
+32:22 13 0 636ff91c6b9fba07
+33:4 888 0 11f06ac21cefe32e
+33:9 888 0 11f06ac21cefe32e
+33:11 55 0 120ad6415b545df0
+33:15 55 0 b4301df83a6f6e2d
+34:4 888 0 a10971cc0aa867b5
+34:10 888 0 a10971cc0aa867b5
+34:12 55 0 b2458073cc365dcc
+34:16 55 0 f6cbdb313d897fec
+35:4 888 0 3cfaea35616574e6
+35:12 888 0 3cfaea35616574e6
+35:14 11 0 c4501df1cc2ca753
+35:20 11 0 c4501df1cc2ca753
+38:2 377 0 8544e597279134ee
+38:8 377 0 8544e597279134ee
+39:4 888 0 004c1ac6da0dd5f0
+39:11 888 0 004c1ac6da0dd5f0
+39:13 54 0 1cdb76a9110a8183
+39:18 54 0 1cdb76a9110a8183
+40:4 888 0 3c79700d5f342549
+40:12 888 0 3c79700d5f342549
+40:14 13 0 73b1aa956f1a8faa
+40:22 13 0 73b1aa956f1a8faa
+41:4 888 0 e5c294a246fedd5a
+41:9 888 0 e5c294a246fedd5a
+41:11 55 0 c841bce661e3306c
+41:15 55 0 087fbbfda886d8a3
+42:4 888 0 8f9797f72f67efb1
+42:10 888 0 8f9797f72f67efb1
+42:12 55 0 4dff8f4a1d38181f
+42:16 55 0 69d685072990a915
+
+=== 0 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/Context/Context.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/Camera.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/T.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	completion.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	completion.txt
+
+=== 451 packages/core/src/routes/+page.svelte	completion.txt
+12:2 377 0 81e1dc1b3bf9327f
+12:15 377 0 81e1dc1b3bf9327f
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 52 0 70a45278c07cd111
+13:13 52 0 70a45278c07cd111
+16:2 377 0 a3567376d9ae956f
+16:6 377 0 a3567376d9ae956f
+17:4 888 0 1a083b454d6cbbc3
+17:10 888 0 1a083b454d6cbbc3
+17:12 55 0 7db061b5a123409f
+17:18 55 0 923af3573d88f206
+18:4 888 0 51305bb086cc0aa6
+18:9 888 0 51305bb086cc0aa6
+18:11 55 0 b8d9b246b92bd623
+18:17 55 0 4a27751e43697cfc
+
+=== 0 packages/core/src/routes/scene.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/audio/Audio/Audio.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Align/Align.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Billboard/Billboard.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Bounds/Bounds.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/CSM/CSM.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Decal/Decal.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Detailed/Detailed.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Edges/Edges.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Float/Float.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/GLTF/GLTF.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Grid/Grid.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/HTML/HTML.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/HUD/HUD.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Api.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Instance.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Mask/Mask.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Outlines/Outlines.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Resize/Resize.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Sky/Sky.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Stars/Stars.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Svg/Svg.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Text/Text.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/View/InnerView.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/View/View.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/Wobble/Wobble.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/environment/Environment/Environment.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/portals/Portal.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/components/portals/PortalTarget.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	completion.txt
+
+=== 0 packages/extras/src/lib/suspense/Suspense.svelte	completion.txt
+
+=== 452 packages/extras/src/routes/+page.svelte	completion.txt
+12:2 377 0 3645d9697200859a
+12:6 377 0 3645d9697200859a
+13:4 888 0 b1b7b4acc75ecf96
+13:10 888 0 b1b7b4acc75ecf96
+13:12 55 0 d61634fb02bc560a
+13:17 55 0 f2824e281fd1fc0b
+16:2 377 0 9413d2aace73ed7f
+16:15 377 0 9413d2aace73ed7f
+17:4 888 0 1a083b454d6cbbc3
+17:10 888 0 1a083b454d6cbbc3
+17:12 52 0 78a414b0e9df65b4
+17:13 52 0 78a414b0e9df65b4
+18:4 888 0 80c891c629719bcd
+18:12 888 0 80c891c629719bcd
+18:14 11 0 64539404e55f36b5
+18:20 11 0 64539404e55f36b5
+
+=== 0 packages/extras/src/routes/Gamepad.svelte	completion.txt
+
+=== 0 packages/extras/src/routes/MountedGamepad.svelte	completion.txt
+
+=== 0 packages/extras/src/routes/Scene.svelte	completion.txt
+
+=== 0 packages/flex/src/lib/Box/Box.svelte	completion.txt
+
+=== 0 packages/flex/src/lib/Flex/Flex.svelte	completion.txt
+
+=== 0 packages/flex/src/lib/Flex/InnerFlex.svelte	completion.txt
+
+=== 0 packages/flex/src/routes/Gizmo.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/01 - basic/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/02 - flex/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/05 - gap/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/07 - auto/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	completion.txt
+16:3 402 0 a0df1923bdbbfd45
+
+=== 0 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/09 - nested/Dom.svelte	completion.txt
+25:3 402 0 38dcc20c4534f659
+
+=== 0 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	completion.txt
+
+=== 28 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	completion.txt
+40:3 402 0 4b10bdec73bf1116
+
+=== 0 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	completion.txt
+
+=== 0 packages/flex/src/routes/examples/Common.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/Attractor/Attractor.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/Debug/Debug.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/World/InnerWorld.svelte	completion.txt
+
+=== 0 packages/rapier/src/lib/components/World/World.svelte	completion.txt
+
+=== 2162 packages/rapier/src/routes/+page.svelte	completion.txt
+80:2 377 0 97b12a4372b4027a
+80:15 377 0 97b12a4372b4027a
+81:4 888 0 d67af21b03227103
+81:10 888 0 d67af21b03227103
+81:12 52 0 9c88535d7eb38172
+81:13 52 0 9c88535d7eb38172
+82:4 888 0 83bcf78e3cc1c470
+82:11 888 0 83bcf78e3cc1c470
+82:13 51 0 1e1185d00c030a1c
+82:14 51 0 1e1185d00c030a1c
+85:2 377 0 728806cb6b2ac68a
+85:6 377 0 728806cb6b2ac68a
+86:4 888 0 a3d70e07e5894a1e
+86:10 888 0 a3d70e07e5894a1e
+86:12 55 0 779f759a390e6986
+86:18 55 0 c7adbcfa707c0ad6
+87:4 888 0 b73a68a9dab6d201
+87:12 888 0 b73a68a9dab6d201
+87:14 13 0 a9a10a90eeabac69
+87:22 13 0 a9a10a90eeabac69
+90:2 377 0 0d1a1c0a92b4093e
+90:5 377 0 0d1a1c0a92b4093e
+90:10 377 0 4b78320b8be371a9
+91:4 888 0 215ae357e980a4dc
+91:12 888 0 215ae357e980a4dc
+91:14 13 0 2031c9e1c6b1c5bb
+91:22 13 0 2031c9e1c6b1c5bb
+92:4 888 0 b950166ba3a7b7c5
+92:7 888 0 b950166ba3a7b7c5
+92:9 52 0 63e425b279b7bb03
+92:13 52 0 2b82722f668f93ff
+93:4 888 0 ee5138d4f8f474f6
+93:8 888 0 ee5138d4f8f474f6
+93:10 52 0 a6314b3340288f76
+93:14 52 0 ab3711e46d053b56
+94:4 888 0 a5c4ccd0fe0e04f5
+94:11 888 0 a5c4ccd0fe0e04f5
+94:13 54 0 d80300ca1697cd99
+94:17 54 0 d80300ca1697cd99
+95:4 888 0 41d5917e284e7a5b
+95:18 888 0 41d5917e284e7a5b
+95:20 10 0 da92b6ca6e424e76
+95:26 10 0 da92b6ca6e424e76
+96:4 888 0 a32ec1d5e33e0f50
+96:7 888 0 a32ec1d5e33e0f50
+96:9 6 0 808d7dc4ca819659
+96:13 6 0 808d7dc4ca819659
+99:2 377 0 0cc5f3bfeff55a9c
+99:5 377 0 0cc5f3bfeff55a9c
+99:13 377 0 843bdcad76267426
+100:2 377 0 94ae9cd2abb10de3
+100:8 377 0 94ae9cd2abb10de3
+101:4 888 0 65169cd47a440cb0
+101:12 888 0 65169cd47a440cb0
+101:14 13 0 406e3f6338cbee7d
+101:22 13 0 406e3f6338cbee7d
+102:4 888 0 295c58ac8eb1a983
+102:7 888 0 295c58ac8eb1a983
+102:9 52 0 13c1aa72692030ac
+102:10 52 0 13c1aa72692030ac
+103:4 888 0 b9114d44c0b7d365
+103:8 888 0 b9114d44c0b7d365
+103:10 52 0 90ede655afb00dc9
+103:11 52 0 90ede655afb00dc9
+104:4 888 0 86c403426d5818fd
+104:9 888 0 86c403426d5818fd
+104:11 55 0 85c3f479694db3e6
+104:15 55 0 ce1de8cf25b43aa4
+105:4 888 0 adfa3186ff6afad7
+105:10 888 0 adfa3186ff6afad7
+105:12 55 0 c0b262835db2db82
+105:16 55 0 e78495c33a69c1d5
+106:4 888 0 17674577b186b322
+106:18 888 0 17674577b186b322
+106:20 15 0 4e600a512a2406e8
+106:24 15 0 4e600a512a2406e8
+
+=== 0 packages/rapier/src/routes/ReqAnim.svelte	completion.txt
+
+=== 0 packages/rapier/src/routes/Scene.svelte	completion.txt
+
+=== 2216 packages/studio/src/lib/components/DropDownPane.svelte	completion.txt
+139:2 379 0 4170b9cbb90e710c
+139:10 378 0 7a0063bcc4247d26
+140:4 888 0 f77b86edfc66a46e
+140:11 888 0 f77b86edfc66a46e
+140:13 54 0 0dc1cd300181a72f
+140:17 54 0 0dc1cd300181a72f
+141:4 888 0 688322962cb35b74
+141:9 888 0 688322962cb35b74
+141:11 55 0 2aed25a31b63574f
+141:22 55 0 2aed25a31b63574f
+142:4 888 0 4c17df560e50e936
+142:12 888 0 4c17df560e50e936
+142:14 13 0 7efe399f578b713f
+142:19 13 0 7efe399f578b713f
+143:4 888 0 c185cfb0d867e39a
+143:7 888 0 c185cfb0d867e39a
+143:9 52 0 b15eeb6314eab082
+143:10 52 0 b15eeb6314eab082
+144:4 888 0 075fe1c4d83998b6
+144:8 888 0 075fe1c4d83998b6
+144:10 52 0 a2fd77d335c58cb9
+144:11 52 0 a2fd77d335c58cb9
+145:4 888 0 d076005f5f2a6ad1
+145:14 888 0 d076005f5f2a6ad1
+145:16 266 0 c02464d7db49d25e
+145:20 0 0 e3b0c44298fc1c14
+146:4 888 0 e3bc1ded672e9695
+146:9 888 0 e3bc1ded672e9695
+146:11 181 0 45a6a46788fb926c
+146:16 181 0 45a6a46788fb926c
+147:4 888 0 4e3e2cc4a8dc7adf
+147:11 888 0 4e3e2cc4a8dc7adf
+147:13 51 0 3ec8b0f05707b56e
+147:16 51 0 7e1f604c78626456
+148:4 888 0 d1aebdf862299c9c
+148:17 888 0 d1aebdf862299c9c
+148:19 51 0 790f27dfcf0b65c7
+148:22 51 0 84fb7443ec4875cb
+149:4 888 0 699a5c323028fea4
+149:13 888 0 699a5c323028fea4
+149:15 60 0 598d10d368ee99ef
+149:19 60 0 263e78079fa94250
+150:4 888 0 99c4f3fff4d3bbac
+150:15 888 0 99c4f3fff4d3bbac
+150:17 24 0 0eb3d75d921abdb4
+150:26 24 0 0eb3d75d921abdb4
+151:4 888 0 25b086807274bbe8
+151:11 888 0 25b086807274bbe8
+151:13 7 0 14cabe88e56d5b3e
+151:17 7 0 14cabe88e56d5b3e
+153:2 379 0 de46cee2c62ca6b3
+153:8 378 0 e3a3913ec5f19f82
+154:4 888 0 e1d84aebd32bef44
+154:12 888 0 e1d84aebd32bef44
+154:14 13 0 0e4cd079691dc245
+154:22 13 0 0e4cd079691dc245
+155:4 888 0 969e2c7727422bb1
+155:14 888 0 969e2c7727422bb1
+155:16 266 0 8856a1675ee4d4a5
+155:20 0 0 e3b0c44298fc1c14
+156:4 888 0 c8f9ffad19f68e8f
+156:9 888 0 c8f9ffad19f68e8f
+156:11 55 0 fec3df5dbc1c1a20
+156:14 55 0 2104decc064ac049
+157:4 888 0 fe59a89b9d046c33
+157:10 888 0 fe59a89b9d046c33
+157:12 55 0 b4b85e4b046d9620
+157:15 55 0 448d2db3ab305b67
+158:4 888 0 4d08e5676d760796
+158:13 888 0 4d08e5676d760796
+158:15 28 0 d2762a9c06d37c9d
+158:28 0 0 e3b0c44298fc1c14
+159:4 888 0 53ca5ae46c88b65e
+159:30 888 0 53ca5ae46c88b65e
+159:32 51 0 912f978a4de36af4
+159:37 51 0 34e0dd838e04c614
+
+=== 1211 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	completion.txt
+11:2 377 0 e2ed7119d1bc51d6
+11:5 377 0 e2ed7119d1bc51d6
+12:4 888 0 b7d486541028e973
+12:11 888 0 b7d486541028e973
+12:13 54 0 0929e8484ed4ce56
+12:17 54 0 0929e8484ed4ce56
+13:4 888 0 d3b12c5dcfb8d320
+13:18 888 0 d3b12c5dcfb8d320
+13:20 10 0 a3d23aac94406f62
+13:23 10 0 a3d23aac94406f62
+14:4 888 0 48af3b9c7a5f825c
+14:7 888 0 48af3b9c7a5f825c
+14:9 6 0 4e5d31d079b3566a
+14:12 6 0 4e5d31d079b3566a
+17:2 377 0 1a10771b48fb071e
+17:6 377 0 b55f59b5c226848d
+17:21 377 0 b55f59b5c226848d
+18:4 888 0 81ac19f394bc50c5
+18:17 888 0 81ac19f394bc50c5
+18:19 51 0 4d6ea316314b42bc
+18:31 51 0 1a6c0b799a72cc14
+21:2 377 0 7b0cc49fe6bace3c
+21:6 377 0 ab819d6132d70fba
+21:37 377 0 ab819d6132d70fba
+22:4 888 0 61474e28f0999e3c
+22:26 888 0 61474e28f0999e3c
+22:28 51 0 2855cccdbf4af1a9
+22:51 51 0 b3a321076a28899f
+23:4 888 0 24aee1db2d6e31be
+23:29 888 0 24aee1db2d6e31be
+23:31 51 0 172e676d762ff520
+23:54 51 0 abd940455db0271f
+26:2 377 0 6a59bd09ee7b5bd8
+26:6 377 0 b8e70e02172093f0
+26:36 377 0 b8e70e02172093f0
+27:4 888 0 671bfe98d5102f33
+27:27 888 0 671bfe98d5102f33
+27:29 51 0 9cb496bae35589ce
+27:52 51 0 65a480b36cb686d2
+28:4 888 0 20a95651b1d78963
+28:30 888 0 20a95651b1d78963
+28:32 51 0 e92f128e0e5e7b1c
+28:55 51 0 deb94f20278823bf
+
+=== 759 packages/studio/src/lib/components/Icon.svelte	completion.txt
+46:2 378 0 16ab78de12b5cb94
+46:5 378 0 16ab78de12b5cb94
+47:4 888 0 b6b983d98719df72
+47:13 888 0 b6b983d98719df72
+47:15 28 0 b3923aca81957ed1
+47:71 0 0 e3b0c44298fc1c14
+50:2 378 0 63c5f4716a18479e
+50:6 378 0 63c5f4716a18479e
+51:4 888 0 d26fc86d46227b49
+51:8 888 0 d26fc86d46227b49
+51:10 182 0 b0d13d2784d30a18
+51:22 182 0 b0d13d2784d30a18
+54:3 403 0 586160b8e23d966b
+56:6 888 0 aa0f7e14d26358a5
+56:15 888 0 aa0f7e14d26358a5
+56:17 28 0 a560b91ba9977907
+56:29 0 0 e3b0c44298fc1c14
+59:6 888 0 971885db6c503a43
+59:15 888 0 971885db6c503a43
+59:17 28 0 5d09bcc1bbdcbf06
+59:31 0 0 e3b0c44298fc1c14
+63:2 378 0 a865bab6cd803cb2
+63:7 377 0 482ec89216cf77a3
+64:4 888 0 a2d63436b4b5778e
+64:13 888 0 a2d63436b4b5778e
+64:15 50 0 a341f8d04292d625
+64:38 50 0 fb8c4fe7022a4acc
+
+=== 2331 packages/studio/src/lib/components/IconButton.svelte	completion.txt
+116:2 377 0 51942bffc123d2e1
+116:8 377 0 51942bffc123d2e1
+117:4 888 0 8b81499057a528e5
+117:11 888 0 8b81499057a528e5
+117:13 54 0 097300077b415e6c
+117:17 54 0 097300077b415e6c
+118:4 888 0 dec4f06bb485316e
+118:17 888 0 dec4f06bb485316e
+118:19 6 0 f06e5258616841f5
+118:25 6 0 f06e5258616841f5
+119:4 888 0 cac83a2a70abb12f
+119:9 888 0 cac83a2a70abb12f
+119:11 55 0 2895aa15a8e47656
+119:17 55 0 096e54489591a082
+120:4 888 0 479e2b537482ab84
+120:10 888 0 479e2b537482ab84
+120:12 55 0 fb5025418cb49058
+120:18 55 0 6a3ba49a67ebe760
+121:4 888 0 695710eb21248633
+121:10 888 0 695710eb21248633
+121:12 236 0 529bf259ccfe015e
+121:13 236 0 529bf259ccfe015e
+122:4 888 0 96270ebb7fadfb6a
+122:11 888 0 96270ebb7fadfb6a
+122:13 51 0 e08d3a04f433a9f2
+122:14 51 0 e08d3a04f433a9f2
+123:4 888 0 85fc70ab1c30f81e
+123:10 888 0 85fc70ab1c30f81e
+123:12 52 0 1c3effd284ff9ed1
+123:13 52 0 1c3effd284ff9ed1
+124:4 888 0 1b16e942a791aa12
+124:20 888 0 1b16e942a791aa12
+124:22 180 0 f9297dc5b8af420f
+124:45 0 0 e3b0c44298fc1c14
+125:4 888 0 409a2fb893fd4962
+125:9 888 0 409a2fb893fd4962
+125:11 180 0 e203262ab29deacf
+125:28 0 0 e3b0c44298fc1c14
+126:4 888 0 be8a600eb008129f
+126:17 888 0 be8a600eb008129f
+126:19 51 0 2e773949dc035637
+126:31 0 0 e3b0c44298fc1c14
+127:4 888 0 464f244d849c4bce
+127:12 888 0 464f244d849c4bce
+127:14 13 0 8e985a754c1e8a48
+127:22 13 0 8e985a754c1e8a48
+128:4 888 0 16ebd6601d540ce2
+128:10 888 0 16ebd6601d540ce2
+128:12 50 0 8cfe18520ad2dec3
+128:19 50 0 8cfe18520ad2dec3
+131:2 377 0 fa467c9689b2da33
+131:8 377 0 fa467c9689b2da33
+131:17 377 0 5a9939016871f3dc
+132:4 888 0 e4bb39bd3ac4c174
+132:10 888 0 e4bb39bd3ac4c174
+132:12 50 0 530ae921cafdaf30
+132:23 50 0 530ae921cafdaf30
+133:4 888 0 55696c0076fcb99f
+133:11 888 0 55696c0076fcb99f
+133:13 6 0 a16a805f0d78521f
+133:16 6 0 a16a805f0d78521f
+136:2 377 0 228e0e0b41307e31
+136:8 377 0 228e0e0b41307e31
+136:15 377 0 5cccb2354164ca68
+137:4 888 0 a9cd77eb5debeba9
+137:11 888 0 a9cd77eb5debeba9
+137:13 12 0 e15dc77139b413d9
+137:15 0 0 e3b0c44298fc1c14
+138:4 888 0 07c9794040ac5d9c
+138:12 888 0 07c9794040ac5d9c
+138:14 13 0 430a18d8aec5c13b
+138:22 13 0 430a18d8aec5c13b
+139:4 888 0 dd0c8a71a89a441d
+139:7 888 0 dd0c8a71a89a441d
+139:9 52 0 295c76e4d99a06fa
+139:13 52 0 57d2dc032c151362
+140:4 888 0 0cd7a5505af03a7b
+140:9 888 0 0cd7a5505af03a7b
+140:11 52 0 9a9b72536900b36e
+140:15 52 0 aa4aa3ff663276f6
+
+=== 0 packages/studio/src/lib/components/NestedComponents.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/components/Portal.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/components/Studio.svelte	completion.txt
+
+=== 2260 packages/studio/src/lib/components/Toolbar.svelte	completion.txt
+28:2 380 0 5c3a361ac97e0713
+28:24 380 0 5c3a361ac97e0713
+29:4 888 0 49179be8392494e1
+29:11 888 0 49179be8392494e1
+29:13 54 0 0e29a392ca4100ab
+29:17 54 0 0e29a392ca4100ab
+30:4 888 0 50e8fe65b4912c85
+30:7 888 0 50e8fe65b4912c85
+30:9 6 0 332029528eb5033d
+30:16 6 0 332029528eb5033d
+31:4 888 0 3eb0f55754095044
+31:15 888 0 3eb0f55754095044
+31:17 21 0 21500880e482435a
+31:24 21 0 21500880e482435a
+32:4 888 0 45093f7601c95858
+32:19 888 0 45093f7601c95858
+32:21 22 0 d50496866f2e5fec
+32:34 22 0 d50496866f2e5fec
+33:4 888 0 6729c4e2fc1d8d74
+33:11 888 0 6729c4e2fc1d8d74
+33:13 51 0 9d5a54bfa2a7a298
+33:20 51 0 fc4396965e6494fa
+34:4 888 0 d17e986666fb34f6
+34:14 888 0 d17e986666fb34f6
+34:16 10 0 cadc081d1148b757
+34:20 10 0 cadc081d1148b757
+35:4 888 0 54d4d7ed00df334d
+35:22 888 0 54d4d7ed00df334d
+35:24 10 0 f7c3cef5af11e224
+35:28 10 0 f7c3cef5af11e224
+36:4 888 0 6a30946976e6d71f
+36:19 888 0 6a30946976e6d71f
+36:21 9 0 b4bb9c0a8a3fb37e
+36:25 9 0 b4bb9c0a8a3fb37e
+40:2 380 0 88f3364a38fa15ae
+40:24 380 0 0a02759b7f6424d8
+40:43 380 0 0a02759b7f6424d8
+41:4 888 0 140506a0ec985f58
+41:11 888 0 140506a0ec985f58
+41:13 54 0 7d49b8727929d7f8
+41:17 54 0 7d49b8727929d7f8
+44:2 380 0 8564d02a8b0c5357
+44:19 380 0 109ce7c2336ee175
+44:33 380 0 109ce7c2336ee175
+45:4 888 0 14f41c2fed774b17
+45:11 888 0 14f41c2fed774b17
+45:13 54 0 7db875990c809f11
+45:29 54 0 bfa7c14cf0cef52e
+46:4 888 0 806ffb4583101e88
+46:15 888 0 806ffb4583101e88
+46:17 237 0 64056d9ac816675f
+46:34 0 0 e3b0c44298fc1c14
+47:4 888 0 b438fb0923fb7c2c
+47:16 888 0 b438fb0923fb7c2c
+47:18 51 0 8d904a84609f32f0
+47:24 51 0 17d59a35ec9b8024
+48:4 888 0 0bd414aac4e430e7
+48:15 888 0 0bd414aac4e430e7
+48:17 52 0 f47792f6ce80d25b
+48:24 52 0 074a429be7b01d74
+51:2 380 0 46f4a71551ab8552
+51:25 380 0 034a68879dec6c49
+51:46 379 0 e321efcfe80a9d2a
+52:4 888 0 18f8a85baa45136f
+52:19 888 0 18f8a85baa45136f
+52:21 22 0 d83ce7ab4606f47e
+52:27 22 0 d83ce7ab4606f47e
+55:2 380 0 819dd02f7014920d
+55:25 380 0 4b9fed73d1b00a1d
+55:45 379 0 b1e200050249a371
+56:4 888 0 a0fe25821690c844
+56:19 888 0 a0fe25821690c844
+56:21 22 0 9aa181161a6e063f
+56:29 22 0 9aa181161a6e063f
+59:2 380 0 4fc69dc3bb50dde6
+59:25 380 0 46c407def9d8f989
+59:28 380 0 46c407def9d8f989
+60:4 888 0 7b2792d2c0b74555
+60:15 888 0 7b2792d2c0b74555
+60:17 6 0 c87ca162828013be
+
+=== 0 packages/studio/src/lib/components/ToolbarButton.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/components/ToolbarItem.svelte	completion.txt
+
+=== 2027 packages/studio/src/lib/components/Tooltip.svelte	completion.txt
+79:2 379 0 1a6abe2cc054b38e
+79:10 378 0 3656f767940cdbbf
+80:4 888 0 026077d6c9ba0851
+80:11 888 0 026077d6c9ba0851
+80:13 54 0 79303dc15a6fc30c
+80:17 54 0 79303dc15a6fc30c
+81:4 888 0 b3ca2fc4bd23fdc9
+81:9 888 0 b3ca2fc4bd23fdc9
+81:11 55 0 5bbd25f45bbfe0ab
+81:22 55 0 5bbd25f45bbfe0ab
+82:4 888 0 a0d9e190b002ee7f
+82:12 888 0 a0d9e190b002ee7f
+82:14 13 0 32cfada7bd962f70
+82:22 13 0 32cfada7bd962f70
+83:4 888 0 786ed5ced2c714a4
+83:7 888 0 786ed5ced2c714a4
+83:9 52 0 84bf002246902a5c
+83:10 52 0 84bf002246902a5c
+84:4 888 0 a730f09b2f0f96b7
+84:8 888 0 a730f09b2f0f96b7
+84:10 52 0 fb07ebd53f5266a0
+84:11 52 0 fb07ebd53f5266a0
+85:4 888 0 1da1bc6412571e7e
+85:14 888 0 1da1bc6412571e7e
+85:16 266 0 a5b3a74de24ffa0f
+85:20 0 0 e3b0c44298fc1c14
+86:4 888 0 a0afd9c6e4077bbb
+86:9 888 0 a0afd9c6e4077bbb
+86:11 181 0 3b8c909f1983d415
+86:16 181 0 3b8c909f1983d415
+87:4 888 0 b28c97f86d238ce2
+87:11 888 0 b28c97f86d238ce2
+87:13 51 0 26563b7eac81154d
+87:16 51 0 0741aa652cf3f2f4
+88:4 888 0 e35ac70987a6b2ae
+88:17 888 0 e35ac70987a6b2ae
+88:19 51 0 f82f847670044c85
+88:22 51 0 05afc959a13dcd2f
+89:4 888 0 77f3c51f98ba6e09
+89:13 888 0 77f3c51f98ba6e09
+89:15 60 0 5ca7941edeec63d8
+89:19 60 0 86caab2c8c4593d0
+90:4 888 0 d0916ea747e936e5
+90:15 888 0 d0916ea747e936e5
+90:17 24 0 8897a10a95b35d7c
+90:26 24 0 8897a10a95b35d7c
+91:4 888 0 1e2b800464a1ad2e
+91:11 888 0 1e2b800464a1ad2e
+91:13 7 0 6be17ac558a84719
+91:17 7 0 6be17ac558a84719
+93:2 379 0 c2bc9fd89c0194ce
+93:8 378 0 95084eedf06bc5cb
+94:4 888 0 66a7024184fcc634
+94:12 888 0 66a7024184fcc634
+94:14 13 0 4a28c1b4b2944d9c
+94:22 13 0 4a28c1b4b2944d9c
+95:4 888 0 3aebda0a8acde18f
+95:14 888 0 3aebda0a8acde18f
+95:16 266 0 f26a4815f88ff6a9
+95:20 0 0 e3b0c44298fc1c14
+96:4 888 0 a21eb41a733e15ae
+96:9 888 0 a21eb41a733e15ae
+96:11 55 0 4bc6d9261651be54
+96:14 55 0 58b312a1980d5675
+97:4 888 0 a11bd187238e0599
+97:10 888 0 a11bd187238e0599
+97:12 55 0 78f0b438ebbc3d50
+97:15 55 0 5a783ef667235dad
+98:4 888 0 fbe4f8768b5ef98e
+98:13 888 0 fbe4f8768b5ef98e
+98:15 28 0 f8a820ad50d4e17d
+98:28 0 0 e3b0c44298fc1c14
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/grid/Grid.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Helpers.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Mounter.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Bindings.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Inspector.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	completion.txt
+
+=== 410 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	completion.txt
+146:2 377 0 b40b59fd7cfee31b
+146:21 377 0 b40b59fd7cfee31b
+147:4 888 0 c2453eb018ed04a1
+147:10 888 0 c2453eb018ed04a1
+147:12 238 0 d33ce978ede59546
+147:29 0 0 e3b0c44298fc1c14
+148:4 888 0 94ea9da699b1ec32
+148:20 888 0 94ea9da699b1ec32
+148:22 181 0 00909ae306bf7a13
+148:31 0 0 e3b0c44298fc1c14
+149:4 888 0 4dc14ff59a887655
+149:12 888 0 4dc14ff59a887655
+149:14 13 0 06020e3e50fa5f23
+149:19 13 0 06020e3e50fa5f23
+
+=== 0 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/snapping/Snapping.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/space/Space.svelte	completion.txt
+
+=== 525 packages/studio/src/lib/extensions/static-state/StaticState.svelte	completion.txt
+166:2 377 0 d1992da10ce8be22
+166:5 377 0 d1992da10ce8be22
+167:4 888 0 2533a9b880939a5a
+167:11 888 0 2533a9b880939a5a
+167:13 51 0 cfceef5568f7744e
+167:24 51 0 55895ceeadb157ac
+168:4 888 0 5ea394aba69ec5c8
+168:15 888 0 5ea394aba69ec5c8
+168:17 24 0 ff57219d9187e819
+168:26 24 0 ff57219d9187e819
+169:4 888 0 31729ae0579bf524
+169:13 888 0 31729ae0579bf524
+169:15 60 0 d3f93fee2e5be1b9
+169:19 60 0 d9bb45f17325bfef
+170:4 888 0 edd78c40878ea58c
+170:9 888 0 edd78c40878ea58c
+170:11 180 0 d31609848d745c4e
+170:24 0 0 e3b0c44298fc1c14
+
+=== 0 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	completion.txt
+
+=== 789 packages/studio/src/lib/extensions/transactions/Changes.svelte	completion.txt
+31:2 377 0 5a676a04ba2d4cec
+31:5 377 0 5a676a04ba2d4cec
+32:4 888 0 52ba15ee858e71da
+32:11 888 0 52ba15ee858e71da
+32:13 51 0 e09e3a3cc319d63a
+32:24 51 0 55f418920cf75c15
+33:4 888 0 a5c9c6c445bd81f5
+33:15 888 0 a5c9c6c445bd81f5
+33:17 24 0 a9815c15bae4e374
+33:26 24 0 a9815c15bae4e374
+34:4 888 0 9fc03b8a4aa9aa9e
+34:13 888 0 9fc03b8a4aa9aa9e
+34:15 60 0 5890e40afea8cce1
+34:19 60 0 8ab1d656c31fa80c
+35:4 888 0 2251e27a9ef841d6
+35:9 888 0 2251e27a9ef841d6
+35:11 180 0 8a3808616d459987
+35:24 0 0 e3b0c44298fc1c14
+38:2 377 0 1f596eab1273680b
+38:4 377 0 1f596eab1273680b
+39:4 888 0 004c1ac6da0dd5f0
+39:11 888 0 004c1ac6da0dd5f0
+39:13 51 0 1f986f7ec1c24ce9
+39:19 51 0 a0513c71b6ab2b9a
+40:4 888 0 3d8abbad1419d1d9
+40:10 888 0 3d8abbad1419d1d9
+40:12 52 0 1aac7fda51d72384
+40:21 52 0 450b9c04c73eeab4
+
+=== 0 packages/studio/src/lib/extensions/transactions/Transactions.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	completion.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	completion.txt
+
+=== 564 packages/studio/src/routes/+page.svelte	completion.txt
+16:2 377 0 9413d2aace73ed7f
+16:15 377 0 9413d2aace73ed7f
+17:4 888 0 5dfa07cd79902b2c
+17:14 888 0 5dfa07cd79902b2c
+17:16 265 0 8a5ded1b320f0e8a
+17:23 0 0 e3b0c44298fc1c14
+18:4 888 0 c413f7e8e791a471
+18:10 888 0 c413f7e8e791a471
+18:12 52 0 7b64d7dbe3349f22
+18:13 52 0 7b64d7dbe3349f22
+21:2 377 0 7b0cc49fe6bace3c
+21:5 377 0 7b0cc49fe6bace3c
+22:4 888 0 71c589981e881287
+22:9 888 0 71c589981e881287
+22:11 55 0 4200ea2db118370a
+22:16 55 0 2ed8da21e77793aa
+23:4 888 0 91bbeb82eba7e497
+23:10 888 0 91bbeb82eba7e497
+23:12 55 0 1b8453e156770a1e
+23:17 55 0 4315a431c1b1510b
+
+=== 0 packages/studio/src/routes/Scene.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/project/Project.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/sheet/Sheet.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/SheetObject.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/studio/InnerStudio.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/studio/Studio.svelte	completion.txt
+
+=== 0 packages/theatre/src/lib/theatre/Theatre.svelte	completion.txt
+
+=== 169 packages/theatre/src/routes/+page.svelte	completion.txt
+15:2 377 0 5a219173a021eafb
+15:6 377 0 5a219173a021eafb
+16:4 888 0 95231c27f9b2e337
+16:10 888 0 95231c27f9b2e337
+16:12 55 0 7db8272a30ff5cf2
+16:18 55 0 34c121880b67d955
+
+=== 0 packages/theatre/src/routes/scene.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/ARButton.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/Controller.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/Hand.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/Headset.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/VRButton.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/XR.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/XRButton.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/XROrigin.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/internal/Cursor.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/internal/PointerCursor.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/internal/ShortRay.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportCursor.svelte	completion.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportRay.svelte	completion.txt
+
+=== 339 packages/xr/src/routes/+page.svelte	completion.txt
+20:2 377 0 4c8af28af28564d4
+20:15 377 0 4c8af28af28564d4
+21:4 888 0 e62343aac24b96e9
+21:10 888 0 e62343aac24b96e9
+21:12 52 0 804720ad70074eda
+21:13 52 0 804720ad70074eda
+23:2 377 0 1e16aac92ff158db
+23:6 377 0 1e16aac92ff158db
+24:4 888 0 b29030ae2c4480f6
+24:10 888 0 b29030ae2c4480f6
+24:12 55 0 bc6226645719bc14
+24:18 55 0 3377ae5872457fe5
+
+=== 0 packages/xr/src/routes/Gamepad.svelte	completion.txt
+
+=== 0 packages/xr/src/routes/Teleport.svelte	completion.txt
+
+=== 339 packages/xr/src/routes/pointer-controls/+page.svelte	completion.txt
+32:2 377 0 ea4afbcb89b76406
+32:15 377 0 ea4afbcb89b76406
+33:4 888 0 dd2d6b00c643574b
+33:10 888 0 dd2d6b00c643574b
+33:12 52 0 cc2dfd00022a8fb3
+33:13 52 0 cc2dfd00022a8fb3
+35:2 377 0 580f03f2f741edcf
+35:5 377 0 580f03f2f741edcf
+36:4 888 0 eefb16544098c676
+36:10 888 0 eefb16544098c676
+36:12 55 0 870fe8d5784a5dba
+36:18 55 0 d5c7495cb42b28e6
+
+=== 0 packages/xr/src/routes/pointer-controls/Scene.svelte	completion.txt
+
+=== 0 packages/xr/src/routes/scene.svelte	completion.txt
+

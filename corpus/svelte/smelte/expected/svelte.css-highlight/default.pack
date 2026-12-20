@@ -1,0 +1,51 @@
+# rsvelte pack 1
+=== 0 src/components/Util/Spacer.svelte	highlight.txt
+
+=== 0 src/routes/breakpoints.svelte	highlight.txt
+
+=== 0 src/routes/color.svelte	highlight.txt
+
+=== 0 src/routes/components/buttons.svelte	highlight.txt
+
+=== 0 src/routes/components/cards.svelte	highlight.txt
+
+=== 0 src/routes/components/chips.svelte	highlight.txt
+
+=== 0 src/routes/components/data-tables.svelte	highlight.txt
+
+=== 0 src/routes/components/date-pickers.svelte	highlight.txt
+
+=== 0 src/routes/components/dialogs.svelte	highlight.txt
+
+=== 0 src/routes/components/images.svelte	highlight.txt
+
+=== 0 src/routes/components/index.svelte	highlight.txt
+
+=== 0 src/routes/components/lists.svelte	highlight.txt
+
+=== 0 src/routes/components/menus.svelte	highlight.txt
+
+=== 0 src/routes/components/navigation-drawers.svelte	highlight.txt
+
+=== 0 src/routes/components/progress-indicators.svelte	highlight.txt
+
+=== 0 src/routes/components/selection-controls.svelte	highlight.txt
+
+=== 0 src/routes/components/sliders.svelte	highlight.txt
+
+=== 0 src/routes/components/snackbars.svelte	highlight.txt
+
+=== 0 src/routes/components/tabs.svelte	highlight.txt
+
+=== 0 src/routes/components/text-fields.svelte	highlight.txt
+
+=== 0 src/routes/components/tooltips.svelte	highlight.txt
+
+=== 0 src/routes/components/treeviews.svelte	highlight.txt
+
+=== 0 src/routes/dark-mode.svelte	highlight.txt
+
+=== 0 src/routes/index.svelte	highlight.txt
+
+=== 0 src/routes/typography.svelte	highlight.txt
+

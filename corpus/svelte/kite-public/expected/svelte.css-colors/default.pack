@@ -1,0 +1,286 @@
+# rsvelte pack 1
+=== 5530 src/lib/components/AppNavigation.svelte	colors.txt
+276:20-276:36 0.9529411764705882 0.9568627450980393 0.9647058823529412 1	rgb(243, 244, 246)	#f3f4f6	hsl(220, 14%, 96%)	hwb(220 95% 4%)	lab(96.17% 0.03 -1.09)	lch(96.17% 1.09 271.53)	oklab(96.696% -0.00027 -0.00297)	oklch(96.696% 0.00298 264.792)
+280:20-280:33 0.12156862745098039 0.1607843137254902 0.21568627450980393 1	rgb(31, 41, 55)	#1f2937	hsl(215, 28%, 17%)	hwb(215 12% 78%)	lab(16.27% 0.03 -10.41)	lch(16.27% 10.41 270.15)	oklab(27.808% -0.00673 -0.02885)	oklch(27.808% 0.02963 256.871)
+285:20-285:25 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+286:20-286:36 0.8980392156862745 0.9058823529411765 0.9215686274509803 1	rgb(229, 231, 235)	#e5e7eb	hsl(220, 13%, 91%)	hwb(220 90% 8%)	lab(91.6% 0.06 -2.18)	lch(91.6% 2.18 271.57)	oklab(92.758% -0.00055 -0.00589)	oklch(92.758% 0.00592 264.656)
+288:27-288:45 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+300:20-300:27 0.13725490196078433 0.13725490196078433 0.1843137254901961 1	rgb(35, 35, 47)	#23232f	hsl(240, 15%, 16%)	hwb(240 14% 82%)	lab(14.2% 3.28 -7.9)	lch(14.2% 8.55 292.56)	oklab(26.156000000000002% 0.00569 -0.02164)	oklch(26.156% 0.02238 284.74)
+301:16-301:23 0.27058823529411763 0.27058823529411763 0.3254901960784314 1	rgb(69, 69, 83)	#454553	hsl(240, 9%, 30%)	hwb(240 27% 67%)	lab(29.78% 3.34 -8.34)	lch(29.78% 8.99 291.85)	oklab(39.587% 0.00619 -0.02267)	oklch(39.587% 0.0235 285.258)
+318:9-318:22 0.21568627450980393 0.2549019607843137 0.3176470588235294 1	rgb(55, 65, 81)	#374151	hsl(217, 19%, 27%)	hwb(217 22% 68%)	lab(27.26% 0.27 -10.97)	lch(27.26% 10.98 271.38)	oklab(37.293% -0.00545 -0.03018)	oklch(37.293% 0.03067 259.757)
+330:9-330:16 0.9098039215686274 0.9098039215686274 0.9411764705882353 1	rgb(232, 232, 240)	#e8e8f0	hsl(240, 21%, 93%)	hwb(240 91% 6%)	lab(92.2% 1.45 -3.88)	lch(92.2% 4.14 290.52)	oklab(93.331% 0.003 -0.01041)	oklch(93.331% 0.01083 286.05)
+334:20-334:36 0.9529411764705882 0.9568627450980393 0.9647058823529412 1	rgb(243, 244, 246)	#f3f4f6	hsl(220, 14%, 96%)	hwb(220 95% 4%)	lab(96.17% 0.03 -1.09)	lch(96.17% 1.09 271.53)	oklab(96.696% -0.00027 -0.00297)	oklch(96.696% 0.00298 264.792)
+338:20-338:33 0.21568627450980393 0.2549019607843137 0.3176470588235294 1	rgb(55, 65, 81)	#374151	hsl(217, 19%, 27%)	hwb(217 22% 68%)	lab(27.26% 0.27 -10.97)	lch(27.26% 10.98 271.38)	oklab(37.293% -0.00545 -0.03018)	oklch(37.293% 0.03067 259.757)
+343:20-343:36 0.9529411764705882 0.9568627450980393 0.9647058823529412 1	rgb(243, 244, 246)	#f3f4f6	hsl(220, 14%, 96%)	hwb(220 95% 4%)	lab(96.17% 0.03 -1.09)	lch(96.17% 1.09 271.53)	oklab(96.696% -0.00027 -0.00297)	oklch(96.696% 0.00298 264.792)
+347:20-347:33 0.21568627450980393 0.2549019607843137 0.3176470588235294 1	rgb(55, 65, 81)	#374151	hsl(217, 19%, 27%)	hwb(217 22% 68%)	lab(27.26% 0.27 -10.97)	lch(27.26% 10.98 271.38)	oklab(37.293% -0.00545 -0.03018)	oklch(37.293% 0.03067 259.757)
+352:20-352:44 0.788235294117647 0.7568627450980392 1 0.3	rgba(201, 193, 255, 0.3)	#c9c1ff4d	hsla(248, 100%, 88%, 0.3)	hwb(248 76% 0% / 0.3)	lab(80.61% 15.33 -29.46 / 0.3)	lch(80.61% 33.21 297.5 / 0.3)	oklab(83.869% 0.02997 -0.08098 / 0.3)	oklch(83.869% 0.08635 290.307 / 0.3)
+356:20-356:44 0.788235294117647 0.7568627450980392 1 0.3	rgba(201, 193, 255, 0.3)	#c9c1ff4d	hsla(248, 100%, 88%, 0.3)	hwb(248 76% 0% / 0.3)	lab(80.61% 15.33 -29.46 / 0.3)	lch(80.61% 33.21 297.5 / 0.3)	oklab(83.869% 0.02997 -0.08098 / 0.3)	oklch(83.869% 0.08635 290.307 / 0.3)
+360:20-360:44 0.788235294117647 0.7568627450980392 1 0.4	rgba(201, 193, 255, 0.4)	#c9c1ff66	hsla(248, 100%, 88%, 0.4)	hwb(248 76% 0% / 0.4)	lab(80.61% 15.33 -29.46 / 0.4)	lch(80.61% 33.21 297.5 / 0.4)	oklab(83.869% 0.02997 -0.08098 / 0.4)	oklch(83.869% 0.08635 290.307 / 0.4)
+364:20-364:44 0.788235294117647 0.7568627450980392 1 0.4	rgba(201, 193, 255, 0.4)	#c9c1ff66	hsla(248, 100%, 88%, 0.4)	hwb(248 76% 0% / 0.4)	lab(80.61% 15.33 -29.46 / 0.4)	lch(80.61% 33.21 297.5 / 0.4)	oklab(83.869% 0.02997 -0.08098 / 0.4)	oklch(83.869% 0.08635 290.307 / 0.4)
+389:9-389:22 0.21568627450980393 0.2549019607843137 0.3176470588235294 1	rgb(55, 65, 81)	#374151	hsl(217, 19%, 27%)	hwb(217 22% 68%)	lab(27.26% 0.27 -10.97)	lch(27.26% 10.98 271.38)	oklab(37.293% -0.00545 -0.03018)	oklch(37.293% 0.03067 259.757)
+393:9-393:16 0.9098039215686274 0.9098039215686274 0.9411764705882353 1	rgb(232, 232, 240)	#e8e8f0	hsl(240, 21%, 93%)	hwb(240 91% 6%)	lab(92.2% 1.45 -3.88)	lch(92.2% 4.14 290.52)	oklab(93.331% 0.003 -0.01041)	oklch(93.331% 0.01083 286.05)
+399:9-399:24 0.38823529411764707 0.4 0.9450980392156862 1	rgb(99, 102, 241)	#6366f1	hsl(239, 84%, 67%)	hwb(239 39% 5%)	lab(50.1% 38.7 -70.49)	lch(50.1% 80.42 298.77)	oklab(58.541% 0.02532 -0.20258)	oklch(58.541% 0.20415 277.126)
+403:9-403:14 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+409:20-409:36 0.8980392156862745 0.9058823529411765 0.9215686274509803 1	rgb(229, 231, 235)	#e5e7eb	hsl(220, 13%, 91%)	hwb(220 90% 8%)	lab(91.6% 0.06 -2.18)	lch(91.6% 2.18 271.57)	oklab(92.758% -0.00055 -0.00589)	oklch(92.758% 0.00592 264.656)
+415:20-415:27 0.27058823529411763 0.27058823529411763 0.3254901960784314 1	rgb(69, 69, 83)	#454553	hsl(240, 9%, 30%)	hwb(240 27% 67%)	lab(29.78% 3.34 -8.34)	lch(29.78% 8.99 291.85)	oklab(39.587% 0.00619 -0.02267)	oklch(39.587% 0.0235 285.258)
+
+=== 0 src/lib/components/BackToTop.svelte	colors.txt
+
+=== 0 src/lib/components/BaseModal.svelte	colors.txt
+
+=== 0 src/lib/components/BetaLabel.svelte	colors.txt
+
+=== 590 src/lib/components/CategoryNavigation.svelte	colors.txt
+506:22-506:46 0.23137254901960785 0.5098039215686274 0.9647058823529412 0.05	rgba(59, 130, 246, 0.05)	#3b82f60d	hsla(217, 91%, 60%, 0.05)	hwb(217 23% 4% / 0.05)	lab(55.63% 17.55 -64.43 / 0.05)	lch(55.63% 66.78 285.24 / 0.05)	oklab(62.31% -0.03321 -0.18515 / 0.05)	oklch(62.31% 0.1881 259.83 / 0.05)
+512:22-512:45 0.23137254901960785 0.5098039215686274 0.9647058823529412 0.1	rgba(59, 130, 246, 0.1)	#3b82f61a	hsla(217, 91%, 60%, 0.1)	hwb(217 23% 4% / 0.1)	lab(55.63% 17.55 -64.43 / 0.1)	lch(55.63% 66.78 285.24 / 0.1)	oklab(62.31% -0.03321 -0.18515 / 0.1)	oklch(62.31% 0.1881 259.83 / 0.1)
+
+=== 0 src/lib/components/ChaosIndex.svelte	colors.txt
+
+=== 0 src/lib/components/ClusteringExplainerModal.svelte	colors.txt
+
+=== 0 src/lib/components/DataLoader.svelte	colors.txt
+
+=== 0 src/lib/components/Footer.svelte	colors.txt
+
+=== 0 src/lib/components/Header.svelte	colors.txt
+
+=== 0 src/lib/components/HistoryManager.svelte	colors.txt
+
+=== 0 src/lib/components/IntroScreen.svelte	colors.txt
+
+=== 0 src/lib/components/KeyboardNavigationHandler.svelte	colors.txt
+
+=== 955 src/lib/components/KeyboardShortcutsHelp.svelte	colors.txt
+105:20-105:35 0.09411764705882353 0.09411764705882353 0.10196078431372549 1	rgb(24, 24, 26)	#18181a	hsl(240, 4%, 10%)	hwb(240 9% 90%)	lab(8.32% 0.53 -1.41)	lch(8.32% 1.5 290.72)	oklab(20.989% 0.00108 -0.00377)	oklch(20.989% 0.00393 285.975)
+106:9-106:27 0.9803921568627451 0.9803921568627451 0.9803921568627451 1	rgb(250, 250, 250)	#fafafa	hsl(0, 0%, 98%)	hwb(0 98% 2%)	lab(98.27% 0.01 -0.01)	lch(98.27% 0.01 296.81)	oklab(98.51100000000001% 0 -0.00011)	oklch(98.511% 0.00011 271.152)
+116:20-116:38 0.8980392156862745 0.8980392156862745 0.8980392156862745 1	rgb(229, 229, 229)	#e5e5e5	hsl(0, 0%, 90%)	hwb(0 90% 10%)	lab(90.94% 0 -0.01)	lch(90.94% 0.01 296.81)	oklab(92.191% 0 -0.0001)	oklch(92.191% 0.0001 271.152)
+117:9-117:24 0.09411764705882353 0.09411764705882353 0.10196078431372549 1	rgb(24, 24, 26)	#18181a	hsl(240, 4%, 10%)	hwb(240 9% 90%)	lab(8.32% 0.53 -1.41)	lch(8.32% 1.5 290.72)	oklab(20.989% 0.00108 -0.00377)	oklch(20.989% 0.00393 285.975)
+
+=== 0 src/lib/components/LottieAnimation.svelte	colors.txt
+
+=== 0 src/lib/components/MapView.svelte	colors.txt
+
+=== 0 src/lib/components/OnThisDay.svelte	colors.txt
+
+=== 0 src/lib/components/OnboardingModal.svelte	colors.txt
+
+=== 0 src/lib/components/ReportButton.svelte	colors.txt
+
+=== 0 src/lib/components/Select.svelte	colors.txt
+
+=== 0 src/lib/components/Settings.svelte	colors.txt
+
+=== 0 src/lib/components/ShareButton.svelte	colors.txt
+
+=== 0 src/lib/components/SourceOverlay.svelte	colors.txt
+
+=== 0 src/lib/components/SplashScreen.svelte	colors.txt
+
+=== 0 src/lib/components/StoryList.svelte	colors.txt
+
+=== 0 src/lib/components/TemporaryCategoryTooltip.svelte	colors.txt
+
+=== 0 src/lib/components/TimeTravel.svelte	colors.txt
+
+=== 0 src/lib/components/Toast.svelte	colors.txt
+
+=== 0 src/lib/components/Tooltip.svelte	colors.txt
+
+=== 0 src/lib/components/ViewModeToggle.svelte	colors.txt
+
+=== 0 src/lib/components/WikipediaPopup.svelte	colors.txt
+
+=== 0 src/lib/components/WikipediaTooltip.svelte	colors.txt
+
+=== 0 src/lib/components/__tests__/TestModalWithContent.svelte	colors.txt
+
+=== 0 src/lib/components/common/FaviconImage.svelte	colors.txt
+
+=== 0 src/lib/components/common/GlobePreview.svelte	colors.txt
+
+=== 0 src/lib/components/contribute/ContributeCategoryStep.svelte	colors.txt
+
+=== 0 src/lib/components/contribute/ContributeFeedStep.svelte	colors.txt
+
+=== 0 src/lib/components/contribute/ContributeHistory.svelte	colors.txt
+
+=== 0 src/lib/components/contribute/ContributeOnboarding.svelte	colors.txt
+
+=== 0 src/lib/components/contribute/ContributeSubmitStep.svelte	colors.txt
+
+=== 0 src/lib/components/crypto/CryptoGrid.svelte	colors.txt
+
+=== 0 src/lib/components/crypto/CryptoPrice.svelte	colors.txt
+
+=== 0 src/lib/components/f1/F1Schedule.svelte	colors.txt
+
+=== 0 src/lib/components/f1/F1Standings.svelte	colors.txt
+
+=== 0 src/lib/components/nfl/NFLScores.svelte	colors.txt
+
+=== 0 src/lib/components/nfl/NFLStandings.svelte	colors.txt
+
+=== 0 src/lib/components/nhl/NHLScores.svelte	colors.txt
+
+=== 0 src/lib/components/nhl/NHLStandings.svelte	colors.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepAppearance.svelte	colors.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepCategories.svelte	colors.txt
+
+=== 0 src/lib/components/onboarding/OnboardingStepSections.svelte	colors.txt
+
+=== 0 src/lib/components/onthisday/OnThisDayEventTimeline.svelte	colors.txt
+
+=== 0 src/lib/components/onthisday/OnThisDayPeopleCarousel.svelte	colors.txt
+
+=== 0 src/lib/components/onthisday/OnThisDaySkeleton.svelte	colors.txt
+
+=== 247 src/lib/components/search/SearchInput.svelte	colors.txt
+219:11-219:18 0.611764705882353 0.6392156862745098 0.6862745098039216 1	rgb(156, 163, 175)	#9ca3af	hsl(218, 11%, 65%)	hwb(218 61% 31%)	lab(66.79% -0.04 -7.06)	lch(66.79% 7.06 269.68)	oklab(71.366% -0.00289 -0.01904)	oklch(71.366% 0.01926 261.373)
+
+=== 0 src/lib/components/search/SearchModal.svelte	colors.txt
+
+=== 0 src/lib/components/search/SearchResults.svelte	colors.txt
+
+=== 0 src/lib/components/settings/ContributeCategoryModal.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsAbout.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsAccount.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsAppearance.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsCategories.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsContentFilter.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsExperimental.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsFilters.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsGeneral.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsImagePreloading.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsLanguage.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsSections.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsStories.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SettingsSyncPrivacy.svelte	colors.txt
+
+=== 0 src/lib/components/settings/SyncSetupModal.svelte	colors.txt
+
+=== 0 src/lib/components/settings/snippets/DataLanguageSelector.svelte	colors.txt
+
+=== 0 src/lib/components/settings/snippets/LanguageSelector.svelte	colors.txt
+
+=== 0 src/lib/components/settings/snippets/SectionsList.svelte	colors.txt
+
+=== 0 src/lib/components/settings/snippets/StoryCountSlider.svelte	colors.txt
+
+=== 0 src/lib/components/settings/snippets/ThemeSelector.svelte	colors.txt
+
+=== 0 src/lib/components/story/CitationItem.svelte	colors.txt
+
+=== 0 src/lib/components/story/CitationText.svelte	colors.txt
+
+=== 0 src/lib/components/story/CitationTooltip.svelte	colors.txt
+
+=== 0 src/lib/components/story/SectionWrapper.svelte	colors.txt
+
+=== 0 src/lib/components/story/SelectableText.svelte	colors.txt
+
+=== 0 src/lib/components/story/SimplifyButton.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryActionItems.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryActions.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryCard.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryCardSkeleton.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryContentSkeleton.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryDidYouKnow.svelte	colors.txt
+
+=== 4321 src/lib/components/story/StoryHeader.svelte	colors.txt
+455:11-455:18 0.9058823529411765 0.2980392156862745 0.23529411764705882 1	rgb(231, 76, 60)	#e74c3c	hsl(6, 78%, 57%)	hwb(6 24% 9%)	lab(54.54% 58.91 42.66)	lch(54.54% 72.74 35.91)	oklab(63.066% 0.16897 0.09531)	oklch(63.066% 0.194 29.425)
+458:11-458:18 0.20392156862745098 0.596078431372549 0.8588235294117647 1	rgb(52, 152, 219)	#3498db	hsl(204, 70%, 53%)	hwb(204 20% 14%)	lab(60.16% -6.09 -42.24)	lch(60.16% 42.67 261.8)	oklab(65.31% -0.06179 -0.11977)	oklch(65.31% 0.13477 242.711)
+461:11-461:18 0.1803921568627451 0.8 0.44313725490196076 1	rgb(46, 204, 113)	#2ecc71	hsl(145, 63%, 49%)	hwb(145 18% 20%)	lab(72.86% -59.72 34.2)	lch(72.86% 68.81 150.2)	oklab(74.588% -0.16054 0.0841)	oklch(74.588% 0.18123 152.35)
+464:11-464:18 0.6078431372549019 0.34901960784313724 0.7137254901960784 1	rgb(155, 89, 182)	#9b59b6	hsl(283, 39%, 53%)	hwb(283 35% 29%)	lab(48.87% 43 -38.53)	lch(48.87% 57.74 318.14)	oklab(57.715% 0.10844 -0.1073)	oklch(57.715% 0.15255 315.303)
+467:11-467:18 0.9529411764705882 0.611764705882353 0.07058823529411765 1	rgb(243, 156, 18)	#f39c12	hsl(37, 90%, 51%)	hwb(37 7% 5%)	lab(71.47% 23.78 73.59)	lch(71.47% 77.34 72.09)	oklab(76.278% 0.05731 0.15218)	oklch(76.278% 0.16261 69.363)
+470:11-470:18 0.10196078431372549 0.7372549019607844 0.611764705882353 1	rgb(26, 188, 156)	#1abc9c	hsl(168, 76%, 42%)	hwb(168 10% 26%)	lab(68.45% -46.19 5.27)	lch(68.45% 46.49 173.49)	oklab(71.154% -0.13037 0.01317)	oklch(71.154% 0.13103 174.23)
+473:11-473:18 0.9137254901960784 0.11764705882352941 0.38823529411764707 1	rgb(233, 30, 99)	#e91e63	hsl(340, 82%, 52%)	hwb(340 12% 9%)	lab(50.87% 74.62 15.34)	lch(50.87% 76.18 11.62)	oklab(60.614000000000004% 0.22658 0.03837)	oklch(60.614% 0.2298 9.611)
+476:11-476:18 0.24705882352941178 0.3176470588235294 0.7098039215686275 1	rgb(63, 81, 181)	#3f51b5	hsl(231, 48%, 48%)	hwb(231 25% 29%)	lab(38.34% 25.59 -55.29)	lch(38.34% 60.92 294.83)	oklab(47.821000000000005% 0.00392 -0.15895)	oklch(47.821% 0.159 271.414)
+479:11-479:18 1 0.596078431372549 0 1	rgb(255, 152, 0)	#ff9800	hsl(36, 100%, 50%)	hwb(36 0% 0%)	lab(72.04% 30.69 77.09)	lch(72.04% 82.98 68.3)	oklab(77.025% 0.07619 0.15653)	oklch(77.025% 0.17409 64.047)
+484:11-484:18 1 0.4196078431372549 0.4196078431372549 1	rgb(255, 107, 107)	#ff6b6b	hsl(0, 100%, 71%)	hwb(0 42% 0%)	lab(64.03% 56.38 28.92)	lch(64.03% 63.36 27.15)	oklab(71.15899999999999% 0.16703 0.07027)	oklch(71.159% 0.18121 22.817)
+487:11-487:18 0.4549019607843137 0.7254901960784313 1 1	rgb(116, 185, 255)	#74b9ff	hsl(210, 100%, 73%)	hwb(210 45% 0%)	lab(73.31% -2.29 -41.19)	lch(73.31% 41.25 266.82)	oklab(76.824% -0.04201 -0.11574)	oklch(76.824% 0.12312 250.051)
+490:11-490:18 0.3333333333333333 0.9372549019607843 0.7686274509803922 1	rgb(85, 239, 196)	#55efc4	hsl(163, 83%, 64%)	hwb(163 33% 6%)	lab(85.83% -50.46 8.97)	lch(85.83% 51.25 169.92)	oklab(85.985% -0.14164 0.02281)	oklch(85.985% 0.14346 170.853)
+493:11-493:18 0.6352941176470588 0.6078431372549019 0.996078431372549 1	rgb(162, 155, 254)	#a29bfe	hsl(244, 98%, 80%)	hwb(244 61% 0%)	lab(68.23% 25.24 -48.41)	lch(68.23% 54.6 297.53)	oklab(73.588% 0.03798 -0.13601)	oklch(73.588% 0.14122 285.603)
+496:11-496:18 0.9921568627450981 0.796078431372549 0.43137254901960786 1	rgb(253, 203, 110)	#fdcb6e	hsl(39, 97%, 71%)	hwb(39 43% 1%)	lab(84.34% 7.29 52.46)	lch(84.34% 52.97 82.09)	oklab(86.773% 0.01865 0.12318)	oklch(86.773% 0.12459 81.389)
+499:11-499:18 0 0.807843137254902 0.788235294117647 1	rgb(0, 206, 201)	#00cec9	hsl(179, 100%, 40%)	hwb(179 0% 19%)	lab(75.05% -42.42 -9.56)	lch(75.05% 43.48 192.7)	oklab(76.917% -0.12944 -0.02681)	oklch(76.917% 0.13219 191.701)
+502:11-502:18 0.9921568627450981 0.4745098039215686 0.6588235294117647 1	rgb(253, 121, 168)	#fd79a8	hsl(339, 97%, 73%)	hwb(339 47% 1%)	lab(67.56% 54.98 -0.81)	lch(67.56% 54.98 359.16)	oklab(74.208% 0.16717 -0.00146)	oklch(74.208% 0.16718 359.498)
+505:11-505:18 0.4745098039215686 0.5254901960784314 0.796078431372549 1	rgb(121, 134, 203)	#7986cb	hsl(230, 44%, 64%)	hwb(230 47% 20%)	lab(57.49% 12.69 -37.24)	lch(57.49% 39.34 288.82)	oklab(63.815999999999995% 0.00898 -0.10442)	oklch(63.816% 0.1048 274.917)
+508:11-508:18 1 0.7176470588235294 0.30196078431372547 1	rgb(255, 183, 77)	#ffb74d	hsl(36, 100%, 65%)	hwb(36 30% 0%)	lab(79.42% 16.45 62.09)	lch(79.42% 64.23 75.16)	oklab(82.866% 0.04114 0.13922)	oklch(82.866% 0.14517 73.537)
+
+=== 0 src/lib/components/story/StoryHighlights.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryImage.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryInternationalReactions.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryListSection.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryPerspectives.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryQuote.svelte	colors.txt
+
+=== 0 src/lib/components/story/StorySectionManager.svelte	colors.txt
+
+=== 0 src/lib/components/story/StorySources.svelte	colors.txt
+
+=== 0 src/lib/components/story/StorySuggestedQnA.svelte	colors.txt
+
+=== 0 src/lib/components/story/StorySummary.svelte	colors.txt
+
+=== 0 src/lib/components/story/StoryTextSection.svelte	colors.txt
+
+=== 666 src/lib/components/story/StoryTimeline.svelte	colors.txt
+167:11-167:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+206:11-206:18 0.8980392156862745 0.9058823529411765 0.9215686274509803 1	rgb(229, 231, 235)	#e5e7eb	hsl(220, 13%, 91%)	hwb(220 90% 8%)	lab(91.6% 0.06 -2.18)	lch(91.6% 2.18 271.57)	oklab(92.758% -0.00055 -0.00589)	oklch(92.758% 0.00592 264.656)
+210:11-210:18 0.8196078431372549 0.8352941176470589 0.8588235294117647 1	rgb(209, 213, 219)	#d1d5db	hsl(216, 12%, 84%)	hwb(216 82% 14%)	lab(85.13% -0.23 -3.44)	lch(85.13% 3.44 266.1)	oklab(87.168% -0.00188 -0.00925)	oklch(87.168% 0.00944 258.479)
+
+=== 0 src/lib/components/weather/Weather.svelte	colors.txt
+
+=== 0 src/routes/+error.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/[batchId=batchId]/+page.svelte	colors.txt
+
+=== 0 src/routes/[batchId=batchId]/[categoryId=categoryId]/+page.svelte	colors.txt
+
+=== 0 src/routes/[batchId=batchId]/[categoryId=categoryId]/[storyIndex]/+page.svelte	colors.txt
+
+=== 0 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/+page.svelte	colors.txt
+
+=== 0 src/routes/[categoryId=categoryId]/[encodedId=encodedId]/[slug]/+page.svelte	colors.txt
+
+=== 0 src/routes/[categoryId=categoryId]/latest/+page.svelte	colors.txt
+
+=== 0 src/routes/about/+page.svelte	colors.txt
+
+=== 0 src/routes/contribute/+page.svelte	colors.txt
+
+=== 0 src/routes/latest/+page.svelte	colors.txt
+
+=== 0 src/routes/latest/[categoryId]/+page.svelte	colors.txt
+
+=== 0 src/routes/latest/[categoryId]/[storyIndex]/+page.svelte	colors.txt
+

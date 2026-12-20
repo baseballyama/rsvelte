@@ -9512,10 +9512,6 @@ Rule: "@typescript-eslint/no-unused-vars"
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 338 svelte_self_invalid_placement_message_2111/message_matches_official_wording/778ba59aae549673.svelte	lint.txt
-1:1 1:15 svelte/valid-compile "`<svelte:self>` components can only exist inside `{#if}` blocks, `{#each}` blocks, `{#snippet}` blocks or slots passed to components\nhttps://svelte.dev/e/svelte_self_invalid_placement(svelte_self_invalid_placement)"
-1:13 1:15 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
-
 === 0 svelte_self_meta_position_2039/a_plain_component_keeps_its_position/2a45ea1259bb2f73.svelte	lint.txt
 
 === 382 svelte_self_meta_position_2039/position_follows_the_element_on_a_shared_line/e7db08871e4e25ba.svelte	lint.txt
@@ -21141,6 +21137,12 @@ Rule: "@typescript-eslint/no-unused-vars"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:11 4:12 no-unused-vars "'f' is defined but never used."
 
+=== 332 ts_assertion_assignment_targets/assertion_targets_are_erased_from_codegen/7556fcf6e120499a.svelte	lint.txt
+1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:21 svelte/button-has-type "Missing an explicit type attribute for button."
+
 === 536 ts_assertion_assignment_targets/compound_assignment_lhs_preserves_wrapper/cf2aa1dbca1f2b33.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -21231,6 +21233,12 @@ Rule: "@typescript-eslint/no-unused-vars"
 3:6 3:14 svelte/prefer-const "'obj' is never reassigned. Use 'const' instead."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:11 4:12 no-unused-vars "'f' is defined but never used."
+
+=== 332 ts_assertion_assignment_targets/state_writes_through_an_assertion_target_still_reach_the_runtime/2968f4e0362e206c.svelte	lint.txt
+1:1 4:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:21 svelte/button-has-type "Missing an explicit type attribute for button."
 
 === 1017 ts_assertion_expressions/as_cast_inside_for_of_body_is_erased/3bc82466da4a8919.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."

@@ -1,0 +1,183 @@
+# rsvelte pack 1
+=== 182 sites/hn.svelte.dev/src/lib/Nav.svelte	tag-close.txt
+0:18 $0</script>
+8:5 $0</nav>
+9:24 $0</a>
+11:3 nav>
+13:5 $0</ul>
+15:7 $0</li>
+18:39 $0</a>
+18:47 li>
+20:5 ul>
+23:20 $0</li>
+24:68 $0</a>
+24:75 li>
+25:4 ul>
+26:3 nav>
+29:7 $0</style>
+
+=== 59 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	tag-close.txt
+0:18 $0</script>
+18:33 $0</div>
+19:52 div>
+27:7 $0</style>
+
+=== 97 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	tag-close.txt
+0:18 $0</script>
+41:19 $0</a>
+44:8 $0</del>
+55:5 $0</p>
+61:7 $0</pre>
+61:13 $0</code>
+61:27 pre>
+
+=== 61 sites/hn.svelte.dev/src/lib/ThemeToggler.svelte	tag-close.txt
+0:18 $0</script>
+41:26 $0</svg>
+50:3 button>
+53:7 $0</style>
+
+=== 117 sites/hn.svelte.dev/src/routes/+error.svelte	tag-close.txt
+0:18 $0</script>
+9:13 $0</svelte:head>
+10:8 $0</title>
+10:17 svelte:head>
+13:4 $0</h1>
+15:5 $0</pre>
+17:7 $0</style>
+
+=== 48 sites/hn.svelte.dev/src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+18:6 $0</main>
+24:7 $0</style>
+
+=== 99 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/+page.svelte	tag-close.txt
+0:18 $0</script>
+12:13 $0</svelte:head>
+13:8 $0</title>
+13:28 svelte:head>
+32:6 $0</a>
+35:4 $0</p>
+
+=== 245 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	tag-close.txt
+0:18 $0</script>
+8:9 $0</article>
+9:5 $0</h2>
+11:37 $0</a>
+13:11 $0</small>
+13:41 a>
+14:5 h2>
+19:8 $0</a>
+19:22 h2>
+22:3 article>
+24:4 $0</p>
+27:55 $0</a>
+27:66 p>
+35:4 $0</a>
+38:5 p>
+40:3 article>
+42:21 $0</span>
+42:30 article>
+45:7 $0</style>
+
+=== 131 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/NullItem.svelte	tag-close.txt
+0:18 $0</script>
+4:9 $0</article>
+5:5 $0</h2>
+7:3 article>
+9:4 $0</p>
+9:53 article>
+11:21 $0</span>
+11:30 article>
+14:7 $0</style>
+
+=== 228 sites/hn.svelte.dev/src/routes/about/+page.svelte	tag-close.txt
+0:13 $0</svelte:head>
+1:8 $0</title>
+1:36 svelte:head>
+4:4 $0</h1>
+6:3 $0</p>
+8:3 $0</a>
+8:14 p>
+9:77 $0</a>
+9:85 p>
+12:3 $0</p>
+15:61 $0</a>
+15:84 p>
+18:3 $0</p>
+20:3 $0</a>
+20:20 p>
+22:61 $0</a>
+22:77 p>
+23:80 $0</a>
+23:88 p>
+
+=== 315 sites/hn.svelte.dev/src/routes/item/[id=numeric]/+page.svelte	tag-close.txt
+0:18 $0</script>
+11:13 $0</svelte:head>
+12:8 $0</title>
+12:50 svelte:head>
+15:5 $0</div>
+16:23 $0</article>
+17:61 $0</a>
+18:7 $0</h1>
+18:28 a>
+19:31 $0</small>
+19:68 a>
+20:4 article>
+22:18 $0</p>
+25:67 $0</a>
+25:89 p>
+27:4 article>
+36:11 $0</small>
+36:38 article>
+39:3 div>
+42:24 $0</div>
+46:4 div>
+50:7 $0</style>
+
+=== 278 sites/hn.svelte.dev/src/routes/item/[id=numeric]/Comment.svelte	tag-close.txt
+0:18 $0</script>
+11:47 $0</article>
+12:16 $0</details>
+13:12 $0</summary>
+14:53 $0</div>
+15:24 $0</span>
+16:66 $0</a>
+16:84 span>
+18:7 div>
+19:6 summary>
+20:5 details>
+22:21 $0</div>
+24:5 details>
+27:25 $0</ul>
+29:10 $0</li>
+31:8 ul>
+33:6 details>
+35:4 article>
+39:7 $0</style>
+
+=== 290 sites/hn.svelte.dev/src/routes/user/[name]/+page.svelte	tag-close.txt
+0:18 $0</script>
+9:13 $0</svelte:head>
+10:8 $0</title>
+10:40 svelte:head>
+13:4 $0</h1>
+15:5 $0</div>
+16:4 $0</p>
+17:20 $0</strong>
+17:51 p>
+18:10 $0</strong>
+18:24 p>
+19:3 div>
+21:4 $0</p>
+22:79 $0</a>
+22:92 p>
+23:77 $0</a>
+23:87 p>
+24:79 $0</a>
+24:91 p>
+25:3 div>
+28:21 $0</div>
+30:4 div>
+

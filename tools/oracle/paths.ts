@@ -1,6 +1,8 @@
 import path from 'node:path';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
+/** The oracle's package. The linters load modules from the cwd, so regen runs from here. */
+export const ORACLE_DIR = import.meta.dirname;
 export const CORPUS = path.join(ROOT, 'corpus');
 /** Where cargo writes the builds the tools run, so a build under `CARGO_TARGET_DIR` is the one they spawn. */
 export const CARGO_TARGET = path.resolve(ROOT, process.env.CARGO_TARGET_DIR || 'target');
@@ -11,6 +13,8 @@ export const ORACLES_FILE = path.join(REGISTRY, 'oracles.json');
 export const IMPORT_REPORT_FILE = path.join(REGISTRY, 'import-report.json');
 /** The hand-written part of units (types.ts `UnitTable`), one table per unit key. */
 export const UNITS_FILE = path.join(REGISTRY, 'units.toml');
+/** The skips regen writes, for a task whose oracle output it cannot parse (types.ts `Task.unparseable`). */
+export const UNPARSEABLE_FILE = path.join(REGISTRY, 'unparseable.txt');
 /** Tasks that compare one file of another task's pack, by name: `{ pack, file }`. */
 export const READERS_FILE = path.join(REGISTRY, 'readers.toml');
 /** The project configuration both type checkers read for every source. */

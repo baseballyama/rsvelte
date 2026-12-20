@@ -1,0 +1,929 @@
+# rsvelte pack 1
+=== 2 src/lib/commandCenter/panels/buckets.svelte	folding.json
+[]
+=== 2 src/lib/commandCenter/panels/databases.svelte	folding.json
+[]
+=== 2 src/lib/commandCenter/panels/files.svelte	folding.json
+[]
+=== 2 src/lib/commandCenter/panels/functions.svelte	folding.json
+[]
+=== 2 src/lib/commandCenter/panels/organizations.svelte	folding.json
+[]
+=== 2 src/lib/commandCenter/panels/projects.svelte	folding.json
+[]
+=== 2 src/lib/commandCenter/panels/tables.svelte	folding.json
+[]
+=== 2 src/lib/commandCenter/panels/teams.svelte	folding.json
+[]
+=== 1057 src/lib/commandCenter/panels/template.svelte	folding.json
+[{"startLine":365,"endLine":376},{"startLine":366,"endLine":367},{"startLine":370,"endLine":371},{"startLine":374,"endLine":375},{"startLine":379,"endLine":380},{"startLine":383,"endLine":390},{"startLine":384,"endLine":385},{"startLine":388,"endLine":389},{"startLine":393,"endLine":394},{"startLine":397,"endLine":406},{"startLine":410,"endLine":443},{"startLine":435,"endLine":436},{"startLine":439,"endLine":442},{"startLine":446,"endLine":464},{"startLine":456,"endLine":463},{"startLine":457,"endLine":462},{"startLine":467,"endLine":490},{"startLine":484,"endLine":485},{"startLine":488,"endLine":489},{"startLine":493,"endLine":574},{"startLine":497,"endLine":573},{"startLine":500,"endLine":512},{"startLine":510,"endLine":511},{"startLine":515,"endLine":572},{"startLine":519,"endLine":524},{"startLine":527,"endLine":551},{"startLine":538,"endLine":543},{"startLine":546,"endLine":550},{"startLine":554,"endLine":571},{"startLine":557,"endLine":558},{"startLine":561,"endLine":562},{"startLine":565,"endLine":570},{"startLine":577,"endLine":581}]
+=== 2 src/lib/commandCenter/panels/users.svelte	folding.json
+[]
+=== 65 src/lib/components/account/sendVerificationEmailModal.svelte	folding.json
+[{"startLine":253,"endLine":263},{"startLine":267,"endLine":269}]
+=== 2 src/lib/components/apiEndpoint.svelte	folding.json
+[]
+=== 2 src/lib/components/backupDatabaseAlert.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/alerts/limitReached.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/alerts/markedForDeletion.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/alerts/newDevUpgradePro.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/alerts/paymentAuthRequired.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/alerts/paymentProcessing.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/alerts/projectsAtRisk.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/emptyCardCloud.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/planComparisonBox.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/planSelection.svelte	folding.json
+[]
+=== 2 src/lib/components/billing/updateStateModal.svelte	folding.json
+[]
+=== 545 src/lib/components/bottomModalAlert.svelte	folding.json
+[{"startLine":476,"endLine":480},{"startLine":483,"endLine":488},{"startLine":491,"endLine":495},{"startLine":498,"endLine":509},{"startLine":512,"endLine":514},{"startLine":517,"endLine":520},{"startLine":523,"endLine":525},{"startLine":528,"endLine":530},{"startLine":533,"endLine":534},{"startLine":538,"endLine":542},{"startLine":545,"endLine":546},{"startLine":549,"endLine":581},{"startLine":550,"endLine":561},{"startLine":564,"endLine":565},{"startLine":568,"endLine":569},{"startLine":572,"endLine":576},{"startLine":579,"endLine":580}]
+=== 2 src/lib/components/boxAvatar.svelte	folding.json
+[]
+=== 2 src/lib/components/cardPlanLimit.svelte	folding.json
+[]
+=== 2 src/lib/components/clickableList.svelte	folding.json
+[]
+=== 61 src/lib/components/code.svelte	folding.json
+[{"startLine":80,"endLine":81},{"startLine":84,"endLine":86}]
+=== 211 src/lib/components/collapsibleItem.svelte	folding.json
+[{"startLine":62,"endLine":80},{"startLine":63,"endLine":64},{"startLine":66,"endLine":79},{"startLine":69,"endLine":70},{"startLine":72,"endLine":73},{"startLine":75,"endLine":78},{"startLine":76,"endLine":77}]
+=== 129 src/lib/components/columnSelector.svelte	folding.json
+[{"startLine":281,"endLine":297},{"startLine":285,"endLine":296},{"startLine":290,"endLine":291},{"startLine":294,"endLine":295}]
+=== 129 src/lib/components/consent.svelte	folding.json
+[{"startLine":127,"endLine":133},{"startLine":136,"endLine":147},{"startLine":137,"endLine":146},{"startLine":143,"endLine":145}]
+=== 2 src/lib/components/copy.svelte	folding.json
+[]
+=== 289 src/lib/components/csvExportBox.svelte	folding.json
+[{"startLine":250,"endLine":253},{"startLine":256,"endLine":257},{"startLine":260,"endLine":261},{"startLine":264,"endLine":265},{"startLine":268,"endLine":269},{"startLine":272,"endLine":275},{"startLine":278,"endLine":289},{"startLine":281,"endLine":283},{"startLine":286,"endLine":288}]
+=== 289 src/lib/components/csvImportBox.svelte	folding.json
+[{"startLine":291,"endLine":294},{"startLine":297,"endLine":298},{"startLine":301,"endLine":302},{"startLine":305,"endLine":306},{"startLine":309,"endLine":310},{"startLine":313,"endLine":316},{"startLine":319,"endLine":330},{"startLine":322,"endLine":324},{"startLine":327,"endLine":329}]
+=== 2 src/lib/components/customId.svelte	folding.json
+[]
+=== 2 src/lib/components/domains/dnsRecordsAction.svelte	folding.json
+[]
+=== 2 src/lib/components/domains/nameserverTable.svelte	folding.json
+[]
+=== 2 src/lib/components/domains/recordTable.svelte	folding.json
+[]
+=== 2 src/lib/components/domains/viewLogsModal.svelte	folding.json
+[]
+=== 2 src/lib/components/feedback/feedbackGeneral.svelte	folding.json
+[]
+=== 2 src/lib/components/feedback/feedbackNPS.svelte	folding.json
+[]
+=== 2 src/lib/components/filters/content.svelte	folding.json
+[]
+=== 2 src/lib/components/filters/filtersBottomSheet.svelte	folding.json
+[]
+=== 2 src/lib/components/filters/parsedTagList.svelte	folding.json
+[]
+=== 2 src/lib/components/filters/quickFilters.svelte	folding.json
+[]
+=== 385 src/lib/components/git/DirectoryItem.svelte	folding.json
+[{"startLine":181,"endLine":182},{"startLine":184,"endLine":198},{"startLine":195,"endLine":197},{"startLine":200,"endLine":203},{"startLine":205,"endLine":206},{"startLine":208,"endLine":209},{"startLine":212,"endLine":216},{"startLine":219,"endLine":224},{"startLine":222,"endLine":223},{"startLine":227,"endLine":228},{"startLine":231,"endLine":235},{"startLine":238,"endLine":244}]
+=== 129 src/lib/components/git/DirectoryPicker.svelte	folding.json
+[{"startLine":102,"endLine":117},{"startLine":115,"endLine":116},{"startLine":120,"endLine":122},{"startLine":125,"endLine":129}]
+=== 2 src/lib/components/git/IconGitea.svelte	folding.json
+[]
+=== 2 src/lib/components/git/connectRepoModal.svelte	folding.json
+[]
+=== 2 src/lib/components/git/deploymentDomains.svelte	folding.json
+[]
+=== 2 src/lib/components/git/deploymentSource.svelte	folding.json
+[]
+=== 2 src/lib/components/git/repositories.svelte	folding.json
+[]
+=== 2 src/lib/components/git/selectRootModal.svelte	folding.json
+[]
+=== 2 src/lib/components/git/skeletonRepoList.svelte	folding.json
+[]
+=== 2 src/lib/components/id.svelte	folding.json
+[]
+=== 2 src/lib/components/list.svelte	folding.json
+[]
+=== 271 src/lib/components/loadingDots.svelte	folding.json
+[{"startLine":13,"endLine":20},{"startLine":23,"endLine":28},{"startLine":31,"endLine":32},{"startLine":35,"endLine":36},{"startLine":39,"endLine":40},{"startLine":43,"endLine":53},{"startLine":44,"endLine":45},{"startLine":47,"endLine":48},{"startLine":51,"endLine":52}]
+=== 2 src/lib/components/logs/logsRequest.svelte	folding.json
+[]
+=== 2 src/lib/components/logs/logsResponse.svelte	folding.json
+[]
+=== 31 src/lib/components/menu/subMenu.svelte	folding.json
+[{"startLine":34,"endLine":36}]
+=== 61 src/lib/components/modalWrapper.svelte	folding.json
+[{"startLine":91,"endLine":99},{"startLine":95,"endLine":98}]
+=== 2 src/lib/components/multiSelectTable.svelte	folding.json
+[]
+=== 2 src/lib/components/numericList.svelte	folding.json
+[]
+=== 289 src/lib/components/organizationUsageLimits.svelte	folding.json
+[{"startLine":372,"endLine":379},{"startLine":383,"endLine":409},{"startLine":384,"endLine":387},{"startLine":391,"endLine":393},{"startLine":396,"endLine":398},{"startLine":400,"endLine":402},{"startLine":406,"endLine":408},{"startLine":412,"endLine":419},{"startLine":415,"endLine":418}]
+=== 2 src/lib/components/paginationWithLimit.svelte	folding.json
+[]
+=== 2 src/lib/components/paginator.svelte	folding.json
+[]
+=== 33 src/lib/components/permissions/row.svelte	folding.json
+[{"startLine":333,"endLine":340}]
+=== 2 src/lib/components/regionCard.svelte	folding.json
+[]
+=== 29 src/lib/components/roles/base.svelte	folding.json
+[{"startLine":5,"endLine":7}]
+=== 2 src/lib/components/roles/default.svelte	folding.json
+[]
+=== 2 src/lib/components/roles/roles.svelte	folding.json
+[]
+=== 2 src/lib/components/roles/upgrade.svelte	folding.json
+[]
+=== 2 src/lib/components/searchQuery.svelte	folding.json
+[]
+=== 241 src/lib/components/sortButton.svelte	folding.json
+[{"startLine":65,"endLine":88},{"startLine":70,"endLine":76},{"startLine":74,"endLine":75},{"startLine":79,"endLine":81},{"startLine":84,"endLine":87},{"startLine":85,"endLine":86},{"startLine":92,"endLine":96},{"startLine":94,"endLine":95}]
+=== 2 src/lib/components/svgIcon.svelte	folding.json
+[]
+=== 2 src/lib/components/tiles.svelte	folding.json
+[]
+=== 225 src/lib/components/uploadBox.svelte	folding.json
+[{"startLine":104,"endLine":105},{"startLine":108,"endLine":110},{"startLine":113,"endLine":124},{"startLine":118,"endLine":119},{"startLine":122,"endLine":123},{"startLine":127,"endLine":128},{"startLine":131,"endLine":136}]
+=== 2 src/lib/components/variables/createVariableModal.svelte	folding.json
+[]
+=== 2 src/lib/components/variables/environmentVariables.svelte	folding.json
+[]
+=== 2 src/lib/components/variables/variableActionMenu.svelte	folding.json
+[]
+=== 32 src/lib/components/viewSelector.svelte	folding.json
+[{"startLine":98,"endLine":100}]
+=== 2 src/lib/components/viewToggle.svelte	folding.json
+[]
+=== 417 src/lib/elements/forms/Seekbar.svelte	folding.json
+[{"startLine":220,"endLine":237},{"startLine":240,"endLine":243},{"startLine":246,"endLine":253},{"startLine":256,"endLine":266},{"startLine":264,"endLine":265},{"startLine":269,"endLine":274},{"startLine":277,"endLine":278},{"startLine":281,"endLine":287},{"startLine":290,"endLine":297},{"startLine":300,"endLine":303},{"startLine":306,"endLine":315},{"startLine":312,"endLine":314},{"startLine":318,"endLine":324}]
+=== 225 src/lib/elements/forms/inputDateRange.svelte	folding.json
+[{"startLine":111,"endLine":117},{"startLine":119,"endLine":125},{"startLine":128,"endLine":129},{"startLine":131,"endLine":141},{"startLine":143,"endLine":156},{"startLine":149,"endLine":151},{"startLine":153,"endLine":155}]
+=== 2 src/lib/elements/forms/inputLine.svelte	folding.json
+[]
+=== 2 src/lib/elements/forms/inputPoint.svelte	folding.json
+[]
+=== 2 src/lib/elements/forms/inputPolygon.svelte	folding.json
+[]
+=== 31 src/lib/layout/alertStack.svelte	folding.json
+[{"startLine":64,"endLine":68}]
+=== 31 src/lib/layout/animatedTitle.svelte	folding.json
+[{"startLine":48,"endLine":63}]
+=== 848 src/lib/layout/container.svelte	folding.json
+[{"startLine":58,"endLine":60},{"startLine":62,"endLine":160},{"startLine":65,"endLine":66},{"startLine":69,"endLine":105},{"startLine":75,"endLine":77},{"startLine":80,"endLine":83},{"startLine":86,"endLine":100},{"startLine":89,"endLine":91},{"startLine":94,"endLine":99},{"startLine":97,"endLine":98},{"startLine":103,"endLine":104},{"startLine":108,"endLine":111},{"startLine":109,"endLine":110},{"startLine":114,"endLine":117},{"startLine":115,"endLine":116},{"startLine":120,"endLine":129},{"startLine":121,"endLine":123},{"startLine":126,"endLine":128},{"startLine":132,"endLine":135},{"startLine":133,"endLine":134},{"startLine":138,"endLine":139},{"startLine":142,"endLine":144},{"startLine":147,"endLine":149},{"startLine":152,"endLine":154},{"startLine":157,"endLine":159},{"startLine":163,"endLine":166},{"startLine":164,"endLine":165}]
+=== 2 src/lib/layout/createProject.svelte	folding.json
+[]
+=== 2 src/lib/layout/displaySettingsModal.svelte	folding.json
+[]
+=== 225 src/lib/layout/footer.svelte	folding.json
+[{"startLine":178,"endLine":179},{"startLine":181,"endLine":196},{"startLine":189,"endLine":190},{"startLine":193,"endLine":195},{"startLine":199,"endLine":203},{"startLine":200,"endLine":202},{"startLine":206,"endLine":207}]
+=== 91 src/lib/layout/notifications.svelte	folding.json
+[{"startLine":32,"endLine":36},{"startLine":39,"endLine":43},{"startLine":40,"endLine":42}]
+=== 2 src/lib/layout/responsiveContainerHeader.svelte	folding.json
+[]
+=== 1153 src/lib/layout/unauthenticated.svelte	folding.json
+[{"startLine":192,"endLine":253},{"startLine":202,"endLine":240},{"startLine":208,"endLine":220},{"startLine":218,"endLine":219},{"startLine":222,"endLine":239},{"startLine":237,"endLine":238},{"startLine":242,"endLine":252},{"startLine":245,"endLine":246},{"startLine":248,"endLine":251},{"startLine":255,"endLine":256},{"startLine":259,"endLine":262},{"startLine":264,"endLine":265},{"startLine":269,"endLine":289},{"startLine":273,"endLine":275},{"startLine":278,"endLine":288},{"startLine":286,"endLine":287},{"startLine":293,"endLine":307},{"startLine":294,"endLine":306},{"startLine":303,"endLine":305},{"startLine":311,"endLine":320},{"startLine":312,"endLine":319},{"startLine":313,"endLine":315},{"startLine":317,"endLine":318},{"startLine":323,"endLine":327},{"startLine":330,"endLine":334},{"startLine":337,"endLine":338},{"startLine":340,"endLine":341},{"startLine":343,"endLine":351},{"startLine":346,"endLine":350},{"startLine":348,"endLine":349},{"startLine":354,"endLine":358},{"startLine":356,"endLine":357},{"startLine":362,"endLine":368},{"startLine":371,"endLine":380},{"startLine":372,"endLine":374},{"startLine":377,"endLine":379}]
+=== 31 src/lib/layout/wizardCover.svelte	folding.json
+[{"startLine":51,"endLine":62}]
+=== 2 src/lib/layout/wizardSecondaryFooter.svelte	folding.json
+[]
+=== 2 src/lib/mock/inputRadio.test.svelte	folding.json
+[]
+=== 2 src/lib/mock/wizard.container.test.svelte	folding.json
+[]
+=== 2 src/lib/mock/wizard.step1.test.svelte	folding.json
+[]
+=== 2 src/lib/mock/wizard.step2.test.svelte	folding.json
+[]
+=== 2 src/lib/mock/wizard.test.svelte	folding.json
+[]
+=== 61 src/routes/(authenticated)/git/+layout.svelte	folding.json
+[{"startLine":37,"endLine":40},{"startLine":42,"endLine":48}]
+=== 2 src/routes/(authenticated)/git/authorize-contributor/+page.svelte	folding.json
+[]
+=== 181 src/routes/(authenticated)/mfa/+page.svelte	folding.json
+[{"startLine":77,"endLine":84},{"startLine":82,"endLine":83},{"startLine":87,"endLine":91},{"startLine":88,"endLine":90},{"startLine":95,"endLine":99},{"startLine":96,"endLine":98}]
+=== 2 src/routes/(console)/(migration-wizard)/step2.svelte	folding.json
+[]
+=== 61 src/routes/(console)/+error.svelte	folding.json
+[{"startLine":61,"endLine":67},{"startLine":70,"endLine":72}]
+=== 2 src/routes/(console)/account/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/account/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/account/deleteAccount.svelte	folding.json
+[]
+=== 2 src/routes/(console)/account/organizations/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/account/payments/editPaymentModal.svelte	folding.json
+[]
+=== 2 src/routes/(console)/account/updateEmail.svelte	folding.json
+[]
+=== 2 src/routes/(console)/account/updateName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/account/updatePassword.svelte	folding.json
+[]
+=== 2 src/routes/(console)/create-organization/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/feedbackWizard.svelte	folding.json
+[]
+=== 129 src/routes/(console)/onboarding/create-organization/+page.svelte	folding.json
+[{"startLine":106,"endLine":108},{"startLine":111,"endLine":115},{"startLine":118,"endLine":123},{"startLine":121,"endLine":122}]
+=== 97 src/routes/(console)/onboarding/create-project/+page.svelte	folding.json
+[{"startLine":130,"endLine":131},{"startLine":133,"endLine":141},{"startLine":139,"endLine":140}]
+=== 2 src/routes/(console)/organization-[organization]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/billing/addCreditWizard.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/billing/paymentHistory.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/billing/paymentMethods.svelte	folding.json
+[]
+=== 769 src/routes/(console)/organization-[organization]/billing/planSummary.svelte	folding.json
+[{"startLine":769,"endLine":772},{"startLine":775,"endLine":778},{"startLine":781,"endLine":783},{"startLine":786,"endLine":788},{"startLine":792,"endLine":794},{"startLine":798,"endLine":802},{"startLine":806,"endLine":807},{"startLine":811,"endLine":816},{"startLine":812,"endLine":815},{"startLine":819,"endLine":826},{"startLine":830,"endLine":832},{"startLine":836,"endLine":842},{"startLine":845,"endLine":851},{"startLine":855,"endLine":856},{"startLine":859,"endLine":863},{"startLine":866,"endLine":871},{"startLine":875,"endLine":877},{"startLine":879,"endLine":881},{"startLine":884,"endLine":886},{"startLine":889,"endLine":909},{"startLine":890,"endLine":892},{"startLine":896,"endLine":898},{"startLine":901,"endLine":908},{"startLine":913,"endLine":916}]
+=== 2 src/routes/(console)/organization-[organization]/billing/replaceCard.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/billing/taxId.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/createMember.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/createProjectCloud.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/domains/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/domains/add-domain/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/domains/domain-[domain]/domainMetrics.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/domains/domain-[domain]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/domains/domain-[domain]/settings/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/domains/retryDomainModal.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/members/edit.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/projectAccessSelector.svelte	folding.json
+[]
+=== 2 src/routes/(console)/organization-[organization]/settings/BAADisableModal.svelte	folding.json
+[]
+=== 129 src/routes/(console)/organization-[organization]/settings/BAAEnableModal.svelte	folding.json
+[{"startLine":158,"endLine":161},{"startLine":164,"endLine":167},{"startLine":170,"endLine":173},{"startLine":176,"endLine":177}]
+=== 2 src/routes/(console)/organization-[organization]/settings/downloadDPA.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/(providers)/googlePromptPicker.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/(providers)/oidcPromptPicker.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/createTeam.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/passwordPolicies.svelte	folding.json
+[]
+=== 129 src/routes/(console)/project-[region]-[project]/auth/security/passwordStrengthPolicy.svelte	folding.json
+[{"startLine":118,"endLine":119},{"startLine":122,"endLine":125},{"startLine":128,"endLine":131},{"startLine":129,"endLine":130}]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/sessionSecurity.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/updateMembershipPrivacy.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/updateMfaFactors.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/updateMockNumbers.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionLength.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionsLimit.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/updateSignupEmailSecurity.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/security/updateUsersLimit.svelte	folding.json
+[]
+=== 289 src/routes/(console)/project-[region]-[project]/auth/settings/+page.svelte	folding.json
+[{"startLine":314,"endLine":318},{"startLine":321,"endLine":322},{"startLine":325,"endLine":329},{"startLine":332,"endLine":334},{"startLine":337,"endLine":341},{"startLine":344,"endLine":356},{"startLine":345,"endLine":346},{"startLine":349,"endLine":351},{"startLine":354,"endLine":355}]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/teams/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/dangerZone.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/members/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/updateName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/templates/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/templates/emailSignature.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/templates/emailTemplate.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/identities/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/memberships/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/targets/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateEmail.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateMfa.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePassword.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePhone.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/breadcrumbs.svelte	folding.json
+[]
+=== 161 src/routes/(console)/project-[region]-[project]/databases/create/+page.svelte	folding.json
+[{"startLine":313,"endLine":319},{"startLine":316,"endLine":318},{"startLine":322,"endLine":331},{"startLine":323,"endLine":325},{"startLine":328,"endLine":330}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/breadcrumbs.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/create.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/failedModal.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/csvDisabled.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/editPermissions.svelte	folding.json
+[]
+=== 193 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/header.svelte	folding.json
+[{"startLine":104,"endLine":111},{"startLine":105,"endLine":106},{"startLine":109,"endLine":110},{"startLine":114,"endLine":125},{"startLine":118,"endLine":124},{"startLine":122,"endLine":123}]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/create.svelte	folding.json
+[{"startLine":332,"endLine":334}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/delete.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/overview.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/view.svelte	folding.json
+[{"startLine":374,"endLine":379}]
+=== 961 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	folding.json
+[{"startLine":437,"endLine":519},{"startLine":442,"endLine":444},{"startLine":447,"endLine":449},{"startLine":452,"endLine":453},{"startLine":456,"endLine":457},{"startLine":460,"endLine":470},{"startLine":461,"endLine":469},{"startLine":462,"endLine":463},{"startLine":466,"endLine":468},{"startLine":473,"endLine":475},{"startLine":479,"endLine":481},{"startLine":484,"endLine":488},{"startLine":486,"endLine":487},{"startLine":491,"endLine":504},{"startLine":494,"endLine":495},{"startLine":498,"endLine":503},{"startLine":501,"endLine":502},{"startLine":508,"endLine":513},{"startLine":511,"endLine":512},{"startLine":516,"endLine":518},{"startLine":522,"endLine":545},{"startLine":543,"endLine":544},{"startLine":548,"endLine":559},{"startLine":551,"endLine":553},{"startLine":556,"endLine":558},{"startLine":562,"endLine":568},{"startLine":571,"endLine":578},{"startLine":575,"endLine":577},{"startLine":581,"endLine":585},{"startLine":583,"endLine":584}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/emptySheetCards.svelte	folding.json
+[]
+=== 65 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sheetOptions.svelte	folding.json
+[{"startLine":181,"endLine":186},{"startLine":184,"endLine":185}]
+=== 338 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sidesheet.svelte	folding.json
+[{"startLine":168,"endLine":193},{"startLine":172,"endLine":175},{"startLine":173,"endLine":174},{"startLine":178,"endLine":188},{"startLine":182,"endLine":187},{"startLine":183,"endLine":186,"kind":"comment"},{"startLine":191,"endLine":192},{"startLine":196,"endLine":210},{"startLine":203,"endLine":204},{"startLine":207,"endLine":209}]
+=== 257 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/spreadsheet.svelte	folding.json
+[{"startLine":197,"endLine":227},{"startLine":200,"endLine":216},{"startLine":205,"endLine":206},{"startLine":209,"endLine":210},{"startLine":214,"endLine":215},{"startLine":219,"endLine":226},{"startLine":220,"endLine":221},{"startLine":224,"endLine":225}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/danger.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/name.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/permissions.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/security.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/status.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/columns.svelte	folding.json
+[]
+=== 3129 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	folding.json
+[{"startLine":1881,"endLine":2235},{"startLine":1890,"endLine":1891},{"startLine":1894,"endLine":1895},{"startLine":1898,"endLine":1929},{"startLine":1899,"endLine":1900},{"startLine":1903,"endLine":1905},{"startLine":1911,"endLine":1913},{"startLine":1916,"endLine":1917},{"startLine":1920,"endLine":1921},{"startLine":1927,"endLine":1928},{"startLine":1932,"endLine":1965},{"startLine":1940,"endLine":1941},{"startLine":1944,"endLine":1958},{"startLine":1952,"endLine":1953},{"startLine":1956,"endLine":1957},{"startLine":1961,"endLine":1964},{"startLine":1968,"endLine":1974},{"startLine":1969,"endLine":1970},{"startLine":1972,"endLine":1973},{"startLine":1978,"endLine":1979},{"startLine":1982,"endLine":1983},{"startLine":1986,"endLine":1997},{"startLine":1991,"endLine":1996},{"startLine":2000,"endLine":2146},{"startLine":2011,"endLine":2012},{"startLine":2017,"endLine":2022},{"startLine":2025,"endLine":2145},{"startLine":2034,"endLine":2057},{"startLine":2060,"endLine":2076},{"startLine":2079,"endLine":2083},{"startLine":2086,"endLine":2090},{"startLine":2094,"endLine":2098},{"startLine":2101,"endLine":2102},{"startLine":2105,"endLine":2106},{"startLine":2109,"endLine":2125},{"startLine":2128,"endLine":2144},{"startLine":2149,"endLine":2211},{"startLine":2152,"endLine":2153},{"startLine":2156,"endLine":2170},{"startLine":2163,"endLine":2164},{"startLine":2167,"endLine":2169},{"startLine":2173,"endLine":2184},{"startLine":2177,"endLine":2178},{"startLine":2181,"endLine":2183},{"startLine":2187,"endLine":2201},{"startLine":2188,"endLine":2189},{"startLine":2192,"endLine":2200},{"startLine":2204,"endLine":2210},{"startLine":2208,"endLine":2209},{"startLine":2214,"endLine":2217},{"startLine":2220,"endLine":2223},{"startLine":2221,"endLine":2222},{"startLine":2226,"endLine":2228},{"startLine":2232,"endLine":2234},{"startLine":2239,"endLine":2248},{"startLine":2251,"endLine":2258},{"startLine":2261,"endLine":2263},{"startLine":2267,"endLine":2273},{"startLine":2276,"endLine":2290},{"startLine":2277,"endLine":2279},{"startLine":2281,"endLine":2282},{"startLine":2284,"endLine":2285},{"startLine":2287,"endLine":2289},{"startLine":2293,"endLine":2303},{"startLine":2295,"endLine":2296},{"startLine":2298,"endLine":2299},{"startLine":2301,"endLine":2302},{"startLine":2306,"endLine":2316},{"startLine":2308,"endLine":2309},{"startLine":2311,"endLine":2312},{"startLine":2314,"endLine":2315},{"startLine":2319,"endLine":2325},{"startLine":2320,"endLine":2321},{"startLine":2323,"endLine":2324},{"startLine":2328,"endLine":2343},{"startLine":2329,"endLine":2330},{"startLine":2332,"endLine":2333},{"startLine":2335,"endLine":2336},{"startLine":2338,"endLine":2339},{"startLine":2341,"endLine":2342},{"startLine":2346,"endLine":2348},{"startLine":2351,"endLine":2357},{"startLine":2360,"endLine":2362},{"startLine":2365,"endLine":2378},{"startLine":2371,"endLine":2373},{"startLine":2376,"endLine":2377},{"startLine":2381,"endLine":2382},{"startLine":2385,"endLine":2388},{"startLine":2393,"endLine":2399},{"startLine":2403,"endLine":2406},{"startLine":2409,"endLine":2435},{"startLine":2432,"endLine":2434}]
+=== 61 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/ai.svelte	folding.json
+[{"startLine":67,"endLine":82},{"startLine":77,"endLine":81}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiForButton.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiNotification.svelte	folding.json
+[]
+=== 97 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/indexes.svelte	folding.json
+[{"startLine":545,"endLine":549},{"startLine":547,"endLine":548},{"startLine":553,"endLine":555}]
+=== 97 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/input.svelte	folding.json
+[{"startLine":138,"endLine":139},{"startLine":142,"endLine":143},{"startLine":146,"endLine":147}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/options.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+layout.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+page.svelte	folding.json
+[{"startLine":128,"endLine":130}]
+=== 129 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/+page.svelte	folding.json
+[{"startLine":275,"endLine":278},{"startLine":281,"endLine":284},{"startLine":282,"endLine":283},{"startLine":287,"endLine":288}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/components/questionIcon.svelte	folding.json
+[]
+=== 319 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/locked.svelte	folding.json
+[{"startLine":98,"endLine":99},{"startLine":102,"endLine":103},{"startLine":106,"endLine":112},{"startLine":108,"endLine":111},{"startLine":115,"endLine":125},{"startLine":116,"endLine":117},{"startLine":121,"endLine":124},{"startLine":128,"endLine":138},{"startLine":129,"endLine":130},{"startLine":134,"endLine":137}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/breadcrumbs.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/embeddingModal.svelte	folding.json
+[]
+=== 1599 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte	folding.json
+[{"startLine":1624,"endLine":1633},{"startLine":1631,"endLine":1632},{"startLine":1636,"endLine":1639},{"startLine":1642,"endLine":1654},{"startLine":1657,"endLine":1663},{"startLine":1666,"endLine":1673},{"startLine":1676,"endLine":1689},{"startLine":1687,"endLine":1688},{"startLine":1692,"endLine":1908},{"startLine":1696,"endLine":1697},{"startLine":1700,"endLine":1703},{"startLine":1706,"endLine":1707},{"startLine":1710,"endLine":1713},{"startLine":1717,"endLine":1722},{"startLine":1726,"endLine":1736},{"startLine":1740,"endLine":1741},{"startLine":1745,"endLine":1746},{"startLine":1749,"endLine":1750},{"startLine":1753,"endLine":1754},{"startLine":1758,"endLine":1759},{"startLine":1762,"endLine":1763},{"startLine":1766,"endLine":1767},{"startLine":1770,"endLine":1771},{"startLine":1774,"endLine":1775},{"startLine":1778,"endLine":1779},{"startLine":1783,"endLine":1784},{"startLine":1788,"endLine":1789},{"startLine":1791,"endLine":1792},{"startLine":1799,"endLine":1805},{"startLine":1813,"endLine":1814},{"startLine":1818,"endLine":1819},{"startLine":1824,"endLine":1825},{"startLine":1828,"endLine":1829},{"startLine":1832,"endLine":1833},{"startLine":1836,"endLine":1838},{"startLine":1843,"endLine":1844},{"startLine":1847,"endLine":1848},{"startLine":1851,"endLine":1852},{"startLine":1856,"endLine":1859},{"startLine":1862,"endLine":1864},{"startLine":1867,"endLine":1869},{"startLine":1873,"endLine":1878},{"startLine":1881,"endLine":1886},{"startLine":1892,"endLine":1896},{"startLine":1899,"endLine":1902},{"startLine":1905,"endLine":1907},{"startLine":1911,"endLine":1916}]
+=== 31 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/hintBadge.svelte	folding.json
+[{"startLine":11,"endLine":24}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/inputs/displayName.svelte	folding.json
+[]
+=== 121 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/errorSonner.svelte	folding.json
+[{"startLine":38,"endLine":54},{"startLine":42,"endLine":45},{"startLine":48,"endLine":53},{"startLine":57,"endLine":63}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/icons/CheckCircleDuotone.svelte	folding.json
+[]
+=== 181 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/save.svelte	folding.json
+[{"startLine":70,"endLine":97},{"startLine":74,"endLine":78},{"startLine":81,"endLine":84},{"startLine":87,"endLine":92},{"startLine":90,"endLine":91},{"startLine":95,"endLine":96}]
+=== 121 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	folding.json
+[{"startLine":58,"endLine":62},{"startLine":65,"endLine":80},{"startLine":73,"endLine":79},{"startLine":76,"endLine":78}]
+=== 161 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/+page.svelte	folding.json
+[{"startLine":451,"endLine":453},{"startLine":456,"endLine":457},{"startLine":460,"endLine":466},{"startLine":461,"endLine":462},{"startLine":464,"endLine":465}]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/export/+page.svelte	folding.json
+[{"startLine":145,"endLine":146}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/+page.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/createIndex.svelte	folding.json
+[{"startLine":319,"endLine":321}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/displayName.svelte	folding.json
+[]
+=== 409 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/spreadsheet.svelte	folding.json
+[{"startLine":1024,"endLine":1030},{"startLine":1034,"endLine":1035},{"startLine":1038,"endLine":1039},{"startLine":1042,"endLine":1078},{"startLine":1045,"endLine":1047},{"startLine":1050,"endLine":1053},{"startLine":1056,"endLine":1057},{"startLine":1060,"endLine":1061},{"startLine":1064,"endLine":1065},{"startLine":1068,"endLine":1069},{"startLine":1072,"endLine":1073},{"startLine":1076,"endLine":1077}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/delete.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/grid.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/settings/+page.svelte	folding.json
+[]
+=== 737 src/routes/(console)/project-[region]-[project]/databases/database-[database]/subNavigation.svelte	folding.json
+[{"startLine":286,"endLine":290},{"startLine":293,"endLine":302},{"startLine":298,"endLine":301},{"startLine":305,"endLine":337},{"startLine":320,"endLine":322},{"startLine":325,"endLine":327},{"startLine":330,"endLine":336},{"startLine":334,"endLine":335},{"startLine":340,"endLine":401},{"startLine":348,"endLine":349},{"startLine":352,"endLine":358},{"startLine":362,"endLine":363},{"startLine":367,"endLine":368},{"startLine":372,"endLine":374},{"startLine":377,"endLine":392},{"startLine":384,"endLine":387},{"startLine":390,"endLine":391},{"startLine":395,"endLine":400},{"startLine":404,"endLine":407},{"startLine":410,"endLine":411},{"startLine":414,"endLine":431},{"startLine":434,"endLine":441},{"startLine":444,"endLine":446}]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/+layout.svelte	folding.json
+[{"startLine":599,"endLine":600}]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/+page.svelte	folding.json
+[{"startLine":676,"endLine":681}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/bigint.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/deleteColumn.svelte	folding.json
+[]
+=== 154 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/encryptCheckbox.svelte	folding.json
+[{"startLine":88,"endLine":96},{"startLine":89,"endLine":91},{"startLine":94,"endLine":95},{"startLine":99,"endLine":100},{"startLine":103,"endLine":104}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/line.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/point.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/polygon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/requiredArrayCheckboxes.svelte	folding.json
+[]
+=== 161 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/string.svelte	folding.json
+[{"startLine":175,"endLine":184},{"startLine":176,"endLine":178},{"startLine":182,"endLine":183},{"startLine":187,"endLine":189},{"startLine":192,"endLine":193}]
+=== 129 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/createColumn.svelte	folding.json
+[{"startLine":245,"endLine":259},{"startLine":246,"endLine":250},{"startLine":253,"endLine":254},{"startLine":257,"endLine":258}]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/export/+page.svelte	folding.json
+[{"startLine":245,"endLine":246}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/indexes/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/cell/edit.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnForm.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnItem.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/line.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/point.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/polygon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/create.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/edit.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editPermissions.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editRelated.svelte	folding.json
+[{"startLine":393,"endLine":394}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/relatedRowColumns.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/displayName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/sheetOptions.svelte	folding.json
+[]
+=== 511 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/spreadsheet.svelte	folding.json
+[{"startLine":1393,"endLine":1398},{"startLine":1401,"endLine":1403},{"startLine":1407,"endLine":1408},{"startLine":1411,"endLine":1412},{"startLine":1415,"endLine":1451},{"startLine":1418,"endLine":1420},{"startLine":1423,"endLine":1426},{"startLine":1429,"endLine":1430},{"startLine":1433,"endLine":1434},{"startLine":1437,"endLine":1438},{"startLine":1441,"endLine":1442},{"startLine":1445,"endLine":1446},{"startLine":1449,"endLine":1450},{"startLine":1454,"endLine":1455},{"startLine":1458,"endLine":1466}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table.svelte	folding.json
+[]
+=== 129 src/routes/(console)/project-[region]-[project]/databases/empty.svelte	folding.json
+[{"startLine":126,"endLine":147},{"startLine":129,"endLine":133},{"startLine":136,"endLine":140},{"startLine":143,"endLine":146}]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/grid.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/databases/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/create-function/deploy/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/create-function/template-[template]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/(components)/deploymentCard.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/deployment-[deployment]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/verify-[domain]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/retryDomainModal.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/table.svelte	folding.json
+[{"startLine":225,"endLine":226}]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/dangerZone.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/executeFunction.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateDeploymentRetention.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateSchedule.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateScopes.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateTimeout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/function-[function]/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/functions/templates/template-[template]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/get-started/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/email.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/push.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/sms.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/create.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/provider.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/apple.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/firebase.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/mailgun.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/msg91.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/resend.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/sendgrid.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/telesign.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/textmagic.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/twilio.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/components/vonage.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/dangerZone.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateStatus.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/providers/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topics/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/dangerZone.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/details.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/updateName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/topicsModal.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/(components)/table.svelte	folding.json
+[]
+=== 97 src/routes/(console)/project-[region]-[project]/overview/+layout.svelte	folding.json
+[{"startLine":179,"endLine":182},{"startLine":185,"endLine":188},{"startLine":186,"endLine":187}]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/+page@project-[region]-[project].svelte	folding.json
+[]
+=== 31 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/header.svelte	folding.json
+[{"startLine":35,"endLine":38}]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/api-keys/action.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/api-keys/create/+page.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/overview/api-keys/scopes.svelte	folding.json
+[{"startLine":241,"endLine":242}]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/components/ClaudeIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/components/CodexIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/components/CursorIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/components/CursorIconLarge.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/components/VSCodeIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/dev-keys/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/+page@project-[region]-[project].svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/header.svelte	folding.json
+[]
+=== 31 src/routes/(console)/project-[region]-[project]/overview/header.svelte	folding.json
+[{"startLine":75,"endLine":80}]
+=== 1089 src/routes/(console)/project-[region]-[project]/overview/onboard.svelte	folding.json
+[{"startLine":674,"endLine":679},{"startLine":677,"endLine":678},{"startLine":682,"endLine":687},{"startLine":685,"endLine":686},{"startLine":690,"endLine":815},{"startLine":691,"endLine":702},{"startLine":700,"endLine":701},{"startLine":705,"endLine":706},{"startLine":708,"endLine":709},{"startLine":712,"endLine":713},{"startLine":715,"endLine":716},{"startLine":718,"endLine":721},{"startLine":723,"endLine":739},{"startLine":737,"endLine":738},{"startLine":741,"endLine":742},{"startLine":745,"endLine":753},{"startLine":755,"endLine":756},{"startLine":759,"endLine":762},{"startLine":760,"endLine":761},{"startLine":764,"endLine":774},{"startLine":768,"endLine":769},{"startLine":772,"endLine":773},{"startLine":777,"endLine":786},{"startLine":778,"endLine":780},{"startLine":783,"endLine":785},{"startLine":789,"endLine":794},{"startLine":792,"endLine":793},{"startLine":796,"endLine":797},{"startLine":800,"endLine":802},{"startLine":805,"endLine":814},{"startLine":806,"endLine":807},{"startLine":809,"endLine":810},{"startLine":812,"endLine":813},{"startLine":817,"endLine":818}]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/+page@project-[region]-[project].svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/android.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/appleIOS.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterLinux.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterWindows.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/web.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/AngularFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/JavascriptFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NextjsFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NoFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NuxtFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/ReactFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/SvelteFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/TanStackFrameworkIcon.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/components/VueFrameworkIcon.svelte	folding.json
+[]
+=== 97 src/routes/(console)/project-[region]-[project]/overview/platforms/createAndroid.svelte	folding.json
+[{"startLine":335,"endLine":336},{"startLine":339,"endLine":342},{"startLine":340,"endLine":341}]
+=== 97 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	folding.json
+[{"startLine":315,"endLine":316},{"startLine":319,"endLine":322},{"startLine":320,"endLine":321}]
+=== 97 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	folding.json
+[{"startLine":448,"endLine":449},{"startLine":452,"endLine":455},{"startLine":453,"endLine":454}]
+=== 97 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	folding.json
+[{"startLine":355,"endLine":356},{"startLine":359,"endLine":362},{"startLine":360,"endLine":361}]
+=== 129 src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte	folding.json
+[{"startLine":484,"endLine":485},{"startLine":488,"endLine":491},{"startLine":489,"endLine":490},{"startLine":494,"endLine":497}]
+=== 2 src/routes/(console)/project-[region]-[project]/overview/platforms/llmBanner.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/pausedProjectModal.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/changeOrganization.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/deleteProject.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/domains/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/domains/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/verify-[domain]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/domains/deleteDomainModal.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/domains/retryDomainModal.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/settings/domains/table.svelte	folding.json
+[{"startLine":230,"endLine":231}]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBDisableModal.svelte	folding.json
+[]
+=== 129 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBEnableModal.svelte	folding.json
+[{"startLine":173,"endLine":176},{"startLine":179,"endLine":182},{"startLine":185,"endLine":188},{"startLine":191,"endLine":192}]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/smtp/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/updateName.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/settings/updateOAuth2Server.svelte	folding.json
+[{"startLine":289,"endLine":293}]
+=== 225 src/routes/(console)/project-[region]-[project]/settings/updateProtocols.svelte	folding.json
+[{"startLine":218,"endLine":219},{"startLine":222,"endLine":224},{"startLine":227,"endLine":230},{"startLine":233,"endLine":234},{"startLine":237,"endLine":241},{"startLine":244,"endLine":245},{"startLine":248,"endLine":250}]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/updateServices.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/dangerZone.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/details.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateName.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSecurity.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSignature.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateURL.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/(components)/logs.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/(components)/logsTimer.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/(components)/openOnMobileModal.svelte	folding.json
+[]
+=== 65 src/routes/(console)/project-[region]-[project]/sites/(components)/siteCard.svelte	folding.json
+[{"startLine":241,"endLine":250},{"startLine":248,"endLine":249}]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/create-site/deploy/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/create-site/deploying/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/create-site/domain.svelte	folding.json
+[]
+=== 91 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/(components)/check.svelte	folding.json
+[{"startLine":63,"endLine":69},{"startLine":64,"endLine":65},{"startLine":67,"endLine":68}]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/create-site/repositories/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/verify-[domain]/+page.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/deleteDomainModal.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/retryDomainModal.svelte	folding.json
+[]
+=== 33 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/table.svelte	folding.json
+[{"startLine":225,"endLine":226}]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/logs/table.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateBuildSettings.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateDeploymentRetention.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/storage/+page.svelte	folding.json
+[]
+=== 97 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/+page.svelte	folding.json
+[{"startLine":369,"endLine":371},{"startLine":374,"endLine":377},{"startLine":380,"endLine":390}]
+=== 2 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/+layout.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/project-[region]-[project]/storage/header.svelte	folding.json
+[]
+=== 2 src/routes/(console)/supportWizard.svelte	folding.json
+[]
+=== 181 src/routes/(console)/verify-email/+page.svelte	folding.json
+[{"startLine":53,"endLine":90},{"startLine":61,"endLine":89},{"startLine":62,"endLine":69},{"startLine":74,"endLine":77},{"startLine":80,"endLine":88},{"startLine":85,"endLine":87}]
+=== 2 src/routes/(console)/wizard/feedback/step2.svelte	folding.json
+[]
+=== 364 src/routes/(public)/(guest)/education/+layout.svelte	folding.json
+[{"startLine":30,"endLine":34},{"startLine":36,"endLine":40},{"startLine":43,"endLine":49},{"startLine":47,"endLine":48},{"startLine":52,"endLine":70},{"startLine":58,"endLine":69},{"startLine":73,"endLine":83},{"startLine":74,"endLine":82},{"startLine":86,"endLine":92},{"startLine":89,"endLine":91},{"startLine":95,"endLine":105},{"startLine":100,"endLine":104}]
+=== 181 src/routes/(public)/(guest)/education/+page.svelte	folding.json
+[{"startLine":48,"endLine":51},{"startLine":49,"endLine":50},{"startLine":54,"endLine":59},{"startLine":62,"endLine":68},{"startLine":71,"endLine":75},{"startLine":78,"endLine":81}]
+=== 2 src/routes/(public)/(guest)/register/invite/[slug]/+page.svelte	folding.json
+[]
+=== 91 src/routes/(public)/auth/+layout.svelte	folding.json
+[{"startLine":34,"endLine":59},{"startLine":47,"endLine":50},{"startLine":52,"endLine":58}]
+=== 2 src/routes/(public)/auth/magic-url/+page.svelte	folding.json
+[]
+=== 61 src/routes/(public)/auth/oauth2/failure/+page.svelte	folding.json
+[{"startLine":71,"endLine":74},{"startLine":72,"endLine":73}]
+=== 61 src/routes/(public)/auth/oauth2/success/+page.svelte	folding.json
+[{"startLine":45,"endLine":48},{"startLine":46,"endLine":47}]
+=== 2 src/routes/(public)/auth/preview/+page.svelte	folding.json
+[]
+=== 97 src/routes/(public)/functions/deploy/+page.svelte	folding.json
+[{"startLine":310,"endLine":336},{"startLine":322,"endLine":327},{"startLine":329,"endLine":335}]
+=== 2 src/routes/(public)/hackathon/+layout.svelte	folding.json
+[]
+=== 961 src/routes/(public)/hackathon/+page.svelte	folding.json
+[{"startLine":107,"endLine":111},{"startLine":114,"endLine":125},{"startLine":128,"endLine":129},{"startLine":132,"endLine":136},{"startLine":138,"endLine":144},{"startLine":139,"endLine":143},{"startLine":146,"endLine":153},{"startLine":151,"endLine":152},{"startLine":156,"endLine":168},{"startLine":162,"endLine":163},{"startLine":166,"endLine":167},{"startLine":171,"endLine":172},{"startLine":174,"endLine":203},{"startLine":175,"endLine":180},{"startLine":182,"endLine":184},{"startLine":186,"endLine":187},{"startLine":189,"endLine":196},{"startLine":193,"endLine":195},{"startLine":198,"endLine":199},{"startLine":201,"endLine":202},{"startLine":206,"endLine":231},{"startLine":213,"endLine":230},{"startLine":219,"endLine":229},{"startLine":233,"endLine":253},{"startLine":234,"endLine":235},{"startLine":237,"endLine":241},{"startLine":239,"endLine":240},{"startLine":243,"endLine":244},{"startLine":246,"endLine":252},{"startLine":250,"endLine":251}]
+=== 2 src/routes/(public)/invite/+page.svelte	folding.json
+[]
+=== 168 src/routes/(public)/oauth2/+layout.svelte	folding.json
+[{"startLine":34,"endLine":66},{"startLine":42,"endLine":52},{"startLine":43,"endLine":45,"kind":"comment"},{"startLine":54,"endLine":56},{"startLine":58,"endLine":65}]
+=== 2693 src/routes/(public)/oauth2/consent-card.svelte	folding.json
+[{"startLine":877,"endLine":879},{"startLine":883,"endLine":893},{"startLine":896,"endLine":899},{"startLine":902,"endLine":908},{"startLine":912,"endLine":915},{"startLine":918,"endLine":925},{"startLine":928,"endLine":938},{"startLine":941,"endLine":944},{"startLine":947,"endLine":950},{"startLine":953,"endLine":962},{"startLine":965,"endLine":969},{"startLine":972,"endLine":982},{"startLine":985,"endLine":992},{"startLine":996,"endLine":998},{"startLine":1001,"endLine":1003},{"startLine":1006,"endLine":1010},{"startLine":1013,"endLine":1024},{"startLine":1027,"endLine":1032},{"startLine":1035,"endLine":1040},{"startLine":1043,"endLine":1049},{"startLine":1052,"endLine":1054},{"startLine":1057,"endLine":1072},{"startLine":1075,"endLine":1076},{"startLine":1079,"endLine":1081},{"startLine":1084,"endLine":1092},{"startLine":1095,"endLine":1106},{"startLine":1109,"endLine":1112},{"startLine":1115,"endLine":1119},{"startLine":1123,"endLine":1127},{"startLine":1130,"endLine":1134},{"startLine":1137,"endLine":1146},{"startLine":1149,"endLine":1150},{"startLine":1153,"endLine":1157},{"startLine":1160,"endLine":1164},{"startLine":1167,"endLine":1170},{"startLine":1173,"endLine":1176},{"startLine":1179,"endLine":1182},{"startLine":1186,"endLine":1197},{"startLine":1200,"endLine":1201},{"startLine":1204,"endLine":1209},{"startLine":1212,"endLine":1217},{"startLine":1220,"endLine":1221},{"startLine":1224,"endLine":1234},{"startLine":1237,"endLine":1242},{"startLine":1245,"endLine":1250},{"startLine":1253,"endLine":1263},{"startLine":1266,"endLine":1268},{"startLine":1271,"endLine":1275},{"startLine":1278,"endLine":1282},{"startLine":1286,"endLine":1288},{"startLine":1291,"endLine":1295},{"startLine":1298,"endLine":1310},{"startLine":1313,"endLine":1314},{"startLine":1317,"endLine":1321},{"startLine":1324,"endLine":1333},{"startLine":1336,"endLine":1343},{"startLine":1346,"endLine":1354},{"startLine":1357,"endLine":1358},{"startLine":1361,"endLine":1365},{"startLine":1369,"endLine":1374},{"startLine":1377,"endLine":1378},{"startLine":1381,"endLine":1386},{"startLine":1389,"endLine":1390},{"startLine":1393,"endLine":1403},{"startLine":1406,"endLine":1407},{"startLine":1410,"endLine":1412},{"startLine":1415,"endLine":1416},{"startLine":1420,"endLine":1425},{"startLine":1428,"endLine":1429},{"startLine":1432,"endLine":1441},{"startLine":1444,"endLine":1447},{"startLine":1450,"endLine":1459},{"startLine":1462,"endLine":1466},{"startLine":1469,"endLine":1472},{"startLine":1476,"endLine":1483},{"startLine":1486,"endLine":1495},{"startLine":1498,"endLine":1501},{"startLine":1504,"endLine":1507},{"startLine":1510,"endLine":1512},{"startLine":1515,"endLine":1517}]
+=== 129 src/routes/(public)/oauth2/consent/+page.svelte	folding.json
+[{"startLine":350,"endLine":353},{"startLine":356,"endLine":358},{"startLine":361,"endLine":365},{"startLine":368,"endLine":375}]
+=== 257 src/routes/(public)/oauth2/device/+page.svelte	folding.json
+[{"startLine":219,"endLine":222},{"startLine":225,"endLine":227},{"startLine":230,"endLine":234},{"startLine":237,"endLine":245},{"startLine":248,"endLine":268},{"startLine":271,"endLine":272},{"startLine":275,"endLine":276},{"startLine":279,"endLine":280}]
+=== 835 src/routes/(public)/oauth2/outcome-card.svelte	folding.json
+[{"startLine":107,"endLine":109},{"startLine":112,"endLine":122},{"startLine":125,"endLine":127,"kind":"comment"},{"startLine":128,"endLine":132},{"startLine":135,"endLine":136,"kind":"comment"},{"startLine":137,"endLine":149},{"startLine":152,"endLine":155},{"startLine":158,"endLine":164},{"startLine":168,"endLine":171},{"startLine":174,"endLine":181},{"startLine":184,"endLine":194},{"startLine":197,"endLine":200},{"startLine":203,"endLine":206},{"startLine":209,"endLine":218},{"startLine":221,"endLine":223},{"startLine":226,"endLine":230},{"startLine":233,"endLine":241},{"startLine":234,"endLine":236},{"startLine":238,"endLine":240},{"startLine":244,"endLine":247},{"startLine":245,"endLine":246},{"startLine":250,"endLine":254},{"startLine":257,"endLine":261},{"startLine":264,"endLine":268},{"startLine":271,"endLine":279}]
+=== 929 src/routes/(public)/oauth2/resource-selector.svelte	folding.json
+[{"startLine":268,"endLine":271},{"startLine":274,"endLine":278},{"startLine":281,"endLine":288},{"startLine":291,"endLine":292},{"startLine":295,"endLine":298},{"startLine":301,"endLine":308},{"startLine":311,"endLine":326},{"startLine":329,"endLine":331},{"startLine":334,"endLine":336},{"startLine":339,"endLine":341},{"startLine":344,"endLine":350},{"startLine":353,"endLine":360},{"startLine":363,"endLine":370},{"startLine":373,"endLine":374},{"startLine":377,"endLine":379},{"startLine":382,"endLine":384},{"startLine":387,"endLine":390},{"startLine":393,"endLine":401},{"startLine":404,"endLine":408},{"startLine":411,"endLine":414},{"startLine":417,"endLine":429},{"startLine":432,"endLine":434},{"startLine":437,"endLine":445},{"startLine":448,"endLine":454},{"startLine":457,"endLine":468},{"startLine":471,"endLine":472},{"startLine":475,"endLine":479},{"startLine":482,"endLine":486},{"startLine":489,"endLine":490}]
+=== 2 src/routes/(public)/recover/+page.svelte	folding.json
+[]
+=== 97 src/routes/(public)/sites/deploy/+page.svelte	folding.json
+[{"startLine":468,"endLine":494},{"startLine":480,"endLine":485},{"startLine":487,"endLine":493}]
+=== 91 src/routes/(public)/template-[template]/+layout.svelte	folding.json
+[{"startLine":29,"endLine":56},{"startLine":42,"endLine":47},{"startLine":49,"endLine":55}]
+=== 2 src/routes/(public)/template-[template]/+page.svelte	folding.json
+[]
+=== 2 src/routes/+error.svelte	folding.json
+[]
+=== 705 src/routes/+layout.svelte	folding.json
+[{"startLine":220,"endLine":223},{"startLine":221,"endLine":222},{"startLine":226,"endLine":246},{"startLine":235,"endLine":236},{"startLine":238,"endLine":239},{"startLine":241,"endLine":242},{"startLine":244,"endLine":245},{"startLine":249,"endLine":251},{"startLine":254,"endLine":256},{"startLine":259,"endLine":275},{"startLine":270,"endLine":274},{"startLine":278,"endLine":279},{"startLine":282,"endLine":300},{"startLine":303,"endLine":317},{"startLine":305,"endLine":316},{"startLine":306,"endLine":315},{"startLine":313,"endLine":314},{"startLine":321,"endLine":322},{"startLine":328,"endLine":332},{"startLine":329,"endLine":331},{"startLine":335,"endLine":338},{"startLine":336,"endLine":337}]

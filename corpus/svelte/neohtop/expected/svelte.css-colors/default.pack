@@ -1,0 +1,9 @@
+# rsvelte pack 1
+=== 346 src/lib/components/AppInfo.svelte	colors.txt
+168:27-168:45 0 0 0 0.2	rgba(0, 0, 0, 0.2)	#00000033	hsla(0, 0%, 0%, 0.2)	hwb(0 0% 100% / 0.2)	lab(0% 0 0 / 0.2)	lch(0% 0 0 / 0.2)	oklab(0% 0 0 / 0.2)	oklch(0% 0 0 / 0.2)
+247:51-247:56 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/lib/components/TitleBar.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+

@@ -1,0 +1,213 @@
+# rsvelte pack 1
+=== 0 posts/entry-and-exit-css-transitions/examples/Dialog.svelte	colors.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/Discrete.svelte	colors.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/KeyframeToggle.svelte	colors.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/Keyframes.svelte	colors.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/TransitionToggle.svelte	colors.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/Transitions.svelte	colors.txt
+
+=== 0 posts/entry-and-exit-css-transitions/examples/ViewTransition.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/accordion.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/accordion/accordion-item.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/accordion/accordion.svelte	colors.txt
+
+=== 214 posts/learn-svelte/examples/attachment.svelte	colors.txt
+13:20-13:29 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+
+=== 0 posts/learn-svelte/examples/attributes.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/counter.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/crossfade-flip.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/crossfade.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/custom-transition.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/derived-by.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/derived.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/dynamic-classes.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/editor.svelte	colors.txt
+
+=== 214 posts/learn-svelte/examples/example-loader.svelte	colors.txt
+45:16-45:25 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+
+=== 0 posts/learn-svelte/examples/expressions.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/fade-transition.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/global-transitions.svelte	colors.txt
+
+=== 214 posts/learn-svelte/examples/gsap-box.svelte	colors.txt
+19:20-19:29 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+
+=== 746 posts/learn-svelte/examples/gsap-flip.svelte	colors.txt
+42:9-42:18 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+45:27-45:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+51:21-51:25 0.13333333333333333 0.13333333333333333 0.13333333333333333 1	rgb(34, 34, 34)	#222222	hsl(0, 0%, 13%)	hwb(0 13% 87%)	lab(13.23% 0 0)	lch(13.23% 0 296.81)	oklab(25.197000000000003% 0 -0.00003)	oklch(25.197% 0.00003 271.152)
+52:21-52:25 0.2 0.2 0.2 1	rgb(51, 51, 51)	#333333	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.25% 0 0)	lch(21.25% 0 296.81)	oklab(32.109% 0 -0.00004)	oklch(32.109% 0.00004 271.152)
+
+=== 122 posts/learn-svelte/examples/input-binding.svelte	colors.txt
+31:9-31:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 posts/learn-svelte/examples/mouse-position.svelte	colors.txt
+
+=== 122 posts/learn-svelte/examples/pokemon-search.svelte	colors.txt
+36:9-36:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 214 posts/learn-svelte/examples/reactive-events.svelte	colors.txt
+58:20-58:29 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+
+=== 122 posts/learn-svelte/examples/reactive-map.svelte	colors.txt
+58:9-58:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 551 posts/learn-svelte/examples/readonly-bindings.svelte	colors.txt
+17:20-17:29 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+29:10-29:15 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+30:21-30:30 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+
+=== 0 posts/learn-svelte/examples/scramble-text.svelte	colors.txt
+
+=== 213 posts/learn-svelte/examples/single-file-component.svelte	colors.txt
+10:9-10:18 1 0.27058823529411763 0 1	rgb(255, 69, 0)	#ff4500	hsl(16, 100%, 50%)	hwb(16 0% 0%)	lab(57.57% 67.8 68.97)	lch(57.57% 96.71 45.49)	oklab(66.01700000000001% 0.18696 0.13282)	oklch(66.017% 0.22934 35.391)
+
+=== 0 posts/learn-svelte/examples/spongebob-case.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/spring.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/svg-grid.svelte	colors.txt
+
+=== 122 posts/learn-svelte/examples/todo-list.svelte	colors.txt
+88:9-88:13 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 posts/learn-svelte/examples/tween.svelte	colors.txt
+
+=== 0 posts/learn-svelte/examples/video-bindings.svelte	colors.txt
+
+=== 1546 src/lib/components/card.svelte	colors.txt
+77:40-77:44 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+78:35-78:39 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+93:17-93:24 0 0.7098039215686275 1 1	rgb(0, 181, 255)	#00b5ff	hsl(197, 100%, 50%)	hwb(197 0% 0%)	lab(69.66% -12.3 -47.08)	lch(69.66% 48.66 255.36)	oklab(73.231% -0.08721 -0.1337)	oklch(73.231% 0.15963 236.884)
+94:19-94:26 0 0.7098039215686275 1 1	rgb(0, 181, 255)	#00b5ff	hsl(197, 100%, 50%)	hwb(197 0% 0%)	lab(69.66% -12.3 -47.08)	lch(69.66% 48.66 255.36)	oklab(73.231% -0.08721 -0.1337)	oklch(73.231% 0.15963 236.884)
+98:17-98:24 0.9647058823529412 1 0 1	rgb(246, 255, 0)	#f6ff00	hsl(62, 100%, 50%)	hwb(62 0% 0%)	lab(96.46% -25.24 93.67)	lch(96.46% 97.01 105.08)	oklab(96.085% -0.08116 0.19714)	oklch(96.085% 0.21319 112.376)
+99:19-99:26 0.9647058823529412 1 0 1	rgb(246, 255, 0)	#f6ff00	hsl(62, 100%, 50%)	hwb(62 0% 0%)	lab(96.46% -25.24 93.67)	lch(96.46% 97.01 105.08)	oklab(96.085% -0.08116 0.19714)	oklch(96.085% 0.21319 112.376)
+103:17-103:24 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+104:19-104:26 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 src/lib/components/embed.svelte	colors.txt
+
+=== 0 src/lib/components/image.svelte	colors.txt
+
+=== 0 src/lib/components/video.svelte	colors.txt
+
+=== 0 src/lib/components/youtube.svelte	colors.txt
+
+=== 0 src/lib/embed/youtube.svelte	colors.txt
+
+=== 0 src/lib/icons/arrow-right.svelte	colors.txt
+
+=== 0 src/lib/icons/bluesky.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-double-left.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-double-right.svelte	colors.txt
+
+=== 0 src/lib/icons/cog.svelte	colors.txt
+
+=== 0 src/lib/icons/envelope.svelte	colors.txt
+
+=== 0 src/lib/icons/eye.svelte	colors.txt
+
+=== 0 src/lib/icons/github.svelte	colors.txt
+
+=== 0 src/lib/icons/heart.svelte	colors.txt
+
+=== 0 src/lib/icons/mail.svelte	colors.txt
+
+=== 0 src/lib/icons/menu.svelte	colors.txt
+
+=== 0 src/lib/icons/pencil-square.svelte	colors.txt
+
+=== 0 src/lib/icons/rss.svelte	colors.txt
+
+=== 0 src/lib/icons/x.svelte	colors.txt
+
+=== 0 src/lib/icons/youtube.svelte	colors.txt
+
+=== 0 src/lib/ui/footer.svelte	colors.txt
+
+=== 169 src/lib/ui/header/header.svelte	colors.txt
+52:28-52:46 0 0 0 0.4	rgba(0, 0, 0, 0.4)	#00000066	hsla(0, 0%, 0%, 0.4)	hwb(0 0% 100% / 0.4)	lab(0% 0 0 / 0.4)	lch(0% 0 0 / 0.4)	oklab(0% 0 0 / 0.4)	oklch(0% 0 0 / 0.4)
+
+=== 0 src/lib/ui/header/logo.svelte	colors.txt
+
+=== 0 src/lib/ui/header/menu.svelte	colors.txt
+
+=== 0 src/lib/ui/header/preferences/dyslexic.svelte	colors.txt
+
+=== 0 src/lib/ui/header/preferences/index.svelte	colors.txt
+
+=== 178 src/lib/ui/header/preferences/reading.svelte	colors.txt
+68:20-68:33 0.24 0.24 0.24 1	rgb(61, 61, 61)	#3d3d3d	hsl(0, 0%, 24%)	hwb(0 24% 76%)	lab(25.85% 0 0)	lch(25.85% 0 296.81)	oklab(36.079% 0 -0.00004)	oklch(36.079% 0.00004 271.152)
+
+=== 0 src/lib/ui/header/preferences/reset.svelte	colors.txt
+
+=== 175 src/lib/ui/header/preferences/themes.svelte	colors.txt
+118:22-118:26 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/lib/ui/header/search/search-icon.svelte	colors.txt
+
+=== 342 src/lib/ui/header/search/search.svelte	colors.txt
+111:20-111:38 0 0 0 0.8	rgba(0, 0, 0, 0.8)	#000000cc	hsla(0, 0%, 0%, 0.8)	hwb(0 0% 100% / 0.8)	lab(0% 0 0 / 0.8)	lch(0% 0 0 / 0.8)	oklab(0% 0 0 / 0.8)	oklch(0% 0 0 / 0.8)
+124:27-124:45 0 0 0 0.4	rgba(0, 0, 0, 0.4)	#00000066	hsla(0, 0%, 0%, 0.4)	hwb(0 0% 100% / 0.4)	lab(0% 0 0 / 0.4)	lch(0% 0 0 / 0.4)	oklab(0% 0 0 / 0.4)	oklch(0% 0 0 / 0.4)
+
+=== 0 src/lib/ui/header/socials.svelte	colors.txt
+
+=== 0 src/lib/ui/heading.svelte	colors.txt
+
+=== 201 src/lib/ui/newsletter.svelte	colors.txt
+111:10-111:25 1 0.388 0.28 1	rgb(255, 99, 71)	#ff6347	hsl(9, 100%, 64%)	hwb(9 28% 0%)	lab(62.2% 57.9 46.2)	lch(62.2% 74.08 38.59)	oklab(69.61699999999999% 0.16545 0.1041)	oklch(69.617% 0.19548 32.177)
+
+=== 0 src/lib/ui/posts.svelte	colors.txt
+
+=== 0 src/routes/+error.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/[slug]/+page.svelte	colors.txt
+
+=== 180 src/routes/[slug]/card.svelte	colors.txt
+91:15-91:18 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 src/routes/[slug]/clipboard.svelte	colors.txt
+
+=== 648 src/routes/[slug]/toc.svelte	colors.txt
+161:12-161:28 0.7184 0.7512533333333333 0.8416 1	rgb(183, 192, 215)	#b7c0d7	hsl(224, 28%, 78%)	hwb(224 72% 16%)	lab(77.57% 1.76 -12.5)	lch(77.57% 12.63 278.03)	oklab(80.723% -0.00015 -0.03387)	oklch(80.723% 0.03387 269.74)
+165:12-165:25 0.4 0.4 0.4 1	rgb(102, 102, 102)	#666666	hsl(0, 0%, 40%)	hwb(0 40% 60%)	lab(43.19% 0 -0.01)	lch(43.19% 0.01 296.81)	oklab(51.028% 0 -0.00006)	oklch(51.028% 0.00006 271.152)
+169:12-169:28 0.8133333333333334 0.7600000000000001 0.84 1	rgb(207, 194, 214)	#cfc2d6	hsl(280, 20%, 80%)	hwb(280 76% 16%)	lab(80% 8.48 -8.46)	lch(80% 11.98 315.05)	oklab(83.07900000000001% 0.02229 -0.02266)	oklch(83.079% 0.03178 314.526)
+
+=== 0 src/routes/about/+page.svelte	colors.txt
+
+=== 0 src/routes/archive/+page.svelte	colors.txt
+
+=== 0 src/routes/categories/[category]/+page.svelte	colors.txt
+
+=== 0 src/routes/drafts/+page.svelte	colors.txt
+
+=== 0 src/routes/drafts/[slug]/+page.svelte	colors.txt
+
+=== 0 src/routes/newsletter/+page.svelte	colors.txt
+

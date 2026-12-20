@@ -1,0 +1,2529 @@
+# rsvelte pack 1
+=== 0 src/lib/accordion/Accordion.svelte	highlight.txt
+
+=== 0 src/lib/accordion/AccordionItem.svelte	highlight.txt
+
+=== 0 src/lib/alert/Alert.svelte	highlight.txt
+
+=== 0 src/lib/avatar/Avatar.svelte	highlight.txt
+
+=== 0 src/lib/badge/Badge.svelte	highlight.txt
+
+=== 0 src/lib/banner/Banner.svelte	highlight.txt
+
+=== 0 src/lib/bottom-navigation/BottomNav.svelte	highlight.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavHeader.svelte	highlight.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavHeaderItem.svelte	highlight.txt
+
+=== 0 src/lib/bottom-navigation/BottomNavItem.svelte	highlight.txt
+
+=== 0 src/lib/breadcrumb/Breadcrumb.svelte	highlight.txt
+
+=== 0 src/lib/breadcrumb/BreadcrumbItem.svelte	highlight.txt
+
+=== 0 src/lib/button-group/ButtonGroup.svelte	highlight.txt
+
+=== 0 src/lib/buttons/Button.svelte	highlight.txt
+
+=== 0 src/lib/buttons/GradientButton.svelte	highlight.txt
+
+=== 0 src/lib/card/Card.svelte	highlight.txt
+
+=== 0 src/lib/carousel/Carousel.svelte	highlight.txt
+
+=== 0 src/lib/carousel/CarouselIndicators.svelte	highlight.txt
+
+=== 0 src/lib/carousel/ControlButton.svelte	highlight.txt
+
+=== 0 src/lib/carousel/Controls.svelte	highlight.txt
+
+=== 0 src/lib/carousel/Slide.svelte	highlight.txt
+
+=== 0 src/lib/carousel/Thumbnail.svelte	highlight.txt
+
+=== 0 src/lib/carousel/Thumbnails.svelte	highlight.txt
+
+=== 0 src/lib/clipboard-manager/ClipboardManager.svelte	highlight.txt
+
+=== 0 src/lib/clipboard/Clipboard.svelte	highlight.txt
+
+=== 0 src/lib/command-palette/CommandPalette.svelte	highlight.txt
+
+=== 0 src/lib/darkmode/DarkMode.svelte	highlight.txt
+
+=== 0 src/lib/datepicker/Datepicker.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/Android.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/DefaultMockup.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/Desktop.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/DeviceMockup.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/Ios.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/Laptop.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/Smartwatch.svelte	highlight.txt
+
+=== 0 src/lib/device-mockups/Tablet.svelte	highlight.txt
+
+=== 0 src/lib/dialog/Dialog.svelte	highlight.txt
+
+=== 0 src/lib/drawer/Drawer.svelte	highlight.txt
+
+=== 0 src/lib/drawer/DrawerHandle.svelte	highlight.txt
+
+=== 0 src/lib/drawer/Drawerhead.svelte	highlight.txt
+
+=== 0 src/lib/dropdown/Dropdown.svelte	highlight.txt
+
+=== 0 src/lib/dropdown/DropdownDivider.svelte	highlight.txt
+
+=== 0 src/lib/dropdown/DropdownGroup.svelte	highlight.txt
+
+=== 0 src/lib/dropdown/DropdownHeader.svelte	highlight.txt
+
+=== 0 src/lib/dropdown/DropdownItem.svelte	highlight.txt
+
+=== 0 src/lib/footer/Footer.svelte	highlight.txt
+
+=== 0 src/lib/footer/FooterBrand.svelte	highlight.txt
+
+=== 0 src/lib/footer/FooterCopyright.svelte	highlight.txt
+
+=== 0 src/lib/footer/FooterIcon.svelte	highlight.txt
+
+=== 0 src/lib/footer/FooterLink.svelte	highlight.txt
+
+=== 0 src/lib/footer/FooterLinkGroup.svelte	highlight.txt
+
+=== 0 src/lib/forms/button-toggle/ButtonToggle.svelte	highlight.txt
+
+=== 0 src/lib/forms/button-toggle/ButtonToggleGroup.svelte	highlight.txt
+
+=== 0 src/lib/forms/button-toggle/CheckIcon.svelte	highlight.txt
+
+=== 0 src/lib/forms/checkbox/Checkbox.svelte	highlight.txt
+
+=== 0 src/lib/forms/checkbox/CheckboxButton.svelte	highlight.txt
+
+=== 0 src/lib/forms/dropzone/Dropzone.svelte	highlight.txt
+
+=== 0 src/lib/forms/fileupload/Fileupload.svelte	highlight.txt
+
+=== 0 src/lib/forms/floating-label/FloatingLabelInput.svelte	highlight.txt
+
+=== 0 src/lib/forms/helper/Helper.svelte	highlight.txt
+
+=== 0 src/lib/forms/input-addon/InputAddon.svelte	highlight.txt
+
+=== 0 src/lib/forms/input-field/Input.svelte	highlight.txt
+
+=== 0 src/lib/forms/label/Label.svelte	highlight.txt
+
+=== 0 src/lib/forms/phoneinput/PhoneInput.svelte	highlight.txt
+
+=== 0 src/lib/forms/radio/Radio.svelte	highlight.txt
+
+=== 0 src/lib/forms/radio/RadioButton.svelte	highlight.txt
+
+=== 0 src/lib/forms/range/Range.svelte	highlight.txt
+
+=== 0 src/lib/forms/search/Search.svelte	highlight.txt
+
+=== 0 src/lib/forms/select/MultiSelect.svelte	highlight.txt
+
+=== 0 src/lib/forms/select/Select.svelte	highlight.txt
+
+=== 0 src/lib/forms/tags/Tags.svelte	highlight.txt
+
+=== 0 src/lib/forms/textarea/Textarea.svelte	highlight.txt
+
+=== 0 src/lib/forms/timepicker/Timepicker.svelte	highlight.txt
+
+=== 0 src/lib/forms/toggle/Toggle.svelte	highlight.txt
+
+=== 0 src/lib/gallery/Gallery.svelte	highlight.txt
+
+=== 0 src/lib/indicator/Indicator.svelte	highlight.txt
+
+=== 0 src/lib/kanban/KanbanBoard.svelte	highlight.txt
+
+=== 0 src/lib/kanban/KanbanCard.svelte	highlight.txt
+
+=== 0 src/lib/kbd/Kbd.svelte	highlight.txt
+
+=== 0 src/lib/list-group/Listgroup.svelte	highlight.txt
+
+=== 0 src/lib/list-group/ListgroupItem.svelte	highlight.txt
+
+=== 0 src/lib/mega-menu/MegaMenu.svelte	highlight.txt
+
+=== 0 src/lib/modal/Modal.svelte	highlight.txt
+
+=== 0 src/lib/navbar/Menu.svelte	highlight.txt
+
+=== 0 src/lib/navbar/NavBrand.svelte	highlight.txt
+
+=== 0 src/lib/navbar/NavContainer.svelte	highlight.txt
+
+=== 0 src/lib/navbar/NavHamburger.svelte	highlight.txt
+
+=== 0 src/lib/navbar/NavLi.svelte	highlight.txt
+
+=== 0 src/lib/navbar/NavUl.svelte	highlight.txt
+
+=== 0 src/lib/navbar/Navbar.svelte	highlight.txt
+
+=== 0 src/lib/pagination/Pagination.svelte	highlight.txt
+
+=== 0 src/lib/pagination/PaginationButton.svelte	highlight.txt
+
+=== 0 src/lib/pagination/PaginationItem.svelte	highlight.txt
+
+=== 0 src/lib/pagination/PaginationNav.svelte	highlight.txt
+
+=== 0 src/lib/popover/Popover.svelte	highlight.txt
+
+=== 0 src/lib/progress/Progressbar.svelte	highlight.txt
+
+=== 0 src/lib/progress/Progressradial.svelte	highlight.txt
+
+=== 0 src/lib/rating/AdvancedRating.svelte	highlight.txt
+
+=== 0 src/lib/rating/CustomIcon.svelte	highlight.txt
+
+=== 0 src/lib/rating/Heart.svelte	highlight.txt
+
+=== 0 src/lib/rating/Rating.svelte	highlight.txt
+
+=== 0 src/lib/rating/RatingComment.svelte	highlight.txt
+
+=== 0 src/lib/rating/Review.svelte	highlight.txt
+
+=== 0 src/lib/rating/ScoreRating.svelte	highlight.txt
+
+=== 0 src/lib/rating/Star.svelte	highlight.txt
+
+=== 0 src/lib/rating/Thumbup.svelte	highlight.txt
+
+=== 0 src/lib/scroll-spy/ScrollSpy.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/Sidebar.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/SidebarBrand.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/SidebarButton.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/SidebarCta.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/SidebarDropdownWrapper.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/SidebarGroup.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/SidebarItem.svelte	highlight.txt
+
+=== 0 src/lib/sidebar/SidebarWrapper.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/CardPlaceholder.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/ImagePlaceholder.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/ListPlaceholder.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/Skeleton.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/TestimonialPlaceholder.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/TextPlaceholder.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/VideoPlaceholder.svelte	highlight.txt
+
+=== 0 src/lib/skeleton/WidgetPlaceholder.svelte	highlight.txt
+
+=== 0 src/lib/speed-dial/SpeedDial.svelte	highlight.txt
+
+=== 0 src/lib/speed-dial/SpeedDialButton.svelte	highlight.txt
+
+=== 0 src/lib/speed-dial/SpeedDialTrigger.svelte	highlight.txt
+
+=== 0 src/lib/spinner/Spinner.svelte	highlight.txt
+
+=== 0 src/lib/split-pane/Divider.svelte	highlight.txt
+
+=== 0 src/lib/split-pane/Pane.svelte	highlight.txt
+
+=== 0 src/lib/split-pane/SplitPane.svelte	highlight.txt
+
+=== 0 src/lib/step-indicator/StepIndicator.svelte	highlight.txt
+
+=== 0 src/lib/stepper/BreadcrumbStepper.svelte	highlight.txt
+
+=== 0 src/lib/stepper/CheckmarkIcon.svelte	highlight.txt
+
+=== 0 src/lib/stepper/DetailedStepper.svelte	highlight.txt
+
+=== 0 src/lib/stepper/DoubleArrowIcon.svelte	highlight.txt
+
+=== 0 src/lib/stepper/ProfileCardIcon.svelte	highlight.txt
+
+=== 0 src/lib/stepper/ProgressStepper.svelte	highlight.txt
+
+=== 0 src/lib/stepper/Stepper.svelte	highlight.txt
+
+=== 0 src/lib/stepper/TimelineStepper.svelte	highlight.txt
+
+=== 0 src/lib/stepper/VerticalStepper.svelte	highlight.txt
+
+=== 0 src/lib/table/Table.svelte	highlight.txt
+
+=== 0 src/lib/table/TableBody.svelte	highlight.txt
+
+=== 0 src/lib/table/TableBodyCell.svelte	highlight.txt
+
+=== 0 src/lib/table/TableBodyRow.svelte	highlight.txt
+
+=== 0 src/lib/table/TableHead.svelte	highlight.txt
+
+=== 0 src/lib/table/TableHeadCell.svelte	highlight.txt
+
+=== 0 src/lib/table/TableSearch.svelte	highlight.txt
+
+=== 0 src/lib/tabs/TabItem.svelte	highlight.txt
+
+=== 0 src/lib/tabs/Tabs.svelte	highlight.txt
+
+=== 0 src/lib/theme/ThemeProvider.svelte	highlight.txt
+
+=== 0 src/lib/timeline/Activity.svelte	highlight.txt
+
+=== 0 src/lib/timeline/ActivityItem.svelte	highlight.txt
+
+=== 0 src/lib/timeline/Group.svelte	highlight.txt
+
+=== 0 src/lib/timeline/GroupItem.svelte	highlight.txt
+
+=== 0 src/lib/timeline/Timeline.svelte	highlight.txt
+
+=== 0 src/lib/timeline/TimelineItem.svelte	highlight.txt
+
+=== 0 src/lib/toast/Toast.svelte	highlight.txt
+
+=== 0 src/lib/toast/ToastContainer.svelte	highlight.txt
+
+=== 0 src/lib/toolbar/Toolbar.svelte	highlight.txt
+
+=== 0 src/lib/toolbar/ToolbarButton.svelte	highlight.txt
+
+=== 0 src/lib/toolbar/ToolbarGroup.svelte	highlight.txt
+
+=== 0 src/lib/tooltip/Tooltip.svelte	highlight.txt
+
+=== 0 src/lib/tour/Tour.svelte	highlight.txt
+
+=== 0 src/lib/typography/a/A.svelte	highlight.txt
+
+=== 0 src/lib/typography/blockquote/Blockquote.svelte	highlight.txt
+
+=== 0 src/lib/typography/descriptionlist/DescriptionList.svelte	highlight.txt
+
+=== 0 src/lib/typography/heading/Heading.svelte	highlight.txt
+
+=== 0 src/lib/typography/hr/Hr.svelte	highlight.txt
+
+=== 0 src/lib/typography/img/Img.svelte	highlight.txt
+
+=== 0 src/lib/typography/layout/Layout.svelte	highlight.txt
+
+=== 0 src/lib/typography/list/Li.svelte	highlight.txt
+
+=== 0 src/lib/typography/list/List.svelte	highlight.txt
+
+=== 0 src/lib/typography/mark/Mark.svelte	highlight.txt
+
+=== 0 src/lib/typography/paragraph/P.svelte	highlight.txt
+
+=== 0 src/lib/typography/secondary/Secondary.svelte	highlight.txt
+
+=== 0 src/lib/typography/span/Span.svelte	highlight.txt
+
+=== 114 src/lib/utils/Arrow.svelte	highlight.txt
+59:2 59:2-59:16 3
+59:16 59:2-59:16 3
+60:4 60:4-60:13 2
+60:13 60:4-60:13 2
+60:15 60:15-60:22 2
+60:64 60:15-60:64 2
+
+=== 0 src/lib/utils/CloseButton.svelte	highlight.txt
+
+=== 0 src/lib/utils/Popper.svelte	highlight.txt
+
+=== 0 src/lib/utils/responsive.svelte	highlight.txt
+
+=== 0 src/lib/video/Video.svelte	highlight.txt
+
+=== 0 src/lib/virtual-masonry/VirtualMasonry.svelte	highlight.txt
+
+=== 0 src/lib/virtuallist/VirtualList.svelte	highlight.txt
+
+=== 0 src/routes/+error.svelte	highlight.txt
+
+=== 0 src/routes/+layout.svelte	highlight.txt
+
+=== 0 src/routes/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-layout)/pages/pricing/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/+layout.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/Footer.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/layouts/stacked/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/404.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/500.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/[slug]/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/pages/maintenance.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/playground/stacked/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(no-sidebar)/playground/stacked/Playground.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/+layout.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Footer.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Frame.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Navbar.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/Sidebar.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/[slug]/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/productdrawer/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/components/productdrawer/examples/Example1.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/crud/products/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/crud/users/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/dashboard/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/layouts/sidebar/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/playground/sidebar/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/quickstart/+layout.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/quickstart/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/(sidebar)/settings/+page.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/+error.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/+layout.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/authentication/forgot-password.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/authentication/profile-lock.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/authentication/reset-password.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/authentication/sign-in.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/authentication/sign-up.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/CodeWrapper.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/CompoAttributesViewer.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/HighlightCompo.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/JSONView.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/MetaTag.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Chat.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Dashboard.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Insights.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Message.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/dashboard/Transactions.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/settings/PasswordInfo.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/settings/SocialAccounts.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/widgets/AppsMenu.svelte	highlight.txt
+
+=== 0 src/routes/admin-dashboard/utils/widgets/CardOld.svelte	highlight.txt
+
+=== 0 src/routes/blocks/+layout.svelte	highlight.txt
+
+=== 0 src/routes/blocks/+page.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/CompoAttributesViewer.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/CompoCard.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/CompoDescription.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/DocBadge.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/ExampleDarkMode.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/ExampleHelper.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/ExampleRTL.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/ExampleWrapper.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/Footer.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/GitHubSource.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/GitHubSourceList.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/MetaTag.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/Newsletter.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/PageHeadSection.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/Paging.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/Section.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/SectionHeader.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/Sectioncompo.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/TableDefaultRow.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/TableProp.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/Toc.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/ToolbarLink.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/api-check/H1.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/api-check/H2.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/api-check/HighlightCompo.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Airbnb.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/ArrowLeft.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/ArrowRight.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Discord.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Facebook.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/GitHub.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/GitHubHome.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Google.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Instagram.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Mail.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Mailchimp.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Mashable.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Microsoft.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/ProductHunt.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Reddit.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Spotify.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Twitter.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/Youtube.svelte	highlight.txt
+
+=== 0 src/routes/blocks/utils/icons/YoutubeHome.svelte	highlight.txt
+
+=== 0 src/routes/builder/+layout.svelte	highlight.txt
+
+=== 0 src/routes/builder/alert/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/avatar/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/badge/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/banner/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/blockquote/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/button-group/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/button/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/card/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/checkbox/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/device-mockup/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/drawer/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/dropdown/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/file-input/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/floating-label/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/heading/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/hr/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/image/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/indicators/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/input-field/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/label/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/layout/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/layoutExamples/OneColumn.svelte	highlight.txt
+
+=== 0 src/routes/builder/layoutExamples/ThreeColumnsEven.svelte	highlight.txt
+
+=== 0 src/routes/builder/layoutExamples/TwoColumnsEven.svelte	highlight.txt
+
+=== 0 src/routes/builder/layoutExamples/TwoColumnsUneven.svelte	highlight.txt
+
+=== 0 src/routes/builder/link/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/list/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/modal/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/paragraph/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/popover/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/progress/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/radio/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/range/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/select/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/skeleton/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/span/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/spinner/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/tab/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/table/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/textarea/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/toast/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/toggle/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/tooltip/+page.svelte	highlight.txt
+
+=== 0 src/routes/builder/utils/DynamicCodeBlockHighlight.svelte	highlight.txt
+
+=== 0 src/routes/builder/utils/DynamicCodeBlockStyle.svelte	highlight.txt
+
+=== 0 src/routes/builder/utils/H1.svelte	highlight.txt
+
+=== 0 src/routes/builder/utils/H2.svelte	highlight.txt
+
+=== 0 src/routes/builder/utils/HighlightCompo.svelte	highlight.txt
+
+=== 0 src/routes/builder/video/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/ArrowStyle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpAdvanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpBasic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpComplex.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpObject.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/BpRange.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Color.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Flush.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/MultipleMode.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/MultipleMode2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Nesting.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Open.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/OpenMultiple.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Snapshot.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/TransitionNone.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/accordion/Transitions.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/AdditionalContent.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/AlertWithList.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/BorderAccent.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/Bordered.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/CustomColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/Dismissable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/alert/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/AvatarText.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/AvatarWithTooltip.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Bordered.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/CustomDot.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/DotIndicator.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Placeholder.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/PlaceholderInitial.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/Stacked.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/avatar/UserDropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/BadgeLocalStorage.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Bordered.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/ButtonBadge.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dismissable3.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Dynamic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/IconOnly.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Large.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Links.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Notification.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Opening.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/badge/Pills.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/banner/Bottom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/banner/Cta.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/banner/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/banner/Informational.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/banner/Newsletter.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/banner/Onclose.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/banner/Transition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/ActiveLink.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Application.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Border.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Bottom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Card.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/IconColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Links.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/bottom-navigation/Pagination.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Class.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Icons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/breadcrumb/Solid.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Icons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Links.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/More.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/Outline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/button-group/OutlineIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Colored.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Duotone.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Events.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/GradientOutline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/IconButton.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Label.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Link.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Loader.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Loading.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Monochrome.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Outline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Pills.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/buttons/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Action.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Call.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Form.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Horizontal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Image.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Link.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/List.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Pricing.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Profile.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Size.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/card/Testimonial.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Basic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Caption.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Controls.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Indicators.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Thumbnails.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/carousel/Transition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/ApiKeys.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Contact.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/CopyButton.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Input.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/InputGroup.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Modal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Source.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Textarea.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/clipboard/Url.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/darkmode/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/darkmode/Switcher.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Action.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/ActionSlot.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Color.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/ElementRef.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/First.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Format.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Inline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/InputProps.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Local.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Localization.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Range.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Required.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Restricting.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Title.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/datepicker/Usage.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Desktop.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Iphone.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Laptop.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Pixel.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Smartwatch.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/device-mockups/Tablet.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Bottom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Contact.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/DisablingOutside.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Enabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Form.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Left.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Navigation.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/NonModal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/OnlyOutside.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Placement.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Position.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Right.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Scrolling.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/SwipeableEdge.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/drawer/Top.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Active.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Avatar.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Checkbox.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/CheckboxBackground.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/CheckboxHelper.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Divider.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Double.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Events.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Header.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Links.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Menu.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Multilevel.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Navbar.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Notification.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Onclose.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Ontoggle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Placement.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Programatic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Radio.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/RadioBackground.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/RadioHelper.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Scrolling.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Search.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Toggle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/Transition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/dropdown/User.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/footer/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/footer/Logo.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/footer/Sitemap.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/footer/Social.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/footer/Sticky.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Addon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Checkbox.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/File.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Helper.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/MultiSelect.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Radio.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Select.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Textarea.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Toggle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/forms/Validation.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Custom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Featured.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Filters.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Heterogeneous.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Masonry.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/gallery/Quad.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Badge.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Count.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Legend.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Position.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Status.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/indicators/Stepper.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Arrow.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Function.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Letter.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Number.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Table.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/kbd/Text.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Buttons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Group.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Icons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Links.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/list-group/Tooltip.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Cta.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Icons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Image.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/mega-menu/Transition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Countdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Crypto.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Events.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Focus.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Form.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Full.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/NoForm.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/NonModal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Outside.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Placement.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Popup.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Scrolling.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/modal/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Active.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/ActiveClass.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Breakpoint.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Close.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Cta.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Fade.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Fly.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Scale.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Search.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Solid.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/Sticky.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/navbar/User.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/ActiveClass.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Default2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Icons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/Icons2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNext.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNext2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNextIcons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/PreviousNextIcons2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableData.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableData2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableDataIcons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/pagination/TableDataIcons2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Animation.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Company.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Description.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/DisableArrow.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/External.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Image.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Offset.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Password.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Placement.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Progress.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/Triggering.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/popover/User.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/Animation.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/CustomColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/CustomStyle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/LabelInside.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/LabelOutside.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/Progressradial.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/progress/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Comment.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Count.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Different.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/IconAndSize.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/IconAndSize2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Review.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Score.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Stars.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/rating/Text.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/AllOpen.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/AlwaysOpen.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Branding.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/BrandingUsingChildren.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/CloseButton.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Cta.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/LinksAndActive.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/LinksAndActive2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/MultiLevel.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/MultiLevel2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/ObjectEx.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/OnClickHandler.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Separator.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Single.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Static.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/sidebar/Transition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Card.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Image.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/List.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Testimonial.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Text.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Video.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/skeleton/Widget.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Alignment.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Alternative.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Custom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Square.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/TextInside.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/TextOutside.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Transition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/speed-dial/Triggering.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Alignment.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Buttons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/spinner/Type.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Breadcrumb.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbBasic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/BreadcrumbOverride.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultBasic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DefaultOverride.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Detailed.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedBasic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/DetailedOverride.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Form.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Progress.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressBasic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/ProgressOverride.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Timeline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineBasic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/TimelineOverride.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/Vertical.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalBasic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/stepper/VerticalOverride.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Caption.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Checkbox.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Colors1.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Colors2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Data.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/DoubleClick.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Dynamic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Foot.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Head.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Hover.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Scrolling.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Search.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Shadow.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/Striped.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/StripedColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/table/WithoutBorder.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/ActiveClass.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/BindSelected.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/CompoIn.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Full.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Icons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Pills.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Snapshot.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tabs/Underline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Activity.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Grouped.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Horizontal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/timeline/TimelineColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/timeline/Vertical.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Autohide.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Blur.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Events.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Fly.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Icons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Interactive.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Positioning.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Push.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Simple.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/StackVertical.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Toast.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/ToastContainerEx.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Transitions.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/toast/Undo.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Animations.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Custom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Default2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/DisableArrow.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/External.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Placement.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/TooltipTypes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/tooltip/Triggering.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/typography/FontSize.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/typography/FontWeight.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/typography/LineHeight.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/typography/ListPosition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/typography/Lists.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/typography/TextDecoration.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/video/Autoplay.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/video/Custom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/video/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/video/Height.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/video/Muted.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/video/Responsive.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/components/video/Width.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/ButtonColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Ctx.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Custom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/GroupColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/InitialValue.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/button-toggle/RoundedSize.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/BlogReader.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/CodeEditor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/CustomEmptyState.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/DocumentationSite.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/EmailClient.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/EnableSelectionMenu.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/Interactive.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/MultipleContent.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/NoManualInput.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/SaveToStorage.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/TargetSpecific.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/clipboard-manager/examples/WithModal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/command-palette/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/ApiIntegration.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/LocalStorage.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/kanban-board/UsingModal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Animation.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Radius.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Size.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/StartingPosition.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/progressradial/Thickness.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/scroll-spy/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/split-pane/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Clickable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/ClickableForm.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Glow.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/HideLabel.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/NonClickable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/step-indicator/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/tags/AdditionalProps.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/tags/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/tags/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/tags/InputProps.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/tour/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/ClassOverride.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/CustomStyling.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/InteractiveItems.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/Jump.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/LargeDataset.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/LoadingState.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/NoContainment.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/OptinContainment.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-list/VariableHeights.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-masonry/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/extend/virtual-masonry/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Alternative.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Bordered.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/CheckboxButton.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Group.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/HelperText.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Horizontal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Inline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Inline2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/Link.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/ListGroup.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/checkbox/ListGroup2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Clearable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Dropzone.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/ElementRef.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/HelperText.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/file-input/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Clearable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Combobox.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/ElementRef.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/HelperText.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/floating-label/Validation.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Clearable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Combobox.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/ComboboxIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/ElementRef.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/EventHandlers.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Group.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/HelperText.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/IconClickHandler.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Number.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Search.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Snapshot.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/input-field/Validation.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Control.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/ControlIcon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Counter.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Phone.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/number-input/Zip.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Authentication.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Classes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/CountryCode.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Floating.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Select.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/phone-input/Verification.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/AlternativeSyntax.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Bordered.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/HelperText.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Horizontal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Inline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Inline2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/Link.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/ListGroup.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/RadioButton.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/radio/RadioButtonStyle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/range/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/range/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/range/MinAndMax.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/range/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/range/Steps.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Clearable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/ElementRef.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Example.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Location.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/search-input/Voice.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Clearable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Custom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Customization.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/ElementRef.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Multi.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/MultiDisabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/MultiOption.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Placeholder.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Preselect.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/select/Underline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Chatroom.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Clearable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Comment.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Editor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/ElementRef.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Event.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/textarea/Snapshot.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/CustomProps.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Drawer.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Dropdown.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Inline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Modal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Range.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Select.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/StateAndBind.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Timerange.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/timepicker/Toggle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Colors.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Disabled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Label.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/forms/toggle/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/Theme1.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/Theme2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/pages/theme-provider/ThemeReactive.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Center.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Large.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Paragraph.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Review.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Right.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Small.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Solid.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/blockquote/Testimonial.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Badge.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Breadcrumb.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Gradient.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H1.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H2.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H3.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H4.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H5.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/H6.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Highlighted.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Mark.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/SecondLevel.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Secondary.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/heading/Underline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Gradient.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Shape.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Text.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/hr/Trimmed.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Alignments.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Blur.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/BorderRadius.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Caption.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Card.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Center.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Effects.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Enhanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/FullCircle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/FullWidth.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Grayscale.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Large.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Left.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Medium.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Retina.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Right.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/RoundedCorners.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Shadow.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Sizes.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/image/Small.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Button.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Card.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Cta.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Image.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Onclick.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/link/Paragraph.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/Advanced.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/Description.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/Horizontal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/Icon.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/Ordered.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/OrderedNested.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/Unordered.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedIcons.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedNested.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/list/UnorderedUnstyled.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Alignments.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Bold.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Center.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/ContentEditable.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/FirstLetter.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Italic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Layout.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Leading.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Left.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Link.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/OneColumn.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Popover.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Right.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/ThreeEvenColumns.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/TwoEvenColumns.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/TwoUnevenColumns.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/paragraph/Underline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Center.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontSize.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontStyle.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/FontWeight.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Italic.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingLoose.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingNormal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/LeadingRelaxed.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Left.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/LetterSpacing.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/LineHeight.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/LineThrough.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Normal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Right.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextAlign.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextColor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextDecoration.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/TextJustify.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Underline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Uppercase.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/Whitespace.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespaceNormal.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespaceNowrap.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/typography/text/WhitespacePreline.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/utilities/close-button/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/utilities/label/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Colored.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/CommentBox.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Default.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Editor.svelte	highlight.txt
+
+=== 0 src/routes/docs-examples/utilities/toolbar/Groups.svelte	highlight.txt
+
+=== 0 src/routes/docs/+layout.svelte	highlight.txt
+
+=== 0 src/routes/docs/examples/snapshot-example/+page.svelte	highlight.txt
+
+=== 0 src/routes/docs/extend/CheckCircle.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/CustomGroup.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/AndSearch.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Callback.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/CustomCellRenderer.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/DefaultDatatable.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Export.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/FilteringData.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Scrolly.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/SelectingRows.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Simple.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/Slots.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/SortingData.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/TablePagination.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/datatable/TableSearch.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Alignment.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Appcss copy.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Autofocus.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/BubbleMenu.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/BubbleMenu2.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CharacterCount.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CustomEditor.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/CustomGroup.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Details.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/DragHandle.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/EditableButton.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Emoji.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Export.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Filehandler.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FloatingMenu.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FloatingMenu2.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Fonts.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Format.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/FullFeaturedTexteditor.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/GetSetContent.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Heading.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Images.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Installcommand copy.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Invisible.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Layouts.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Lists.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Math.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Mention.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Placeholder.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/SourceAndHtml.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Tables.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Tasklist.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Toc.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/UndoRedo.svelte	highlight.txt
+
+=== 0 src/routes/docs/plugins/examples/wysiwyg/Youtube.svelte	highlight.txt
+
+=== 0 src/routes/icons/+layout.svelte	highlight.txt
+
+=== 0 src/routes/icons/utils/IconOutline.svelte	highlight.txt
+
+=== 0 src/routes/icons/utils/IconSolid.svelte	highlight.txt
+
+=== 0 src/routes/illustrations/+layout.svelte	highlight.txt
+
+=== 0 src/routes/illustrations/utils/DynamicCodeBlockHighlight.svelte	highlight.txt
+
+=== 0 src/routes/illustrations/utils/IllustPage.svelte	highlight.txt
+
+=== 0 src/routes/landing/CTA.svelte	highlight.txt
+
+=== 0 src/routes/landing/Components.svelte	highlight.txt
+
+=== 0 src/routes/landing/Contributors.svelte	highlight.txt
+
+=== 0 src/routes/landing/DesignFigma.svelte	highlight.txt
+
+=== 0 src/routes/landing/Featured.svelte	highlight.txt
+
+=== 0 src/routes/landing/GetStarted.svelte	highlight.txt
+
+=== 0 src/routes/landing/Hero.svelte	highlight.txt
+
+=== 0 src/routes/landing/SocialProof.svelte	highlight.txt
+
+=== 0 src/routes/landing/utils/A.svelte	highlight.txt
+
+=== 0 src/routes/landing/utils/H2.svelte	highlight.txt
+
+=== 0 src/routes/landing/utils/Row.svelte	highlight.txt
+
+=== 0 src/routes/landing/utils/Section.svelte	highlight.txt
+
+=== 0 src/routes/layouts/ComponentsLayout.svelte	highlight.txt
+
+=== 0 src/routes/layouts/FlowbiteSvelteLayout.svelte	highlight.txt
+
+=== 0 src/routes/layouts/component/+page.svelte	highlight.txt
+
+=== 0 src/routes/layouts/component/Anchor.svelte	highlight.txt
+
+=== 0 src/routes/layouts/component/code.svelte	highlight.txt
+
+=== 0 src/routes/layouts/component/h2.svelte	highlight.txt
+
+=== 0 src/routes/layouts/component/h3.svelte	highlight.txt
+
+=== 0 src/routes/snapshots/+page.svelte	highlight.txt
+
+=== 0 src/routes/theme-context-test/+page.svelte	highlight.txt
+
+=== 0 src/routes/utils/AlgoliaSearch.svelte	highlight.txt
+
+=== 0 src/routes/utils/CarbonAds.svelte	highlight.txt
+
+=== 0 src/routes/utils/CodeWrapper.svelte	highlight.txt
+
+=== 0 src/routes/utils/CompoAttributesViewer.svelte	highlight.txt
+
+=== 0 src/routes/utils/CompoCard.svelte	highlight.txt
+
+=== 0 src/routes/utils/CopyCliboardInput.svelte	highlight.txt
+
+=== 0 src/routes/utils/ExampleDarkMode.svelte	highlight.txt
+
+=== 0 src/routes/utils/ExampleRTL.svelte	highlight.txt
+
+=== 0 src/routes/utils/ExampleWrapper.svelte	highlight.txt
+
+=== 0 src/routes/utils/FathomAnalytics.svelte	highlight.txt
+
+=== 0 src/routes/utils/Footer.svelte	highlight.txt
+
+=== 0 src/routes/utils/GitHubCompoLinks.svelte	highlight.txt
+
+=== 0 src/routes/utils/GitHubSource.svelte	highlight.txt
+
+=== 0 src/routes/utils/GitHubSourceList.svelte	highlight.txt
+
+=== 0 src/routes/utils/JSONView.svelte	highlight.txt
+
+=== 0 src/routes/utils/LlmLink.svelte	highlight.txt
+
+=== 0 src/routes/utils/MetaTag.svelte	highlight.txt
+
+=== 0 src/routes/utils/Newsletter.svelte	highlight.txt
+
+=== 0 src/routes/utils/PageHeadSection.svelte	highlight.txt
+
+=== 0 src/routes/utils/Paging.svelte	highlight.txt
+
+=== 0 src/routes/utils/PlusPlaceholder.svelte	highlight.txt
+
+=== 0 src/routes/utils/Seealso.svelte	highlight.txt
+
+=== 0 src/routes/utils/TableDefaultRow.svelte	highlight.txt
+
+=== 0 src/routes/utils/TableProp.svelte	highlight.txt
+
+=== 0 src/routes/utils/Toc.svelte	highlight.txt
+
+=== 0 src/routes/utils/ToolbarLink.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Angular.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/ArrowLeft.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/ArrowRight.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Check.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/China.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Clipboard.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/CoinbaseWallet.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Combinator.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Community.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Dev.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Dribble.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/ExternalLink.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Figma.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/FlowbiteLogo.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Fortmatic.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Germany.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/GitHub.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Hunt.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Italy.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Mail.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/MetaMask.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Moon.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Npm.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/OperaWallet.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Quote.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/React.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Reddit.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Sun.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Usa.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/Vue.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/WalletConnect.svelte	highlight.txt
+
+=== 0 src/routes/utils/icons/YouTubeFull.svelte	highlight.txt
+
+=== 0 src/tests/button/basic-button.test.svelte	highlight.txt
+
+=== 0 src/tests/button/label-button.test.svelte	highlight.txt
+
+=== 0 src/tests/button/link-button.test.svelte	highlight.txt
+
+=== 0 src/tests/button/submit-button.test.svelte	highlight.txt
+
+=== 0 src/tests/clipboard-manager/clipboard-manager.test.svelte	highlight.txt
+
+=== 0 src/tests/clipboard/basic-clipboard.test.svelte	highlight.txt
+
+=== 0 src/tests/clipboard/clipboard-copy.test.svelte	highlight.txt
+
+=== 0 src/tests/clipboard/clipboard-custom-handler.test.svelte	highlight.txt
+
+=== 0 src/tests/clipboard/clipboard-embedded.test.svelte	highlight.txt
+
+=== 0 src/tests/clipboard/clipboard-empty.test.svelte	highlight.txt
+
+=== 0 src/tests/clipboard/clipboard-hex.test.svelte	highlight.txt
+
+=== 0 src/tests/forms/radio/check-radio-button.test.svelte	highlight.txt
+

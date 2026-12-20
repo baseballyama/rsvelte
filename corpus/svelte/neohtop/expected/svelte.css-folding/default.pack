@@ -1,0 +1,7 @@
+# rsvelte pack 1
+=== 609 src/lib/components/AppInfo.svelte	folding.json
+[{"startLine":120,"endLine":123},{"startLine":127,"endLine":140},{"startLine":144,"endLine":145},{"startLine":148,"endLine":152},{"startLine":155,"endLine":156},{"startLine":159,"endLine":170},{"startLine":173,"endLine":175},{"startLine":178,"endLine":185},{"startLine":188,"endLine":192},{"startLine":195,"endLine":200},{"startLine":203,"endLine":205},{"startLine":208,"endLine":209},{"startLine":212,"endLine":213},{"startLine":216,"endLine":218},{"startLine":221,"endLine":222},{"startLine":225,"endLine":226},{"startLine":229,"endLine":230},{"startLine":233,"endLine":243},{"startLine":246,"endLine":248}]
+=== 121 src/lib/components/TitleBar.svelte	folding.json
+[{"startLine":11,"endLine":21},{"startLine":24,"endLine":28},{"startLine":31,"endLine":35},{"startLine":38,"endLine":43}]
+=== 2 src/routes/+layout.svelte	folding.json
+[]

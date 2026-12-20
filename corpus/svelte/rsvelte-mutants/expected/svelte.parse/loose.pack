@@ -1,0 +1,1224 @@
+# rsvelte pack 1
+=== 65 animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	ast.sha256
+0406f859c3a72732a635d8741c354aa943daf4aa741cb85dbf47aa92cfadda37
+
+=== 65 animotion/bind-sum/bind_invalid_expression/1aebddc9b32ae8b0.svelte	ast.sha256
+762e82dc515586e556a384464fdc79bf81fd7b416123d228f4bd3f92e8979ee8
+
+=== 65 animotion/const-at-root/const_tag_invalid_placement/b399d6e564b0e75d.svelte	ast.sha256
+87f8311f6992ae1752d15a4772998f747c4ec2d1dd423b52f73af51865a7d73b
+
+=== 65 animotion/const-at-root/const_tag_invalid_placement/fbdc205b3b1919c1.svelte	ast.sha256
+1925837a513d03960b6f1c456bb630ba7647e40d319e28ec635a4b25daa51af7
+
+=== 65 animotion/drop-close/block_unclosed/257243e1793b9e85.svelte	ast.sha256
+2443196d79b9e6e05b630d058c2f1be314f7ea9de19bafe409dd08d850b56aed
+
+=== 65 animotion/drop-close/block_unclosed/3b318146e67b6801.svelte	ast.sha256
+a818c36531084a8c191457b238a06425f57b0e4c7f90ed2a6426589d2e53f68e
+
+=== 65 animotion/drop-close/block_unclosed/66eeea51011c5566.svelte	ast.sha256
+097bedfb42fc4a09ec0d973add0b2c002316ab657a9df1a0186e5ef5ca7d0be9
+
+=== 65 animotion/drop-close/block_unclosed/bb8e0555be00a0a9.svelte	ast.sha256
+318d31315da0df73977f1b3b7013060057a08c28d316ff2cf49a0e0f2ed422d8
+
+=== 65 animotion/drop-close/block_unclosed/bc3529d510fb02f9.svelte	ast.sha256
+9a9c49467beeacb6edcad6287cc5356572c5215780335eee1be8570817ada8fa
+
+=== 65 animotion/drop-close/element_unclosed/298b13dadbbb1994.svelte	ast.sha256
+f1dfdee95dbb8d14dc4bf76fa4b97abf5ccbf49594564a4a281482b78894f322
+
+=== 65 animotion/drop-close/element_unclosed/4b1c8b9edfc6e77f.svelte	ast.sha256
+4de4345864e4ffb94a1e016a8f6a3a80c618753e84765680273c425e89e6009d
+
+=== 253 animotion/duplicate-attribute/attribute_duplicate/0a8d05b68f7173bc.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 148,
+		"column": 30,
+		"character": 3451
+	},
+	"end": {
+		"line": 148,
+		"column": 45,
+		"character": 3466
+	}
+}
+
+=== 249 animotion/duplicate-attribute/attribute_duplicate/179533f38d9f3bee.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 32,
+		"column": 22,
+		"character": 754
+	},
+	"end": {
+		"line": 32,
+		"column": 33,
+		"character": 765
+	}
+}
+
+=== 253 animotion/duplicate-attribute/attribute_duplicate/37a8468299cb0fbf.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 185,
+		"column": 20,
+		"character": 4553
+	},
+	"end": {
+		"line": 185,
+		"column": 34,
+		"character": 4567
+	}
+}
+
+=== 245 animotion/duplicate-attribute/attribute_duplicate/4881734dd963ad28.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 1,
+		"column": 18,
+		"character": 18
+	},
+	"end": {
+		"line": 1,
+		"column": 27,
+		"character": 27
+	}
+}
+
+=== 249 animotion/duplicate-attribute/attribute_duplicate/a97fd4980c668486.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 11,
+		"column": 21,
+		"character": 181
+	},
+	"end": {
+		"line": 11,
+		"column": 34,
+		"character": 194
+	}
+}
+
+=== 253 animotion/duplicate-attribute/attribute_duplicate/c59c7906f2eac7f3.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 118,
+		"column": 41,
+		"character": 2655
+	},
+	"end": {
+		"line": 118,
+		"column": 66,
+		"character": 2680
+	}
+}
+
+=== 233 animotion/open-expression/expected_token/04a37a070739638b.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 705,
+		"column": 39,
+		"character": 20519
+	},
+	"end": {
+		"line": 705,
+		"column": 39,
+		"character": 20519
+	}
+}
+
+=== 227 animotion/open-expression/expected_token/4e279d268823aae0.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 32,
+		"column": 21,
+		"character": 753
+	},
+	"end": {
+		"line": 32,
+		"column": 21,
+		"character": 753
+	}
+}
+
+=== 243 animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unterminated string constant\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 146,
+		"column": 32,
+		"character": 3739
+	},
+	"end": {
+		"line": 146,
+		"column": 32,
+		"character": 3739
+	}
+}
+
+=== 243 animotion/open-expression/js_parse_error/bf2dfbcca3b401fb.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unterminated string constant\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 186,
+		"column": 32,
+		"character": 4586
+	},
+	"end": {
+		"line": 186,
+		"column": 32,
+		"character": 4586
+	}
+}
+
+=== 65 animotion/rune-in-template/state_invalid_placement/42391e3708aa7376.svelte	ast.sha256
+bf6486028c3834098ed0ddcae0f0008d9262a2972d2244a79369268087f309e9
+
+=== 65 animotion/rune-in-template/state_invalid_placement/db5c203aaf8c5ef6.svelte	ast.sha256
+3ed6a9009c12f441f3665d6324c744c43c2c4e0c57be1b4a0f191995aa464d48
+
+=== 323 animotion/script-twice/script_duplicate/10566a228261770d.svelte	error.json
+{
+	"code": "script_duplicate",
+	"message": "A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element\nhttps://svelte.dev/e/script_duplicate",
+	"start": {
+		"line": 17,
+		"column": 0,
+		"character": 561
+	},
+	"end": {
+		"line": 17,
+		"column": 0,
+		"character": 561
+	}
+}
+
+=== 323 animotion/script-twice/script_duplicate/6b7b9879b366a353.svelte	error.json
+{
+	"code": "script_duplicate",
+	"message": "A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element\nhttps://svelte.dev/e/script_duplicate",
+	"start": {
+		"line": 28,
+		"column": 0,
+		"character": 627
+	},
+	"end": {
+		"line": 28,
+		"column": 0,
+		"character": 627
+	}
+}
+
+=== 253 animotion/swap-close/expected_token/41b1591f38d47f2f.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 36,
+		"column": 1,
+		"character": 877
+	},
+	"end": {
+		"line": 36,
+		"column": 1,
+		"character": 877
+	}
+}
+
+=== 259 animotion/swap-close/expected_token/6aca7567d443f784.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 714,
+		"column": 1,
+		"character": 20832
+	},
+	"end": {
+		"line": 714,
+		"column": 1,
+		"character": 20832
+	}
+}
+
+=== 257 animotion/swap-close/expected_token/72d2e2ad3b4a8060.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 132,
+		"column": 5,
+		"character": 3402
+	},
+	"end": {
+		"line": 132,
+		"column": 5,
+		"character": 3402
+	}
+}
+
+=== 253 animotion/swap-close/expected_token/f82b6982cba413c7.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 34,
+		"column": 1,
+		"character": 836
+	},
+	"end": {
+		"line": 34,
+		"column": 1,
+		"character": 836
+	}
+}
+
+=== 249 attractions/duplicate-attribute/attribute_duplicate/5ff1e1e04aad50be.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 16,
+		"column": 28,
+		"character": 391
+	},
+	"end": {
+		"line": 16,
+		"column": 48,
+		"character": 411
+	}
+}
+
+=== 245 attractions/duplicate-attribute/attribute_duplicate/aa679f9a03e81487.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 1,
+		"column": 25,
+		"character": 25
+	},
+	"end": {
+		"line": 1,
+		"column": 41,
+		"character": 41
+	}
+}
+
+=== 250 attractions/duplicate-attribute/attribute_duplicate/d3a4439dd06d6ad5.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 15,
+		"column": 63,
+		"character": 384
+	},
+	"end": {
+		"line": 15,
+		"column": 118,
+		"character": 439
+	}
+}
+
+=== 255 attractions/swap-close/expected_token/bc5f2234497403b0.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 55,
+		"column": 3,
+		"character": 1662
+	},
+	"end": {
+		"line": 55,
+		"column": 3,
+		"character": 1662
+	}
+}
+
+=== 65 bits-ui/bind-sum/attribute_invalid_name/06880dae52249363.svelte	ast.sha256
+cab378730604d7364ca6e7e747621f3edad4a2f91fc89e603388d214670bc601
+
+=== 65 bits-ui/bind-sum/attribute_invalid_name/5591bc9ac0badcba.svelte	ast.sha256
+178675e60a3270ad48a10b52e35b11cffbc09cb2ffb2d20a1b79417f745eacda
+
+=== 227 bits-ui/bind-sum/expected_token/f1c641d58729022f.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 70,
+		"column": 6,
+		"character": 1446
+	},
+	"end": {
+		"line": 70,
+		"column": 6,
+		"character": 1446
+	}
+}
+
+=== 65 bits-ui/drop-close/block_unclosed/04a0cecbbef640d1.svelte	ast.sha256
+aa42b3f2ae6191bac2c6ecf24dfb274a141008985930e579e44c45155b6f56ba
+
+=== 65 bits-ui/drop-close/block_unclosed/0c0c1f0cf4f5aab0.svelte	ast.sha256
+96e35beae25985c67a7a7ba2a5c9a9fd199d6035da50cb86be32ba201d0d8862
+
+=== 65 bits-ui/drop-close/block_unclosed/52d8f12f9f89e4b2.svelte	ast.sha256
+08078dab13ff4808062b9e554484971bfd92d5262ec90c14c97818ae943fa5d5
+
+=== 65 bits-ui/drop-close/block_unclosed/53b47a9ebb0d59b8.svelte	ast.sha256
+d8cd7632b988a6300fd165737cb8269fc89d3cccf3807142545109587946fb2f
+
+=== 65 bits-ui/drop-close/block_unclosed/edb20c83971d75fc.svelte	ast.sha256
+32e7d464b0964c3948d76207f81866ac8bbd125ea4b7612e73a687850e88e7c9
+
+=== 232 bits-ui/drop-close/expected_token/7152e920ef7ae04b.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token </style>\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 28,
+		"column": 7,
+		"character": 583
+	},
+	"end": {
+		"line": 28,
+		"column": 7,
+		"character": 583
+	}
+}
+
+=== 234 bits-ui/drop-close/expected_token/9f40e77af21cc25d.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token </style>\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 40,
+		"column": 6,
+		"character": 1152
+	},
+	"end": {
+		"line": 40,
+		"column": 6,
+		"character": 1152
+	}
+}
+
+=== 249 bits-ui/duplicate-attribute/attribute_duplicate/00775f1dd4da52f1.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 20,
+		"column": 43,
+		"character": 635
+	},
+	"end": {
+		"line": 20,
+		"column": 68,
+		"character": 660
+	}
+}
+
+=== 249 bits-ui/duplicate-attribute/attribute_duplicate/741147987ead288f.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 31,
+		"column": 14,
+		"character": 454
+	},
+	"end": {
+		"line": 31,
+		"column": 21,
+		"character": 461
+	}
+}
+
+=== 249 bits-ui/duplicate-attribute/attribute_duplicate/b47955a9b98ec15a.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 16,
+		"column": 18,
+		"character": 275
+	},
+	"end": {
+		"line": 16,
+		"column": 34,
+		"character": 291
+	}
+}
+
+=== 249 bits-ui/duplicate-attribute/attribute_duplicate/c1c2a259a99bfce6.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 33,
+		"column": 43,
+		"character": 729
+	},
+	"end": {
+		"line": 33,
+		"column": 68,
+		"character": 754
+	}
+}
+
+=== 249 bits-ui/duplicate-attribute/attribute_duplicate/f4f6da9a10d043e2.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 28,
+		"column": 4,
+		"character": 1131
+	},
+	"end": {
+		"line": 33,
+		"column": 3,
+		"character": 1280
+	}
+}
+
+=== 227 bits-ui/rune-in-template/expected_token/dc16ebc7943acc57.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 23,
+		"column": 13,
+		"character": 992
+	},
+	"end": {
+		"line": 23,
+		"column": 13,
+		"character": 992
+	}
+}
+
+=== 227 bits-ui/rune-in-template/expected_token/ece97342cd6fa900.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 50,
+		"column": 9,
+		"character": 1285
+	},
+	"end": {
+		"line": 50,
+		"column": 9,
+		"character": 1285
+	}
+}
+
+=== 255 bits-ui/swap-close/expected_token/1b7b7ce7f43051af.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 31,
+		"column": 1,
+		"character": 1178
+	},
+	"end": {
+		"line": 31,
+		"column": 1,
+		"character": 1178
+	}
+}
+
+=== 255 bits-ui/swap-close/expected_token/2bd46aed566d11bc.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 51,
+		"column": 1,
+		"character": 1234
+	},
+	"end": {
+		"line": 51,
+		"column": 1,
+		"character": 1234
+	}
+}
+
+=== 255 bits-ui/swap-close/expected_token/32c51c45000f5b2a.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 35,
+		"column": 1,
+		"character": 1210
+	},
+	"end": {
+		"line": 35,
+		"column": 1,
+		"character": 1210
+	}
+}
+
+=== 255 bits-ui/swap-close/expected_token/c4fb13497ae43160.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 51,
+		"column": 1,
+		"character": 1187
+	},
+	"end": {
+		"line": 51,
+		"column": 1,
+		"character": 1187
+	}
+}
+
+=== 65 cnblocks/drop-close/element_invalid_closing_tag/7bafc6617a5157e6.svelte	ast.sha256
+7d9a284fd3f6527ce3ad6da73875062fbd4abda387669707ebe425150dec70a2
+
+=== 65 cnblocks/drop-close/element_invalid_closing_tag/fce097ac761af9df.svelte	ast.sha256
+1a27bbd0b74461e1e0941346615f3aaaae427d5995151c86205aaee9009fc323
+
+=== 65 cnblocks/drop-close/unexpected_eof/0c3e1a6ec645c96d.svelte	ast.sha256
+69f703ca3d1596db69875b9e31adb382decb8740151704c25eaa11c27b1744b9
+
+=== 65 cnblocks/drop-close/unexpected_eof/23b79150accab06b.svelte	ast.sha256
+18913914d17a2910dafa39eb3ea64a7019d2700959b727af091673f4533cd73d
+
+=== 229 cnblocks/duplicate-attribute/expected_token/13ac5e85dcdb0ab7.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token =\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 16,
+		"column": 291,
+		"character": 786
+	},
+	"end": {
+		"line": 16,
+		"column": 291,
+		"character": 786
+	}
+}
+
+=== 225 cnblocks/duplicate-attribute/expected_token/1ffa51762f62b706.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 8,
+		"column": 27,
+		"character": 303
+	},
+	"end": {
+		"line": 8,
+		"column": 27,
+		"character": 303
+	}
+}
+
+=== 223 cnblocks/duplicate-attribute/expected_token/7a556e431c90630e.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token =\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	},
+	"end": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	}
+}
+
+=== 225 cnblocks/duplicate-attribute/expected_token/974dfe20e053c714.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 7,
+		"column": 27,
+		"character": 214
+	},
+	"end": {
+		"line": 7,
+		"column": 27,
+		"character": 214
+	}
+}
+
+=== 223 cnblocks/duplicate-attribute/expected_token/a22d6c3178e84aac.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token =\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	},
+	"end": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	}
+}
+
+=== 238 cnblocks/script-twice/js_parse_error/5556caa365c1a1d9.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unterminated regular expression\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 178
+	},
+	"end": {
+		"line": 5,
+		"column": 2,
+		"character": 178
+	}
+}
+
+=== 240 cnblocks/script-twice/js_parse_error/d18921f6ddf6dbf3.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unterminated regular expression\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 10,
+		"column": 2,
+		"character": 441
+	},
+	"end": {
+		"line": 10,
+		"column": 2,
+		"character": 441
+	}
+}
+
+=== 247 edra/duplicate-attribute/attribute_duplicate/9c4d455d8348b5f1.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 6,
+		"column": 45,
+		"character": 172
+	},
+	"end": {
+		"line": 6,
+		"column": 62,
+		"character": 189
+	}
+}
+
+=== 295 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/5b0c8da3d20fe1a9.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:head>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 10,
+		"column": 0,
+		"character": 145
+	},
+	"end": {
+		"line": 10,
+		"column": 0,
+		"character": 145
+	}
+}
+
+=== 295 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/f07052f296a83c32.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:head>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 10,
+		"column": 0,
+		"character": 166
+	},
+	"end": {
+		"line": 10,
+		"column": 0,
+		"character": 166
+	}
+}
+
+=== 247 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/2cc474032a381180.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 7,
+		"column": 19,
+		"character": 105
+	},
+	"end": {
+		"line": 7,
+		"column": 31,
+		"character": 117
+	}
+}
+
+=== 247 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/95f644cb0ac55354.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 7,
+		"column": 39,
+		"character": 109
+	},
+	"end": {
+		"line": 7,
+		"column": 60,
+		"character": 130
+	}
+}
+
+=== 247 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/b214083851676a5c.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 8,
+		"column": 56,
+		"character": 239
+	},
+	"end": {
+		"line": 8,
+		"column": 76,
+		"character": 259
+	}
+}
+
+=== 248 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/ba965b44a8b21b2d.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 8,
+		"column": 59,
+		"character": 150
+	},
+	"end": {
+		"line": 8,
+		"column": 102,
+		"character": 193
+	}
+}
+
+=== 247 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/beaec40f4153cde7.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 8,
+		"column": 58,
+		"character": 241
+	},
+	"end": {
+		"line": 8,
+		"column": 79,
+		"character": 262
+	}
+}
+
+=== 65 eslint-plugin-svelte/duplicate-attribute/declaration_duplicate/c83689e9c0d7cc37.svelte	ast.sha256
+365beaab900f5175471e4913b1bb2269527b08375969f4d89f64bdc294df1f03
+
+=== 65 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/13ea2106dfb5027e.svelte	ast.sha256
+d1df53e149099275fa27fb96cf0e69a64096d57aa23cdc8e863f2977e9338225
+
+=== 65 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/5b60fbfa5f089339.svelte	ast.sha256
+a0e7aa21cdb9676c6c097237d209234939a2aeff8321e484625337b6f2db9f68
+
+=== 501 eslint-plugin-svelte/rune-in-template/svelte_options_invalid_customelement/9885ce99e4c41e74.svelte	error.json
+{
+	"code": "svelte_options_invalid_customelement",
+	"message": "\"customElement\" must be a string literal defining a valid custom element name or an object of the form { tag?: string; shadow?: \"open\" | \"none\" | `ShadowRootInit`; props?: { [key: string]: { attribute?: string; reflect?: boolean; type: .. } } }\nhttps://svelte.dev/e/svelte_options_invalid_customelement",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 74,
+		"character": 74
+	}
+}
+
+=== 253 eslint-plugin-svelte/swap-close/expected_token/a9278f39f5409db0.svelte	error.json
+{
+	"code": "block_unexpected_close",
+	"message": "Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close",
+	"start": {
+		"line": 11,
+		"column": 2,
+		"character": 371
+	},
+	"end": {
+		"line": 11,
+		"column": 2,
+		"character": 371
+	}
+}
+
+=== 65 flowbite-svelte/bind-sum/illegal_element_attribute/d373cfe71c3a6c7c.svelte	ast.sha256
+2b446ff82d0473b211373a34b338566849a288adb22b8bcb37e2485424c624c4
+
+=== 65 flowbite-svelte/duplicate-attribute/transition_duplicate/69f152299ced34d9.svelte	ast.sha256
+d53d831fa818d2d785dee7ab04434c201020593b68c2652efec5133ed9b41047
+
+=== 65 joy-of-code/bind-sum/illegal_element_attribute/347b4013f7479821.svelte	ast.sha256
+d86a5729ede3cd481aae6da5d4c9b2925e7df239600a1edf94a119b00e20e154
+
+=== 65 language-tools/drop-close/block_unclosed/43bd7f768610379b.svelte	ast.sha256
+3c7235f99d0e6604e3131854d1d1a92dfb7430e9e3c88b9bb675e08fdae1771a
+
+=== 65 language-tools/drop-close/block_unclosed/ebc798d0bcf81db0.svelte	ast.sha256
+b12eceadaab4e431c01b9726c121483763fa3e4ab2fe17fbb9829172c19623de
+
+=== 65 language-tools/drop-close/element_invalid_closing_tag/a5ca1f1b91573063.svelte	ast.sha256
+6a72b4edc93ca780832e2e73302e547f0b3bd36e3fd3ea18d5200c8ac49999fd
+
+=== 65 language-tools/duplicate-attribute/animation_duplicate/1ba73d2c465732ff.svelte	ast.sha256
+dc97fffc8cbe29949b378519ae8519af43e964bdaf5438bfdfaf31e1a710e7b4
+
+=== 65 language-tools/duplicate-attribute/animation_duplicate/b0d71e2b6a1ed6ee.svelte	ast.sha256
+d36bfdce84fcf60d8b5e3bc874b1c3ccae5aea12e0751213ab3ddf48152ac676
+
+=== 245 language-tools/duplicate-attribute/attribute_duplicate/492063be357dc570.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 1,
+		"column": 34,
+		"character": 34
+	},
+	"end": {
+		"line": 1,
+		"column": 50,
+		"character": 50
+	}
+}
+
+=== 247 language-tools/duplicate-attribute/attribute_duplicate/a0983945ad9573b4.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 6,
+		"column": 34,
+		"character": 110
+	},
+	"end": {
+		"line": 6,
+		"column": 46,
+		"character": 122
+	}
+}
+
+=== 65 language-tools/duplicate-attribute/declaration_duplicate/14a274839779d4b7.svelte	ast.sha256
+f9c72a1f5dd47739faf309fcd0fd196ff8c814583a3b3156869770fa4ee80ced
+
+=== 65 language-tools/duplicate-attribute/declaration_duplicate/f2387ee60051463c.svelte	ast.sha256
+4ff3596960bbe061bc870943956f651186f0a99459a8ec250928daa156d90ee5
+
+=== 299 layerchart/drop-close/svelte_meta_invalid_placement/541d4997192da810.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:window>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 82,
+		"column": 0,
+		"character": 1845
+	},
+	"end": {
+		"line": 82,
+		"column": 0,
+		"character": 1845
+	}
+}
+
+=== 297 originui-svelte/drop-close/svelte_meta_invalid_placement/d2e0fd2ece014682.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:head>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 77,
+		"column": 0,
+		"character": 2748
+	},
+	"end": {
+		"line": 77,
+		"column": 0,
+		"character": 2748
+	}
+}
+
+=== 225 shadcn-svelte/bind-sum/expected_token/ea39f15a51c4a775.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 27,
+		"column": 4,
+		"character": 685
+	},
+	"end": {
+		"line": 27,
+		"column": 4,
+		"character": 685
+	}
+}
+
+=== 295 svar-core/drop-close/svelte_meta_invalid_placement/5b881f08a9559cbd.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:head>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 15,
+		"column": 0,
+		"character": 297
+	},
+	"end": {
+		"line": 15,
+		"column": 0,
+		"character": 297
+	}
+}
+
+=== 295 svar-core/drop-close/svelte_meta_invalid_placement/5e682366181f7c35.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:head>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 15,
+		"column": 0,
+		"character": 289
+	},
+	"end": {
+		"line": 15,
+		"column": 0,
+		"character": 289
+	}
+}
+
+=== 297 svelte-bits/drop-close/svelte_meta_invalid_placement/d491bbb413e9d28f.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:head>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 90,
+		"column": 0,
+		"character": 4219
+	},
+	"end": {
+		"line": 90,
+		"column": 0,
+		"character": 4219
+	}
+}
+
+=== 266 svelte-eslint-parser/drop-close/tag_invalid_placement/aed3d470dae0873b.svelte	error.json
+{
+	"code": "tag_invalid_placement",
+	"message": "{@html ...} tag cannot be inside <textarea>\nhttps://svelte.dev/e/tag_invalid_placement",
+	"start": {
+		"line": 12,
+		"column": 0,
+		"character": 192
+	},
+	"end": {
+		"line": 12,
+		"column": 0,
+		"character": 192
+	}
+}
+
+=== 65 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/d3c6daadd11cfea8.svelte	ast.sha256
+02ba456ac669ff1b373bc5f837ade2e8b1a9ee5d2e356e38759def782eff05bf
+
+=== 65 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/da8d54d13a6ba686.svelte	ast.sha256
+77887edd0fa135073ccafb030b923421e49d5b48e557a2185a56b59a20eff9e8
+
+=== 53 svelte/drop-close/element_invalid_closing_tag/4f9ef3d5db8771f5.svelte	error.txt
+Cannot read properties of undefined (reading 'name')
+
+=== 65 svelte/drop-close/element_invalid_closing_tag/87cd4e17776319cc.svelte	ast.sha256
+1615871eadc4c25b13bb1c54707a97e054f7e9f1947bc8830666599594e29839
+
+=== 65 svelte/drop-close/element_invalid_closing_tag/ac13a599d66140ab.svelte	ast.sha256
+e3d3a659b52df9f9e98bef4adc0876eb9a059cec949f00738afbb1aa544ba51b
+
+=== 65 svelte/drop-close/element_invalid_closing_tag/c638d1ba9ae7923f.svelte	ast.sha256
+f0f6efe1882467934d589af6a6ef94a12dddb3f8a4d72ab24ef56196dafb416e
+
+=== 65 svelte/drop-close/js_parse_error/8ba02cb57beef12d.svelte	ast.sha256
+8b671e4dc73d2702e15a5ea8486ab2144202f23f232435d3ed6f8c7a0eb9646f
+
+=== 65 svelte/drop-close/node_invalid_placement/57677e348b5302b3.svelte	ast.sha256
+27602084e4d1a2326f7ebff54d68448cb9ef736763c034c27a031f4ccdcedea5
+
+=== 291 svelte/drop-close/svelte_meta_invalid_placement/da76a605eaf94d39.svelte	error.json
+{
+	"code": "svelte_meta_invalid_placement",
+	"message": "`<svelte:head>` tags cannot be inside elements or blocks\nhttps://svelte.dev/e/svelte_meta_invalid_placement",
+	"start": {
+		"line": 5,
+		"column": 0,
+		"character": 41
+	},
+	"end": {
+		"line": 5,
+		"column": 0,
+		"character": 41
+	}
+}
+
+=== 249 svelte/duplicate-attribute/attribute_duplicate/102b73aa6481d468.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 15,
+		"column": 27,
+		"character": 326
+	},
+	"end": {
+		"line": 15,
+		"column": 36,
+		"character": 335
+	}
+}
+
+=== 246 svelte/duplicate-attribute/attribute_duplicate/4bbd3e078729b0e5.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 6,
+		"column": 30,
+		"character": 98
+	},
+	"end": {
+		"line": 6,
+		"column": 41,
+		"character": 109
+	}
+}
+
+=== 245 svelte/duplicate-attribute/attribute_duplicate/783f314da31e52c7.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 1,
+		"column": 43,
+		"character": 43
+	},
+	"end": {
+		"line": 1,
+		"column": 72,
+		"character": 72
+	}
+}
+
+=== 245 svelte/duplicate-attribute/attribute_duplicate/f90ee7029ad30d7f.svelte	error.json
+{
+	"code": "attribute_duplicate",
+	"message": "Attributes need to be unique\nhttps://svelte.dev/e/attribute_duplicate",
+	"start": {
+		"line": 1,
+		"column": 43,
+		"character": 43
+	},
+	"end": {
+		"line": 1,
+		"column": 72,
+		"character": 72
+	}
+}
+
+=== 296 svelte/rune-in-template/svelte_options_invalid_attribute_value/3192d662d0ff7a0c.svelte	error.json
+{
+	"code": "svelte_options_invalid_attribute_value",
+	"message": "Value must be true or false, if specified\nhttps://svelte.dev/e/svelte_options_invalid_attribute_value",
+	"start": {
+		"line": 1,
+		"column": 50,
+		"character": 50
+	},
+	"end": {
+		"line": 1,
+		"column": 70,
+		"character": 70
+	}
+}
+
+=== 296 svelte/rune-in-template/svelte_options_invalid_attribute_value/e9c2fb78b09368dc.svelte	error.json
+{
+	"code": "svelte_options_invalid_attribute_value",
+	"message": "Value must be true or false, if specified\nhttps://svelte.dev/e/svelte_options_invalid_attribute_value",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 36,
+		"character": 36
+	}
+}
+
+=== 501 svelte/rune-in-template/svelte_options_invalid_customelement/d283efd45d300c0f.svelte	error.json
+{
+	"code": "svelte_options_invalid_customelement",
+	"message": "\"customElement\" must be a string literal defining a valid custom element name or an object of the form { tag?: string; shadow?: \"open\" | \"none\" | `ShadowRootInit`; props?: { [key: string]: { attribute?: string; reflect?: boolean; type: .. } } }\nhttps://svelte.dev/e/svelte_options_invalid_customelement",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 93,
+		"character": 93
+	}
+}
+

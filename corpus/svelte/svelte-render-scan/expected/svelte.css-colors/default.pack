@@ -1,0 +1,13 @@
+# rsvelte pack 1
+=== 0 src/lib/components/Logo.svelte	colors.txt
+
+=== 346 src/lib/components/RenderScan.svelte	colors.txt
+72:20-72:38 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+73:18-73:37 0 0 0 0.05	rgba(0, 0, 0, 0.05)	#0000000d	hsla(0, 0%, 0%, 0.05)	hwb(0 0% 100% / 0.05)	lab(0% 0 0 / 0.05)	lch(0% 0 0 / 0.05)	oklab(0% 0 0 / 0.05)	oklch(0% 0 0 / 0.05)
+
+=== 0 src/lib/components/RenderScanObserver.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+

@@ -1,0 +1,1465 @@
+# rsvelte pack 1
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	completion.txt
+
+=== 0 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	completion.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	completion.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	completion.txt
+
+=== 0 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	completion.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	completion.txt
+
+=== 165 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	completion.txt
+8:1 377 0 e2d4eb6b7c2c165d
+8:4 377 0 e2d4eb6b7c2c165d
+9:2 888 0 4dcad142b39e6b9e
+9:18 888 0 4dcad142b39e6b9e
+9:20 180 0 c6e789fb78c7c7d9
+9:29 180 0 c6e789fb78c7c7d9
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	completion.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	completion.txt
+
+=== 0 packages/enhanced-img/test/Input.svelte	completion.txt
+
+=== 0 packages/enhanced-img/test/Output.svelte	completion.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	completion.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	completion.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	completion.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	completion.txt
+
+=== 0 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	completion.txt
+
+=== 0 packages/kit/src/runtime/components/error.svelte	completion.txt
+
+=== 0 packages/kit/src/runtime/components/layout.svelte	completion.txt
+
+=== 0 packages/kit/src/runtime/components/root.svelte	completion.txt
+
+=== 1098 packages/kit/test/apps/async/src/routes/+error.svelte	completion.txt
+17:1 377 0 e80044b762bc0f1b
+17:3 377 0 e80044b762bc0f1b
+18:1 377 0 b1d5bd01e29234ea
+18:2 377 0 b1d5bd01e29234ea
+19:2 888 0 ac6eed0404a82fb5
+19:8 888 0 ac6eed0404a82fb5
+19:10 52 0 71f0e3a0da223a9b
+19:16 52 0 7c456b7e624219a5
+22:1 377 0 7fb5070b9d537b76
+22:3 377 0 7fb5070b9d537b76
+23:2 888 0 2afd896479342944
+23:11 888 0 2afd896479342944
+23:13 60 0 6b1fbeafa1b28008
+23:18 60 0 cc0db4ef68a34cdb
+24:2 888 0 2f055dd680f41f82
+24:13 888 0 2f055dd680f41f82
+24:15 19 0 1d3e006d7c94078a
+24:18 19 0 1d3e006d7c94078a
+25:2 888 0 eb8f3918b409efb2
+25:8 888 0 eb8f3918b409efb2
+25:10 52 0 b045621394a7c050
+25:21 52 0 761ef81eb9200bfa
+26:2 888 0 5f55b7a5f68f6ba8
+26:7 888 0 5f55b7a5f68f6ba8
+26:9 180 0 ee29b99f29da49fa
+26:12 180 0 ee29b99f29da49fa
+29:1 377 0 946e8831bf9f6712
+29:2 377 0 946e8831bf9f6712
+30:2 888 0 897201532703b2f7
+30:8 888 0 897201532703b2f7
+30:10 52 0 7d2f55f560c0b6d6
+30:18 52 0 df97cecce6f3d294
+33:2 402 0 c89563c294da1086
+34:2 1087 0 260235e948418505
+34:4 1087 0 a6e2b0ce472df128
+35:3 888 0 bba06ec42e2d01e5
+35:12 888 0 bba06ec42e2d01e5
+35:14 60 0 4f1fc5eef3e87a43
+35:17 60 0 b7bd66c4ee0c2db1
+
+=== 0 packages/kit/test/apps/async/src/routes/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/fork/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	completion.txt
+
+=== 728 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	completion.txt
+34:1 378 0 c265245ce293c73e
+34:6 377 0 9a721f8c56f43451
+35:2 888 0 baf8213aea9553b5
+35:9 888 0 baf8213aea9553b5
+35:11 54 0 7d18ce5930a02a75
+35:15 54 0 7d18ce5930a02a75
+36:2 888 0 b6a2096841d6b994
+36:16 888 0 b6a2096841d6b994
+36:18 10 0 9a7a08d5194870d3
+36:24 10 0 9a7a08d5194870d3
+37:2 888 0 8d5738bd69681e61
+37:11 888 0 8d5738bd69681e61
+37:13 55 0 b3c2520e20b0f436
+37:18 55 0 cba3d51446fcf4fc
+38:2 888 0 c68ac8076e7920dd
+38:5 888 0 c68ac8076e7920dd
+38:7 6 0 1bb0e165744882fe
+38:14 6 0 1bb0e165744882fe
+39:2 888 0 53e15340dd3e5326
+39:9 888 0 53e15340dd3e5326
+39:11 51 0 ee1b0ab1de75eea2
+39:17 51 0 c3517a0e7b30f857
+40:2 888 0 3cca3fffa9e34729
+40:12 888 0 3cca3fffa9e34729
+40:14 265 0 c33cabf9ffe16241
+40:18 0 0 e3b0c44298fc1c14
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	completion.txt
+
+=== 171 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	completion.txt
+14:1 377 0 66fcceaa10fb32db
+14:22 377 0 39038eedac649e9f
+15:2 888 0 abfd624b68c56c25
+15:9 888 0 abfd624b68c56c25
+15:11 238 0 0aa1543239594dd3
+15:24 238 0 9e6252d3b5f6cf7f
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	completion.txt
+
+=== 1098 packages/kit/test/apps/basics/src/routes/+error.svelte	completion.txt
+13:1 377 0 bcc9d95305b4aa43
+13:3 377 0 bcc9d95305b4aa43
+14:1 377 0 28f08a20894b3c2b
+14:2 377 0 28f08a20894b3c2b
+15:2 888 0 e169e871ea8cedfa
+15:8 888 0 e169e871ea8cedfa
+15:10 52 0 7704df142bc5d5f6
+15:16 52 0 1afb2763b95ff935
+18:1 377 0 a8f09f10d16c62f5
+18:3 377 0 a8f09f10d16c62f5
+19:2 888 0 f85fd06b00bc4616
+19:11 888 0 f85fd06b00bc4616
+19:13 60 0 7e81f24596ba8bf1
+19:18 60 0 34eac1ef89fc1ef9
+20:2 888 0 5c5d7a1e2ae90990
+20:13 888 0 5c5d7a1e2ae90990
+20:15 19 0 bdbc3e3a0e2da6cf
+20:18 19 0 bdbc3e3a0e2da6cf
+21:2 888 0 8d5ef3267b08a2ef
+21:8 888 0 8d5ef3267b08a2ef
+21:10 52 0 94336d8ee6a85126
+21:21 52 0 c853d471579793e9
+22:2 888 0 ef343400b4cde9cc
+22:7 888 0 ef343400b4cde9cc
+22:9 180 0 aa6b886a8827faff
+22:12 180 0 aa6b886a8827faff
+25:1 377 0 ca7510de0312e89f
+25:2 377 0 ca7510de0312e89f
+26:2 888 0 4ade89fbcc1cd43a
+26:8 888 0 4ade89fbcc1cd43a
+26:10 52 0 81e63d67a4c6de74
+26:18 52 0 33956cef6cd1866f
+29:2 402 0 eb4a7c99b5891213
+30:2 1087 0 53691a68fe58c05f
+30:4 1087 0 3978d245c6ed4161
+31:3 888 0 a1a19f54ff586854
+31:12 888 0 a1a19f54ff586854
+31:14 60 0 d8429a331588cbc9
+31:17 60 0 b4b61861b4f9cf7f
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	completion.txt
+
+=== 663 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	completion.txt
+4:1 377 0 eaa4063b5b7e7556
+4:14 377 0 eaa4063b5b7e7556
+5:2 888 0 34123427e20586ad
+5:18 888 0 34123427e20586ad
+5:20 180 0 1c959ff40b017dec
+5:23 180 0 1c959ff40b017dec
+6:2 888 0 9c7a03db48c26034
+6:9 888 0 9c7a03db48c26034
+6:11 54 0 2052e6c40764800b
+6:15 54 0 2052e6c40764800b
+7:2 888 0 006da678dfe2e247
+7:16 888 0 006da678dfe2e247
+7:18 10 0 97fba28a15dfdee6
+7:24 10 0 97fba28a15dfdee6
+10:1 377 0 8369aa23028a63d3
+10:2 377 0 8369aa23028a63d3
+11:2 888 0 949e0f786bc5bb4b
+11:9 888 0 949e0f786bc5bb4b
+11:11 54 0 e487680c821278b4
+11:16 54 0 e487680c821278b4
+12:2 888 0 1ad1ced0386e5b19
+12:8 888 0 1ad1ced0386e5b19
+12:10 52 0 3cc74d877bc3e28b
+12:14 52 0 a0c15332817d45b7
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	completion.txt
+
+=== 960 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	completion.txt
+16:1 377 0 ee65246eab3f4736
+16:14 377 0 ee65246eab3f4736
+17:2 888 0 f752d62e3e95a4a9
+17:18 888 0 f752d62e3e95a4a9
+17:20 180 0 516955f7093fe666
+17:23 180 0 516955f7093fe666
+18:2 888 0 9584aeb3f6e72bc2
+18:9 888 0 9584aeb3f6e72bc2
+18:11 54 0 97bdb6ed631ddca0
+18:15 54 0 97bdb6ed631ddca0
+19:2 888 0 9646e3b3e10216f7
+19:16 888 0 9646e3b3e10216f7
+19:18 10 0 33f286c3f77222af
+19:24 10 0 33f286c3f77222af
+22:1 377 0 778c4faa58153188
+22:2 377 0 778c4faa58153188
+23:2 888 0 4d5051afda04a470
+23:9 888 0 4d5051afda04a470
+23:11 54 0 fd9a89a01cb96b2a
+23:16 54 0 fd9a89a01cb96b2a
+24:2 888 0 c09fbadaec6eac20
+24:8 888 0 c09fbadaec6eac20
+24:10 52 0 881c346f91a999be
+24:14 52 0 e9bd1d1b95af8329
+27:1 377 0 ddf746cacf1bdb67
+27:4 377 0 ddf746cacf1bdb67
+28:2 888 0 6a46a0ae9e1fdc3e
+28:18 888 0 6a46a0ae9e1fdc3e
+28:20 180 0 c839e72de6ad0dbe
+28:27 180 0 c839e72de6ad0dbe
+29:2 888 0 2dfd52d69cf34f0e
+29:8 888 0 2dfd52d69cf34f0e
+29:10 55 0 a64bba631e1c844f
+29:15 55 0 f18695975ca3ae10
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	completion.txt
+
+=== 163 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	completion.txt
+7:1 377 0 434cb0c7797ae254
+7:3 377 0 434cb0c7797ae254
+8:2 888 0 86924c1ba53a1523
+8:13 888 0 86924c1ba53a1523
+8:15 24 0 ac379f25ca7368df
+8:20 24 0 ac379f25ca7368df
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	completion.txt
+
+=== 170 packages/kit/test/apps/basics/src/routes/css/+page.svelte	completion.txt
+18:1 378 0 169aa38cb76f890b
+18:13 377 0 a101a537f7334463
+19:2 888 0 5d71c23a876173a5
+19:7 888 0 5d71c23a876173a5
+19:9 180 0 9ca8a9018805d5fb
+19:13 180 0 9ca8a9018805d5fb
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	completion.txt
+
+=== 163 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	completion.txt
+3:1 377 0 5635e1565914dff1
+3:2 377 0 5635e1565914dff1
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 2a30cb95ed2a4e63
+4:13 180 0 2a30cb95ed2a4e63
+
+=== 163 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	completion.txt
+3:1 377 0 4041aaf7eb7b542d
+3:3 377 0 4041aaf7eb7b542d
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 c86253d155716033
+4:15 180 0 c86253d155716033
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/env/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	completion.txt
+
+=== 167 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	completion.txt
+9:1 377 0 f427732cb2d29d06
+9:3 377 0 f427732cb2d29d06
+10:2 888 0 2dc9b879dc607dd8
+10:7 888 0 2dc9b879dc607dd8
+10:9 180 0 dc4b886e227bc15a
+10:13 180 0 dc4b886e227bc15a
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	completion.txt
+
+=== 163 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	completion.txt
+3:1 377 0 5635e1565914dff1
+3:2 377 0 5635e1565914dff1
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 537203e0c9bd840e
+4:12 180 0 537203e0c9bd840e
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	completion.txt
+
+=== 167 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	completion.txt
+9:1 377 0 f427732cb2d29d06
+9:3 377 0 f427732cb2d29d06
+10:2 888 0 2dc9b879dc607dd8
+10:7 888 0 2dc9b879dc607dd8
+10:9 180 0 dc4b886e227bc15a
+10:13 180 0 dc4b886e227bc15a
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	completion.txt
+
+=== 163 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	completion.txt
+5:1 377 0 40fda85675b1c07c
+5:3 377 0 40fda85675b1c07c
+6:2 888 0 03793ba881079c27
+6:7 888 0 03793ba881079c27
+6:9 180 0 81fec6e648ab5a3e
+6:12 180 0 81fec6e648ab5a3e
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	completion.txt
+
+=== 332 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	completion.txt
+6:1 379 0 ccbf8de215d874ec
+6:11 378 0 5e20971769045dd3
+7:2 888 0 0e2759fccebfd362
+7:12 888 0 0e2759fccebfd362
+7:14 52 0 5d7c34e7f2e5acf4
+7:19 52 0 91af34f77d439a2d
+10:1 379 0 59b425c8f6342554
+10:8 378 0 3230d486a0de5b4f
+11:2 888 0 ff78c7217819bfe2
+11:8 888 0 ff78c7217819bfe2
+11:10 55 0 60917d318252af00
+11:16 55 0 b02c45c99ca95b26
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	completion.txt
+
+=== 197 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	completion.txt
+11:1 377 0 2ab1f91dc02b7b15
+11:2 377 0 2ab1f91dc02b7b15
+11:9 377 0 e72ddb8f5f60c098
+12:2 888 0 f12a79559d70a5f5
+12:7 888 0 f12a79559d70a5f5
+12:9 180 0 30167572143d4693
+12:12 180 0 30167572143d4693
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	completion.txt
+
+=== 663 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	completion.txt
+4:1 377 0 eaa4063b5b7e7556
+4:14 377 0 eaa4063b5b7e7556
+5:2 888 0 34123427e20586ad
+5:18 888 0 34123427e20586ad
+5:20 180 0 1c959ff40b017dec
+5:23 180 0 1c959ff40b017dec
+6:2 888 0 9c7a03db48c26034
+6:9 888 0 9c7a03db48c26034
+6:11 54 0 2052e6c40764800b
+6:15 54 0 2052e6c40764800b
+7:2 888 0 006da678dfe2e247
+7:16 888 0 006da678dfe2e247
+7:18 10 0 97fba28a15dfdee6
+7:24 10 0 97fba28a15dfdee6
+10:1 377 0 8369aa23028a63d3
+10:2 377 0 8369aa23028a63d3
+11:2 888 0 949e0f786bc5bb4b
+11:9 888 0 949e0f786bc5bb4b
+11:11 54 0 e487680c821278b4
+11:16 54 0 e487680c821278b4
+12:2 888 0 1ad1ced0386e5b19
+12:8 888 0 1ad1ced0386e5b19
+12:10 52 0 3cc74d877bc3e28b
+12:14 52 0 a0c15332817d45b7
+
+=== 0 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	completion.txt
+
+=== 163 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	completion.txt
+4:1 377 0 2ff8ba0af930a91f
+4:7 377 0 2ff8ba0af930a91f
+5:2 888 0 7724c24236c53cbd
+5:7 888 0 7724c24236c53cbd
+5:9 180 0 bf2110ea8586941f
+5:15 180 0 bf2110ea8586941f
+
+=== 0 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	completion.txt
+
+=== 163 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	completion.txt
+3:1 377 0 5635e1565914dff1
+3:2 377 0 5635e1565914dff1
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 2a30cb95ed2a4e63
+4:13 180 0 2a30cb95ed2a4e63
+
+=== 163 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	completion.txt
+3:1 377 0 5635e1565914dff1
+3:2 377 0 5635e1565914dff1
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 537203e0c9bd840e
+4:12 180 0 537203e0c9bd840e
+
+=== 0 packages/kit/test/apps/options-2/src/routes/+error.svelte	completion.txt
+
+=== 171 packages/kit/test/apps/options-2/src/routes/+page.svelte	completion.txt
+12:1 377 0 9e0914cee2159a3f
+12:2 377 0 9e0914cee2159a3f
+13:2 888 0 31d3c97bc2e7e1b5
+13:17 888 0 31d3c97bc2e7e1b5
+13:19 189 0 250580ecd65782bf
+13:23 189 0 250580ecd65782bf
+
+=== 190 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	completion.txt
+3:2 402 0 b29834a889730912
+5:1 377 0 40fda85675b1c07c
+5:3 377 0 40fda85675b1c07c
+6:2 888 0 ffe0b69ca376b56f
+6:13 888 0 ffe0b69ca376b56f
+6:15 24 0 ac7a8bc85c1c7340
+6:20 24 0 ac7a8bc85c1c7340
+
+=== 0 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	completion.txt
+
+=== 169 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	completion.txt
+10:1 377 0 8369aa23028a63d3
+10:2 377 0 8369aa23028a63d3
+11:2 888 0 7fb73ca5c0843a9e
+11:7 888 0 7fb73ca5c0843a9e
+11:9 180 0 126e6def0944109b
+11:12 180 0 126e6def0944109b
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	completion.txt
+
+=== 165 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	completion.txt
+3:1 377 0 4041aaf7eb7b542d
+3:3 377 0 4041aaf7eb7b542d
+4:2 888 0 c7a223f2d03d838f
+4:18 888 0 c7a223f2d03d838f
+4:20 180 0 f438a5e421507453
+4:25 180 0 f438a5e421507453
+
+=== 0 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	completion.txt
+
+=== 168 packages/kit/test/apps/options-3/src/routes/+layout.svelte	completion.txt
+9:1 377 0 ce46c1a0cc7f42e2
+9:12 377 0 ce46c1a0cc7f42e2
+10:2 888 0 2dc9b879dc607dd8
+10:7 888 0 2dc9b879dc607dd8
+10:9 180 0 dc4b886e227bc15a
+10:13 180 0 dc4b886e227bc15a
+
+=== 0 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/components/Message.svelte	completion.txt
+
+=== 163 packages/kit/test/apps/options/source/components/SharedCSS.svelte	completion.txt
+5:1 377 0 a16bc10c42fe88d9
+5:2 377 0 a16bc10c42fe88d9
+6:2 888 0 03793ba881079c27
+6:7 888 0 03793ba881079c27
+6:9 180 0 aec75a3b675787d5
+6:13 180 0 aec75a3b675787d5
+
+=== 381 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	completion.txt
+3:1 378 0 2d7246482c82ba5c
+3:13 377 0 0dadd84d420707db
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 55 0 7f92ee1d9d01ba46
+4:14 55 0 2de2aa7f33f7e06a
+5:2 888 0 a762a0619bd03086
+5:8 888 0 a762a0619bd03086
+5:10 55 0 a0a51484e9ac7c53
+5:15 55 0 a73a5305f35cda1e
+6:2 888 0 d959edc4b482ab57
+6:12 888 0 d959edc4b482ab57
+6:14 265 0 a6af426dd138e6f7
+6:1950 0 0 e3b0c44298fc1c14
+
+=== 0 packages/kit/test/apps/options/source/pages/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/error/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	completion.txt
+
+=== 169 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	completion.txt
+13:1 377 0 c963ad96cdc866ed
+13:2 377 0 c963ad96cdc866ed
+14:2 888 0 76e35e23498735be
+14:13 888 0 76e35e23498735be
+14:15 24 0 aca2dd0206a90341
+14:51 24 0 168183b996cc6052
+
+=== 169 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	completion.txt
+15:1 377 0 0c903d2e08104061
+15:3 377 0 0c903d2e08104061
+16:2 888 0 b13092dc34a6883f
+16:7 888 0 b13092dc34a6883f
+16:9 180 0 f50b0bcb4b56211c
+16:12 180 0 f50b0bcb4b56211c
+
+=== 163 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	completion.txt
+3:1 377 0 5635e1565914dff1
+3:2 377 0 5635e1565914dff1
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 2a30cb95ed2a4e63
+4:13 180 0 2a30cb95ed2a4e63
+
+=== 272 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	completion.txt
+3:1 377 0 5635e1565914dff1
+3:2 377 0 5635e1565914dff1
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 2a30cb95ed2a4e63
+4:13 180 0 2a30cb95ed2a4e63
+5:2 888 0 aacf537505cc2c7e
+5:11 888 0 aacf537505cc2c7e
+5:13 60 0 c7851e877cfecdec
+5:17 60 0 b9298b78632efb4e
+
+=== 163 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	completion.txt
+3:1 377 0 f6549366f9035899
+3:4 377 0 f6549366f9035899
+4:2 888 0 e2f6d7029e2452b8
+4:7 888 0 e2f6d7029e2452b8
+4:9 180 0 2a30cb95ed2a4e63
+4:13 180 0 2a30cb95ed2a4e63
+
+=== 386 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	completion.txt
+8:1 377 0 e2d4eb6b7c2c165d
+8:4 377 0 e2d4eb6b7c2c165d
+9:2 888 0 8ef618713a64d1fc
+9:12 888 0 8ef618713a64d1fc
+9:14 265 0 8cfde7a569858838
+9:35 0 0 e3b0c44298fc1c14
+10:2 888 0 1809ff8055dac3bf
+10:8 888 0 1809ff8055dac3bf
+10:10 55 0 31cd9ea7e56c27d2
+10:15 55 0 bbf3d1534e02ca4e
+11:2 888 0 7fb73ca5c0843a9e
+11:7 888 0 7fb73ca5c0843a9e
+11:9 55 0 0b1e2aadd099ef9a
+11:14 55 0 a27523d5575a54b3
+
+=== 378 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	completion.txt
+3:1 377 0 5635e1565914dff1
+3:2 377 0 5635e1565914dff1
+4:2 888 0 f2e4aff11e6b3f29
+4:12 888 0 f2e4aff11e6b3f29
+4:14 265 0 30db30aacb10e401
+4:28 0 0 e3b0c44298fc1c14
+5:2 888 0 a762a0619bd03086
+5:8 888 0 a762a0619bd03086
+5:10 55 0 a0a51484e9ac7c53
+5:15 55 0 a73a5305f35cda1e
+6:2 888 0 03793ba881079c27
+6:7 888 0 03793ba881079c27
+6:9 55 0 0b6db50c8abf0fba
+6:14 55 0 ae7d992a3ad70a00
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/performance/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/slash/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	completion.txt
+
+=== 60 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/+layout.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	completion.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	completion.txt
+
+=== 0 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	completion.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	completion.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	completion.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	completion.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	completion.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	completion.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	completion.txt
+
+=== 0 packages/package/test/watch/expected/post-error.svelte	completion.txt
+
+=== 0 playgrounds/basic/src/routes/+page.svelte	completion.txt
+

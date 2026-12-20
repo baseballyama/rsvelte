@@ -1,0 +1,4400 @@
+# rsvelte pack 1
+=== 355 apps/docs/scripts/example-template/App.svelte	highlight.txt
+12:2 12:2-12:15 3
+12:15 12:2-12:15 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:13 2
+13:13 13:12-13:13 2
+16:2 16:2-16:5 3
+16:5 16:2-16:5 3
+17:4 17:4-17:9 2
+17:9 17:4-17:9 2
+17:11 17:11-17:15 2 18:12-18:16 2
+17:15 17:11-17:15 2 18:12-18:16 2
+18:4 18:4-18:10 2
+18:10 18:4-18:10 2
+18:12 17:11-17:15 2 18:12-18:16 2
+18:16 17:11-17:15 2 18:12-18:16 2
+
+=== 0 apps/docs/scripts/example-template/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Button/Button.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Code/CopyCodeButton.svelte	highlight.txt
+
+=== 1120 apps/docs/src/components/ContactForm/ContactForm.svelte	highlight.txt
+103:2 103:2-103:9 3
+103:9 103:2-103:9 3
+104:4 104:4-104:9 2
+104:9 104:4-104:9 2
+104:11 104:11-104:15 2 105:12-105:16 2
+104:15 104:11-104:15 2 105:12-105:16 2
+105:4 105:4-105:10 2
+105:10 105:4-105:10 2
+105:12 104:11-104:15 2 105:12-105:16 2
+105:16 104:11-104:15 2 105:12-105:16 2
+106:4 106:4-106:10 2
+106:10 106:4-106:10 2
+106:12 106:12-106:15 2
+106:26 106:22-106:26 2
+107:4 107:4-107:23 2
+107:23 107:4-107:23 2
+107:25 107:25-107:32 2
+107:32 107:25-107:32 2
+108:4 108:4-108:17 2
+108:17 108:4-108:17 2
+108:19 108:19-108:22 2
+108:22 108:19-108:22 2
+109:4 109:4-109:11 2
+109:11 109:4-109:11 2
+109:13 109:13-109:25 2
+109:25 109:13-109:25 2
+110:4 110:4-110:14 2
+110:14 110:4-110:14 2
+110:16 110:16-110:26 2
+110:26 110:16-110:26 2
+111:4 111:4-111:13 2
+111:13 111:4-111:13 2
+111:15 111:15-111:23 2 114:13-114:21 3
+111:42 111:34-111:42 2
+114:3 114:2-114:12 3
+116:6 116:6-116:15 2 119:6-119:15 2
+116:15 116:6-116:15 2 119:6-119:15 2
+116:17 116:17-116:23 2 119:17-119:23 2
+116:29 116:17-116:29 2
+119:6 116:6-116:15 2 119:6-119:15 2
+119:15 116:6-116:15 2 119:6-119:15 2
+119:17 116:17-116:23 2 119:17-119:23 2
+119:31 119:17-119:31 2
+
+=== 532 apps/docs/src/components/ContactForm/Form.svelte	highlight.txt
+66:2 66:2-66:6 3
+66:6 66:2-66:6 3
+67:4 67:4-67:11 2
+67:11 67:4-67:11 2
+67:13 67:13-67:17 2
+67:17 67:13-67:17 2
+68:4 68:4-68:18 2
+68:18 68:4-68:18 2
+68:20 68:20-68:26 2
+68:26 68:20-68:26 2
+69:4 69:4-69:7 2
+69:7 69:4-69:7 2
+69:9 69:9-69:13 2
+69:13 69:9-69:13 2
+70:4 70:4-70:11 2
+70:11 70:4-70:11 2
+70:13 70:13-70:14 2 72:16-72:17 2
+70:14 70:13-70:14 2 72:16-72:17 2
+71:4 71:4-71:11 2
+71:11 71:4-71:11 2
+71:13 71:13-71:16 2
+71:16 71:13-71:16 2
+72:4 72:4-72:10 2
+72:10 72:4-72:10 2
+72:12 72:12-72:15 2
+72:17 70:13-70:14 2 72:16-72:17 2
+
+=== 0 apps/docs/src/components/ContactForm/fields/EmailField.svelte	highlight.txt
+
+=== 2560 apps/docs/src/components/ContactForm/fields/Field.svelte	highlight.txt
+29:2 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+29:5 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+30:4 30:4-30:20 2 47:4-47:20 2 53:4-53:20 2
+30:20 30:4-30:20 2 47:4-47:20 2 53:4-53:20 2
+30:22 30:22-30:27 2
+30:27 30:22-30:27 2
+31:4 31:4-31:11 2
+31:11 31:4-31:11 2
+31:13 31:13-31:17 2
+31:17 31:13-31:17 2
+32:4 32:4-32:13 2
+32:13 32:4-32:13 2
+32:15 32:15-32:16 2
+32:16 32:15-32:16 2
+33:4 33:4-33:11 2
+33:11 33:4-33:11 2
+33:13 33:13-33:17 2
+33:17 33:13-33:17 2
+34:4 34:4-34:13 2
+34:13 34:4-34:13 2
+34:15 34:15-34:21 2
+34:28 34:22-34:28 2
+35:4 35:4-35:7 2
+35:7 35:4-35:7 2
+35:9 35:9-35:14 2 36:13-36:18 2
+35:14 35:9-35:14 2 36:13-36:18 2
+36:4 36:4-36:11 2
+36:11 36:4-36:11 2
+36:13 35:9-35:14 2 36:13-36:18 2
+36:18 35:9-35:14 2 36:13-36:18 2
+37:4 37:4-37:17 2
+37:17 37:4-37:17 2
+37:19 37:19-37:25 2
+37:25 37:19-37:25 2
+39:2 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+39:5 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+39:18 39:6-39:18 2 56:16-56:28 2
+40:4 40:4-40:11 2
+40:11 40:4-40:11 2
+40:13 40:13-40:16 2
+40:30 40:23-40:30 2
+43:2 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+43:6 43:6-43:16 2
+43:16 43:6-43:16 2
+44:4 44:4-44:9 2 62:4-62:9 2
+44:9 44:4-44:9 2 62:4-62:9 2
+44:11 44:11-44:15 2
+44:15 44:11-44:15 2
+46:2 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+46:6 46:6-46:20 2
+46:20 46:6-46:20 2
+47:4 30:4-30:20 2 47:4-47:20 2 53:4-53:20 2
+47:20 30:4-30:20 2 47:4-47:20 2 53:4-53:20 2
+47:22 47:22-47:33 2 53:22-53:33 2
+47:33 47:22-47:33 2 53:22-53:33 2
+48:4 48:4-48:10 2 54:4-54:10 2 57:4-57:10 2
+48:10 48:4-48:10 2 54:4-54:10 2 57:4-57:10 2
+48:12 48:12-48:16 2 54:12-54:16 2 57:12-57:16 2 58:19-58:23 2
+48:16 48:12-48:16 2 54:12-54:16 2 57:12-57:16 2 58:19-58:23 2
+49:4 49:4-49:9 2
+49:9 49:4-49:9 2
+49:11 49:11-49:15 2
+49:15 49:11-49:15 2
+50:4 50:4-50:15 2
+50:15 50:4-50:15 2
+50:17 50:17-50:21 2
+50:21 50:17-50:21 2
+52:2 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+52:6 52:6-52:23 2
+52:23 52:6-52:23 2
+53:4 30:4-30:20 2 47:4-47:20 2 53:4-53:20 2
+53:20 30:4-30:20 2 47:4-47:20 2 53:4-53:20 2
+53:22 47:22-47:33 2 53:22-53:33 2
+53:33 47:22-47:33 2 53:22-53:33 2
+54:4 48:4-48:10 2 54:4-54:10 2 57:4-57:10 2
+54:10 48:4-48:10 2 54:4-54:10 2 57:4-57:10 2
+54:12 48:12-48:16 2 54:12-54:16 2 57:12-57:16 2 58:19-58:23 2
+54:16 48:12-48:16 2 54:12-54:16 2 57:12-57:16 2 58:19-58:23 2
+56:2 29:2-29:5 3 39:2-39:5 2 43:2-43:5 2 46:2-46:5 2 52:2-52:5 2 56:2-56:5 2
+56:6 56:6-56:29 2
+
+=== 2612 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	highlight.txt
+24:2 24:2-24:10 3
+24:10 24:2-24:10 3
+25:4 25:4-25:11 2
+25:11 25:4-25:11 2
+25:13 25:13-25:17 2
+25:17 25:13-25:17 2
+26:4 26:4-26:13 2
+26:13 26:4-26:13 2
+26:15 26:15-26:18 2
+26:23 26:19-26:23 2
+27:4 27:4-27:15 2
+27:15 27:4-27:15 2
+27:17 27:17-27:24 2
+27:24 27:17-27:24 2
+28:4 28:4-28:7 2
+28:7 28:4-28:7 2
+28:9 28:9-28:13 2
+28:13 28:9-28:13 2
+29:4 29:4-29:10 2 52:4-52:10 2
+29:10 29:4-29:10 2 52:4-52:10 2
+29:12 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+29:13 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+30:4 30:4-30:11 2 53:4-53:11 2
+30:11 30:4-30:11 2 53:4-53:11 2
+30:13 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+30:14 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+31:4 31:4-31:10 2
+31:10 31:4-31:10 2
+31:12 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+31:13 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+34:2 34:2-34:9 3 38:2-38:9 2
+34:9 34:2-34:9 3 38:2-38:9 2
+35:4 35:4-35:13 2 39:4-39:13 2
+35:13 35:4-35:13 2 39:4-39:13 2
+35:15 34:3-34:9 2 35:15-35:21 2 38:3-38:9 2 39:15-39:21 2
+35:21 34:3-34:9 2 35:15-35:21 2 38:3-38:9 2 39:15-39:21 2
+38:2 34:2-34:9 3 38:2-38:9 2
+38:10 38:10-38:20 2
+38:20 38:10-38:20 2
+39:4 35:4-35:13 2 39:4-39:13 2
+39:13 35:4-35:13 2 39:4-39:13 2
+39:15 34:3-34:9 2 35:15-35:21 2 38:3-38:9 2 39:15-39:21 2
+39:21 34:3-34:9 2 35:15-35:21 2 38:3-38:9 2 39:15-39:21 2
+42:2 42:2-42:9 3
+42:9 42:2-42:9 3
+43:4 43:4-43:19 2
+43:19 43:4-43:19 2
+43:21 42:3-42:9 2 43:21-43:27 2
+43:27 42:3-42:9 2 43:21-43:27 2
+46:2 46:2-46:8 3
+46:8 46:2-46:8 3
+47:4 47:4-47:18 2 58:6-58:20 2
+47:18 47:4-47:18 2 58:6-58:20 2
+47:20 47:20-47:31 2
+47:31 47:20-47:31 2
+50:2 50:2-50:8 3
+50:8 50:2-50:8 3
+51:4 51:4-51:15 2
+51:15 51:4-51:15 2
+51:17 51:17-51:21 2
+51:21 51:17-51:21 2
+52:4 29:4-29:10 2 52:4-52:10 2
+52:10 29:4-29:10 2 52:4-52:10 2
+52:12 52:12-52:17 2 52:20-52:25 2
+52:27 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+53:4 30:4-30:11 2 53:4-53:11 2
+53:11 30:4-30:11 2 53:4-53:11 2
+53:13 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+53:14 29:12-29:13 2 30:13-30:14 2 31:12-31:13 2 52:18-52:19 2 52:26-52:27 2 53:13-53:14 2
+56:3 56:2-64:3 2
+57:4 57:4-57:12 3 61:4-61:12 2
+57:12 57:4-57:12 3 61:4-61:12 2
+58:6 47:4-47:18 2 58:6-58:20 2
+58:20 47:4-47:18 2 58:6-58:20 2
+58:22 58:22-58:28 2
+58:28 58:22-58:28 2
+61:4 57:4-57:12 3 61:4-61:12 2
+61:13 61:13-61:28 2
+61:28 61:13-61:28 2
+62:6 62:6-62:11 2
+
+=== 0 apps/docs/src/components/ContactForm/fields/NumberField.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/ContactForm/fields/TextField.svelte	highlight.txt
+
+=== 2252 apps/docs/src/components/ContactForm/toast/Toast.svelte	highlight.txt
+55:2 55:2-55:7 3
+55:7 55:3-55:7 2
+56:4 56:4-56:19 3 79:43-79:58 2 83:44-83:59 2 87:43-87:58 2
+56:19 56:4-56:19 3 79:43-79:58 2 83:44-83:59 2 87:43-87:58 2
+56:21 56:21-56:24 2
+56:24 56:21-56:24 2
+59:2 59:2-59:9 3
+59:9 59:2-59:9 3
+60:4 60:4-60:13 2
+60:13 60:4-60:13 2
+60:15 60:15-60:16 2
+60:16 60:15-60:16 2
+61:4 61:4-61:11 2
+61:11 61:4-61:11 2
+61:13 61:13-61:18 2 64:9-64:14 2 74:9-74:14 2
+61:18 61:13-61:18 2 64:9-64:14 2 74:9-74:14 2
+62:4 62:4-62:10 2
+62:10 62:4-62:10 2
+62:12 62:12-62:13 2
+62:13 62:12-62:13 2
+63:4 63:4-63:11 2 71:4-71:11 2
+63:11 63:4-63:11 2 71:4-71:11 2
+63:13 63:13-63:17 2 71:13-71:17 2
+63:17 63:13-63:17 2 71:13-71:17 2
+64:4 64:4-64:7 2 74:4-74:7 2
+64:7 64:4-64:7 2 74:4-74:7 2
+64:9 61:13-61:18 2 64:9-64:14 2 74:9-74:14 2
+64:14 61:13-61:18 2 64:9-64:14 2 74:9-74:14 2
+65:4 65:4-65:13 2
+65:13 65:4-65:13 2
+65:15 65:15-65:18 2
+65:18 65:15-65:18 2
+66:4 66:4-66:15 2 72:4-72:15 2
+66:15 66:4-66:15 2 72:4-72:15 2
+66:17 66:17-66:23 2 72:17-72:23 2
+66:23 66:17-66:23 2 72:17-72:23 2
+67:4 67:4-67:19 2
+67:19 67:4-67:19 2
+67:21 67:21-67:34 2
+67:34 67:21-67:34 2
+70:2 70:2-70:6 3
+70:6 70:2-70:6 3
+71:4 63:4-63:11 2 71:4-71:11 2
+71:11 63:4-63:11 2 71:4-71:11 2
+71:13 63:13-63:17 2 71:13-71:17 2
+71:17 63:13-63:17 2 71:13-71:17 2
+72:4 66:4-66:15 2 72:4-72:15 2
+72:15 66:4-66:15 2 72:4-72:15 2
+72:17 66:17-66:23 2 72:17-72:23 2
+72:23 66:17-66:23 2 72:17-72:23 2
+73:4 73:4-73:13 2
+73:13 73:4-73:13 2
+73:15 73:15-73:22 2
+73:22 73:15-73:22 2
+74:4 64:4-64:7 2 74:4-74:7 2
+74:7 64:4-64:7 2 74:4-74:7 2
+74:9 61:13-61:18 2 64:9-64:14 2 74:9-74:14 2
+74:14 61:13-61:18 2 64:9-64:14 2 74:9-74:14 2
+75:4 75:4-75:17 2
+75:17 75:4-75:17 2
+75:19 75:19-75:27 2
+75:27 75:19-75:27 2
+78:2 78:2-78:8 3
+78:8 78:2-78:8 3
+79:4 79:4-79:20 2 83:4-83:20 2 87:4-87:20 2
+79:20 79:4-79:20 2 83:4-83:20 2 87:4-87:20 2
+79:22 79:22-79:25 2 83:22-83:25 2 87:22-87:25 2
+79:60 79:22-79:60 2
+82:2 82:2-82:10 3
+82:10 82:2-82:10 3
+83:4 79:4-79:20 2 83:4-83:20 2 87:4-87:20 2
+83:20 79:4-79:20 2 83:4-83:20 2 87:4-87:20 2
+83:22 79:22-79:25 2 83:22-83:25 2 87:22-87:25 2
+83:61 83:22-83:61 2
+86:2 86:2-86:7 3
+86:7 86:2-86:7 3
+87:4 79:4-79:20 2 83:4-83:20 2 87:4-87:20 2
+87:20 79:4-79:20 2 83:4-83:20 2 87:4-87:20 2
+87:22 79:22-79:25 2 83:22-83:25 2 87:22-87:25 2
+87:60 87:22-87:60 2
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Example/CodeExplorer.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Example/CodeWrapper.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Example/Directory.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Example/File.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Example/OpenInStackblitz.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Example/SvelteWrapper.svelte	highlight.txt
+
+=== 503 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	highlight.txt
+9:2 9:2-9:21 3
+9:21 9:2-9:21 3
+10:4 10:4-10:10 2
+10:10 10:4-10:10 2
+10:12 10:12-10:13 2
+10:13 10:12-10:13 2
+13:2 13:2-13:5 3
+13:5 13:2-13:5 3
+14:4 14:4-14:12 2
+14:12 14:4-14:12 2
+14:14 14:14-14:22 2
+14:22 14:14-14:22 2
+15:4 15:4-15:10 2
+15:10 15:4-15:10 2
+15:12 15:12-15:16 2 16:11-16:15 2
+15:16 15:12-15:16 2 16:11-16:15 2
+16:4 16:4-16:9 2
+16:9 16:4-16:9 2
+16:11 15:12-15:16 2 16:11-16:15 2
+16:15 15:12-15:16 2 16:11-16:15 2
+17:4 17:4-17:20 2
+17:20 17:4-17:20 2
+17:22 17:22-17:29 2
+17:29 17:22-17:29 2
+
+=== 0 apps/docs/src/components/Hero/AnimatableCube.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/AnimatableStarField.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/FadeOut.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/HeroWrapper.svelte	highlight.txt
+
+=== 1022 apps/docs/src/components/Hero/Intro/Intro.svelte	highlight.txt
+126:3 126:2-126:12 3
+128:6 128:6-128:13 2
+128:13 128:6-128:13 2
+128:15 128:15-128:16 2 132:49-132:50 2 135:54-135:55 2 138:54-138:55 2
+128:16 128:15-128:16 2 132:49-132:50 2 135:54-135:55 2 138:54-138:55 2
+131:2 131:2-131:10 3
+131:10 131:2-131:10 3
+132:4 132:4-132:13 2 135:4-135:13 2 138:4-138:13 2
+132:13 132:4-132:13 2 135:4-135:13 2 138:4-138:13 2
+132:15 126:13-126:25 3 132:15-132:27 2 135:15-135:27 2 138:15-138:27 2
+132:68 132:60-132:68 2 135:65-135:73 2 138:65-138:73 2
+134:2 134:2-134:10 3
+134:10 134:2-134:10 3
+135:4 132:4-132:13 2 135:4-135:13 2 138:4-138:13 2
+135:13 132:4-132:13 2 135:4-135:13 2 138:4-138:13 2
+135:15 126:13-126:25 3 132:15-132:27 2 135:15-135:27 2 138:15-138:27 2
+135:73 132:60-132:68 2 135:65-135:73 2 138:65-138:73 2
+137:2 137:2-137:10 3
+137:10 137:2-137:10 3
+138:4 132:4-132:13 2 135:4-135:13 2 138:4-138:13 2
+138:13 132:4-132:13 2 135:4-135:13 2 138:4-138:13 2
+138:15 126:13-126:25 3 132:15-132:27 2 135:15-135:27 2 138:15-138:27 2
+138:73 132:60-132:68 2 135:65-135:73 2 138:65-138:73 2
+
+=== 0 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/KeyboardControls.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/PostProcessing.svelte	highlight.txt
+
+=== 853 apps/docs/src/components/Hero/Reveal.svelte	highlight.txt
+24:2 24:2-24:9 3
+24:9 24:2-24:9 3
+25:4 25:4-25:11 3 26:22-26:29 2 31:74-31:81 2
+25:11 25:4-25:11 3 26:22-26:29 2 31:74-31:81 2
+25:13 25:13-25:17 2 26:13-26:17 2
+25:41 25:13-25:41 2
+26:4 26:4-26:11 3 31:48-31:55 2
+26:11 26:4-26:11 3 31:48-31:55 2
+26:13 25:13-25:17 2 26:13-26:17 2
+26:38 26:13-26:38 2
+27:4 27:4-27:17 2
+27:17 27:4-27:17 2
+27:19 27:19-27:25 2 28:29-28:35 2 29:29-29:35 2
+27:25 27:19-27:25 2 28:29-28:35 2 29:29-29:35 2
+28:4 28:4-28:27 2
+28:27 28:4-28:27 2
+28:29 27:19-27:25 2 28:29-28:35 2 29:29-29:35 2
+28:35 27:19-27:25 2 28:29-28:35 2 29:29-29:35 2
+29:4 29:4-29:27 2
+29:27 29:4-29:27 2
+29:29 27:19-27:25 2 28:29-28:35 2 29:29-29:35 2
+29:35 27:19-27:25 2 28:29-28:35 2 29:29-29:35 2
+30:4 30:4-30:13 2
+30:13 30:4-30:13 2
+30:15 30:15-30:20 2
+30:20 30:15-30:20 2
+31:4 31:4-31:14 2
+31:14 31:4-31:14 2
+31:16 31:16-31:31 2
+31:83 31:16-31:83 2
+
+=== 0 apps/docs/src/components/Hero/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/ScrollSheet.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/StarField/StarField.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/TextEffect.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/Trigger.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	highlight.txt
+
+=== 111 apps/docs/src/components/Icons/inline/Discord.svelte	highlight.txt
+13:2 13:2-13:5 3
+13:5 13:2-13:5 3
+14:4 14:4-14:11 2
+14:11 14:4-14:11 2
+14:13 14:13-14:25 2
+14:25 14:13-14:25 2
+
+=== 111 apps/docs/src/components/Icons/inline/Github.svelte	highlight.txt
+13:2 13:2-13:5 3
+13:5 13:2-13:5 3
+14:4 14:4-14:11 2
+14:11 14:4-14:11 2
+14:13 14:13-14:25 2
+14:25 14:13-14:25 2
+
+=== 0 apps/docs/src/components/Intro/IntroExample.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Menu/BurgerIcon.svelte	highlight.txt
+
+=== 424 apps/docs/src/components/Menu/Details.svelte	highlight.txt
+68:2 68:2-68:9 2 71:2-71:9 2
+68:12 68:12-68:19 2 71:12-71:19 2
+68:19 68:12-68:19 2 71:12-71:19 2
+69:4 69:4-69:14 2
+69:14 69:4-69:14 2
+69:16 69:16-69:20 2 72:13-72:17 2
+69:20 69:16-69:20 2 72:13-72:17 2
+71:2 68:2-68:9 2 71:2-71:9 2
+71:12 68:12-68:19 2 71:12-71:19 2
+71:19 68:12-68:19 2 71:12-71:19 2
+71:43 71:21-71:43 2
+72:4 72:4-72:11 2
+72:11 72:4-72:11 2
+72:13 69:16-69:20 2 72:13-72:17 2
+72:17 69:16-69:20 2 72:13-72:17 2
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Menu/MobileDocsNav.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Menu/MobileMainNav.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Menu/MobileNav.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	highlight.txt
+
+=== 0 apps/docs/src/components/Search/Search.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:16 2
+13:16 13:12-13:16 2
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	highlight.txt
+15:2 15:2-15:5 3
+15:5 15:2-15:5 3
+16:4 16:4-16:10 2
+16:10 16:4-16:10 2
+16:12 16:12-16:16 2
+16:16 16:12-16:16 2
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	highlight.txt
+16:2 16:2-16:5 3
+16:5 16:2-16:5 3
+17:4 17:4-17:10 2
+17:10 17:4-17:10 2
+17:12 17:12-17:16 2
+17:16 17:12-17:16 2
+
+=== 111 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	highlight.txt
+21:2 21:2-21:5 3
+21:5 21:2-21:5 3
+22:4 22:4-22:10 2
+22:10 22:4-22:10 2
+22:12 22:12-22:16 2
+22:16 22:12-22:16 2
+
+=== 111 apps/docs/src/examples/animation/transitions/App.svelte	highlight.txt
+40:2 40:2-40:5 3
+40:5 40:2-40:5 3
+41:4 41:4-41:10 2
+41:10 41:4-41:10 2
+41:12 41:12-41:16 2
+41:16 41:12-41:16 2
+
+=== 0 apps/docs/src/examples/animation/transitions/Character.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/animation/transitions/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/blog/gltf/App.svelte	highlight.txt
+71:2 71:2-71:5 3
+71:5 71:2-71:5 3
+72:4 72:4-72:10 2
+72:10 72:4-72:10 2
+72:12 72:12-72:16 2
+72:16 72:12-72:16 2
+
+=== 0 apps/docs/src/examples/blog/gltf/Mesh.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/blog/gltf/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/align/App.svelte	highlight.txt
+63:2 63:2-63:5 3
+63:5 63:2-63:5 3
+64:4 64:4-64:10 2
+64:10 64:4-64:10 2
+64:12 64:12-64:16 2
+64:16 64:12-64:16 2
+
+=== 0 apps/docs/src/examples/extras/align/Scene.svelte	highlight.txt
+
+=== 188 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:20 2
+13:20 13:4-13:20 2
+13:22 13:22-13:27 2
+13:27 13:22-13:27 2
+14:4 14:4-14:10 2
+14:10 14:4-14:10 2
+14:12 14:12-14:16 2
+14:16 14:12-14:16 2
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	highlight.txt
+18:2 18:2-18:5 3
+18:5 18:2-18:5 3
+19:4 19:4-19:10 2
+19:10 19:4-19:10 2
+19:12 19:12-19:16 2
+19:16 19:12-19:16 2
+
+=== 0 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	highlight.txt
+108:2 108:2-108:5 3
+108:5 108:2-108:5 3
+109:4 109:4-109:10 2
+109:10 109:4-109:10 2
+109:12 109:12-109:16 2
+109:16 109:12-109:16 2
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	highlight.txt
+36:2 36:2-36:5 3
+36:5 36:2-36:5 3
+37:4 37:4-37:10 2
+37:10 37:4-37:10 2
+37:12 37:12-37:16 2
+37:16 37:12-37:16 2
+
+=== 0 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/backdrop/App.svelte	highlight.txt
+51:2 51:2-51:5 3
+51:5 51:2-51:5 3
+52:4 52:4-52:10 2
+52:10 52:4-52:10 2
+52:12 52:12-52:16 2
+52:16 52:12-52:16 2
+
+=== 0 apps/docs/src/examples/extras/backdrop/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	highlight.txt
+25:2 25:2-25:5 3
+25:5 25:2-25:5 3
+26:4 26:4-26:10 2
+26:10 26:4-26:10 2
+26:12 26:12-26:16 2
+26:16 26:12-26:16 2
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:16 2
+13:16 13:12-13:16 2
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/billboard/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/bounds/App.svelte	highlight.txt
+72:2 72:2-72:5 3
+72:5 72:2-72:5 3
+73:4 73:4-73:10 2
+73:10 73:4-73:10 2
+73:12 73:12-73:16 2
+73:16 73:12-73:16 2
+
+=== 0 apps/docs/src/examples/extras/bounds/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/points/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/camera-controls/Scene.svelte	highlight.txt
+
+=== 188 apps/docs/src/examples/extras/contact-shadows/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:16 2
+13:16 13:12-13:16 2
+14:4 14:4-14:20 2
+14:20 14:4-14:20 2
+14:22 14:22-14:25 2
+14:44 14:22-14:44 2
+
+=== 0 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/csm/App.svelte	highlight.txt
+55:2 55:2-55:5 3
+55:5 55:2-55:5 3
+56:4 56:4-56:10 2
+56:10 56:4-56:10 2
+56:12 56:12-56:16 2
+56:16 56:12-56:16 2
+
+=== 0 apps/docs/src/examples/extras/csm/Scene.svelte	highlight.txt
+
+=== 123 apps/docs/src/examples/extras/cube-camera/App.svelte	highlight.txt
+99:2 99:2-99:5 3
+99:5 99:2-99:5 3
+100:4 100:4-100:10 2
+100:10 100:4-100:10 2
+100:12 100:12-100:16 2
+100:16 100:12-100:16 2
+
+=== 0 apps/docs/src/examples/extras/cube-camera/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	highlight.txt
+87:2 87:2-87:5 3
+87:5 87:2-87:5 3
+88:4 88:4-88:10 2
+88:10 88:4-88:10 2
+88:12 88:12-88:16 2
+88:16 88:12-88:16 2
+
+=== 0 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/decal/App.svelte	highlight.txt
+39:2 39:2-39:5 3
+39:5 39:2-39:5 3
+40:4 40:4-40:10 2
+40:10 40:4-40:10 2
+40:12 40:12-40:16 2
+40:16 40:12-40:16 2
+
+=== 0 apps/docs/src/examples/extras/decal/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/detailed/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:16 2
+13:16 13:12-13:16 2
+
+=== 0 apps/docs/src/examples/extras/detailed/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/edges/Scene.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/environment/basic/App.svelte	highlight.txt
+122:2 122:2-122:5 3
+122:5 122:2-122:5 3
+123:4 123:4-123:10 2
+123:10 123:4-123:10 2
+123:12 123:12-123:16 2
+123:16 123:12-123:16 2
+
+=== 0 apps/docs/src/examples/extras/environment/basic/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	highlight.txt
+25:2 25:2-25:5 3
+25:5 25:2-25:5 3
+26:4 26:4-26:10 2
+26:10 26:4-26:10 2
+26:12 26:12-26:16 2
+26:16 26:12-26:16 2
+
+=== 0 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	highlight.txt
+48:2 48:2-48:5 3
+48:5 48:2-48:5 3
+49:4 49:4-49:10 2
+49:10 49:4-49:10 2
+49:12 49:12-49:16 2
+49:16 49:12-49:16 2
+
+=== 0 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/float/Blob.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/float/Scene.svelte	highlight.txt
+
+=== 457 apps/docs/src/examples/extras/gizmo/App.svelte	highlight.txt
+128:2 128:2-128:5 3
+128:5 128:2-128:5 3
+129:4 129:4-129:12 2
+129:12 129:4-129:12 2
+129:14 129:14-129:22 2
+129:22 129:14-129:22 2
+130:4 130:4-130:10 2
+130:10 130:4-130:10 2
+130:12 130:12-130:16 2 131:11-131:15 2
+130:16 130:12-130:16 2 131:11-131:15 2
+131:4 131:4-131:9 2
+131:9 131:4-131:9 2
+131:11 130:12-130:16 2 131:11-131:15 2
+131:15 130:12-130:16 2 131:11-131:15 2
+132:4 132:4-132:20 2
+132:20 132:4-132:20 2
+132:22 132:22-132:25 2
+132:37 132:22-132:37 2
+
+=== 0 apps/docs/src/examples/extras/gizmo/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/gltf/Scene.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	highlight.txt
+195:2 195:2-195:5 3
+195:5 195:2-195:5 3
+196:4 196:4-196:10 2
+196:10 196:4-196:10 2
+196:12 196:12-196:16 2
+196:16 196:12-196:16 2
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	highlight.txt
+194:2 194:2-194:5 3
+194:5 194:2-194:5 3
+195:4 195:4-195:10 2
+195:10 195:4-195:10 2
+195:12 195:12-195:16 2
+195:16 195:12-195:16 2
+
+=== 0 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/grid/App.svelte	highlight.txt
+273:2 273:2-273:5 3
+273:5 273:2-273:5 3
+274:4 274:4-274:10 2
+274:10 274:4-274:10 2
+274:12 274:12-274:16 2
+274:16 274:12-274:16 2
+
+=== 0 apps/docs/src/examples/extras/grid/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/html/basic/App.svelte	highlight.txt
+22:2 22:2-22:5 3
+22:5 22:2-22:5 3
+23:4 23:4-23:10 2
+23:10 23:4-23:10 2
+23:12 23:12-23:16 2
+23:16 23:12-23:16 2
+
+=== 0 apps/docs/src/examples/extras/html/basic/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/html/phone/Geometries.svelte	highlight.txt
+
+=== 419 apps/docs/src/examples/extras/html/phone/Scene.svelte	highlight.txt
+79:2 79:2-79:16 3
+79:16 79:2-79:16 3
+80:4 80:4-80:10 2
+80:10 80:4-80:10 2
+80:12 80:12-80:17 2
+80:17 80:12-80:17 2
+81:4 81:4-81:9 2
+81:9 81:4-81:9 2
+81:11 81:11-81:16 2
+81:16 81:11-81:16 2
+82:4 82:4-82:17 2
+82:17 82:4-82:17 2
+82:19 82:19-82:23 2
+82:23 82:19-82:23 2
+83:4 83:4-83:12 2
+83:12 83:4-83:12 2
+83:14 83:14-83:20 2
+83:20 83:14-83:20 2
+84:4 84:4-84:10 2
+84:10 84:4-84:10 2
+84:12 84:12-84:15 2
+84:40 84:22-84:40 2
+
+=== 0 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/hud/simple/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/image-material/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/instanced-sprite/App.svelte	highlight.txt
+33:2 33:2-33:5 3
+33:5 33:2-33:5 3
+34:4 34:4-34:10 2
+34:10 34:4-34:10 2
+34:12 34:12-34:16 2
+34:16 34:12-34:16 2
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/interactivity/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/mask/App.svelte	highlight.txt
+17:2 17:2-17:5 3
+17:5 17:2-17:5 3
+18:4 18:4-18:10 2
+18:10 18:4-18:10 2
+18:12 18:12-18:16 2
+18:16 18:12-18:16 2
+
+=== 0 apps/docs/src/examples/extras/mask/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/mesh-bounds/App.svelte	highlight.txt
+25:2 25:2-25:5 3
+25:5 25:2-25:5 3
+26:4 26:4-26:10 2
+26:10 26:4-26:10 2
+26:12 26:12-26:16 2
+26:16 26:12-26:16 2
+
+=== 0 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/meshline-geometry/App.svelte	highlight.txt
+47:2 47:2-47:5 3
+47:5 47:2-47:5 3
+48:4 48:4-48:10 2
+48:10 48:4-48:10 2
+48:12 48:12-48:16 2
+48:16 48:12-48:16 2
+
+=== 0 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	highlight.txt
+65:2 65:2-65:5 3
+65:5 65:2-65:5 3
+66:4 66:4-66:10 2
+66:10 66:4-66:10 2
+66:12 66:12-66:16 2
+66:16 66:12-66:16 2
+
+=== 0 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	highlight.txt
+
+=== 395 apps/docs/src/examples/extras/orbit-controls/App.svelte	highlight.txt
+43:2 43:2-43:5 3
+43:5 43:2-43:5 3
+44:4 44:4-44:12 2
+44:12 44:4-44:12 2
+44:14 44:14-44:22 2
+44:22 44:14-44:22 2
+45:4 45:4-45:10 2
+45:10 45:4-45:10 2
+45:12 45:12-45:16 2 46:11-46:15 2
+45:16 45:12-45:16 2 46:11-46:15 2
+46:4 46:4-46:9 2
+46:9 46:4-46:9 2
+46:11 45:12-45:16 2 46:11-46:15 2
+46:15 45:12-45:16 2 46:11-46:15 2
+47:4 47:4-47:20 2
+47:20 47:4-47:20 2
+47:22 47:22-47:25 2
+47:37 47:22-47:37 2
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/outlines/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/perf-monitor/App.svelte	highlight.txt
+14:2 14:2-14:5 3
+14:5 14:2-14:5 3
+15:4 15:4-15:10 2
+15:10 15:4-15:10 2
+15:12 15:12-15:16 2
+15:16 15:12-15:16 2
+
+=== 0 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/points-material/Scene.svelte	highlight.txt
+
+=== 188 apps/docs/src/examples/extras/portals/basic/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:16 2
+13:16 13:12-13:16 2
+14:4 14:4-14:20 2
+14:20 14:4-14:20 2
+14:22 14:22-14:25 2
+14:43 14:22-14:43 2
+
+=== 0 apps/docs/src/examples/extras/portals/basic/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/portals/helper/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Button.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Disc.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	highlight.txt
+25:2 25:2-25:5 3
+25:5 25:2-25:5 3
+26:4 26:4-26:10 2
+26:10 26:4-26:10 2
+26:12 26:12-26:16 2
+26:16 26:12-26:16 2
+
+=== 0 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/resize/plugin/App.svelte	highlight.txt
+34:2 34:2-34:5 3
+34:5 34:2-34:5 3
+35:4 35:4-35:10 2
+35:10 35:4-35:10 2
+35:12 35:12-35:16 2
+35:16 35:12-35:16 2
+
+=== 0 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/shadow-alpha/App.svelte	highlight.txt
+45:2 45:2-45:5 3
+45:5 45:2-45:5 3
+46:4 46:4-46:10 2
+46:10 46:4-46:10 2
+46:12 46:12-46:16 2
+46:16 46:12-46:16 2
+
+=== 0 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/shadow-material/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/sky/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/sky/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/soft-shadows/App.svelte	highlight.txt
+54:2 54:2-54:5 3
+54:5 54:2-54:5 3
+55:4 55:4-55:10 2
+55:10 55:4-55:10 2
+55:12 55:12-55:16 2
+55:16 55:12-55:16 2
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/sparkles/Sphere.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/stars/App.svelte	highlight.txt
+111:2 111:2-111:5 3
+111:5 111:2-111:5 3
+112:4 112:4-112:10 2
+112:10 112:4-112:10 2
+112:12 112:12-112:16 2
+112:16 112:12-112:16 2
+
+=== 0 apps/docs/src/examples/extras/stars/Scene.svelte	highlight.txt
+
+=== 188 apps/docs/src/examples/extras/suspense/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:16 2
+13:16 13:12-13:16 2
+14:4 14:4-14:20 2
+14:20 14:4-14:20 2
+14:22 14:22-14:27 2
+14:27 14:22-14:27 2
+
+=== 0 apps/docs/src/examples/extras/suspense/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Spaceship.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/Star.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/svg/App.svelte	highlight.txt
+31:2 31:2-31:5 3
+31:5 31:2-31:5 3
+32:4 32:4-32:10 2
+32:10 32:4-32:10 2
+32:12 32:12-32:16 2
+32:16 32:12-32:16 2
+
+=== 0 apps/docs/src/examples/extras/svg/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	highlight.txt
+91:2 91:2-91:5 3
+91:5 91:2-91:5 3
+92:4 92:4-92:10 2
+92:10 92:4-92:10 2
+92:12 92:12-92:16 2
+92:16 92:12-92:16 2
+
+=== 0 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	highlight.txt
+
+=== 218 apps/docs/src/examples/extras/text/App.svelte	highlight.txt
+233:2 233:2-233:5 3
+233:5 233:2-233:5 3
+234:4 234:4-234:10 2
+234:10 234:4-234:10 2
+234:12 234:12-234:16 2
+234:16 234:12-234:16 2
+235:4 235:4-235:20 2
+235:20 235:4-235:20 2
+235:22 235:22-235:25 2
+235:41 235:22-235:41 2
+
+=== 0 apps/docs/src/examples/extras/text/Scene.svelte	highlight.txt
+
+=== 395 apps/docs/src/examples/extras/trackball-controls/App.svelte	highlight.txt
+40:2 40:2-40:5 3
+40:5 40:2-40:5 3
+41:4 41:4-41:12 2
+41:12 41:4-41:12 2
+41:14 41:14-41:22 2
+41:22 41:14-41:22 2
+42:4 42:4-42:10 2
+42:10 42:4-42:10 2
+42:12 42:12-42:16 2 43:11-43:15 2
+42:16 42:12-42:16 2 43:11-43:15 2
+43:4 43:4-43:9 2
+43:9 43:4-43:9 2
+43:11 42:12-42:16 2 43:11-43:15 2
+43:15 42:12-42:16 2 43:11-43:15 2
+44:4 44:4-44:20 2
+44:20 44:4-44:20 2
+44:22 44:22-44:25 2
+44:37 44:22-44:37 2
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	highlight.txt
+
+=== 395 apps/docs/src/examples/extras/transform-controls/App.svelte	highlight.txt
+27:2 27:2-27:5 3
+27:5 27:2-27:5 3
+28:4 28:4-28:12 2
+28:12 28:4-28:12 2
+28:14 28:14-28:22 2
+28:22 28:14-28:22 2
+29:4 29:4-29:10 2
+29:10 29:4-29:10 2
+29:12 29:12-29:16 2 30:11-30:15 2
+29:16 29:12-29:16 2 30:11-30:15 2
+30:4 30:4-30:9 2
+30:9 30:4-30:9 2
+30:11 29:12-29:16 2 30:11-30:15 2
+30:15 29:12-29:16 2 30:11-30:15 2
+31:4 31:4-31:20 2
+31:20 31:4-31:20 2
+31:22 31:22-31:25 2
+31:37 31:22-31:37 2
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/transform-controls/Settings.svelte	highlight.txt
+
+=== 355 apps/docs/src/examples/extras/transitions/App.svelte	highlight.txt
+37:2 37:2-37:15 3
+37:15 37:2-37:15 3
+38:4 38:4-38:10 2
+38:10 38:4-38:10 2
+38:12 38:12-38:13 2
+38:13 38:12-38:13 2
+41:2 41:2-41:5 3
+41:5 41:2-41:5 3
+42:4 42:4-42:9 2
+42:9 42:4-42:9 2
+42:11 42:11-42:15 2 43:12-43:16 2
+42:15 42:11-42:15 2 43:12-43:16 2
+43:4 43:4-43:10 2
+43:10 43:4-43:10 2
+43:12 42:11-42:15 2 43:12-43:16 2
+43:16 42:11-42:15 2 43:12-43:16 2
+
+=== 0 apps/docs/src/examples/extras/transitions/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/use-cursor/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/use-fbo/Scene.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/use-follow/App.svelte	highlight.txt
+312:2 312:2-312:5 3
+312:5 312:2-312:5 3
+313:4 313:4-313:10 2
+313:10 313:4-313:10 2
+313:12 313:12-313:16 2
+313:16 313:12-313:16 2
+
+=== 0 apps/docs/src/examples/extras/use-follow/Character.svelte	highlight.txt
+
+=== 2687 apps/docs/src/examples/extras/use-follow/Scene.svelte	highlight.txt
+280:2 280:2-280:10 3
+280:10 280:2-280:10 3
+281:4 281:4-281:15 2 306:4-306:15 2
+281:15 281:4-281:15 2 306:4-306:15 2
+281:17 281:17-281:24 2
+281:47 281:37-281:47 2
+282:4 282:4-282:9 2
+282:9 282:4-282:9 2
+282:11 282:11-282:16 2
+282:16 282:11-282:16 2
+283:4 283:4-283:14 2
+283:14 283:4-283:14 2
+283:16 283:16-283:22 2 298:17-298:23 2 299:21-299:27 2
+283:22 283:16-283:22 2 298:17-298:23 2 299:21-299:27 2
+284:4 284:4-284:15 2
+284:15 284:4-284:15 2
+284:17 284:17-284:21 2 285:20-285:24 2
+284:21 284:17-284:21 2 285:20-285:24 2
+285:4 285:4-285:18 2
+285:18 285:4-285:18 2
+285:20 284:17-284:21 2 285:20-285:24 2
+285:24 284:17-284:21 2 285:20-285:24 2
+286:4 286:4-286:9 2
+286:9 286:4-286:9 2
+286:11 286:11-286:16 2
+286:16 286:11-286:16 2
+287:4 287:4-287:15 2
+287:15 287:4-287:15 2
+287:17 287:17-287:18 2 287:32-287:33 2 287:35-287:36 2 287:38-287:39 2 293:12-293:13 2 293:14-293:15 2
+287:45 287:27-287:45 2
+290:2 290:2-290:7 3
+290:7 290:2-290:7 3
+291:4 291:4-291:13 2 301:4-301:13 2 312:4-312:13 2
+291:13 291:4-291:13 2 301:4-301:13 2 312:4-312:13 2
+291:15 291:15-291:19 2 301:15-301:19 2
+291:19 291:15-291:19 2 301:15-301:19 2
+292:4 292:4-292:11 2 302:4-302:11 2
+292:11 292:4-292:11 2 302:4-302:11 2
+292:13 292:13-292:16 2 302:13-302:16 2 320:35-320:38 2
+292:16 292:13-292:16 2 302:13-302:16 2 320:35-320:38 2
+293:4 293:4-293:10 2
+293:10 293:4-293:10 2
+293:12 287:17-287:18 2 287:32-287:33 2 287:35-287:36 2 287:38-287:39 2 293:12-293:13 2 293:14-293:15 2
+293:19 293:16-293:19 2 311:16-311:19 2 314:19-314:22 2
+296:2 296:2-296:8 3
+296:8 296:2-296:8 3
+297:4 297:4-297:11 2 310:4-310:11 2
+297:11 297:4-297:11 2 310:4-310:11 2
+297:13 297:13-297:17 2
+297:17 297:13-297:17 2
+298:4 298:4-298:15 2
+298:15 298:4-298:15 2
+298:17 283:16-283:22 2 298:17-298:23 2 299:21-299:27 2
+298:23 283:16-283:22 2 298:17-298:23 2 299:21-299:27 2
+299:4 299:4-299:19 2
+299:19 299:4-299:19 2
+299:21 283:16-283:22 2 298:17-298:23 2 299:21-299:27 2
+299:27 283:16-283:22 2 298:17-298:23 2 299:21-299:27 2
+300:4 300:4-300:7 2
+300:7 300:4-300:7 2
+300:9 300:9-300:12 2
+300:12 300:9-300:12 2
+301:4 291:4-291:13 2 301:4-301:13 2 312:4-312:13 2
+301:13 291:4-291:13 2 301:4-301:13 2 312:4-312:13 2
+301:15 291:15-291:19 2 301:15-301:19 2
+301:19 291:15-291:19 2 301:15-301:19 2
+302:4 292:4-292:11 2 302:4-302:11 2
+302:11 292:4-292:11 2 302:4-302:11 2
+302:13 292:13-292:16 2 302:13-302:16 2 320:35-320:38 2
+302:16 292:13-292:16 2 302:13-302:16 2 320:35-320:38 2
+305:2 305:2-305:8 3
+305:8 305:2-305:8 3
+306:4 281:4-281:15 2 306:4-306:15 2
+306:15 281:4-281:15 2 306:4-306:15 2
+306:17 306:17-306:33 2
+306:44 306:35-306:44 2
+309:2 309:2-309:8 3
+309:8 309:2-309:8 3
+310:4 297:4-297:11 2 310:4-310:11 2
+310:11 297:4-297:11 2 310:4-310:11 2
+
+=== 111 apps/docs/src/examples/extras/use-gamepad/App.svelte	highlight.txt
+91:2 91:2-91:5 3
+91:5 91:2-91:5 3
+92:4 92:4-92:10 2
+92:10 92:4-92:10 2
+92:12 92:12-92:16 2
+92:16 92:12-92:16 2
+
+=== 1807 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	highlight.txt
+335:2 335:2-335:9 3
+335:9 335:2-335:9 3
+336:4 336:4-336:14 2
+336:14 336:4-336:14 2
+336:16 336:16-336:20 2
+336:20 336:16-336:20 2
+337:4 337:4-337:11 2
+337:11 337:4-337:11 2
+337:13 337:13-337:17 2
+337:17 337:13-337:17 2
+338:4 338:4-338:17 2
+338:17 338:4-338:17 2
+338:19 338:19-338:25 2
+338:25 338:19-338:25 2
+339:4 339:4-339:15 2
+339:15 339:4-339:15 2
+339:17 339:17-339:24 2
+339:47 339:37-339:47 2
+340:4 340:4-340:15 2
+340:15 340:4-340:15 2
+340:17 340:17-340:21 2 341:20-341:24 2
+340:21 340:17-340:21 2 341:20-341:24 2
+341:4 341:4-341:18 2
+341:18 341:4-341:18 2
+341:20 340:17-340:21 2 341:20-341:24 2
+341:24 340:17-340:21 2 341:20-341:24 2
+344:2 344:2-344:8 3
+344:8 344:2-344:8 3
+345:4 345:4-345:12 2
+345:12 345:4-345:12 2
+345:14 345:14-345:15 2 346:17-346:18 2
+345:15 345:14-345:15 2 346:17-346:18 2
+346:4 346:4-346:15 2
+346:15 346:4-346:15 2
+346:17 345:14-345:15 2 346:17-346:18 2
+346:18 345:14-345:15 2 346:17-346:18 2
+347:4 347:4-347:13 2
+347:13 347:4-347:13 2
+347:15 347:15-347:19 2
+347:19 347:15-347:19 2
+348:4 348:4-348:11 2
+348:11 348:4-348:11 2
+348:13 348:13-348:16 2
+348:20 348:17-348:20 2
+349:4 349:4-349:17 2
+349:17 349:4-349:17 2
+349:19 349:19-349:22 2
+349:22 349:19-349:22 2
+350:4 350:4-350:15 2
+350:15 350:4-350:15 2
+350:17 350:17-350:20 2
+350:20 350:17-350:20 2
+351:4 351:4-351:9 2
+351:9 351:4-351:9 2
+351:11 351:11-351:16 2
+351:16 351:11-351:16 2
+352:4 352:4-352:15 2
+352:15 352:4-352:15 2
+352:17 352:17-352:23 2
+352:23 352:17-352:23 2
+355:2 355:2-355:15 3
+355:15 355:2-355:15 3
+356:4 356:4-356:14 2 360:4-360:14 2
+356:14 356:4-356:14 2 360:4-360:14 2
+356:16 356:16-356:20 2 360:16-360:20 2
+356:37 356:16-356:37 2
+359:2 359:2-359:16 3
+359:16 359:2-359:16 3
+360:4 356:4-356:14 2 360:4-360:14 2
+360:14 356:4-356:14 2 360:4-360:14 2
+360:16 356:16-356:20 2 360:16-360:20 2
+360:37 360:16-360:37 2
+
+=== 111 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	highlight.txt
+56:2 56:2-56:5 3
+56:5 56:2-56:5 3
+57:4 57:4-57:10 2
+57:10 57:4-57:10 2
+57:12 57:12-57:16 2
+57:16 57:12-57:16 2
+
+=== 0 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/use-gltf/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/extras/use-input-map/App.svelte	highlight.txt
+40:2 40:2-40:5 3
+40:5 40:2-40:5 3
+41:4 41:4-41:10 2
+41:10 41:4-41:10 2
+41:12 41:12-41:16 2
+41:16 41:12-41:16 2
+
+=== 0 apps/docs/src/examples/extras/use-input-map/Character.svelte	highlight.txt
+
+=== 2396 apps/docs/src/examples/extras/use-input-map/Scene.svelte	highlight.txt
+167:2 167:2-167:10 3
+167:10 167:2-167:10 3
+168:4 168:4-168:15 2 196:4-196:15 2
+168:15 168:4-168:15 2 196:4-196:15 2
+168:17 168:17-168:24 2
+168:47 168:37-168:47 2
+169:4 169:4-169:9 2
+169:9 169:4-169:9 2
+169:11 169:11-169:16 2
+169:16 169:11-169:16 2
+170:4 170:4-170:14 2
+170:14 170:4-170:14 2
+170:16 170:16-170:22 2 184:17-184:23 2 185:21-185:27 2
+170:22 170:16-170:22 2 184:17-184:23 2 185:21-185:27 2
+171:4 171:4-171:15 2
+171:15 171:4-171:15 2
+171:17 171:17-171:21 2 172:20-172:24 2
+171:21 171:17-171:21 2 172:20-172:24 2
+172:4 172:4-172:18 2
+172:18 172:4-172:18 2
+172:20 171:17-171:21 2 172:20-172:24 2
+172:24 171:17-171:21 2 172:20-172:24 2
+173:4 173:4-173:9 2
+173:9 173:4-173:9 2
+173:11 173:11-173:16 2
+173:16 173:11-173:16 2
+176:2 176:2-176:7 3
+176:7 176:2-176:7 3
+177:4 177:4-177:13 2 187:4-187:13 2 202:4-202:13 2
+177:13 177:4-177:13 2 187:4-187:13 2 202:4-202:13 2
+177:15 177:15-177:19 2
+177:19 177:15-177:19 2
+178:4 178:4-178:11 2 191:4-191:11 2
+178:11 178:4-178:11 2 191:4-191:11 2
+178:13 178:13-178:16 2
+178:16 178:13-178:16 2
+179:4 179:4-179:10 2
+179:10 179:4-179:10 2
+179:12 179:12-179:13 2 179:14-179:15 2 210:30-210:31 2
+179:19 179:16-179:19 2
+182:2 182:2-182:7 3
+182:7 182:2-182:7 3
+183:4 183:4-183:11 2 200:4-200:11 2
+183:11 183:4-183:11 2 200:4-200:11 2
+183:13 183:13-183:17 2
+183:17 183:13-183:17 2
+184:4 184:4-184:15 2
+184:15 184:4-184:15 2
+184:17 170:16-170:22 2 184:17-184:23 2 185:21-185:27 2
+184:23 170:16-170:22 2 184:17-184:23 2 185:21-185:27 2
+185:4 185:4-185:19 2
+185:19 185:4-185:19 2
+185:21 170:16-170:22 2 184:17-184:23 2 185:21-185:27 2
+185:27 170:16-170:22 2 184:17-184:23 2 185:21-185:27 2
+186:4 186:4-186:7 2
+186:7 186:4-186:7 2
+186:9 186:9-186:12 2 201:16-201:19 2
+186:12 186:9-186:12 2 201:16-201:19 2
+187:4 177:4-177:13 2 187:4-187:13 2 202:4-202:13 2
+187:13 177:4-177:13 2 187:4-187:13 2 202:4-202:13 2
+187:15 187:15-187:19 2
+187:19 187:15-187:19 2
+190:2 190:2-190:8 3
+190:8 190:2-190:8 3
+191:4 178:4-178:11 2 191:4-191:11 2
+191:11 178:4-178:11 2 191:4-191:11 2
+191:13 191:13-191:16 2
+191:16 191:13-191:16 2
+192:4 192:4-192:15 2 205:4-205:15 2
+192:15 192:4-192:15 2 205:4-205:15 2
+192:17 192:17-192:20 2 205:17-205:20 2
+192:20 192:17-192:20 2 205:17-205:20 2
+195:2 195:2-195:8 3
+195:8 195:2-195:8 3
+196:4 168:4-168:15 2 196:4-196:15 2
+196:15 168:4-168:15 2 196:4-196:15 2
+196:17 196:17-196:33 2
+196:44 196:35-196:44 2
+199:2 199:2-199:8 3
+199:8 199:2-199:8 3
+
+=== 1807 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	highlight.txt
+194:2 194:2-194:9 3
+194:9 194:2-194:9 3
+195:4 195:4-195:14 2
+195:14 195:4-195:14 2
+195:16 195:16-195:20 2
+195:20 195:16-195:20 2
+196:4 196:4-196:11 2
+196:11 196:4-196:11 2
+196:13 196:13-196:17 2
+196:17 196:13-196:17 2
+197:4 197:4-197:17 2
+197:17 197:4-197:17 2
+197:19 197:19-197:25 2
+197:25 197:19-197:25 2
+198:4 198:4-198:15 2
+198:15 198:4-198:15 2
+198:17 198:17-198:24 2
+198:47 198:37-198:47 2
+199:4 199:4-199:15 2
+199:15 199:4-199:15 2
+199:17 199:17-199:21 2 200:20-200:24 2
+199:21 199:17-199:21 2 200:20-200:24 2
+200:4 200:4-200:18 2
+200:18 200:4-200:18 2
+200:20 199:17-199:21 2 200:20-200:24 2
+200:24 199:17-199:21 2 200:20-200:24 2
+203:2 203:2-203:8 3
+203:8 203:2-203:8 3
+204:4 204:4-204:12 2
+204:12 204:4-204:12 2
+204:14 204:14-204:15 2 205:17-205:18 2
+204:15 204:14-204:15 2 205:17-205:18 2
+205:4 205:4-205:15 2
+205:15 205:4-205:15 2
+205:17 204:14-204:15 2 205:17-205:18 2
+205:18 204:14-204:15 2 205:17-205:18 2
+206:4 206:4-206:13 2
+206:13 206:4-206:13 2
+206:15 206:15-206:19 2
+206:19 206:15-206:19 2
+207:4 207:4-207:11 2
+207:11 207:4-207:11 2
+207:13 207:13-207:16 2
+207:20 207:17-207:20 2
+208:4 208:4-208:17 2
+208:17 208:4-208:17 2
+208:19 208:19-208:22 2
+208:22 208:19-208:22 2
+209:4 209:4-209:15 2
+209:15 209:4-209:15 2
+209:17 209:17-209:20 2
+209:20 209:17-209:20 2
+210:4 210:4-210:9 2
+210:9 210:4-210:9 2
+210:11 210:11-210:16 2
+210:16 210:11-210:16 2
+211:4 211:4-211:15 2
+211:15 211:4-211:15 2
+211:17 211:17-211:23 2
+211:23 211:17-211:23 2
+214:2 214:2-214:15 3
+214:15 214:2-214:15 3
+215:4 215:4-215:14 2 219:4-219:14 2
+215:14 215:4-215:14 2 219:4-219:14 2
+215:16 215:16-215:20 2 219:16-219:20 2
+215:37 215:16-215:37 2
+218:2 218:2-218:16 3
+218:16 218:2-218:16 3
+219:4 215:4-215:14 2 219:4-219:14 2
+219:14 215:4-215:14 2 219:4-219:14 2
+219:16 215:16-215:20 2 219:16-219:20 2
+219:37 219:16-219:37 2
+
+=== 2258 apps/docs/src/examples/extras/use-progress/App.svelte	highlight.txt
+43:2 43:2-43:5 2
+43:5 43:2-43:5 2
+43:10 43:5-43:10 2
+44:4 44:4-44:10 2 49:4-49:10 2 68:4-68:10 2 74:4-74:10 2
+44:10 44:4-44:10 2 49:4-49:10 2 68:4-68:10 2 74:4-74:10 2
+44:12 44:12-44:16 2 48:11-48:15 2 49:12-49:16 2 74:12-74:16 2
+44:16 44:12-44:16 2 48:11-48:15 2 49:12-49:16 2 74:12-74:16 2
+46:2 46:2-46:10 3
+46:10 46:2-46:10 3
+47:4 47:4-47:12 2 70:4-70:12 2
+47:12 47:4-47:12 2 70:4-70:12 2
+47:14 47:14-47:22 2
+47:22 47:14-47:22 2
+48:4 48:4-48:9 2 67:4-67:9 2
+48:9 48:4-48:9 2 67:4-67:9 2
+48:11 44:12-44:16 2 48:11-48:15 2 49:12-49:16 2 74:12-74:16 2
+48:15 44:12-44:16 2 48:11-48:15 2 49:12-49:16 2 74:12-74:16 2
+49:4 44:4-44:10 2 49:4-49:10 2 68:4-68:10 2 74:4-74:10 2
+49:10 44:4-44:10 2 49:4-49:10 2 68:4-68:10 2 74:4-74:10 2
+49:12 44:12-44:16 2 48:11-48:15 2 49:12-49:16 2 74:12-74:16 2
+49:16 44:12-44:16 2 48:11-48:15 2 49:12-49:16 2 74:12-74:16 2
+50:4 50:4-50:7 2
+50:7 50:4-50:7 2
+50:9 50:9-50:10 2 51:10-51:11 2
+50:10 50:9-50:10 2 51:10-51:11 2
+51:4 51:4-51:8 2
+51:8 51:4-51:8 2
+51:10 50:9-50:10 2 51:10-51:11 2
+51:11 50:9-50:10 2 51:10-51:11 2
+52:4 52:4-52:20 2 75:4-75:20 2
+52:20 52:4-52:20 2 75:4-75:20 2
+52:22 52:22-52:27 2
+52:27 52:22-52:27 2
+53:4 53:4-53:11 2
+53:11 53:4-53:11 2
+53:13 53:13-53:17 2
+53:17 53:13-53:17 2
+54:4 54:4-54:18 2
+54:18 54:4-54:18 2
+54:20 54:20-54:26 2
+54:26 54:20-54:26 2
+55:4 55:4-55:7 2
+55:7 55:4-55:7 2
+55:9 55:9-55:16 2
+55:16 55:9-55:16 2
+56:4 56:4-56:15 2
+56:15 56:4-56:15 2
+56:17 56:17-56:23 2 57:21-57:27 2
+56:23 56:17-56:23 2 57:21-57:27 2
+57:4 57:4-57:19 2
+57:19 57:4-57:19 2
+57:21 56:17-56:23 2 57:21-57:27 2
+57:27 56:17-56:23 2 57:21-57:27 2
+58:4 58:4-58:9 2
+58:9 58:4-58:9 2
+58:11 58:11-58:16 2 69:22-69:27 2 75:22-75:27 2
+58:16 58:11-58:16 2 69:22-69:27 2 75:22-75:27 2
+61:2 61:2-61:10 3
+61:10 61:2-61:10 3
+62:4 62:4-62:13 2
+62:13 62:4-62:13 2
+62:15 62:15-62:23 2
+62:23 62:15-62:23 2
+63:4 63:4-63:15 2
+63:15 63:4-63:15 2
+63:17 63:17-63:24 2
+63:24 63:17-63:24 2
+66:2 66:2-66:14 3
+66:14 66:2-66:14 3
+67:4 48:4-48:9 2 67:4-67:9 2
+67:9 48:4-48:9 2 67:4-67:9 2
+67:11 67:11-67:21 2
+67:21 67:11-67:21 2
+68:4 44:4-44:10 2 49:4-49:10 2 68:4-68:10 2 74:4-74:10 2
+68:10 44:4-44:10 2 49:4-49:10 2 68:4-68:10 2 74:4-74:10 2
+68:12 68:12-68:16 2
+68:16 68:12-68:16 2
+69:4 69:4-69:10 2
+69:10 69:4-69:10 2
+69:12 69:12-69:15 2
+
+=== 0 apps/docs/src/examples/extras/use-progress/Scene.svelte	highlight.txt
+
+=== 218 apps/docs/src/examples/extras/use-trail-texture/App.svelte	highlight.txt
+114:2 114:2-114:5 3
+114:5 114:2-114:5 3
+115:4 115:4-115:10 2
+115:10 115:4-115:10 2
+115:12 115:12-115:16 2
+115:16 115:12-115:16 2
+116:4 116:4-116:20 2
+116:20 116:4-116:20 2
+116:22 116:22-116:29 2
+116:29 116:22-116:29 2
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	highlight.txt
+
+=== 218 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	highlight.txt
+104:2 104:2-104:5 3
+104:5 104:2-104:5 3
+105:4 105:4-105:10 2
+105:10 105:4-105:10 2
+105:12 105:12-105:16 2
+105:16 105:12-105:16 2
+106:4 106:4-106:20 2
+106:20 106:4-106:20 2
+106:22 106:22-106:25 2
+106:35 106:22-106:35 2
+
+=== 0 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/use-viewport/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/uv-material/Scene.svelte	highlight.txt
+
+=== 2862 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	highlight.txt
+64:2 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+64:5 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+64:15 64:5-64:15 2
+65:4 65:4-65:10 2 71:4-71:10 2 85:4-85:10 2
+65:10 65:4-65:10 2 71:4-71:10 2 85:4-85:10 2
+65:12 65:12-65:16 2 71:12-71:16 2
+65:16 65:12-65:16 2 71:12-71:16 2
+66:4 66:4-66:14 2
+66:14 66:4-66:14 2
+66:16 66:16-66:21 2
+66:21 66:16-66:21 2
+68:2 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+68:5 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+68:13 68:5-68:13 2
+69:4 69:4-69:12 2
+69:12 69:4-69:12 2
+69:14 69:14-69:22 2
+69:22 69:14-69:22 2
+70:4 70:4-70:11 2
+70:11 70:4-70:11 2
+70:13 70:13-70:14 2
+70:14 70:13-70:14 2
+71:4 65:4-65:10 2 71:4-71:10 2 85:4-85:10 2
+71:10 65:4-65:10 2 71:4-71:10 2 85:4-85:10 2
+71:12 65:12-65:16 2 71:12-71:16 2
+71:16 65:12-65:16 2 71:12-71:16 2
+72:4 72:4-72:14 2
+72:14 72:4-72:14 2
+72:16 72:16-72:22 2
+72:22 72:16-72:22 2
+74:2 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+74:5 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+74:10 74:5-74:10 2 84:5-84:10 2 88:5-88:10 2
+75:4 75:4-75:10 2
+75:10 75:4-75:10 2
+75:12 75:12-75:16 2 77:13-77:17 2
+75:16 75:12-75:16 2 77:13-77:17 2
+76:4 76:4-76:11 2
+76:11 76:4-76:11 2
+76:13 76:13-76:25 2
+76:25 76:13-76:25 2
+77:4 77:4-77:11 2
+77:11 77:4-77:11 2
+77:13 75:12-75:16 2 77:13-77:17 2
+77:17 75:12-75:16 2 77:13-77:17 2
+78:4 78:4-78:14 2
+78:14 78:4-78:14 2
+79:6 79:6-79:10 2 80:6-80:10 2 81:6-81:10 2 82:6-82:10 2
+82:41 82:37-82:41 2
+84:2 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+84:5 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+84:13 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+84:16 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+84:28 84:17-84:28 2
+85:4 65:4-65:10 2 71:4-71:10 2 85:4-85:10 2
+85:10 65:4-65:10 2 71:4-71:10 2 85:4-85:10 2
+85:12 85:12-85:17 2 86:11-86:16 2
+85:17 85:12-85:17 2 86:11-86:16 2
+86:4 86:4-86:9 2
+86:9 86:4-86:9 2
+86:11 85:12-85:17 2 86:11-86:16 2
+86:16 85:12-85:17 2 86:11-86:16 2
+88:2 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+88:5 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+88:13 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+88:16 64:2-64:5 2 68:2-68:5 2 74:2-74:5 2 84:2-84:5 2 84:13-84:16 2 88:2-88:5 2 88:13-88:16 2
+88:27 88:17-88:27 2
+89:4 89:4-89:14 2
+89:14 89:4-89:14 2
+89:16 89:16-89:22 2
+89:22 89:16-89:22 2
+90:4 90:4-90:9 2
+90:9 90:4-90:9 2
+90:11 90:11-90:15 2
+90:15 90:11-90:15 2
+
+=== 0 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	highlight.txt
+
+=== 1005 apps/docs/src/examples/extras/view/shared-scene/App.svelte	highlight.txt
+29:2 29:2-29:5 2 34:2-34:5 2
+29:5 29:2-29:5 2 34:2-34:5 2
+29:15 29:5-29:15 2
+30:4 30:4-30:12 2 35:4-35:12 2
+30:12 30:4-30:12 2 35:4-35:12 2
+30:14 30:14-30:22 2
+30:22 30:14-30:22 2
+31:4 31:4-31:10 2
+31:10 31:4-31:10 2
+31:12 31:12-31:16 2
+31:16 31:12-31:16 2
+34:2 29:2-29:5 2 34:2-34:5 2
+34:5 29:2-29:5 2 34:2-34:5 2
+34:13 34:5-34:13 2
+35:4 30:4-30:12 2 35:4-35:12 2
+35:12 30:4-30:12 2 35:4-35:12 2
+35:14 35:14-35:22 2
+35:22 35:14-35:22 2
+36:4 36:4-36:10 2
+36:10 36:4-36:10 2
+36:12 36:12-36:16 2 37:11-37:15 2
+36:16 36:12-36:16 2 37:11-37:15 2
+37:4 37:4-37:9 2
+37:9 37:4-37:9 2
+37:11 36:12-36:16 2 37:11-37:15 2
+37:15 36:12-36:16 2 37:11-37:15 2
+38:4 38:4-38:9 2
+38:9 38:4-38:9 2
+38:11 38:11-38:14 2
+38:14 38:11-38:14 2
+39:4 39:4-39:16 2
+39:16 39:4-39:16 2
+39:18 39:18-39:19 2 40:13-40:14 2
+39:19 39:18-39:19 2 40:13-40:14 2
+40:4 40:4-40:11 2
+40:11 40:4-40:11 2
+40:13 39:18-39:19 2 40:13-40:14 2
+40:14 39:18-39:19 2 40:13-40:14 2
+41:4 41:4-41:10 2
+41:10 41:4-41:10 2
+41:12 41:12-41:15 2
+41:26 41:22-41:26 2
+
+=== 0 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	highlight.txt
+
+=== 318 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	highlight.txt
+25:2 25:2-25:5 3
+25:5 25:2-25:5 3
+26:4 26:4-26:20 2
+26:20 26:4-26:20 2
+26:22 26:22-26:27 2
+26:27 26:22-26:27 2
+27:4 27:4-27:9 2
+27:9 27:4-27:9 2
+27:11 27:11-27:15 2 28:12-28:16 2
+27:15 27:11-27:15 2 28:12-28:16 2
+28:4 28:4-28:10 2
+28:10 28:4-28:10 2
+28:12 27:11-27:15 2 28:12-28:16 2
+28:16 27:11-27:15 2 28:12-28:16 2
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	highlight.txt
+
+=== 318 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:20 2
+13:20 13:4-13:20 2
+13:22 13:22-13:27 2
+13:27 13:22-13:27 2
+14:4 14:4-14:9 2
+14:9 14:4-14:9 2
+14:11 14:11-14:15 2 15:12-15:16 2
+14:15 14:11-14:15 2 15:12-15:16 2
+15:4 15:4-15:10 2
+15:10 15:4-15:10 2
+15:12 14:11-14:15 2 15:12-15:16 2
+15:16 14:11-14:15 2 15:12-15:16 2
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	highlight.txt
+
+=== 318 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	highlight.txt
+34:2 34:2-34:5 3
+34:5 34:2-34:5 3
+35:4 35:4-35:20 2
+35:20 35:4-35:20 2
+35:22 35:22-35:27 2
+35:27 35:22-35:27 2
+36:4 36:4-36:9 2
+36:9 36:4-36:9 2
+36:11 36:11-36:15 2 37:12-37:16 2
+36:15 36:11-36:15 2 37:12-37:16 2
+37:4 37:4-37:10 2
+37:10 37:4-37:10 2
+37:12 36:11-36:15 2 37:12-37:16 2
+37:16 36:11-36:15 2 37:12-37:16 2
+
+=== 0 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	highlight.txt
+
+=== 368 apps/docs/src/examples/extras/wireframe/App.svelte	highlight.txt
+114:2 114:2-114:5 3
+114:5 114:2-114:5 3
+115:4 115:4-115:12 2
+115:12 115:4-115:12 2
+115:14 115:14-115:22 2
+115:22 115:14-115:22 2
+116:4 116:4-116:10 2
+116:10 116:4-116:10 2
+116:12 116:12-116:16 2 117:11-117:15 2
+116:16 116:12-116:16 2 117:11-117:15 2
+117:4 117:4-117:9 2
+117:9 117:4-117:9 2
+117:11 116:12-116:16 2 117:11-117:15 2
+117:15 116:12-116:16 2 117:11-117:15 2
+
+=== 0 apps/docs/src/examples/extras/wireframe/Character.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/extras/wireframe/Scene.svelte	highlight.txt
+
+=== 129 apps/docs/src/examples/extras/wobble/App.svelte	highlight.txt
+205:2 205:2-205:5 3
+205:5 205:2-205:5 3
+206:4 206:4-206:10 2
+206:10 206:4-206:10 2
+206:12 206:12-206:16 2
+206:16 206:12-206:16 2
+
+=== 0 apps/docs/src/examples/extras/wobble/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-1/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-2/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-3/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-4/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-5/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-6/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/first-scene/step-7/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	highlight.txt
+
+=== 2398 apps/docs/src/examples/flex/examples/App.svelte	highlight.txt
+93:2 93:2-93:15 3
+93:15 93:2-93:15 3
+94:4 94:4-94:10 2
+94:10 94:4-94:10 2
+94:12 94:12-94:13 2 118:9-118:10 2
+94:13 94:12-94:13 2 118:9-118:10 2
+97:2 97:2-97:5 3
+97:5 97:2-97:5 3
+98:4 98:4-98:11 2
+98:11 98:4-98:11 2
+98:13 98:13-98:17 2
+98:17 98:13-98:17 2
+99:4 99:4-99:12 2 117:4-117:12 2
+99:12 99:4-99:12 2 117:4-117:12 2
+99:14 99:14-99:22 2
+99:22 99:14-99:22 2
+102:2 102:2-102:13 3 108:2-108:13 2 112:2-112:13 2
+102:13 102:2-102:13 3 108:2-108:13 2 112:2-112:13 2
+103:4 103:4-103:9 2
+103:9 103:4-103:9 2
+103:11 103:11-103:16 2
+103:16 103:11-103:16 2
+104:4 104:4-104:11 2 127:4-127:11 2
+104:11 104:4-104:11 2 127:4-127:11 2
+104:13 104:13-104:17 2 109:4-109:8 2 127:13-127:17 2
+104:17 104:13-104:17 2 109:4-109:8 2 127:13-127:17 2
+105:4 105:4-105:18 2 128:4-128:18 2
+105:18 105:4-105:18 2 128:4-128:18 2
+105:20 105:20-105:23 2 128:20-128:23 2
+105:23 105:20-105:23 2 128:20-128:23 2
+108:2 102:2-102:13 3 108:2-108:13 2 112:2-112:13 2
+108:16 108:16-108:17 2
+108:17 108:16-108:17 2
+109:4 104:13-104:17 2 109:4-109:8 2 127:13-127:17 2
+109:8 104:13-104:17 2 109:4-109:8 2 127:13-127:17 2
+109:10 109:10-109:11 2
+109:11 109:10-109:11 2
+112:2 102:2-102:13 3 108:2-108:13 2 112:2-112:13 2
+112:16 112:16-112:29 2
+112:29 112:16-112:29 2
+113:4 113:4-113:15 2
+113:15 113:4-113:15 2
+113:17 113:17-113:20 2
+113:34 113:27-113:34 2
+116:2 116:2-116:15 3
+116:15 116:2-116:15 3
+117:4 99:4-99:12 2 117:4-117:12 2
+117:12 99:4-99:12 2 117:4-117:12 2
+117:14 117:14-117:22 2
+117:22 117:14-117:22 2
+118:4 118:4-118:7 2
+118:7 118:4-118:7 2
+118:9 94:12-94:13 2 118:9-118:10 2
+118:10 94:12-94:13 2 118:9-118:10 2
+119:4 119:4-119:10 2 123:4-123:10 2
+119:10 119:4-119:10 2 123:4-123:10 2
+119:12 119:12-119:17 2
+119:17 119:12-119:17 2
+122:2 122:2-122:10 3
+122:10 122:2-122:10 3
+123:4 119:4-119:10 2 123:4-123:10 2
+123:10 119:4-119:10 2 123:4-123:10 2
+123:12 123:12-123:16 2
+123:16 123:12-123:16 2
+126:2 126:2-126:6 3
+126:6 126:2-126:6 3
+127:4 104:4-104:11 2 127:4-127:11 2
+127:11 104:4-104:11 2 127:4-127:11 2
+127:13 104:13-104:17 2 109:4-109:8 2 127:13-127:17 2
+127:17 104:13-104:17 2 109:4-109:8 2 127:13-127:17 2
+128:4 105:4-105:18 2 128:4-128:18 2
+128:18 105:4-105:18 2 128:4-128:18 2
+128:20 105:20-105:23 2 128:20-128:23 2
+128:23 105:20-105:23 2 128:20-128:23 2
+129:4 129:4-129:19 2
+129:19 129:4-129:19 2
+129:21 129:21-129:27 2 130:17-130:23 2
+129:27 129:21-129:27 2 130:17-130:23 2
+130:4 130:4-130:15 2
+130:15 130:4-130:15 2
+
+=== 0 apps/docs/src/examples/flex/examples/Gizmo.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/Plane.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/examples/examples/Common.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/flex/intro/App.svelte	highlight.txt
+95:2 95:2-95:5 3
+95:5 95:2-95:5 3
+96:4 96:4-96:10 2
+96:10 96:4-96:10 2
+96:12 96:12-96:16 2
+96:16 96:12-96:16 2
+
+=== 0 apps/docs/src/examples/flex/intro/Button.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Circle.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Label.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Matcap.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Plane.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/flex/intro/Window.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/geometry/physics-terrain/App.svelte	highlight.txt
+40:2 40:2-40:5 3
+40:5 40:2-40:5 3
+41:4 41:4-41:10 2
+41:10 41:4-41:10 2
+41:12 41:12-41:16 2
+41:16 41:12-41:16 2
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/points/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	highlight.txt
+38:2 38:2-38:5 3
+38:5 38:2-38:5 3
+39:4 39:4-39:10 2
+39:10 39:4-39:10 2
+39:12 39:12-39:16 2
+39:16 39:12-39:16 2
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	highlight.txt
+35:2 35:2-35:5 3
+35:5 35:2-35:5 3
+36:4 36:4-36:10 2
+36:10 36:4-36:10 2
+36:12 36:12-36:16 2
+36:16 36:12-36:16 2
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	highlight.txt
+28:2 28:2-28:5 3
+28:5 28:2-28:5 3
+29:4 29:4-29:10 2
+29:10 29:4-29:10 2
+29:12 29:12-29:16 2
+29:16 29:12-29:16 2
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/geometry/terrain/App.svelte	highlight.txt
+36:2 36:2-36:5 3
+36:5 36:2-36:5 3
+37:4 37:4-37:10 2
+37:10 37:4-37:10 2
+37:12 37:12-37:16 2
+37:16 37:12-37:16 2
+
+=== 0 apps/docs/src/examples/geometry/terrain/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	highlight.txt
+39:2 39:2-39:5 3
+39:5 39:2-39:5 3
+40:4 40:4-40:10 2
+40:10 40:4-40:10 2
+40:12 40:12-40:16 2
+40:16 40:12-40:16 2
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	highlight.txt
+67:2 67:2-67:5 3
+67:5 67:2-67:5 3
+68:4 68:4-68:10 2
+68:10 68:4-68:10 2
+68:12 68:12-68:16 2
+68:16 68:12-68:16 2
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	highlight.txt
+
+=== 262 apps/docs/src/examples/meshline/cursor-lines/App.svelte	highlight.txt
+12:2 12:2-12:3 3
+12:3 12:2-12:3 3
+13:4 13:4-13:9 2
+13:9 13:4-13:9 2
+13:11 13:11-13:16 2
+13:16 13:11-13:16 2
+14:4 14:4-14:12 2
+14:12 14:4-14:12 2
+14:14 14:14-14:19 2
+14:19 14:14-14:19 2
+15:4 15:4-15:11 2
+15:11 15:4-15:11 2
+15:13 15:13-15:19 2
+15:19 15:13-15:19 2
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/plugins/lookAt/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/postprocessing/outline/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	highlight.txt
+
+=== 347 apps/docs/src/examples/rapier/attractor/App.svelte	highlight.txt
+114:2 114:2-114:5 3
+114:5 114:2-114:5 3
+115:4 115:4-115:10 2
+115:10 115:4-115:10 2
+115:12 115:12-115:16 2
+115:16 115:12-115:16 2
+118:2 118:2-118:3 3
+118:3 118:2-118:3 3
+119:4 119:4-119:13 2
+119:13 119:4-119:13 2
+119:15 119:15-119:22 2
+119:22 119:15-119:22 2
+120:4 120:4-120:15 2
+120:15 120:4-120:15 2
+120:17 120:17-120:21 2
+120:21 120:17-120:21 2
+
+=== 0 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/auto-colliders/App.svelte	highlight.txt
+52:2 52:2-52:5 3
+52:5 52:2-52:5 3
+53:4 53:4-53:10 2
+53:10 53:4-53:10 2
+53:12 53:12-53:16 2
+53:16 53:12-53:16 2
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/collider/App.svelte	highlight.txt
+61:2 61:2-61:5 3
+61:5 61:2-61:5 3
+62:4 62:4-62:10 2
+62:10 62:4-62:10 2
+62:12 62:12-62:16 2
+62:16 62:12-62:16 2
+
+=== 0 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Emitter.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Particle.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/Sensor.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/collider/TestBed.svelte	highlight.txt
+
+=== 299 apps/docs/src/examples/rapier/collision-groups/App.svelte	highlight.txt
+40:2 40:2-40:5 3
+40:5 40:2-40:5 3
+41:4 41:4-41:10 2
+41:10 41:4-41:10 2
+41:12 41:12-41:16 2
+41:16 41:12-41:16 2
+43:2 43:2-43:3 3
+43:3 43:2-43:3 3
+44:4 44:4-44:13 2
+44:13 44:4-44:13 2
+44:15 44:15-44:22 2
+44:22 44:15-44:22 2
+45:4 45:4-45:15 2
+45:15 45:4-45:15 2
+45:17 45:17-45:21 2
+45:21 45:17-45:21 2
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/debug/App.svelte	highlight.txt
+48:2 48:2-48:5 3
+48:5 48:2-48:5 3
+49:4 49:4-49:10 2
+49:10 49:4-49:10 2
+49:12 49:12-49:16 2
+49:16 49:12-49:16 2
+
+=== 0 apps/docs/src/examples/rapier/debug/Scene.svelte	highlight.txt
+
+=== 984 apps/docs/src/examples/rapier/framerate-debug/App.svelte	highlight.txt
+40:2 40:2-40:15 3
+40:15 40:2-40:15 3
+41:4 41:4-41:10 2
+41:10 41:4-41:10 2
+41:12 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+41:13 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+42:4 42:4-42:11 2
+42:11 42:4-42:11 2
+42:13 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+42:14 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+45:2 45:2-45:6 3
+45:6 45:2-45:6 3
+46:4 46:4-46:12 2
+46:12 46:4-46:12 2
+46:14 46:14-46:22 2
+46:22 46:14-46:22 2
+47:4 47:4-47:7 2
+47:7 47:4-47:7 2
+47:9 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+47:10 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+48:4 48:4-48:8 2
+48:8 48:4-48:8 2
+48:10 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+48:11 41:12-41:13 2 42:13-42:14 2 47:9-47:10 2 48:10-48:11 2
+49:4 49:4-49:9 2
+49:9 49:4-49:9 2
+49:11 49:11-49:15 2 50:12-50:16 2
+49:15 49:11-49:15 2 50:12-50:16 2
+50:4 50:4-50:10 2
+50:10 50:4-50:10 2
+50:12 49:11-49:15 2 50:12-50:16 2
+50:16 49:11-49:15 2 50:12-50:16 2
+
+=== 0 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	highlight.txt
+
+=== 1625 apps/docs/src/examples/rapier/framerate/App.svelte	highlight.txt
+111:2 111:2-111:15 3
+111:15 111:2-111:15 3
+112:4 112:4-112:10 2
+112:10 112:4-112:10 2
+112:12 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+112:13 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+113:4 113:4-113:11 2
+113:11 113:4-113:11 2
+113:13 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+113:14 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+116:2 116:2-116:6 3
+116:6 116:2-116:6 3
+117:4 117:4-117:10 2 127:4-127:10 2
+117:10 117:4-117:10 2 127:4-127:10 2
+117:12 117:12-117:18 2
+117:18 117:12-117:18 2
+118:4 118:4-118:12 2 123:4-123:12 2
+118:12 118:4-118:12 2 123:4-123:12 2
+118:14 118:14-118:22 2
+118:22 118:14-118:22 2
+121:2 121:2-121:5 2
+121:5 121:2-121:5 2
+121:13 121:5-121:13 2
+122:2 122:2-122:8 3
+122:8 122:2-122:8 3
+123:4 118:4-118:12 2 123:4-123:12 2
+123:12 118:4-118:12 2 123:4-123:12 2
+123:14 123:14-123:22 2
+123:22 123:14-123:22 2
+124:4 124:4-124:7 2
+124:7 124:4-124:7 2
+124:9 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+124:10 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+125:4 125:4-125:8 2
+125:8 125:4-125:8 2
+125:10 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+125:11 112:12-112:13 2 113:13-113:14 2 124:9-124:10 2 125:10-125:11 2
+126:4 126:4-126:9 2
+126:9 126:4-126:9 2
+126:11 126:11-126:15 2 127:12-127:16 2
+126:15 126:11-126:15 2 127:12-127:16 2
+127:4 117:4-117:10 2 127:4-127:10 2
+127:10 117:4-117:10 2 127:4-127:10 2
+127:12 126:11-126:15 2 127:12-127:16 2
+127:16 126:11-126:15 2 127:12-127:16 2
+128:4 128:4-128:18 2
+128:18 128:4-128:18 2
+128:20 128:20-128:24 2
+128:24 128:20-128:24 2
+
+=== 0 apps/docs/src/examples/rapier/framerate/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	highlight.txt
+47:2 47:2-47:5 3
+47:5 47:2-47:5 3
+48:4 48:4-48:10 2
+48:10 48:4-48:10 2
+48:12 48:12-48:16 2
+48:16 48:12-48:16 2
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	highlight.txt
+47:2 47:2-47:5 3
+47:5 47:2-47:5 3
+48:4 48:4-48:10 2
+48:10 48:4-48:10 2
+48:12 48:12-48:16 2
+48:16 48:12-48:16 2
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	highlight.txt
+47:2 47:2-47:5 3
+47:5 47:2-47:5 3
+48:4 48:4-48:10 2
+48:10 48:4-48:10 2
+48:12 48:12-48:16 2
+48:16 48:12-48:16 2
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	highlight.txt
+49:2 49:2-49:5 3
+49:5 49:2-49:5 3
+50:4 50:4-50:10 2
+50:10 50:4-50:10 2
+50:12 50:12-50:16 2
+50:16 50:12-50:16 2
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	highlight.txt
+47:2 47:2-47:5 3
+47:5 47:2-47:5 3
+48:4 48:4-48:10 2
+48:10 48:4-48:10 2
+48:12 48:12-48:16 2
+48:16 48:12-48:16 2
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	highlight.txt
+
+=== 909 apps/docs/src/examples/rapier/pachinko/App.svelte	highlight.txt
+57:2 57:2-57:5 3
+57:5 57:2-57:5 3
+58:4 58:4-58:12 2
+58:12 58:4-58:12 2
+58:14 58:14-58:22 2
+58:22 58:14-58:22 2
+59:4 59:4-59:10 2
+59:10 59:4-59:10 2
+59:12 59:12-59:16 2
+59:16 59:12-59:16 2
+60:4 60:4-60:14 2
+60:14 60:4-60:14 2
+60:16 60:16-60:31 2
+60:75 60:16-60:75 2
+63:4 63:4-63:16 2
+63:16 63:4-63:16 2
+63:18 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+63:22 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+67:4 67:4-67:15 2
+67:15 67:4-67:15 2
+67:17 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+67:21 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+68:4 68:4-68:23 2
+68:23 68:4-68:23 2
+68:25 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+68:29 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+69:4 69:4-69:25 2
+69:25 69:4-69:25 2
+69:27 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+69:31 63:18-63:22 2 67:17-67:21 2 68:25-68:29 2 69:27-69:31 2
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Ball.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Balls.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	highlight.txt
+
+=== 3808 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	highlight.txt
+79:2 79:2-79:13 3
+79:13 79:2-79:13 3
+80:4 80:4-80:14 2 120:4-120:14 2 143:4-143:14 2 150:4-150:14 2 155:4-155:14 2 160:4-160:14 2
+80:14 80:4-80:14 2 120:4-120:14 2 143:4-143:14 2 150:4-150:14 2 155:4-155:14 2 160:4-160:14 2
+80:16 80:16-80:20 2 81:22-81:26 2 86:25-86:29 2 101:26-101:30 2 115:25-115:29 2 120:16-120:20 2 121:22-121:26 2 137:25-137:29 2 143:16-143:20 2 156:25-156:29 2 160:16-160:20 2 161:22-161:26 2
+80:38 80:16-80:38 2 120:16-120:38 2
+81:4 81:4-81:10 2 121:4-121:10 2 161:4-161:10 2
+81:10 81:4-81:10 2 121:4-121:10 2 161:4-161:10 2
+81:12 81:12-81:15 2 121:12-121:15 2 161:12-161:15 2
+81:46 81:22-81:46 2
+82:4 82:4-82:17 2 122:4-122:17 2 144:4-144:17 2 162:4-162:17 2
+82:17 82:4-82:17 2 122:4-122:17 2 144:4-144:17 2 162:4-162:17 2
+82:19 82:19-82:22 2 122:19-122:22 2
+82:22 82:19-82:22 2 122:19-122:22 2
+83:4 83:4-83:11 2 123:4-123:11 2 163:4-163:11 2
+83:11 83:4-83:11 2 123:4-123:11 2 163:4-163:11 2
+83:13 83:13-83:19 2
+83:24 83:20-83:24 2
+84:4 84:4-84:9 2 94:4-94:9 2 100:4-100:9 2 108:4-108:9 2 113:4-113:9 2 124:4-124:9 2 134:4-134:9 2
+84:9 84:4-84:9 2 94:4-94:9 2 100:4-100:9 2 108:4-108:9 2 113:4-113:9 2 124:4-124:9 2 134:4-134:9 2
+84:11 84:11-84:18 2 124:11-124:18 2
+84:18 84:11-84:18 2 124:11-124:18 2
+85:4 85:4-85:15 2 125:4-125:15 2 164:4-164:15 2
+85:15 85:4-85:15 2 125:4-125:15 2 164:4-164:15 2
+85:17 85:17-85:29 2 125:17-125:29 2
+85:63 85:54-85:63 2 125:54-125:63 2
+86:4 86:4-86:14 2 156:4-156:14 2
+86:14 86:4-86:14 2 156:4-156:14 2
+86:16 86:16-86:17 2 86:18-86:19 2 101:17-101:18 2 101:19-101:20 2 115:17-115:18 2 115:19-115:20 2 137:17-137:18 2 137:19-137:20 2 156:16-156:17 2 156:18-156:19 2 163:13-163:14 2 171:15-171:16 2 174:28-174:29 2
+86:50 86:25-86:50 2
+87:4 87:4-87:9 2 119:4-119:9 2 151:16-151:21 2
+87:9 87:4-87:9 2 119:4-119:9 2 151:16-151:21 2
+87:11 87:11-87:16 2
+87:16 87:11-87:16 2
+90:2 90:2-90:14 3
+90:14 90:2-90:14 3
+91:4 91:4-91:13 2 98:4-98:13 2 107:4-107:13 2 129:4-129:13 2 165:4-165:13 2
+91:13 91:4-91:13 2 98:4-98:13 2 107:4-107:13 2 129:4-129:13 2 165:4-165:13 2
+91:15 91:15-91:21 2 165:15-165:21 2
+91:21 91:15-91:21 2 165:15-165:21 2
+92:4 92:4-92:18 2
+92:18 92:4-92:18 2
+92:20 92:20-92:29 2
+92:29 92:20-92:29 2
+93:4 93:4-93:18 2 136:4-136:18 2
+93:18 93:4-93:18 2 136:4-136:18 2
+93:20 93:20-93:26 2
+93:26 93:20-93:26 2
+94:4 84:4-84:9 2 94:4-94:9 2 100:4-100:9 2 108:4-108:9 2 113:4-113:9 2 124:4-124:9 2 134:4-134:9 2
+94:9 84:4-84:9 2 94:4-94:9 2 100:4-100:9 2 108:4-108:9 2 113:4-113:9 2 124:4-124:9 2 134:4-134:9 2
+94:11 94:11-94:18 2
+94:18 94:11-94:18 2
+97:2 97:2-97:14 3
+97:14 97:2-97:14 3
+98:4 91:4-91:13 2 98:4-98:13 2 107:4-107:13 2 129:4-129:13 2 165:4-165:13 2
+98:13 91:4-91:13 2 98:4-98:13 2 107:4-107:13 2 129:4-129:13 2 165:4-165:13 2
+98:15 98:15-98:19 2
+98:19 98:15-98:19 2
+99:4 99:4-99:15 2 114:4-114:15 2 135:4-135:15 2
+99:15 99:4-99:15 2 114:4-114:15 2 135:4-135:15 2
+99:17 99:17-99:20 2 114:17-114:20 2 135:17-135:20 2
+99:20 99:17-99:20 2 114:17-114:20 2 135:17-135:20 2
+100:4 84:4-84:9 2 94:4-94:9 2 100:4-100:9 2 108:4-108:9 2 113:4-113:9 2 124:4-124:9 2 134:4-134:9 2
+100:9 84:4-84:9 2 94:4-94:9 2 100:4-100:9 2 108:4-108:9 2 113:4-113:9 2 124:4-124:9 2 134:4-134:9 2
+100:11 100:11-100:18 2 150:48-150:55 2
+100:18 100:11-100:18 2 150:48-150:55 2
+101:4 101:4-101:15 2 115:4-115:15 2 137:4-137:15 2
+101:15 101:4-101:15 2 115:4-115:15 2 137:4-137:15 2
+101:17 86:16-86:17 2 86:18-86:19 2 101:17-101:18 2 101:19-101:20 2 115:17-115:18 2 115:19-115:20 2 137:17-137:18 2 137:19-137:20 2 156:16-156:17 2 156:18-156:19 2 163:13-163:14 2 171:15-171:16 2 174:28-174:29 2
+101:49 101:26-101:49 2
+102:4 102:4-102:15 2
+102:15 102:4-102:15 2
+102:17 102:17-102:20 2
+102:20 102:17-102:20 2
+105:2 105:2-105:11 3 112:2-112:11 2
+105:11 105:2-105:11 3 112:2-112:11 2
+106:4 106:4-106:14 2
+106:14 106:4-106:14 2
+106:16 106:16-106:23 2
+106:23 106:16-106:23 2
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Frame.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	highlight.txt
+
+=== 299 apps/docs/src/examples/rapier/rigid-body/App.svelte	highlight.txt
+39:2 39:2-39:5 3
+39:5 39:2-39:5 3
+40:4 40:4-40:10 2
+40:10 40:4-40:10 2
+40:12 40:12-40:16 2
+40:16 40:12-40:16 2
+42:2 42:2-42:3 3
+42:3 42:2-42:3 3
+43:4 43:4-43:13 2
+43:13 43:4-43:13 2
+43:15 43:15-43:22 2
+43:22 43:15-43:22 2
+44:4 44:4-44:15 2
+44:15 44:4-44:15 2
+44:17 44:17-44:21 2
+44:21 44:17-44:21 2
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	highlight.txt
+
+=== 984 apps/docs/src/examples/rapier/rocketry/App.svelte	highlight.txt
+21:2 21:2-21:15 3
+21:15 21:2-21:15 3
+22:4 22:4-22:10 2
+22:10 22:4-22:10 2
+22:12 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+22:13 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+23:4 23:4-23:11 2
+23:11 23:4-23:11 2
+23:13 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+23:14 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+26:2 26:2-26:6 3
+26:6 26:2-26:6 3
+27:4 27:4-27:12 2
+27:12 27:4-27:12 2
+27:14 27:14-27:22 2
+27:22 27:14-27:22 2
+28:4 28:4-28:7 2
+28:7 28:4-28:7 2
+28:9 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+28:10 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+29:4 29:4-29:8 2
+29:8 29:4-29:8 2
+29:10 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+29:11 22:12-22:13 2 23:13-23:14 2 28:9-28:10 2 29:10-29:11 2
+30:4 30:4-30:9 2
+30:9 30:4-30:9 2
+30:11 30:11-30:15 2 31:12-31:16 2
+30:15 30:11-30:15 2 31:12-31:16 2
+31:4 31:4-31:10 2
+31:10 31:4-31:10 2
+31:12 30:11-30:15 2 31:12-31:16 2
+31:16 30:11-30:15 2 31:12-31:16 2
+
+=== 0 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Goal.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Level.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Player.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Start.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	highlight.txt
+
+=== 520 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	highlight.txt
+21:2 21:2-21:5 2
+21:5 21:2-21:5 2
+21:10 21:5-21:10 2
+22:4 22:4-22:10 2
+22:10 22:4-22:10 2
+22:12 22:12-22:16 2
+22:16 22:12-22:16 2
+24:2 24:2-24:22 3
+24:22 24:2-24:22 3
+25:4 25:4-25:8 2
+25:8 25:4-25:8 2
+25:10 25:10-25:11 2 28:9-28:10 2
+25:11 25:10-25:11 2 28:9-28:10 2
+26:4 26:4-26:18 2
+26:18 26:4-26:18 2
+26:20 26:20-26:24 2
+26:24 26:20-26:24 2
+27:4 27:4-27:12 2
+27:12 27:4-27:12 2
+27:14 27:14-27:22 2
+27:22 27:14-27:22 2
+28:4 28:4-28:7 2
+28:7 28:4-28:7 2
+28:9 25:10-25:11 2 28:9-28:10 2
+28:10 25:10-25:11 2 28:9-28:10 2
+
+=== 461 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	highlight.txt
+16:2 16:2-16:8 3
+16:8 16:2-16:8 3
+17:4 17:4-17:15 2
+17:15 17:4-17:15 2
+17:17 17:17-17:24 2
+17:24 17:17-17:24 2
+18:4 18:4-18:17 2
+18:17 18:4-18:17 2
+18:19 18:19-18:26 2 19:13-19:20 2
+18:26 18:19-18:26 2 19:13-19:20 2
+19:4 19:4-19:11 2
+19:11 19:4-19:11 2
+19:13 18:19-18:26 2 19:13-19:20 2
+19:27 19:21-19:27 2
+20:4 20:4-20:18 2
+20:18 20:4-20:18 2
+20:20 20:20-20:24 2
+20:24 20:20-20:24 2
+22:4 22:4-22:20 2
+22:20 22:4-22:20 2
+22:22 22:22-22:37 2
+22:63 22:22-22:63 2
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/renderers/WebGPU/App.svelte	highlight.txt
+23:2 23:2-23:5 3
+23:5 23:2-23:5 3
+24:4 24:4-24:10 2
+24:10 24:4-24:10 2
+24:12 24:12-24:16 2
+24:16 24:12-24:16 2
+
+=== 0 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	highlight.txt
+
+=== 666 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	highlight.txt
+24:2 24:2-24:5 2 28:2-28:5 2
+24:5 24:2-24:5 2 28:2-28:5 2
+24:13 24:5-24:13 2
+25:4 25:4-25:10 2
+25:10 25:4-25:10 2
+25:12 25:12-25:16 2
+25:16 25:12-25:16 2
+28:2 24:2-24:5 2 28:2-28:5 2
+28:5 24:2-24:5 2 28:2-28:5 2
+28:17 28:5-28:17 2
+29:4 29:4-29:12 2
+29:12 29:4-29:12 2
+29:14 29:14-29:22 2
+29:22 29:14-29:22 2
+30:4 30:4-30:10 2
+30:10 30:4-30:10 2
+30:12 30:12-30:16 2 31:10-31:14 2
+30:16 30:12-30:16 2 31:10-31:14 2
+31:4 31:4-31:8 2
+31:8 31:4-31:8 2
+31:10 30:12-30:16 2 31:10-31:14 2
+31:14 30:12-30:16 2 31:10-31:14 2
+32:4 32:4-32:11 2
+32:11 32:4-32:11 2
+32:13 32:13-32:15 2
+32:15 32:13-32:15 2
+33:4 33:4-33:9 2
+33:9 33:4-33:9 2
+33:11 33:11-33:18 2
+33:18 33:11-33:18 2
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/shaders/interactiveShader/App.svelte	highlight.txt
+13:2 13:2-13:5 3
+13:5 13:2-13:5 3
+14:4 14:4-14:10 2
+14:10 14:4-14:10 2
+14:12 14:12-14:16 2
+14:16 14:12-14:16 2
+
+=== 0 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	highlight.txt
+
+=== 421 apps/docs/src/examples/shaders/useFboScope/App.svelte	highlight.txt
+16:2 16:2-16:4 3
+16:4 16:2-16:4 3
+17:4 17:4-17:12 2
+17:12 17:4-17:12 2
+17:14 17:14-17:22 2
+17:22 17:14-17:22 2
+18:4 18:4-18:7 2
+18:7 18:4-18:7 2
+18:9 18:9-18:13 2 19:10-19:14 2
+18:13 18:9-18:13 2 19:10-19:14 2
+19:4 19:4-19:8 2
+19:8 19:4-19:8 2
+19:10 18:9-18:13 2 19:10-19:14 2
+19:14 18:9-18:13 2 19:10-19:14 2
+21:2 21:2-21:5 3
+21:5 21:2-21:5 3
+22:4 22:4-22:10 2
+22:10 22:4-22:10 2
+22:12 22:12-22:16 2
+22:16 22:12-22:16 2
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	highlight.txt
+
+=== 355 apps/docs/src/examples/studio/getting-started/App.svelte	highlight.txt
+19:2 19:2-19:15 3
+19:15 19:2-19:15 3
+20:4 20:4-20:10 2
+20:10 20:4-20:10 2
+20:12 20:12-20:13 2
+20:13 20:12-20:13 2
+23:2 23:2-23:5 3
+23:5 23:2-23:5 3
+24:4 24:4-24:9 2
+24:9 24:4-24:9 2
+24:11 24:11-24:15 2 25:12-25:16 2
+24:15 24:11-24:15 2 25:12-25:16 2
+25:4 25:4-25:10 2
+25:10 25:4-25:10 2
+25:12 24:11-24:15 2 25:12-25:16 2
+25:16 24:11-24:15 2 25:12-25:16 2
+
+=== 0 apps/docs/src/examples/studio/getting-started/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	highlight.txt
+
+=== 355 apps/docs/src/examples/studio/static-state-gap/App.svelte	highlight.txt
+16:2 16:2-16:15 3
+16:15 16:2-16:15 3
+17:4 17:4-17:10 2
+17:10 17:4-17:10 2
+17:12 17:12-17:13 2
+17:13 17:12-17:13 2
+20:2 20:2-20:5 3
+20:5 20:2-20:5 3
+21:4 21:4-21:9 2
+21:9 21:4-21:9 2
+21:11 21:11-21:15 2 22:12-22:16 2
+21:15 21:11-21:15 2 22:12-22:16 2
+22:4 22:4-22:10 2
+22:10 22:4-22:10 2
+22:12 21:11-21:15 2 22:12-22:16 2
+22:16 21:11-21:15 2 22:12-22:16 2
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Box.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Box.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/studio/static-state/Sphere.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/template/App.svelte	highlight.txt
+24:2 24:2-24:5 3
+24:5 24:2-24:5 3
+25:4 25:4-25:10 2
+25:10 25:4-25:10 2
+25:12 25:12-25:16 2
+25:16 25:12-25:16 2
+
+=== 0 apps/docs/src/examples/template/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	highlight.txt
+
+=== 848 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	highlight.txt
+28:2 28:2-28:5 3
+28:5 28:2-28:5 3
+29:4 29:4-29:10 2 39:4-39:10 2
+29:10 29:4-29:10 2 39:4-39:10 2
+29:12 29:12-29:16 2
+29:16 29:12-29:16 2
+30:4 30:4-30:11 2
+30:11 30:4-30:11 2
+30:13 30:13-30:17 2
+30:17 30:13-30:17 2
+31:4 31:4-31:15 2
+31:15 31:4-31:15 2
+31:17 31:17-31:23 2 32:21-32:27 2
+31:23 31:17-31:23 2 32:21-32:27 2
+32:4 32:4-32:19 2
+32:19 32:4-32:19 2
+32:21 31:17-31:23 2 32:21-32:27 2
+32:27 31:17-31:23 2 32:21-32:27 2
+35:2 35:2-35:8 3
+35:8 35:2-35:8 3
+36:4 36:4-36:20 2
+36:20 36:4-36:20 2
+36:22 36:22-36:27 2
+36:27 36:22-36:27 2
+37:4 37:4-37:11 2
+37:11 37:4-37:11 2
+37:13 37:13-37:19 2 38:19-38:25 2
+37:19 37:13-37:19 2 38:19-38:25 2
+38:4 38:4-38:17 2
+38:17 38:4-38:17 2
+38:19 37:13-37:19 2 38:19-38:25 2
+38:25 37:13-37:19 2 38:19-38:25 2
+39:4 29:4-29:10 2 39:4-39:10 2
+39:10 29:4-29:10 2 39:4-39:10 2
+39:12 39:12-39:23 2
+39:23 39:12-39:23 2
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/theatre/sequence/App.svelte	highlight.txt
+45:2 45:2-45:5 3
+45:5 45:2-45:5 3
+46:4 46:4-46:10 2
+46:10 46:4-46:10 2
+46:12 46:12-46:16 2
+46:16 46:12-46:16 2
+
+=== 1947 apps/docs/src/examples/theatre/sequence/Controller.svelte	highlight.txt
+50:2 50:2-50:6 3 63:2-63:6 2 69:2-69:6 2 74:2-74:6 2
+50:6 50:2-50:6 3 63:2-63:6 2 69:2-69:6 2 74:2-74:6 2
+51:4 51:4-51:12 2
+51:12 51:4-51:12 2
+51:14 51:14-51:22 2
+51:22 51:14-51:22 2
+52:4 52:4-52:7 2
+52:7 52:4-52:7 2
+52:9 52:9-52:10 2
+52:10 52:9-52:10 2
+53:4 53:4-53:9 2 65:4-65:9 2 70:4-70:9 2
+53:9 53:4-53:9 2 65:4-65:9 2 70:4-70:9 2
+53:11 53:11-53:15 2
+53:15 53:11-53:15 2
+54:4 54:4-54:11 2
+54:11 54:4-54:11 2
+54:13 54:13-54:17 2
+54:17 54:13-54:17 2
+55:4 55:4-55:13 2
+55:13 55:4-55:13 2
+55:15 55:15-55:18 2
+55:18 55:15-55:18 2
+56:4 56:4-56:15 2
+56:15 56:4-56:15 2
+56:17 56:17-56:23 2
+56:23 56:17-56:23 2
+57:4 57:4-57:7 2
+57:7 57:4-57:7 2
+57:9 57:9-57:13 2 58:13-58:17 2
+57:13 57:9-57:13 2 58:13-58:17 2
+58:4 58:4-58:11 2
+58:11 58:4-58:11 2
+58:13 57:9-57:13 2 58:13-58:17 2
+58:17 57:9-57:13 2 58:13-58:17 2
+59:4 59:4-59:9 2
+59:9 59:4-59:9 2
+59:11 59:11-59:16 2 64:10-64:15 2
+59:16 59:11-59:16 2 64:10-64:15 2
+60:4 60:4-60:15 2
+60:15 60:4-60:15 2
+60:17 60:17-60:21 2
+60:21 60:17-60:21 2
+63:2 50:2-50:6 3 63:2-63:6 2 69:2-69:6 2 74:2-74:6 2
+63:7 63:7-63:19 2
+63:19 63:7-63:19 2
+64:4 64:4-64:8 2
+64:8 64:4-64:8 2
+64:10 59:11-59:16 2 64:10-64:15 2
+64:15 59:11-59:16 2 64:10-64:15 2
+65:4 53:4-53:9 2 65:4-65:9 2 70:4-70:9 2
+65:9 53:4-53:9 2 65:4-65:9 2 70:4-70:9 2
+65:11 65:11-65:15 2 66:12-66:16 2
+65:15 65:11-65:15 2 66:12-66:16 2
+66:4 66:4-66:10 2
+66:10 66:4-66:10 2
+66:12 65:11-65:15 2 66:12-66:16 2
+66:16 65:11-65:15 2 66:12-66:16 2
+69:2 50:2-50:6 3 63:2-63:6 2 69:2-69:6 2 74:2-74:6 2
+69:7 69:7-69:10 2
+69:10 69:7-69:10 2
+70:4 53:4-53:9 2 65:4-65:9 2 70:4-70:9 2
+70:9 53:4-53:9 2 65:4-65:9 2 70:4-70:9 2
+70:11 70:11-70:15 2 71:15-71:19 2
+70:15 70:11-70:15 2 71:15-71:19 2
+71:4 71:4-71:13 2
+71:13 71:4-71:13 2
+71:15 70:11-70:15 2 71:15-71:19 2
+71:19 70:11-70:15 2 71:15-71:19 2
+74:2 50:2-50:6 3 63:2-63:6 2 69:2-69:6 2 74:2-74:6 2
+74:7 74:7-74:12 2
+74:12 74:7-74:12 2
+75:4 75:4-75:13 2
+75:13 75:4-75:13 2
+75:15 75:15-75:16 2
+75:16 75:15-75:16 2
+
+=== 0 apps/docs/src/examples/theatre/sequence/Scene.svelte	highlight.txt
+
+=== 241 apps/docs/src/examples/theatre/sheet-object/App.svelte	highlight.txt
+25:2 25:2-25:5 3
+25:5 25:2-25:5 3
+26:4 26:4-26:9 2
+26:9 26:4-26:9 2
+26:11 26:11-26:15 2 27:12-27:16 2
+26:15 26:11-26:15 2 27:12-27:16 2
+27:4 27:4-27:10 2
+27:10 27:4-27:10 2
+27:12 26:11-26:15 2 27:12-27:16 2
+27:16 26:11-26:15 2 27:12-27:16 2
+
+=== 0 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/theatre/use-sequence/App.svelte	highlight.txt
+19:2 19:2-19:5 3
+19:5 19:2-19:5 3
+20:4 20:4-20:10 2
+20:10 20:4-20:10 2
+20:12 20:12-20:16 2
+20:16 20:12-20:16 2
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	highlight.txt
+
+=== 241 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	highlight.txt
+12:2 12:2-12:5 3
+12:5 12:2-12:5 3
+13:4 13:4-13:9 2
+13:9 13:4-13:9 2
+13:11 13:11-13:15 2 14:12-14:16 2
+13:15 13:11-13:15 2 14:12-14:16 2
+14:4 14:4-14:10 2
+14:10 14:4-14:10 2
+14:12 13:11-13:15 2 14:12-14:16 2
+14:16 13:11-13:15 2 14:12-14:16 2
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/xr/ar-button/App.svelte	highlight.txt
+14:2 14:2-14:5 3
+14:5 14:2-14:5 3
+15:4 15:4-15:10 2
+15:10 15:4-15:10 2
+15:12 15:12-15:16 2
+15:16 15:12-15:16 2
+
+=== 0 apps/docs/src/examples/xr/ar-button/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/ar-button/Stars.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/xr/bonksaber/App.svelte	highlight.txt
+17:2 17:2-17:5 3
+17:5 17:2-17:5 3
+18:4 18:4-18:10 2
+18:10 18:4-18:10 2
+18:12 18:12-18:16 2
+18:16 18:12-18:16 2
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Menu.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/bonksaber/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/xr/controller/App.svelte	highlight.txt
+14:2 14:2-14:5 3
+14:5 14:2-14:5 3
+15:4 15:4-15:10 2
+15:10 15:4-15:10 2
+15:12 15:12-15:16 2
+15:16 15:12-15:16 2
+
+=== 0 apps/docs/src/examples/xr/controller/Controller.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/controller/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/hands/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Microphone.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/headset/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/xr/pointer-controls/App.svelte	highlight.txt
+32:2 32:2-32:5 3
+32:5 32:2-32:5 3
+33:4 33:4-33:10 2
+33:10 33:4-33:10 2
+33:12 33:12-33:16 2
+33:16 33:12-33:16 2
+
+=== 0 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/xr/teleport-controls/App.svelte	highlight.txt
+35:2 35:2-35:5 3
+35:5 35:2-35:5 3
+36:4 36:4-36:10 2
+36:10 36:4-36:10 2
+36:12 36:12-36:16 2
+36:16 36:12-36:16 2
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	highlight.txt
+
+=== 111 apps/docs/src/examples/xr/touch-controls/App.svelte	highlight.txt
+32:2 32:2-32:5 3
+32:5 32:2-32:5 3
+33:4 33:4-33:10 2
+33:10 33:4-33:10 2
+33:12 33:12-33:16 2
+33:16 33:12-33:16 2
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Button.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Random.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/xr-factory/Scene.svelte	highlight.txt
+
+=== 1611 apps/docs/src/examples/xr/xr-origin/App.svelte	highlight.txt
+20:2 20:2-20:10 3
+20:10 20:2-20:10 3
+21:4 21:4-21:12 2 26:4-26:12 2
+21:12 21:4-21:12 2 26:4-26:12 2
+21:14 21:14-21:22 2
+21:22 21:14-21:22 2
+22:4 22:4-22:10 2
+22:10 22:4-22:10 2
+22:12 22:12-22:16 2
+22:16 22:12-22:16 2
+25:2 25:2-25:6 3
+25:6 25:2-25:6 3
+26:4 21:4-21:12 2 26:4-26:12 2
+26:12 21:4-21:12 2 26:4-26:12 2
+26:14 26:14-26:22 2
+26:22 26:14-26:22 2
+27:4 27:4-27:7 2
+27:7 27:4-27:7 2
+27:9 27:9-27:16 2 28:10-28:17 2 31:22-31:29 2 33:19-33:26 2
+27:16 27:9-27:16 2 28:10-28:17 2 31:22-31:29 2 33:19-33:26 2
+28:4 28:4-28:8 2
+28:8 28:4-28:8 2
+28:10 27:9-27:16 2 28:10-28:17 2 31:22-31:29 2 33:19-33:26 2
+28:17 27:9-27:16 2 28:10-28:17 2 31:22-31:29 2 33:19-33:26 2
+29:4 29:4-29:11 2
+29:11 29:4-29:11 2
+29:13 29:13-29:14 2
+29:14 29:13-29:14 2
+30:4 30:4-30:13 2
+30:13 30:4-30:13 2
+30:15 30:15-30:20 2
+30:20 30:15-30:20 2
+31:4 31:4-31:11 2
+31:11 31:4-31:11 2
+31:13 31:13-31:21 2
+31:29 27:9-27:16 2 28:10-28:17 2 31:22-31:29 2 33:19-33:26 2
+32:4 32:4-32:10 2
+32:10 32:4-32:10 2
+32:12 32:12-32:15 2
+32:45 32:22-32:45 2
+33:4 33:4-33:17 2
+33:17 33:4-33:17 2
+33:19 27:9-27:16 2 28:10-28:17 2 31:22-31:29 2 33:19-33:26 2
+33:26 27:9-27:16 2 28:10-28:17 2 31:22-31:29 2 33:19-33:26 2
+34:4 34:4-34:14 2
+34:14 34:4-34:14 2
+34:16 32:22-32:25 2 34:16-34:19 2 35:11-35:14 2
+34:36 34:16-34:36 2
+35:4 35:4-35:9 2
+35:9 35:4-35:9 2
+35:11 32:22-32:25 2 34:16-34:19 2 35:11-35:14 2
+35:27 35:11-35:27 2
+36:4 36:4-36:13 2
+36:13 36:4-36:13 2
+36:15 36:15-36:23 2
+36:23 36:15-36:23 2
+37:4 37:4-37:15 2
+37:15 37:4-37:15 2
+37:17 37:17-37:20 2
+37:20 37:17-37:20 2
+38:4 38:4-38:19 2
+38:19 38:4-38:19 2
+38:21 38:21-38:25 2
+38:31 38:21-38:31 2
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Pad.svelte	highlight.txt
+
+=== 0 apps/docs/src/examples/xr/xr-origin/Scene.svelte	highlight.txt
+
+=== 0 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	highlight.txt
+
+=== 1222 packages/core/src/lib/Canvas.svelte	highlight.txt
+31:2 31:2-31:5 3
+31:5 31:2-31:5 3
+32:4 32:4-32:12 2 40:4-40:12 2
+32:12 32:4-32:12 2 40:4-40:12 2
+32:14 32:14-32:22 2 40:14-40:22 2
+32:22 32:14-32:22 2 40:14-40:22 2
+33:4 33:4-33:9 2 41:4-41:9 2
+33:9 33:4-33:9 2 41:4-41:9 2
+33:11 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+33:15 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+34:4 34:4-34:10 2 42:4-42:10 2
+34:10 34:4-34:10 2 42:4-42:10 2
+34:12 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+34:16 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+35:4 35:4-35:12 2
+35:12 35:4-35:12 2
+35:14 35:14-35:20 2
+35:20 35:14-35:20 2
+38:2 38:2-38:8 3
+38:8 38:2-38:8 3
+39:4 39:4-39:11 2
+39:11 39:4-39:11 2
+39:13 39:13-39:18 2
+39:18 39:13-39:18 2
+40:4 32:4-32:12 2 40:4-40:12 2
+40:12 32:4-32:12 2 40:4-40:12 2
+40:14 32:14-32:22 2 40:14-40:22 2
+40:22 32:14-32:22 2 40:14-40:22 2
+41:4 33:4-33:9 2 41:4-41:9 2
+41:9 33:4-33:9 2 41:4-41:9 2
+41:11 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+41:15 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+42:4 34:4-34:10 2 42:4-42:10 2
+42:10 34:4-34:10 2 42:4-42:10 2
+42:12 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+42:16 33:11-33:15 2 34:12-34:16 2 41:11-41:15 2 42:12-42:16 2
+
+=== 0 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/Context/Context.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/Camera.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/T.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	highlight.txt
+
+=== 0 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	highlight.txt
+
+=== 299 packages/core/src/routes/+page.svelte	highlight.txt
+12:2 12:2-12:15 3
+12:15 12:2-12:15 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:13 2
+13:13 13:12-13:13 2
+16:2 16:2-16:6 3
+16:6 16:2-16:6 3
+17:4 17:4-17:10 2
+17:10 17:4-17:10 2
+17:12 17:12-17:18 2
+17:18 17:12-17:18 2
+18:4 18:4-18:9 2
+18:9 18:4-18:9 2
+18:11 18:11-18:17 2
+18:17 18:11-18:17 2
+
+=== 0 packages/core/src/routes/scene.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/audio/Audio/Audio.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Align/Align.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Billboard/Billboard.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Bounds/Bounds.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/CSM/CSM.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Decal/Decal.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Detailed/Detailed.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Edges/Edges.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Float/Float.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/GLTF/GLTF.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Grid/Grid.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/HTML/HTML.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/HUD/HUD.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Api.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/Instance.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Mask/Mask.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Outlines/Outlines.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Resize/Resize.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Sky/Sky.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Stars/Stars.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Svg/Svg.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Text/Text.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/View/InnerView.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/View/View.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/Wobble/Wobble.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/environment/Environment/Environment.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/portals/Portal.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/components/portals/PortalTarget.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	highlight.txt
+
+=== 0 packages/extras/src/lib/suspense/Suspense.svelte	highlight.txt
+
+=== 302 packages/extras/src/routes/+page.svelte	highlight.txt
+12:2 12:2-12:6 3
+12:6 12:2-12:6 3
+13:4 13:4-13:10 2
+13:10 13:4-13:10 2
+13:12 13:12-13:17 2
+13:17 13:12-13:17 2
+16:2 16:2-16:15 3
+16:15 16:2-16:15 3
+17:4 17:4-17:10 2
+17:10 17:4-17:10 2
+17:12 17:12-17:13 2
+17:13 17:12-17:13 2
+18:4 18:4-18:12 2
+18:12 18:4-18:12 2
+18:14 18:14-18:20 2
+18:20 18:14-18:20 2
+
+=== 0 packages/extras/src/routes/Gamepad.svelte	highlight.txt
+
+=== 0 packages/extras/src/routes/MountedGamepad.svelte	highlight.txt
+
+=== 0 packages/extras/src/routes/Scene.svelte	highlight.txt
+
+=== 0 packages/flex/src/lib/Box/Box.svelte	highlight.txt
+
+=== 0 packages/flex/src/lib/Flex/Flex.svelte	highlight.txt
+
+=== 0 packages/flex/src/lib/Flex/InnerFlex.svelte	highlight.txt
+
+=== 0 packages/flex/src/routes/Gizmo.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/01 - basic/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/02 - flex/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/05 - gap/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/07 - auto/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	highlight.txt
+16:3 16:2-16:9 1
+
+=== 0 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/09 - nested/Dom.svelte	highlight.txt
+25:3 25:2-25:9 1
+
+=== 0 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	highlight.txt
+
+=== 17 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	highlight.txt
+40:3 40:2-40:9 1
+
+=== 0 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	highlight.txt
+
+=== 0 packages/flex/src/routes/examples/Common.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/Attractor/Attractor.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/Debug/Debug.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/World/InnerWorld.svelte	highlight.txt
+
+=== 0 packages/rapier/src/lib/components/World/World.svelte	highlight.txt
+
+=== 2504 packages/rapier/src/routes/+page.svelte	highlight.txt
+80:2 80:2-80:15 3
+80:15 80:2-80:15 3
+81:4 81:4-81:10 2
+81:10 81:4-81:10 2
+81:12 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+81:13 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+82:4 82:4-82:11 2
+82:11 82:4-82:11 2
+82:13 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+82:14 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+85:2 85:2-85:6 3
+85:6 85:2-85:6 3
+86:4 86:4-86:10 2 105:4-105:10 2
+86:10 86:4-86:10 2 105:4-105:10 2
+86:12 86:12-86:18 2
+86:18 86:12-86:18 2
+87:4 87:4-87:12 2 91:4-91:12 2 101:4-101:12 2
+87:12 87:4-87:12 2 91:4-91:12 2 101:4-101:12 2
+87:14 87:14-87:22 2
+87:22 87:14-87:22 2
+90:2 90:2-90:5 2 99:2-99:5 2
+90:5 90:2-90:5 2 99:2-99:5 2
+90:10 90:5-90:10 2
+91:4 87:4-87:12 2 91:4-91:12 2 101:4-101:12 2
+91:12 87:4-87:12 2 91:4-91:12 2 101:4-101:12 2
+91:14 91:14-91:22 2 101:14-101:22 2
+91:22 91:14-91:22 2 101:14-101:22 2
+92:4 92:4-92:7 2 102:4-102:7 2
+92:7 92:4-92:7 2 102:4-102:7 2
+92:9 92:9-92:13 2 93:10-93:14 2 96:9-96:13 2
+92:13 92:9-92:13 2 93:10-93:14 2 96:9-96:13 2
+93:4 93:4-93:8 2 103:4-103:8 2
+93:8 93:4-93:8 2 103:4-103:8 2
+93:10 92:9-92:13 2 93:10-93:14 2 96:9-96:13 2
+93:14 92:9-92:13 2 93:10-93:14 2 96:9-96:13 2
+94:4 94:4-94:11 2
+94:11 94:4-94:11 2
+94:13 94:13-94:17 2
+94:17 94:13-94:17 2
+95:4 95:4-95:18 2
+95:18 95:4-95:18 2
+95:20 95:20-95:26 2
+95:26 95:20-95:26 2
+96:4 96:4-96:7 2
+96:7 96:4-96:7 2
+96:9 92:9-92:13 2 93:10-93:14 2 96:9-96:13 2
+96:13 92:9-92:13 2 93:10-93:14 2 96:9-96:13 2
+99:2 90:2-90:5 2 99:2-99:5 2
+99:5 90:2-90:5 2 99:2-99:5 2
+99:13 99:5-99:13 2
+100:2 100:2-100:8 3
+100:8 100:2-100:8 3
+101:4 87:4-87:12 2 91:4-91:12 2 101:4-101:12 2
+101:12 87:4-87:12 2 91:4-91:12 2 101:4-101:12 2
+101:14 91:14-91:22 2 101:14-101:22 2
+101:22 91:14-91:22 2 101:14-101:22 2
+102:4 92:4-92:7 2 102:4-102:7 2
+102:7 92:4-92:7 2 102:4-102:7 2
+102:9 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+102:10 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+103:4 93:4-93:8 2 103:4-103:8 2
+103:8 93:4-93:8 2 103:4-103:8 2
+103:10 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+103:11 81:12-81:13 2 82:13-82:14 2 102:9-102:10 2 103:10-103:11 2
+104:4 104:4-104:9 2
+104:9 104:4-104:9 2
+104:11 104:11-104:15 2 105:12-105:16 2
+104:15 104:11-104:15 2 105:12-105:16 2
+105:4 86:4-86:10 2 105:4-105:10 2
+105:10 86:4-86:10 2 105:4-105:10 2
+105:12 104:11-104:15 2 105:12-105:16 2
+105:16 104:11-104:15 2 105:12-105:16 2
+106:4 106:4-106:18 2
+106:18 106:4-106:18 2
+106:20 106:20-106:24 2
+106:24 106:20-106:24 2
+
+=== 0 packages/rapier/src/routes/ReqAnim.svelte	highlight.txt
+
+=== 0 packages/rapier/src/routes/Scene.svelte	highlight.txt
+
+=== 2033 packages/studio/src/lib/components/DropDownPane.svelte	highlight.txt
+139:2 139:2-139:10 3
+139:10 139:2-139:10 3
+140:4 140:4-140:11 2
+140:11 140:4-140:11 2
+140:13 140:13-140:17 2
+140:17 140:13-140:17 2
+141:4 141:4-141:9 2 156:4-156:9 2
+141:9 141:4-141:9 2 156:4-156:9 2
+141:11 141:11-141:22 2
+141:22 141:11-141:22 2
+142:4 142:4-142:12 2 154:4-154:12 2
+142:12 142:4-142:12 2 154:4-154:12 2
+142:14 142:14-142:19 2
+142:19 142:14-142:19 2
+143:4 143:4-143:7 2
+143:7 143:4-143:7 2
+143:9 143:9-143:10 2 144:10-144:11 2
+143:10 143:9-143:10 2 144:10-144:11 2
+144:4 144:4-144:8 2
+144:8 144:4-144:8 2
+144:10 143:9-143:10 2 144:10-144:11 2
+144:11 143:9-143:10 2 144:10-144:11 2
+145:4 145:4-145:14 2 155:4-155:14 2
+145:14 145:4-145:14 2 155:4-155:14 2
+145:16 145:16-145:20 2 155:16-155:20 2
+145:20 145:16-145:20 2 155:16-155:20 2
+146:4 146:4-146:9 2
+146:9 146:4-146:9 2
+146:11 146:11-146:16 2
+146:16 146:11-146:16 2
+147:4 147:4-147:11 2
+147:11 147:4-147:11 2
+147:13 147:13-147:16 2
+147:16 147:13-147:16 2
+148:4 148:4-148:17 2
+148:17 148:4-148:17 2
+148:19 148:19-148:22 2
+148:22 148:19-148:22 2
+149:4 149:4-149:13 2
+149:13 149:4-149:13 2
+149:15 149:15-149:19 2
+149:19 149:15-149:19 2
+150:4 150:4-150:15 2
+150:15 150:4-150:15 2
+150:17 150:17-150:26 2
+150:26 150:17-150:26 2
+151:4 151:4-151:11 2
+151:11 151:4-151:11 2
+151:13 151:13-151:17 2
+151:17 151:13-151:17 2
+153:2 153:2-153:8 3
+153:8 153:2-153:8 3
+154:4 142:4-142:12 2 154:4-154:12 2
+154:12 142:4-142:12 2 154:4-154:12 2
+154:14 154:14-154:22 2
+154:22 154:14-154:22 2
+155:4 145:4-145:14 2 155:4-155:14 2
+155:14 145:4-145:14 2 155:4-155:14 2
+155:16 145:16-145:20 2 155:16-155:20 2
+155:20 145:16-145:20 2 155:16-155:20 2
+156:4 141:4-141:9 2 156:4-156:9 2
+156:9 141:4-141:9 2 156:4-156:9 2
+156:11 156:11-156:14 2 157:12-157:15 2
+156:14 156:11-156:14 2 157:12-157:15 2
+157:4 157:4-157:10 2
+157:10 157:4-157:10 2
+157:12 156:11-156:14 2 157:12-157:15 2
+157:15 156:11-156:14 2 157:12-157:15 2
+158:4 158:4-158:13 2
+158:13 158:4-158:13 2
+158:15 158:15-158:21 2
+158:28 158:15-158:28 2
+159:4 159:4-159:30 2
+159:30 159:4-159:30 2
+159:32 159:32-159:37 2
+159:37 159:32-159:37 2
+
+=== 1434 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	highlight.txt
+11:2 11:2-11:5 3 17:2-17:5 2 21:2-21:5 2 26:2-26:5 2
+11:5 11:2-11:5 3 17:2-17:5 2 21:2-21:5 2 26:2-26:5 2
+12:4 12:4-12:11 2
+12:11 12:4-12:11 2
+12:13 12:13-12:17 2
+12:17 12:13-12:17 2
+13:4 13:4-13:18 2
+13:18 13:4-13:18 2
+13:20 13:20-13:23 2
+13:23 13:20-13:23 2
+14:4 14:4-14:7 2
+14:7 14:4-14:7 2
+14:9 14:9-14:12 2
+14:12 14:9-14:12 2
+17:2 11:2-11:5 3 17:2-17:5 2 21:2-21:5 2 26:2-26:5 2
+17:6 17:6-17:21 2
+17:21 17:6-17:21 2
+18:4 18:4-18:17 2
+18:17 18:4-18:17 2
+18:19 18:19-18:20 2
+18:31 18:21-18:31 2 22:41-22:51 2 23:44-23:54 2 27:42-27:52 2 28:45-28:55 2
+21:2 11:2-11:5 3 17:2-17:5 2 21:2-21:5 2 26:2-26:5 2
+21:6 21:6-21:37 2
+21:37 21:6-21:37 2
+22:4 22:4-22:26 2
+22:26 22:4-22:26 2
+22:28 22:28-22:31 2 23:31-23:34 2 27:29-27:32 2 28:32-28:35 2
+22:51 18:21-18:31 2 22:41-22:51 2 23:44-23:54 2 27:42-27:52 2 28:45-28:55 2
+23:4 23:4-23:29 2
+23:29 23:4-23:29 2
+23:31 22:28-22:31 2 23:31-23:34 2 27:29-27:32 2 28:32-28:35 2
+23:54 18:21-18:31 2 22:41-22:51 2 23:44-23:54 2 27:42-27:52 2 28:45-28:55 2
+26:2 11:2-11:5 3 17:2-17:5 2 21:2-21:5 2 26:2-26:5 2
+26:6 26:6-26:36 2
+26:36 26:6-26:36 2
+27:4 27:4-27:27 2
+27:27 27:4-27:27 2
+27:29 22:28-22:31 2 23:31-23:34 2 27:29-27:32 2 28:32-28:35 2
+27:52 18:21-18:31 2 22:41-22:51 2 23:44-23:54 2 27:42-27:52 2 28:45-28:55 2
+28:4 28:4-28:30 2
+28:30 28:4-28:30 2
+28:32 22:28-22:31 2 23:31-23:34 2 27:29-27:32 2 28:32-28:35 2
+28:55 18:21-18:31 2 22:41-22:51 2 23:44-23:54 2 27:42-27:52 2 28:45-28:55 2
+
+=== 756 packages/studio/src/lib/components/Icon.svelte	highlight.txt
+46:2 46:2-46:5 3
+46:5 46:2-46:5 3
+47:4 47:4-47:13 2 56:6-56:15 2 59:6-59:15 2
+47:13 47:4-47:13 2 56:6-56:15 2 59:6-59:15 2
+47:15 47:15-47:21 2 56:17-56:23 2 59:17-59:23 2
+47:71 47:38-47:71 2
+50:2 50:2-50:6 3
+50:6 50:2-50:6 3
+51:4 51:4-51:8 2
+51:8 51:4-51:8 2
+51:10 51:10-51:22 2
+51:22 51:10-51:22 2
+54:3 54:2-54:12 3
+56:6 47:4-47:13 2 56:6-56:15 2 59:6-59:15 2
+56:15 47:4-47:13 2 56:6-56:15 2 59:6-59:15 2
+56:17 47:15-47:21 2 56:17-56:23 2 59:17-59:23 2
+56:29 56:17-56:29 2
+59:6 47:4-47:13 2 56:6-56:15 2 59:6-59:15 2
+59:15 47:4-47:13 2 56:6-56:15 2 59:6-59:15 2
+59:17 47:15-47:21 2 56:17-56:23 2 59:17-59:23 2
+59:31 59:17-59:31 2
+63:2 63:2-63:7 3
+63:7 63:2-63:7 3
+64:4 64:4-64:13 2
+64:13 64:4-64:13 2
+64:15 54:13-54:17 3 64:15-64:19 2
+64:38 64:30-64:38 2
+
+=== 3154 packages/studio/src/lib/components/IconButton.svelte	highlight.txt
+116:2 116:2-116:8 3 131:2-131:8 2 136:2-136:8 2 148:2-148:8 2 152:2-152:8 2 156:2-156:8 2
+116:8 116:2-116:8 3 131:2-131:8 2 136:2-136:8 2 148:2-148:8 2 152:2-152:8 2 156:2-156:8 2
+117:4 117:4-117:11 2
+117:11 117:4-117:11 2
+117:13 117:13-117:17 2
+117:17 117:13-117:17 2
+118:4 118:4-118:17 2
+118:17 118:4-118:17 2
+118:19 118:19-118:25 2
+118:25 118:19-118:25 2
+119:4 119:4-119:9 2 141:4-141:9 2
+119:9 119:4-119:9 2 141:4-141:9 2
+119:11 119:11-119:17 2 120:12-120:18 2
+119:17 119:11-119:17 2 120:12-120:18 2
+120:4 120:4-120:10 2 142:4-142:10 2
+120:10 120:4-120:10 2 142:4-142:10 2
+120:12 119:11-119:17 2 120:12-120:18 2
+120:18 119:11-119:17 2 120:12-120:18 2
+121:4 121:4-121:10 2
+121:10 121:4-121:10 2
+121:12 121:12-121:13 2 122:13-122:14 2 123:12-123:13 2
+121:13 121:12-121:13 2 122:13-122:14 2 123:12-123:13 2
+122:4 122:4-122:11 2
+122:11 122:4-122:11 2
+122:13 121:12-121:13 2 122:13-122:14 2 123:12-123:13 2
+122:14 121:12-121:13 2 122:13-122:14 2 123:12-123:13 2
+123:4 123:4-123:10 2
+123:10 123:4-123:10 2
+123:12 121:12-121:13 2 122:13-122:14 2 123:12-123:13 2
+123:13 121:12-121:13 2 122:13-122:14 2 123:12-123:13 2
+124:4 124:4-124:20 2 143:4-143:20 2 149:4-149:20 2 153:4-153:20 2 157:4-157:20 2
+124:20 124:4-124:20 2 143:4-143:20 2 149:4-149:20 2 153:4-153:20 2 157:4-157:20 2
+124:22 124:22-124:25 2 125:11-125:14 2 126:19-126:22 2 143:22-143:25 2 149:22-149:25 2 153:22-153:25 2 157:22-157:25 2
+124:45 124:22-124:45 2
+125:4 125:4-125:9 2
+125:9 125:4-125:9 2
+125:11 124:22-124:25 2 125:11-125:14 2 126:19-126:22 2 143:22-143:25 2 149:22-149:25 2 153:22-153:25 2 157:22-157:25 2
+125:28 125:11-125:28 2
+126:4 126:4-126:17 2 144:4-144:17 2
+126:17 126:4-126:17 2 144:4-144:17 2
+126:19 124:22-124:25 2 125:11-125:14 2 126:19-126:22 2 143:22-143:25 2 149:22-149:25 2 153:22-153:25 2 157:22-157:25 2
+126:31 126:19-126:31 2
+127:4 127:4-127:12 2 138:4-138:12 2
+127:12 127:4-127:12 2 138:4-138:12 2
+127:14 127:14-127:22 2
+127:22 127:14-127:22 2
+128:4 128:4-128:10 2 132:4-132:10 2
+128:10 128:4-128:10 2 132:4-132:10 2
+128:12 128:12-128:19 2
+128:19 128:12-128:19 2
+131:2 116:2-116:8 3 131:2-131:8 2 136:2-136:8 2 148:2-148:8 2 152:2-152:8 2 156:2-156:8 2
+131:8 116:2-116:8 3 131:2-131:8 2 136:2-136:8 2 148:2-148:8 2 152:2-152:8 2 156:2-156:8 2
+131:17 131:9-131:17 2 148:14-148:22 2 152:14-152:22 2 156:14-156:22 2
+132:4 128:4-128:10 2 132:4-132:10 2
+132:10 128:4-128:10 2 132:4-132:10 2
+132:12 132:12-132:23 2
+132:23 132:12-132:23 2
+133:4 133:4-133:11 2
+133:11 133:4-133:11 2
+133:13 133:13-133:16 2
+133:16 133:13-133:16 2
+136:2 116:2-116:8 3 131:2-131:8 2 136:2-136:8 2 148:2-148:8 2 152:2-152:8 2 156:2-156:8 2
+136:8 116:2-116:8 3 131:2-131:8 2 136:2-136:8 2 148:2-148:8 2 152:2-152:8 2 156:2-156:8 2
+136:15 136:10-136:15 2
+137:4 137:4-137:11 2
+137:11 137:4-137:11 2
+137:13 137:13-137:15 2
+137:15 137:13-137:15 2
+138:4 127:4-127:12 2 138:4-138:12 2
+138:12 127:4-127:12 2 138:4-138:12 2
+138:14 138:14-138:22 2
+138:22 138:14-138:22 2
+139:4 139:4-139:7 2
+139:7 139:4-139:7 2
+139:9 139:9-139:13 2 140:11-140:15 2
+139:13 139:9-139:13 2 140:11-140:15 2
+140:4 140:4-140:9 2
+140:9 140:4-140:9 2
+140:11 139:9-139:13 2 140:11-140:15 2
+140:15 139:9-139:13 2 140:11-140:15 2
+
+=== 0 packages/studio/src/lib/components/NestedComponents.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/components/Portal.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/components/Studio.svelte	highlight.txt
+
+=== 2685 packages/studio/src/lib/components/Toolbar.svelte	highlight.txt
+28:2 28:2-28:24 3 40:2-40:24 2 51:2-51:24 2 55:2-55:24 2 59:2-59:24 2
+28:24 28:2-28:24 3 40:2-40:24 2 51:2-51:24 2 55:2-55:24 2 59:2-59:24 2
+29:4 29:4-29:11 2 41:4-41:11 2 45:4-45:11 2 62:4-62:11 2
+29:11 29:4-29:11 2 41:4-41:11 2 45:4-45:11 2 62:4-62:11 2
+29:13 29:13-29:17 2 62:13-62:17 2
+29:17 29:13-29:17 2 62:13-62:17 2
+30:4 30:4-30:7 2 63:4-63:7 2
+30:7 30:4-30:7 2 63:4-63:7 2
+30:9 30:9-30:16 2 48:17-48:24 2 63:9-63:16 2
+30:16 30:9-30:16 2 48:17-48:24 2 63:9-63:16 2
+31:4 31:4-31:15 2 64:4-64:15 2
+31:15 31:4-31:15 2 64:4-64:15 2
+31:17 31:17-31:24 2 64:17-64:24 2
+31:24 31:17-31:24 2 64:17-64:24 2
+32:4 32:4-32:19 2 52:4-52:19 2 56:4-56:19 2
+32:19 32:4-32:19 2 52:4-52:19 2 56:4-56:19 2
+32:21 32:21-32:34 2
+32:34 32:21-32:34 2
+33:4 33:4-33:11 2
+33:11 33:4-33:11 2
+33:13 33:13-33:16 2 33:17-33:20 2
+33:20 33:13-33:16 2 33:17-33:20 2
+34:4 34:4-34:14 2
+34:14 34:4-34:14 2
+34:16 34:16-34:20 2 69:11-69:15 2
+34:20 34:16-34:20 2 69:11-69:15 2
+35:4 35:4-35:22 2
+35:22 35:4-35:22 2
+35:24 35:24-35:28 2 36:21-36:25 2 41:13-41:17 2
+35:28 35:24-35:28 2 36:21-36:25 2 41:13-41:17 2
+36:4 36:4-36:19 2
+36:19 36:4-36:19 2
+36:21 35:24-35:28 2 36:21-36:25 2 41:13-41:17 2
+36:25 35:24-35:28 2 36:21-36:25 2 41:13-41:17 2
+40:2 28:2-28:24 3 40:2-40:24 2 51:2-51:24 2 55:2-55:24 2 59:2-59:24 2
+40:24 40:24-40:43 2
+40:43 40:26-40:43 2
+41:4 29:4-29:11 2 41:4-41:11 2 45:4-45:11 2 62:4-62:11 2
+41:11 29:4-29:11 2 41:4-41:11 2 45:4-45:11 2 62:4-62:11 2
+41:13 35:24-35:28 2 36:21-36:25 2 41:13-41:17 2
+41:17 35:24-35:28 2 36:21-36:25 2 41:13-41:17 2
+44:2 44:2-44:16 2
+44:19 44:19-44:33 2
+44:33 44:19-44:33 2
+45:4 29:4-29:11 2 41:4-41:11 2 45:4-45:11 2 62:4-62:11 2
+45:11 29:4-29:11 2 41:4-41:11 2 45:4-45:11 2 62:4-62:11 2
+45:13 45:13-45:18 2
+45:29 45:19-45:29 2 69:16-69:26 2
+46:4 46:4-46:15 2
+46:15 46:4-46:15 2
+46:17 46:17-46:20 2
+46:34 46:27-46:34 2
+47:4 47:4-47:16 2
+47:16 47:4-47:16 2
+47:18 47:18-47:24 2
+47:24 47:18-47:24 2
+48:4 48:4-48:15 2
+48:15 48:4-48:15 2
+48:17 30:9-30:16 2 48:17-48:24 2 63:9-63:16 2
+48:24 30:9-30:16 2 48:17-48:24 2 63:9-63:16 2
+51:2 28:2-28:24 3 40:2-40:24 2 51:2-51:24 2 55:2-55:24 2 59:2-59:24 2
+51:25 51:25-51:46 2
+51:46 51:25-51:46 2
+52:4 32:4-32:19 2 52:4-52:19 2 56:4-56:19 2
+52:19 32:4-32:19 2 52:4-52:19 2 56:4-56:19 2
+52:21 52:21-52:27 2
+52:27 52:21-52:27 2
+55:2 28:2-28:24 3 40:2-40:24 2 51:2-51:24 2 55:2-55:24 2 59:2-59:24 2
+55:25 55:25-55:45 2
+55:45 55:25-55:45 2
+56:4 32:4-32:19 2 52:4-52:19 2 56:4-56:19 2
+56:19 32:4-32:19 2 52:4-52:19 2 56:4-56:19 2
+56:21 56:21-56:29 2
+56:29 56:21-56:29 2
+59:2 28:2-28:24 3 40:2-40:24 2 51:2-51:24 2 55:2-55:24 2 59:2-59:24 2
+59:25 59:25-59:28 2
+59:28 59:25-59:28 2
+60:4 60:4-60:15 2
+60:15 60:4-60:15 2
+60:17 60:17-60:18 2
+
+=== 0 packages/studio/src/lib/components/ToolbarButton.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/components/ToolbarItem.svelte	highlight.txt
+
+=== 1736 packages/studio/src/lib/components/Tooltip.svelte	highlight.txt
+79:2 79:2-79:10 3
+79:10 79:2-79:10 3
+80:4 80:4-80:11 2
+80:11 80:4-80:11 2
+80:13 80:13-80:17 2
+80:17 80:13-80:17 2
+81:4 81:4-81:9 2 96:4-96:9 2
+81:9 81:4-81:9 2 96:4-96:9 2
+81:11 81:11-81:22 2
+81:22 81:11-81:22 2
+82:4 82:4-82:12 2 94:4-94:12 2
+82:12 82:4-82:12 2 94:4-94:12 2
+82:14 82:14-82:22 2 94:14-94:22 2
+82:22 82:14-82:22 2 94:14-94:22 2
+83:4 83:4-83:7 2
+83:7 83:4-83:7 2
+83:9 83:9-83:10 2 84:10-84:11 2
+83:10 83:9-83:10 2 84:10-84:11 2
+84:4 84:4-84:8 2
+84:8 84:4-84:8 2
+84:10 83:9-83:10 2 84:10-84:11 2
+84:11 83:9-83:10 2 84:10-84:11 2
+85:4 85:4-85:14 2 95:4-95:14 2
+85:14 85:4-85:14 2 95:4-95:14 2
+85:16 85:16-85:20 2 95:16-95:20 2
+85:20 85:16-85:20 2 95:16-95:20 2
+86:4 86:4-86:9 2
+86:9 86:4-86:9 2
+86:11 86:11-86:16 2
+86:16 86:11-86:16 2
+87:4 87:4-87:11 2
+87:11 87:4-87:11 2
+87:13 87:13-87:16 2
+87:16 87:13-87:16 2
+88:4 88:4-88:17 2
+88:17 88:4-88:17 2
+88:19 88:19-88:22 2
+88:22 88:19-88:22 2
+89:4 89:4-89:13 2
+89:13 89:4-89:13 2
+89:15 89:15-89:19 2
+89:19 89:15-89:19 2
+90:4 90:4-90:15 2
+90:15 90:4-90:15 2
+90:17 90:17-90:26 2
+90:26 90:17-90:26 2
+91:4 91:4-91:11 2
+91:11 91:4-91:11 2
+91:13 91:13-91:17 2
+91:17 91:13-91:17 2
+93:2 93:2-93:8 3
+93:8 93:2-93:8 3
+94:4 82:4-82:12 2 94:4-94:12 2
+94:12 82:4-82:12 2 94:4-94:12 2
+94:14 82:14-82:22 2 94:14-94:22 2
+94:22 82:14-82:22 2 94:14-94:22 2
+95:4 85:4-85:14 2 95:4-95:14 2
+95:14 85:4-85:14 2 95:4-95:14 2
+95:16 85:16-85:20 2 95:16-95:20 2
+95:20 85:16-85:20 2 95:16-95:20 2
+96:4 81:4-81:9 2 96:4-96:9 2
+96:9 81:4-81:9 2 96:4-96:9 2
+96:11 96:11-96:14 2 97:12-97:15 2
+96:14 96:11-96:14 2 97:12-97:15 2
+97:4 97:4-97:10 2
+97:10 97:4-97:10 2
+97:12 96:11-96:14 2 97:12-97:15 2
+97:15 96:11-96:14 2 97:12-97:15 2
+98:4 98:4-98:13 2
+98:13 98:4-98:13 2
+98:15 98:15-98:21 2
+98:28 98:15-98:28 2
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/grid/Grid.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Helpers.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/helpers/Mounter.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Bindings.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/Inspector.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	highlight.txt
+
+=== 310 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	highlight.txt
+146:2 146:2-146:21 3
+146:21 146:2-146:21 3
+147:4 147:4-147:10 2
+147:10 147:4-147:10 2
+147:12 147:12-147:15 2
+147:29 147:22-147:29 2
+148:4 148:4-148:20 2
+148:20 148:4-148:20 2
+148:22 148:22-148:31 2
+148:31 148:22-148:31 2
+149:4 149:4-149:12 2
+149:12 149:4-149:12 2
+149:14 149:14-149:19 2
+149:19 149:14-149:19 2
+
+=== 0 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/snapping/Snapping.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/space/Space.svelte	highlight.txt
+
+=== 393 packages/studio/src/lib/extensions/static-state/StaticState.svelte	highlight.txt
+166:2 166:2-166:5 3
+166:5 166:2-166:5 3
+167:4 167:4-167:11 2
+167:11 167:4-167:11 2
+167:13 167:13-167:20 2
+167:24 167:21-167:24 2
+168:4 168:4-168:15 2
+168:15 168:4-168:15 2
+168:17 168:17-168:26 2
+168:26 168:17-168:26 2
+169:4 169:4-169:13 2
+169:13 169:4-169:13 2
+169:15 169:15-169:19 2
+169:19 169:15-169:19 2
+170:4 170:4-170:9 2
+170:9 170:4-170:9 2
+170:11 170:11-170:14 2
+170:24 170:11-170:24 2
+
+=== 0 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	highlight.txt
+
+=== 635 packages/studio/src/lib/extensions/transactions/Changes.svelte	highlight.txt
+31:2 31:2-31:5 3
+31:5 31:2-31:5 3
+32:4 32:4-32:11 2 39:4-39:11 2
+32:11 32:4-32:11 2 39:4-39:11 2
+32:13 32:13-32:20 2 40:12-40:19 2
+32:24 32:21-32:24 2
+33:4 33:4-33:15 2
+33:15 33:4-33:15 2
+33:17 33:17-33:26 2
+33:26 33:17-33:26 2
+34:4 34:4-34:13 2
+34:13 34:4-34:13 2
+34:15 34:15-34:19 2
+34:19 34:15-34:19 2
+35:4 35:4-35:9 2
+35:9 35:4-35:9 2
+35:11 35:11-35:14 2
+35:24 35:11-35:24 2
+38:2 38:2-38:4 3
+38:4 38:2-38:4 3
+39:4 32:4-32:11 2 39:4-39:11 2
+39:11 32:4-32:11 2 39:4-39:11 2
+39:13 39:13-39:14 2 40:20-40:21 2
+39:19 39:15-39:19 2
+40:4 40:4-40:10 2
+40:10 40:4-40:10 2
+40:12 32:13-32:20 2 40:12-40:19 2
+40:21 39:13-39:14 2 40:20-40:21 2
+
+=== 0 packages/studio/src/lib/extensions/transactions/Transactions.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	highlight.txt
+
+=== 0 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	highlight.txt
+
+=== 376 packages/studio/src/routes/+page.svelte	highlight.txt
+16:2 16:2-16:15 3
+16:15 16:2-16:15 3
+17:4 17:4-17:14 2
+17:14 17:4-17:14 2
+17:16 17:16-17:23 2
+17:23 17:16-17:23 2
+18:4 18:4-18:10 2
+18:10 18:4-18:10 2
+18:12 18:12-18:13 2
+18:13 18:12-18:13 2
+21:2 21:2-21:5 3
+21:5 21:2-21:5 3
+22:4 22:4-22:9 2
+22:9 22:4-22:9 2
+22:11 22:11-22:16 2
+22:16 22:11-22:16 2
+23:4 23:4-23:10 2
+23:10 23:4-23:10 2
+23:12 23:12-23:17 2
+23:17 23:12-23:17 2
+
+=== 0 packages/studio/src/routes/Scene.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/project/Project.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/sheet/Sheet.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/SheetObject.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/studio/InnerStudio.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/studio/Studio.svelte	highlight.txt
+
+=== 0 packages/theatre/src/lib/theatre/Theatre.svelte	highlight.txt
+
+=== 111 packages/theatre/src/routes/+page.svelte	highlight.txt
+15:2 15:2-15:6 3
+15:6 15:2-15:6 3
+16:4 16:4-16:10 2
+16:10 16:4-16:10 2
+16:12 16:12-16:18 2
+16:18 16:12-16:18 2
+
+=== 0 packages/theatre/src/routes/scene.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/ARButton.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/Controller.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/Hand.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/Headset.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/VRButton.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/XR.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/XRButton.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/XROrigin.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/internal/Cursor.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/internal/PointerCursor.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/internal/ShortRay.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportCursor.svelte	highlight.txt
+
+=== 0 packages/xr/src/lib/components/internal/TeleportRay.svelte	highlight.txt
+
+=== 225 packages/xr/src/routes/+page.svelte	highlight.txt
+20:2 20:2-20:15 3
+20:15 20:2-20:15 3
+21:4 21:4-21:10 2
+21:10 21:4-21:10 2
+21:12 21:12-21:13 2
+21:13 21:12-21:13 2
+23:2 23:2-23:6 3
+23:6 23:2-23:6 3
+24:4 24:4-24:10 2
+24:10 24:4-24:10 2
+24:12 24:12-24:18 2
+24:18 24:12-24:18 2
+
+=== 0 packages/xr/src/routes/Gamepad.svelte	highlight.txt
+
+=== 0 packages/xr/src/routes/Teleport.svelte	highlight.txt
+
+=== 225 packages/xr/src/routes/pointer-controls/+page.svelte	highlight.txt
+32:2 32:2-32:15 3
+32:15 32:2-32:15 3
+33:4 33:4-33:10 2
+33:10 33:4-33:10 2
+33:12 33:12-33:13 2
+33:13 33:12-33:13 2
+35:2 35:2-35:5 3
+35:5 35:2-35:5 3
+36:4 36:4-36:10 2
+36:10 36:4-36:10 2
+36:12 36:12-36:18 2
+36:18 36:12-36:18 2
+
+=== 0 packages/xr/src/routes/pointer-controls/Scene.svelte	highlight.txt
+
+=== 0 packages/xr/src/routes/scene.svelte	highlight.txt
+

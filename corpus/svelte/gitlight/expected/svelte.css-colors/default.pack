@@ -1,0 +1,124 @@
+# rsvelte pack 1
+=== 0 src/lib/components/common/DragRegion.svelte	colors.txt
+
+=== 910 src/lib/components/common/ScrollbarContainer.svelte	colors.txt
+49:25-49:32 0.8352941176470589 0.8352941176470589 0.8352941176470589 1	rgb(213, 213, 213)	#d5d5d5	hsl(0, 0%, 84%)	hwb(0 84% 16%)	lab(85.27% 0 -0.01)	lch(85.27% 0.01 296.81)	oklab(87.302% 0 -0.0001)	oklch(87.302% 0.0001 271.152)
+50:26-50:33 0.7843137254901961 0.7843137254901961 0.7843137254901961 1	rgb(200, 200, 200)	#c8c8c8	hsl(0, 0%, 78%)	hwb(0 78% 22%)	lab(80.6% 0 -0.01)	lch(80.6% 0.01 296.81)	oklab(83.28% 0 -0.00009)	oklch(83.28% 0.00009 271.152)
+55:25-55:32 0.17647058823529413 0.17647058823529413 0.17647058823529413 1	rgb(45, 45, 45)	#2d2d2d	hsl(0, 0%, 18%)	hwb(0 18% 82%)	lab(18.47% 0 0)	lch(18.47% 0 296.81)	oklab(29.715999999999998% 0 -0.00003)	oklch(29.716% 0.00003 271.152)
+56:26-56:33 0.20392156862745098 0.20392156862745098 0.20392156862745098 1	rgb(52, 52, 52)	#343434	hsl(0, 0%, 20%)	hwb(0 20% 80%)	lab(21.7% 0 0)	lch(21.7% 0 296.81)	oklab(32.504% 0 -0.00004)	oklch(32.504% 0.00004 271.152)
+
+=== 0 src/lib/components/dashboard/Banner.svelte	colors.txt
+
+=== 0 src/lib/components/dashboard/LoadingScreen.svelte	colors.txt
+
+=== 0 src/lib/components/dashboard/sidebar/WatchedPersons.svelte	colors.txt
+
+=== 0 src/lib/components/dashboard/sidebar/WatchedRepos.svelte	colors.txt
+
+=== 0 src/lib/components/settings/accounts/Accounts.svelte	colors.txt
+
+=== 0 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	colors.txt
+
+=== 0 src/lib/icons/AnsweredDiscussionIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ArrowRightIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ArrowUpIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/CheckIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ClosedIssueIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ClosedPullRequestIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/CommitIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/CompletedIssueIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/CrossIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/DiscussionIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/DoubleArrowIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/DoubleCheckIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/DraftPullRequestIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ExclamationMarkIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ExternalLinkIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/GearIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/GithubIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/GitlabIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/HeartIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/LightningIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/LinuxIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/MacosIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/MergedPullRequestIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/MuteIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/MutedIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/OpenIssueIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/OpenPullRequestIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/PersonIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/PinIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/PlusIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/PriorityDownIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/PriorityIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/PriorityUpIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/RefreshIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ReleaseIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/RepositoryIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/RestoreIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/SearchIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/SmallArrowIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/SparklesIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/ThreeDotsIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/TrashIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/UnpinIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/UnreadIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/WindowsIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/WorkflowFailIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/WorkflowSuccessIcon.svelte	colors.txt
+
+=== 0 src/lib/icons/XIcon.svelte	colors.txt
+
+=== 0 src/routes/(app)/deeplink/+page.svelte	colors.txt
+
+=== 0 src/routes/(tray)/tray/+page.svelte	colors.txt
+
+=== 175 src/routes/+page.svelte	colors.txt
+335:56-335:61 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+

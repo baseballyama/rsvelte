@@ -6,7 +6,7 @@ use rsvelte_kernel::source::positions::Span;
 
 use super::{Dialect, ParseError, Parser, R, push};
 use crate::syntax_tree::{
-    AttributeOperator, Combinator, ComplexSelector, RelativeSelector, Simple, SimpleList,
+    AttributeOperator, Combinator, ComplexSelector, Matcher, RelativeSelector, Simple, SimpleList,
 };
 
 impl Parser<'_> {
@@ -316,7 +316,12 @@ impl Parser<'_> {
         let matcher = if let Some((operator, length)) = operator {
             self.position += length;
             self.whitespace();
-            Some((operator, self.attribute_value()?))
+            let quoted = matches!(self.peek(), Some(b'\'' | b'"'));
+            Some(Matcher {
+                operator,
+                value: self.attribute_value()?,
+                quoted,
+            })
         } else {
             None
         };

@@ -47,3 +47,12 @@ fn a_declaration_keyword_ends_where_an_ascii_word_ends() {
         assert_eq!(read(source), expected, "{source:?}");
     }
 }
+
+#[test]
+fn a_declaration_that_runs_to_the_end_of_the_input_is_unclosed() {
+    // What svelte 5.59.1's `parse` gives, in bytes of the source.
+    assert_eq!(
+        read("{let x = a /"),
+        Err(("unexpected_eof".to_owned(), 12, 12))
+    );
+}

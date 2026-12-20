@@ -1,0 +1,377 @@
+# rsvelte pack 1
+=== 0 src/docs/ui/analytics/analytics.svelte	highlight.txt
+
+=== 0 src/docs/ui/aside.svelte	highlight.txt
+
+=== 0 src/docs/ui/hr.svelte	highlight.txt
+
+=== 0 src/docs/ui/linkH2.svelte	highlight.txt
+
+=== 0 src/docs/ui/mobileNavmenu.svelte	highlight.txt
+
+=== 0 src/docs/ui/roundedCode.svelte	highlight.txt
+
+=== 0 src/docs/ui/row.svelte	highlight.txt
+
+=== 0 src/docs/ui/shell.svelte	highlight.txt
+
+=== 0 src/lib/avatar/avatar-group.svelte	highlight.txt
+
+=== 0 src/lib/avatar/avatar-with-icon.svelte	highlight.txt
+
+=== 0 src/lib/avatar/avatar.svelte	highlight.txt
+
+=== 0 src/lib/badge/badge.svelte	highlight.txt
+
+=== 0 src/lib/button/button.svelte	highlight.txt
+
+=== 0 src/lib/calendar/calendar.svelte	highlight.txt
+
+=== 0 src/lib/calendar/weekday.svelte	highlight.txt
+
+=== 0 src/lib/checkbox/checkbox.svelte	highlight.txt
+
+=== 0 src/lib/choicebox/group.svelte	highlight.txt
+
+=== 0 src/lib/choicebox/item.svelte	highlight.txt
+
+=== 0 src/lib/code/codeSnip.svelte	highlight.txt
+
+=== 0 src/lib/collapse/collapseCode.svelte	highlight.txt
+
+=== 0 src/lib/collapse/content.svelte	highlight.txt
+
+=== 0 src/lib/collapse/item.svelte	highlight.txt
+
+=== 0 src/lib/collapse/root.svelte	highlight.txt
+
+=== 0 src/lib/collapse/trigger.svelte	highlight.txt
+
+=== 0 src/lib/copyButton/copy-button.svelte	highlight.txt
+
+=== 0 src/lib/description/description.svelte	highlight.txt
+
+=== 0 src/lib/emptyState/root.svelte	highlight.txt
+
+=== 0 src/lib/error/error.svelte	highlight.txt
+
+=== 0 src/lib/icons/accessibility.svelte	highlight.txt
+
+=== 0 src/lib/icons/arrow-circle-up.svelte	highlight.txt
+
+=== 0 src/lib/icons/arrow-left.svelte	highlight.txt
+
+=== 0 src/lib/icons/arrow-right.svelte	highlight.txt
+
+=== 0 src/lib/icons/arrow-up-right.svelte	highlight.txt
+
+=== 0 src/lib/icons/arrow-up.svelte	highlight.txt
+
+=== 0 src/lib/icons/asterisk.svelte	highlight.txt
+
+=== 0 src/lib/icons/calendar.svelte	highlight.txt
+
+=== 0 src/lib/icons/chart-bar-peak.svelte	highlight.txt
+
+=== 0 src/lib/icons/check-circle.svelte	highlight.txt
+
+=== 0 src/lib/icons/check-square-fill.svelte	highlight.txt
+
+=== 0 src/lib/icons/check-square.svelte	highlight.txt
+
+=== 0 src/lib/icons/check.svelte	highlight.txt
+
+=== 0 src/lib/icons/chevron-down-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/chevron-down.svelte	highlight.txt
+
+=== 0 src/lib/icons/chevron-left-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/chevron-left.svelte	highlight.txt
+
+=== 0 src/lib/icons/chevron-right-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/chevron-right.svelte	highlight.txt
+
+=== 0 src/lib/icons/chevron-up-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/copy.svelte	highlight.txt
+
+=== 0 src/lib/icons/cpu.svelte	highlight.txt
+
+=== 0 src/lib/icons/cross.svelte	highlight.txt
+
+=== 0 src/lib/icons/device-alternate.svelte	highlight.txt
+
+=== 0 src/lib/icons/error.svelte	highlight.txt
+
+=== 0 src/lib/icons/grid-square.svelte	highlight.txt
+
+=== 0 src/lib/icons/hook.svelte	highlight.txt
+
+=== 0 src/lib/icons/information-fill-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/information.svelte	highlight.txt
+
+=== 0 src/lib/icons/link-external.svelte	highlight.txt
+
+=== 0 src/lib/icons/link.svelte	highlight.txt
+
+=== 0 src/lib/icons/list-unordered.svelte	highlight.txt
+
+=== 0 src/lib/icons/loader-circle.svelte	highlight.txt
+
+=== 0 src/lib/icons/lock-closed-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/lock-closed.svelte	highlight.txt
+
+=== 0 src/lib/icons/lock-open-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/lock-open.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-bitbucket-color.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-facebook.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-geist.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-github.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-gitlab.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-slack-color.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-twitter-x-small.svelte	highlight.txt
+
+=== 0 src/lib/icons/logo-twitter-x.svelte	highlight.txt
+
+=== 0 src/lib/icons/magnifying-glass.svelte	highlight.txt
+
+=== 0 src/lib/icons/menu-alt.svelte	highlight.txt
+
+=== 0 src/lib/icons/minus.svelte	highlight.txt
+
+=== 0 src/lib/icons/moon.svelte	highlight.txt
+
+=== 0 src/lib/icons/more-horizontal.svelte	highlight.txt
+
+=== 0 src/lib/icons/rotate-counter-clockwise.svelte	highlight.txt
+
+=== 0 src/lib/icons/shield-check.svelte	highlight.txt
+
+=== 0 src/lib/icons/shield-globe.svelte	highlight.txt
+
+=== 0 src/lib/icons/shield.svelte	highlight.txt
+
+=== 0 src/lib/icons/star-fill.svelte	highlight.txt
+
+=== 0 src/lib/icons/star.svelte	highlight.txt
+
+=== 0 src/lib/icons/sun.svelte	highlight.txt
+
+=== 0 src/lib/icons/user-plus.svelte	highlight.txt
+
+=== 0 src/lib/icons/warning.svelte	highlight.txt
+
+=== 0 src/lib/icons/webhook.svelte	highlight.txt
+
+=== 0 src/lib/input/input.svelte	highlight.txt
+
+=== 0 src/lib/input/searchInput.svelte	highlight.txt
+
+=== 0 src/lib/keyboardInput/group.svelte	highlight.txt
+
+=== 0 src/lib/keyboardInput/root.svelte	highlight.txt
+
+=== 0 src/lib/menu/button.svelte	highlight.txt
+
+=== 0 src/lib/menu/content.svelte	highlight.txt
+
+=== 0 src/lib/menu/item.svelte	highlight.txt
+
+=== 0 src/lib/menu/link.svelte	highlight.txt
+
+=== 0 src/lib/menu/root.svelte	highlight.txt
+
+=== 0 src/lib/modal/action.svelte	highlight.txt
+
+=== 370 src/lib/modal/body.svelte	highlight.txt
+36:2 36:1-40:2 2
+37:2 37:2-37:13 3
+37:13 37:2-37:13 3
+38:3 38:3-38:13 2 44:3-44:13 2
+38:13 38:3-38:13 2 44:3-44:13 2
+38:15 38:15-38:19 2 44:15-44:19 2
+38:44 38:34-38:44 2 44:35-44:45 2
+42:2 42:1-46:2 2
+43:2 43:2-43:13 3
+43:13 43:2-43:13 3
+44:3 38:3-38:13 2 44:3-44:13 2
+44:13 38:3-38:13 2 44:3-44:13 2
+44:15 38:15-38:19 2 44:15-44:19 2
+44:45 38:34-38:44 2 44:35-44:45 2
+
+=== 0 src/lib/modal/content.svelte	highlight.txt
+
+=== 0 src/lib/modal/footer.svelte	highlight.txt
+
+=== 0 src/lib/modal/header.svelte	highlight.txt
+
+=== 0 src/lib/modal/root.svelte	highlight.txt
+
+=== 0 src/lib/modal/subtitle.svelte	highlight.txt
+
+=== 0 src/lib/modal/title.svelte	highlight.txt
+
+=== 0 src/lib/note/note.svelte	highlight.txt
+
+=== 0 src/lib/pagination/pagination.svelte	highlight.txt
+
+=== 0 src/lib/progress/progress.svelte	highlight.txt
+
+=== 0 src/lib/projectBanner/banner.svelte	highlight.txt
+
+=== 0 src/lib/select/content.svelte	highlight.txt
+
+=== 0 src/lib/select/item.svelte	highlight.txt
+
+=== 0 src/lib/select/root.svelte	highlight.txt
+
+=== 0 src/lib/select/trigger.svelte	highlight.txt
+
+=== 0 src/lib/select/value.svelte	highlight.txt
+
+=== 0 src/lib/showMore/showMore.svelte	highlight.txt
+
+=== 0 src/lib/snippet/snippet.svelte	highlight.txt
+
+=== 0 src/lib/spinner/spinner.svelte	highlight.txt
+
+=== 0 src/lib/splitButton/button.svelte	highlight.txt
+
+=== 0 src/lib/splitButton/content.svelte	highlight.txt
+
+=== 0 src/lib/splitButton/item.svelte	highlight.txt
+
+=== 0 src/lib/splitButton/root.svelte	highlight.txt
+
+=== 0 src/lib/statusDot/statusDot.svelte	highlight.txt
+
+=== 0 src/lib/switch/control.svelte	highlight.txt
+
+=== 0 src/lib/switch/root.svelte	highlight.txt
+
+=== 0 src/lib/table/body.svelte	highlight.txt
+
+=== 0 src/lib/table/caption.svelte	highlight.txt
+
+=== 0 src/lib/table/cell.svelte	highlight.txt
+
+=== 0 src/lib/table/col.svelte	highlight.txt
+
+=== 0 src/lib/table/colgroup.svelte	highlight.txt
+
+=== 0 src/lib/table/footer.svelte	highlight.txt
+
+=== 0 src/lib/table/head.svelte	highlight.txt
+
+=== 0 src/lib/table/header.svelte	highlight.txt
+
+=== 0 src/lib/table/row.svelte	highlight.txt
+
+=== 0 src/lib/table/table.svelte	highlight.txt
+
+=== 0 src/lib/tabs/tabs.svelte	highlight.txt
+
+=== 0 src/lib/text/text.svelte	highlight.txt
+
+=== 0 src/lib/text/textGradient.svelte	highlight.txt
+
+=== 0 src/lib/textarea/textarea.svelte	highlight.txt
+
+=== 0 src/lib/themeSwitcher/themeSwitcher.svelte	highlight.txt
+
+=== 0 src/lib/toggle/toggle.svelte	highlight.txt
+
+=== 0 src/lib/tooltip/tooltip.svelte	highlight.txt
+
+=== 0 src/routes/+layout.svelte	highlight.txt
+
+=== 0 src/routes/+page.svelte	highlight.txt
+
+=== 0 src/routes/avatar/+page.svelte	highlight.txt
+
+=== 0 src/routes/badge/+page.svelte	highlight.txt
+
+=== 0 src/routes/button/+page.svelte	highlight.txt
+
+=== 0 src/routes/calendar/+page.svelte	highlight.txt
+
+=== 0 src/routes/changelog/+page.svelte	highlight.txt
+
+=== 0 src/routes/checkbox/+page.svelte	highlight.txt
+
+=== 0 src/routes/choicebox/+page.svelte	highlight.txt
+
+=== 0 src/routes/collapse/+page.svelte	highlight.txt
+
+=== 0 src/routes/colors/+page.svelte	highlight.txt
+
+=== 0 src/routes/copy-button/+page.svelte	highlight.txt
+
+=== 0 src/routes/description/+page.svelte	highlight.txt
+
+=== 0 src/routes/empty-state/+page.svelte	highlight.txt
+
+=== 0 src/routes/error/+page.svelte	highlight.txt
+
+=== 0 src/routes/feedback/+page.svelte	highlight.txt
+
+=== 0 src/routes/input/+page.svelte	highlight.txt
+
+=== 0 src/routes/installation/+page.svelte	highlight.txt
+
+=== 0 src/routes/keyboard-input/+page.svelte	highlight.txt
+
+=== 0 src/routes/menu/+page.svelte	highlight.txt
+
+=== 0 src/routes/modal/+page.svelte	highlight.txt
+
+=== 0 src/routes/note/+page.svelte	highlight.txt
+
+=== 0 src/routes/pagination/+page.svelte	highlight.txt
+
+=== 0 src/routes/progress/+page.svelte	highlight.txt
+
+=== 0 src/routes/project-banner/+page.svelte	highlight.txt
+
+=== 0 src/routes/radio/+page.svelte	highlight.txt
+
+=== 0 src/routes/select/+page.svelte	highlight.txt
+
+=== 0 src/routes/show-more/+page.svelte	highlight.txt
+
+=== 0 src/routes/snippet/+page.svelte	highlight.txt
+
+=== 0 src/routes/spinner/+page.svelte	highlight.txt
+
+=== 0 src/routes/split-button/+page.svelte	highlight.txt
+
+=== 0 src/routes/status-dot/+page.svelte	highlight.txt
+
+=== 0 src/routes/switch/+page.svelte	highlight.txt
+
+=== 0 src/routes/table/+page.svelte	highlight.txt
+
+=== 0 src/routes/tabs/+page.svelte	highlight.txt
+
+=== 0 src/routes/text/+page.svelte	highlight.txt
+
+=== 0 src/routes/textarea/+page.svelte	highlight.txt
+
+=== 0 src/routes/theme-switcher/+page.svelte	highlight.txt
+
+=== 0 src/routes/toggle/+page.svelte	highlight.txt
+
+=== 0 src/routes/tooltip/+page.svelte	highlight.txt
+

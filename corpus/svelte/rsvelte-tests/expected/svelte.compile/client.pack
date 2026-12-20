@@ -358,22 +358,6 @@ export default function Fc77f34582ff0f3f($$anchor) {
 
 	$.append($$anchor, div);
 }
-=== 228 rsvelte/runtime_api/failures_do_not_expose_compiler_phase_errors/cae0c88bd9675a5a.svelte	error.json
-{
-	"code": "element_unclosed",
-	"message": "`<div>` was left open\nhttps://svelte.dev/e/element_unclosed",
-	"start": {
-		"line": 1,
-		"column": 0,
-		"character": 0
-	},
-	"end": {
-		"line": 1,
-		"column": 1,
-		"character": 1
-	}
-}
-
 === 36 rsvelte/runtime_api/fixed_css_scope_is_frozen_in_facts_and_runtime_output/0115c930074f2e71.svelte	css
 .card.svelte-150zxmz { color: blue }
 === 301 rsvelte/runtime_api/fixed_css_scope_is_frozen_in_facts_and_runtime_output/0115c930074f2e71.svelte	js
@@ -1153,22 +1137,6 @@ import Button from '$lib/Button.svelte';
 export default function _13c0fb87e01698a($$anchor) {
 	Button($$anchor, { n: 1 });
 }
-=== 227 rsvelte_check/svelte_check/runner/tests/compiler_errors_keep_their_specific_code/4e810ce2e7d5e62e.svelte	error.json
-{
-	"code": "expected_token",
-	"message": "Expected token </style\nhttps://svelte.dev/e/expected_token",
-	"start": {
-		"line": 3,
-		"column": 7,
-		"character": 31
-	},
-	"end": {
-		"line": 3,
-		"column": 7,
-		"character": 31
-	}
-}
-
 === 222 rsvelte_check/svelte_check/runner/tests/compiler_errors_keep_their_specific_code/a2b0f77fff2325e8.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -4867,38 +4835,6 @@ export default function A82da3b97b300cfc($$anchor) {
 	}
 }
 
-=== 285 rsvelte_language_server/folding/tests/no_input_panics/94343e3237a4bce8.svelte	error.json
-{
-	"code": "element_invalid_closing_tag",
-	"message": "`</div>` attempted to close an element that was not open\nhttps://svelte.dev/e/element_invalid_closing_tag",
-	"start": {
-		"line": 1,
-		"column": 0,
-		"character": 0
-	},
-	"end": {
-		"line": 1,
-		"column": 0,
-		"character": 0
-	}
-}
-
-=== 226 rsvelte_language_server/folding/tests/no_input_panics/975a1cfd04076805.svelte	error.json
-{
-	"code": "unexpected_eof",
-	"message": "Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof",
-	"start": {
-		"line": 1,
-		"column": 1,
-		"character": 1
-	},
-	"end": {
-		"line": 1,
-		"column": 1,
-		"character": 1
-	}
-}
-
 === 228 rsvelte_language_server/folding/tests/no_input_panics/a2c04a7ff655c756.svelte	error.json
 {
 	"code": "unexpected_eof",
@@ -7788,22 +7724,6 @@ export default function _1c2308d28b6a966($$anchor) {
 
 	$.append($$anchor, p);
 }
-=== 223 rsvelte_language_server/tsgo_overlay/tests/an_unparseable_shadow_still_finds_the_render_return_type_slot/204de4961e65fda8.svelte	error.json
-{
-	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
-	"start": {
-		"line": 1,
-		"column": 49,
-		"character": 49
-	},
-	"end": {
-		"line": 1,
-		"column": 49,
-		"character": 49
-	}
-}
-
 === 269 rsvelte_language_server/tsgo_overlay/tests/build_is_diskless_and_discovers_project_components/0a99dcc3a96bfd76.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -25274,6 +25194,22 @@ export default function A09dc1b214a34e66($$anchor) {
 	}
 }
 
+=== 289 rsvelte_projection/svelte2tsx_error_message_3135/a_template_error_is_the_bare_sentence_official_throws/a039318f158dc9bc.svelte	error.json
+{
+	"code": "svelte_element_missing_this",
+	"message": "`<svelte:element>` must have a 'this' attribute with a value\nhttps://svelte.dev/e/svelte_element_missing_this",
+	"start": {
+		"line": 1,
+		"column": 0,
+		"character": 0
+	},
+	"end": {
+		"line": 1,
+		"column": 0,
+		"character": 0
+	}
+}
+
 === 298 rsvelte_projection/svelte2tsx_error_message_3135/a_template_error_is_the_bare_sentence_official_throws/b42d1ee73ee0803f.svelte	error.json
 {
 	"code": "debug_tag_invalid_arguments",
@@ -36052,22 +35988,6 @@ export default function _2adfdcd4abf6d23($$anchor, $$props) {
 		}
 	}
 ]
-
-=== 329 rsvelte_projection/svelte2tsx_slots_reflection_2161/object_key_is_never_substituted/5a210d59b14880c1.svelte	error.json
-{
-	"code": "store_invalid_scoped_subscription",
-	"message": "Cannot subscribe to stores that are not declared at the top level of the component\nhttps://svelte.dev/e/store_invalid_scoped_subscription",
-	"start": {
-		"line": 2,
-		"column": 79,
-		"character": 101
-	},
-	"end": {
-		"line": 2,
-		"column": 84,
-		"character": 106
-	}
-}
 
 === 624 rsvelte_projection/svelte2tsx_slots_reflection_2161/string_literals_are_not_substituted/063b0c5c6a77f7e9.svelte	js
 import 'svelte/internal/init-operations';

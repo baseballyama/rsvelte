@@ -1,0 +1,170 @@
+# rsvelte pack 1
+=== 0 src/examples/docs/SvelteTweakpaneEventExample.svelte	completion.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneRange.svelte	completion.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeBasic.svelte	completion.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeCustom.svelte	completion.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeExtend.svelte	completion.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeOverride.svelte	completion.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemePicker.svelte	completion.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneWideSlideExample.svelte	completion.txt
+
+=== 0 src/examples/docs/VanillaTweakpaneRange.svelte	completion.txt
+
+=== 0 src/examples/tests/TestAutoObject.svelte	completion.txt
+
+=== 0 src/examples/tests/TestAutoObjectNesting.svelte	completion.txt
+
+=== 0 src/examples/tests/TestAutoValue.svelte	completion.txt
+
+=== 0 src/examples/tests/TestBinding.svelte	completion.txt
+
+=== 0 src/examples/tests/TestCheckbox.svelte	completion.txt
+
+=== 0 src/examples/tests/TestCls.svelte	completion.txt
+
+=== 0 src/examples/tests/TestCollapseExpand.svelte	completion.txt
+
+=== 0 src/examples/tests/TestColor.svelte	completion.txt
+
+=== 0 src/examples/tests/TestCubicBezier.svelte	completion.txt
+
+=== 0 src/examples/tests/TestElementIfStatement.svelte	completion.txt
+
+=== 0 src/examples/tests/TestFile.svelte	completion.txt
+
+=== 0 src/examples/tests/TestFormat.svelte	completion.txt
+
+=== 0 src/examples/tests/TestFpsEvent.svelte	completion.txt
+
+=== 1125 src/examples/tests/TestGridLayoutPane.svelte	completion.txt
+17:1 377 0 dff898dc1114155f
+17:4 377 0 dff898dc1114155f
+17:22 377 0 0882b43fc67c917d
+17:44 377 0 0882b43fc67c917d
+18:2 888 0 9584aeb3f6e72bc2
+18:9 888 0 9584aeb3f6e72bc2
+18:11 54 0 97bdb6ed631ddca0
+18:15 54 0 97bdb6ed631ddca0
+19:2 888 0 f85fd06b00bc4616
+19:11 888 0 f85fd06b00bc4616
+19:13 9 0 6e2abcf23b694db8
+19:17 9 0 6e2abcf23b694db8
+22:1 377 0 93a8d0bcb1023631
+22:4 377 0 93a8d0bcb1023631
+22:22 377 0 5e5088ce7fdc9e0c
+22:42 377 0 5e5088ce7fdc9e0c
+23:2 888 0 2afd896479342944
+23:11 888 0 2afd896479342944
+23:13 6 0 8fd9eafc053f262c
+23:14 6 0 8fd9eafc053f262c
+26:1 377 0 01718a9dfff4bda5
+26:4 377 0 01718a9dfff4bda5
+26:22 377 0 c587eebaa342895c
+26:53 377 0 c587eebaa342895c
+27:2 888 0 0defa1234ffb2ad7
+27:16 888 0 0defa1234ffb2ad7
+27:18 10 0 2eb2851585e6ea4b
+27:29 10 0 2eb2851585e6ea4b
+28:2 888 0 897c26cb21245174
+28:11 888 0 897c26cb21245174
+28:13 6 0 9c3f7598e305b4d1
+28:14 6 0 9c3f7598e305b4d1
+31:1 377 0 90ce5b3a47f9758a
+31:4 377 0 90ce5b3a47f9758a
+31:22 377 0 d13c365167a9f445
+31:55 377 0 d13c365167a9f445
+32:2 888 0 4d51a64142b2fc3a
+32:7 888 0 4d51a64142b2fc3a
+32:9 55 0 25c14c2e477fd782
+32:20 55 0 25c14c2e477fd782
+
+=== 647 src/examples/tests/TestGridLayoutWrapper.svelte	completion.txt
+28:1 377 0 478bd7d0480e9152
+28:4 377 0 478bd7d0480e9152
+28:17 377 0 345f51a7f1793968
+29:2 888 0 ad80415d8d4d2e84
+29:9 888 0 ad80415d8d4d2e84
+29:11 54 0 6cd9815e94381eee
+29:15 54 0 6cd9815e94381eee
+30:2 888 0 5f3cac53ad82246b
+30:23 888 0 5f3cac53ad82246b
+30:25 58 0 224e7e4ed31a9ff3
+30:50 0 0 e3b0c44298fc1c14
+31:2 888 0 3d6e90047761dbf1
+31:11 888 0 3d6e90047761dbf1
+31:13 55 0 dc056d5bcae90b5f
+31:18 55 0 66906b07025c69fb
+34:1 377 0 1a4fc054656b7118
+34:4 377 0 1a4fc054656b7118
+34:20 377 0 0fca6f5fb7551ee2
+34:44 377 0 0fca6f5fb7551ee2
+35:2 888 0 f381d4f3e2b0565e
+35:13 888 0 f381d4f3e2b0565e
+35:15 8 0 e6f5c10635835cb7
+35:21 8 0 cc7782102d49f770
+
+=== 0 src/examples/tests/TestImage.svelte	completion.txt
+
+=== 0 src/examples/tests/TestIntervalSlider.svelte	completion.txt
+
+=== 0 src/examples/tests/TestIntervalSliderWide.svelte	completion.txt
+
+=== 0 src/examples/tests/TestInvisibleFolder.svelte	completion.txt
+
+=== 0 src/examples/tests/TestList.svelte	completion.txt
+
+=== 0 src/examples/tests/TestOrder.svelte	completion.txt
+
+=== 0 src/examples/tests/TestPane.svelte	completion.txt
+
+=== 0 src/examples/tests/TestPaneAdvanced.svelte	completion.txt
+
+=== 0 src/examples/tests/TestPoint.svelte	completion.txt
+
+=== 0 src/examples/tests/TestRadioGrid.svelte	completion.txt
+
+=== 0 src/examples/tests/TestRing.svelte	completion.txt
+
+=== 0 src/examples/tests/TestRingWide.svelte	completion.txt
+
+=== 0 src/examples/tests/TestRotationEuler.svelte	completion.txt
+
+=== 0 src/examples/tests/TestRotationQuaternion.svelte	completion.txt
+
+=== 0 src/examples/tests/TestSlider.svelte	completion.txt
+
+=== 0 src/examples/tests/TestSliderWide.svelte	completion.txt
+
+=== 0 src/examples/tests/TestStepper.svelte	completion.txt
+
+=== 0 src/examples/tests/TestStepperValue.svelte	completion.txt
+
+=== 0 src/examples/tests/TestStoreInitialization.svelte	completion.txt
+
+=== 0 src/examples/tests/TestTabIndexBinding.svelte	completion.txt
+
+=== 0 src/examples/tests/TestTabIndexBindingAlt.svelte	completion.txt
+
+=== 0 src/examples/tests/TestTabsNested.svelte	completion.txt
+
+=== 0 src/examples/tests/TestTabsSort.svelte	completion.txt
+
+=== 0 src/examples/tests/TestText.svelte	completion.txt
+
+=== 0 src/examples/tests/TestTextStringDetection.svelte	completion.txt
+
+=== 0 src/examples/tests/TestTextarea.svelte	completion.txt
+
+=== 0 src/examples/tests/TestTitlelessDraggable.svelte	completion.txt
+
+=== 0 src/examples/tests/TestWheel.svelte	completion.txt
+
+=== 0 src/examples/tests/TestWheelWide.svelte	completion.txt
+

@@ -1,0 +1,23 @@
+# rsvelte pack 1
+=== 2 src/routes/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/components/sections/additional-styling.svelte	symbols.json
+[]
+=== 2 src/routes/components/sections/animating-icons.svelte	symbols.json
+[]
+=== 2 src/routes/components/sections/basic-use.svelte	symbols.json
+[]
+=== 2 src/routes/components/sections/duotone-icons.svelte	symbols.json
+[]
+=== 2 src/routes/components/sections/installation.svelte	symbols.json
+[]
+=== 2 src/routes/components/sections/layering-and-text.svelte	symbols.json
+[]
+=== 2 src/routes/components/sections/power-transforms.svelte	symbols.json
+[]
+=== 2 src/routes/docs.svelte	symbols.json
+[]
+=== 247 src/routes/showcase.svelte	symbols.json
+[{"name":".hue","containerName":"style","range":{"start":{"line":180,"character":2},"end":{"line":183,"character":3}}},{"name":"@keyframes hue","containerName":"style","range":{"start":{"line":185,"character":2},"end":{"line":193,"character":3}}}]

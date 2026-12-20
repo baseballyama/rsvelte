@@ -2,25 +2,29 @@
 //! [`crate::features::first_erasure_feature`] found nothing to refuse in.
 
 use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
-use oxc_ast::Comment;
 use oxc_ast::ast::{
     ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class, ClassBody,
-    ClassElement, CommentPosition, Declaration, ExportDeclaration, ExportDefaultDeclarationKind,
+    ClassElement, Declaration, ExportDeclaration, ExportDefaultDeclarationKind,
     ExportNamedDeclaration, ExportSpecifier, Expression, FormalParameter, FormalParameterRest,
     Function, FunctionBody, FunctionType, ImportDeclaration, ImportDeclarationSpecifier,
     MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression, Program,
     PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement,
-    TSModuleReference, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
-    TaggedTemplateExpression, VariableDeclarator,
+    TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
 };
 use oxc_ast::builder::AstBuilder;
-use oxc_ast_visit::{Visit, VisitMut, walk, walk_mut};
+use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::{GetSpan, Span};
 use oxc_syntax::scope::ScopeFlags;
+
+pub use crate::erased_comments::ErasedComments;
+use crate::instantiation::Instantiation;
 
 /// Erases the types of every node it visits.
 pub struct Strip<'a> {
     allocator: &'a Allocator,
+    /// Whether an import or export of types only stays, emptied, as `verbatimModuleSyntax` keeps
+    /// it.
+    verbatim: bool,
 }
 
 impl std::fmt::Debug for Strip<'_> {
@@ -32,7 +36,20 @@ impl std::fmt::Debug for Strip<'_> {
 impl<'a> Strip<'a> {
     #[must_use]
     pub const fn new(allocator: &'a Allocator) -> Self {
-        Self { allocator }
+        Self {
+            allocator,
+            verbatim: false,
+        }
+    }
+
+    /// A [`Strip`] that keeps an import or export of types only as TypeScript's emit does under
+    /// `verbatimModuleSyntax`, without its specifiers.
+    #[must_use]
+    pub const fn verbatim(allocator: &'a Allocator) -> Self {
+        Self {
+            allocator,
+            verbatim: true,
+        }
     }
 }
 
@@ -96,7 +113,7 @@ fn is_type_only_declaration(declaration: &Declaration<'_>) -> bool {
 }
 
 /// Whether erasing types removes `element` from its class, as [`Strip`] does after the lowering.
-fn is_type_only_element(element: &ClassElement<'_>) -> bool {
+pub(crate) fn is_type_only_element(element: &ClassElement<'_>) -> bool {
     match element {
         ClassElement::TSIndexSignature(_) => true,
         ClassElement::MethodDefinition(m) => m.value.body.is_none(),
@@ -129,12 +146,11 @@ pub fn is_erased_module_syntax(statement: &Statement<'_>) -> bool {
 /// Removes from a module what TypeScript's emit removes, so that nothing analyzes it.
 ///
 /// That is declarations and class members without a runtime meaning, `import A = require("a")` and
-/// `export =`. An expression keeps its types, and an enum, a namespace and a parameter property are
-/// left to be lowered.
+/// `export =`. An expression keeps its types, and an enum, a parameter property and a namespace
+/// TypeScript emits are left to be lowered.
 pub struct ModuleErasure<'a> {
     allocator: &'a Allocator,
-    /// How many namespaces that no `declare` makes ambient hold what it visits.
-    namespaces: u32,
+    instantiation: Instantiation,
     /// The spans of the statements and the class members it removed, when it records them.
     erased: Option<Vec<Span>>,
 }
@@ -147,20 +163,20 @@ impl std::fmt::Debug for ModuleErasure<'_> {
 
 impl<'a> ModuleErasure<'a> {
     #[must_use]
-    pub const fn new(allocator: &'a Allocator) -> Self {
+    pub fn new(allocator: &'a Allocator) -> Self {
         Self {
             allocator,
-            namespaces: 0,
+            instantiation: Instantiation::default(),
             erased: None,
         }
     }
 
     /// An erasure that records the spans of what it removes.
     #[must_use]
-    pub const fn recording(allocator: &'a Allocator) -> Self {
+    pub fn recording(allocator: &'a Allocator) -> Self {
         Self {
             allocator,
-            namespaces: 0,
+            instantiation: Instantiation::default(),
             erased: Some(Vec::new()),
         }
     }
@@ -173,26 +189,25 @@ impl<'a> ModuleErasure<'a> {
 }
 
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
-    /// What makes a namespace emitted stays in it for the lowering, which then emits the namespace.
+    /// Which namespaces are emitted is decided before anything goes, since an export list in one
+    /// is resolved against the declarations around it.
+    fn visit_program(&mut self, it: &mut Program<'a>) {
+        self.instantiation = Instantiation::new(it);
+        walk_mut::walk_program(self, it);
+    }
+
+    /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
-        let in_namespace = self.namespaces > 0;
+        let instantiation = &self.instantiation;
         let erased = &mut self.erased;
         it.retain(|s| {
-            let kept = !is_erased_statement(s)
-                || is_namespace(s)
-                || in_namespace && instantiates_namespace(s);
+            let kept = !is_erased_statement(s) || instantiation.instantiates(s);
             if let (false, Some(erased)) = (kept, erased.as_mut()) {
                 erased.push(s.span());
             }
             kept
         });
         walk_mut::walk_statements(self, it);
-    }
-
-    fn visit_ts_namespace_declaration(&mut self, it: &mut TSNamespaceDeclaration<'a>) {
-        self.namespaces += 1;
-        walk_mut::walk_ts_namespace_declaration(self, it);
-        self.namespaces -= 1;
     }
 
     /// An import of types only is still an import.
@@ -243,18 +258,9 @@ fn is_bodiless_accessor(method: &MethodDefinition<'_>) -> bool {
         && !method.r#type.is_abstract()
 }
 
-/// Whether `statement` is a namespace that no `declare` makes ambient.
-fn is_namespace(statement: &Statement<'_>) -> bool {
-    let declaration = match statement {
-        Statement::ExportDeclaration(export) => Some(&export.declaration),
-        statement => statement.as_declaration(),
-    };
-    matches!(declaration, Some(Declaration::TSNamespaceDeclaration(it)) if !it.declare)
-}
-
 /// Whether TypeScript's emit for an ES module removes `statement`, an ambient enum among them,
 /// which upstream refuses in a component's script.
-fn is_erased_statement(statement: &Statement<'_>) -> bool {
+pub(crate) fn is_erased_statement(statement: &Statement<'_>) -> bool {
     is_type_declaration(statement)
         || is_erased_module_syntax(statement)
         || is_ambient_enum(statement)
@@ -267,47 +273,6 @@ fn is_ambient_enum(statement: &Statement<'_>) -> bool {
         statement => statement.as_declaration(),
     };
     matches!(declaration, Some(Declaration::TSEnumDeclaration(it)) if it.declare)
-}
-
-/// Whether `statement` makes TypeScript emit the namespace that holds it.
-///
-/// That is what its binder's `getModuleInstanceState` (and oxc's port of it) decides: `declare`
-/// does not change it, so an ambient value or enum does, and a nested namespace does when its own
-/// body does.
-#[must_use]
-pub fn instantiates_namespace(statement: &Statement<'_>) -> bool {
-    let declaration = match statement {
-        Statement::TSInterfaceDeclaration(_)
-        | Statement::TSTypeAliasDeclaration(_)
-        | Statement::TSImportEqualsDeclaration(_) => return false,
-        // oxc resolves what each name exports; a list of types only is the approximation here.
-        Statement::ExportNamedDeclaration(export) => {
-            return !export.specifiers.iter().all(is_type_export);
-        }
-        Statement::ExportDeclaration(export) => &export.declaration,
-        statement => match statement.as_declaration() {
-            Some(declaration) => declaration,
-            None => return true,
-        },
-    };
-    match declaration {
-        Declaration::TSNamespaceDeclaration(it) => namespace_instantiates(it),
-        Declaration::TSExternalModuleDeclaration(it) => {
-            (it.body.as_ref()).is_none_or(|block| block.body.iter().any(instantiates_namespace))
-        }
-        Declaration::TSInterfaceDeclaration(_) | Declaration::TSTypeAliasDeclaration(_) => false,
-        // An exported import equals is a value.
-        _ => true,
-    }
-}
-
-fn namespace_instantiates(namespace: &TSNamespaceDeclaration<'_>) -> bool {
-    match &namespace.body {
-        TSNamespaceDeclarationBody::TSModuleBlock(block) => {
-            block.body.iter().any(instantiates_namespace)
-        }
-        TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => namespace_instantiates(inner),
-    }
 }
 
 fn is_type_import(specifier: &ImportDeclarationSpecifier<'_>) -> bool {
@@ -331,6 +296,18 @@ fn inner<'a>(e: &mut Expression<'a>, allocator: &'a Allocator) -> Option<Express
     Some(inner.take_in(&allocator))
 }
 
+/// [`inner`], or the expression inside a pair of parentheses: an assignment target or a chain
+/// keeps none, so those inside one of its types go with it.
+fn inner_or_parenthesized<'a>(
+    e: &mut Expression<'a>,
+    allocator: &'a Allocator,
+) -> Option<Expression<'a>> {
+    match e {
+        Expression::ParenthesizedExpression(e) => Some(e.expression.take_in(&allocator)),
+        e => inner(e, allocator),
+    }
+}
+
 /// Whether [`Strip`] removes `statement` from the list that holds it.
 #[must_use]
 pub fn strips(statement: &Statement<'_>) -> bool {
@@ -339,7 +316,11 @@ pub fn strips(statement: &Statement<'_>) -> bool {
 
 impl<'a> VisitMut<'a> for Strip<'a> {
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
-        it.retain(|s| !strips(s));
+        if self.verbatim {
+            it.retain(|s| !is_type_declaration(s) && !is_ambient_enum(s));
+        } else {
+            it.retain(|s| !strips(s));
+        }
         walk_mut::walk_statements(self, it);
     }
 
@@ -370,7 +351,7 @@ impl<'a> VisitMut<'a> for Strip<'a> {
             _ => return walk_mut::walk_simple_assignment_target(self, it),
         };
         let mut expression = expression.take_in(&self.allocator);
-        while let Some(e) = inner(&mut expression, self.allocator) {
+        while let Some(e) = inner_or_parenthesized(&mut expression, self.allocator) {
             expression = e;
         }
         *it = match expression {
@@ -386,7 +367,7 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     fn visit_chain_element(&mut self, it: &mut ChainElement<'a>) {
         if let ChainElement::TSNonNullExpression(e) = it {
             let mut expression = e.expression.take_in(&self.allocator);
-            while let Some(e) = inner(&mut expression, self.allocator) {
+            while let Some(e) = inner_or_parenthesized(&mut expression, self.allocator) {
                 expression = e;
             }
             *it = match expression {
@@ -482,117 +463,5 @@ impl<'a> VisitMut<'a> for Strip<'a> {
         it.readonly = false;
         it.r#override = false;
         walk_mut::walk_property_definition(self, it);
-    }
-}
-
-/// The comments TypeScript's emit removes with the declarations it erases.
-///
-/// That is each comment inside one, before it back to the previous token, or after it on its
-/// line. A file or a function body keeps a header: its first comments, which a blank line
-/// separates from what follows.
-#[derive(Debug, Default)]
-pub struct ErasedComments {
-    /// The erased declarations that no other erased declaration holds, in source order.
-    declarations: Vec<Span>,
-    /// The starts of the erased first statements of the file and of the function bodies.
-    bodies: Vec<u32>,
-}
-
-impl ErasedComments {
-    #[must_use]
-    pub fn new(program: &Program<'_>) -> Self {
-        let mut erased = Self::default();
-        if program.directives.is_empty() {
-            erased.body(&program.body);
-        }
-        erased.visit_program(program);
-        erased.bodies.sort_unstable();
-        erased
-    }
-
-    /// The comments of `program` that its emit keeps.
-    pub fn kept<'c>(
-        &self,
-        program: &'c Program<'_>,
-    ) -> impl Iterator<Item = &'c Comment> + use<'c, '_> {
-        let text = program.source_text;
-        let headers: Vec<Span> = (self.bodies.iter())
-            .flat_map(|&start| header(&program.comments, text, start))
-            .collect();
-        (program.comments.iter()).filter(move |c| headers.contains(&c.span) || !self.erases(c))
-    }
-
-    fn erases(&self, comment: &Comment) -> bool {
-        let inside = self
-            .declarations
-            .partition_point(|d| d.start <= comment.span.start);
-        (inside > 0 && comment.span.end <= self.declarations[inside - 1].end)
-            || match comment.position {
-                CommentPosition::Leading => self.starts(comment.attached_to),
-                CommentPosition::Trailing => (self.declarations)
-                    .binary_search_by_key(&comment.attached_to, |d| d.end)
-                    .is_ok(),
-            }
-    }
-
-    /// Notes a body whose header TypeScript would keep: one that starts with an erased statement.
-    fn body(&mut self, statements: &[Statement<'_>]) {
-        if let Some(first) = statements.first().filter(|s| is_erased_statement(s)) {
-            self.bodies.push(first.span().start);
-        }
-    }
-
-    fn starts(&self, at: u32) -> bool {
-        (self.declarations)
-            .binary_search_by_key(&at, |d| d.start)
-            .is_ok()
-    }
-}
-
-/// TypeScript's detached comments: the leading comments of the statement at `start` up to the
-/// first blank line, if a blank line follows them.
-fn header(comments: &[Comment], text: &str, start: u32) -> Vec<Span> {
-    let blank = |from: u32, to: u32| text[from as usize..to as usize].matches('\n').count() >= 2;
-    let leading = comments
-        .iter()
-        .filter(|c| c.position == CommentPosition::Leading && c.attached_to == start);
-    let mut group: Vec<Span> = Vec::new();
-    for comment in leading {
-        if group
-            .last()
-            .is_some_and(|last| blank(last.end, comment.span.start))
-        {
-            break;
-        }
-        group.push(comment.span);
-    }
-    match group.last() {
-        Some(last) if blank(last.end, start) => group,
-        _ => Vec::new(),
-    }
-}
-
-impl<'a> Visit<'a> for ErasedComments {
-    fn visit_statement(&mut self, it: &Statement<'a>) {
-        if is_erased_statement(it) {
-            self.declarations.push(it.span());
-        } else {
-            walk::walk_statement(self, it);
-        }
-    }
-
-    fn visit_class_element(&mut self, it: &ClassElement<'a>) {
-        if is_type_only_element(it) {
-            self.declarations.push(it.span());
-        } else {
-            walk::walk_class_element(self, it);
-        }
-    }
-
-    fn visit_function_body(&mut self, it: &FunctionBody<'a>) {
-        if it.directives.is_empty() {
-            self.body(&it.statements);
-        }
-        walk::walk_function_body(self, it);
     }
 }

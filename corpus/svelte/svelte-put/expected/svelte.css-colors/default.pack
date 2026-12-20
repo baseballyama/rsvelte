@@ -1,0 +1,245 @@
+# rsvelte pack 1
+=== 0 packages/avatar/src/Avatar.svelte	colors.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/ButtonCollapse.svelte	colors.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/ButtonCopy.svelte	colors.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/ButtonFullScreen.svelte	colors.txt
+
+=== 199 packages/preprocess-markdown/src/enhance-code-block/CodeBlock.svelte	colors.txt
+166:21-166:37 0.5 0.5 0.5 1	rgb(128, 128, 128)	#808080	hsl(0, 0%, 50%)	hwb(0 50% 50%)	lab(53.39% 0 -0.01)	lch(53.39% 0.01 296.81)	oklab(59.818000000000005% 0 -0.00007)	oklch(59.818% 0.00007 271.152)
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/CodeBlockGroup.svelte	colors.txt
+
+=== 0 packages/preprocess-markdown/src/enhance-code-block/FileIcon.svelte	colors.txt
+
+=== 0 packages/qr/src/img/QR.svelte	colors.txt
+
+=== 0 packages/qr/src/svg/QR.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/color-scheme-menu/ColorSchemeMenu.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/connected-list/ConnectedList.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/connected-list/ConnectedListItem.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/menu-label/MenuLabel.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/page-load-indicator/PageLoadIndicator.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/runes/Runes.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/components/status-badge/StatusBadge.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/notifications/components/BaseNotification.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/notifications/components/NotificationPortal.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/notifications/components/Svelte5.svelte	colors.txt
+
+=== 0 sites/docs/src/lib/notifications/components/Toast.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/await.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/Notification.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/NotificationPortal.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/interactive/InteractiveNotification.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/ConfirmationModal.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/ModalPortal.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/toast/Toast.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/async-stack/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/custom.markup.svelte	colors.txt
+
+=== 955 sites/docs/src/packages/avatar/_page/examples/custom.styling.svelte	colors.txt
+18:14-18:30 0.5 0.5 0.5 1	rgb(128, 128, 128)	#808080	hsl(0, 0%, 50%)	hwb(0 50% 50%)	lab(53.39% 0 -0.01)	lch(53.39% 0.01 296.81)	oklab(59.818000000000005% 0 -0.00007)	oklch(59.818% 0.00007 271.152)
+19:14-19:30 0.6 0.6 0.6 1	rgb(153, 153, 153)	#999999	hsl(0, 0%, 60%)	hwb(0 60% 40%)	lab(63.22% 0 -0.01)	lch(63.22% 0.01 296.81)	oklab(68.29499999999999% 0 -0.00008)	oklch(68.295% 0.00008 271.152)
+20:14-20:30 0.7 0.7 0.7 1	rgb(179, 179, 179)	#b3b3b3	hsl(0, 0%, 70%)	hwb(0 70% 30%)	lab(72.76% 0 -0.01)	lch(72.76% 0.01 296.81)	oklab(76.517% 0 -0.00009)	oklch(76.517% 0.00009 271.152)
+21:14-21:30 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+22:14-22:30 0.9 0.9 0.9 1	rgb(230, 230, 230)	#e6e6e6	hsl(0, 0%, 90%)	hwb(0 90% 10%)	lab(91.12% 0 -0.01)	lch(91.12% 0.01 296.81)	oklab(92.342% 0 -0.0001)	oklch(92.342% 0.0001 271.152)
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/direct-url.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.helper.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.minimal.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/gravatar.verbose.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/multiple.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.helper.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.minimal.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/_page/examples/uiAvatar.verbose.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/avatar/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/demo.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/exclude.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/clickoutside/_page/examples/quick-start.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/clickoutside/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/cloudflare-turnstile/_page/examples/quick-start.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/cloudflare-turnstile/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-event.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-text.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/custom-trigger.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/no-parameters.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/copy/_page/examples/synthetic-copy.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/copy/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/limitation-scroll-snap.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/no-parameters.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/dragscroll/_page/examples/option-axis.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/dragscroll/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/inline-svg/_page/examples/action.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/inline-svg/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/event-intersect.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/event-intersectonce.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/initialization-options.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/intersect/_page/examples/quick-start.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/intersect/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/quick-start.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/scroll-container.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/lockscroll/_page/examples/svelte-rune.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/lockscroll/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/modal/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/handle.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/ignore.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-ancestor.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-delta.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-screen.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/limit-single-axis.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/_page/examples/quick-start.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/movable/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/noti/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/popover/_page/examples/quick-start.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/popover/_page/examples/tooltip/HintedText.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/popover/_page/examples/tooltip/usage.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/popover/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/preaction/_page/examples/demo.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/preaction/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/preprocess-auto-slug/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/preprocess-external-link/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/preprocess-inline-svg/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-action.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-background-fill.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-component-with-snippet.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-component.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-action.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-component-with-snippet.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-component.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/_page/examples/svg-headless.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/qr/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/resize/_page/examples/example.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/resize/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/shortcut/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/swipeable/_page/examples/demo.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/swipeable/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/toc/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/packages/tooltip/docs.md.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/(site)/+layout.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/+page.md.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/[id=pkg]/+page.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/architecture/+page.md.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/contributing/+page.md.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/(site)/docs/guidelines/+page.md.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/(site)/search/+page.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/+layout.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/+page.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/design/+page.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/design/button/+page.svelte	colors.txt
+
+=== 0 sites/docs/src/routes/design/callout/+page.svelte	colors.txt
+

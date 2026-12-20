@@ -25,6 +25,9 @@ use rsvelte_typescript_semantic::globals::{Declared, Setting};
 use serde::Deserialize;
 use serde_json::value::{RawValue, to_raw_value};
 
+mod document;
+pub use document::lint_document;
+
 /// The prefix of the Svelte rules in oxlint's configuration.
 const PLUGIN: &str = "svelte";
 
@@ -105,6 +108,7 @@ impl Svelte {
         let mut registry = Registry::new();
         rsvelte_svelte_lint::register_artifacts(&mut registry);
         rsvelte_svelte_lint::project::register_file_system(&mut registry);
+        crate::imports::register(&mut registry);
         Self { registry }
     }
 }

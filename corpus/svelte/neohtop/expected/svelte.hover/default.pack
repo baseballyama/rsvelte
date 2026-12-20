@@ -1,0 +1,26 @@
+# rsvelte pack 1
+=== 704 src/lib/components/TitleBar.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+1:2 1:2-1:8 markdown a8665280a436c6a6
+3:1 3:1-3:4 markdown 4a87e9ccd6f2c172
+3:5 3:5-3:10 markdown 628a1473bdeda401
+4:3 4:3-4:6 markdown 4a87e9ccd6f2c172
+4:7 4:7-4:12 markdown 628a1473bdeda401
+5:5 5:5-5:8 markdown 32412d12a26be5b5
+5:9 5:9-5:12 markdown 91fec07bf9c054e3
+5:26 5:26-5:29 markdown b1a3da843748b154
+5:40 5:40-5:45 markdown 628a1473bdeda401
+6:5 6:5-6:8 markdown 4a87e9ccd6f2c172
+6:9 6:9-6:14 markdown 628a1473bdeda401
+6:31 6:31-6:34 markdown 4a87e9ccd6f2c172
+7:4 7:4-7:7 markdown 4a87e9ccd6f2c172
+8:2 8:2-8:5 markdown 4a87e9ccd6f2c172
+10:1 10:1-10:6 markdown d347c7749687dae8
+45:2 45:2-45:7 markdown d347c7749687dae8
+
+=== 114 src/routes/+layout.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:5 markdown 4f98cdfa25ef64fd
+

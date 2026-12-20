@@ -1,0 +1,50 @@
+# rsvelte pack 1
+=== 173 packages/logo/src/routes/+page.svelte	colors.txt
+72:15-72:20 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 packages/test-site/src/invalid.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/hello-world/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/hello-world/webgl/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/hello-world/webgpu/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/landing-page-bubbles/+page.svelte	colors.txt
+
+=== 123 packages/test-site/src/routes/landing-page-bubbles/webgl/+page.svelte	colors.txt
+80:26-80:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 123 packages/test-site/src/routes/landing-page-bubbles/webgpu/+page.svelte	colors.txt
+79:26-79:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 packages/test-site/src/routes/landing-page-halo/+page.svelte	colors.txt
+
+=== 366 packages/test-site/src/routes/landing-page-halo/webgl/+page.svelte	colors.txt
+57:26-57:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+64:15-64:33 0.9803921568627451 0.9803921568627451 0.9803921568627451 1	rgb(250, 250, 250)	#fafafa	hsl(0, 0%, 98%)	hwb(0 98% 2%)	lab(98.27% 0.01 -0.01)	lch(98.27% 0.01 296.81)	oklab(98.51100000000001% 0 -0.00011)	oklch(98.511% 0.00011 271.152)
+
+=== 366 packages/test-site/src/routes/landing-page-halo/webgpu/+page.svelte	colors.txt
+59:26-59:31 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+66:15-66:33 0.9803921568627451 0.9803921568627451 0.9803921568627451 1	rgb(250, 250, 250)	#fafafa	hsl(0, 0%, 98%)	hwb(0 98% 2%)	lab(98.27% 0.01 -0.01)	lch(98.27% 0.01 296.81)	oklab(98.51100000000001% 0 -0.00011)	oklch(98.511% 0.00011 271.152)
+
+=== 0 packages/test-site/src/routes/oversized-canvas/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/oversized-canvas/webgl/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/oversized-canvas/webgpu/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/remount/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/remount/webgl/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/remount/webgpu/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/slider/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/slider/webgl/+page.svelte	colors.txt
+
+=== 0 packages/test-site/src/routes/slider/webgpu/+page.svelte	colors.txt
+

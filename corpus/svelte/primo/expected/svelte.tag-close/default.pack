@@ -1,0 +1,3437 @@
+# rsvelte pack 1
+=== 429 src/lib/builder/Primo.svelte	tag-close.txt
+0:18 $0</script>
+140:36 $0</div>
+142:47 $0</div>
+143:11 $0</strong>
+143:23 div>
+144:9 $0</span>
+144:114 div>
+145:9 $0</code>
+145:33 div>
+146:9 $0</span>
+146:34 div>
+147:4 div>
+149:10 $0</Toolbar>
+151:3 div>
+152:89 $0</PaneGroup>
+165:3 $0</Pane>
+173:24 $0</div>
+181:6 Pane>
+183:4 PaneGroup>
+189:3 $0</PaneResizer>
+191:30 $0</span>
+193:6 PaneResizer>
+195:4 PaneGroup>
+196:51 $0</Pane>
+198:4 PaneGroup>
+199:3 div>
+204:22 $0</style>
+
+=== 400 src/lib/builder/components/CodeEditor/CodeMirror.svelte	tag-close.txt
+0:15 $0</script>
+4:8 $0</script>
+648:69 $0</div>
+649:29 $0</div>
+650:32 div>
+652:28 $0</div>
+653:10 $0</span>
+653:19 div>
+654:10 $0</span>
+654:13 div>
+655:10 $0</span>
+655:18 div>
+656:5 div>
+661:61 $0</button>
+661:64 div>
+663:42 $0</div>
+665:33 $0</div>
+667:45 $0</span>
+667:62 button>
+668:10 div>
+669:43 div>
+670:9 div>
+672:7 div>
+674:32 $0</div>
+674:70 div>
+676:5 div>
+678:3 div>
+681:22 $0</style>
+
+=== 33 src/lib/builder/components/CodeEditor/MarkdownCodeMirror.svelte	tag-close.txt
+0:18 $0</script>
+74:7 $0</style>
+
+=== 823 src/lib/builder/components/ComponentPreview.svelte	tag-close.txt
+0:15 $0</script>
+10:18 $0</script>
+485:26 $0</div>
+487:102 $0</div>
+488:29 $0</div>
+489:29 $0</span>
+491:6 div>
+492:28 $0</div>
+493:31 $0</span>
+493:54 div>
+494:6 div>
+495:5 div>
+497:28 $0</div>
+498:11 $0</code>
+498:36 div>
+499:6 div>
+501:4 div>
+505:26 $0</div>
+507:57 $0</div>
+509:6 button>
+510:10 $0</span>
+510:22 button>
+511:5 div>
+513:79 $0</div>
+514:110 $0</InspectOptionsProvider>
+516:7 div>
+517:6 div>
+519:4 div>
+523:43 $0</div>
+525:4 div>
+527:108 $0</div>
+537:5 div>
+538:3 div>
+540:30 $0</div>
+541:30 $0</div>
+543:37 $0</button>
+545:7 div>
+546:13 $0</button>
+557:8 button>
+558:7 div>
+560:11 $0</span>
+562:7 div>
+563:11 $0</span>
+565:7 div>
+567:5 div>
+568:52 $0</button>
+571:11 $0</span>
+571:25 button>
+573:11 $0</span>
+573:26 button>
+575:5 div>
+576:67 $0</button>
+582:5 div>
+585:5 div>
+586:4 div>
+592:22 $0</style>
+
+=== 72 src/lib/builder/components/Content.svelte	tag-close.txt
+0:18 $0</script>
+38:21 $0</div>
+42:31 $0</p>
+48:4 div>
+52:22 $0</style>
+
+=== 128 src/lib/builder/components/Fields/Condition.svelte	tag-close.txt
+0:8 $0</script>
+26:39 $0</div>
+27:34 $0</span>
+27:43 div>
+28:24 $0</div>
+67:52 $0</button>
+69:4 div>
+70:3 div>
+73:22 $0</style>
+
+=== 215 src/lib/builder/components/Fields/EntryContent.svelte	tag-close.txt
+0:18 $0</script>
+98:7 $0</span>
+101:28 $0</div>
+103:9 $0</span>
+104:12 $0</strong>
+104:27 span>
+106:5 div>
+114:30 $0</div>
+117:10 $0</span>
+117:22 div>
+120:10 $0</span>
+120:22 div>
+124:32 $0</Card>
+137:7 $0</style>
+
+=== 607 src/lib/builder/components/Fields/FieldItem.svelte	tag-close.txt
+0:18 $0</script>
+238:59 $0</div>
+239:69 $0</div>
+240:37 $0</div>
+291:31 $0</div>
+293:35 $0</div>
+294:69 $0</button>
+296:9 div>
+299:9 div>
+302:9 div>
+303:8 div>
+343:6 div>
+345:4 div>
+348:38 $0</div>
+367:32 $0</div>
+369:36 $0</div>
+370:70 $0</button>
+372:10 div>
+375:10 div>
+378:10 div>
+379:9 div>
+419:7 div>
+421:5 div>
+424:33 $0</div>
+481:5 div>
+483:33 $0</div>
+501:32 $0</div>
+503:36 $0</div>
+504:70 $0</button>
+506:10 div>
+509:10 div>
+512:10 div>
+513:9 div>
+553:7 div>
+555:5 div>
+557:3 div>
+558:48 $0</div>
+620:3 div>
+623:70 $0</div>
+638:11 $0</span>
+638:42 button>
+639:6 div>
+641:4 div>
+645:22 $0</style>
+
+=== 515 src/lib/builder/components/Fields/FieldsContent.svelte	tag-close.txt
+0:25 $0</script>
+42:18 $0</script>
+200:20 $0</div>
+203:28 $0</div>
+205:26 $0</div>
+221:30 $0</span>
+222:14 $0</span>
+222:23 span>
+224:9 button>
+226:32 $0</span>
+228:13 $0</span>
+228:20 span>
+229:8 button>
+230:7 div>
+247:30 $0</span>
+248:14 $0</span>
+248:23 span>
+250:9 button>
+252:32 $0</span>
+255:14 $0</span>
+255:23 span>
+257:14 $0</span>
+257:21 span>
+259:8 button>
+260:7 div>
+261:6 div>
+263:26 $0</div>
+265:28 $0</div>
+282:7 div>
+286:5 div>
+287:4 div>
+292:9 $0</span>
+292:23 button>
+293:4 div>
+297:22 $0</style>
+
+=== 97 src/lib/builder/components/Fields/ImageFieldOptions.svelte	tag-close.txt
+0:8 $0</script>
+18:31 $0</div>
+19:27 $0</div>
+26:3 div>
+27:27 $0</div>
+34:3 div>
+37:7 $0</style>
+
+=== 73 src/lib/builder/components/Fields/PageField.svelte	tag-close.txt
+0:18 $0</script>
+20:24 $0</div>
+21:24 $0</div>
+41:3 div>
+44:7 $0</style>
+
+=== 213 src/lib/builder/components/Fields/PageFieldField.svelte	tag-close.txt
+0:18 $0</script>
+83:28 $0</div>
+84:24 $0</div>
+86:31 $0</div>
+87:7 $0</p>
+89:13 $0</strong>
+89:90 p>
+91:19 $0</strong>
+91:46 p>
+96:6 div>
+97:27 $0</p>
+97:164 div>
+108:6 div>
+109:5 div>
+136:3 div>
+139:7 $0</style>
+
+=== 73 src/lib/builder/components/Fields/PageListField.svelte	tag-close.txt
+0:18 $0</script>
+12:24 $0</div>
+13:24 $0</div>
+33:3 div>
+36:7 $0</style>
+
+=== 218 src/lib/builder/components/Fields/SelectField.svelte	tag-close.txt
+0:18 $0</script>
+73:25 $0</div>
+75:28 $0</div>
+76:28 $0</div>
+77:37 $0</span>
+77:43 div>
+87:5 div>
+107:59 $0</div>
+111:7 div>
+116:7 div>
+120:6 div>
+121:5 div>
+122:4 div>
+124:66 $0</button>
+127:3 div>
+130:22 $0</style>
+
+=== 73 src/lib/builder/components/Fields/SiteFieldField.svelte	tag-close.txt
+0:18 $0</script>
+57:28 $0</div>
+58:24 $0</div>
+80:3 div>
+83:7 $0</style>
+
+=== 116 src/lib/builder/components/IFrame.svelte	tag-close.txt
+0:8 $0</script>
+133:20 $0</div>
+135:33 $0</div>
+137:4 div>
+139:102 $0</div>
+152:6 div>
+154:3 div>
+157:22 $0</style>
+
+=== 303 src/lib/builder/components/IconPicker.svelte	tag-close.txt
+0:8 $0</script>
+57:34 $0</div>
+58:24 $0</div>
+61:30 $0</div>
+64:7 div>
+70:6 div>
+79:5 div>
+83:5 div>
+85:3 div>
+103:5 div>
+105:31 $0</div>
+115:7 div>
+128:8 div>
+135:7 $0</span>
+137:8 div>
+139:6 div>
+141:4 div>
+144:29 $0</div>
+154:5 div>
+168:6 div>
+175:5 $0</span>
+177:6 div>
+179:4 div>
+183:22 $0</style>
+
+=== 95 src/lib/builder/components/ImageEditorOverlay.svelte	tag-close.txt
+0:18 $0</script>
+105:67 $0</button>
+107:4 div>
+109:71 $0</button>
+111:5 div>
+116:22 $0</style>
+
+=== 1594 src/lib/builder/components/Sidebar/PageType_Sidebar.svelte	tag-close.txt
+0:18 $0</script>
+179:114 $0</Dialog.Content>
+194:3 Dialog.Root>
+214:114 $0</Dialog.Content>
+226:3 Dialog.Root>
+237:108 $0</Dialog.Content>
+268:3 Dialog.Root>
+272:50 $0</Dialog.Root>
+273:52 $0</Dialog.Content>
+274:20 $0</div>
+275:42 $0</h2>
+275:69 div>
+276:52 $0</p>
+278:5 div>
+279:4 Dialog.Content>
+280:38 $0</div>
+289:5 div>
+301:5 div>
+302:4 Dialog.Content>
+303:3 Dialog.Root>
+306:33 $0</div>
+307:80 $0</Tabs.Root>
+308:33 $0</Tabs.List>
+309:58 $0</Tabs.Trigger>
+312:5 Tabs.List>
+313:59 $0</Tabs.Trigger>
+316:5 Tabs.List>
+317:4 Tabs.Root>
+318:44 $0</Tabs.Content>
+321:32 $0</div>
+322:63 $0</button>
+324:13 $0</span>
+324:18 button>
+325:8 div>
+327:59 $0</button>
+329:14 $0</span>
+329:22 button>
+330:9 div>
+333:14 $0</span>
+333:22 button>
+334:9 div>
+336:7 Tabs.Content>
+339:29 $0</div>
+343:84 $0</div>
+378:9 div>
+380:7 Tabs.Content>
+383:29 $0</div>
+385:26 $0</div>
+386:60 $0</div>
+389:10 div>
+391:9 div>
+393:7 Tabs.Content>
+396:23 $0</div>
+396:74 Tabs.Content>
+397:31 $0</div>
+398:62 $0</button>
+400:12 $0</span>
+400:17 button>
+401:7 div>
+402:57 $0</button>
+404:12 $0</span>
+404:20 button>
+405:7 div>
+408:12 $0</span>
+408:20 button>
+409:7 div>
+410:6 Tabs.Content>
+412:4 Tabs.Root>
+413:45 $0</Tabs.Content>
+414:33 $0</div>
+466:5 Tabs.Content>
+467:4 Tabs.Root>
+468:3 div>
+472:44 $0</Dialog.Root>
+473:54 $0</Dialog.Content>
+474:64 $0</h2>
+474:78 Dialog.Content>
+475:48 $0</p>
+475:109 Dialog.Content>
+478:54 $0</div>
+479:30 $0</div>
+481:6 div>
+482:23 $0</span>
+482:43 div>
+483:5 Dialog.Content>
+488:17 $0</Dialog.Footer>
+499:5 Dialog.Footer>
+500:4 Dialog.Content>
+501:3 Dialog.Root>
+504:22 $0</style>
+
+=== 488 src/lib/builder/components/Sidebar/Page_Sidebar.svelte	tag-close.txt
+0:18 $0</script>
+69:33 $0</div>
+71:40 $0</Tabs.Root>
+72:34 $0</Tabs.List>
+73:59 $0</Tabs.Trigger>
+75:27 $0</span>
+75:35 Tabs.Trigger>
+76:6 Tabs.List>
+77:60 $0</Tabs.Trigger>
+79:27 $0</span>
+79:35 Tabs.Trigger>
+80:6 Tabs.List>
+81:5 Tabs.Root>
+82:32 $0</Tabs.Content>
+84:5 Tabs.Root>
+85:33 $0</Tabs.Content>
+87:5 Tabs.Root>
+88:4 div>
+95:22 $0</div>
+98:34 $0</div>
+100:6 div>
+104:37 $0</div>
+106:37 $0</div>
+107:58 $0</div>
+109:8 div>
+111:7 div>
+113:5 div>
+133:57 $0</div>
+175:22 $0</style>
+
+=== 983 src/lib/builder/components/Sidebar/Sidebar_Symbol.svelte	tag-close.txt
+0:18 $0</script>
+186:34 $0</Dialog.Root>
+187:54 $0</Dialog.Content>
+188:64 $0</h2>
+188:78 Dialog.Content>
+189:43 $0</p>
+189:76 Dialog.Content>
+197:18 $0</Dialog.Footer>
+198:87 Dialog.Footer>
+199:26 $0</Button>
+199:34 Dialog.Footer>
+200:5 form>
+201:4 Dialog.Content>
+202:3 Dialog.Root>
+205:28 $0</div>
+206:9 $0</header>
+207:20 $0</div>
+208:7 $0</h3>
+208:22 div>
+210:22 $0</Tooltip.Provider>
+211:19 $0</Tooltip.Root>
+212:23 $0</Tooltip.Trigger>
+213:75 $0</Badge>
+216:28 $0</span>
+216:48 Badge>
+220:9 Tooltip.Trigger>
+221:8 Tooltip.Root>
+222:48 $0</Tooltip.Content>
+222:70 Tooltip.Root>
+223:7 Tooltip.Provider>
+224:6 div>
+238:4 header>
+240:31 $0</div>
+242:34 $0</div>
+245:8 div>
+248:8 div>
+256:8 div>
+259:8 div>
+260:7 div>
+300:5 header>
+302:3 div>
+304:118 $0</div>
+306:22 $0</div>
+308:5 div>
+310:24 $0</div>
+312:5 div>
+315:120 $0</div>
+316:56 $0</Avatar.Root>
+320:23 $0</Avatar.Fallback>
+320:96 Avatar.Root>
+321:7 div>
+322:6 div>
+324:23 $0</div>
+326:5 div>
+328:3 div>
+331:22 $0</style>
+
+=== 46 src/lib/builder/components/buttons/PrimoButton.svelte	tag-close.txt
+0:8 $0</script>
+18:78 $0</a>
+56:22 $0</style>
+
+=== 33 src/lib/builder/components/buttons/SaveButton.svelte	tag-close.txt
+0:8 $0</script>
+27:22 $0</style>
+
+=== 48 src/lib/builder/field-types/Date.svelte	tag-close.txt
+0:18 $0</script>
+29:5 $0</div>
+33:22 $0</style>
+
+=== 165 src/lib/builder/field-types/GroupField.svelte	tag-close.txt
+0:18 $0</script>
+37:45 $0</div>
+40:9 $0</span>
+40:24 button>
+42:4 div>
+45:29 $0</div>
+47:30 $0</div>
+48:11 $0</span>
+48:72 div>
+49:6 div>
+65:4 div>
+69:22 $0</style>
+
+=== 56 src/lib/builder/field-types/IconField.svelte	tag-close.txt
+0:18 $0</script>
+51:24 $0</div>
+53:32 $0</p>
+53:47 div>
+
+=== 304 src/lib/builder/field-types/ImageField.svelte	tag-close.txt
+0:18 $0</script>
+178:65 $0</div>
+179:34 $0</span>
+179:49 div>
+180:25 $0</div>
+181:29 $0</div>
+183:35 $0</div>
+185:6 div>
+188:30 $0</span>
+190:7 div>
+193:36 $0</span>
+195:7 div>
+200:32 $0</label>
+203:12 $0</span>
+203:20 label>
+216:6 div>
+218:4 div>
+219:22 $0</div>
+231:4 div>
+232:3 div>
+235:22 $0</style>
+
+=== 73 src/lib/builder/field-types/Information.svelte	tag-close.txt
+0:8 $0</script>
+14:29 $0</div>
+15:81 $0</svg>
+17:3 div>
+21:22 $0</style>
+
+=== 218 src/lib/builder/field-types/Link.svelte	tag-close.txt
+0:18 $0</script>
+103:18 $0</div>
+104:21 $0</div>
+114:26 $0</div>
+115:23 $0</div>
+118:11 $0</span>
+118:17 button>
+119:6 div>
+122:11 $0</span>
+122:16 button>
+123:6 div>
+124:5 div>
+158:4 div>
+159:3 div>
+162:22 $0</style>
+
+=== 80 src/lib/builder/field-types/Markdown.svelte	tag-close.txt
+0:18 $0</script>
+23:22 $0</label>
+24:34 $0</span>
+24:49 label>
+28:22 $0</style>
+
+=== 48 src/lib/builder/field-types/Number.svelte	tag-close.txt
+0:18 $0</script>
+19:5 $0</div>
+23:22 $0</style>
+
+=== 48 src/lib/builder/field-types/PageField.svelte	tag-close.txt
+0:18 $0</script>
+17:5 $0</div>
+32:22 $0</style>
+
+=== 62 src/lib/builder/field-types/PageFieldField.svelte	tag-close.txt
+0:18 $0</script>
+92:7 $0</span>
+94:7 $0</span>
+96:7 $0</span>
+
+=== 125 src/lib/builder/field-types/PageList.svelte	tag-close.txt
+0:8 $0</script>
+9:23 $0</div>
+11:65 $0</span>
+13:4 div>
+14:22 $0</span>
+14:33 div>
+16:7 $0</div>
+16:26 div>
+20:22 $0</style>
+
+=== 183 src/lib/builder/field-types/RepeaterField.svelte	tag-close.txt
+0:18 $0</script>
+84:50 $0</div>
+86:32 $0</p>
+86:47 div>
+88:20 $0</ul>
+94:7 $0</li>
+135:5 ul>
+137:3 div>
+138:49 $0</button>
+140:8 $0</span>
+140:50 button>
+141:3 div>
+144:22 $0</style>
+
+=== 330 src/lib/builder/field-types/RepeaterFieldItem.svelte	tag-close.txt
+0:18 $0</script>
+140:1 $0</div>
+141:38 $0</div>
+142:28 $0</div>
+158:36 $0</div>
+158:55 button>
+160:98 $0</span>
+162:7 button>
+165:28 $0</span>
+166:12 $0</span>
+166:21 span>
+168:7 button>
+172:5 div>
+173:30 $0</div>
+180:6 div>
+181:5 div>
+182:4 div>
+184:29 $0</div>
+186:87 $0</div>
+198:7 div>
+200:5 div>
+202:3 div>
+205:22 $0</style>
+
+=== 528 src/lib/builder/field-types/RichText.svelte	tag-close.txt
+0:18 $0</script>
+387:22 $0</div>
+388:34 $0</span>
+388:49 div>
+389:24 $0</div>
+391:52 $0</div>
+447:29 div>
+456:29 div>
+462:5 div>
+464:134 $0</div>
+466:126 $0</div>
+469:31 div>
+472:6 div>
+474:4 div>
+475:3 div>
+479:38 $0</Dialog.Root>
+480:73 $0</Dialog.Content>
+550:44 $0</div>
+551:26 $0</Button>
+551:32 div>
+552:5 form>
+553:4 Dialog.Content>
+554:3 Dialog.Root>
+558:39 $0</Dialog.Root>
+559:73 $0</Dialog.Content>
+613:44 $0</div>
+614:26 $0</Button>
+614:32 div>
+615:5 form>
+616:4 Dialog.Content>
+617:3 Dialog.Root>
+655:22 $0</style>
+
+=== 75 src/lib/builder/field-types/SelectField.svelte	tag-close.txt
+0:18 $0</script>
+36:25 $0</div>
+40:8 $0</span>
+40:45 div>
+44:22 $0</style>
+
+=== 79 src/lib/builder/field-types/SiteField.svelte	tag-close.txt
+0:18 $0</script>
+67:7 $0</span>
+69:7 $0</span>
+71:7 $0</span>
+74:22 $0</style>
+
+=== 121 src/lib/builder/field-types/Slider.svelte	tag-close.txt
+0:18 $0</script>
+20:5 $0</div>
+21:18 $0</p>
+21:33 div>
+22:24 $0</div>
+23:19 $0</p>
+23:28 div>
+25:3 div>
+28:22 $0</style>
+
+=== 48 src/lib/builder/field-types/Switch.svelte	tag-close.txt
+0:18 $0</script>
+22:5 $0</div>
+26:22 $0</style>
+
+=== 48 src/lib/builder/field-types/Text.svelte	tag-close.txt
+0:18 $0</script>
+19:5 $0</div>
+23:22 $0</style>
+
+=== 34 src/lib/builder/field-types/TextField.svelte	tag-close.txt
+0:18 $0</script>
+28:22 $0</style>
+
+=== 48 src/lib/builder/field-types/URL.svelte	tag-close.txt
+0:18 $0</script>
+19:5 $0</div>
+23:22 $0</style>
+
+=== 110 src/lib/builder/ui/Button.svelte	tag-close.txt
+1:8 $0</script>
+22:82 $0</button>
+27:31 $0</span>
+29:4 button>
+34:31 $0</span>
+34:40 button>
+41:22 $0</style>
+
+=== 219 src/lib/builder/ui/Card.svelte	tag-close.txt
+0:8 $0</script>
+39:37 $0</div>
+40:6 $0</div>
+48:12 $0</header>
+53:6 $0</div>
+54:37 $0</span>
+54:46 div>
+57:26 $0</span>
+57:34 div>
+59:7 header>
+65:6 button>
+66:5 div>
+70:26 $0</div>
+73:5 div>
+76:3 div>
+79:22 $0</style>
+
+=== 412 src/lib/builder/ui/Dropdown.svelte	tag-close.txt
+0:8 $0</script>
+26:19 $0</DropdownMenu.Root>
+29:2 $0</DropdownMenu.Trigger>
+32:6 $0</p>
+32:15 DropdownMenu.Trigger>
+33:31 $0</span>
+35:5 DropdownMenu.Trigger>
+39:3 DropdownMenu.Root>
+40:94 $0</DropdownMenu.Content>
+41:22 $0</DropdownMenu.Group>
+42:24 $0</div>
+56:43 $0</div>
+58:13 $0</span>
+58:29 div>
+59:8 DropdownMenu.Item>
+60:7 div>
+65:5 DropdownMenu.Group>
+66:4 DropdownMenu.Content>
+67:3 DropdownMenu.Root>
+
+=== 51 src/lib/builder/ui/IconButton.svelte	tag-close.txt
+0:8 $0</script>
+15:71 $0</button>
+19:22 $0</style>
+
+=== 255 src/lib/builder/ui/LargeSwitch.svelte	tag-close.txt
+0:8 $0</script>
+31:71 $0</div>
+32:33 $0</button>
+33:147 $0</div>
+35:27 $0</span>
+35:38 div>
+37:23 $0</span>
+39:5 div>
+40:4 button>
+41:153 $0</div>
+43:27 $0</span>
+43:38 div>
+45:23 $0</span>
+47:5 div>
+48:4 button>
+49:111 button>
+50:3 div>
+53:22 $0</style>
+
+=== 76 src/lib/builder/ui/Letter.svelte	tag-close.txt
+0:8 $0</script>
+10:21 $0</span>
+11:28 $0</span>
+11:38 span>
+14:7 $0</style>
+
+=== 584 src/lib/builder/ui/Select.svelte	tag-close.txt
+0:8 $0</script>
+113:31 $0</div>
+115:53 $0</label>
+119:10 $0</span>
+121:6 label>
+122:5 div>
+126:33 $0</div>
+128:6 button>
+131:23 $0</div>
+133:7 button>
+135:7 $0</p>
+135:25 button>
+137:7 $0</p>
+137:25 button>
+139:31 $0</span>
+141:5 button>
+142:4 div>
+143:3 div>
+145:67 $0</div>
+147:25 $0</div>
+150:24 $0</div>
+167:14 $0</span>
+167:30 button>
+168:9 div>
+176:10 div>
+178:8 div>
+184:6 div>
+186:53 $0</div>
+187:13 $0</header>
+188:12 $0</span>
+188:36 header>
+191:8 header>
+192:7 div>
+193:26 $0</div>
+217:26 $0</div>
+231:11 div>
+232:10 div>
+235:7 div>
+236:6 div>
+238:4 div>
+242:22 $0</style>
+
+=== 47 src/lib/builder/ui/Spinner.svelte	tag-close.txt
+0:8 $0</script>
+17:21 $0</div>
+21:7 $0</style>
+
+=== 141 src/lib/builder/ui/Switch.svelte	tag-close.txt
+0:8 $0</script>
+12:29 $0</div>
+13:8 $0</label>
+15:36 $0</span>
+15:45 label>
+17:32 $0</div>
+19:11 div>
+20:4 label>
+21:3 div>
+24:22 $0</style>
+
+=== 243 src/lib/builder/ui/TextInput.svelte	tag-close.txt
+0:8 $0</script>
+67:41 $0</label>
+68:45 $0</span>
+68:54 label>
+69:53 $0</div>
+73:34 $0</option>
+75:7 select>
+77:5 div>
+79:31 $0</div>
+81:25 $0</span>
+81:35 div>
+100:7 div>
+124:83 $0</button>
+126:6 div>
+128:4 div>
+129:3 label>
+132:22 $0</style>
+
+=== 157 src/lib/builder/ui/Toggle/Toggle.svelte	tag-close.txt
+0:8 $0</script>
+37:25 $0</ToggleCore>
+40:41 $0</label>
+40:50 ToggleCore>
+41:7 $0</div>
+53:6 div>
+54:74 $0</span>
+54:96 div>
+55:4 ToggleCore>
+59:7 $0</style>
+
+=== 16 src/lib/builder/ui/Toggle/ToggleCore.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 344 src/lib/builder/views/editor/Layout/BlockToolbar-simple.svelte	tag-close.txt
+0:8 $0</script>
+32:83 $0</div>
+33:18 $0</div>
+34:32 $0</div>
+38:29 $0</span>
+38:34 button>
+40:24 $0</span>
+42:7 button>
+43:6 div>
+46:23 $0</span>
+48:6 button>
+50:11 $0</span>
+50:25 button>
+52:5 div>
+54:75 $0</button>
+56:6 div>
+58:4 div>
+60:26 $0</div>
+63:6 div>
+67:7 div>
+69:5 div>
+71:3 div>
+73:22 $0</div>
+77:6 div>
+79:4 div>
+83:22 $0</style>
+
+=== 886 src/lib/builder/views/editor/Layout/BlockToolbar.svelte	tag-close.txt
+0:8 $0</script>
+41:83 $0</div>
+42:18 $0</div>
+44:72 $0</Tooltip.Provider>
+45:18 $0</Tooltip.Root>
+46:37 $0</Tooltip.Trigger>
+47:36 $0</div>
+56:8 $0</svelte:element>
+57:76 $0</div>
+59:10 svelte:element>
+60:42 $0</span>
+60:92 svelte:element>
+61:9 div>
+62:8 Tooltip.Trigger>
+63:7 Tooltip.Root>
+64:50 $0</Tooltip.Content>
+65:48 $0</strong>
+65:66 Tooltip.Content>
+67:7 Tooltip.Root>
+68:6 Tooltip.Provider>
+69:5 div>
+71:33 $0</div>
+73:5 div>
+76:26 $0</div>
+79:6 div>
+83:7 div>
+85:5 div>
+87:3 div>
+89:22 $0</div>
+93:6 div>
+95:4 div>
+109:27 $0</span>
+109:38 button>
+111:22 $0</span>
+113:5 button>
+117:21 $0</span>
+119:4 button>
+121:37 $0</span>
+121:51 button>
+125:71 $0</Tooltip.Provider>
+126:17 $0</Tooltip.Root>
+127:21 $0</Tooltip.Trigger>
+128:75 $0</button>
+130:7 Tooltip.Trigger>
+131:6 Tooltip.Root>
+132:35 $0</Tooltip.Content>
+134:6 Tooltip.Root>
+135:5 Tooltip.Provider>
+140:22 $0</style>
+
+=== 723 src/lib/builder/views/editor/Layout/ComponentNode.svelte	tag-close.txt
+0:18 $0</script>
+841:39 $0</Dialog.Root>
+842:56 $0</Dialog.Content>
+1067:44 $0</div>
+1095:7 div>
+1097:107 $0</button>
+1097:113 div>
+1098:5 form>
+1099:4 Dialog.Content>
+1100:3 Dialog.Root>
+1103:38 $0</Dialog.Root>
+1104:73 $0</Dialog.Content>
+1176:44 $0</div>
+1177:107 $0</button>
+1177:113 div>
+1178:5 form>
+1179:4 Dialog.Content>
+1180:3 Dialog.Root>
+1183:39 $0</Dialog.Root>
+1184:56 $0</Dialog.Content>
+1196:3 Dialog.Root>
+1230:42 $0</Dialog.Root>
+1231:116 $0</Dialog.Content>
+1243:3 Dialog.Root>
+1247:128 $0</div>
+1249:73 $0</div>
+1250:55 $0</Avatar.Root>
+1254:22 $0</Avatar.Fallback>
+1254:63 Avatar.Root>
+1255:6 div>
+1256:5 div>
+1278:56 $0</div>
+1279:7 $0</pre>
+1279:22 div>
+1280:35 $0</p>
+1280:66 div>
+1453:22 $0</style>
+
+=== 31 src/lib/builder/views/editor/Layout/DropIndicator.svelte	tag-close.txt
+0:8 $0</script>
+6:7 $0</style>
+
+=== 46 src/lib/builder/views/editor/Layout/DropZone.svelte	tag-close.txt
+0:8 $0</script>
+9:27 $0</div>
+11:7 $0</style>
+
+=== 53 src/lib/builder/views/editor/Layout/RichTextButton.svelte	tag-close.txt
+0:18 $0</script>
+16:104 $0</button>
+20:22 $0</style>
+
+=== 46 src/lib/builder/views/editor/Layout/SymbolPalette.svelte	tag-close.txt
+0:8 $0</script>
+9:27 $0</div>
+11:7 $0</style>
+
+=== 370 src/lib/builder/views/editor/LocaleSelector.svelte	tag-close.txt
+0:8 $0</script>
+48:104 $0</div>
+56:85 $0</svg>
+61:4 button>
+62:8 $0</span>
+62:33 button>
+63:98 $0</svg>
+68:4 button>
+69:3 div>
+71:79 $0</div>
+73:50 $0</div>
+75:33 $0</div>
+85:9 div>
+89:10 div>
+91:8 div>
+93:88 div>
+94:6 div>
+96:34 $0</div>
+97:25 $0</div>
+98:101 $0</svg>
+103:8 div>
+106:7 div>
+107:32 $0</div>
+118:9 div>
+120:7 div>
+121:6 div>
+123:4 div>
+127:22 $0</style>
+
+=== 352 src/lib/builder/views/editor/Page.svelte	tag-close.txt
+0:18 $0</script>
+541:103 $0</Dialog.Content>
+556:4 Dialog.Root>
+562:68 $0</div>
+666:131 $0</main>
+670:35 $0</header>
+714:7 header>
+717:4 main>
+722:58 $0</section>
+770:6 section>
+787:29 $0</div>
+788:12 $0</span>
+788:54 div>
+789:7 div>
+790:6 section>
+792:4 main>
+798:35 $0</footer>
+844:7 footer>
+847:4 main>
+851:25 $0</div>
+853:4 main>
+857:22 $0</style>
+
+=== 858 src/lib/builder/views/editor/PageType.svelte	tag-close.txt
+0:18 $0</script>
+558:114 $0</Dialog.Content>
+573:3 Dialog.Root>
+578:22 $0</div>
+718:160 $0</main>
+719:27 $0</div>
+721:37 $0</div>
+722:27 $0</div>
+722:38 div>
+723:76 $0</div>
+725:5 div>
+727:86 $0</div>
+728:30 $0</span>
+730:6 div>
+731:5 div>
+732:4 div>
+734:31 $0</div>
+736:27 $0</div>
+736:35 div>
+737:115 $0</section>
+785:7 section>
+788:60 $0</div>
+789:12 $0</span>
+789:45 div>
+790:7 section>
+792:5 div>
+795:27 $0</div>
+798:29 $0</span>
+798:39 div>
+800:29 $0</span>
+800:40 div>
+802:5 div>
+803:109 $0</section>
+851:7 section>
+854:68 $0</div>
+856:13 $0</span>
+856:55 div>
+858:13 $0</span>
+858:75 div>
+860:7 section>
+862:5 div>
+865:27 $0</div>
+865:35 div>
+866:115 $0</section>
+914:7 section>
+917:60 $0</div>
+918:12 $0</span>
+918:45 div>
+919:7 section>
+921:5 div>
+924:27 $0</div>
+924:45 div>
+925:40 $0</section>
+927:5 div>
+928:4 div>
+929:3 main>
+934:22 $0</style>
+
+=== 2152 src/lib/builder/views/editor/Toolbar.svelte	tag-close.txt
+0:18 $0</script>
+171:113 $0</Dialog.Content>
+173:3 Dialog.Root>
+176:39 $0</Dialog.Root>
+177:95 $0</Dialog.Content>
+179:3 Dialog.Root>
+182:44 $0</Dialog.Root>
+183:95 $0</Dialog.Content>
+185:3 Dialog.Root>
+188:47 $0</Dialog.Root>
+189:63 $0</Dialog.Content>
+191:3 Dialog.Root>
+203:65 $0</Dialog.Content>
+219:3 Dialog.Root>
+224:45 $0</nav>
+225:29 $0</div>
+226:20 $0</div>
+230:29 $0</div>
+231:61 $0</div>
+234:6 div>
+235:5 div>
+236:29 $0</div>
+238:31 $0</div>
+239:119 $0</div>
+239:130 div>
+240:123 $0</div>
+240:134 div>
+241:7 div>
+243:95 $0</div>
+246:26 $0</DropdownMenu.Root>
+247:30 $0</DropdownMenu.Trigger>
+249:113 $0</button>
+251:33 $0</span>
+251:39 button>
+252:12 DropdownMenu.Trigger>
+254:10 DropdownMenu.Root>
+255:125 $0</DropdownMenu.Content>
+258:16 $0</span>
+258:28 DropdownMenu.Item>
+259:11 DropdownMenu.Content>
+260:10 DropdownMenu.Root>
+261:9 div>
+263:7 div>
+265:5 div>
+266:4 div>
+267:25 $0</div>
+268:22 $0</span>
+268:36 div>
+270:28 $0</span>
+270:31 div>
+271:69 $0</div>
+273:11 $0</span>
+273:36 div>
+274:6 div>
+276:28 $0</span>
+276:31 div>
+277:23 $0</span>
+277:43 div>
+281:147 $0</a>
+283:8 div>
+285:93 $0</span>
+287:8 div>
+291:4 div>
+292:21 $0</div>
+293:32 $0</div>
+296:39 $0</div>
+297:20 $0</Popover.Root>
+298:24 $0</Popover.Trigger>
+299:79 $0</Avatar.Root>
+303:26 $0</Avatar.Fallback>
+303:81 Avatar.Root>
+304:10 Popover.Trigger>
+305:9 Popover.Root>
+306:46 $0</Popover.Content>
+307:36 $0</div>
+308:183 $0</Avatar.Root>
+309:127 $0</div>
+313:56 $0</Avatar.Fallback>
+313:111 div>
+314:12 Avatar.Root>
+315:11 div>
+316:40 $0</div>
+317:34 $0</h4>
+317:61 div>
+319:48 $0</div>
+322:16 $0</p>
+322:36 div>
+325:56 $0</a>
+325:69 div>
+328:61 $0</a>
+328:79 div>
+330:13 div>
+332:11 div>
+333:10 Popover.Content>
+334:9 Popover.Root>
+335:8 div>
+336:7 div>
+338:5 div>
+345:40 div>
+346:22 $0</DropdownMenu.Root>
+347:26 $0</DropdownMenu.Trigger>
+349:50 $0</button>
+351:8 DropdownMenu.Trigger>
+353:6 DropdownMenu.Root>
+354:83 $0</DropdownMenu.Content>
+358:13 $0</span>
+358:28 DropdownMenu.Item>
+359:8 DropdownMenu.Content>
+369:12 $0</span>
+369:21 DropdownMenu.Item>
+370:7 DropdownMenu.Content>
+371:6 DropdownMenu.Root>
+372:5 div>
+376:4 div>
+377:3 nav>
+380:22 $0</style>
+
+=== 207 src/lib/builder/views/editor/ToolbarButton.svelte	tag-close.txt
+0:8 $0</script>
+67:59 $0</div>
+69:5 button>
+70:62 $0</span>
+70:71 button>
+73:62 $0</span>
+73:71 button>
+75:59 $0</div>
+77:5 button>
+82:38 $0</span>
+84:5 button>
+87:8 $0</span>
+87:17 button>
+91:22 $0</style>
+
+=== 196 src/lib/builder/views/modal/BlockEditor.svelte	tag-close.txt
+0:15 $0</script>
+6:18 $0</script>
+178:1 $0</Dialog.Header>
+182:21 $0</main>
+183:50 $0</PaneGroup>
+184:37 $0</Pane>
+227:4 PaneGroup>
+229:25 $0</Pane>
+231:4 PaneGroup>
+232:3 main>
+235:22 $0</style>
+
+=== 17 src/lib/builder/views/modal/BlockPicker.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 2070 src/lib/builder/views/modal/Collaboration.svelte	tag-close.txt
+0:18 $0</script>
+198:22 $0</AlertDialog.Content>
+199:22 $0</AlertDialog.Header>
+200:22 $0</AlertDialog.Title>
+200:37 AlertDialog.Header>
+201:28 $0</AlertDialog.Description>
+203:22 $0</pre>
+203:30 AlertDialog.Description>
+204:5 AlertDialog.Header>
+205:4 AlertDialog.Content>
+206:22 $0</AlertDialog.Footer>
+207:23 $0</AlertDialog.Cancel>
+207:29 AlertDialog.Footer>
+208:4 AlertDialog.Content>
+209:3 AlertDialog.Root>
+221:22 $0</AlertDialog.Content>
+222:22 $0</AlertDialog.Header>
+223:22 $0</AlertDialog.Title>
+223:37 AlertDialog.Header>
+224:28 $0</AlertDialog.Description>
+225:49 $0</strong>
+225:87 AlertDialog.Description>
+227:5 AlertDialog.Header>
+228:4 AlertDialog.Content>
+229:22 $0</AlertDialog.Footer>
+230:23 $0</AlertDialog.Cancel>
+230:31 AlertDialog.Footer>
+231:99 $0</AlertDialog.Action>
+233:40 $0</div>
+235:7 AlertDialog.Action>
+239:5 AlertDialog.Footer>
+240:4 AlertDialog.Content>
+241:3 AlertDialog.Root>
+246:24 $0</div>
+247:7 $0</main>
+248:6 $0</h2>
+248:32 main>
+265:41 $0</label>
+265:67 form>
+266:8 $0</div>
+267:29 $0</div>
+269:40 $0</select>
+270:32 $0</option>
+270:43 select>
+271:29 $0</option>
+271:45 select>
+272:7 div>
+273:6 div>
+274:5 form>
+275:8 $0</div>
+277:169 $0</button>
+283:7 div>
+284:11 $0</span>
+284:15 div>
+286:167 $0</button>
+292:6 div>
+294:27 $0</output>
+296:7 div>
+298:5 form>
+299:4 main>
+300:11 $0</section>
+301:26 $0</h3>
+301:46 section>
+303:10 $0</span>
+303:22 section>
+305:8 $0</ul>
+307:10 $0</li>
+308:78 $0</Avatar.Root>
+312:41 $0</Avatar.Fallback>
+312:86 Avatar.Root>
+313:9 li>
+314:27 $0</span>
+316:15 $0</span>
+316:23 span>
+317:15 $0</span>
+317:26 span>
+319:15 $0</span>
+319:24 span>
+321:9 li>
+322:26 $0</span>
+324:9 li>
+325:99 $0</span>
+326:61 $0</Button>
+328:10 span>
+329:9 li>
+330:8 ul>
+333:10 $0</li>
+334:78 $0</Avatar.Root>
+336:41 $0</Avatar.Fallback>
+336:96 Avatar.Root>
+337:9 li>
+338:27 $0</span>
+340:15 $0</span>
+340:28 span>
+341:15 $0</span>
+341:31 span>
+343:15 $0</span>
+343:29 span>
+345:9 li>
+346:26 $0</span>
+348:9 li>
+349:72 $0</span>
+359:10 span>
+360:9 li>
+361:8 ul>
+363:6 section>
+365:4 main>
+366:3 div>
+369:22 $0</style>
+
+=== 64 src/lib/builder/views/modal/LinkModal.svelte	tag-close.txt
+0:8 $0</script>
+6:18 $0</div>
+7:22 $0</div>
+7:33 div>
+16:3 div>
+
+=== 1085 src/lib/builder/views/modal/PageTypeModal/Item.svelte	tag-close.txt
+0:18 $0</script>
+74:19 $0</div>
+75:56 $0</span>
+77:4 div>
+78:48 $0</div>
+79:21 $0</div>
+80:38 $0</a>
+82:6 div>
+83:33 $0</div>
+85:62 $0</Avatar.Root>
+89:24 $0</Avatar.Fallback>
+89:79 Avatar.Root>
+90:8 div>
+92:6 div>
+93:5 div>
+94:24 $0</div>
+118:5 div>
+119:4 div>
+123:45 $0</AlertDialog.Root>
+124:39 $0</AlertDialog.Content>
+125:22 $0</AlertDialog.Header>
+126:22 $0</AlertDialog.Title>
+126:41 AlertDialog.Header>
+127:28 $0</AlertDialog.Description>
+128:44 $0</strong>
+128:62 AlertDialog.Description>
+130:5 AlertDialog.Header>
+131:4 AlertDialog.Content>
+132:30 $0</div>
+133:46 $0</div>
+133:119 div>
+135:71 $0</div>
+138:6 div>
+140:47 $0</div>
+140:72 div>
+142:72 $0</div>
+143:51 $0</ul>
+145:69 $0</li>
+146:31 $0</span>
+146:41 li>
+148:53 $0</code>
+148:64 li>
+150:9 ul>
+152:7 div>
+153:6 div>
+155:4 AlertDialog.Content>
+156:22 $0</AlertDialog.Footer>
+157:23 $0</AlertDialog.Cancel>
+157:31 AlertDialog.Footer>
+158:86 $0</AlertDialog.Action>
+160:40 $0</div>
+162:7 AlertDialog.Action>
+166:5 AlertDialog.Footer>
+167:4 AlertDialog.Content>
+168:3 AlertDialog.Root>
+172:46 $0</div>
+188:22 $0</style>
+
+=== 246 src/lib/builder/views/modal/PageTypeModal/PageTypeForm.svelte	tag-close.txt
+0:18 $0</script>
+104:26 $0</div>
+105:19 $0</div>
+127:5 $0</span>
+129:6 button>
+130:5 div>
+149:7 button>
+150:5 div>
+151:72 $0</button>
+153:5 div>
+154:4 div>
+173:5 div>
+177:28 $0</div>
+196:8 div>
+198:6 div>
+199:5 div>
+201:3 form>
+204:22 $0</style>
+
+=== 103 src/lib/builder/views/modal/PageTypeModal/PageTypeModal.svelte	tag-close.txt
+0:18 $0</script>
+30:59 $0</main>
+31:24 $0</ul>
+33:7 $0</li>
+35:5 ul>
+38:36 $0</li>
+45:5 ul>
+47:3 main>
+
+=== 49 src/lib/builder/views/modal/SectionEditor/FullCodeEditor.svelte	tag-close.txt
+0:8 $0</script>
+96:30 $0</div>
+110:22 $0</style>
+
+=== 196 src/lib/builder/views/modal/SectionEditor/SectionEditor.svelte	tag-close.txt
+0:15 $0</script>
+6:18 $0</script>
+211:1 $0</Dialog.Header>
+217:21 $0</main>
+218:56 $0</PaneGroup>
+219:47 $0</Pane>
+286:4 PaneGroup>
+288:25 $0</Pane>
+290:4 PaneGroup>
+291:3 main>
+294:22 $0</style>
+
+=== 522 src/lib/builder/views/modal/SiteEditor/SiteEditor.svelte	tag-close.txt
+0:18 $0</script>
+101:26 $0</main>
+103:95 $0</PaneGroup>
+104:27 $0</Pane>
+143:6 PaneGroup>
+144:45 $0</PaneResizer>
+145:31 $0</div>
+147:7 PaneResizer>
+148:6 PaneGroup>
+149:27 $0</Pane>
+150:70 $0</PaneGroup>
+151:26 $0</Pane>
+152:58 $0</div>
+153:41 $0</span>
+153:52 div>
+155:9 Pane>
+156:8 PaneGroup>
+157:49 $0</PaneResizer>
+158:35 $0</div>
+160:9 PaneResizer>
+161:8 PaneGroup>
+162:26 $0</Pane>
+163:30 $0</div>
+164:41 $0</span>
+164:59 div>
+166:9 Pane>
+167:8 PaneGroup>
+168:7 Pane>
+169:6 PaneGroup>
+170:5 main>
+193:22 $0</style>
+
+=== 1057 src/lib/builder/views/modal/SitePages/Item.svelte	tag-close.txt
+0:18 $0</script>
+244:97 $0</div>
+245:97 $0</div>
+246:20 $0</div>
+248:25 $0</div>
+262:7 div>
+263:6 div>
+265:25 $0</div>
+266:60 $0</span>
+268:7 div>
+269:88 div>
+270:23 $0</span>
+270:37 div>
+271:6 div>
+272:33 $0</div>
+274:62 $0</Avatar.Root>
+278:24 $0</Avatar.Fallback>
+278:79 Avatar.Root>
+279:8 div>
+281:6 div>
+294:6 div>
+296:4 div>
+297:23 $0</div>
+301:11 $0</span>
+301:47 button>
+302:6 div>
+304:122 $0</button>
+306:5 div>
+406:4 div>
+407:3 div>
+410:84 $0</div>
+426:4 div>
+430:34 $0</div>
+431:104 $0</div>
+431:111 div>
+431:117 div>
+432:86 $0</ul>
+434:63 $0</li>
+436:107 $0</div>
+436:114 div>
+436:120 li>
+437:7 ul>
+439:5 div>
+440:4 div>
+445:47 $0</Dialog.Root>
+446:52 $0</Dialog.Content>
+447:20 $0</div>
+448:45 $0</div>
+449:48 $0</div>
+451:6 div>
+452:51 $0</h2>
+452:77 div>
+453:5 div>
+454:57 $0</p>
+456:5 div>
+457:71 $0</div>
+458:54 $0</p>
+458:76 div>
+459:34 $0</ul>
+461:56 $0</li>
+464:43 $0</span>
+464:65 li>
+465:8 ul>
+467:6 div>
+468:5 div>
+469:4 Dialog.Content>
+470:38 $0</div>
+480:5 div>
+494:5 div>
+495:4 Dialog.Content>
+496:3 Dialog.Root>
+499:22 $0</style>
+
+=== 63 src/lib/builder/views/modal/SitePages/PageForm.svelte	tag-close.txt
+0:18 $0</script>
+59:43 $0</button>
+61:3 form>
+64:22 $0</style>
+
+=== 297 src/lib/builder/views/modal/SitePages/SitePages.svelte	tag-close.txt
+0:18 $0</script>
+153:62 $0</ul>
+155:40 $0</li>
+157:93 $0</div>
+157:100 div>
+157:106 li>
+158:60 li>
+159:5 ul>
+162:36 $0</li>
+163:36 $0</div>
+165:11 $0</span>
+165:47 div>
+166:6 li>
+167:5 ul>
+171:7 $0</li>
+185:5 ul>
+187:7 $0</li>
+190:11 $0</span>
+190:24 button>
+191:6 li>
+192:5 ul>
+197:22 $0</style>
+
+=== 172 src/lib/builder/views/modal/VideoModal.svelte	tag-close.txt
+0:8 $0</script>
+29:5 $0</div>
+30:25 $0</div>
+34:30 $0</div>
+46:7 div>
+47:5 div>
+55:23 $0</div>
+65:5 form>
+66:11 $0</footer>
+68:5 form>
+69:4 div>
+70:3 div>
+73:22 $0</style>
+
+=== 1006 src/lib/components/BlockPickerPanel.svelte	tag-close.txt
+0:18 $0</script>
+80:193 $0</Tabs.Root>
+81:69 $0</div>
+82:198 $0</Tabs.List>
+83:185 $0</Tabs.Trigger>
+85:10 $0</span>
+85:19 Tabs.Trigger>
+86:5 Tabs.List>
+87:189 $0</Tabs.Trigger>
+89:10 $0</span>
+89:23 Tabs.Trigger>
+90:5 Tabs.List>
+91:4 div>
+93:88 $0</Tabs.Content>
+107:61 $0</div>
+108:52 $0</div>
+108:60 div>
+109:46 $0</ul>
+116:9 ul>
+118:7 div>
+119:6 Tabs.Content>
+120:183 $0</Masonry>
+122:28 $0</div>
+125:106 $0</div>
+127:10 div>
+129:8 Masonry>
+131:6 Tabs.Content>
+133:4 div>
+135:92 $0</Tabs.Content>
+136:62 $0</div>
+137:51 $0</div>
+137:59 div>
+138:45 $0</ul>
+140:10 $0</li>
+146:9 li>
+147:8 ul>
+149:6 div>
+150:5 Tabs.Content>
+151:190 $0</Masonry>
+153:27 $0</div>
+156:105 $0</div>
+158:9 div>
+160:7 Masonry>
+162:5 Tabs.Content>
+163:4 div>
+164:3 Tabs.Root>
+167:99 $0</div>
+168:93 $0</div>
+169:8 $0</div>
+170:10 $0</span>
+170:27 div>
+172:49 $0</span>
+172:78 div>
+174:5 div>
+176:77 div>
+178:4 div>
+180:77 $0</div>
+182:60 $0</div>
+184:138 div>
+185:7 div>
+187:5 div>
+189:70 $0</div>
+189:141 div>
+191:3 Tabs.Root>
+
+=== 923 src/lib/components/ConnectDomain.svelte	tag-close.txt
+0:18 $0</script>
+262:38 $0</div>
+263:52 $0</span>
+263:61 div>
+264:54 $0</span>
+264:63 div>
+271:4 div>
+284:81 $0</Dialog.Content>
+285:64 $0</h2>
+287:4 Dialog.Content>
+288:43 $0</p>
+294:4 Dialog.Content>
+295:50 $0</form>
+300:111 $0</div>
+301:40 $0</span>
+301:57 div>
+302:170 $0</a>
+304:7 div>
+305:6 form>
+308:41 $0</p>
+308:50 form>
+312:70 $0</div>
+313:67 $0</span>
+313:103 div>
+324:8 div>
+326:6 form>
+328:53 $0</div>
+329:65 $0</span>
+329:150 div>
+330:6 form>
+332:51 $0</p>
+332:67 form>
+334:50 $0</p>
+334:100 form>
+336:54 $0</div>
+337:74 $0</span>
+337:154 div>
+338:6 form>
+345:7 form>
+347:56 $0</p>
+347:97 form>
+351:57 $0</div>
+353:99 $0</div>
+354:61 $0</div>
+355:55 $0</span>
+355:70 div>
+359:10 div>
+362:9 div>
+364:7 form>
+368:31 $0</Dialog.Footer>
+382:7 Dialog.Footer>
+386:7 Dialog.Footer>
+389:74 $0</Button>
+391:7 Dialog.Footer>
+393:49 $0</Button>
+393:91 Dialog.Footer>
+395:5 form>
+396:4 Dialog.Content>
+397:3 Dialog.Root>
+
+=== 2400 src/lib/components/CreateSite.svelte	tag-close.txt
+0:18 $0</script>
+325:64 $0</div>
+327:55 $0</div>
+328:62 $0</h1>
+328:75 div>
+332:5 div>
+336:107 $0</div>
+343:5 $0</div>
+349:6 button>
+350:102 $0</span>
+350:114 button>
+351:5 div>
+353:53 div>
+365:5 $0</div>
+371:6 button>
+372:105 $0</span>
+372:123 button>
+373:5 div>
+374:53 div>
+382:5 $0</div>
+388:6 button>
+389:104 $0</span>
+389:127 button>
+390:5 div>
+391:4 div>
+392:3 div>
+397:81 $0</div>
+405:27 $0</Label>
+405:38 form>
+415:5 div>
+416:4 div>
+420:136 $0</Tabs.Root>
+422:37 $0</div>
+425:5 $0</Tabs.List>
+426:185 $0</Tabs.Trigger>
+428:12 $0</span>
+428:19 Tabs.Trigger>
+429:7 Tabs.List>
+430:191 $0</Tabs.Trigger>
+432:12 $0</span>
+432:25 Tabs.Trigger>
+433:7 Tabs.List>
+434:6 div>
+435:68 $0</Tabs.Content>
+455:59 $0</div>
+456:27 $0</div>
+457:55 $0</div>
+457:63 div>
+458:49 $0</ul>
+460:14 $0</li>
+466:13 li>
+467:12 ul>
+469:10 div>
+470:9 div>
+472:33 $0</div>
+474:66 $0</div>
+475:47 $0</div>
+477:42 $0</span>
+477:73 div>
+478:12 div>
+479:101 $0</Button>
+479:109 div>
+480:11 div>
+486:10 $0</label>
+489:17 $0</span>
+489:29 label>
+492:17 $0</span>
+492:32 label>
+495:11 div>
+498:50 $0</p>
+498:71 div>
+500:9 div>
+501:8 Tabs.Content>
+503:40 $0</div>
+505:67 $0</div>
+505:92 div>
+507:106 $0</div>
+511:10 div>
+513:8 Tabs.Content>
+515:6 div>
+518:74 $0</Tabs.Content>
+520:44 $0</div>
+521:53 $0</div>
+521:61 div>
+522:47 $0</ul>
+524:12 $0</li>
+532:11 li>
+533:10 ul>
+535:8 div>
+536:7 Tabs.Content>
+538:39 $0</div>
+539:115 $0</div>
+549:68 $0</div>
+549:96 div>
+552:8 div>
+553:7 Tabs.Content>
+554:6 div>
+555:5 Tabs.Root>
+558:23 $0</div>
+559:79 $0</div>
+562:34 $0</div>
+566:8 div>
+568:90 $0</div>
+569:149 $0</a>
+570:15 $0</span>
+570:34 a>
+572:10 div>
+573:9 div>
+576:96 $0</div>
+577:90 $0</div>
+579:9 div>
+580:12 $0</div>
+581:31 $0</p>
+581:94 div>
+582:54 $0</p>
+582:71 div>
+583:9 div>
+584:8 div>
+586:96 $0</div>
+587:65 $0</p>
+587:128 div>
+588:8 div>
+590:6 div>
+591:5 Tabs.Root>
+592:4 div>
+600:70 $0</div>
+601:139 $0</div>
+606:4 $0</Button>
+608:5 div>
+609:4 div>
+610:3 div>
+615:31 $0</div>
+619:102 $0</div>
+621:6 div>
+623:4 button>
+624:68 $0</div>
+625:40 $0</div>
+626:47 $0</div>
+626:60 div>
+628:94 $0</div>
+628:100 div>
+630:5 div>
+631:4 button>
+637:100 $0</div>
+638:48 $0</div>
+640:34 $0</p>
+640:54 div>
+641:4 div>
+647:51 $0</div>
+648:83 $0</div>
+649:39 $0</div>
+650:24 $0</div>
+651:28 $0</p>
+651:51 div>
+652:29 $0</p>
+652:46 div>
+653:6 div>
+655:186 $0</svg>
+656:44 svg>
+657:44 svg>
+658:7 button>
+659:6 div>
+660:5 div>
+661:4 div>
+
+=== 243 src/lib/components/DropZone.svelte	tag-close.txt
+0:18 $0</script>
+84:1 $0</div>
+88:67 $0</div>
+90:9 $0</span>
+90:52 div>
+91:4 div>
+93:64 $0</div>
+95:44 $0</span>
+95:57 div>
+96:9 $0</span>
+96:35 div>
+97:4 div>
+99:76 $0</div>
+101:9 $0</span>
+101:22 div>
+102:39 $0</span>
+102:63 div>
+103:4 div>
+
+=== 240 src/lib/components/EmptyState.svelte	tag-close.txt
+0:8 $0</script>
+6:80 $0</div>
+7:99 $0</div>
+9:3 div>
+10:36 $0</div>
+11:48 $0</h2>
+11:57 div>
+12:73 $0</p>
+14:4 div>
+15:3 div>
+17:44 $0</Button>
+18:9 $0</span>
+18:23 Button>
+22:4 div>
+24:53 $0</Button>
+25:9 $0</span>
+25:25 Button>
+29:4 div>
+
+=== 155 src/lib/components/LockAlert.svelte	tag-close.txt
+0:8 $0</script>
+4:23 $0</div>
+5:22 $0</div>
+6:59 $0</strong>
+6:68 div>
+7:3 div>
+8:22 $0</div>
+16:4 div>
+17:29 $0</a>
+17:48 div>
+18:3 div>
+21:22 $0</style>
+
+=== 231 src/lib/components/MarketplaceStarterButton.svelte	tag-close.txt
+0:8 $0</script>
+51:64 $0</div>
+52:52 $0</div>
+53:130 $0</a>
+55:4 div>
+56:3 div>
+57:126 $0</div>
+58:39 $0</div>
+59:49 $0</div>
+59:62 div>
+60:92 $0</div>
+60:98 div>
+61:4 div>
+62:177 $0</a>
+63:9 $0</span>
+63:18 a>
+65:4 div>
+66:3 div>
+
+=== 482 src/lib/components/MarketplaceSymbolButton.svelte	tag-close.txt
+0:8 $0</script>
+42:51 $0</div>
+43:82 $0</div>
+45:3 div>
+46:126 $0</div>
+47:48 $0</div>
+47:63 div>
+48:44 $0</Popover.Root>
+49:83 $0</Popover.Trigger>
+55:5 Popover.Root>
+56:33 $0</Popover.Content>
+57:28 $0</div>
+58:28 $0</div>
+59:43 $0</h4>
+59:59 div>
+60:47 $0</p>
+60:78 div>
+61:7 div>
+62:53 $0</RadioGroup.Root>
+64:48 $0</div>
+66:30 $0</Label>
+66:44 div>
+67:9 RadioGroup.Root>
+69:7 div>
+70:35 $0</div>
+78:8 div>
+79:7 div>
+80:6 Popover.Content>
+81:5 Popover.Root>
+82:4 div>
+83:3 div>
+
+=== 139 src/lib/components/Masonry.svelte	tag-close.txt
+0:31 $0</script>
+36:86 $0</div>
+39:7 $0</ul>
+41:9 $0</li>
+43:7 ul>
+45:5 div>
+49:7 $0</ul>
+51:9 $0</li>
+53:7 ul>
+55:5 div>
+60:22 $0</style>
+
+=== 849 src/lib/components/Modals/Deploy/Deploy.svelte	tag-close.txt
+0:8 $0</script>
+33:32 $0</div>
+35:25 $0</div>
+36:21 $0</h3>
+36:76 div>
+38:27 $0</p>
+40:64 $0</a>
+40:77 p>
+41:6 div>
+43:27 $0</p>
+43:67 div>
+45:27 $0</p>
+45:130 div>
+47:24 $0</div>
+48:51 $0</button>
+49:11 $0</span>
+49:19 button>
+50:6 div>
+51:85 $0</button>
+53:55 $0</span>
+53:180 button>
+55:29 $0</span>
+55:33 button>
+57:6 div>
+58:5 div>
+59:4 div>
+61:25 $0</div>
+62:21 $0</h3>
+62:89 div>
+63:26 $0</p>
+66:64 $0</a>
+66:77 p>
+72:5 div>
+73:24 $0</div>
+74:59 $0</button>
+75:11 $0</span>
+75:17 button>
+76:6 div>
+78:85 $0</a>
+80:12 $0</span>
+80:64 a>
+81:7 div>
+83:60 $0</button>
+85:12 $0</span>
+85:30 button>
+86:7 div>
+88:5 div>
+89:4 div>
+91:25 $0</div>
+92:21 $0</h3>
+92:40 div>
+93:20 $0</p>
+93:29 div>
+94:24 $0</div>
+95:51 $0</button>
+96:11 $0</span>
+96:18 button>
+97:6 div>
+99:11 $0</span>
+99:22 button>
+100:6 div>
+101:5 div>
+102:4 div>
+106:22 $0</style>
+
+=== 109 src/lib/components/SitePreview.svelte	tag-close.txt
+0:18 $0</script>
+50:45 $0</div>
+51:53 $0</div>
+65:6 div>
+67:56 $0</div>
+69:5 div>
+71:3 div>
+74:22 $0</style>
+
+=== 129 src/lib/components/Site_Symbol.svelte	tag-close.txt
+0:8 $0</script>
+78:41 $0</button>
+80:47 $0</div>
+82:50 $0</div>
+84:5 div>
+87:22 $0</div>
+89:5 div>
+95:3 button>
+98:22 $0</style>
+
+=== 119 src/lib/components/StarterButton.svelte	tag-close.txt
+0:18 $0</script>
+19:80 $0</button>
+21:82 $0</div>
+23:4 button>
+26:107 $0</div>
+27:49 $0</span>
+27:62 div>
+28:3 button>
+
+=== 188 src/lib/components/SymbolButton.svelte	tag-close.txt
+0:18 $0</script>
+57:63 $0</div>
+58:104 $0</button>
+60:3 div>
+62:86 $0</div>
+63:73 $0</div>
+65:48 $0</div>
+65:64 div>
+68:94 $0</div>
+68:100 div>
+70:5 div>
+72:9 $0</div>
+74:6 div>
+76:4 div>
+
+=== 4700 src/lib/components/app-sidebar.svelte	tag-close.txt
+0:18 $0</script>
+85:48 $0</Dialog.Root>
+86:54 $0</Dialog.Content>
+87:64 $0</h2>
+87:80 Dialog.Content>
+88:37 $0</form>
+90:18 $0</Dialog.Footer>
+91:101 Dialog.Footer>
+92:26 $0</Button>
+92:40 Dialog.Footer>
+93:5 form>
+94:4 Dialog.Content>
+95:3 Dialog.Root>
+98:50 $0</Dialog.Root>
+99:54 $0</Dialog.Content>
+100:64 $0</h2>
+100:78 Dialog.Content>
+101:39 $0</form>
+103:18 $0</Dialog.Footer>
+104:103 Dialog.Footer>
+105:26 $0</Button>
+105:34 Dialog.Footer>
+106:5 form>
+107:4 Dialog.Content>
+108:3 Dialog.Root>
+111:91 $0</Sidebar.Root>
+112:92 $0</Sidebar.Root>
+126:19 $0</Sidebar.Content>
+127:18 $0</Sidebar.Group>
+128:49 $0</Sidebar.GroupContent>
+129:19 $0</Sidebar.Menu>
+130:24 $0</Sidebar.MenuItem>
+146:14 $0</span>
+146:21 Sidebar.MenuButton>
+147:9 Sidebar.MenuItem>
+148:8 Sidebar.Menu>
+149:24 $0</Sidebar.MenuItem>
+165:14 $0</span>
+165:23 Sidebar.MenuButton>
+166:9 Sidebar.MenuItem>
+167:8 Sidebar.Menu>
+168:24 $0</Sidebar.MenuItem>
+184:14 $0</span>
+184:27 Sidebar.MenuButton>
+185:9 Sidebar.MenuItem>
+186:8 Sidebar.Menu>
+187:7 Sidebar.GroupContent>
+188:6 Sidebar.Group>
+189:5 Sidebar.Content>
+190:4 Sidebar.Root>
+191:18 $0</Sidebar.Footer>
+192:17 $0</Sidebar.Menu>
+193:22 $0</Sidebar.MenuItem>
+194:24 $0</DropdownMenu.Root>
+195:28 $0</DropdownMenu.Trigger>
+197:156 $0</Sidebar.MenuButton>
+198:49 $0</Avatar.Root>
+203:56 $0</Avatar.Fallback>
+203:137 Avatar.Root>
+204:11 Sidebar.MenuButton>
+205:66 $0</div>
+206:47 $0</span>
+206:71 div>
+208:11 Sidebar.MenuButton>
+210:10 DropdownMenu.Trigger>
+212:8 DropdownMenu.Root>
+213:166 $0</DropdownMenu.Content>
+214:51 $0</DropdownMenu.Label>
+215:75 $0</div>
+216:51 $0</Avatar.Root>
+221:56 $0</Avatar.Fallback>
+221:137 Avatar.Root>
+222:11 div>
+223:66 $0</div>
+224:72 $0</span>
+224:95 div>
+225:41 $0</span>
+225:65 div>
+226:11 div>
+227:10 DropdownMenu.Label>
+228:9 DropdownMenu.Content>
+234:10 DropdownMenu.Content>
+245:9 DropdownMenu.Content>
+248:81 $0</div>
+248:107 DropdownMenu.Content>
+250:8 DropdownMenu.Root>
+251:7 Sidebar.MenuItem>
+252:6 Sidebar.Menu>
+253:5 Sidebar.Footer>
+254:4 Sidebar.Root>
+255:3 Sidebar.Root>
+257:54 $0</Sidebar.Root>
+259:48 $0</Sidebar.Header>
+260:73 $0</div>
+262:11 $0</span>
+262:18 div>
+263:6 Sidebar.Header>
+264:5 Sidebar.Root>
+265:32 $0</Sidebar.Content>
+266:18 $0</Sidebar.Menu>
+269:24 $0</Sidebar.MenuItem>
+270:84 $0</Sidebar.MenuButton>
+272:34 $0</a>
+273:16 $0</span>
+273:30 a>
+274:11 Sidebar.MenuButton>
+276:9 Sidebar.MenuItem>
+277:8 Sidebar.Menu>
+279:23 $0</Sidebar.MenuItem>
+280:61 $0</Sidebar.MenuButton>
+283:15 $0</span>
+283:29 button>
+285:10 Sidebar.MenuButton>
+287:8 Sidebar.MenuItem>
+288:7 Sidebar.Menu>
+289:6 Sidebar.Content>
+290:5 Sidebar.Root>
+292:48 $0</Sidebar.Header>
+293:73 $0</div>
+295:11 $0</span>
+295:26 div>
+296:6 Sidebar.Header>
+297:5 Sidebar.Root>
+298:32 $0</Sidebar.Content>
+299:18 $0</Sidebar.Menu>
+302:24 $0</Sidebar.MenuItem>
+303:84 $0</Sidebar.MenuButton>
+305:34 $0</a>
+306:16 $0</span>
+306:30 a>
+307:11 Sidebar.MenuButton>
+309:9 Sidebar.MenuItem>
+310:8 Sidebar.Menu>
+312:23 $0</Sidebar.MenuItem>
+313:61 $0</Sidebar.MenuButton>
+316:15 $0</span>
+316:29 button>
+318:10 Sidebar.MenuButton>
+320:8 Sidebar.MenuItem>
+321:7 Sidebar.Menu>
+322:6 Sidebar.Content>
+323:5 Sidebar.Root>
+325:48 $0</Sidebar.Header>
+326:73 $0</div>
+328:11 $0</span>
+328:24 div>
+329:6 Sidebar.Header>
+330:5 Sidebar.Root>
+331:32 $0</Sidebar.Content>
+332:18 $0</Sidebar.Menu>
+334:23 $0</Sidebar.MenuItem>
+335:79 $0</Collapsible.Root>
+336:34 $0</Sidebar.Group>
+337:141 $0</Sidebar.GroupLabel>
+339:42 $0</Collapsible.Trigger>
+341:30 $0</span>
+341:40 Collapsible.Trigger>
+343:12 Sidebar.GroupLabel>
+345:10 Sidebar.Group>
+346:29 $0</Collapsible.Content>
+347:31 $0</Sidebar.GroupContent>
+348:24 $0</Sidebar.Menu>
+351:30 $0</Sidebar.MenuItem>
+352:90 $0</Sidebar.MenuButton>
+354:40 $0</a>
+355:22 $0</span>
+355:36 a>
+356:17 Sidebar.MenuButton>
+358:15 Sidebar.MenuItem>
+359:14 Sidebar.Menu>
+361:12 Sidebar.GroupContent>
+362:11 Collapsible.Content>
+363:10 Sidebar.Group>
+364:9 Collapsible.Root>
+365:8 Sidebar.MenuItem>
+366:7 Sidebar.Menu>
+368:23 $0</Sidebar.MenuItem>
+369:77 $0</Collapsible.Root>
+370:34 $0</Sidebar.Group>
+371:141 $0</Sidebar.GroupLabel>
+373:42 $0</Collapsible.Trigger>
+375:30 $0</span>
+375:38 Collapsible.Trigger>
+377:12 Sidebar.GroupLabel>
+379:10 Sidebar.Group>
+380:29 $0</Collapsible.Content>
+381:31 $0</Sidebar.GroupContent>
+382:24 $0</Sidebar.Menu>
+385:30 $0</Sidebar.MenuItem>
+386:90 $0</Sidebar.MenuButton>
+388:40 $0</a>
+389:22 $0</span>
+389:36 a>
+390:17 Sidebar.MenuButton>
+392:15 Sidebar.MenuItem>
+393:14 Sidebar.Menu>
+395:12 Sidebar.GroupContent>
+396:11 Collapsible.Content>
+397:10 Sidebar.Group>
+398:9 Collapsible.Root>
+399:8 Sidebar.MenuItem>
+400:7 Sidebar.Menu>
+401:6 Sidebar.Content>
+402:5 Sidebar.Root>
+404:3 Sidebar.Root>
+
+=== 58 src/lib/components/ui/Tabs.svelte	tag-close.txt
+0:8 $0</script>
+14:47 $0</div>
+21:5 div>
+26:22 $0</style>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 56 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	tag-close.txt
+0:18 $0</script>
+15:46 $0</AlertDialogPrimitive.Portal>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	tag-close.txt
+0:18 $0</script>
+8:123 $0</div>
+
+=== 32 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	tag-close.txt
+0:18 $0</script>
+8:110 $0</div>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/avatar/avatar-fallback.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/avatar/avatar-image.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/avatar/avatar.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 62 src/lib/components/ui/badge/badge.svelte	tag-close.txt
+0:25 $0</script>
+21:18 $0</script>
+38:149 $0</svelte:element>
+
+=== 67 src/lib/components/ui/button/button.svelte	tag-close.txt
+0:25 $0</script>
+39:18 $0</script>
+46:99 $0</a>
+50:104 $0</button>
+
+=== 203 src/lib/components/ui/dialog/dialog-content.svelte	tag-close.txt
+0:18 $0</script>
+19:32 $0</Dialog.Portal>
+28:2 $0</DialogPrimitive.Content>
+32:3 $0</DialogPrimitive.Close>
+34:25 $0</span>
+34:32 DialogPrimitive.Close>
+35:4 DialogPrimitive.Content>
+36:3 Dialog.Portal>
+
+=== 17 src/lib/components/ui/dialog/dialog-description.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 239 src/lib/components/ui/dialog/dialog-header.svelte	tag-close.txt
+0:18 $0</script>
+33:91 $0</div>
+34:19 $0</div>
+36:3 div>
+37:73 $0</DialogTitle>
+41:8 $0</span>
+41:17 DialogTitle>
+42:3 div>
+44:154 $0</Button>
+45:76 $0</span>
+47:5 Button>
+49:68 $0</span>
+51:6 Button>
+54:80 $0</div>
+56:6 Button>
+58:4 div>
+
+=== 17 src/lib/components/ui/dialog/dialog-overlay.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/dialog/dialog-title.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 119 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	tag-close.txt
+0:18 $0</script>
+28:1 $0</DropdownMenuPrimitive.CheckboxItem>
+30:74 $0</span>
+36:4 DropdownMenuPrimitive.CheckboxItem>
+
+=== 57 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	tag-close.txt
+0:18 $0</script>
+15:47 $0</DropdownMenuPrimitive.Portal>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	tag-close.txt
+0:18 $0</script>
+16:112 $0</div>
+
+=== 113 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</DropdownMenuPrimitive.RadioItem>
+17:74 $0</span>
+21:4 DropdownMenuPrimitive.RadioItem>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	tag-close.txt
+0:18 $0</script>
+8:105 $0</span>
+
+=== 17 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 60 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	tag-close.txt
+0:18 $0</script>
+24:1 $0</DropdownMenuPrimitive.SubTrigger>
+
+=== 17 src/lib/components/ui/input/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/label/label.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 52 src/lib/components/ui/popover/popover-content.svelte	tag-close.txt
+0:18 $0</script>
+16:42 $0</PopoverPrimitive.Portal>
+
+=== 98 src/lib/components/ui/radio-group/radio-group-item.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</RadioGroupPrimitive.Item>
+23:48 $0</div>
+27:4 RadioGroupPrimitive.Item>
+
+=== 17 src/lib/components/ui/radio-group/radio-group.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 181 src/lib/components/ui/select/select-content.svelte	tag-close.txt
+0:18 $0</script>
+17:41 $0</SelectPrimitive.Portal>
+26:2 $0</SelectPrimitive.Content>
+28:130 $0</SelectPrimitive.Viewport>
+30:4 SelectPrimitive.Content>
+32:3 SelectPrimitive.Portal>
+
+=== 17 src/lib/components/ui/select/select-group-heading.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 91 src/lib/components/ui/select/select-item.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</SelectPrimitive.Item>
+18:75 $0</span>
+22:4 SelectPrimitive.Item>
+
+=== 61 src/lib/components/ui/select/select-scroll-down-button.svelte	tag-close.txt
+0:18 $0</script>
+8:136 $0</SelectPrimitive.ScrollDownButton>
+
+=== 59 src/lib/components/ui/select/select-scroll-up-button.svelte	tag-close.txt
+0:18 $0</script>
+8:134 $0</SelectPrimitive.ScrollUpButton>
+
+=== 17 src/lib/components/ui/select/select-separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/select/select-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/separator/separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 277 src/lib/components/ui/sheet/sheet-content.svelte	tag-close.txt
+0:25 $0</script>
+21:18 $0</script>
+42:40 $0</SheetPrimitive.Portal>
+44:96 $0</SheetPrimitive.Content>
+48:3 $0</SheetPrimitive.Close>
+50:9 $0</span>
+50:12 SheetPrimitive.Close>
+51:25 $0</span>
+51:32 SheetPrimitive.Close>
+52:4 SheetPrimitive.Content>
+53:3 SheetPrimitive.Portal>
+
+=== 17 src/lib/components/ui/sheet/sheet-description.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 src/lib/components/ui/sheet/sheet-footer.svelte	tag-close.txt
+0:18 $0</script>
+8:123 $0</div>
+
+=== 32 src/lib/components/ui/sheet/sheet-header.svelte	tag-close.txt
+0:18 $0</script>
+8:110 $0</div>
+
+=== 17 src/lib/components/ui/sheet/sheet-overlay.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/sheet/sheet-title.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 src/lib/components/ui/sidebar/sidebar-content.svelte	tag-close.txt
+0:18 $0</script>
+8:179 $0</div>
+
+=== 32 src/lib/components/ui/sidebar/sidebar-footer.svelte	tag-close.txt
+0:18 $0</script>
+8:107 $0</div>
+
+=== 35 src/lib/components/ui/sidebar/sidebar-group-action.svelte	tag-close.txt
+0:18 $0</script>
+32:38 $0</button>
+
+=== 32 src/lib/components/ui/sidebar/sidebar-group-content.svelte	tag-close.txt
+0:18 $0</script>
+8:105 $0</div>
+
+=== 32 src/lib/components/ui/sidebar/sidebar-group-label.svelte	tag-close.txt
+0:18 $0</script>
+30:39 $0</div>
+
+=== 32 src/lib/components/ui/sidebar/sidebar-group.svelte	tag-close.txt
+0:18 $0</script>
+8:124 $0</div>
+
+=== 32 src/lib/components/ui/sidebar/sidebar-header.svelte	tag-close.txt
+0:18 $0</script>
+8:107 $0</div>
+
+=== 17 src/lib/components/ui/sidebar/sidebar-input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 32 src/lib/components/ui/sidebar/sidebar-inset.svelte	tag-close.txt
+0:18 $0</script>
+16:1 $0</main>
+
+=== 35 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	tag-close.txt
+0:18 $0</script>
+39:42 $0</button>
+
+=== 31 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</div>
+
+=== 123 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	tag-close.txt
+0:25 $0</script>
+26:18 $0</script>
+70:43 $0</button>
+79:15 $0</Tooltip.Root>
+80:19 $0</Tooltip.Trigger>
+84:4 Tooltip.Root>
+
+=== 31 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	tag-close.txt
+0:18 $0</script>
+8:110 $0</li>
+
+=== 33 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	tag-close.txt
+0:18 $0</script>
+20:134 $0</div>
+
+=== 30 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	tag-close.txt
+0:18 $0</script>
+39:37 $0</a>
+
+=== 30 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	tag-close.txt
+0:18 $0</script>
+7:64 $0</li>
+
+=== 30 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</ul>
+
+=== 31 src/lib/components/ui/sidebar/sidebar-menu.svelte	tag-close.txt
+0:18 $0</script>
+8:115 $0</ul>
+
+=== 82 src/lib/components/ui/sidebar/sidebar-provider.svelte	tag-close.txt
+0:18 $0</script>
+35:36 $0</Tooltip.Provider>
+41:2 $0</div>
+43:3 Tooltip.Provider>
+
+=== 17 src/lib/components/ui/sidebar/sidebar-rail.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/sidebar/sidebar-separator.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 47 src/lib/components/ui/sidebar/sidebar-trigger.svelte	tag-close.txt
+0:18 $0</script>
+32:23 $0</span>
+32:39 Button>
+
+=== 105 src/lib/components/ui/sidebar/sidebar.svelte	tag-close.txt
+0:18 $0</script>
+26:138 $0</div>
+37:2 $0</div>
+46:5 div>
+58:3 $0</div>
+62:4 $0</div>
+64:5 div>
+65:4 div>
+
+=== 17 src/lib/components/ui/skeleton/skeleton.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/sonner/sonner.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/tabs/tabs-content.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/tabs/tabs-list.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/tabs/tabs-trigger.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/lib/components/ui/tooltip/tooltip-content.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 46 src/routes/+error.svelte	tag-close.txt
+0:18 $0</script>
+4:25 $0</div>
+6:7 $0</style>
+
+=== 56 src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+25:13 $0</svelte:head>
+30:22 $0</style>
+
+=== 16 src/routes/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 47 src/routes/auth/+layout.svelte	tag-close.txt
+0:8 $0</script>
+51:22 $0</div>
+56:7 $0</style>
+
+=== 111 src/routes/auth/+page.svelte	tag-close.txt
+0:8 $0</script>
+17:34 $0</main>
+18:19 $0</div>
+19:19 $0</div>
+22:79 div>
+32:4 div>
+33:3 main>
+36:22 $0</style>
+
+=== 651 src/routes/auth/AuthForm.svelte	tag-close.txt
+0:18 $0</script>
+130:8 $0</header>
+131:5 $0</h1>
+131:14 header>
+134:20 $0</div>
+137:22 $0</div>
+139:37 $0</form>
+140:21 $0</div>
+142:10 $0</label>
+143:10 $0</span>
+143:17 label>
+145:5 div>
+148:10 $0</label>
+149:10 $0</span>
+149:17 label>
+151:5 div>
+152:58 $0</div>
+153:30 $0</label>
+154:11 $0</span>
+154:26 label>
+156:6 div>
+157:26 $0</div>
+161:130 $0</div>
+163:8 div>
+166:6 div>
+167:5 div>
+170:10 $0</label>
+171:10 $0</span>
+171:20 label>
+173:5 div>
+176:10 $0</label>
+177:10 $0</span>
+177:28 label>
+179:5 div>
+181:3 form>
+182:94 $0</button>
+183:34 $0</span>
+183:43 button>
+185:38 $0</div>
+187:5 button>
+189:3 form>
+192:27 $0</span>
+195:22 $0</style>
+
+=== 108 src/routes/dashboard/+layout.svelte	tag-close.txt
+0:8 $0</script>
+55:104 $0</div>
+57:19 $0</Sidebar.Provider>
+59:17 $0</Sidebar.Inset>
+61:4 Sidebar.Provider>
+
+=== 16 src/routes/dashboard/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 4697 src/routes/dashboard/library/+page.svelte	tag-close.txt
+0:18 $0</script>
+265:40 $0</Dialog.Root>
+266:54 $0</Dialog.Content>
+267:64 $0</h2>
+267:78 Dialog.Content>
+268:43 $0</p>
+268:76 Dialog.Content>
+269:33 $0</form>
+271:18 $0</Dialog.Footer>
+272:93 Dialog.Footer>
+273:26 $0</Button>
+273:34 Dialog.Footer>
+274:5 form>
+275:4 Dialog.Content>
+276:3 Dialog.Root>
+279:45 $0</AlertDialog.Root>
+280:22 $0</AlertDialog.Content>
+281:22 $0</AlertDialog.Header>
+282:22 $0</AlertDialog.Title>
+282:37 AlertDialog.Header>
+283:28 $0</AlertDialog.Description>
+284:71 $0</strong>
+284:100 AlertDialog.Description>
+286:12 $0</strong>
+286:17 AlertDialog.Description>
+288:5 AlertDialog.Header>
+289:4 AlertDialog.Content>
+290:22 $0</AlertDialog.Footer>
+291:23 $0</AlertDialog.Cancel>
+291:31 AlertDialog.Footer>
+292:83 $0</AlertDialog.Action>
+294:40 $0</div>
+296:7 AlertDialog.Action>
+300:5 AlertDialog.Footer>
+301:4 AlertDialog.Content>
+302:3 AlertDialog.Root>
+305:54 $0</header>
+306:50 $0</div>
+309:23 $0</div>
+309:52 div>
+310:21 $0</DropdownMenu.Root>
+311:25 $0</DropdownMenu.Trigger>
+313:24 $0</button>
+315:28 $0</span>
+315:34 button>
+316:7 DropdownMenu.Trigger>
+318:5 DropdownMenu.Root>
+319:106 $0</DropdownMenu.Content>
+322:11 $0</span>
+322:19 DropdownMenu.Item>
+323:6 DropdownMenu.Content>
+326:11 $0</span>
+326:19 DropdownMenu.Item>
+327:6 DropdownMenu.Content>
+328:5 DropdownMenu.Root>
+329:4 div>
+330:3 header>
+331:38 $0</div>
+334:4 div>
+336:67 $0</Button>
+339:5 div>
+343:5 div>
+345:3 header>
+348:66 $0</div>
+366:70 $0</div>
+368:46 $0</p>
+368:65 div>
+369:6 div>
+371:35 $0</Masonry>
+374:26 $0</DropdownMenu.Root>
+375:30 $0</DropdownMenu.Trigger>
+377:10 DropdownMenu.Root>
+378:30 $0</DropdownMenu.Content>
+381:16 $0</span>
+381:22 DropdownMenu.Item>
+382:11 DropdownMenu.Content>
+385:16 $0</span>
+385:24 DropdownMenu.Item>
+386:11 DropdownMenu.Content>
+389:16 $0</span>
+389:22 DropdownMenu.Item>
+390:11 DropdownMenu.Content>
+393:16 $0</span>
+393:24 DropdownMenu.Item>
+394:11 DropdownMenu.Content>
+397:16 $0</span>
+397:24 DropdownMenu.Item>
+398:11 DropdownMenu.Content>
+399:10 DropdownMenu.Root>
+400:9 SymbolButton>
+401:8 Masonry>
+403:6 div>
+405:81 $0</div>
+406:103 $0</div>
+408:7 div>
+409:40 $0</div>
+410:52 $0</h2>
+410:74 div>
+411:77 $0</p>
+411:165 div>
+412:7 div>
+413:29 $0</div>
+414:60 $0</Button>
+416:13 $0</span>
+416:27 Button>
+417:8 div>
+420:13 $0</span>
+420:33 Button>
+421:8 div>
+422:7 div>
+423:6 div>
+430:45 $0</Dialog.Root>
+431:54 $0</Dialog.Content>
+432:26 $0</div>
+433:26 $0</div>
+434:41 $0</h4>
+434:56 div>
+435:45 $0</p>
+435:76 div>
+436:5 div>
+437:51 $0</RadioGroup.Root>
+439:46 $0</div>
+441:28 $0</Label>
+441:42 div>
+442:7 RadioGroup.Root>
+444:5 div>
+445:33 $0</div>
+446:34 $0</Button>
+446:40 div>
+447:5 div>
+448:4 Dialog.Content>
+449:3 Dialog.Root>
+469:114 $0</Dialog.Content>
+483:3 Dialog.Root>
+506:114 $0</Dialog.Content>
+521:3 Dialog.Root>
+524:48 $0</Dialog.Root>
+525:54 $0</Dialog.Content>
+526:64 $0</h2>
+526:78 Dialog.Content>
+527:43 $0</p>
+527:76 Dialog.Content>
+528:40 $0</form>
+530:18 $0</Dialog.Footer>
+531:101 Dialog.Footer>
+532:26 $0</Button>
+532:34 Dialog.Footer>
+533:5 form>
+534:4 Dialog.Content>
+535:3 Dialog.Root>
+538:52 $0</AlertDialog.Root>
+539:22 $0</AlertDialog.Content>
+540:22 $0</AlertDialog.Header>
+541:22 $0</AlertDialog.Title>
+541:37 AlertDialog.Header>
+542:28 $0</AlertDialog.Description>
+543:71 $0</strong>
+543:101 AlertDialog.Description>
+545:5 AlertDialog.Header>
+546:4 AlertDialog.Content>
+547:22 $0</AlertDialog.Footer>
+548:23 $0</AlertDialog.Cancel>
+548:31 AlertDialog.Footer>
+549:91 $0</AlertDialog.Action>
+551:40 $0</div>
+553:7 AlertDialog.Action>
+557:5 AlertDialog.Footer>
+558:4 AlertDialog.Content>
+559:3 AlertDialog.Root>
+563:44 $0</Dialog.Root>
+564:54 $0</Dialog.Content>
+565:64 $0</h2>
+565:78 Dialog.Content>
+566:48 $0</p>
+566:109 Dialog.Content>
+569:54 $0</div>
+570:30 $0</div>
+572:6 div>
+573:23 $0</span>
+573:43 div>
+574:5 Dialog.Content>
+579:17 $0</Dialog.Footer>
+590:5 Dialog.Footer>
+591:4 Dialog.Content>
+592:3 Dialog.Root>
+595:45 $0</Dialog.Root>
+596:54 $0</Dialog.Content>
+597:64 $0</h2>
+597:90 Dialog.Content>
+598:48 $0</p>
+598:124 Dialog.Content>
+600:25 $0</div>
+601:27 $0</div>
+602:108 $0</div>
+604:6 div>
+605:9 $0</div>
+606:42 $0</h3>
+606:67 div>
+607:46 $0</p>
+607:173 div>
+608:6 div>
+609:5 div>
+611:27 $0</div>
+612:108 $0</div>
+614:6 div>
+615:9 $0</div>
+616:42 $0</h3>
+616:63 div>
+617:46 $0</p>
+617:193 div>
+618:6 div>
+619:5 div>
+621:27 $0</div>
+622:108 $0</div>
+624:6 div>
+625:9 $0</div>
+626:42 $0</h3>
+626:61 div>
+627:46 $0</p>
+627:171 div>
+628:6 div>
+629:5 div>
+631:27 $0</div>
+632:108 $0</div>
+634:6 div>
+635:9 $0</div>
+636:42 $0</h3>
+636:62 div>
+637:46 $0</p>
+637:159 div>
+638:6 div>
+639:5 div>
+640:4 Dialog.Content>
+642:30 $0</Dialog.Footer>
+643:79 Dialog.Footer>
+644:4 Dialog.Content>
+645:3 Dialog.Root>
+
+=== 16 src/routes/dashboard/marketplace/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 516 src/routes/dashboard/marketplace/blocks/+page.svelte	tag-close.txt
+0:18 $0</script>
+154:54 $0</header>
+155:50 $0</div>
+158:23 $0</div>
+158:31 div>
+159:3 header>
+162:66 $0</div>
+165:103 $0</Masonry>
+194:9 Popover.Root>
+195:37 $0</Popover.Content>
+196:32 $0</div>
+197:32 $0</div>
+198:47 $0</h4>
+198:63 div>
+199:51 $0</p>
+199:82 div>
+200:11 div>
+201:57 $0</RadioGroup.Root>
+203:52 $0</div>
+205:34 $0</Label>
+205:48 div>
+206:13 RadioGroup.Root>
+208:11 div>
+209:39 $0</div>
+226:12 div>
+227:11 div>
+228:10 Popover.Content>
+229:9 Popover.Root>
+230:8 SymbolButton>
+231:7 Masonry>
+233:5 div>
+
+=== 922 src/routes/dashboard/marketplace/starters/+page.svelte	tag-close.txt
+0:18 $0</script>
+30:54 $0</header>
+31:50 $0</div>
+34:23 $0</div>
+34:38 div>
+35:3 header>
+36:27 $0</div>
+40:4 div>
+41:3 header>
+43:50 $0</div>
+46:72 $0</div>
+56:5 div>
+63:45 $0</Dialog.Root>
+64:54 $0</Dialog.Content>
+65:64 $0</h2>
+65:90 Dialog.Content>
+66:48 $0</p>
+66:106 Dialog.Content>
+68:25 $0</div>
+69:27 $0</div>
+70:108 $0</div>
+72:6 div>
+73:9 $0</div>
+74:42 $0</h3>
+74:83 div>
+75:46 $0</p>
+75:152 div>
+76:6 div>
+77:5 div>
+79:27 $0</div>
+80:108 $0</div>
+82:6 div>
+83:9 $0</div>
+84:42 $0</h3>
+84:83 div>
+85:46 $0</p>
+85:172 div>
+86:6 div>
+87:5 div>
+89:27 $0</div>
+90:108 $0</div>
+92:6 div>
+93:9 $0</div>
+94:42 $0</h3>
+94:65 div>
+95:46 $0</p>
+97:7 div>
+98:6 div>
+99:5 div>
+101:27 $0</div>
+102:108 $0</div>
+104:6 div>
+105:9 $0</div>
+106:42 $0</h3>
+106:63 div>
+107:46 $0</p>
+107:155 div>
+108:6 div>
+109:5 div>
+110:4 Dialog.Content>
+112:30 $0</Dialog.Footer>
+113:79 Dialog.Footer>
+114:4 Dialog.Content>
+115:3 Dialog.Root>
+
+=== 3364 src/routes/dashboard/sites/+page.svelte	tag-close.txt
+0:18 $0</script>
+181:54 $0</header>
+182:50 $0</div>
+185:23 $0</div>
+185:50 div>
+186:21 $0</DropdownMenu.Root>
+187:25 $0</DropdownMenu.Trigger>
+189:24 $0</button>
+191:28 $0</span>
+191:34 button>
+192:7 DropdownMenu.Trigger>
+194:5 DropdownMenu.Root>
+195:106 $0</DropdownMenu.Content>
+198:11 $0</span>
+198:19 DropdownMenu.Item>
+199:6 DropdownMenu.Content>
+203:12 $0</span>
+203:20 DropdownMenu.Item>
+204:7 DropdownMenu.Content>
+206:5 DropdownMenu.Root>
+207:4 div>
+208:3 header>
+209:51 $0</div>
+211:47 $0</span>
+211:96 div>
+222:4 div>
+223:3 header>
+225:50 $0</div>
+227:71 $0</div>
+231:4 div>
+238:50 $0</div>
+239:53 $0</div>
+240:35 $0</a>
+242:5 div>
+243:4 div>
+244:125 $0</div>
+245:73 $0</div>
+246:86 $0</a>
+246:99 div>
+247:68 $0</p>
+247:121 div>
+248:5 div>
+249:22 $0</DropdownMenu.Root>
+250:65 $0</DropdownMenu.Trigger>
+252:6 DropdownMenu.Root>
+253:26 $0</DropdownMenu.Content>
+261:12 $0</span>
+261:20 DropdownMenu.Item>
+262:7 DropdownMenu.Content>
+270:12 $0</span>
+270:74 DropdownMenu.Item>
+271:7 DropdownMenu.Content>
+280:13 $0</span>
+280:19 DropdownMenu.Item>
+281:8 DropdownMenu.Content>
+286:13 $0</span>
+286:29 DropdownMenu.Item>
+289:13 $0</span>
+289:23 DropdownMenu.Item>
+291:7 DropdownMenu.Content>
+300:12 $0</span>
+300:20 DropdownMenu.Item>
+301:7 DropdownMenu.Content>
+302:6 DropdownMenu.Root>
+303:5 div>
+304:4 div>
+308:46 $0</Dialog.Root>
+309:54 $0</Dialog.Content>
+310:64 $0</h2>
+310:78 Dialog.Content>
+311:43 $0</p>
+311:76 Dialog.Content>
+312:39 $0</form>
+314:18 $0</Dialog.Footer>
+315:99 Dialog.Footer>
+316:26 $0</Button>
+316:34 Dialog.Footer>
+317:5 form>
+318:4 Dialog.Content>
+319:3 Dialog.Root>
+322:51 $0</AlertDialog.Root>
+323:22 $0</AlertDialog.Content>
+324:22 $0</AlertDialog.Header>
+325:22 $0</AlertDialog.Title>
+325:37 AlertDialog.Header>
+326:28 $0</AlertDialog.Description>
+327:71 $0</strong>
+327:98 AlertDialog.Description>
+329:12 $0</strong>
+329:17 AlertDialog.Description>
+331:5 AlertDialog.Header>
+332:4 AlertDialog.Content>
+333:22 $0</AlertDialog.Footer>
+334:23 $0</AlertDialog.Cancel>
+334:31 AlertDialog.Footer>
+335:89 $0</AlertDialog.Action>
+337:40 $0</div>
+339:7 AlertDialog.Action>
+343:5 AlertDialog.Footer>
+344:4 AlertDialog.Content>
+345:3 AlertDialog.Root>
+348:43 $0</Dialog.Root>
+349:54 $0</Dialog.Content>
+350:26 $0</div>
+351:26 $0</div>
+352:41 $0</h4>
+352:56 div>
+353:45 $0</p>
+353:75 div>
+354:5 div>
+355:51 $0</RadioGroup.Root>
+357:46 $0</div>
+359:28 $0</Label>
+359:42 div>
+360:7 RadioGroup.Root>
+362:5 div>
+363:33 $0</div>
+364:32 $0</Button>
+364:38 div>
+365:5 div>
+366:4 Dialog.Content>
+367:3 Dialog.Root>
+370:45 $0</Dialog.Root>
+371:54 $0</Dialog.Content>
+372:64 $0</h2>
+372:77 Dialog.Content>
+373:43 $0</p>
+373:75 Dialog.Content>
+374:33 $0</form>
+376:18 $0</Dialog.Footer>
+377:98 Dialog.Footer>
+378:26 $0</Button>
+378:34 Dialog.Footer>
+379:5 form>
+380:4 Dialog.Content>
+381:3 Dialog.Root>
+390:50 $0</AlertDialog.Root>
+391:22 $0</AlertDialog.Content>
+392:22 $0</AlertDialog.Header>
+393:22 $0</AlertDialog.Title>
+393:37 AlertDialog.Header>
+394:28 $0</AlertDialog.Description>
+395:71 $0</strong>
+395:93 AlertDialog.Description>
+397:5 AlertDialog.Header>
+398:4 AlertDialog.Content>
+399:22 $0</AlertDialog.Footer>
+400:23 $0</AlertDialog.Cancel>
+400:31 AlertDialog.Footer>
+401:81 $0</AlertDialog.Action>
+403:40 $0</div>
+405:7 AlertDialog.Action>
+409:5 AlertDialog.Footer>
+410:4 AlertDialog.Content>
+411:3 AlertDialog.Root>
+418:61 $0</div>
+
+=== 648 src/routes/setup/+page.svelte	tag-close.txt
+0:18 $0</script>
+89:26 $0</main>
+90:19 $0</div>
+91:19 $0</div>
+92:11 $0</header>
+93:8 $0</h1>
+93:26 header>
+94:24 $0</p>
+94:66 header>
+95:5 div>
+99:36 $0</div>
+100:23 $0</p>
+100:32 div>
+101:7 div>
+103:36 $0</div>
+105:9 $0</p>
+105:35 div>
+106:7 div>
+110:24 $0</div>
+110:33 div>
+113:46 $0</form>
+114:25 $0</div>
+115:13 $0</label>
+116:13 $0</span>
+116:20 label>
+118:8 div>
+119:13 $0</label>
+120:13 $0</span>
+120:23 label>
+122:8 div>
+123:13 $0</label>
+124:13 $0</span>
+124:31 label>
+126:8 div>
+127:7 form>
+128:106 $0</button>
+129:38 $0</span>
+129:54 button>
+131:42 $0</div>
+133:9 button>
+135:7 form>
+136:6 div>
+138:4 div>
+139:3 main>
+142:22 $0</style>
+
+=== 67 src/routes/site/+layout.svelte	tag-close.txt
+0:8 $0</script>
+109:15 $0</Primo>
+113:26 $0</div>
+118:7 $0</style>
+
+=== 17 src/routes/site/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/site/[...page]/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 src/routes/site/page-type--[page_type]/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 79 src/routes/sites/[site_id]/+layout.svelte	tag-close.txt
+0:8 $0</script>
+28:26 $0</div>
+30:15 $0</Primo>
+34:26 $0</div>
+39:7 $0</style>
+
+=== 16 src/routes/sites/[site_id]/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 src/routes/sites/[site_id]/[...page]/+page.svelte	tag-close.txt
+0:8 $0</script>
+

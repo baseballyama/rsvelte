@@ -1,0 +1,1232 @@
+# rsvelte pack 1
+=== 0 packages/language-server/test/plugins/svelte/testfiles/diagnostics-module.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action-rel.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action-ts.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events-usage/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$generic-filter-out-unused/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props-usage/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots-usage/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$bindable-reassign.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-bind/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-control-flow/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-undefined/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-uninitialized/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bind-union/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/Runes.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/RunesGeneric.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/boolean-literal-props/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-js/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-ts/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-slot-prop-in-snippet.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/custom-types/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/declaration-tag.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/deprecated-unused-hints/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-attributes/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-events/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/exports-map-svelte/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/ValueComponent.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/component-with-getters.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/diagnostics-if-control-flow-imported.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/SnippetParent.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/import-precedence/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/invalid-import/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/js-untyped/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/modulescript-boolean-not-assignable-to-string/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/no-typechecks-for-js/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/paths/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/props-untyped/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/script-boolean-not-assignable-to-string/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/slot-typechecks/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-js.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-scope.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-native/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-ts-file/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings-arrow/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/tags-without-attrs/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/transition-options/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ts-ignore-attribute.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/typechecks-js-with-ts-check/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/undeclared-component/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-block/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-else/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-keyed/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/if-block/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$store/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/animation/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/component-handler/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-argument-name-match/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-type-name-match/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/each/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/function-call-in-props/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/property-declaration/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/snippet.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/transition/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/another-ref-format-date.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/call-hierarchy-import.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/outgoing-component.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component2.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component3.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component4.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component5.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged1.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged2.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-with-module.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/remove-imports-inline.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/codelens/importing.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/codelens/references.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/ScndImport.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-event-dispatcher.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-interface.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-completion-rune.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/emptytext-importer.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-2nd-import.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions8.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/object-member.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/string-completion.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/ts-directive-comment.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/declaration-map/import-from-base64-sourcemap.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/declaration-map/importing.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/definition/definition-rune.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/definition/imported-rune.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/definitions.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics-imported-js-update.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport2.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/document-highlight/document-highlight.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/documentation.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-no-final-newline.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-snippets.v5/input.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-component-references-child.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent2.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-file-references-parent.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-references-$store-other.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-references-$store.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/hover/hover-$store.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/hover/hover-events-interface.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/hover/hoverinfo.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action-outside-root.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/imports.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/module-specifier-js.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/preferences/with-context-module.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes-importer.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-events-importer.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename2.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename4.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename5.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range-import.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/semantic-tokens/jsToken.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/signature-help/signature-help.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/typedefinition/typedefinition.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/update-imports/+page.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/update-imports/updateimports.svelte	colors.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/workspace-symbols/workspace-symbols.svelte	colors.txt
+
+=== 0 packages/svelte-check/test-error/Index.svelte	colors.txt
+
+=== 0 packages/svelte-check/test-success/Index.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/action/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/animation/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/bind/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/class-directive/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/component-docs/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/const/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/element-namespace/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/elements/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/props/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-coffee/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-context-lang/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-type-no-semicolon/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/store/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-less/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-postcss/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/template-pug/input.svelte	colors.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/transition/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/repl/index.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript-runes-generics.v5/src/TestRunes.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript-runes.v5/src/TestRunes2.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/emitDts/samples/typescript/src/Interfaces.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-data/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-element/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-nullish-coalescing/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-number/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-optional-chaining/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-quoted/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-shorthand/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-text/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-value-escape/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/auto-closing-tag/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-get-set.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-body/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-component/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-self/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/class-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/comment/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-empty/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-multi-slot/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-name-dot/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-no-slots/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-attribute-as-prop.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic-sequence/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-index/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key-else/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-nullish-coalescing/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-optional-chaining/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-customname/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-modifiers/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-quoted/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/expression-nullish-coalescing-optional-chaining/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/html-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-comma-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block-nested/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-nullish-coalescing/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-optional-chaining/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block-shadowed/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let-shadowed/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-if-else-if-and-each-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-prefetch/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/simple-expression/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/style-directive/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-boundary.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-fragment/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sveltehead-title/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sveltekit-anchor-attrs/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svg-attributes/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-modifiers/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/simple-element/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/slot-let/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	colors.txt
+
+=== 580 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	colors.txt
+75:20-75:24 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+81:10-81:15 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+92:20-92:41 1 1 1 0.7	rgba(255, 255, 255, 0.7)	#ffffffb3	hsla(0, 0%, 100%, 0.7)	hwb(0 100% 0% / 0.7)	lab(100% 0.01 -0.01 / 0.7)	lch(100% 0.01 296.81 / 0.7)	oklab(100% 0 -0.00011 / 0.7)	oklch(100% 0.00011 271.152 / 0.7)
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-constant/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-dispatcher/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-string-literals/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-events-type/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-multiple-slots/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-interface/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-type/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-crazy-attributes/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-fallback/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-each/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-with-documentation/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-with-indented-multiline-documentation/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/component-with-multiline-documentation/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-svelte-element/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events-alias/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-class/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-const-array-destructuring/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-const-object-destructuring/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-list-runes.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/export-list/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/generics-attribute.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/import-leading-comment/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/import-single-quote/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/imports-module-instance/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/js-jsdoc-before-first-import/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-runes.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-sveltekit-autotypes-runes.v5/+page.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-various.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-not-$props-init.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-spread.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/rewrite-imports/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-best-effort-types.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable-reserved-name.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-looking-like-stores.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-only-export.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes-with-slots.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/runes.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-in-rawhtml/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-inside-head-after-toplevel-script/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-style-like-component/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-tag-in-style-comment-with-real-script/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-with-src/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/self-closing-component/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-2.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-4.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-5.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-6.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-7.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-import/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/store-property-access/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	colors.txt
+
+=== 200 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	colors.txt
+3:13-3:17 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute-bare/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/style-in-script/input.svelte	colors.txt
+
+=== 178 packages/svelte2tsx/test/svelte2tsx/samples/style-tag-in-script-comment-with-real-style/input.svelte	colors.txt
+4:15-4:18 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/style/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/svelte-element/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune-no-changes.v5/+page.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-generics.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-1.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-2.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-4.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-5.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-6.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-7.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-8.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-1.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-10.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-12.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-2.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-3.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-4.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-5.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-6.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-7.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-8.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-9.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-with-slot.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$property/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-assignment-operators/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-increments/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	colors.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	colors.txt
+

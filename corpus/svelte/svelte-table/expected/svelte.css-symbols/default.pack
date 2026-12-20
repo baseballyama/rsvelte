@@ -1,0 +1,11 @@
+# rsvelte pack 1
+=== 269 example/Example1.svelte	symbols.json
+[{"name":":global(.text-center)","containerName":"style","range":{"start":{"line":133,"character":2},"end":{"line":135,"character":3}}},{"name":":global(.text-left)","containerName":"style","range":{"start":{"line":136,"character":2},"end":{"line":138,"character":3}}}]
+=== 277 example/Example5.svelte	symbols.json
+[{"name":"div :global(.text-center)","containerName":"style","range":{"start":{"line":169,"character":2},"end":{"line":171,"character":3}}},{"name":"div :global(.text-left)","containerName":"style","range":{"start":{"line":172,"character":2},"end":{"line":174,"character":3}}}]
+=== 265 example/Example6.svelte	symbols.json
+[{"name":":global(.text-center)","containerName":"style","range":{"start":{"line":83,"character":2},"end":{"line":85,"character":3}}},{"name":":global(.text-left)","containerName":"style","range":{"start":{"line":86,"character":2},"end":{"line":88,"character":3}}}]
+=== 280 example/Example8.svelte	symbols.json
+[{"name":":global(.table1 td.cell)","containerName":"style","range":{"start":{"line":129,"character":2},"end":{"line":131,"character":3}}},{"name":":global(.table2 tr.row-odd)","containerName":"style","range":{"start":{"line":133,"character":2},"end":{"line":135,"character":3}}}]
+=== 2 example/example6/HelpButtonComponent.svelte	symbols.json
+[]

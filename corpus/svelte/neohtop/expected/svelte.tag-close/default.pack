@@ -1,0 +1,58 @@
+# rsvelte pack 1
+=== 584 src/lib/components/AppInfo.svelte	tag-close.txt
+0:18 $0</script>
+59:22 $0</div>
+67:58 $0</span>
+69:6 button>
+70:4 div>
+75:32 $0</div>
+76:31 $0</pre>
+76:44 div>
+77:29 $0</div>
+78:34 $0</div>
+79:18 $0</span>
+79:38 div>
+86:15 $0</a>
+88:16 div>
+90:12 div>
+91:34 $0</div>
+92:32 $0</span>
+92:37 div>
+93:36 $0</span>
+93:40 div>
+94:32 $0</span>
+94:49 div>
+95:12 div>
+96:34 $0</div>
+97:32 $0</span>
+97:40 div>
+98:36 $0</span>
+98:40 div>
+104:13 $0</a>
+106:14 div>
+107:12 div>
+108:34 $0</div>
+109:32 $0</span>
+109:39 div>
+110:36 $0</span>
+110:40 div>
+111:32 $0</span>
+111:61 div>
+112:12 div>
+113:10 div>
+114:8 div>
+115:6 div>
+119:7 $0</style>
+
+=== 94 src/lib/components/TitleBar.svelte	tag-close.txt
+0:18 $0</script>
+3:46 $0</div>
+4:21 $0</div>
+6:22 $0</div>
+6:31 div>
+7:4 div>
+10:7 $0</style>
+
+=== 16 src/routes/+layout.svelte	tag-close.txt
+0:8 $0</script>
+

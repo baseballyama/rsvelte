@@ -1,0 +1,35 @@
+# rsvelte pack 1
+=== 2 src/lib/Components/CustomJs.svelte	folding.json
+[]
+=== 271 src/lib/Components/Loader.svelte	folding.json
+[{"startLine":21,"endLine":26},{"startLine":29,"endLine":36},{"startLine":39,"endLine":43},{"startLine":46,"endLine":49},{"startLine":47,"endLine":48},{"startLine":52,"endLine":64},{"startLine":53,"endLine":55},{"startLine":57,"endLine":59},{"startLine":61,"endLine":63}]
+=== 2 src/lib/Drawer/AppearanceButton.svelte	folding.json
+[]
+=== 31 src/lib/Drawer/CodeButton.svelte	folding.json
+[{"startLine":38,"endLine":39}]
+=== 33 src/lib/Drawer/SayButton.svelte	folding.json
+[{"startLine":133,"endLine":135}]
+=== 89 src/lib/Drawer/Separator.svelte	folding.json
+[{"startLine":3,"endLine":8},{"startLine":12,"endLine":15},{"startLine":13,"endLine":14}]
+=== 31 src/lib/Drawer/SidebarButton.svelte	folding.json
+[{"startLine":36,"endLine":38}]
+=== 2 src/lib/Drawer/ViewButton.svelte	folding.json
+[]
+=== 30 src/lib/Main/Camera/Broken.svelte	folding.json
+[{"startLine":9,"endLine":14}]
+=== 61 src/lib/Main/DragIndicator.svelte	folding.json
+[{"startLine":13,"endLine":16},{"startLine":19,"endLine":26}]
+=== 2 src/lib/Modal/LightModal.svelte	folding.json
+[]
+=== 481 src/lib/Modal/PictureElements/HelpOverlay.svelte	folding.json
+[{"startLine":125,"endLine":133},{"startLine":136,"endLine":142},{"startLine":145,"endLine":148},{"startLine":151,"endLine":155},{"startLine":158,"endLine":161},{"startLine":164,"endLine":168},{"startLine":171,"endLine":178},{"startLine":181,"endLine":193},{"startLine":196,"endLine":197},{"startLine":200,"endLine":203},{"startLine":201,"endLine":202},{"startLine":206,"endLine":209},{"startLine":207,"endLine":208},{"startLine":212,"endLine":215},{"startLine":213,"endLine":214}]
+=== 121 src/lib/Settings/CustomJs.svelte	folding.json
+[{"startLine":19,"endLine":22},{"startLine":25,"endLine":28},{"startLine":31,"endLine":32},{"startLine":35,"endLine":39}]
+=== 121 src/lib/Settings/Logout.svelte	folding.json
+[{"startLine":39,"endLine":43},{"startLine":46,"endLine":49},{"startLine":52,"endLine":53},{"startLine":56,"endLine":58}]
+=== 91 src/lib/Settings/Token.svelte	folding.json
+[{"startLine":31,"endLine":32},{"startLine":35,"endLine":38},{"startLine":41,"endLine":42}]
+=== 129 src/lib/Settings/Version.svelte	folding.json
+[{"startLine":145,"endLine":149},{"startLine":152,"endLine":157},{"startLine":160,"endLine":163},{"startLine":166,"endLine":167}]
+=== 151 src/routes/+layout.svelte	folding.json
+[{"startLine":40,"endLine":44},{"startLine":47,"endLine":50},{"startLine":53,"endLine":61},{"startLine":64,"endLine":65},{"startLine":68,"endLine":78}]

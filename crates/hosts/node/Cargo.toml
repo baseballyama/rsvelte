@@ -12,6 +12,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 rsvelte_command_line.workspace = true
+oxc_diagnostics.workspace = true
+oxc_napi.workspace = true
+serde_json.workspace = true
 rsvelte_kernel.workspace = true
 rsvelte_svelte_compile.workspace = true
 napi = { version = "3.8", default-features = false, features = ["napi4"] }

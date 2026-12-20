@@ -1,0 +1,7 @@
+# rsvelte pack 1
+=== 133 src/routes/__layout.svelte	symbols.json
+[{"name":":global(form .error)","containerName":"style","range":{"start":{"line":40,"character":1},"end":{"line":44,"character":2}}}]
+=== 2 src/routes/_index.svelte	symbols.json
+[]
+=== 138 src/routes/index.svelte	symbols.json
+[{"name":":global(form .form-group)","containerName":"style","range":{"start":{"line":67,"character":1},"end":{"line":69,"character":2}}}]
