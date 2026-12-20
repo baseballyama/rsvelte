@@ -294,9 +294,14 @@ impl Builder<'_> {
         Ok(())
     }
 
-    fn export_property(&mut self, name: oxc_span::Span, exports: &mut Buffer<Export>) {
-        let name = self.source(name, None);
-        let value = self.tree.push(Node::TypeQuery(name));
+    fn export_property(&mut self, name_span: oxc_span::Span, exports: &mut Buffer<Export>) {
+        let name = self.source(name_span, None);
+        // svelte2tsx writes the contract unmapped, so svelte-check drops what TypeScript finds in
+        // it, such as a name a stray `}` left out of scope.
+        let read = self
+            .tree
+            .push(Node::UnmappedSource(document_span(name_span)));
+        let value = self.tree.push(Node::TypeQuery(read));
         exports.push(Export { name, value });
     }
 
