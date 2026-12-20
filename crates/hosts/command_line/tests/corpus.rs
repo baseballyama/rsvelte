@@ -527,12 +527,23 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         // Where rsvelte's tasks run wider than the official ones (`tools/oracle/tasks/`); a
         // check's languages are those its project holds.
         .applies_to("svelte.lint/default", svelte_project)
-        .applies_to("svelte.check/default", svelte_project)
+        .applies_to("svelte.check/default", |u| {
+            // svelte-check would load and run a Svelte configuration, so the oracle leaves it out.
+            svelte_project(u) || (u.language == "ts" && !is_svelte_config(u.path))
+        })
         .applies_to("ts.compile/default", |u| {
             // TypeScript emits nothing for a declaration file.
             u.language == "ts"
                 || (u.language == "svelte-module-ts" && !u.path.ends_with(".d.svelte.ts"))
         })
+}
+
+/// Whether `path` is a `svelte.config.*`, as `isSvelteConfig` in
+/// `tools/oracle/tasks/svelte-check.ts`.
+fn is_svelte_config(path: &str) -> bool {
+    (path.rsplit('/').next())
+        .and_then(|name| name.strip_prefix("svelte.config."))
+        .is_some_and(|extension| matches!(extension, "js" | "ts" | "mjs" | "mts" | "cjs" | "cts"))
 }
 
 /// A component or a `.svelte.(js|ts)` module, a Svelte project's own units.

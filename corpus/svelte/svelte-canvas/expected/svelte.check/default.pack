@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 645 src/lib/components/Canvas.svelte	json
+=== 213 src/lib/components/Canvas.svelte	json
 [
 	{
 		"code": 2307,
@@ -12,60 +12,11 @@
 			"line": 2,
 			"character": 46
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util/getMaxPixelRatio' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 50
-		},
-		"end": {
-			"line": 5,
-			"character": 60
-		}
 	}
 ]
 
-=== 432 src/lib/components/Layer.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 34
-		},
-		"end": {
-			"line": 1,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util/registerLayer' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	}
-]
+=== 3 src/lib/components/Layer.svelte	json
+[]
 
 === 208 src/routes/_components/Code.svelte	json
 [

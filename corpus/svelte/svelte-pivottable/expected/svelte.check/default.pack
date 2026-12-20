@@ -2,20 +2,8 @@
 === 3 src/lib/PivotTable.svelte	json
 []
 
-=== 1648 src/lib/PivotTableUI.svelte	json
+=== 801 src/lib/PivotTableUI.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './PivotData' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 39
-		}
-	},
 	{
 		"code": 7016,
 		"message": "Could not find a declaration file for module './PivotTable.svelte'. 'src/lib/PivotTable.svelte' implicitly has an 'any' type.",
@@ -26,18 +14,6 @@
 		"end": {
 			"line": 3,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './TableRenderers' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 31
-		},
-		"end": {
-			"line": 4,
-			"character": 49
 		}
 	},
 	{
@@ -63,34 +39,10 @@
 			"line": 8,
 			"character": 49
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Utilities' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 62
-		},
-		"end": {
-			"line": 9,
-			"character": 75
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 54
-		},
-		"end": {
-			"line": 10,
-			"character": 63
-		}
 	}
 ]
 
-=== 630 src/lib/PlotlyRenderer.svelte	json
+=== 212 src/lib/PlotlyRenderer.svelte	json
 [
 	{
 		"code": 2307,
@@ -103,34 +55,10 @@
 			"line": 1,
 			"character": 53
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './PivotData' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 31
-		},
-		"end": {
-			"line": 4,
-			"character": 40
-		}
 	}
 ]
 
-=== 423 src/lib/ScatterRenderer.svelte	json
+=== 212 src/lib/ScatterRenderer.svelte	json
 [
 	{
 		"code": 2307,
@@ -143,62 +71,13 @@
 			"line": 1,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './PivotData' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 39
-		}
 	}
 ]
 
-=== 605 src/lib/TSVExportRenderer.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './PivotData' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 26
-		},
-		"end": {
-			"line": 1,
-			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 31
-		},
-		"end": {
-			"line": 2,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'r' implicitly has an 'any' type.",
-		"start": {
-			"line": 23,
-			"character": 46
-		},
-		"end": {
-			"line": 23,
-			"character": 47
-		}
-	}
-]
+=== 3 src/lib/TSVExportRenderer.svelte	json
+[]
 
-=== 3649 src/lib/TableRenderer.svelte	json
+=== 449 src/lib/TableRenderer.svelte	json
 [
 	{
 		"code": 2882,
@@ -213,18 +92,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './PivotData' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 39
-		}
-	},
-	{
 		"code": 2882,
 		"message": "Cannot find module or type declarations for side-effect import of './pivottable.css'.",
 		"start": {
@@ -234,186 +101,6 @@
 		"end": {
 			"line": 3,
 			"character": 29
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 57
-		},
-		"end": {
-			"line": 4,
-			"character": 66
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'colKey' implicitly has an 'any' type.",
-		"start": {
-			"line": 88,
-			"character": 42
-		},
-		"end": {
-			"line": 88,
-			"character": 48
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'rowKey' implicitly has an 'any' type.",
-		"start": {
-			"line": 89,
-			"character": 42
-		},
-		"end": {
-			"line": 89,
-			"character": 48
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'x' implicitly has an 'any' type.",
-		"start": {
-			"line": 101,
-			"character": 52
-		},
-		"end": {
-			"line": 101,
-			"character": 53
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'x' implicitly has an 'any' type.",
-		"start": {
-			"line": 103,
-			"character": 52
-		},
-		"end": {
-			"line": 103,
-			"character": 53
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'r' implicitly has an 'any' type.",
-		"start": {
-			"line": 108,
-			"character": 37
-		},
-		"end": {
-			"line": 108,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'c' implicitly has an 'any' type.",
-		"start": {
-			"line": 109,
-			"character": 41
-		},
-		"end": {
-			"line": 109,
-			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'r' implicitly has an 'any' type.",
-		"start": {
-			"line": 115,
-			"character": 37
-		},
-		"end": {
-			"line": 115,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'x' implicitly has an 'any' type.",
-		"start": {
-			"line": 116,
-			"character": 55
-		},
-		"end": {
-			"line": 116,
-			"character": 56
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'c' implicitly has an 'any' type.",
-		"start": {
-			"line": 122,
-			"character": 37
-		},
-		"end": {
-			"line": 122,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'x' implicitly has an 'any' type.",
-		"start": {
-			"line": 123,
-			"character": 55
-		},
-		"end": {
-			"line": 123,
-			"character": 56
-		}
-	},
-	{
-		"code": 7015,
-		"message": "Element implicitly has an 'any' type because index expression is not of type 'number'.",
-		"start": {
-			"line": 139,
-			"character": 34
-		},
-		"end": {
-			"line": 139,
-			"character": 35
-		}
-	},
-	{
-		"code": 7015,
-		"message": "Element implicitly has an 'any' type because index expression is not of type 'number'.",
-		"start": {
-			"line": 140,
-			"character": 50
-		},
-		"end": {
-			"line": 140,
-			"character": 51
-		}
-	},
-	{
-		"code": 7015,
-		"message": "Element implicitly has an 'any' type because index expression is not of type 'number'.",
-		"start": {
-			"line": 145,
-			"character": 34
-		},
-		"end": {
-			"line": 145,
-			"character": 35
-		}
-	},
-	{
-		"code": 7015,
-		"message": "Element implicitly has an 'any' type because index expression is not of type 'number'.",
-		"start": {
-			"line": 146,
-			"character": 50
-		},
-		"end": {
-			"line": 146,
-			"character": 51
 		}
 	}
 ]
@@ -434,33 +121,8 @@
 	}
 ]
 
-=== 435 src/lib/UI/DnDCell.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Utilities' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 28
-		},
-		"end": {
-			"line": 2,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './SortableAttachment' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 57
-		}
-	}
-]
+=== 3 src/lib/UI/DnDCell.svelte	json
+[]
 
 === 3 src/lib/UI/Draggable.svelte	json
 []

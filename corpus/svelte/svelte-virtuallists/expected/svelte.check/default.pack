@@ -2,7 +2,7 @@
 === 3 src/comp/Button.svelte	json
 []
 
-=== 641 src/comp/Contents.svelte	json
+=== 428 src/comp/Contents.svelte	json
 [
 	{
 		"code": 2307,
@@ -26,18 +26,6 @@
 		"end": {
 			"line": 14,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './pathUtils' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 32
-		},
-		"end": {
-			"line": 15,
-			"character": 45
 		}
 	}
 ]
@@ -89,20 +77,8 @@
 === 3 src/comp/ToggleButton.svelte	json
 []
 
-=== 790 src/lib/VirtualListNew.svelte	json
+=== 209 src/lib/VirtualListNew.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 46,
-			"character": 9
-		},
-		"end": {
-			"line": 46,
-			"character": 12
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'clsx' or its corresponding type declarations.",
@@ -114,34 +90,10 @@
 			"line": 48,
 			"character": 25
 		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'item' implicitly has an 'any' type.",
-		"start": {
-			"line": 183,
-			"character": 25
-		},
-		"end": {
-			"line": 183,
-			"character": 29
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 183,
-			"character": 31
-		},
-		"end": {
-			"line": 183,
-			"character": 36
-		}
 	}
 ]
 
-=== 1091 src/routes/+layout.svelte	json
+=== 874 src/routes/+layout.svelte	json
 [
 	{
 		"code": 2307,
@@ -189,18 +141,6 @@
 		"end": {
 			"line": 5,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../comp/pathUtils' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 32
-		},
-		"end": {
-			"line": 8,
-			"character": 51
 		}
 	}
 ]
@@ -329,7 +269,7 @@
 	}
 ]
 
-=== 430 src/routes/examples/horizontal/code.svelte	json
+=== 222 src/routes/examples/horizontal/code.svelte	json
 [
 	{
 		"code": 2307,
@@ -341,18 +281,6 @@
 		"end": {
 			"line": 1,
 			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sushi' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 43
 		}
 	}
 ]
@@ -441,7 +369,7 @@
 	}
 ]
 
-=== 817 src/routes/examples/table/code.svelte	json
+=== 609 src/routes/examples/table/code.svelte	json
 [
 	{
 		"code": 2307,
@@ -453,18 +381,6 @@
 		"end": {
 			"line": 1,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sushi' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 43
 		}
 	},
 	{
@@ -521,7 +437,7 @@
 	}
 ]
 
-=== 606 src/routes/examples/variablesizing/code.svelte	json
+=== 398 src/routes/examples/variablesizing/code.svelte	json
 [
 	{
 		"code": 2307,
@@ -533,18 +449,6 @@
 		"end": {
 			"line": 1,
 			"character": 98
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sushi' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 43
 		}
 	},
 	{
@@ -589,7 +493,7 @@
 	}
 ]
 
-=== 430 src/routes/examples/vertical/code.svelte	json
+=== 222 src/routes/examples/vertical/code.svelte	json
 [
 	{
 		"code": 2307,
@@ -601,18 +505,6 @@
 		"end": {
 			"line": 1,
 			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sushi' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 43
 		}
 	}
 ]
