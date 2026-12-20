@@ -67,7 +67,7 @@ export const LINT_CWD = path.join(os.tmpdir(), 'rsvelte-lint-oracle');
 fs.mkdirSync(LINT_CWD, { recursive: true });
 
 /**
- * `linter`'s findings on the unit as a file in `LINT_CWD`. A plugin resolves a relative name against
+ * `linter`'s findings on the unit as a file in `LINT_CWD`, each rule renamed by `ruleName`. A plugin resolves a relative name against
  * the process's cwd and prints it relative to the linter's, so the name is absolute; ESLint's own
  * error prints it as given, so the error drops the directory.
  */
@@ -76,9 +76,12 @@ export function lintUnit(
 	config: Linter.Config[],
 	unit: { path: string },
 	src: string,
+	ruleName: (rule: string) => string = (rule) => rule,
 ): Record<string, Artifact> {
 	try {
-		return lintArtifacts(linter.verify(src, config, { filename: path.join(LINT_CWD, unit.path) }));
+		const messages = linter.verify(src, config, { filename: path.join(LINT_CWD, unit.path) });
+		for (const m of messages) if (m.ruleId) m.ruleId = ruleName(m.ruleId);
+		return lintArtifacts(messages);
 	} catch (e) {
 		if (e instanceof Error) e.message = e.message.replaceAll(`${LINT_CWD}${path.sep}`, '');
 		throw e;

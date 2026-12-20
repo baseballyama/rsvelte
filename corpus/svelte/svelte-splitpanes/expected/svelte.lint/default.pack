@@ -2,7 +2,7 @@
 === 89 example/src/routes/+page.svelte	lint.txt
 1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 6953 src/lib/Splitpanes.svelte	lint.txt
+=== 6822 src/lib/Splitpanes.svelte	lint.txt
 1:1 44:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:26 1:35 svelte/max-attributes-per-line "'lang' should be on a new line."
 27:7 27:55 svelte/no-add-event-listener "Do not use `addEventListener`. Use the `on` function from `svelte/events` instead."
@@ -31,8 +31,6 @@
 290:44 290:55 no-undef "'HTMLElement' is not defined."
 296:34 296:38 no-undef "'Node' is not defined."
 297:25 297:32 no-undef "'Element' is not defined."
-340:17 340:25 no-unused-vars "'value' is defined but never used."
-340:27 340:38 no-unused-vars "'pane' is defined but never used."
 341:1 341:7 svelte/indent "Expected indentation of 8 spaces but found 6 spaces."
 342:1 342:9 svelte/indent "Expected indentation of 10 spaces but found 8 spaces."
 343:1 343:11 svelte/indent "Expected indentation of 12 spaces but found 10 spaces."

@@ -1,8 +1,8 @@
-# svelte.lint/default: 41199 match
+# svelte.lint/default: 41207 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
-svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	mismatch
-svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	mismatch
+svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
+svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-output.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	js-equivalent
@@ -11,8 +11,8 @@ svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/i
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator02-output.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-input.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-output.svelte	js-equivalent
-svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	js-equivalent
-svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte	js-equivalent
+svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	mismatch
+svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-output.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-output.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte	js-equivalent
@@ -710,22 +710,14 @@ svelte/typescript/expressions/objectLiterals/objectLiteralErrors.svelte.ts	refus
 svelte/typescript/expressions/optionalChaining/elementAccessChain/elementAccessChain.3.svelte.ts	refused
 svelte/typescript/expressions/optionalChaining/propertyAccessChain/propertyAccessChain.3.svelte.ts	refused
 svelte/typescript/expressions/optionalChaining/taggedTemplateChain/taggedTemplateChain.svelte.ts	refused
-svelte/typescript/expressions/unaryOperators/bitwiseNotOperator/bitwiseNotOperatorWithEnumType.svelte.ts	unexpected
-svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithEnumType.svelte.ts	unexpected
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithEnumTypeInvalidOperations.svelte.ts	refused
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithNumberTypeInvalidOperations.svelte.ts	refused
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithUnsupportedBooleanType.svelte.ts	refused
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithUnsupportedStringType.svelte.ts	refused
-svelte/typescript/expressions/unaryOperators/deleteOperator/deleteOperatorWithEnumType.svelte.ts	unexpected
-svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithEnumType.svelte.ts	unexpected
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithEnumTypeInvalidOperations.svelte.ts	refused
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithNumberTypeInvalidOperations.svelte.ts	refused
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithUnsupportedBooleanType.svelte.ts	refused
 svelte/typescript/expressions/unaryOperators/incrementOperator/incrementOperatorWithUnsupportedStringType.svelte.ts	refused
-svelte/typescript/expressions/unaryOperators/negateOperator/negateOperatorWithEnumType.svelte.ts	unexpected
-svelte/typescript/expressions/unaryOperators/plusOperator/plusOperatorWithEnumType.svelte.ts	unexpected
-svelte/typescript/expressions/unaryOperators/typeofOperator/typeofOperatorWithEnumType.svelte.ts	unexpected
-svelte/typescript/expressions/unaryOperators/voidOperator/voidOperatorWithEnumType.svelte.ts	unexpected
 svelte/typescript/externalModules/exportNonInitializedVariablesInIfThenStatementNoCrash1.svelte.ts	refused
 svelte/typescript/externalModules/topLevelAwaitErrors.2.svelte.ts	refused
 svelte/typescript/internalModules/moduleBody/invalidModuleWithStatementsOfEveryKind.svelte.ts	refused
@@ -740,7 +732,6 @@ svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration24.
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedPropertyName6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration3.svelte.ts	mismatch
-svelte/typescript/parser/ecmascript5/EnumDeclarations/parserEnum6.svelte.ts	unexpected
 svelte/typescript/parser/ecmascript5/ErrorRecovery/ExtendsOrImplementsClauses/parserErrorRecovery_ExtendsOrImplementsClause1.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/ErrorRecovery/ExtendsOrImplementsClauses/parserErrorRecovery_ExtendsOrImplementsClause2.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/ErrorRecovery/ExtendsOrImplementsClauses/parserErrorRecovery_ExtendsOrImplementsClause3.svelte.ts	mismatch
