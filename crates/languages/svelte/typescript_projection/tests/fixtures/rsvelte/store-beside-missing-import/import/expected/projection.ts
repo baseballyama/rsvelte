@@ -11,7 +11,8 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(Absent))(__rsvelte_internals(), {
+      new (__rsvelte_component(Absent))({
+        target: __rsvelte_target(),
         props: {},
       });
     }

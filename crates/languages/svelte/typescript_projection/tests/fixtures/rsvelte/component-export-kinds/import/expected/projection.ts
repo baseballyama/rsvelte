@@ -37,91 +37,104 @@ function $$render() {
 
   async () => {
     {
-      legacy = new (__rsvelte_bind_this(__rsvelte_component(Legacy)))(__rsvelte_internals(), {
+      legacy = new (__rsvelte_bind_this(__rsvelte_component(Legacy)))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(LegacyExport))(__rsvelte_internals(), {
+      new (__rsvelte_component(LegacyExport))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(TemplateAwait))(__rsvelte_internals(), {
+      new (__rsvelte_component(TemplateAwait))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(Events))(__rsvelte_internals(), {
+      new (__rsvelte_component(Events))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(Slots))(__rsvelte_internals(), {
+      new (__rsvelte_component(Slots))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(OwnRecord))(__rsvelte_internals(), {
+      new (__rsvelte_component(OwnRecord))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(RunesSlotsInterface))(__rsvelte_internals(), {
+      new (__rsvelte_component(RunesSlotsInterface))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(RunesSlotsRead))(__rsvelte_internals(), {
+      new (__rsvelte_component(RunesSlotsRead))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(LegacySlotsInterface))(__rsvelte_internals(), {
+      new (__rsvelte_component(LegacySlotsInterface))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(EmptyEvents))(__rsvelte_internals(), {
+      new (__rsvelte_component(EmptyEvents))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(DispatchedEvents))(__rsvelte_internals(), {
+      new (__rsvelte_component(DispatchedEvents))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(ForwardedEvents))(__rsvelte_internals(), {
+      new (__rsvelte_component(ForwardedEvents))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },
       });
     }
     {
-      new (__rsvelte_component(StoreNamedState))(__rsvelte_internals(), {
+      new (__rsvelte_component(StoreNamedState))({
+        target: __rsvelte_target(),
         props: {
           "foo": "s",
         },

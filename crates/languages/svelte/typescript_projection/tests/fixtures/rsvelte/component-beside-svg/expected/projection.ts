@@ -11,14 +11,16 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __rsvelte_target(),
         props: {},
       });
     }
     {
       svelteHTML.createElement("svg", {});
       {
-        new (__rsvelte_component(C))(__rsvelte_internals(), {
+        new (__rsvelte_component(C))({
+          target: __rsvelte_target(),
           props: {},
         });
       }
@@ -27,7 +29,8 @@ function $$render() {
       }
     }
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __rsvelte_target(),
         props: {},
       });
     }
