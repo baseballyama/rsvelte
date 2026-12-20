@@ -178,7 +178,7 @@
 === 3 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	json
 []
 
-=== 1296 src/lib/components/variant/accessibility/A11yNotice.svelte	json
+=== 1085 src/lib/components/variant/accessibility/A11yNotice.svelte	json
 [
 	{
 		"code": 2307,
@@ -230,18 +230,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './grades.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 40
-		},
-		"end": {
-			"line": 5,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils/colors.js' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -254,21 +242,8 @@
 	}
 ]
 
-=== 214 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './grades.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	}
-]
+=== 3 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	json
+[]
 
 === 3 src/lib/components/variant/chrome-picker/Wrapper.svelte	json
 []
@@ -342,20 +317,8 @@
 === 3 src/lib/components/variant/default/Wrapper.svelte	json
 []
 
-=== 660 src/routes/+layout.svelte	json
+=== 450 src/routes/+layout.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './store.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 25
-		},
-		"end": {
-			"line": 1,
-			"character": 37
-		}
-	},
 	{
 		"code": 2882,
 		"message": "Cannot find module or type declarations for side-effect import of './style/style.css'.",

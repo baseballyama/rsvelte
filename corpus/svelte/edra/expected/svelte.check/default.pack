@@ -1689,7 +1689,7 @@
 	}
 ]
 
-=== 885 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
+=== 672 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
 [
 	{
 		"code": 2307,
@@ -1713,18 +1713,6 @@
 		"end": {
 			"line": 2,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 8
-		},
-		"end": {
-			"line": 9,
-			"character": 24
 		}
 	},
 	{
@@ -1797,7 +1785,7 @@
 	}
 ]
 
-=== 882 src/lib/components/ui/sidebar/sidebar.svelte	json
+=== 668 src/lib/components/ui/sidebar/sidebar.svelte	json
 [
 	{
 		"code": 2307,
@@ -1821,18 +1809,6 @@
 		"end": {
 			"line": 2,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 38
-		},
-		"end": {
-			"line": 4,
-			"character": 54
 		}
 	},
 	{
@@ -2045,34 +2021,34 @@
 	}
 ]
 
-=== 224 src/lib/edra/headless/components/Callout.svelte	json
+=== 216 src/lib/edra/headless/components/Callout.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"../../tiptap/index.js\"' has no exported member 'NodeViewProps'.",
 		"start": {
 			"line": 1,
-			"character": 70
+			"character": 49
 		},
 		"end": {
 			"line": 1,
-			"character": 93
+			"character": 62
 		}
 	}
 ]
 
-=== 889 src/lib/edra/headless/components/CodeBlock.svelte	json
+=== 881 src/lib/edra/headless/components/CodeBlock.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"../../tiptap/index.js\"' has no exported member 'NodeViewProps'.",
 		"start": {
 			"line": 1,
-			"character": 70
+			"character": 49
 		},
 		"end": {
 			"line": 1,
-			"character": 93
+			"character": 62
 		}
 	},
 	{
@@ -2145,11 +2121,11 @@
 	}
 ]
 
-=== 4203 src/lib/edra/headless/components/MediaExtended.svelte	json
+=== 3550 src/lib/edra/headless/components/MediaExtended.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../primitives/dropdown/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 46
@@ -2280,42 +2256,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 34
-		},
-		"end": {
-			"line": 13,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 21
-		},
-		"end": {
-			"line": 14,
-			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 33
-		},
-		"end": {
-			"line": 15,
-			"character": 56
-		}
-	},
-	{
 		"code": 2339,
 		"message": "Property 'node' does not exist on type 'MediaExtendedProps'.",
 		"start": {
@@ -2377,20 +2317,8 @@
 	}
 ]
 
-=== 877 src/lib/edra/headless/components/MediaPlaceHolder.svelte	json
+=== 664 src/lib/edra/headless/components/MediaPlaceHolder.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 56
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte' or its corresponding type declarations.",
@@ -2416,8 +2344,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../primitives/tabs/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 5,
 			"character": 58
@@ -2429,7 +2357,7 @@
 	}
 ]
 
-=== 3130 src/lib/edra/headless/components/Mermaid.svelte	json
+=== 2915 src/lib/edra/headless/components/Mermaid.svelte	json
 [
 	{
 		"code": 2307,
@@ -2456,8 +2384,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../primitives/tabs/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 4,
 			"character": 45
@@ -2577,18 +2505,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 33
-		},
-		"end": {
-			"line": 14,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 16,
@@ -2601,48 +2517,11 @@
 	}
 ]
 
-=== 226 src/lib/edra/headless/components/SlashCommand.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 34
-		},
-		"end": {
-			"line": 1,
-			"character": 59
-		}
-	}
-]
+=== 3 src/lib/edra/headless/components/SlashCommand.svelte	json
+[]
 
-=== 1056 src/lib/edra/headless/components/Toolbar.svelte	json
+=== 813 src/lib/edra/headless/components/Toolbar.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 26
-		},
-		"end": {
-			"line": 1,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 65
-		},
-		"end": {
-			"line": 2,
-			"character": 88
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -2665,6 +2544,18 @@
 		"end": {
 			"line": 4,
 			"character": 46
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
+		"start": {
+			"line": 20,
+			"character": 16
+		},
+		"end": {
+			"line": 20,
+			"character": 32
 		}
 	},
 	{
@@ -2700,32 +2591,8 @@
 	}
 ]
 
-=== 2181 src/lib/edra/headless/components/menu/AI.svelte	json
+=== 4232 src/lib/edra/headless/components/menu/AI.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 8
-		},
-		"end": {
-			"line": 6,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 8
-		},
-		"end": {
-			"line": 17,
-			"character": 36
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte' or its corresponding type declarations.",
@@ -2739,6 +2606,18 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
+		"start": {
+			"line": 55,
+			"character": 9
+		},
+		"end": {
+			"line": 55,
+			"character": 25
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -2748,6 +2627,18 @@
 		"end": {
 			"line": 55,
 			"character": 44
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'isActive' does not exist on type 'Editor'.",
+		"start": {
+			"line": 68,
+			"character": 16
+		},
+		"end": {
+			"line": 68,
+			"character": 24
 		}
 	},
 	{
@@ -2787,6 +2678,54 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 81,
+			"character": 23
+		},
+		"end": {
+			"line": 81,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'markdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 82,
+			"character": 13
+		},
+		"end": {
+			"line": 82,
+			"character": 21
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'markdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 82,
+			"character": 37
+		},
+		"end": {
+			"line": 82,
+			"character": 45
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 217,
+			"character": 6
+		},
+		"end": {
+			"line": 217,
+			"character": 11
+		}
+	},
+	{
 		"code": 7031,
 		"message": "Binding element 'tr' implicitly has an 'any' type.",
 		"start": {
@@ -2796,6 +2735,18 @@
 		"end": {
 			"line": 218,
 			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 229,
+			"character": 6
+		},
+		"end": {
+			"line": 229,
+			"character": 11
 		}
 	},
 	{
@@ -2811,6 +2762,42 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 255,
+			"character": 10
+		},
+		"end": {
+			"line": 255,
+			"character": 14
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 259,
+			"character": 11
+		},
+		"end": {
+			"line": 259,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 272,
+			"character": 6
+		},
+		"end": {
+			"line": 272,
+			"character": 11
+		}
+	},
+	{
 		"code": 7031,
 		"message": "Binding element 'tr' implicitly has an 'any' type.",
 		"start": {
@@ -2820,6 +2807,30 @@
 		"end": {
 			"line": 273,
 			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 293,
+			"character": 10
+		},
+		"end": {
+			"line": 293,
+			"character": 15
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 297,
+			"character": 5
+		},
+		"end": {
+			"line": 297,
+			"character": 10
 		}
 	},
 	{
@@ -2833,33 +2844,33 @@
 			"line": 478,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 499,
+			"character": 23
+		},
+		"end": {
+			"line": 499,
+			"character": 27
+		}
 	}
 ]
 
-=== 1251 src/lib/edra/headless/components/menu/BubbleMenu.svelte	json
+=== 1442 src/lib/edra/headless/components/menu/BubbleMenu.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
+		"code": 2724,
+		"message": "'\"../../../tiptap/index.js\"' has no exported member named 'isTextSelection'. Did you mean 'isCellSelection'?",
 		"start": {
-			"line": 1,
-			"character": 26
+			"line": 6,
+			"character": 2
 		},
 		"end": {
-			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 8,
-			"character": 34
+			"line": 6,
+			"character": 17
 		}
 	},
 	{
@@ -2887,6 +2898,18 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
+		"start": {
+			"line": 31,
+			"character": 16
+		},
+		"end": {
+			"line": 31,
+			"character": 32
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -2909,10 +2932,22 @@
 			"line": 63,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 111,
+			"character": 23
+		},
+		"end": {
+			"line": 111,
+			"character": 27
+		}
 	}
 ]
 
-=== 1946 src/lib/edra/headless/components/menu/Link.svelte	json
+=== 2267 src/lib/edra/headless/components/menu/Link.svelte	json
 [
 	{
 		"code": 2307,
@@ -2975,39 +3010,27 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 8,
-			"character": 21
+			"line": 16,
+			"character": 16
 		},
 		"end": {
-			"line": 8,
-			"character": 42
+			"line": 16,
+			"character": 29
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
 		"start": {
-			"line": 9,
-			"character": 55
+			"line": 27,
+			"character": 9
 		},
 		"end": {
-			"line": 9,
-			"character": 81
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
-		"start": {
-			"line": 15,
-			"character": 15
-		},
-		"end": {
-			"line": 15,
-			"character": 21
+			"line": 27,
+			"character": 14
 		}
 	},
 	{
@@ -3021,45 +3044,69 @@
 			"line": 33,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 48,
+			"character": 23
+		},
+		"end": {
+			"line": 48,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 70,
+			"character": 12
+		},
+		"end": {
+			"line": 70,
+			"character": 20
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 91,
+			"character": 26
+		},
+		"end": {
+			"line": 91,
+			"character": 31
+		}
 	}
 ]
 
-=== 827 src/lib/edra/headless/components/menu/MathBlock.svelte	json
+=== 768 src/lib/edra/headless/components/menu/MathBlock.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 1,
-			"character": 55
+			"line": 8,
+			"character": 17
 		},
 		"end": {
-			"line": 1,
-			"character": 81
+			"line": 8,
+			"character": 30
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
 		"start": {
-			"line": 2,
-			"character": 21
+			"line": 14,
+			"character": 9
 		},
 		"end": {
-			"line": 2,
-			"character": 42
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
-		"start": {
-			"line": 7,
-			"character": 15
-		},
-		"end": {
-			"line": 7,
-			"character": 21
+			"line": 14,
+			"character": 17
 		}
 	},
 	{
@@ -3073,35 +3120,23 @@
 			"line": 21,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 33,
+			"character": 23
+		},
+		"end": {
+			"line": 33,
+			"character": 27
+		}
 	}
 ]
 
-=== 1064 src/lib/edra/headless/components/menu/MathInline.svelte	json
+=== 1005 src/lib/edra/headless/components/menu/MathInline.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 21
-		},
-		"end": {
-			"line": 1,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 55
-		},
-		"end": {
-			"line": 2,
-			"character": 81
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte/icons/corner-down-left' or its corresponding type declarations.",
@@ -3115,15 +3150,27 @@
 		}
 	},
 	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 8,
-			"character": 15
+			"line": 9,
+			"character": 17
 		},
 		"end": {
-			"line": 8,
-			"character": 21
+			"line": 9,
+			"character": 30
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 15,
+			"character": 9
+		},
+		"end": {
+			"line": 15,
+			"character": 17
 		}
 	},
 	{
@@ -3137,10 +3184,22 @@
 			"line": 22,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 34,
+			"character": 23
+		},
+		"end": {
+			"line": 34,
+			"character": 27
+		}
 	}
 ]
 
-=== 2278 src/lib/edra/headless/components/menu/TableCol.svelte	json
+=== 2916 src/lib/edra/headless/components/menu/TableCol.svelte	json
 [
 	{
 		"code": 2307,
@@ -3215,42 +3274,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/extensions/table/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 8
-		},
-		"end": {
-			"line": 11,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 39
-		},
-		"end": {
-			"line": 12,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 21
-		},
-		"end": {
-			"line": 13,
-			"character": 42
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'props' implicitly has an 'any' type.",
 		"start": {
@@ -3261,10 +3284,94 @@
 			"line": 20,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 32,
+			"character": 23
+		},
+		"end": {
+			"line": 32,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 39,
+			"character": 24
+		},
+		"end": {
+			"line": 39,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 48,
+			"character": 24
+		},
+		"end": {
+			"line": 48,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 56,
+			"character": 24
+		},
+		"end": {
+			"line": 56,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 65,
+			"character": 24
+		},
+		"end": {
+			"line": 65,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 73,
+			"character": 24
+		},
+		"end": {
+			"line": 73,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 83,
+			"character": 24
+		},
+		"end": {
+			"line": 83,
+			"character": 29
+		}
 	}
 ]
 
-=== 2272 src/lib/edra/headless/components/menu/TableRow.svelte	json
+=== 2910 src/lib/edra/headless/components/menu/TableRow.svelte	json
 [
 	{
 		"code": 2307,
@@ -3339,42 +3446,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/extensions/table/utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 8
-		},
-		"end": {
-			"line": 11,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 39
-		},
-		"end": {
-			"line": 12,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 21
-		},
-		"end": {
-			"line": 13,
-			"character": 42
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'props' implicitly has an 'any' type.",
 		"start": {
@@ -3385,14 +3456,98 @@
 			"line": 21,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 33,
+			"character": 23
+		},
+		"end": {
+			"line": 33,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 40,
+			"character": 24
+		},
+		"end": {
+			"line": 40,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 49,
+			"character": 24
+		},
+		"end": {
+			"line": 49,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 57,
+			"character": 24
+		},
+		"end": {
+			"line": 57,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 66,
+			"character": 24
+		},
+		"end": {
+			"line": 66,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 74,
+			"character": 24
+		},
+		"end": {
+			"line": 74,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 84,
+			"character": 24
+		},
+		"end": {
+			"line": 84,
+			"character": 29
+		}
 	}
 ]
 
-=== 1524 src/lib/edra/headless/components/tools/AlignMent.svelte	json
+=== 703 src/lib/edra/headless/components/tools/AlignMent.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../primitives/dropdown/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 8,
 			"character": 8
@@ -3425,62 +3580,14 @@
 			"line": 10,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 26
-		},
-		"end": {
-			"line": 12,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 49
-		},
-		"end": {
-			"line": 13,
-			"character": 75
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 22,
-			"character": 26
-		},
-		"end": {
-			"line": 22,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 27,
-			"character": 29
-		},
-		"end": {
-			"line": 27,
-			"character": 30
-		}
 	}
 ]
 
-=== 872 src/lib/edra/headless/components/tools/Colors.svelte	json
+=== 1818 src/lib/edra/headless/components/tools/Colors.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../utils.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 29
@@ -3503,36 +3610,96 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 5,
-			"character": 43
+			"line": 12,
+			"character": 24
 		},
 		"end": {
-			"line": 5,
-			"character": 69
+			"line": 12,
+			"character": 37
 		}
 	},
 	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 11,
-			"character": 15
+			"line": 13,
+			"character": 28
 		},
 		"end": {
-			"line": 11,
-			"character": 21
+			"line": 13,
+			"character": 41
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'isActive' does not exist on type 'Editor'.",
+		"start": {
+			"line": 15,
+			"character": 18
+		},
+		"end": {
+			"line": 15,
+			"character": 26
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 47,
+			"character": 14
+		},
+		"end": {
+			"line": 47,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 50,
+			"character": 9
+		},
+		"end": {
+			"line": 50,
+			"character": 14
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 72,
+			"character": 14
+		},
+		"end": {
+			"line": 72,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 75,
+			"character": 9
+		},
+		"end": {
+			"line": 75,
+			"character": 14
 		}
 	}
 ]
 
-=== 675 src/lib/edra/headless/components/tools/Export.svelte	json
+=== 1032 src/lib/edra/headless/components/tools/Export.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../primitives/dropdown/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 53
@@ -3540,18 +3707,6 @@
 		"end": {
 			"line": 1,
 			"character": 89
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -3565,14 +3720,50 @@
 			"line": 3,
 			"character": 55
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getMarkdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 12,
+			"character": 18
+		},
+		"end": {
+			"line": 12,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getHTML' does not exist on type 'Editor'.",
+		"start": {
+			"line": 17,
+			"character": 18
+		},
+		"end": {
+			"line": 17,
+			"character": 25
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getJSON' does not exist on type 'Editor'.",
+		"start": {
+			"line": 22,
+			"character": 33
+		},
+		"end": {
+			"line": 22,
+			"character": 40
+		}
 	}
 ]
 
-=== 695 src/lib/edra/headless/components/tools/FontSize.svelte	json
+=== 858 src/lib/edra/headless/components/tools/FontSize.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../primitives/dropdown/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 8,
 			"character": 8
@@ -3595,20 +3786,32 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 11,
-			"character": 49
+			"line": 18,
+			"character": 16
 		},
 		"end": {
-			"line": 11,
-			"character": 75
+			"line": 18,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 60,
+			"character": 12
+		},
+		"end": {
+			"line": 60,
+			"character": 17
 		}
 	}
 ]
 
-=== 913 src/lib/edra/headless/components/tools/Link.svelte	json
+=== 1071 src/lib/edra/headless/components/tools/Link.svelte	json
 [
 	{
 		"code": 2307,
@@ -3647,24 +3850,36 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'isActive' does not exist on type 'Editor'.",
 		"start": {
-			"line": 6,
-			"character": 49
+			"line": 15,
+			"character": 16
 		},
 		"end": {
-			"line": 6,
-			"character": 75
+			"line": 15,
+			"character": 24
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 21,
+			"character": 9
+		},
+		"end": {
+			"line": 21,
+			"character": 14
 		}
 	}
 ]
 
-=== 1519 src/lib/edra/headless/components/tools/Lists.svelte	json
+=== 698 src/lib/edra/headless/components/tools/Lists.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../primitives/dropdown/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 8,
 			"character": 8
@@ -3697,58 +3912,10 @@
 			"line": 10,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 26
-		},
-		"end": {
-			"line": 11,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 49
-		},
-		"end": {
-			"line": 12,
-			"character": 75
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 21,
-			"character": 21
-		},
-		"end": {
-			"line": 21,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 26,
-			"character": 24
-		},
-		"end": {
-			"line": 26,
-			"character": 25
-		}
 	}
 ]
 
-=== 5395 src/lib/edra/headless/drag-handle.svelte	json
+=== 7133 src/lib/edra/headless/drag-handle.svelte	json
 [
 	{
 		"code": 2307,
@@ -3763,8 +3930,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './primitives/dropdown/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 13,
 			"character": 8
@@ -3931,32 +4098,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 44
-		},
-		"end": {
-			"line": 28,
-			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 29
-		},
-		"end": {
-			"line": 29,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../tiptap/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 30,
 			"character": 49
@@ -3979,27 +4122,15 @@
 		}
 	},
 	{
-		"code": 18046,
-		"message": "'value' is of type 'unknown'.",
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
 		"start": {
-			"line": 43,
-			"character": 28
+			"line": 64,
+			"character": 16
 		},
 		"end": {
-			"line": 43,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'c' implicitly has an 'any' type.",
-		"start": {
-			"line": 43,
-			"character": 42
-		},
-		"end": {
-			"line": 43,
-			"character": 43
+			"line": 64,
+			"character": 32
 		}
 	},
 	{
@@ -4012,6 +4143,102 @@
 		"end": {
 			"line": 65,
 			"character": 5
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 105,
+			"character": 24
+		},
+		"end": {
+			"line": 105,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 112,
+			"character": 10
+		},
+		"end": {
+			"line": 112,
+			"character": 18
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 116,
+			"character": 5
+		},
+		"end": {
+			"line": 116,
+			"character": 10
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 123,
+			"character": 10
+		},
+		"end": {
+			"line": 123,
+			"character": 15
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'markdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 131,
+			"character": 18
+		},
+		"end": {
+			"line": 131,
+			"character": 26
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 142,
+			"character": 5
+		},
+		"end": {
+			"line": 142,
+			"character": 10
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 152,
+			"character": 4
+		},
+		"end": {
+			"line": 152,
+			"character": 9
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 166,
+			"character": 5
+		},
+		"end": {
+			"line": 166,
+			"character": 10
 		}
 	},
 	{
@@ -4049,10 +4276,58 @@
 			"line": 167,
 			"character": 34
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 244,
+			"character": 18
+		},
+		"end": {
+			"line": 244,
+			"character": 23
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 245,
+			"character": 22
+		},
+		"end": {
+			"line": 245,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 258,
+			"character": 18
+		},
+		"end": {
+			"line": 258,
+			"character": 23
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 261,
+			"character": 13
+		},
+		"end": {
+			"line": 261,
+			"character": 18
+		}
 	}
 ]
 
-=== 870 src/lib/edra/headless/editor.svelte	json
+=== 643 src/lib/edra/headless/editor.svelte	json
 [
 	{
 		"code": 2882,
@@ -4076,18 +4351,6 @@
 		"end": {
 			"line": 3,
 			"character": 30
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './components/menu/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 8
-		},
-		"end": {
-			"line": 10,
-			"character": 36
 		}
 	},
 	{
@@ -4144,11 +4407,11 @@
 	}
 ]
 
-=== 811 src/lib/edra/headless/primitives/dropdown/DropdownContent.svelte	json
+=== 834 src/lib/edra/headless/primitives/dropdown/DropdownContent.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 29
@@ -4196,11 +4459,11 @@
 	}
 ]
 
-=== 215 src/lib/edra/headless/primitives/dropdown/DropdownItem.svelte	json
+=== 238 src/lib/edra/headless/primitives/dropdown/DropdownItem.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 29
@@ -4218,11 +4481,11 @@
 === 3 src/lib/edra/headless/primitives/dropdown/DropdownPortal.svelte	json
 []
 
-=== 215 src/lib/edra/headless/primitives/dropdown/DropdownRoot.svelte	json
+=== 238 src/lib/edra/headless/primitives/dropdown/DropdownRoot.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 29
@@ -4299,11 +4562,11 @@
 	}
 ]
 
-=== 215 src/lib/edra/headless/primitives/dropdown/DropdownTrigger.svelte	json
+=== 238 src/lib/edra/headless/primitives/dropdown/DropdownTrigger.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 29
@@ -4315,11 +4578,11 @@
 	}
 ]
 
-=== 215 src/lib/edra/headless/primitives/tabs/TabsContent.svelte	json
+=== 238 src/lib/edra/headless/primitives/tabs/TabsContent.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 25
@@ -4334,11 +4597,11 @@
 === 3 src/lib/edra/headless/primitives/tabs/TabsList.svelte	json
 []
 
-=== 215 src/lib/edra/headless/primitives/tabs/TabsRoot.svelte	json
+=== 238 src/lib/edra/headless/primitives/tabs/TabsRoot.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 25
@@ -4350,11 +4613,11 @@
 	}
 ]
 
-=== 215 src/lib/edra/headless/primitives/tabs/TabsTrigger.svelte	json
+=== 238 src/lib/edra/headless/primitives/tabs/TabsTrigger.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 25
@@ -4366,18 +4629,18 @@
 	}
 ]
 
-=== 1144 src/lib/edra/shadcn/components/Callout.svelte	json
+=== 1136 src/lib/edra/shadcn/components/Callout.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"../../tiptap/index.js\"' has no exported member 'NodeViewProps'.",
 		"start": {
 			"line": 1,
-			"character": 70
+			"character": 49
 		},
 		"end": {
 			"line": 1,
-			"character": 93
+			"character": 62
 		}
 	},
 	{
@@ -4430,7 +4693,7 @@
 	}
 ]
 
-=== 2396 src/lib/edra/shadcn/components/CodeBlock.svelte	json
+=== 2170 src/lib/edra/shadcn/components/CodeBlock.svelte	json
 [
 	{
 		"code": 2307,
@@ -4445,15 +4708,15 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"../../tiptap/index.js\"' has no exported member 'NodeViewProps'.",
 		"start": {
 			"line": 2,
-			"character": 70
+			"character": 49
 		},
 		"end": {
 			"line": 2,
-			"character": 93
+			"character": 62
 		}
 	},
 	{
@@ -4514,18 +4777,6 @@
 		"end": {
 			"line": 10,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 21
-		},
-		"end": {
-			"line": 11,
-			"character": 39
 		}
 	},
 	{
@@ -4598,7 +4849,7 @@
 	}
 ]
 
-=== 4449 src/lib/edra/shadcn/components/MediaExtended.svelte	json
+=== 3792 src/lib/edra/shadcn/components/MediaExtended.svelte	json
 [
 	{
 		"code": 2307,
@@ -4745,42 +4996,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 34
-		},
-		"end": {
-			"line": 14,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 21
-		},
-		"end": {
-			"line": 15,
-			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 33
-		},
-		"end": {
-			"line": 16,
-			"character": 56
-		}
-	},
-	{
 		"code": 2339,
 		"message": "Property 'node' does not exist on type 'MediaExtendedProps'.",
 		"start": {
@@ -4842,7 +5057,7 @@
 	}
 ]
 
-=== 1584 src/lib/edra/shadcn/components/MediaPlaceHolder.svelte	json
+=== 1363 src/lib/edra/shadcn/components/MediaPlaceHolder.svelte	json
 [
 	{
 		"code": 2307,
@@ -4854,18 +5069,6 @@
 		"end": {
 			"line": 1,
 			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -4930,7 +5133,7 @@
 	}
 ]
 
-=== 3371 src/lib/edra/shadcn/components/Mermaid.svelte	json
+=== 3148 src/lib/edra/shadcn/components/Mermaid.svelte	json
 [
 	{
 		"code": 2307,
@@ -5090,18 +5293,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 33
-		},
-		"end": {
-			"line": 15,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 17,
@@ -5114,23 +5305,10 @@
 	}
 ]
 
-=== 226 src/lib/edra/shadcn/components/SlashCommand.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 34
-		},
-		"end": {
-			"line": 1,
-			"character": 59
-		}
-	}
-]
+=== 3 src/lib/edra/shadcn/components/SlashCommand.svelte	json
+[]
 
-=== 1711 src/lib/edra/shadcn/components/Toolbar.svelte	json
+=== 1468 src/lib/edra/shadcn/components/Toolbar.svelte	json
 [
 	{
 		"code": 2307,
@@ -5158,30 +5336,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 26
-		},
-		"end": {
-			"line": 3,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 65
-		},
-		"end": {
-			"line": 4,
-			"character": 88
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
 		"start": {
 			"line": 5,
@@ -5202,6 +5356,18 @@
 		"end": {
 			"line": 6,
 			"character": 46
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
+		"start": {
+			"line": 22,
+			"character": 16
+		},
+		"end": {
+			"line": 22,
+			"character": 32
 		}
 	},
 	{
@@ -5262,20 +5428,8 @@
 	}
 ]
 
-=== 2630 src/lib/edra/shadcn/components/menu/AI.svelte	json
+=== 4681 src/lib/edra/shadcn/components/menu/AI.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 8
-		},
-		"end": {
-			"line": 6,
-			"character": 34
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'svelte-sonner' or its corresponding type declarations.",
@@ -5286,18 +5440,6 @@
 		"end": {
 			"line": 7,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 8
-		},
-		"end": {
-			"line": 18,
-			"character": 36
 		}
 	},
 	{
@@ -5325,6 +5467,18 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
+		"start": {
+			"line": 56,
+			"character": 9
+		},
+		"end": {
+			"line": 56,
+			"character": 25
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -5334,6 +5488,18 @@
 		"end": {
 			"line": 56,
 			"character": 44
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'isActive' does not exist on type 'Editor'.",
+		"start": {
+			"line": 62,
+			"character": 16
+		},
+		"end": {
+			"line": 62,
+			"character": 24
 		}
 	},
 	{
@@ -5373,6 +5539,54 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 75,
+			"character": 23
+		},
+		"end": {
+			"line": 75,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'markdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 76,
+			"character": 13
+		},
+		"end": {
+			"line": 76,
+			"character": 21
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'markdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 76,
+			"character": 37
+		},
+		"end": {
+			"line": 76,
+			"character": 45
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 214,
+			"character": 6
+		},
+		"end": {
+			"line": 214,
+			"character": 11
+		}
+	},
+	{
 		"code": 7031,
 		"message": "Binding element 'tr' implicitly has an 'any' type.",
 		"start": {
@@ -5382,6 +5596,18 @@
 		"end": {
 			"line": 215,
 			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 226,
+			"character": 6
+		},
+		"end": {
+			"line": 226,
+			"character": 11
 		}
 	},
 	{
@@ -5397,6 +5623,42 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 252,
+			"character": 10
+		},
+		"end": {
+			"line": 252,
+			"character": 14
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 256,
+			"character": 11
+		},
+		"end": {
+			"line": 256,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 269,
+			"character": 6
+		},
+		"end": {
+			"line": 269,
+			"character": 11
+		}
+	},
+	{
 		"code": 7031,
 		"message": "Binding element 'tr' implicitly has an 'any' type.",
 		"start": {
@@ -5406,6 +5668,30 @@
 		"end": {
 			"line": 270,
 			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 290,
+			"character": 10
+		},
+		"end": {
+			"line": 290,
+			"character": 15
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 294,
+			"character": 5
+		},
+		"end": {
+			"line": 294,
+			"character": 10
 		}
 	},
 	{
@@ -5419,10 +5705,22 @@
 			"line": 478,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 499,
+			"character": 23
+		},
+		"end": {
+			"line": 499,
+			"character": 27
+		}
 	}
 ]
 
-=== 2373 src/lib/edra/shadcn/components/menu/BubbleMenu.svelte	json
+=== 2562 src/lib/edra/shadcn/components/menu/BubbleMenu.svelte	json
 [
 	{
 		"code": 2307,
@@ -5449,27 +5747,15 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
+		"code": 2724,
+		"message": "'\"../../../tiptap/index.js\"' has no exported member named 'isTextSelection'. Did you mean 'isCellSelection'?",
 		"start": {
-			"line": 3,
-			"character": 26
+			"line": 8,
+			"character": 2
 		},
 		"end": {
-			"line": 3,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 8
-		},
-		"end": {
-			"line": 10,
-			"character": 34
+			"line": 8,
+			"character": 17
 		}
 	},
 	{
@@ -5533,6 +5819,18 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
+		"start": {
+			"line": 36,
+			"character": 16
+		},
+		"end": {
+			"line": 36,
+			"character": 32
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -5542,6 +5840,18 @@
 		"end": {
 			"line": 37,
 			"character": 5
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 125,
+			"character": 23
+		},
+		"end": {
+			"line": 125,
+			"character": 27
 		}
 	},
 	{
@@ -5558,7 +5868,7 @@
 	}
 ]
 
-=== 2417 src/lib/edra/shadcn/components/menu/Link.svelte	json
+=== 2734 src/lib/edra/shadcn/components/menu/Link.svelte	json
 [
 	{
 		"code": 2307,
@@ -5645,39 +5955,27 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 10,
-			"character": 21
+			"line": 18,
+			"character": 16
 		},
 		"end": {
-			"line": 10,
-			"character": 42
+			"line": 18,
+			"character": 29
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
 		"start": {
-			"line": 11,
-			"character": 55
+			"line": 30,
+			"character": 9
 		},
 		"end": {
-			"line": 11,
-			"character": 81
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
-		"start": {
-			"line": 17,
-			"character": 15
-		},
-		"end": {
-			"line": 17,
-			"character": 21
+			"line": 30,
+			"character": 14
 		}
 	},
 	{
@@ -5691,10 +5989,46 @@
 			"line": 36,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 51,
+			"character": 23
+		},
+		"end": {
+			"line": 51,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 74,
+			"character": 12
+		},
+		"end": {
+			"line": 74,
+			"character": 20
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 97,
+			"character": 26
+		},
+		"end": {
+			"line": 97,
+			"character": 31
+		}
 	}
 ]
 
-=== 1063 src/lib/edra/shadcn/components/menu/MathBlock.svelte	json
+=== 1004 src/lib/edra/shadcn/components/menu/MathBlock.svelte	json
 [
 	{
 		"code": 2307,
@@ -5709,39 +6043,27 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 2,
-			"character": 55
+			"line": 9,
+			"character": 17
 		},
 		"end": {
-			"line": 2,
-			"character": 81
+			"line": 9,
+			"character": 30
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
 		"start": {
-			"line": 3,
-			"character": 21
+			"line": 15,
+			"character": 9
 		},
 		"end": {
-			"line": 3,
-			"character": 42
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
-		"start": {
-			"line": 8,
-			"character": 15
-		},
-		"end": {
-			"line": 8,
-			"character": 21
+			"line": 15,
+			"character": 17
 		}
 	},
 	{
@@ -5755,10 +6077,22 @@
 			"line": 22,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 34,
+			"character": 23
+		},
+		"end": {
+			"line": 34,
+			"character": 27
+		}
 	}
 ]
 
-=== 1533 src/lib/edra/shadcn/components/menu/MathInline.svelte	json
+=== 1474 src/lib/edra/shadcn/components/menu/MathInline.svelte	json
 [
 	{
 		"code": 2307,
@@ -5786,30 +6120,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 21
-		},
-		"end": {
-			"line": 3,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 55
-		},
-		"end": {
-			"line": 4,
-			"character": 81
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte/icons/corner-down-left' or its corresponding type declarations.",
 		"start": {
 			"line": 5,
@@ -5821,15 +6131,27 @@
 		}
 	},
 	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 10,
-			"character": 15
+			"line": 11,
+			"character": 17
 		},
 		"end": {
-			"line": 10,
-			"character": 21
+			"line": 11,
+			"character": 30
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 17,
+			"character": 9
+		},
+		"end": {
+			"line": 17,
+			"character": 17
 		}
 	},
 	{
@@ -5843,10 +6165,22 @@
 			"line": 24,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 36,
+			"character": 23
+		},
+		"end": {
+			"line": 36,
+			"character": 27
+		}
 	}
 ]
 
-=== 2515 src/lib/edra/shadcn/components/menu/TableCol.svelte	json
+=== 3153 src/lib/edra/shadcn/components/menu/TableCol.svelte	json
 [
 	{
 		"code": 2307,
@@ -5933,42 +6267,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/extensions/table/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 8
-		},
-		"end": {
-			"line": 12,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 39
-		},
-		"end": {
-			"line": 13,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 21
-		},
-		"end": {
-			"line": 14,
-			"character": 42
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'props' implicitly has an 'any' type.",
 		"start": {
@@ -5979,10 +6277,94 @@
 			"line": 21,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 33,
+			"character": 23
+		},
+		"end": {
+			"line": 33,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 40,
+			"character": 24
+		},
+		"end": {
+			"line": 40,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 49,
+			"character": 24
+		},
+		"end": {
+			"line": 49,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 57,
+			"character": 24
+		},
+		"end": {
+			"line": 57,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 66,
+			"character": 24
+		},
+		"end": {
+			"line": 66,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 74,
+			"character": 24
+		},
+		"end": {
+			"line": 74,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 84,
+			"character": 24
+		},
+		"end": {
+			"line": 84,
+			"character": 29
+		}
 	}
 ]
 
-=== 2509 src/lib/edra/shadcn/components/menu/TableRow.svelte	json
+=== 3147 src/lib/edra/shadcn/components/menu/TableRow.svelte	json
 [
 	{
 		"code": 2307,
@@ -6069,42 +6451,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/extensions/table/utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 8
-		},
-		"end": {
-			"line": 12,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 39
-		},
-		"end": {
-			"line": 13,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../strings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 21
-		},
-		"end": {
-			"line": 14,
-			"character": 42
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'props' implicitly has an 'any' type.",
 		"start": {
@@ -6115,10 +6461,94 @@
 			"line": 22,
 			"character": 19
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 34,
+			"character": 23
+		},
+		"end": {
+			"line": 34,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 41,
+			"character": 24
+		},
+		"end": {
+			"line": 41,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 50,
+			"character": 24
+		},
+		"end": {
+			"line": 50,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 58,
+			"character": 24
+		},
+		"end": {
+			"line": 58,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 67,
+			"character": 24
+		},
+		"end": {
+			"line": 67,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 75,
+			"character": 24
+		},
+		"end": {
+			"line": 75,
+			"character": 28
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 85,
+			"character": 24
+		},
+		"end": {
+			"line": 85,
+			"character": 29
+		}
 	}
 ]
 
-=== 1973 src/lib/edra/shadcn/components/tools/AlignMent.svelte	json
+=== 1344 src/lib/edra/shadcn/components/tools/AlignMent.svelte	json
 [
 	{
 		"code": 2307,
@@ -6181,60 +6611,24 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
 		"start": {
-			"line": 7,
-			"character": 26
+			"line": 43,
+			"character": 28
 		},
 		"end": {
-			"line": 7,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 49
-		},
-		"end": {
-			"line": 8,
-			"character": 75
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 17,
-			"character": 26
-		},
-		"end": {
-			"line": 17,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 22,
-			"character": 29
-		},
-		"end": {
-			"line": 22,
-			"character": 30
+			"line": 43,
+			"character": 32
 		}
 	}
 ]
 
-=== 1786 src/lib/edra/shadcn/components/tools/Colors.svelte	json
+=== 2729 src/lib/edra/shadcn/components/tools/Colors.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../utils.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 29
@@ -6305,32 +6699,92 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 8,
-			"character": 43
+			"line": 15,
+			"character": 24
 		},
 		"end": {
-			"line": 8,
-			"character": 69
+			"line": 15,
+			"character": 37
 		}
 	},
 	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 14,
-			"character": 15
+			"line": 16,
+			"character": 28
 		},
 		"end": {
-			"line": 14,
-			"character": 21
+			"line": 16,
+			"character": 41
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 37,
+			"character": 28
+		},
+		"end": {
+			"line": 37,
+			"character": 32
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 51,
+			"character": 14
+		},
+		"end": {
+			"line": 51,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 53,
+			"character": 14
+		},
+		"end": {
+			"line": 53,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 83,
+			"character": 14
+		},
+		"end": {
+			"line": 83,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 86,
+			"character": 9
+		},
+		"end": {
+			"line": 86,
+			"character": 14
 		}
 	}
 ]
 
-=== 921 src/lib/edra/shadcn/components/tools/Export.svelte	json
+=== 1277 src/lib/edra/shadcn/components/tools/Export.svelte	json
 [
 	{
 		"code": 2307,
@@ -6358,18 +6812,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 27
-		},
-		"end": {
-			"line": 3,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -6379,10 +6821,46 @@
 			"line": 4,
 			"character": 55
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getMarkdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 13,
+			"character": 18
+		},
+		"end": {
+			"line": 13,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getHTML' does not exist on type 'Editor'.",
+		"start": {
+			"line": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 18,
+			"character": 25
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getJSON' does not exist on type 'Editor'.",
+		"start": {
+			"line": 23,
+			"character": 33
+		},
+		"end": {
+			"line": 23,
+			"character": 40
+		}
 	}
 ]
 
-=== 935 src/lib/edra/shadcn/components/tools/FontSize.svelte	json
+=== 1288 src/lib/edra/shadcn/components/tools/FontSize.svelte	json
 [
 	{
 		"code": 2307,
@@ -6421,20 +6899,44 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getAttributes' does not exist on type 'Editor'.",
 		"start": {
-			"line": 5,
-			"character": 49
+			"line": 12,
+			"character": 16
 		},
 		"end": {
-			"line": 5,
-			"character": 75
+			"line": 12,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 44,
+			"character": 28
+		},
+		"end": {
+			"line": 44,
+			"character": 32
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 50,
+			"character": 12
+		},
+		"end": {
+			"line": 50,
+			"character": 17
 		}
 	}
 ]
 
-=== 1615 src/lib/edra/shadcn/components/tools/Link.svelte	json
+=== 1773 src/lib/edra/shadcn/components/tools/Link.svelte	json
 [
 	{
 		"code": 2307,
@@ -6509,20 +7011,32 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'isActive' does not exist on type 'Editor'.",
 		"start": {
-			"line": 8,
-			"character": 49
+			"line": 17,
+			"character": 16
 		},
 		"end": {
-			"line": 8,
-			"character": 75
+			"line": 17,
+			"character": 24
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 23,
+			"character": 9
+		},
+		"end": {
+			"line": 23,
+			"character": 14
 		}
 	}
 ]
 
-=== 1968 src/lib/edra/shadcn/components/tools/Lists.svelte	json
+=== 1339 src/lib/edra/shadcn/components/tools/Lists.svelte	json
 [
 	{
 		"code": 2307,
@@ -6585,56 +7099,20 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../commands/index.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
 		"start": {
-			"line": 6,
-			"character": 26
+			"line": 42,
+			"character": 28
 		},
 		"end": {
-			"line": 6,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../tiptap/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 49
-		},
-		"end": {
-			"line": 7,
-			"character": 75
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 16,
-			"character": 21
-		},
-		"end": {
-			"line": 16,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'h' implicitly has an 'any' type.",
-		"start": {
-			"line": 21,
-			"character": 24
-		},
-		"end": {
-			"line": 21,
-			"character": 25
+			"line": 42,
+			"character": 32
 		}
 	}
 ]
 
-=== 5813 src/lib/edra/shadcn/drag-handle.svelte	json
+=== 8018 src/lib/edra/shadcn/drag-handle.svelte	json
 [
 	{
 		"code": 2307,
@@ -6829,8 +7307,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../commands/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 18,
 			"character": 44
@@ -6841,8 +7319,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../utils.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 19,
 			"character": 29
@@ -6853,8 +7331,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../tiptap/index.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 20,
 			"character": 49
@@ -6877,27 +7355,15 @@
 		}
 	},
 	{
-		"code": 18046,
-		"message": "'value' is of type 'unknown'.",
+		"code": 2339,
+		"message": "Property 'extensionManager' does not exist on type 'Editor'.",
 		"start": {
-			"line": 33,
-			"character": 28
+			"line": 53,
+			"character": 16
 		},
 		"end": {
-			"line": 33,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'c' implicitly has an 'any' type.",
-		"start": {
-			"line": 33,
-			"character": 42
-		},
-		"end": {
-			"line": 33,
-			"character": 43
+			"line": 53,
+			"character": 32
 		}
 	},
 	{
@@ -6910,6 +7376,102 @@
 		"end": {
 			"line": 54,
 			"character": 5
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 94,
+			"character": 24
+		},
+		"end": {
+			"line": 94,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'commands' does not exist on type 'Editor'.",
+		"start": {
+			"line": 101,
+			"character": 10
+		},
+		"end": {
+			"line": 101,
+			"character": 18
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 105,
+			"character": 5
+		},
+		"end": {
+			"line": 105,
+			"character": 10
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 112,
+			"character": 10
+		},
+		"end": {
+			"line": 112,
+			"character": 15
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'markdown' does not exist on type 'Editor'.",
+		"start": {
+			"line": 123,
+			"character": 18
+		},
+		"end": {
+			"line": 123,
+			"character": 26
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 134,
+			"character": 5
+		},
+		"end": {
+			"line": 134,
+			"character": 10
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 143,
+			"character": 4
+		},
+		"end": {
+			"line": 143,
+			"character": 9
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 157,
+			"character": 5
+		},
+		"end": {
+			"line": 157,
+			"character": 10
 		}
 	},
 	{
@@ -6958,6 +7520,54 @@
 		"end": {
 			"line": 198,
 			"character": 40
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 259,
+			"character": 19
+		},
+		"end": {
+			"line": 259,
+			"character": 24
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 261,
+			"character": 19
+		},
+		"end": {
+			"line": 261,
+			"character": 24
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 277,
+			"character": 19
+		},
+		"end": {
+			"line": 277,
+			"character": 24
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'chain' does not exist on type 'Editor'.",
+		"start": {
+			"line": 280,
+			"character": 14
+		},
+		"end": {
+			"line": 280,
+			"character": 19
 		}
 	}
 ]
@@ -7066,18 +7676,66 @@
 	}
 ]
 
-=== 215 src/lib/edra/tiptap/components/EditorContent.svelte	json
+=== 965 src/lib/edra/tiptap/components/EditorContent.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../Editor.ts' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
 		"start": {
-			"line": 2,
+			"line": 13,
+			"character": 14
+		},
+		"end": {
+			"line": 13,
+			"character": 18
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 18,
 			"character": 29
 		},
 		"end": {
-			"line": 2,
-			"character": 43
+			"line": 18,
+			"character": 33
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'view' does not exist on type 'Editor'.",
+		"start": {
+			"line": 25,
+			"character": 25
+		},
+		"end": {
+			"line": 25,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'setOptions' does not exist on type 'Editor'.",
+		"start": {
+			"line": 28,
+			"character": 10
+		},
+		"end": {
+			"line": 28,
+			"character": 20
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'createNodeViews' does not exist on type 'Editor'.",
+		"start": {
+			"line": 32,
+			"character": 10
+		},
+		"end": {
+			"line": 32,
+			"character": 25
 		}
 	}
 ]
@@ -7097,51 +7755,13 @@
 === 3 src/lib/edra/tiptap/components/NodeViewWrapper.svelte	json
 []
 
-=== 433 src/lib/edra/tiptap/components/Tiptap.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Editor.ts' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 29
-		},
-		"end": {
-			"line": 1,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './editorContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	}
-]
+=== 3 src/lib/edra/tiptap/components/Tiptap.svelte	json
+[]
 
-=== 221 src/lib/edra/tiptap/components/TiptapContent.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './editorContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 27
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	}
-]
+=== 3 src/lib/edra/tiptap/components/TiptapContent.svelte	json
+[]
 
-=== 676 src/lib/edra/tiptap/components/menus/BubbleMenu.svelte	json
+=== 461 src/lib/edra/tiptap/components/menus/BubbleMenu.svelte	json
 [
 	{
 		"code": 2307,
@@ -7165,18 +7785,6 @@
 		"end": {
 			"line": 3,
 			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../Editor.ts' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 29
-		},
-		"end": {
-			"line": 4,
-			"character": 46
 		}
 	}
 ]
@@ -7352,7 +7960,7 @@
 	}
 ]
 
-=== 1351 src/routes/docs/collaboration/+page.svelte	json
+=== 1377 src/routes/docs/collaboration/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -7415,8 +8023,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './code.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 6,
 			"character": 83
@@ -7600,7 +8208,7 @@
 	}
 ]
 
-=== 899 src/routes/docs/extensions/ai/+page.svelte	json
+=== 925 src/routes/docs/extensions/ai/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -7639,8 +8247,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './code.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 4,
 			"character": 40
@@ -7732,7 +8340,7 @@
 	}
 ]
 
-=== 899 src/routes/docs/extensions/drag-handle/+page.svelte	json
+=== 925 src/routes/docs/extensions/drag-handle/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -7771,8 +8379,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './code.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 4,
 			"character": 27
@@ -7984,7 +8592,7 @@
 	}
 ]
 
-=== 899 src/routes/docs/extensions/table-of-contents/+page.svelte	json
+=== 925 src/routes/docs/extensions/table-of-contents/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -8023,8 +8631,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './code.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 4,
 			"character": 27
@@ -8156,7 +8764,7 @@
 	}
 ]
 
-=== 1141 src/routes/docs/installation/+page.svelte	json
+=== 1167 src/routes/docs/installation/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -8207,8 +8815,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './code.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 5,
 			"character": 27
@@ -8220,7 +8828,7 @@
 	}
 ]
 
-=== 1109 src/routes/docs/usages/+page.svelte	json
+=== 1135 src/routes/docs/usages/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -8271,8 +8879,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './code.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 5,
 			"character": 64

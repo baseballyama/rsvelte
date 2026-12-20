@@ -328,55 +328,17 @@
 === 3 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	json
 []
 
-=== 216 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './form.remote' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 48
-		},
-		"end": {
-			"line": 1,
-			"character": 63
-		}
-	}
-]
+=== 3 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	json
+[]
 
-=== 216 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './form.remote' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 24
-		},
-		"end": {
-			"line": 1,
-			"character": 39
-		}
-	}
-]
+=== 3 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	json
+[]
 
 === 3 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	json
 []
 
-=== 439 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	json
+=== 210 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../[test_name]/form.remote.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 29
-		},
-		"end": {
-			"line": 1,
-			"character": 60
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'valibot' or its corresponding type declarations.",
@@ -409,36 +371,11 @@
 === 3 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	json
 []
 
-=== 216 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './form.remote' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 26
-		},
-		"end": {
-			"line": 1,
-			"character": 41
-		}
-	}
-]
+=== 3 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	json
+[]
 
-=== 411 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	json
+=== 198 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './form.remote' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 43
-		},
-		"end": {
-			"line": 1,
-			"character": 58
-		}
-	},
 	{
 		"code": 7031,
 		"message": "Binding element 'submit' implicitly has an 'any' type.",
@@ -459,11 +396,11 @@
 === 3 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	json
 []
 
-=== 414 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	json
+=== 433 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './form.remote.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 29
@@ -487,11 +424,11 @@
 	}
 ]
 
-=== 408 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	json
+=== 423 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './snapshot.remote.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 33
@@ -515,11 +452,11 @@
 	}
 ]
 
-=== 605 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	json
+=== 624 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './form.remote.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 25
@@ -555,11 +492,11 @@
 	}
 ]
 
-=== 606 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	json
+=== 624 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../form.remote.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 1,
 			"character": 25
@@ -748,21 +685,8 @@
 === 3 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	json
 []
 
-=== 220 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './reserved.remote' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 27
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	}
-]
+=== 3 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	json
+[]
 
 === 3 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	json
 []
@@ -2533,7 +2457,7 @@
 	}
 ]
 
-=== 429 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	json
+=== 452 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	json
 [
 	{
 		"code": 2307,
@@ -2548,8 +2472,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './helper2.ts' or its corresponding type declarations.",
+		"code": 5097,
+		"message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
 		"start": {
 			"line": 2,
 			"character": 25

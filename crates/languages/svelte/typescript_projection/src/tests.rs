@@ -6,6 +6,7 @@ use rsvelte_svelte_syntax::parse::parse;
 
 use crate::syntax_tree::{Node, NodeIdentifier, SyntaxTree};
 
+mod root_snippets;
 mod stand_in;
 
 fn project(source: &str) -> (SyntaxTree, rsvelte_kernel::output::emitter::Emitter) {

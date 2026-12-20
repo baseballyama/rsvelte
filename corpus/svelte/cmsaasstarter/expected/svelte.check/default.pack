@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 447 src/routes/(admin)/account/(menu)/+layout.svelte	json
+=== 229 src/routes/(admin)/account/(menu)/+layout.svelte	json
 [
 	{
 		"code": 2882,
@@ -12,51 +12,14 @@
 			"line": 1,
 			"character": 30
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../../config' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 50
-		}
 	}
 ]
 
 === 3 src/routes/(admin)/account/(menu)/+page.svelte	json
 []
 
-=== 431 src/routes/(admin)/account/(menu)/billing/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../../(marketing)/pricing/pricing_plans' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 9
-		},
-		"end": {
-			"line": 8,
-			"character": 56
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'x' implicitly has an 'any' type.",
-		"start": {
-			"line": 17,
-			"character": 23
-		},
-		"end": {
-			"line": 17,
-			"character": 24
-		}
-	}
-]
+=== 3 src/routes/(admin)/account/(menu)/billing/+page.svelte	json
+[]
 
 === 3 src/routes/(admin)/account/(menu)/settings/+page.svelte	json
 []
@@ -339,20 +302,8 @@
 	}
 ]
 
-=== 437 src/routes/(marketing)/+layout.svelte	json
+=== 223 src/routes/(marketing)/+layout.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './../../config' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 30
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
 	{
 		"code": 2882,
 		"message": "Cannot find module or type declarations for side-effect import of '../../app.css'.",
@@ -367,23 +318,10 @@
 	}
 ]
 
-=== 216 src/routes/(marketing)/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './../../config' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 9
-		},
-		"end": {
-			"line": 5,
-			"character": 25
-		}
-	}
-]
+=== 3 src/routes/(marketing)/+page.svelte	json
+[]
 
-=== 855 src/routes/(marketing)/blog/(posts)/+layout.svelte	json
+=== 680 src/routes/(marketing)/blog/(posts)/+layout.svelte	json
 [
 	{
 		"code": 2307,
@@ -410,27 +348,15 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './../posts' or its corresponding type declarations.",
+		"code": 2322,
+		"message": "Type 'BlogPost | null' is not assignable to type 'BlogPost'.\n  Type 'null' is not assignable to type 'BlogPost'.",
 		"start": {
-			"line": 3,
-			"character": 49
+			"line": 22,
+			"character": 4
 		},
 		"end": {
-			"line": 3,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../../config' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 50
+			"line": 22,
+			"character": 10
 		}
 	}
 ]
@@ -441,21 +367,8 @@
 === 3 src/routes/(marketing)/blog/(posts)/how_we_built_our_41kb_saas_website/+page.svelte	json
 []
 
-=== 210 src/routes/(marketing)/blog/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './posts' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 44
-		},
-		"end": {
-			"line": 1,
-			"character": 53
-		}
-	}
-]
+=== 3 src/routes/(marketing)/blog/+page.svelte	json
+[]
 
 === 816 src/routes/(marketing)/contact_us/+page.svelte	json
 [
@@ -518,7 +431,7 @@
 === 3 src/routes/(marketing)/login/current_password_error/+page.svelte	json
 []
 
-=== 442 src/routes/(marketing)/login/forgot_password/+page.svelte	json
+=== 227 src/routes/(marketing)/login/forgot_password/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -530,23 +443,11 @@
 		"end": {
 			"line": 1,
 			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../login_config' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 68
 		}
 	}
 ]
 
-=== 1056 src/routes/(marketing)/login/sign_in/+page.svelte	json
+=== 841 src/routes/(marketing)/login/sign_in/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -558,18 +459,6 @@
 		"end": {
 			"line": 1,
 			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../login_config' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 68
 		}
 	},
 	{
@@ -610,7 +499,7 @@
 	}
 ]
 
-=== 442 src/routes/(marketing)/login/sign_up/+page.svelte	json
+=== 227 src/routes/(marketing)/login/sign_up/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -623,52 +512,14 @@
 			"line": 1,
 			"character": 49
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../login_config' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 68
-		}
 	}
 ]
 
-=== 220 src/routes/(marketing)/pricing/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './../../../config' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	}
-]
+=== 3 src/routes/(marketing)/pricing/+page.svelte	json
+[]
 
-=== 218 src/routes/(marketing)/pricing/pricing_module.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './pricing_plans' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 31
-		},
-		"end": {
-			"line": 1,
-			"character": 48
-		}
-	}
-]
+=== 3 src/routes/(marketing)/pricing/pricing_module.svelte	json
+[]
 
 === 1068 src/routes/(marketing)/search/+page.svelte	json
 [
