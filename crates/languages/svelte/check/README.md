@@ -60,6 +60,10 @@ statement it can write other text: `export const el = <span />;` becomes `/> as 
 svelte-check reports TS1161, and rsvelte reports TS1005 and TS2304 at the same statement. Matching
 it would take TypeScript's parser recovery, so this is a deliberate divergence, with the cells in
 [rsvelte#5081](https://github.com/baseballyama/rsvelte/issues/5081).
+In a `<style>` that it reads as plain CSS, `rsvelte typecheck` reports the linting warnings of the CSS
+language service that svelte-check reports with its default settings (`stylesheet/lint.rs` in
+`rsvelte_svelte_editor`). It reports none of that service's parse errors, and nothing in a sheet
+in another language, such as Sass's `lang="scss"`, or one the Svelte parser rejects.
 Empty findings do not prove that the checker checked its props or its instance. A
 component that does not parse is not checked: as in svelte-check, its one finding is the
 parser's error, with the code `-1`.

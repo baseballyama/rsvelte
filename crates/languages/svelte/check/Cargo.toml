@@ -15,6 +15,7 @@ serde.workspace = true
 rsvelte_svelte_syntax.workspace = true
 rsvelte_svelte_semantic.workspace = true
 rsvelte_svelte_compile.workspace = true
+rsvelte_svelte_editor.workspace = true
 rsvelte_kernel.workspace = true
 rsvelte_typescript_check.workspace = true
 rsvelte_typescript_tree.workspace = true
