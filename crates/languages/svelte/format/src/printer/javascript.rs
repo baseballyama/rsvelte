@@ -117,6 +117,8 @@ impl<'x> Printer<'_, '_, 'x> {
                 reads_as_statements: false,
                 in_parens: false,
                 without_parent: true,
+                in_jsx_braces: false,
+                host_suffix: 0,
             }),
             Part::Script | Part::Statement => JsRoot::Program {
                 semicolons: ProgramSemicolons::AsOptions,
@@ -137,6 +139,7 @@ impl<'x> Printer<'_, '_, 'x> {
                 keeps_recovered: Some(keeps_recovered),
                 ..JsEmbeddedIn::default()
             },
+            None,
         )
         .map_err(|_| Unsupported::at("code that oxc's formatter does not format", span))?;
         self.embedder.kept.push(span);

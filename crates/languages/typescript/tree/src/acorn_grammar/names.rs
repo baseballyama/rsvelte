@@ -4,7 +4,8 @@
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    BindingIdentifier, BindingPattern, FormalParameters, TSNamespaceDeclarationBody,
+    ArrayPatternElement, BindingIdentifier, BindingPattern, FormalParameters,
+    TSNamespaceDeclarationBody,
 };
 
 use super::{Rejection, Stop};
@@ -179,7 +180,8 @@ fn bound<'p, 'a>(pattern: &'p BindingPattern<'a>) -> Option<&'p BindingIdentifie
         BindingPattern::ObjectPattern(it) => (it.properties.iter().map(|property| &property.value))
             .chain(it.rest.iter().map(|rest| &rest.argument))
             .find_map(bound),
-        BindingPattern::ArrayPattern(it) => (it.elements.iter().flatten())
+        BindingPattern::ArrayPattern(it) => (it.elements.iter())
+            .filter_map(ArrayPatternElement::as_binding_pattern)
             .chain(it.rest.iter().map(|rest| &rest.argument))
             .find_map(bound),
         BindingPattern::AssignmentPattern(it) => bound(&it.left),

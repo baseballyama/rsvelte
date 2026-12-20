@@ -1,6 +1,6 @@
 //! `<svelte:options>`, as svelte's `read_options` reads it.
 
-use oxc_ast::ast::{Expression, ObjectExpression, ObjectPropertyKind, PropertyKey};
+use oxc_ast::ast::{Expression, Function, ObjectExpression, ObjectPropertyKind, PropertyKey};
 use rsvelte_svelte_syntax::syntax_tree::{
     Attribute, AttributeKind, AttributeValue, Part, TemplateNode,
 };
@@ -94,21 +94,26 @@ impl<'a> Printer<'a> {
             return;
         };
         self.out.key("customElement").object();
-        if let Some(tag) = property(object, "tag") {
+        if let Some(tag) = property(object, "tag").and_then(Value::expression) {
             if let Some(text) = string(tag) {
                 self.out.key("tag").string(text);
             } else if matches!(tag, Expression::NullLiteral(_)) {
                 self.out.key("tag").null();
             }
         }
-        if let Some(Expression::ObjectExpression(props)) = property(object, "props") {
+        if let Some(Expression::ObjectExpression(props)) =
+            property(object, "props").and_then(Value::expression)
+        {
             self.out.key("props").object();
             for (name, value) in properties(props) {
-                let Expression::ObjectExpression(prop) = value else {
+                let Some(Expression::ObjectExpression(prop)) = value.expression() else {
                     continue;
                 };
                 self.out.key(name).object();
                 for (key, value) in properties(prop) {
+                    let Some(value) = value.expression() else {
+                        continue;
+                    };
                     match key {
                         "type" | "attribute" => {
                             if let Some(text) = string(value) {
@@ -127,7 +132,7 @@ impl<'a> Printer<'a> {
             }
             self.out.end();
         }
-        if let Some(shadow) = property(object, "shadow") {
+        if let Some(shadow) = property(object, "shadow").and_then(Value::expression) {
             if let Some(text) = string(shadow) {
                 self.out.key("shadow").string(text);
             } else if matches!(shadow, Expression::ObjectExpression(_)) {
@@ -135,28 +140,56 @@ impl<'a> Printer<'a> {
                 self.javascript(shadow);
             }
         }
-        if let Some(extend) = property(object, "extend") {
-            self.out.key("extend");
-            self.javascript(extend);
+        match property(object, "extend") {
+            Some(Value::Expression(extend)) => {
+                self.out.key("extend");
+                self.javascript(extend);
+            }
+            Some(Value::Method(extend)) => {
+                self.out.key("extend");
+                self.javascript(extend);
+            }
+            None => {}
         }
         self.out.end();
+    }
+}
+
+/// A property's value, where a method's value is its function, as in `ESTree`.
+#[derive(Clone, Copy)]
+enum Value<'o, 'a> {
+    Expression(&'o Expression<'a>),
+    Method(&'o Function<'a>),
+}
+
+impl<'o, 'a> Value<'o, 'a> {
+    const fn expression(self) -> Option<&'o Expression<'a>> {
+        match self {
+            Self::Expression(expression) => Some(expression),
+            Self::Method(_) => None,
+        }
     }
 }
 
 /// The properties of an object literal with a plain name, as `name: value`.
 fn properties<'o, 'a>(
     object: &'o ObjectExpression<'a>,
-) -> impl Iterator<Item = (&'o str, &'o Expression<'a>)> {
-    object
-        .properties
-        .iter()
-        .filter_map(|property| match property {
-            ObjectPropertyKind::ObjectProperty(property) => match &property.key {
-                PropertyKey::StaticIdentifier(name) => Some((name.name.as_str(), &property.value)),
-                _ => None,
-            },
-            ObjectPropertyKind::SpreadProperty(_) => None,
-        })
+) -> impl Iterator<Item = (&'o str, Value<'o, 'a>)> {
+    object.properties.iter().filter_map(|property| {
+        let (key, value) = match property {
+            ObjectPropertyKind::ObjectProperty(property) => {
+                (&property.key, Value::Expression(&property.value))
+            }
+            ObjectPropertyKind::MethodProperty(method) => {
+                (&method.key, Value::Method(&method.value))
+            }
+            ObjectPropertyKind::SpreadProperty(_) => return None,
+        };
+        match key {
+            PropertyKey::StaticIdentifier(name) => Some((name.name.as_str(), value)),
+            _ => None,
+        }
+    })
 }
 
 /// The value of a string literal.
@@ -168,7 +201,7 @@ fn string<'o>(expression: &'o Expression<'_>) -> Option<&'o str> {
 }
 
 /// The value of the first property named `name`, as svelte finds it.
-fn property<'o, 'a>(object: &'o ObjectExpression<'a>, name: &str) -> Option<&'o Expression<'a>> {
+fn property<'o, 'a>(object: &'o ObjectExpression<'a>, name: &str) -> Option<Value<'o, 'a>> {
     properties(object)
         .find(|&(key, _)| key == name)
         .map(|(_, value)| value)

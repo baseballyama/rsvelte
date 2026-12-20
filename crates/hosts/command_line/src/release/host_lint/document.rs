@@ -9,6 +9,8 @@ use oxc_linter::{
     ConfigStore, ConfigStoreBuilder, ExternalPluginStore, LintOptions, LintRunnerBuilder,
     LintServiceOptions, Linter, Oxlintrc, RuntimeFileSystem,
 };
+use oxc_parser::Source;
+use oxc_span::SourceType;
 use rustc_hash::FxHashMap;
 
 /// Lints `text` as the file `path` with `configuration`, the text of an `.oxlintrc.json`, and
@@ -72,13 +74,14 @@ struct Document<'t> {
 }
 
 impl RuntimeFileSystem for Document<'_> {
-    fn read_to_arena_str<'a>(
+    fn read_source<'a>(
         &self,
         path: &Path,
+        source_type: SourceType,
         allocator: &'a Allocator,
-    ) -> Result<&'a str, std::io::Error> {
+    ) -> Result<Source<'a>, std::io::Error> {
         if path == self.path {
-            Ok(allocator.alloc_str(self.text))
+            Ok(Source::from_str(self.text, source_type, allocator))
         } else {
             Err(std::io::Error::from(std::io::ErrorKind::NotFound))
         }

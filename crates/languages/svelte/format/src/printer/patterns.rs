@@ -1,7 +1,6 @@
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
     ArrayExpressionElement, BindingPattern, Expression, ObjectPropertyKind, PropertyKey,
-    PropertyKind,
 };
 use oxc_ast_visit::Visit;
 use rsvelte_typescript_tree::{PatternIdentifier, document_span, node_span};
@@ -102,7 +101,7 @@ impl Printer<'_, '_, '_> {
                     if !std::mem::take(&mut first) {
                         out.push(',');
                     }
-                    match element {
+                    match element.as_binding_pattern() {
                         Some(element) => self.expand_pattern(element, out)?,
                         None => out.push(' '),
                     }
@@ -201,9 +200,7 @@ impl Printer<'_, '_, '_> {
                         out.push(',');
                     }
                     match property {
-                        ObjectPropertyKind::ObjectProperty(p)
-                            if p.kind == PropertyKind::Init && !p.method =>
-                        {
+                        ObjectPropertyKind::ObjectProperty(p) => {
                             self.expand_property(
                                 &p.key,
                                 Value::Expression(&p.value),
@@ -222,7 +219,7 @@ impl Printer<'_, '_, '_> {
                             }
                             self.expand_rest(Value::Expression(&spread.argument), out)?;
                         }
-                        ObjectPropertyKind::ObjectProperty(p) => {
+                        ObjectPropertyKind::MethodProperty(p) => {
                             return Err(Unsupported::at(
                                 "this part of a block's pattern",
                                 document_span(p.span),
