@@ -135,3 +135,85 @@ fn typecheck_reads_a_rejected_component_where_no_component_is_checked() {
         );
     }
 }
+
+/// A named import of a JavaScript component that does not parse is of an untyped module, so it
+/// reports only TS7016, though the stand-in has a default export only. A name a typed module does
+/// not export is still reported. svelte-check 4.7.8 reports these TypeScript lines.
+#[test]
+fn typecheck_reports_no_missing_export_of_a_rejected_component() {
+    let report = check(&[
+        (
+            "src/A.svelte",
+            "<script lang=\"ts\">\n\timport { foo } from \"./Broken.svelte\";\n\
+             \timport { foo as f, bar } from \"./Broken.svelte\";\n\
+             \timport { nope } from \"./typed\";\n\tfoo;f;bar;nope;\n</script>\n",
+        ),
+        (
+            "src/Broken.svelte",
+            "<script module>\n\texport const fo;\n</script>\n",
+        ),
+        ("src/typed.ts", "export const x = 1;\n"),
+    ]);
+    let path = |file: &str| report.lines().filter(|line| line.starts_with(file)).count();
+    let untyped = "error TS7016: Could not find a declaration file for module './Broken.svelte'.";
+    let lines: Vec<&str> = report
+        .lines()
+        .filter(|l| l.starts_with("src/A.svelte"))
+        .collect();
+    assert_eq!(lines.len(), 3, "{report}");
+    assert!(
+        lines[0].starts_with(&format!("src/A.svelte(2,22): {untyped}")),
+        "{report}"
+    );
+    assert!(
+        lines[1].starts_with(&format!("src/A.svelte(3,32): {untyped}")),
+        "{report}"
+    );
+    assert_eq!(
+        lines[2],
+        "src/A.svelte(4,11): error TS2305: Module '\"./typed\"' has no exported member 'nope'.",
+    );
+    assert_eq!(path("src/Broken.svelte"), 1, "{report}");
+}
+
+/// An import of a JavaScript component svelte2tsx rejects that exports from its script is of an
+/// untyped module: TS7016 alone. A TypeScript one is a module only when its script exports:
+/// TS2306 without, and TS1192 for its missing default with. svelte-check 4.7.8 reports these
+/// TypeScript lines, beside the parse error of each component.
+#[test]
+fn typecheck_reads_an_import_of_a_rejected_javascript_component_as_untyped() {
+    let component =
+        |lang: &str, script: &str| format!("<script{lang}>\n\t{script}\n</script>\n\n<div {{\n");
+    let ts = component(" lang=\"ts\"", "let { v }: { v: number } = $props();");
+    let js_export = component("", "export const y = 1;");
+    let ts_export = component(" lang=\"ts\"", "export const y = 1;");
+    let report = check(&[
+        ("src/Ts.svelte", &ts),
+        ("src/JsExport.svelte", &js_export),
+        ("src/TsExport.svelte", &ts_export),
+        (
+            "src/Page.svelte",
+            "<script lang=\"ts\">\n\timport Ts from \"./Ts.svelte\";\n\
+             \timport JsExport from \"./JsExport.svelte\";\n\
+             \timport TsExport from \"./TsExport.svelte\";\n</script>\n\n\
+             <Ts /><JsExport /><TsExport />\n",
+        ),
+    ]);
+    // Each line's place and code, such as `src/Page.svelte(2,17): error TS2306`.
+    let file = "src/Page.svelte".native();
+    let page: Vec<String> = (report.lines())
+        .filter(|line| line.starts_with(&file))
+        .filter_map(|line| line.get(..line.find(": error ")? + ": error TS0000".len()))
+        .map(str::to_owned)
+        .collect();
+    assert_eq!(
+        page,
+        [
+            "src/Page.svelte(2,17): error TS2306",
+            "src/Page.svelte(3,23): error TS7016",
+            "src/Page.svelte(4,9): error TS1192",
+        ]
+        .map(Native::native),
+        "{report}"
+    );
+}

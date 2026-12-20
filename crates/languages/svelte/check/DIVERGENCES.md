@@ -250,8 +250,9 @@ Without `allowJs`, svelte-check 4.7.8 reads a JavaScript component as a `.js` fi
 does not load. Each import of it reports TS7016, and every name it imports is `any`. rsvelte reports
 the same TS7016 and types the default import as `any` (`untyped.rs` in the TypeScript check
 crate's `src/check/run/`). A named or namespace import keeps the types of the component's generated
-text. So a use of such a name can report an error that svelte-check does not, and an import of a
-name the component does not export reports TS2614 or TS2339.
+text. So a use of such a name can report an error that svelte-check does not, and a namespace
+read of a name the component does not export reports TS2339. rsvelte drops the TS2305, TS2614 or
+TS2724 of a named import such a component does not export, as TypeScript does for an `any` module.
 
 rsvelte cannot make these names `any` from outside. TypeScript 7 loads and types every file a
 content mapper maps, whatever the extension of its generated text, and `allowJs` does not change

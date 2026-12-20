@@ -278,9 +278,9 @@ impl Tsc {
                 located(&d, index, &lines, syntactic).ok_or_else(|| unlocated(&self.checker, &d))
             })
             .filter(|found| {
-                !found.as_ref().is_ok_and(|found| {
-                    unloaded(found.file) || untyped::hides(found, untyped, req.text(found.file))
-                })
+                !found
+                    .as_ref()
+                    .is_ok_and(|found| unloaded(found.file) || untyped::hides(found, untyped, req))
             })
             .chain(untyped.iter().map(|import| Ok(import.finding())))
             .collect()
