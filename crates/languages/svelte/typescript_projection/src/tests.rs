@@ -572,6 +572,11 @@ fn a_generics_list_that_does_not_parse_is_copied_with_a_plain_export() {
             .text(source),
         "extends"
     );
-    assert!(output.out.contains(" = $$render();\n"));
+    // The list may close the render function early, so the export falls back as after a hole.
+    assert!(
+        output
+            .out
+            .contains(" = $$render() as unknown as __rsvelte_rendered<")
+    );
     assert!(!output.out.contains("$$IsomorphicComponent"));
 }

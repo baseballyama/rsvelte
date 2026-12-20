@@ -559,3 +559,46 @@ fn a_run_on_a_replaced_file_reads_the_replaced_text() {
         "{stdout}"
     );
 }
+
+/// A `generics` list that does not parse is copied into the render function's type parameters,
+/// where it closes the function early. svelte-check 4.7.8 drops what TypeScript finds in the code
+/// with no source after it, and types the component by its helper's constraints, so it reports
+/// nothing here, in JavaScript and in TypeScript.
+#[test]
+fn typecheck_reads_a_generics_list_that_closes_the_render_function() {
+    let list = "generics=\"T extends string>() {}; function q<U\"";
+    let javascript = format!(
+        "<script {list}>\n\t/** @type {{{{ n: number }}}} */\n\tlet {{ n }} = $props();\n\
+         </script>\n<p>{{n}}</p>\n"
+    );
+    let typescript = format!(
+        "<script lang=\"ts\" {list}>\n\tlet {{ n }}: {{ n: number }} = $props();\n</script>\n\
+         <p>{{n}}</p>\n"
+    );
+    let project = Project::new(&[
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[],"allowJs":true,"checkJs":true},"include":["src"]}"#,
+        ),
+        ("src/Js.svelte", &javascript),
+        ("src/Ts.svelte", &typescript),
+        (
+            "src/Use.svelte",
+            "<script lang=\"ts\">\n\timport Js from \"./Js.svelte\";\n\
+             \timport Ts from \"./Ts.svelte\";\n</script>\n<Js n={1} />\n<Ts n={1} />\n",
+        ),
+    ]);
+    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+    link(
+        NodePackages::locate().package("svelte"),
+        project.0.join("node_modules/svelte"),
+    );
+    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
+    let output = project.rsvelte(&["typecheck"]);
+    assert_eq!(
+        format!("{}{}", text(&output.stdout), text(&output.stderr)),
+        ""
+    );
+}

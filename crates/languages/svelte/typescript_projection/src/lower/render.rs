@@ -90,7 +90,8 @@ impl Builder<'_> {
             }
             None => self.alias_generics(&aliases, edits)?,
         };
-        self.hoist(program, &aliases, true, edits)?;
+        // svelte2tsx reads no generics in a list that does not parse, so it hoists as without one.
+        self.hoist(program, &aliases, exported, edits)?;
         Ok(Generics {
             start: 0,
             type_parameters: Some(type_parameters),
