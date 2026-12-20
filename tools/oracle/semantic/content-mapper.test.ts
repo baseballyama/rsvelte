@@ -75,10 +75,15 @@ function project(
 			contentMappers: [{ package: 'rsvelte-svelte-mapper', extensions: ['.svelte'] }],
 			files: [
 				path.join(directory, 'consumer.ts'),
+				// The declarations the projection's `lib.rs` joins into one file.
 				path.join(repository, 'crates/languages/svelte/typescript_projection/projection.d.ts'),
 				path.join(
 					repository,
 					'crates/languages/svelte/typescript_projection/vendor/svelte-jsx-v4.d.ts',
+				),
+				path.join(
+					repository,
+					'crates/languages/svelte/typescript_projection/vendor/svelte-shims-v4.d.ts',
 				),
 			],
 		}),

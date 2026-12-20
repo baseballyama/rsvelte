@@ -150,7 +150,8 @@ fn typecheck_reads_a_generics_list_that_closes_the_render_function() {
 /// `@tanstack/svelte-form`'s `form.Field` declares one. svelte-check 4.7.8 reports nothing here.
 #[test]
 fn typecheck_infers_a_generic_class_component_from_its_props() {
-    let types = "import type { ComponentConstructorOptions, Snippet, SvelteComponent } from 'svelte';\n\
+    let types = "import type { ComponentConstructorOptions, Snippet, SvelteComponent } \
+        from 'svelte';\n\
         type Props<T> = { items: T[]; children: Snippet<[T]> };\n\
         type Class = new <T>(options: ComponentConstructorOptions<Props<T>>) => SvelteComponent;\n\
         export declare const ui: {\n\
