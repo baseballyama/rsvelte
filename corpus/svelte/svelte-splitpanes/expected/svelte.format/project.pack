@@ -1,0 +1,2169 @@
+# rsvelte pack 1
+=== 389 example/src/routes/+page.svelte	svelte
+<script lang="ts">
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+const url = 'https://orefalo.github.io/svelte-splitpanes/';
+</script>
+
+<h1>Welcome to Svelte-Splitpanes Minimal Demo!</h1>
+<p>
+	Visit <a href={url}>{url}</a>
+	to read the documentation and for more examples.
+</p>
+
+<Splitpanes style="height: 400px;">
+	<Pane>First Pane</Pane>
+	<Pane>Second Pane</Pane>
+</Splitpanes>
+
+=== 36954 src/lib/Splitpanes.svelte	svelte
+<script context="module" lang="ts">
+export const KEY = {};
+
+// Constants for better maintainability
+const DOUBLE_CLICK_TIMEOUT = 500;
+const DRAG_FINISH_DELAY = 100;
+const SIZE_THRESHOLD = 0.1; // Minimum size threshold for calculations
+const FULL_SIZE = 100; // Full percentage size
+
+type ResultType = boolean | { passive: boolean };
+/**
+ * the third argument for event bundler
+ * @see https://github.com/WICG/EventListenerOptions/blob/gh-pages/explainer.md
+ */
+const thirdEventArg = (() => {
+	let result: ResultType = false;
+
+	try {
+		const arg = Object.defineProperty({}, 'passive', {
+			get() {
+				result = { passive: true };
+				return true;
+			}
+		});
+
+		// @ts-expect-error no overload matches
+		window.addEventListener('testpassive', arg, arg);
+
+		// @ts-expect-error no overload matches
+		window.remove('testpassive', arg, arg);
+	} catch (_e) {
+		/* */
+	}
+
+	return result;
+})();
+
+/**
+ * Type guard to check if an event is a TouchEvent.
+ */
+// function isTouchEvent(event: MouseEvent | TouchEvent): event is TouchEvent {
+//   return 'touches' in event;
+// }
+</script>
+
+<script lang="ts">
+import { onMount, onDestroy, setContext, createEventDispatcher, tick, afterUpdate } from 'svelte';
+import { writable } from 'svelte/store';
+import type {
+	IPane,
+	IPaneSizingEvent,
+	SplitContext,
+	PaneInitFunction,
+	ClientCallbacks
+} from '$lib/index.js';
+import GatheringRound from '$lib/internal/GatheringRound.svelte';
+import { browser } from '$lib/internal/env.js';
+import { getDimensionName } from '$lib/internal/utils/sizing.js';
+import {
+	type Position,
+	elementRectWithoutBorder,
+	getGlobalMousePosition,
+	positionDiff,
+	getElementRect
+} from '$lib/internal/utils/position.js';
+import { forEachPartial, sumPartial } from '$lib/internal/utils/array.js';
+import { calcComputedStyle } from '$lib/internal/utils/styling.js';
+
+// TYPE DECLARATIONS ----------------
+
+// type events
+
+// TODO: Pass objects as details for all the events. This is a breaking change, but gives us:
+// * Better typing capabilities of the parameters.
+// * API stability: Adding more parameters will be possible without breaking the API.
+
+// TODO: The readme file isn't correctly describe the `IPaneSizingEvent` stuff - it doesn't return the pane itself.
+//  I suggest to change the event to give the panes themselves or at least their `IPanes`, but this is another breaking change.
+
+// Suggestions for the `TODO` stuff - collect all the breaking changes and perform them after the sizing in pixels,
+//  since this is another (possibly) breaking change already?
+
+// eslint-disable-next-line
+interface $$Events {
+	/**
+	 * When clicking (or touching) a pane.
+	 *
+	 * Returns the clicked pane object with its dimensions.
+	 */
+	'pane-click': CustomEvent<IPane>;
+
+	/**
+	 * Fires when you click a splitter.
+	 *
+	 * Returns the next pane object (with its dimensions) directly after the clicked splitter.
+	 *
+	 * This event is only emitted if dragging did not occur between mousedown and mouseup.
+	 */
+	'splitter-click': CustomEvent<IPane>;
+
+	/**
+	 * Fires when the pane is maximized (ie. typically by double clicking the splitter).
+	 *
+	 * Returns the maximized pane object with its.
+	 */
+	'pane-maximize': CustomEvent<IPane>;
+
+	/**
+	 * Fires when splitpanes is ready.
+	 */
+	ready: CustomEvent<void>;
+
+	/**
+	 * Fires while resizing (on mousemove/touchmove).
+	 *
+	 * Returns the clicked pane object with its dimensions.
+	 */
+	resize: CustomEvent<IPaneSizingEvent[]>;
+
+	/**
+	 * Fires once when the resizing stops after user drag (on mouseup/touchend) or when adding or removing a pane.
+	 *
+	 * Returns the clicked pane object with its dimensions.
+	 */
+	resized: CustomEvent<IPaneSizingEvent[]>;
+
+	/**
+	 * Fires when a pane is added.
+	 */
+	'pane-add': CustomEvent<{
+		/**
+		 * The index of the added pane.
+		 */
+		index: number;
+
+		/**
+		 * The new array of panes after resize.
+		 */
+		panes: IPaneSizingEvent[];
+	}>;
+
+	/**
+	 * Fires when a pane is removed.
+	 */
+	'pane-remove': CustomEvent<{
+		/**
+		 * The removed pane.
+		 */
+		removed: IPane;
+
+		/**
+		 * An array of all the remaining pane objects with their dimensions (after resize).
+		 */
+		panes: IPaneSizingEvent[];
+	}>;
+}
+
+// used to size panes
+interface Sums {
+	prevPanesSize: number;
+	nextPanesSize: number;
+	prevReachedMinPanes: number;
+	nextReachedMinPanes: number;
+}
+
+// PROPS ----------------
+
+//@ts-expect-error undefined not assigned to string
+export let id: string = undefined;
+// horiz or verti?
+export let horizontal = false;
+// when true, moving a splitter can push other panes
+export let pushOtherPanes = true;
+// open/close on double click
+export let dblClickSplitter = true;
+// true if RTL
+export let rtl: boolean | 'auto' = 'auto';
+// true to display the first splitter
+export let firstSplitter = false;
+// css style
+export let style: string | null = null;
+// the splitter theme to use
+export let theme = 'default-theme';
+// css class
+let clazz = '';
+export { clazz as class };
+
+// VARIABLES ----------------
+
+//used to bubble events up
+const dispatch = createEventDispatcher();
+
+// the splitpane component
+let container: HTMLElement;
+// true when component is ready, prevents emitting console warnings on hot reloading.
+let isReady = false;
+// true when pane reset is awaiting for the next tick, to avoid double call to pane reset.
+let isAwaitingPaneReset = false;
+// true after the initial timeout 0 waiting, prevents CSS transitions until then.
+let isAfterInitialTimeoutZero = false;
+// true when mouse is down
+let isMouseDown = false;
+// true when a splitter is being dragged
+let isDragging = false;
+// that's the splitter than is being dragged
+let activeSplitter = -1;
+// that's well the clicked splitter!
+let clickedSplitter = -1;
+// used to detect double clicks
+let timeoutId: NodeJS.Timeout | null;
+// panes per insertion order (pane.index is the order index)
+let panes = new Array<IPane>();
+// passed to the children via the context - writable to ensure proper reactivity
+const isHorizontal = writable<boolean>(horizontal);
+const showFirstSplitter = writable<boolean>(firstSplitter);
+// tells the key of the very first pane, or undefined if not recieved yet
+const veryFirstPaneKey = writable<unknown>(undefined);
+let activeSplitterElement: HTMLElement;
+let activeSplitterDrag: number;
+let ssrPaneDefinedSizeSum = 0;
+let ssrPaneUndefinedSizeCount = 0;
+
+// Cache for drag operations to avoid repeated style calculations
+let cachedContainerStyle: CSSStyleDeclaration | null = null;
+let cachedContainerRect: ReturnType<typeof elementRectWithoutBorder> | null = null;
+let cachedIsRTL = false;
+
+// Cache for splitter size calculations during drag
+// const cachedSplitterSizes: {
+//   activeSplitterSize: number;
+//   totalBefore: number;
+//   totalAfter: number;
+//   totalSplitter: number;
+// } | null = null;
+
+// Request animation frame ID for drag updates
+// let rafId: number | null = null;
+// let pendingDragData: { tdrag: number; containerSize: number } | null = null;
+
+// Snapshot for verifyAndUpdatePanesOrder optimization
+let lastChildrenSnapshot: Element[] = [];
+
+// REACTIVE ----------------
+
+$: $isHorizontal = horizontal;
+$: $showFirstSplitter = firstSplitter;
+
+// used to complete rendering service side (SSR mode)
+function ssrRegisterPaneSize(size: number | null) {
+	if (size === null) {
+		++ssrPaneUndefinedSizeCount;
+	} else {
+		ssrPaneDefinedSizeSum += size;
+	}
+}
+
+const onPaneInit: PaneInitFunction = (_key) => {
+	if ($veryFirstPaneKey === undefined) {
+		$veryFirstPaneKey = _key;
+	}
+
+	return {
+		undefinedPaneInitSize: browser
+			? 0
+			: (FULL_SIZE - ssrPaneDefinedSizeSum) / ssrPaneUndefinedSizeCount
+	};
+};
+
+setContext<SplitContext>(KEY, {
+	showFirstSplitter,
+	veryFirstPaneKey,
+	isHorizontal,
+	ssrRegisterPaneSize: browser ? undefined : ssrRegisterPaneSize,
+	onPaneInit,
+	clientOnly: browser
+		? {
+				onPaneAdd,
+				onPaneRemove
+			}
+		: undefined
+});
+
+/**
+ * Calculates the index of a pane element within its parent container.
+ * Optimized to avoid array allocation by iterating through siblings directly.
+ *
+ * @param paneElement - The HTML element of the pane
+ * @returns The zero-based index of the pane among all pane elements
+ */
+function calculatePaneIndex(paneElement: HTMLElement): number {
+	let index = -1;
+	let currentNode = paneElement.parentNode?.firstChild;
+
+	while (currentNode) {
+		if (
+			currentNode.nodeType === Node.ELEMENT_NODE &&
+			(currentNode as Element).classList.contains('splitpanes__pane')
+		) {
+			index++;
+		}
+		if (currentNode === paneElement) break;
+		currentNode = currentNode.nextSibling;
+	}
+
+	return index;
+}
+
+function onPaneAdd(pane: IPane): ClientCallbacks {
+	// 1. Add pane to array at the same index it was inserted in the <splitpanes> tag.
+	const index = calculatePaneIndex(pane.element);
+
+	if (index === 0) {
+		// Need to update the first pane key, because the first pane can be changed in runtime.
+		$veryFirstPaneKey = pane.key;
+	}
+
+	//inserts pane at proper array index
+	panes.splice(index, 0, pane);
+
+	// reindex panes
+	for (let i = 0; i < panes.length; i++) {
+		panes[i].index = i;
+	}
+
+	if (isReady) {
+		// 2. tick and resize the panes.
+		tickAndResetPaneSizes().then(() => {
+			// 3. Set the pane as ready
+			pane.isReady = true;
+
+			// 4. Fire `pane-add` event.
+			dispatch('pane-add', {
+				index,
+				panes: prepareSizeEvent()
+			});
+		});
+	}
+
+	const paneForward =
+		<T,>(cb: (value: T, pane: IPane) => void, includingFirst = true) =>
+		(value: T) => {
+			if (includingFirst || pane.index > 0) {
+				cb(value, pane);
+			}
+		};
+
+	return {
+		onSplitterDown: paneForward(onMouseDown, false),
+		onSplitterClick: paneForward(onSplitterClick, false),
+		onSplitterDblClick: paneForward(onSplitterDblClick),
+		onPaneClick: paneForward(onPaneClick),
+		reportGivenSizeChange: paneForward(reportGivenSizeChange)
+	};
+}
+
+async function onPaneRemove(key: unknown) {
+	// 1. Remove the pane from array and redo indexes.
+	const index = panes.findIndex((p) => p.key === key);
+
+	// race condition - typically happens when the dev server restarts
+	if (index >= 0) {
+		const removed = panes.splice(index, 1)[0];
+
+		// reindex panes
+		for (let i = 0; i < panes.length; i++) {
+			panes[i].index = i;
+		}
+
+		if (index === 0) {
+			$veryFirstPaneKey = panes.length > 0 ? panes[0].key : undefined;
+		}
+
+		if (isReady) {
+			// 3. tick and resize the panes.
+			await tickAndResetPaneSizes();
+
+			// 4. Fire `pane-remove` event.
+			dispatch('pane-remove', {
+				removed,
+				panes: prepareSizeEvent()
+			});
+		}
+	}
+}
+
+// called by sub-panes
+function onPaneClick(_event: MouseEvent, pane: IPane) {
+	dispatch('pane-click', pane);
+}
+
+function reportGivenSizeChange(newGivenSize: number, pane: IPane) {
+	pane.setSz(newGivenSize);
+	tickAndResetPaneSizes();
+}
+
+onMount(() => {
+	verifyAndUpdatePanesOrder();
+	resetPaneSizes();
+
+	for (let i = 0; i < panes.length; i++) {
+		panes[i].isReady = true;
+	}
+	isReady = true;
+	dispatch('ready');
+
+	setTimeout(() => {
+		isAfterInitialTimeoutZero = true;
+	}, 0);
+});
+
+if (browser) {
+	onDestroy(() => {
+		if (isReady) {
+			// this is to solve an edge case:
+			// when the user starts dragging and the component is destroyed, leaving behind hanging events
+			unbindEvents();
+		}
+
+		// Prevent emitting console warnings on hot reloading.
+		isReady = false;
+	});
+}
+
+afterUpdate(() => {
+	verifyAndUpdatePanesOrder();
+});
+
+// Tells in the current DOM state if we are in RTL direction or not.
+function isRTL(containerComputedStyle?: CSSStyleDeclaration) {
+	if (rtl === 'auto') {
+		// the try catch is to support old browser, flag is preset to false
+		try {
+			return (containerComputedStyle ?? calcComputedStyle(container)).direction === 'rtl';
+		} catch (_err) {
+			// We want application to not crush, but don't care about the message
+		}
+	}
+	// otherwise
+
+	return rtl === true;
+}
+
+function bindEvents() {
+	document.body.style.cursor = $isHorizontal ? 'col-resize' : 'row-resize';
+
+	document.addEventListener('mousemove', onMouseMove, thirdEventArg);
+	document.addEventListener('mouseup', onMouseUp);
+
+	if ('ontouchstart' in window) {
+		document.addEventListener('touchmove', onMouseMove, thirdEventArg);
+		document.addEventListener('touchend', onMouseUp);
+	}
+}
+
+function unbindEvents() {
+	document.body.style.cursor = '';
+
+	document.removeEventListener('mousemove', onMouseMove);
+	document.removeEventListener('mouseup', onMouseUp);
+
+	if ('ontouchstart' in window) {
+		document.removeEventListener('touchmove', onMouseMove);
+		document.removeEventListener('touchend', onMouseUp);
+	}
+}
+
+const isSplitterElement = (node: Node) =>
+	node.nodeType === Node.ELEMENT_NODE &&
+	(node as HTMLElement).classList.contains('splitpanes__splitter');
+
+function getOrientedDiff(drag: Position, elementSize: number, isRTL: boolean): number {
+	let tdrag = drag[horizontal ? 'top' : 'left'];
+	if (isRTL && !horizontal) tdrag = elementSize - tdrag;
+
+	return tdrag;
+}
+
+const getCurrentDimensionName = () => getDimensionName(horizontal);
+
+function onMouseDown(event: TouchEvent | MouseEvent, splitterPane: IPane) {
+	isMouseDown = true;
+	activeSplitter = splitterPane.index;
+
+	splitterPane.setSplitterActive(true);
+	const paneElement = splitterPane.element;
+
+	let activeSplitterNode: Node | null = paneElement;
+	while (activeSplitterNode) {
+		activeSplitterNode = activeSplitterNode.previousSibling;
+		if (activeSplitterNode && isSplitterElement(activeSplitterNode)) {
+			break;
+		}
+	}
+	if (activeSplitterNode === null) {
+		console.error("Splitpane Error: Active splitter wasn't found!");
+		return; // Don't bind move event on error
+	}
+
+	activeSplitterElement = activeSplitterNode as HTMLElement;
+
+	const globalMousePosition = getGlobalMousePosition(event);
+	const splitterRect = getElementRect(activeSplitterElement);
+
+	// Cache container style and dimensions for the drag operation
+	cachedContainerStyle = calcComputedStyle(container);
+	cachedContainerRect = elementRectWithoutBorder(container, cachedContainerStyle);
+	cachedIsRTL = isRTL(cachedContainerStyle);
+
+	activeSplitterDrag = getOrientedDiff(
+		positionDiff(globalMousePosition, splitterRect),
+		splitterRect[getCurrentDimensionName()],
+		cachedIsRTL
+	);
+
+	bindEvents();
+}
+
+function onMouseMove(event: MouseEvent | TouchEvent) {
+	if (isMouseDown && cachedContainerRect) {
+		isDragging = true;
+
+		const globalMousePosition = getGlobalMousePosition(event);
+		// Use cached values to avoid repeated expensive DOM calculations
+		const containerSizeWithoutBorder: number = cachedContainerRect[getCurrentDimensionName()];
+
+		const currentMouseDrag = positionDiff(globalMousePosition, cachedContainerRect);
+		const tdrag = getOrientedDiff(currentMouseDrag, containerSizeWithoutBorder, cachedIsRTL);
+		calculatePanesSize(tdrag, containerSizeWithoutBorder);
+
+		dispatch('resize', prepareSizeEvent());
+	}
+}
+
+function onMouseUp() {
+	if (isDragging) {
+		dispatch('resized', prepareSizeEvent());
+	}
+	isMouseDown = false;
+
+	const pane = panes[activeSplitter];
+	pane.setSplitterActive(false);
+
+	// Clear caches after drag operation
+	cachedContainerStyle = null;
+	cachedContainerRect = null;
+
+	// Keep dragging flag until click event is finished (click happens immediately after mouseup)
+	// in order to prevent emitting `splitter-click` event if splitter was dragged.
+	setTimeout(() => {
+		isDragging = false;
+		unbindEvents();
+	}, DRAG_FINISH_DELAY);
+}
+
+// If touch device, detect double tap manually (2 taps separated by less than 500ms).
+function onSplitterClick(event: MouseEvent, splitterPane: IPane) {
+	if ('ontouchstart' in window) {
+		const splitterIndex = splitterPane.index;
+
+		// Detect splitter double taps if the option is on.
+		if (dblClickSplitter) {
+			if (clickedSplitter === splitterIndex) {
+				if (timeoutId) clearTimeout(timeoutId);
+				timeoutId = null;
+				onSplitterDblClick(event, splitterPane);
+				clickedSplitter = -1; // Reset for the next tap check.
+			} else {
+				clickedSplitter = splitterIndex;
+				timeoutId = setTimeout(() => {
+					clickedSplitter = -1;
+				}, DOUBLE_CLICK_TIMEOUT);
+			}
+		}
+	}
+
+	if (!isDragging) dispatch('splitter-click', splitterPane);
+}
+
+// On splitter dbl click or dbl tap maximize this pane.
+function onSplitterDblClick(_event: MouseEvent, splitterPane: IPane) {
+	if (dblClickSplitter) {
+		const splitterIndex = splitterPane.index;
+
+		let totalMinSizes = 0;
+		for (let i = 0; i < panes.length; i++) {
+			const pane = panes[i];
+			if (i !== splitterIndex) {
+				totalMinSizes += pane.min();
+			}
+		}
+
+		const maxExtendedSize = Math.min(Math.max(0, FULL_SIZE - totalMinSizes), splitterPane.max());
+
+		const totalMaxExtendedPlusMinSizes = totalMinSizes + maxExtendedSize;
+		if (totalMaxExtendedPlusMinSizes >= FULL_SIZE) {
+			// put everything to the minimum, and in the splitterPane put the rest of the size
+			for (let i = 0; i < panes.length; i++) {
+				const pane = panes[i];
+				if (pane !== splitterPane) {
+					pane.setSz(pane.min());
+				} else {
+					pane.setSz(FULL_SIZE - totalMinSizes);
+				}
+			}
+		} else {
+			// notice that in this case, we can conclude that `panes.length >= 2`
+
+			// put splitterPane to the maximum (the actual one), and the normal panes to the minimum,
+			//  and give the spare to left pane (or to the right pane, if the splitterPane is the first pane)
+			// if this spare size is beyond the pane maximum, need to pass it along to the other panes
+
+			let leftSpare = FULL_SIZE - totalMaxExtendedPlusMinSizes;
+
+			splitterPane.setSz(maxExtendedSize);
+
+			const giveBest = (pane: IPane) => {
+				const min = pane.min();
+				const max = pane.max();
+
+				const szExtra = Math.min(Math.max(0, leftSpare), max - min);
+				pane.setSz(min + szExtra);
+				leftSpare -= szExtra;
+			};
+
+			// go backward and give the most size as we can
+			for (let i = splitterIndex - 1; i >= 0; i--) giveBest(panes[i]);
+
+			// go forward and give the most size as we can
+			for (let i = splitterIndex + 1; i < panes.length; i++) giveBest(panes[i]);
+
+			// at the end of the process, we must have that `leftSpare` is 0
+			if (leftSpare !== 0) {
+				console.warn(
+					'Splitpanes: there is a left spare size after computation of splitter double click, which means there are issues on the size constains of the panes.'
+				);
+			}
+		}
+
+		dispatch('pane-maximize', splitterPane);
+		dispatch('resized', prepareSizeEvent());
+	}
+	// onMouseUp might not be called on the second click, so update the mouse state.
+	// TODO: Should also check and unbind events, but better IMO to not bind&unbind on every click, so ignored for now.
+	isMouseDown = false;
+}
+
+const prepareSizeEvent = (): IPaneSizingEvent[] =>
+	panes.map((pane) => ({
+		min: pane.min(),
+		max: pane.max(),
+		size: pane.sz(),
+		snap: pane.snap()
+	}));
+
+/**
+ * Returns the drag percentage of the splitter relative to the 2 parts it's inbetween, meaning the ratio between
+ *  the size that all the panes before the splitter consumes (ignoring other splitters size) and the total size of the container.
+ */
+function getCurrentDragPercentage(tdrag: number, containerSizeWithoutBorder: number) {
+	// Here we want the splitter size **including the borders**.
+	// We need to use `Element.getBoundingClientRect()` and not `Element.clientWidth` and `Element.clientHeight`,
+	//  bacause the latter round the number of pixels to integer, and additionally, they don't include the borders.
+	const splitterSize = (node: Node) =>
+		getElementRect(node as HTMLElement)[getCurrentDimensionName()];
+
+	const activeSplitterSize = splitterSize(activeSplitterElement);
+
+	let splittersTotalSizeBefore = 0;
+	let currentBeforeNode = activeSplitterElement.previousSibling;
+	while (currentBeforeNode) {
+		if (isSplitterElement(currentBeforeNode)) {
+			splittersTotalSizeBefore += splitterSize(currentBeforeNode);
+		}
+		currentBeforeNode = currentBeforeNode.previousSibling;
+	}
+
+	let splittersTotalSizeAfter = 0;
+	let currentAfterNode = activeSplitterElement.nextSibling;
+	while (currentAfterNode) {
+		if (isSplitterElement(currentAfterNode)) {
+			splittersTotalSizeAfter += splitterSize(currentAfterNode);
+		}
+		currentAfterNode = currentAfterNode.nextSibling;
+	}
+
+	const totalSplitterBefore = splittersTotalSizeBefore + activeSplitterDrag;
+	const totalSplitter = splittersTotalSizeBefore + activeSplitterSize + splittersTotalSizeAfter;
+
+	// An explanation to the mathematical computation:
+	//
+	// Let's start with the case of only two panes. If we mark the first pane size in prec
+	//  (thinking about it as a number between 0 to 1) as `x`, we'll get that the size of the left pane in pixels will be:
+	// `x*containerSizeWithoutBorder - x*totalSplitter = x*(containerSizeWithoutBorder - totalSplitter)`
+	// Since we want that the total size in pixels before the user mouse pointer will be `tdrag`, and we need to add the
+	//  size of the splitter itself that is before the mouse pointer, we get the equation:
+	// `x*(containerSizeWithoutBorder - totalSplitter) + activeSplitterDrag = tdrag`
+	//
+	// Now in the general case when we have many panes before the splitter, mark their precentages
+	//  (again, thinking about it as a number between 0 to 1) by x1,x2,...,xn we'll get the equation:
+	// `(x1 + ... + xn)*(containerSizeWithoutBorder - totalSplitter) + totalSplitterBefore = tdrag`
+	// And solving it yeild the answer:
+	// `x1 + ... + xn = (tdrag - totalSplitterBefore) / (containerSizeWithoutBorder - totalSplitter)`
+
+	return ((tdrag - totalSplitterBefore) / (containerSizeWithoutBorder - totalSplitter)) * FULL_SIZE;
+}
+
+/**
+ * Called when slitters are moving to adjust pane sizes
+ */
+function calculatePanesSize(tdrag: number, containerSizeWithoutBorder: number) {
+	let paneBeforeIndex = activeSplitter - 1;
+	let paneBefore = panes[paneBeforeIndex];
+
+	let paneAfterIndex = activeSplitter;
+	let paneAfter = panes[paneAfterIndex];
+
+	let sums: Sums = {
+		prevPanesSize: sumPrevPanesSize(paneBeforeIndex),
+		nextPanesSize: sumNextPanesSize(paneAfterIndex),
+		prevReachedMinPanes: 0,
+		nextReachedMinPanes: 0
+	};
+
+	// If not pushing other panes, panes to resize are right before and right after splitter.
+	const minDrag = 0 + (pushOtherPanes ? 0 : sums.prevPanesSize);
+	const maxDrag = 100 - (pushOtherPanes ? 0 : sums.nextPanesSize);
+
+	// Calculate drag percentage
+	const mouseDragPercentage = Math.max(
+		Math.min(getCurrentDragPercentage(tdrag, containerSizeWithoutBorder), maxDrag),
+		minDrag
+	);
+
+	// Handle snap
+	const paneBeforeSnap = sums.prevPanesSize + paneBefore.min() + paneBefore.snap();
+
+	const paneAfterSnap = 100 - (sums.nextPanesSize + paneAfter.min() + paneAfter.snap());
+
+	let dragPercentage = mouseDragPercentage;
+	let snapped = false;
+
+	if (mouseDragPercentage <= paneBeforeSnap) {
+		if (mouseDragPercentage > sums.prevPanesSize + paneBefore.min()) {
+			dragPercentage = Math.max(
+				paneBefore.min() + sums.prevPanesSize,
+				100 - (paneAfter.max() + sums.nextPanesSize)
+			);
+			snapped = true;
+		}
+	} else if (mouseDragPercentage >= paneAfterSnap) {
+		if (mouseDragPercentage < 100 - sums.nextPanesSize - paneAfter.min()) {
+			dragPercentage = Math.min(
+				100 - (paneAfter.min() + sums.nextPanesSize),
+				paneBefore.max() + sums.prevPanesSize
+			);
+			snapped = true;
+		}
+	}
+
+	const paneBeforeMaxReached =
+		paneBefore.max() < 100 && dragPercentage >= paneBefore.max() + sums.prevPanesSize;
+	const paneAfterMaxReached =
+		paneAfter.max() < 100 && dragPercentage <= 100 - (paneAfter.max() + sums.nextPanesSize);
+	// Prevent dragging beyond pane max.
+	if (paneBeforeMaxReached || paneAfterMaxReached) {
+		if (paneBeforeMaxReached) {
+			paneBefore.setSz(paneBefore.max());
+			paneAfter.setSz(
+				Math.max(100 - paneBefore.max() - sums.prevPanesSize - sums.nextPanesSize, 0)
+			);
+		} else {
+			paneBefore.setSz(
+				Math.max(100 - paneAfter.max() - sums.prevPanesSize - sums.nextPanesSize, 0)
+			);
+			paneAfter.setSz(paneAfter.max());
+		}
+	} else {
+		// When pushOtherPanes = true, find the closest expanded pane on each side of the splitter.
+		// TODO: Bug: This should work also when removing `!snapped` condition, but it's not!
+		//   To reproduce, reload the example page and see the example "Min & max with snap".
+		//   It gets wrongly pushed when try to snap on the initial dragging of the first splitter to the right.
+		if (pushOtherPanes && !snapped) {
+			const vars = doPushOtherPanes(sums, dragPercentage);
+			if (!vars) {
+				//		setAllPaneDimensions();
+				return; // Prevent other calculation.
+			}
+			({ sums, paneBeforeIndex, paneAfterIndex } = vars);
+			paneBefore = panes[paneBeforeIndex];
+			paneAfter = panes[paneAfterIndex];
+		}
+
+		if (typeof paneBeforeIndex === 'number') {
+			paneBefore.setSz(
+				Math.min(
+					Math.max(
+						dragPercentage - sums.prevPanesSize - sums.prevReachedMinPanes,
+						paneBefore.min()
+					),
+					paneBefore.max()
+				)
+			);
+		}
+		if (typeof paneAfterIndex === 'number') {
+			paneAfter.setSz(
+				Math.min(
+					Math.max(
+						100 - dragPercentage - sums.nextPanesSize - sums.nextReachedMinPanes,
+						paneAfter.min()
+					),
+					paneAfter.max()
+				)
+			);
+		}
+	}
+}
+
+function doPushOtherPanes(sums: Sums, dragPercentage: number) {
+	const splitterIndex = activeSplitter - 1;
+	let paneBeforeIndex: number | undefined = splitterIndex;
+	let paneAfterIndex: number | undefined = splitterIndex + 1;
+	// Pushing Down.
+	// Going smaller than the current pane min size: take the previous expanded pane.
+	if (dragPercentage < sums.prevPanesSize + panes[paneBeforeIndex].min()) {
+		paneBeforeIndex = findPrevExpandedPane(splitterIndex)?.index;
+
+		sums.prevReachedMinPanes = 0;
+
+		if (paneBeforeIndex === undefined) {
+			// If nothing else to push down, cancel dragging.
+			sums.prevPanesSize = 0;
+			panes[0].setSz(panes[0].min());
+			forEachPartial(panes, 1, splitterIndex + 1, (pane: IPane) => {
+				pane.setSz(pane.min());
+				sums.prevReachedMinPanes += pane.min();
+			});
+
+			panes[paneAfterIndex].setSz(
+				100 - sums.prevReachedMinPanes - panes[0].min() - sums.prevPanesSize - sums.nextPanesSize
+			);
+			return null;
+		} else {
+			// If pushing a n-2 or less pane, from splitter, then make sure all in between is at min size.
+			if (paneBeforeIndex < splitterIndex) {
+				forEachPartial(panes, paneBeforeIndex + 1, splitterIndex + 1, (pane: IPane) => {
+					pane.setSz(pane.min());
+					sums.prevReachedMinPanes += pane.min();
+				});
+			}
+			sums.prevPanesSize = sumPrevPanesSize(paneBeforeIndex);
+		}
+	}
+	// Pushing Up.
+	// Pushing up beyond min size is reached: take the next expanded pane.
+	if (dragPercentage > 100 - sums.nextPanesSize - panes[paneAfterIndex].min()) {
+		paneAfterIndex = findNextExpandedPane(splitterIndex)?.index;
+		if (paneBeforeIndex === undefined) console.log('Yep undefined paneAfterIndex');
+		sums.nextReachedMinPanes = 0;
+
+		if (paneAfterIndex === undefined) {
+			// If nothing else to push up, cancel dragging.
+			sums.nextPanesSize = 0;
+
+			const panesCount = panes.length;
+			panes[panesCount - 1].setSz(panes[panesCount - 1].min());
+
+			forEachPartial(panes, splitterIndex + 1, panesCount - 1, (pane) => {
+				pane.setSz(pane.min());
+				sums.nextReachedMinPanes += pane.min();
+			});
+
+			panes[paneBeforeIndex].setSz(
+				100 -
+					sums.prevPanesSize -
+					sums.nextReachedMinPanes -
+					panes[panesCount - 1].min() -
+					sums.nextPanesSize
+			);
+			return null;
+		} else {
+			// If pushing a n+2 or more pane, from splitter, then make sure all in between is at min size.
+			if (paneAfterIndex > splitterIndex + 1) {
+				forEachPartial(panes, splitterIndex + 1, paneAfterIndex, (pane: IPane) => {
+					pane.setSz(pane.min());
+					sums.nextReachedMinPanes += pane.min();
+				});
+			}
+			sums.nextPanesSize = sumNextPanesSize(paneAfterIndex);
+		}
+	}
+	return { sums, paneBeforeIndex, paneAfterIndex };
+}
+
+const getSizeOfPane = (pane: IPane) => pane.sz();
+const sumPrevPanesSize = (splitterIndex: number) =>
+	sumPartial(panes, 0, splitterIndex, getSizeOfPane);
+const sumNextPanesSize = (splitterIndex: number) =>
+	sumPartial(panes, splitterIndex + 1, panes.length, getSizeOfPane);
+
+// Return the previous pane from siblings which has a size (width for vert or height for horz) of more than 0.
+const findPrevExpandedPane = (splitterIndex: number): IPane | undefined =>
+	[...panes].reverse().find((p) => p.index < splitterIndex && p.sz() > p.min());
+
+// Return the next pane from siblings which has a size (width for vert or height for horz) of more than 0.
+const findNextExpandedPane = (splitterIndex: number): IPane | undefined =>
+	panes.find((p) => p.index > splitterIndex + 1 && p.sz() > p.min());
+
+async function tickAndResetPaneSizes() {
+	isAwaitingPaneReset = true;
+	await tick();
+
+	if (isAwaitingPaneReset) {
+		resetPaneSizes();
+		isAwaitingPaneReset = false;
+	}
+}
+
+/**
+ *
+ * @param addedPane
+ * @param removedPane
+ */
+function resetPaneSizes() {
+	equalize();
+
+	if (isReady) dispatch('resized', prepareSizeEvent());
+}
+
+function equalize() {
+	// Escape the function on the edge case that there is not even a single pane
+	if (panes.length === 0) {
+		return;
+	}
+	// otherwise
+
+	const panesCount = panes.length;
+	let leftToAllocate = 100;
+	let definedSizesCount = 0;
+	let undefinedSizesNotReadyCount = 0;
+	let undefinedSizesSum = 0;
+	const ungrowable: IPane[] = [];
+	const unshrinkable: IPane[] = [];
+
+	for (let i = 0; i < panesCount; i++) {
+		const pane = panes[i];
+		const sz = pane.sz();
+		if (pane.givenSize === null) {
+			if (pane.isReady) {
+				undefinedSizesSum += sz;
+				if (sz >= pane.max()) ungrowable.push(pane);
+				if (sz <= pane.min()) unshrinkable.push(pane);
+			} else {
+				undefinedSizesNotReadyCount += 1;
+			}
+		} else {
+			// if the size is defined, we don't modify its size at all
+			leftToAllocate -= sz;
+			definedSizesCount++;
+			ungrowable.push(pane);
+			unshrinkable.push(pane);
+		}
+	}
+
+	const undefinedSizesCount = panesCount - definedSizesCount;
+	const undefinedSizesReadyCount = undefinedSizesCount - undefinedSizesNotReadyCount;
+
+	// the proportion of the newly added panes
+	let undefinedSizesNotReadySz: number;
+	let undefinedScaleFactor: number;
+	if (undefinedSizesReadyCount > 0) {
+		// if has undefined sizes panes that are ready:
+		undefinedSizesNotReadySz = undefinedSizesSum / undefinedSizesReadyCount;
+		if (undefinedSizesNotReadySz > SIZE_THRESHOLD && leftToAllocate > SIZE_THRESHOLD) {
+			undefinedSizesSum += undefinedSizesNotReadyCount * undefinedSizesNotReadySz;
+			undefinedScaleFactor = leftToAllocate / undefinedSizesSum;
+		} else {
+			// when the size of the ready undefined panes shares are negligible, need to set the not ready
+			//  undefined one to size 0, for being "proportional" to negligible sizes
+			undefinedSizesNotReadySz = 0;
+			undefinedScaleFactor = 1;
+		}
+	} else {
+		// otherwise, divide the space of the undefined sizes panes equally:
+		undefinedSizesNotReadySz = leftToAllocate / undefinedSizesCount;
+		undefinedScaleFactor = 1;
+	}
+
+	// whenever `leftToAllocate` or `undefinedSizesSum` aren't negligible, need to adjact the sizes
+	if (leftToAllocate + undefinedSizesSum > SIZE_THRESHOLD) {
+		leftToAllocate = 100; // reset the space calculation
+
+		for (let i = 0; i < panesCount; i++) {
+			const pane = panes[i];
+			if (!(typeof pane.givenSize === 'number')) {
+				// add the proportion of the newly added pane if has undefined size
+				const currentSz = pane.isReady ? pane.sz() : undefinedSizesNotReadySz;
+				const sz = Math.max(Math.min(currentSz * undefinedScaleFactor, pane.max()), pane.min());
+				pane.setSz(sz);
+			}
+			leftToAllocate -= pane.sz();
+		}
+
+		// since we multiply by scaling, there might be left space that is needed to be saturated
+		if (Math.abs(leftToAllocate) > SIZE_THRESHOLD) {
+			leftToAllocate = readjustSizes(leftToAllocate, ungrowable, unshrinkable);
+		}
+	}
+
+	if (!isFinite(leftToAllocate)) {
+		console.warn('Splitpanes: Internal error, sizes might be NaN as a result.');
+	} else if (Math.abs(leftToAllocate) > SIZE_THRESHOLD) {
+		console.warn('Splitpanes: Could not resize panes correctly due to their constraints.');
+	}
+}
+
+// Second loop to adjust sizes now that we know more about the panes constraints.
+function readjustSizes(
+	leftToAllocate: number,
+	ungrowable: Array<IPane>,
+	unshrinkable: Array<IPane>
+): number {
+	const panesCount = panes.length;
+	const panesSizableCount =
+		panesCount - (leftToAllocate > 0 ? ungrowable.length : unshrinkable.length);
+	if (panesSizableCount <= 0) {
+		return leftToAllocate;
+	}
+
+	const equalSpaceToAllocate = leftToAllocate / panesSizableCount;
+
+	if (panes.length === 1) {
+		panes[0].setSz(100);
+		leftToAllocate = 0;
+	} else
+		for (let i = 0; i < panes.length; i++) {
+			const pane = panes[i];
+			const sz = pane.sz();
+			if (leftToAllocate > 0 && !ungrowable.includes(pane)) {
+				// Need to diff the size before and after to get the exact allocated space.
+				const newPaneSize = Math.max(Math.min(sz + equalSpaceToAllocate, pane.max()), pane.min());
+				const allocated = newPaneSize - sz;
+				leftToAllocate -= allocated;
+				pane.setSz(newPaneSize);
+			} else if (!unshrinkable.includes(pane)) {
+				// Need to diff the size before and after to get the exact allocated space.
+				const newPaneSize = Math.max(Math.min(sz + equalSpaceToAllocate, pane.max()), pane.min());
+				const allocated = newPaneSize - sz;
+				leftToAllocate -= allocated;
+				pane.setSz(newPaneSize);
+			}
+		}
+
+	return leftToAllocate;
+}
+
+/**
+ * Checks that <Splitpanes> is composed of <Pane>, and verify that the panes are still in the right order,
+ * and if not update the internal order.
+ *
+ * Optimized with early exit guards to avoid unnecessary DOM iterations.
+ */
+function verifyAndUpdatePanesOrder() {
+	if (!container) {
+		return;
+	}
+
+	const { children } = container;
+
+	// Quick check: if length hasn't changed and first/last elements are same, skip
+	if (
+		children.length === lastChildrenSnapshot.length &&
+		children.length > 0 &&
+		children[0] === lastChildrenSnapshot[0] &&
+		children[children.length - 1] === lastChildrenSnapshot[children.length - 1]
+	) {
+		return; // No changes detected
+	}
+
+	let currentPaneIndex = 0;
+	let needReorder = false;
+
+	for (let i = 0; i < children.length; i++) {
+		const child = children.item(i) as Element;
+		const isPane = child.classList.contains('splitpanes__pane');
+		const isSplitter = child.classList.contains('splitpanes__splitter');
+
+		// Node is not a Pane or a splitter: remove it.
+		if (!isPane && !isSplitter) {
+			child.parentNode?.removeChild(child); // el.remove() doesn't work on IE11.
+			console.warn(
+				'Splitpanes: Only <Pane> elements are allowed at the root of <Splitpanes>. One of your DOM nodes was removed.'
+			);
+			lastChildrenSnapshot = Array.from(children);
+			return;
+		} else if (isPane) {
+			if (!needReorder && panes[currentPaneIndex]?.element !== child) {
+				needReorder = true;
+			}
+
+			currentPaneIndex++;
+		}
+	}
+
+	if (needReorder) {
+		const newPanes = [];
+
+		for (let i = 0; i < children.length; i++) {
+			const child = children.item(i);
+			const isPane = child?.classList.contains('splitpanes__pane');
+			if (isPane) {
+				const pane = panes.find((pane) => pane.element === child);
+				if (pane) {
+					pane.index = newPanes.length;
+					newPanes.push(pane);
+				} else {
+					console.warn("Splitpanes: Internal error - found a <Pane> elements which isn't tracked.");
+				}
+			}
+		}
+
+		panes = newPanes;
+		$veryFirstPaneKey = panes.length > 0 ? panes[0].key : undefined;
+	}
+
+	// Update snapshot after verification
+	lastChildrenSnapshot = Array.from(children);
+}
+</script>
+
+<div
+	{id}
+	bind:this={container}
+	class={`splitpanes ${theme || ''} ${clazz || ''}`}
+	class:splitpanes--horizontal={horizontal}
+	class:splitpanes--vertical={!horizontal}
+	class:splitpanes--dragging={isMouseDown || isDragging}
+	class:splitpanes--freeze={!isAfterInitialTimeoutZero}
+	{style}
+>
+	{#if !browser}
+		<GatheringRound><slot /></GatheringRound>
+	{/if}
+	<slot />
+</div>
+
+<style global lang="scss">
+@use 'internal/default-theme';
+
+div.splitpanes--horizontal.splitpanes--dragging {
+	cursor: row-resize;
+}
+div.splitpanes--vertical.splitpanes--dragging {
+	cursor: col-resize;
+}
+
+.splitpanes {
+	display: flex;
+	width: 100%;
+	height: 100%;
+	&--vertical {
+		flex-direction: row;
+	}
+	&--horizontal {
+		flex-direction: column;
+	}
+	&--dragging * {
+		user-select: none;
+	}
+	&__pane {
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		.splitpanes--vertical & {
+			transition: width 0.2s ease-out;
+		}
+		.splitpanes--horizontal & {
+			transition: height 0.2s ease-out;
+		}
+
+		/** Add also a direct child selector, for dealing with specifity of nested splitpanes transition.
+			    This issue was happening in the examples on nested splitpanes, vertical inside horizontal.
+			    I think it's better to keep also the previous CSS selector for (potential) old browser compatibility.
+			  */
+		.splitpanes--vertical > & {
+			transition: width 0.2s ease-out;
+		}
+		.splitpanes--horizontal > & {
+			transition: height 0.2s ease-out;
+		}
+
+		.splitpanes--dragging & {
+			transition: none;
+			pointer-events: none;
+		}
+
+		.splitpanes--freeze & {
+			transition: none;
+		}
+	}
+	// Disable default zoom behavior on touch device when double tapping splitter.
+	&__splitter {
+		touch-action: none;
+	}
+	&--vertical > .splitpanes__splitter {
+		min-width: 1px;
+	}
+	&--horizontal > .splitpanes__splitter {
+		min-height: 1px;
+	}
+}
+</style>
+
+=== 188 src/lib/internal/GatheringRound.svelte	svelte
+<script lang="ts" context="module">
+export const gatheringKey = {};
+</script>
+
+<script lang="ts">
+import { setContext } from 'svelte';
+
+setContext(gatheringKey, true);
+</script>
+
+<slot />
+
+=== 4381 src/routes/+layout.svelte	svelte
+<script lang="ts">
+import { page } from '$app/state';
+import theme from 'svelte-highlight/styles/night-owl';
+import Contents, { type Section } from '$comp/Contents.svelte';
+import RTLToggle from '$comp/RTLToggle.svelte';
+import { pathIsCurrent } from './pathUtils';
+import { asset } from '$app/paths';
+
+let isRTL = false;
+
+const sections: Section[] = [
+	{
+		title: 'Getting started',
+		pages: [{ title: 'Introduction', path: '' }]
+	},
+	{
+		title: 'General Examples',
+		pages: [
+			{ title: 'Min-Max', path: 'examples/min-max' },
+			{ title: 'Default Size', path: 'examples/default-size' },
+			{ title: 'Disable Double Click', path: 'examples/disable-dbl-click' },
+			{ title: 'Lock Layout', path: 'examples/lock-layout' },
+			{ title: 'Push Other Panes', path: 'examples/push-other-panes' },
+			{ title: 'Add Remove Panes', path: 'examples/add-remove-panes' },
+			{ title: 'Reordering Panes', path: 'examples/reordering-panes' },
+			{ title: 'ChangeOrientation', path: 'examples/change-orientation' },
+			{ title: 'Prog Resize', path: 'examples/prog-resize' },
+			{ title: 'Toggle Panes', path: 'examples/toggle-panes' },
+			{ title: 'Listen To Events', path: 'examples/listen-to-events' }
+		]
+	},
+	{
+		title: 'Snap',
+		pages: [
+			{ title: 'Simple Snap', path: 'examples/snap/simple' },
+			{ title: 'Middle Snap', path: 'examples/snap/middle' },
+			{ title: 'Min-Max Snap', path: 'examples/snap/min-max' }
+		]
+	},
+	{
+		title: 'Styling',
+		pages: [
+			{ title: 'Style Splitters', path: 'examples/styling/splitters' },
+			{ title: 'App Layout', path: 'examples/styling/app-layout' }
+		]
+	}
+];
+
+const pages = sections.map((section) => section.pages).flat();
+const pageIdx = pages.findIndex(({ path }) => pathIsCurrent(path, page));
+const curPage = pageIdx >= 0 ? pages[pageIdx] : undefined;
+// const prevPage = pageIdx >= 1 ? pages[pageIdx - 1] : undefined;
+// const nextPage = pageIdx >= 0 && pageIdx < pages.length - 1 ? pages[pageIdx + 1] : undefined;
+</script>
+
+<svelte:head>
+	<title>Svelte-Splitpanes{curPage ? ` - ${curPage.title}` : ''}</title>
+	<meta name="description" content="A Fantastic pane splitter for Svelte" />
+	{@html theme}
+</svelte:head>
+
+<div class="page-container">
+	<div role="presentation" class="toc-container-space"></div>
+
+	<main class:rtl-containers={isRTL}>
+		<slot />
+	</main>
+
+	<div class="toc-container">
+		<div role="presentation" class="toc-contents-wrap">
+			<h1 class="toc-head">
+				<img src={asset('/favicon.svg')} alt="Icon" width="30" height="30" />
+				Svelte-Splitpane
+			</h1>
+			<Contents contents={sections} />
+		</div>
+
+		<RTLToggle bind:isRTL />
+	</div>
+</div>
+
+<style>
+:global(body) {
+	font-family: Helvetica, Arial, sans-serif;
+	color: rgba(116, 103, 103);
+	margin: 0;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+
+:global(h1 h2) {
+	color: #000;
+}
+
+:global(p) {
+	color: #999;
+	font-size: medium;
+	padding-top: 1em;
+	padding-bottom: 1em;
+	font-style: italic;
+}
+
+:global(.splitpanes__pane) {
+	justify-content: center;
+	align-items: center;
+	color: rgba(106, 106, 106, 0.6);
+	display: flex;
+	position: relative;
+	font-size: 3em;
+}
+
+:global(em.specs) {
+	font-size: 0.2em;
+	line-height: 1;
+	position: absolute;
+	color: #bbb;
+	bottom: 0.5em;
+	left: 0;
+	right: 0;
+	text-align: center;
+	font-size: 0.5em;
+}
+
+/* additional styling to the code area */
+:global(code.hljs) {
+	tab-size: 4;
+}
+
+.page-container {
+	display: table;
+	font-size: 14px;
+	width: 100%;
+}
+
+main {
+	max-width: 1150px;
+	margin-left: auto;
+	margin-right: auto;
+	padding: 10px;
+	overflow-x: auto;
+}
+
+.rtl-containers :global(.splitpanes) {
+	direction: rtl;
+}
+
+.toc-container-space {
+	display: none;
+}
+
+.toc-container {
+	display: flex;
+	flex-flow: column-reverse nowrap;
+	background: rgb(247, 250, 253);
+	color: rgb(65, 65, 72);
+}
+
+.toc-head {
+	display: flex;
+	flex-flow: row nowrap;
+	gap: 8px;
+	padding-left: 10px;
+}
+
+@media (min-width: 832px) {
+	.page-container {
+		display: flex;
+		flex-flow: row nowrap;
+	}
+
+	.toc-container-space {
+		display: block;
+		min-width: 300px;
+		width: 300px;
+		height: 100vh;
+		margin: auto 0;
+	}
+
+	main {
+		flex-grow: 1;
+	}
+
+	.toc-container {
+		flex-direction: column;
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 300px;
+		height: 100vh;
+	}
+
+	.toc-contents-wrap {
+		overflow-x: hidden;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+		padding: 10px;
+	}
+}
+</style>
+
+=== 1191 src/routes/+page.svelte	svelte
+<script lang="ts">
+import { asset, resolve } from '$app/paths';
+import { page } from '$app/state';
+const origin = page.url.origin;
+</script>
+
+<h1>Welcome to Svelte-Splitpane demo!</h1>
+
+<a href="https://github.com/orefalo/svelte-splitpanes">
+	https://github.com/orefalo/svelte-splitpanes
+</a>
+
+<h2>Features</h2>
+
+<a href={origin + resolve('/minified-size')}>
+	<img alt="Minified Size" src={origin + asset('/minified-size-badge.svg')} />
+</a>
+
+<ul>
+	<li>Support both dynamic horizontal and vertical splits</li>
+	<li>Support defaults, min and max sizes</li>
+	<li>Support multiple splits</li>
+	<li>Support lifecyle events</li>
+	<li>Support custom divider size or overlay</li>
+	<li>Support splitter pane pushing</li>
+	<li>Support RTL rendering with auto-detection</li>
+	<li>Support first splitter on/off</li>
+	<li>Support pane toggle</li>
+	<li>Support edge snapping</li>
+	<li>Support programmatic resizing and two-way size binding</li>
+	<li>Support programmatic panes add/remove</li>
+	<li>Support programmatic panes reordering by Svelte keyed each blocks</li>
+	<li>Support for legacy browser such as IE 11</li>
+	<li>Support for touch devices</li>
+	<li>Sveltekit & Typescript friendly</li>
+</ul>
+
+=== 207 src/routes/examples/add-remove-panes/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Adding and removing panes programmatically</h2>
+
+<ExampleArea {example} />
+
+=== 505 src/routes/examples/change-orientation/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Change orientation & first splitter</h2>
+<p>
+	When changing direction, all the panes current width or height will flip to adapt to the new
+	layout.
+</p>
+<p>
+	Showing the first splitter is an option which allows user to double click the splitter to maximize
+	the next pane.
+	<br />
+	The first splitter does not allow to resize the next pane.
+</p>
+
+<ExampleArea {example} />
+
+=== 613 src/routes/examples/change-orientation/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+import Button from '$comp/Button.svelte';
+
+let horizontal = false;
+let firstSplitter = false;
+</script>
+
+<Button
+	on:click={() => {
+		horizontal = !horizontal;
+	}}
+>
+	{horizontal ? 'Turn to Vertical' : 'Turn to Horizontal'}
+</Button>
+<Button
+	on:click={() => {
+		firstSplitter = !firstSplitter;
+	}}
+>
+	{firstSplitter ? 'Hide first splitter' : 'Show first Splitter'}
+</Button>
+<Splitpanes style="height: 400px" {firstSplitter} {horizontal}>
+	{#each { length: 3 } as _, i}
+		<Pane minSize={5}>
+			<span>{i + 1}</span>
+		</Pane>
+	{/each}
+</Splitpanes>
+
+=== 353 src/routes/examples/default-size/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes horizontal style="height: 400px">
+	<Pane size={65}>
+		<span>1</span>
+		<p>Default size of 65%</p>
+	</Pane>
+	<Pane size={10}>
+		<span>2</span>
+		<p>Default size of 10%</p>
+	</Pane>
+	<Pane size={25}>
+		<span>3</span>
+		<p>Default size of 25%</p>
+	</Pane>
+</Splitpanes>
+
+=== 327 src/routes/examples/disable-dbl-click/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+import example from './code.svelte?example';
+</script>
+
+<h2>Disable double click</h2>
+<p>
+	By default, double clicking the splitter will expand its nearest pane. In this example, we
+	demonstrate how to turn this feature OFF
+</p>
+
+<ExampleArea {example} />
+
+=== 334 src/routes/examples/disable-dbl-click/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes horizontal style="height: 400px" dblClickSplitter={false}>
+	<Pane size={33}>
+		<span>1</span>
+	</Pane>
+	<Pane size={33}>
+		<p>Note how double clicking has no resizing effects..</p>
+	</Pane>
+	<Pane size={34}>
+		<span>3</span>
+	</Pane>
+</Splitpanes>
+
+=== 1342 src/routes/examples/listen-to-events/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Listening to emitted events</h2>
+
+<p>Here is the list of events that are emitted from splitpanes:</p>
+
+<ul>
+	<li>ready has no parameter and fires when splitpanes is ready</li>
+	<li>
+		resize fires while resizing (on mousemove/touchmove) and returns an array of all the panes
+		objects with their dimensions
+	</li>
+	<li>
+		resized fires once when the resizing stops after user drag (on mouseup/touchend). it returns an
+		array of all the panes objects with their dimensions. The event also fires after adding or
+		removing a pane.
+	</li>
+	<li>pane-click returns the clicked pane object with its dimensions.</li>
+	<li>pane-maximize returns the maximized pane object with its dimensions.</li>
+	<li>
+		pane-add returns an object containing the index of the added pane and the new array of panes
+		after resize.
+	</li>
+	<li>
+		pane-remove returns an object containing the removed pane and an array of all the remaining
+		panes objects with their dimensions after resize.
+	</li>
+	<li>
+		splitter-click returns the next pane object (with its dimensions) directly after the clicked
+		splitter. This event is only emitted if dragging did not occur between mousedown and mouseup.
+	</li>
+</ul>
+
+<ExampleArea {example} />
+
+=== 870 src/routes/examples/listen-to-events/code.svelte	svelte
+<script lang="ts">
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+import TextArea from '$comp/TextAreaAutosize.svelte';
+
+let val = '// Event name: Event params   (Last event at the top)';
+
+function handleMessage(event: any) {
+	if (event.detail) val = event.type + ' ' + JSON.stringify(event.detail) + '\n' + val;
+	else val = event.type + '\n' + val;
+}
+</script>
+
+<Splitpanes
+	style="height: 400px"
+	on:ready={handleMessage}
+	on:resize={handleMessage}
+	on:resized={handleMessage}
+	on:pane-click={handleMessage}
+	on:pane-maximize={handleMessage}
+	on:pane-add={handleMessage}
+	on:pane-remove={handleMessage}
+	on:splitter-click={handleMessage}
+>
+	{#each { length: 3 } as _, i}
+		<Pane minSize={10}>
+			<span>{i + 1}</span>
+		</Pane>
+	{/each}
+</Splitpanes>
+
+<p>Try resizing panes and check the logs bellow.</p>
+
+<TextArea bind:value={val} minRows={4} maxRows={40} />
+
+=== 210 src/routes/examples/lock-layout/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Locking layout by prevent pushing other panes</h2>
+
+<ExampleArea {example} />
+
+=== 584 src/routes/examples/lock-layout/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes horizontal style="height: 400px" pushOtherPanes={false}>
+	<Pane>
+		<span>1</span>
+		<p>Try grabbing to very bottom splitter, note how it stops on the bounderies of this panel</p>
+	</Pane>
+	<Pane>
+		<Splitpanes>
+			<Pane>
+				<span>2</span>
+			</Pane>
+			<Pane>
+				<span>3</span>
+			</Pane>
+			<Pane>
+				<span>4</span>
+			</Pane>
+		</Splitpanes>
+	</Pane>
+	<Pane>
+		<span>5</span>
+		<p>Try grabbing to very top splitter, note how it stops on the bounderies of this panel</p>
+	</Pane>
+</Splitpanes>
+
+=== 446 src/routes/examples/min-max/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes horizontal={true} style="height: 400px">
+	<Pane minSize={20} maxSize={70}>
+		<span>
+			1
+			<br />
+			<em class="specs">I have a min height of 20% &amp; max height of 70%</em>
+		</span>
+	</Pane>
+	<Pane>
+		<span>2</span>
+	</Pane>
+	<Pane maxSize={70}>
+		<span>
+			3
+			<br />
+			<em class="specs">I have a max height of 70%</em>
+		</span>
+	</Pane>
+</Splitpanes>
+
+=== 392 src/routes/examples/prog-resize/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+import RangeSlider from 'svelte-range-slider-pips';
+
+let value = [50];
+</script>
+
+<RangeSlider float bind:values={value} min={0} step={0.01} max={100} />
+<Splitpanes style="height: 400px">
+	<Pane bind:size={value[0]}>
+		<span>{Math.round(value[0])}%</span>
+	</Pane>
+	<Pane>
+		<span>Auto-Calculated</span>
+	</Pane>
+</Splitpanes>
+
+=== 236 src/routes/examples/push-other-panes/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Lots of splitters & push other panes - all panes have a min width of 5%</h2>
+
+<ExampleArea {example} />
+
+=== 253 src/routes/examples/push-other-panes/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes style="height: 400px">
+	{#each { length: 8 } as _, i}
+		<Pane minSize={5}>
+			<span>{i + 1}</span>
+			<p>Double click splitter -></p>
+		</Pane>
+	{/each}
+</Splitpanes>
+
+=== 181 src/routes/examples/reordering-panes/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Reordering Panes</h2>
+
+<ExampleArea {example} />
+
+=== 465 src/routes/examples/reordering-panes/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+import Button from '$comp/Button.svelte';
+
+const ordered = [{ color: 'red' }, { color: 'blue' }];
+</script>
+
+<Button
+	on:click={() => {
+		const temp = ordered[0];
+		ordered[0] = ordered[1];
+		ordered[1] = temp;
+	}}
+>
+	Switch
+</Button>
+<Splitpanes style="height: 400px">
+	{#each ordered as val}
+		<Pane minSize={10}>
+			<span style:color={val.color}>{val.color}</span>
+		</Pane>
+	{/each}
+</Splitpanes>
+
+=== 176 src/routes/examples/snap/middle/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Middle snap</h2>
+
+<ExampleArea {example} />
+
+=== 239 src/routes/examples/snap/middle/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes style="height: 400px">
+	<Pane />
+
+	<Pane snapSize={10}>
+		<p>Try shrinking my size, note how I snap below 10% size</p>
+	</Pane>
+
+	<Pane />
+</Splitpanes>
+
+=== 248 src/routes/examples/snap/min-max/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Min & max with snap</h2>
+<p>You can also snap to the panel maximum and minimum size.</p>
+
+<ExampleArea {example} />
+
+=== 351 src/routes/examples/snap/min-max/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes style="height: 400px">
+	<Pane />
+
+	<Pane snapSize={10} minSize={10} maxSize={70}>
+		<span style="font-size: 20px;">
+			I have a snap size of 10%
+			<br />
+			I have a min size of 10%
+			<br />
+			I have a max size of 70%
+		</span>
+	</Pane>
+
+	<Pane />
+</Splitpanes>
+
+=== 261 src/routes/examples/snap/simple/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Simple snap</h2>
+<p>Using snapSize on a pane makes it snap to his adjacent splitters and borders.</p>
+
+<ExampleArea {example} />
+
+=== 228 src/routes/examples/snap/simple/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes style="height: 400px">
+	<Pane snapSize={10}>
+		<p>Try shrinking my size, note how I snap below 10% size</p>
+	</Pane>
+
+	<Pane />
+</Splitpanes>
+
+=== 334 src/routes/examples/styling/app-layout/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Styling Splitters - Modern</h2>
+
+<p>
+	This examples uses CSS styles to pixel size panes and lock them in place. applied to panes in
+	order to achieve the desired layout.
+</p>
+
+<ExampleArea {example} />
+
+=== 2058 src/routes/examples/styling/app-layout/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes theme="no-splitter" horizontal style="height: 400px" dblClickSplitter={false}>
+	<Pane size={6} minSize={6} maxSize={6}>
+		<p>MenuBar - This is a splitpane, note how the splitters made static using CSS</p>
+	</Pane>
+	<Pane size={6} minSize={6} maxSize={6}>
+		<p>ToolBar - This is another fixed size, locked splitpane</p>
+	</Pane>
+	<Pane>
+		<Splitpanes theme="modern-theme">
+			<Pane>
+				<p>
+					Folder
+					<br />
+					You can move those --&gt;
+				</p>
+			</Pane>
+			<Pane>
+				<p>Sample content</p>
+			</Pane>
+			<Pane>
+				<p>
+					Details
+					<br />
+					&lt;-- You can move those
+				</p>
+			</Pane>
+		</Splitpanes>
+	</Pane>
+	<Pane size={6} minSize={6} maxSize={6}>
+		<p>statusbar - and yet, another splitpane, same technique</p>
+	</Pane>
+</Splitpanes>
+
+<style global lang="scss">
+.splitpanes.modern-theme {
+	.splitpanes__pane {
+		background-color: #f8f8f8;
+	}
+	.splitpanes__splitter {
+		background-color: #ccc;
+		position: relative;
+
+		&:before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 0;
+			transition: opacity 0.4s;
+			background-color: #2db9d2;
+			opacity: 0;
+			z-index: 1;
+		}
+		&:hover:before {
+			opacity: 1;
+		}
+		&.splitpanes__splitter__active {
+			z-index: 2; /* Fix an issue of overlap fighting with a near hovered splitter */
+		}
+	}
+}
+.modern-theme {
+	&.splitpanes--vertical > .splitpanes__splitter:before {
+		left: -3px;
+		right: -3px;
+		height: 100%;
+		cursor: col-resize;
+	}
+	&.splitpanes--horizontal > .splitpanes__splitter:before {
+		top: -3px;
+		bottom: -3px;
+		width: 100%;
+		cursor: row-resize;
+	}
+}
+
+.splitpanes.no-splitter {
+	.splitpanes__pane {
+		background-color: #f8f8f8;
+	}
+	.splitpanes__splitter {
+		background-color: #ccc;
+		position: relative;
+	}
+}
+.no-splitter {
+	&.splitpanes--horizontal > .splitpanes__splitter:before {
+		width: 0.125rem;
+		pointer-events: none;
+		cursor: none;
+	}
+	&.splitpanes--vertical > .splitpanes__splitter:before {
+		height: 0.125rem;
+		pointer-events: none;
+		cursor: none;
+	}
+}
+</style>
+
+=== 1318 src/routes/examples/styling/splitters/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes theme="my-theme" horizontal style="height: 400px">
+	<Pane>
+		<Splitpanes theme="my-theme">
+			<Pane>
+				<span>1</span>
+			</Pane>
+			<Pane>
+				<span>2</span>
+			</Pane>
+			<Pane>
+				<span>3</span>
+			</Pane>
+		</Splitpanes>
+	</Pane>
+	<Pane>
+		<em class="specs">
+			<p>
+				In this example the splitters are thin lines but the reactive touch zone is spread to 30
+				pixels all around!
+			</p>
+		</em>
+	</Pane>
+</Splitpanes>
+
+<style global lang="scss">
+.splitpanes.my-theme {
+	.splitpanes__pane {
+		background-color: #f8f8f8;
+	}
+	.splitpanes__splitter {
+		background-color: #ccc;
+		position: relative;
+		&:before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 0;
+			transition: opacity 0.4s;
+			background-color: rgba(255, 0, 0, 0.3);
+			opacity: 0;
+			z-index: 1;
+		}
+		&:hover:before {
+			opacity: 1;
+		}
+		&.splitpanes__splitter__active {
+			z-index: 2; /* Fix an issue of overlap fighting with a near hovered splitter */
+		}
+	}
+}
+.my-theme {
+	&.splitpanes--vertical > .splitpanes__splitter:before {
+		left: -30px;
+		right: -30px;
+		height: 100%;
+		cursor: col-resize;
+	}
+	&.splitpanes--horizontal > .splitpanes__splitter:before {
+		top: -30px;
+		bottom: -30px;
+		width: 100%;
+		cursor: row-resize;
+	}
+}
+</style>
+
+=== 185 src/routes/examples/toggle-panes/+page.svelte	svelte
+<script lang="ts">
+import ExampleArea from '$comp/ExampleArea.svelte';
+
+import example from './code.svelte?example';
+</script>
+
+<h2>Toggle a pane on/off</h2>
+
+<ExampleArea {example} />
+
+=== 424 src/routes/examples/toggle-panes/code.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+
+import Button from '$comp/Button.svelte';
+
+function onClick() {
+	visible = !visible;
+}
+
+let visible = true;
+</script>
+
+<Button on:click={onClick}>{visible ? 'Hide' : 'Show'}</Button>
+
+<Splitpanes style="height: 400px">
+	<Pane>
+		<span>1</span>
+	</Pane>
+	{#if visible}
+		<Pane>
+			<span>2</span>
+		</Pane>
+	{/if}
+	<Pane>
+		<span>3</span>
+	</Pane>
+</Splitpanes>
+
+=== 310 src/routes/minified-size/+page.svelte	svelte
+<script lang="ts">
+import { asset } from '$app/paths';
+</script>
+
+<img alt="Minified Size" src={asset('/minified-size-badge.svg')} />
+
+<p>
+	The badge above shows the minimized size of the library when all features are used.
+	<br />
+	Please note, the size includes type definitions, styles and components.
+</p>
+
+=== 307 src/routes/test/+page.svelte	svelte
+<script>
+import { Pane, Splitpanes } from 'svelte-splitpanes';
+</script>
+
+<Splitpanes id="mysplitpane" horizontal style="height: 400px">
+	<Pane size={65}>
+		<span>1</span>
+	</Pane>
+	<Pane size={10}>
+		<span>2</span>
+	</Pane>
+	<Pane>
+		<span>3</span>
+	</Pane>
+	<Pane>
+		<span>4</span>
+	</Pane>
+</Splitpanes>
+

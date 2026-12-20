@@ -32,7 +32,19 @@ pub fn register(registry: &mut Registry) {
 pub(crate) fn register_with_options(registry: &mut Registry, options: Options) {
     registry.plugin(&PLUGIN);
     rsvelte_svelte_semantic::register(registry);
-    registry.task(Format { options });
+    registry.task(Format {
+        identifier: TASK,
+        options,
+    });
+}
+
+/// Adds the task `identifier`, which formats each component with `options`, beside the one
+/// [`register`] adds.
+pub fn register_variant(registry: &mut Registry, identifier: &'static str, options: Options) {
+    registry.task(Format {
+        identifier,
+        options,
+    });
 }
 
 /// The identifier of the task that formats each component.
@@ -40,12 +52,13 @@ pub const TASK: &str = "svelte.format/default";
 
 #[derive(Debug)]
 pub(crate) struct Format {
+    identifier: &'static str,
     options: Options,
 }
 
 impl Task for Format {
     fn identifier(&self) -> &'static str {
-        TASK
+        self.identifier
     }
 
     fn applies(&self, document: &Document) -> bool {

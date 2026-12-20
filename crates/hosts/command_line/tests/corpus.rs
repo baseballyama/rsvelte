@@ -384,6 +384,11 @@ fn main() -> ExitCode {
     rsvelte_svelte_compile::register(&mut registry);
     rsvelte_typescript_compile::register(&mut registry);
     rsvelte_svelte_format::register(&mut registry);
+    rsvelte_svelte_format::register_variant(
+        &mut registry,
+        "svelte.format/project",
+        project_format_options(),
+    );
     rsvelte_svelte_editor::register(&mut registry);
     rsvelte_svelte_lint::register_with_configuration(&mut registry, oracle_lint_configuration());
     // The oracle lints each unit outside any SvelteKit project, with a `svelte.config.js` of
@@ -481,6 +486,18 @@ fn oracle_lint_configuration() -> rsvelte_svelte_lint::Configuration {
     configuration
 }
 
+/// The options of the `project` variant of `tools/oracle/tasks/svelte-format.ts`.
+fn project_format_options() -> rsvelte_svelte_format::Options {
+    rsvelte_svelte_format::Options {
+        use_tabs: true,
+        single_quote: true,
+        trailing_comma: rsvelte_svelte_format::options::TrailingComma::None,
+        print_width: 100,
+        svelte_indent_script_and_style: false,
+        ..rsvelte_svelte_format::Options::default()
+    }
+}
+
 /// Every task the corpus compares, and what else it runs on each unit.
 fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conformance {
     conformance
@@ -490,6 +507,7 @@ fn compared(conformance: rsvelte_corpus::Conformance) -> rsvelte_corpus::Conform
         .compare("svelte.compileModule/client")
         .compare("svelte.compileModule/server")
         .compare("svelte.format/default")
+        .compare("svelte.format/project")
         .compare("svelte.folding/default")
         .compare("svelte.completion/default")
         .compare("svelte.css-colors/default")
