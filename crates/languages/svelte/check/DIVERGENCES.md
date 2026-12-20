@@ -252,7 +252,8 @@ markers inside the literal. It reports TS1161 at the end of the line, TS2304
 `Cannot find name 'Ωignore_endΩ'`, two arithmetic errors, and TS2306 at an import of the
 component.
 
-rsvelte reads the script as written: TS1161 at the `/`, and the component's props at an import. Matching the markers would take text-level svelte2tsx
+rsvelte reads the script as written: TS1161 at the `/`, the compiler's `js_parse_error`, and the
+component's props at an import. Matching the markers would take text-level svelte2tsx
 compatibility, which is a non-goal.
 
 ## A named import of a JavaScript component without `allowJs`
