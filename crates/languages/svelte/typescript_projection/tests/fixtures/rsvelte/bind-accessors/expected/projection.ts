@@ -27,7 +27,8 @@ function $$render() {
     }
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_component_0)(__rsvelte_internals(), {
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
+        target: __rsvelte_target(),
         props: {
           "a": 1,
           "value": __rsvelte_get_set(() => v, (x) => (v = x)),
@@ -49,7 +50,8 @@ function $$render() {
       }
       {
         const __rsvelte_component_0 = __rsvelte_component(C);
-        const __rsvelte_element0 = new (__rsvelte_component_0)(__rsvelte_internals(), {
+        const __rsvelte_element0 = new (__rsvelte_component_0)({
+          target: __rsvelte_target(),
           props: {
             children: __rsvelte_children,
             "open": __rsvelte_get_set(() => v, (x) => (v = x)),

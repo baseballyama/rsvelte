@@ -26,44 +26,8 @@
 === 3 examples/dynamic-imports/src/routes/Wild.svelte	json
 []
 
-=== 848 src/Router.svelte	json
+=== 217 src/Router.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 28
-		},
-		"end": {
-			"line": 3,
-			"character": 40
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 85
-		},
-		"end": {
-			"line": 5,
-			"character": 97
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 7
-		},
-		"end": {
-			"line": 20,
-			"character": 19
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'regexparam' or its corresponding type declarations.",

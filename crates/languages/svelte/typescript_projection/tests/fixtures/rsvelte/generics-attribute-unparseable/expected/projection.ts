@@ -9,6 +9,6 @@ function $$render<1>() {
 
   return __rsvelte_export_generic<globalThis.Record<string, never>, {}, string>()(__rsvelte_any_event({}), {});
 }
-const GenericsAttributeUnparseable__SvelteComponent_ = $$render();
+const GenericsAttributeUnparseable__SvelteComponent_ = $$render() as unknown as __rsvelte_rendered<Awaited<ReturnType<typeof $$render>>, __rsvelte_unrendered_component>;
 type GenericsAttributeUnparseable__SvelteComponent_ = ReturnType<typeof GenericsAttributeUnparseable__SvelteComponent_>;
 export default GenericsAttributeUnparseable__SvelteComponent_;

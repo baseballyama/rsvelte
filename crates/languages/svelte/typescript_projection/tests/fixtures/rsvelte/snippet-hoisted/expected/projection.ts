@@ -7,7 +7,8 @@ import Icon from "./Icon.svelte";;
 const plain = () => {
   async () => {
     {
-      new (__rsvelte_component(Icon))(__rsvelte_internals(), {
+      new (__rsvelte_component(Icon))({
+        target: __rsvelte_target(),
         props: {},
       });
     }

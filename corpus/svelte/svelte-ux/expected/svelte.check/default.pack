@@ -67,7 +67,7 @@
 	}
 ]
 
-=== 436 packages/svelte-ux/src/lib/components/ThemeInit.svelte	json
+=== 223 packages/svelte-ux/src/lib/components/ThemeInit.svelte	json
 [
 	{
 		"code": 2307,
@@ -79,18 +79,6 @@
 		"end": {
 			"line": 1,
 			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './settings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 45
 		}
 	}
 ]

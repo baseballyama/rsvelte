@@ -1,338 +1,30 @@
 # rsvelte pack 1
-=== 643 src/lib/commandCenter/panels/buckets.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 35
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/buckets.svelte	json
+[]
 
-=== 643 src/lib/commandCenter/panels/databases.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 31
-		},
-		"end": {
-			"line": 2,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/databases.svelte	json
+[]
 
-=== 643 src/lib/commandCenter/panels/files.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/files.svelte	json
+[]
 
-=== 643 src/lib/commandCenter/panels/functions.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/functions.svelte	json
+[]
 
-=== 643 src/lib/commandCenter/panels/organizations.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/organizations.svelte	json
+[]
 
-=== 643 src/lib/commandCenter/panels/projects.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/projects.svelte	json
+[]
 
-=== 643 src/lib/commandCenter/panels/tables.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 35
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/tables.svelte	json
+[]
 
-=== 643 src/lib/commandCenter/panels/teams.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/teams.svelte	json
+[]
 
-=== 3507 src/lib/commandCenter/panels/template.svelte	json
+=== 4382 src/lib/commandCenter/panels/template.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 71
-		},
-		"end": {
-			"line": 1,
-			"character": 84
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '../commandCenter.svelte' or its corresponding type declarations.",
@@ -343,18 +35,6 @@
 		"end": {
 			"line": 7,
 			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../subPanels' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 59
-		},
-		"end": {
-			"line": 9,
-			"character": 73
 		}
 	},
 	{
@@ -442,6 +122,30 @@
 		}
 	},
 	{
+		"code": 7053,
+		"message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Partial<Record<\"storage\" | \"columns\" | \"auth\" | \"navigation\" | \"account\" | \"buckets\" | \"files\" | \"databases\" | \"tables\" | \"rows\" | \"functions\" | \"teams\" | \"users\" | \"providers\" | \"topics\" | ... 17 more ... | \"sites\", number>>'.\n  No index signature with a parameter of type 'string' was found on type 'Partial<Record<\"storage\" | \"columns\" | \"auth\" | \"navigation\" | \"account\" | \"buckets\" | \"files\" | \"databases\" | \"tables\" | \"rows\" | \"functions\" | \"teams\" | \"users\" | \"providers\" | \"topics\" | ... 17 more ... | \"sites\", number>>'.",
+		"start": {
+			"line": 148,
+			"character": 30
+		},
+		"end": {
+			"line": 148,
+			"character": 51
+		}
+	},
+	{
+		"code": 7053,
+		"message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Partial<Record<\"storage\" | \"columns\" | \"auth\" | \"navigation\" | \"account\" | \"buckets\" | \"files\" | \"databases\" | \"tables\" | \"rows\" | \"functions\" | \"teams\" | \"users\" | \"providers\" | \"topics\" | ... 17 more ... | \"sites\", number>>'.\n  No index signature with a parameter of type 'string' was found on type 'Partial<Record<\"storage\" | \"columns\" | \"auth\" | \"navigation\" | \"account\" | \"buckets\" | \"files\" | \"databases\" | \"tables\" | \"rows\" | \"functions\" | \"teams\" | \"users\" | \"providers\" | \"topics\" | ... 17 more ... | \"sites\", number>>'.",
+		"start": {
+			"line": 149,
+			"character": 30
+		},
+		"end": {
+			"line": 149,
+			"character": 51
+		}
+	},
+	{
 		"code": 2345,
 		"message": "Argument of type 'Option[] | null' is not assignable to parameter of type 'Option[]'.\n  Type 'null' is not assignable to type 'Option[]'.",
 		"start": {
@@ -454,30 +158,6 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'panel' implicitly has an 'any' type.",
-		"start": {
-			"line": 212,
-			"character": 33
-		},
-		"end": {
-			"line": 212,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'panel' implicitly has an 'any' type.",
-		"start": {
-			"line": 212,
-			"character": 71
-		},
-		"end": {
-			"line": 212,
-			"character": 76
-		}
-	},
-	{
 		"code": 18047,
 		"message": "'groupsAndOptions' is possibly 'null'.",
 		"start": {
@@ -527,47 +207,10 @@
 	}
 ]
 
-=== 643 src/lib/commandCenter/panels/users.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../searchers' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './template.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	}
-]
+=== 3 src/lib/commandCenter/panels/users.svelte	json
+[]
 
-=== 3796 src/lib/components/account/sendVerificationEmailModal.svelte	json
+=== 4162 src/lib/components/account/sendVerificationEmailModal.svelte	json
 [
 	{
 		"code": 2307,
@@ -738,8 +381,8 @@
 		}
 	},
 	{
-		"code": 2345,
-		"message": "Argument of type 'number | null' is not assignable to parameter of type 'number | undefined'.\n  Type 'null' is not assignable to type 'number | undefined'.",
+		"code": 2769,
+		"message": "No overload matches this call.\n  Overload 1 of 2, '(id: number | undefined): void', gave the following error.\n    Argument of type 'number | null' is not assignable to parameter of type 'number | undefined'.\n      Type 'null' is not assignable to type 'number | undefined'.\n  Overload 2 of 2, '(id: number | undefined): void', gave the following error.\n    Argument of type 'number | null' is not assignable to parameter of type 'number | undefined'.\n      Type 'null' is not assignable to type 'number | undefined'.",
 		"start": {
 			"line": 103,
 			"character": 30
@@ -787,20 +430,8 @@
 	}
 ]
 
-=== 878 src/lib/components/apiEndpoint.svelte	json
+=== 677 src/lib/components/apiEndpoint.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 25
-		},
-		"end": {
-			"line": 1,
-			"character": 28
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-svelte' or its corresponding type declarations.",
@@ -1455,20 +1086,8 @@
 	}
 ]
 
-=== 1688 src/lib/components/billing/emptyCardCloud.svelte	json
+=== 1486 src/lib/components/billing/emptyCardCloud.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '..' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 25
-		},
-		"end": {
-			"line": 1,
-			"character": 29
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/elements/forms' or its corresponding type declarations.",
@@ -1619,20 +1238,8 @@
 	}
 ]
 
-=== 1522 src/lib/components/billing/planSelection.svelte	json
+=== 1320 src/lib/components/billing/planSelection.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '..' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 30
-		},
-		"end": {
-			"line": 1,
-			"character": 34
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/state' or its corresponding type declarations.",
@@ -1707,7 +1314,7 @@
 	}
 ]
 
-=== 2755 src/lib/components/billing/updateStateModal.svelte	json
+=== 2141 src/lib/components/billing/updateStateModal.svelte	json
 [
 	{
 		"code": 2307,
@@ -1795,18 +1402,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './state' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 27
-		},
-		"end": {
-			"line": 8,
-			"character": 36
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 9,
@@ -1815,18 +1410,6 @@
 		"end": {
 			"line": 9,
 			"character": 78
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 41
-		},
-		"end": {
-			"line": 10,
-			"character": 54
 		}
 	},
 	{
@@ -1852,35 +1435,11 @@
 			"line": 56,
 			"character": 21
 		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'stateOption' implicitly has an 'any' type.",
-		"start": {
-			"line": 95,
-			"character": 33
-		},
-		"end": {
-			"line": 95,
-			"character": 44
-		}
 	}
 ]
 
-=== 428 src/lib/components/boxAvatar.svelte	json
+=== 227 src/lib/components/boxAvatar.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 24
-		},
-		"end": {
-			"line": 1,
-			"character": 27
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-svelte' or its corresponding type declarations.",
@@ -2102,7 +1661,7 @@
 	}
 ]
 
-=== 1225 src/lib/components/consent.svelte	json
+=== 1022 src/lib/components/consent.svelte	json
 [
 	{
 		"code": 2307,
@@ -2126,18 +1685,6 @@
 		"end": {
 			"line": 11,
 			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 26
-		},
-		"end": {
-			"line": 22,
-			"character": 29
 		}
 	},
 	{
@@ -2762,7 +2309,7 @@
 	}
 ]
 
-=== 685 src/lib/components/domains/nameserverTable.svelte	json
+=== 477 src/lib/components/domains/nameserverTable.svelte	json
 [
 	{
 		"code": 2307,
@@ -2774,18 +2321,6 @@
 		"end": {
 			"line": 1,
 			"character": 97
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './status' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 54
 		}
 	},
 	{
@@ -2802,7 +2337,7 @@
 	}
 ]
 
-=== 1334 src/lib/components/domains/recordTable.svelte	json
+=== 1124 src/lib/components/domains/recordTable.svelte	json
 [
 	{
 		"code": 2307,
@@ -2862,18 +2397,6 @@
 		"end": {
 			"line": 12,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './status' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 44
-		},
-		"end": {
-			"line": 13,
-			"character": 54
 		}
 	}
 ]
@@ -3130,7 +2653,7 @@
 	}
 ]
 
-=== 2637 src/lib/components/filters/content.svelte	json
+=== 2608 src/lib/components/filters/content.svelte	json
 [
 	{
 		"code": 2307,
@@ -3146,18 +2669,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 72
-		},
-		"end": {
-			"line": 12,
-			"character": 81
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/types' or its corresponding type declarations.",
 		"start": {
 			"line": 13,
@@ -3166,18 +2677,6 @@
 		"end": {
 			"line": 13,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 28
-		},
-		"end": {
-			"line": 15,
-			"character": 31
 		}
 	},
 	{
@@ -3217,18 +2716,6 @@
 		}
 	},
 	{
-		"code": 18046,
-		"message": "'v' is of type 'unknown'.",
-		"start": {
-			"line": 75,
-			"character": 31
-		},
-		"end": {
-			"line": 75,
-			"character": 32
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -3250,6 +2737,30 @@
 		"end": {
 			"line": 90,
 			"character": 37
+		}
+	},
+	{
+		"code": 2345,
+		"message": "Argument of type 'string | null' is not assignable to parameter of type 'string'.\n  Type 'null' is not assignable to type 'string'.",
+		"start": {
+			"line": 164,
+			"character": 42
+		},
+		"end": {
+			"line": 164,
+			"character": 50
+		}
+	},
+	{
+		"code": 2345,
+		"message": "Argument of type 'string | null' is not assignable to parameter of type 'string'.\n  Type 'null' is not assignable to type 'string'.",
+		"start": {
+			"line": 175,
+			"character": 42
+		},
+		"end": {
+			"line": 175,
+			"character": 50
 		}
 	},
 	{
@@ -3290,7 +2801,7 @@
 	}
 ]
 
-=== 2397 src/lib/components/filters/filtersBottomSheet.svelte	json
+=== 883 src/lib/components/filters/filtersBottomSheet.svelte	json
 [
 	{
 		"code": 2307,
@@ -3318,30 +2829,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '..' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 32
-		},
-		"end": {
-			"line": 3,
-			"character": 36
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './quickFilters' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 55
-		},
-		"end": {
-			"line": 4,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/types' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -3353,92 +2840,20 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'o' implicitly has an 'any' type.",
+		"code": 2345,
+		"message": "Argument of type 'null' is not assignable to parameter of type 'string'.",
 		"start": {
-			"line": 27,
-			"character": 44
+			"line": 83,
+			"character": 32
 		},
 		"end": {
-			"line": 27,
-			"character": 45
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
-		"start": {
-			"line": 98,
-			"character": 31
-		},
-		"end": {
-			"line": 98,
-			"character": 34
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
-		"start": {
-			"line": 100,
-			"character": 26
-		},
-		"end": {
-			"line": 100,
-			"character": 29
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
-		"start": {
-			"line": 101,
-			"character": 22
-		},
-		"end": {
-			"line": 101,
-			"character": 25
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'item' implicitly has an 'any' type.",
-		"start": {
-			"line": 102,
-			"character": 25
-		},
-		"end": {
-			"line": 102,
-			"character": 29
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
-		"start": {
-			"line": 105,
-			"character": 37
-		},
-		"end": {
-			"line": 105,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
-		"start": {
-			"line": 105,
-			"character": 65
-		},
-		"end": {
-			"line": 105,
-			"character": 68
+			"line": 83,
+			"character": 36
 		}
 	}
 ]
 
-=== 3766 src/lib/components/filters/parsedTagList.svelte	json
+=== 2500 src/lib/components/filters/parsedTagList.svelte	json
 [
 	{
 		"code": 2307,
@@ -3466,18 +2881,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 34
-		},
-		"end": {
-			"line": 12,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-icons-svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 13,
@@ -3486,18 +2889,6 @@
 		"end": {
 			"line": 13,
 			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './setFilters' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 47
-		},
-		"end": {
-			"line": 14,
-			"character": 61
 		}
 	},
 	{
@@ -3538,18 +2929,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './quickFilters' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 71
-		},
-		"end": {
-			"line": 19,
-			"character": 87
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/components/filters/quickFilters.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 20,
@@ -3573,75 +2952,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 't' implicitly has an 'any' type.",
+		"code": 2345,
+		"message": "Argument of type 'null' is not assignable to parameter of type 'string'.",
 		"start": {
-			"line": 71,
-			"character": 33
+			"line": 140,
+			"character": 72
 		},
 		"end": {
-			"line": 71,
-			"character": 34
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'v' implicitly has an 'any' type.",
-		"start": {
-			"line": 129,
-			"character": 79
-		},
-		"end": {
-			"line": 129,
-			"character": 80
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 't' implicitly has an 'any' type.",
-		"start": {
-			"line": 179,
-			"character": 56
-		},
-		"end": {
-			"line": 179,
-			"character": 57
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 't' implicitly has an 'any' type.",
-		"start": {
-			"line": 182,
-			"character": 43
-		},
-		"end": {
-			"line": 182,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'tags' implicitly has an 'any' type.",
-		"start": {
-			"line": 184,
-			"character": 51
-		},
-		"end": {
-			"line": 184,
-			"character": 55
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 't' implicitly has an 'any' type.",
-		"start": {
-			"line": 184,
-			"character": 73
-		},
-		"end": {
-			"line": 184,
-			"character": 74
+			"line": 140,
+			"character": 76
 		}
 	},
 	{
@@ -3655,10 +2974,22 @@
 			"line": 206,
 			"character": 40
 		}
+	},
+	{
+		"code": 2345,
+		"message": "Argument of type 'string | null' is not assignable to parameter of type 'string'.\n  Type 'null' is not assignable to type 'string'.",
+		"start": {
+			"line": 225,
+			"character": 48
+		},
+		"end": {
+			"line": 225,
+			"character": 83
+		}
 	}
 ]
 
-=== 2548 src/lib/components/filters/quickFilters.svelte	json
+=== 2246 src/lib/components/filters/quickFilters.svelte	json
 [
 	{
 		"code": 2307,
@@ -3682,30 +3013,6 @@
 		"end": {
 			"line": 3,
 			"character": 59
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './quickFilters' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 55
-		},
-		"end": {
-			"line": 4,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './setFilters' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 31
-		},
-		"end": {
-			"line": 5,
-			"character": 45
 		}
 	},
 	{
@@ -3781,27 +3088,27 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
+		"code": 2345,
+		"message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
 		"start": {
-			"line": 59,
-			"character": 47
+			"line": 63,
+			"character": 28
 		},
 		"end": {
-			"line": 59,
-			"character": 50
+			"line": 63,
+			"character": 43
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
+		"code": 2345,
+		"message": "Argument of type 'null' is not assignable to parameter of type 'string'.",
 		"start": {
-			"line": 60,
-			"character": 44
+			"line": 71,
+			"character": 28
 		},
 		"end": {
-			"line": 60,
-			"character": 47
+			"line": 71,
+			"character": 32
 		}
 	}
 ]
@@ -4345,7 +3652,7 @@
 	}
 ]
 
-=== 6483 src/lib/components/git/repositories.svelte	json
+=== 6264 src/lib/components/git/repositories.svelte	json
 [
 	{
 		"code": 2307,
@@ -4465,18 +3772,6 @@
 		"end": {
 			"line": 17,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../svgIcon.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 24
-		},
-		"end": {
-			"line": 18,
-			"character": 43
 		}
 	},
 	{
@@ -4873,7 +4168,7 @@
 	}
 ]
 
-=== 1114 src/lib/components/id.svelte	json
+=== 1185 src/lib/components/id.svelte	json
 [
 	{
 		"code": 2307,
@@ -4885,18 +4180,6 @@
 		"end": {
 			"line": 2,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 92,
-			"character": 25
-		},
-		"end": {
-			"line": 92,
-			"character": 28
 		}
 	},
 	{
@@ -4933,6 +4216,18 @@
 		"end": {
 			"line": 96,
 			"character": 71
+		}
+	},
+	{
+		"code": 2322,
+		"message": "Type 'string | null' is not assignable to type 'string | undefined'.\n  Type 'null' is not assignable to type 'string | undefined'.",
+		"start": {
+			"line": 119,
+			"character": 19
+		},
+		"end": {
+			"line": 119,
+			"character": 24
 		}
 	}
 ]
@@ -5059,7 +4354,7 @@
 	}
 ]
 
-=== 649 src/lib/components/menu/subMenu.svelte	json
+=== 442 src/lib/components/menu/subMenu.svelte	json
 [
 	{
 		"code": 2307,
@@ -5071,18 +4366,6 @@
 		"end": {
 			"line": 2,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 46
 		}
 	},
 	{
@@ -5458,7 +4741,7 @@
 	}
 ]
 
-=== 2410 src/lib/components/permissions/row.svelte	json
+=== 2207 src/lib/components/permissions/row.svelte	json
 [
 	{
 		"code": 2307,
@@ -5482,18 +4765,6 @@
 		"end": {
 			"line": 3,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 40
 		}
 	},
 	{
@@ -6481,7 +5752,7 @@
 	}
 ]
 
-=== 419 src/lib/elements/forms/inputDateRange.svelte	json
+=== 218 src/lib/elements/forms/inputDateRange.svelte	json
 [
 	{
 		"code": 2307,
@@ -6493,18 +5764,6 @@
 		"end": {
 			"line": 1,
 			"character": 81
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 29
 		}
 	}
 ]
@@ -7024,7 +6283,7 @@
 === 3 src/lib/layout/footer.svelte	json
 []
 
-=== 639 src/lib/layout/notifications.svelte	json
+=== 227 src/lib/layout/notifications.svelte	json
 [
 	{
 		"code": 2307,
@@ -7036,30 +6295,6 @@
 		"end": {
 			"line": 2,
 			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../stores/notifications' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 55
-		},
-		"end": {
-			"line": 3,
-			"character": 80
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'button' implicitly has an 'any' type.",
-		"start": {
-			"line": 17,
-			"character": 60
-		},
-		"end": {
-			"line": 17,
-			"character": 66
 		}
 	}
 ]
@@ -7757,7 +6992,7 @@
 	}
 ]
 
-=== 852 src/routes/(console)/(migration-wizard)/step2.svelte	json
+=== 651 src/routes/(console)/(migration-wizard)/step2.svelte	json
 [
 	{
 		"code": 2307,
@@ -7781,18 +7016,6 @@
 		"end": {
 			"line": 2,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 56
-		},
-		"end": {
-			"line": 3,
-			"character": 59
 		}
 	},
 	{
@@ -9748,7 +8971,7 @@
 	}
 ]
 
-=== 2582 src/routes/(console)/organization-[organization]/billing/addCreditWizard.svelte	json
+=== 2751 src/routes/(console)/organization-[organization]/billing/addCreditWizard.svelte	json
 [
 	{
 		"code": 2307,
@@ -9824,18 +9047,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 63
-		},
-		"end": {
-			"line": 8,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module './wizard/addCredit.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 9,
@@ -9893,10 +9104,34 @@
 			"line": 43,
 			"character": 26
 		}
+	},
+	{
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type 'string'.",
+		"start": {
+			"line": 50,
+			"character": 12
+		},
+		"end": {
+			"line": 50,
+			"character": 18
+		}
+	},
+	{
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type 'string'.",
+		"start": {
+			"line": 51,
+			"character": 12
+		},
+		"end": {
+			"line": 51,
+			"character": 27
+		}
 	}
 ]
 
-=== 3243 src/routes/(console)/organization-[organization]/billing/paymentHistory.svelte	json
+=== 3034 src/routes/(console)/organization-[organization]/billing/paymentHistory.svelte	json
 [
 	{
 		"code": 2307,
@@ -9992,18 +9227,6 @@
 		"end": {
 			"line": 9,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 52
-		},
-		"end": {
-			"line": 10,
-			"character": 61
 		}
 	},
 	{
@@ -11688,7 +10911,7 @@
 	}
 ]
 
-=== 4576 src/routes/(console)/organization-[organization]/domains/+page.svelte	json
+=== 4367 src/routes/(console)/organization-[organization]/domains/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -11868,18 +11091,6 @@
 		"end": {
 			"line": 31,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 32,
-			"character": 28
-		},
-		"end": {
-			"line": 32,
-			"character": 37
 		}
 	},
 	{
@@ -12192,7 +11403,7 @@
 	}
 ]
 
-=== 1500 src/routes/(console)/organization-[organization]/domains/domain-[domain]/header.svelte	json
+=== 1293 src/routes/(console)/organization-[organization]/domains/domain-[domain]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -12264,18 +11475,6 @@
 		"end": {
 			"line": 6,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 27
-		},
-		"end": {
-			"line": 7,
-			"character": 36
 		}
 	}
 ]
@@ -15572,7 +14771,7 @@
 	}
 ]
 
-=== 5184 src/routes/(console)/project-[region]-[project]/auth/settings/+page.svelte	json
+=== 4968 src/routes/(console)/project-[region]-[project]/auth/settings/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -15764,18 +14963,6 @@
 		"end": {
 			"line": 25,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../updateOAuth' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 38
-		},
-		"end": {
-			"line": 26,
-			"character": 54
 		}
 	},
 	{
@@ -16111,7 +15298,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+layout.svelte	json
 []
 
-=== 1297 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+page.svelte	json
+=== 1090 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -16151,18 +15338,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module './updatePrefs.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 5,
@@ -16187,7 +15362,7 @@
 	}
 ]
 
-=== 863 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/dangerZone.svelte	json
+=== 656 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/dangerZone.svelte	json
 [
 	{
 		"code": 2307,
@@ -16224,22 +15399,10 @@
 			"line": 3,
 			"character": 48
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 34
-		}
 	}
 ]
 
-=== 1273 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/header.svelte	json
+=== 1066 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -16299,18 +15462,6 @@
 		"end": {
 			"line": 5,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 25
-		},
-		"end": {
-			"line": 6,
-			"character": 34
 		}
 	}
 ]
@@ -16547,7 +15698,7 @@
 	}
 ]
 
-=== 2305 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/updateName.svelte	json
+=== 2096 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/updateName.svelte	json
 [
 	{
 		"code": 2307,
@@ -16646,18 +15797,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 25
-		},
-		"end": {
-			"line": 10,
-			"character": 34
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'null' is not assignable to type 'string'.",
 		"start": {
@@ -16683,7 +15822,7 @@
 	}
 ]
 
-=== 3578 src/routes/(console)/project-[region]-[project]/auth/templates/+page.svelte	json
+=== 2970 src/routes/(console)/project-[region]-[project]/auth/templates/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -16719,18 +15858,6 @@
 		"end": {
 			"line": 8,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 43
-		},
-		"end": {
-			"line": 9,
-			"character": 52
 		}
 	},
 	{
@@ -16779,18 +15906,6 @@
 		"end": {
 			"line": 48,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 49,
-			"character": 64
-		},
-		"end": {
-			"line": 49,
-			"character": 73
 		}
 	},
 	{
@@ -16863,18 +15978,6 @@
 		"end": {
 			"line": 56,
 			"character": 45
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'key' implicitly has an 'any' type.",
-		"start": {
-			"line": 62,
-			"character": 64
-		},
-		"end": {
-			"line": 62,
-			"character": 67
 		}
 	},
 	{
@@ -17015,7 +16118,7 @@
 	}
 ]
 
-=== 2736 src/routes/(console)/project-[region]-[project]/auth/templates/emailTemplate.svelte	json
+=== 2529 src/routes/(console)/project-[region]-[project]/auth/templates/emailTemplate.svelte	json
 [
 	{
 		"code": 2307,
@@ -17051,18 +16154,6 @@
 		"end": {
 			"line": 3,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 53
-		},
-		"end": {
-			"line": 4,
-			"character": 62
 		}
 	},
 	{
@@ -17175,7 +16266,7 @@
 	}
 ]
 
-=== 1273 src/routes/(console)/project-[region]-[project]/auth/user-[user]/header.svelte	json
+=== 1066 src/routes/(console)/project-[region]-[project]/auth/user-[user]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -17235,18 +16326,6 @@
 		"end": {
 			"line": 5,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 25
-		},
-		"end": {
-			"line": 6,
-			"character": 34
 		}
 	}
 ]
@@ -17655,7 +16734,7 @@
 	}
 ]
 
-=== 3510 src/routes/(console)/project-[region]-[project]/auth/user-[user]/targets/table.svelte	json
+=== 3303 src/routes/(console)/project-[region]-[project]/auth/user-[user]/targets/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -17679,18 +16758,6 @@
 		"end": {
 			"line": 7,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 28
-		},
-		"end": {
-			"line": 8,
-			"character": 37
 		}
 	},
 	{
@@ -17851,7 +16918,7 @@
 	}
 ]
 
-=== 2305 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateEmail.svelte	json
+=== 2098 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateEmail.svelte	json
 [
 	{
 		"code": 2307,
@@ -17939,18 +17006,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 25
-		},
-		"end": {
-			"line": 9,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$app/state' or its corresponding type declarations.",
 		"start": {
 			"line": 10,
@@ -17987,7 +17042,7 @@
 	}
 ]
 
-=== 2961 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateMfa.svelte	json
+=== 2547 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateMfa.svelte	json
 [
 	{
 		"code": 2307,
@@ -18023,30 +17078,6 @@
 		"end": {
 			"line": 4,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 32
-		},
-		"end": {
-			"line": 5,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 25
-		},
-		"end": {
-			"line": 6,
-			"character": 34
 		}
 	},
 	{
@@ -18159,7 +17190,7 @@
 	}
 ]
 
-=== 2305 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateName.svelte	json
+=== 2098 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateName.svelte	json
 [
 	{
 		"code": 2307,
@@ -18247,18 +17278,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 25
-		},
-		"end": {
-			"line": 9,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$app/state' or its corresponding type declarations.",
 		"start": {
 			"line": 10,
@@ -18295,7 +17314,7 @@
 	}
 ]
 
-=== 2060 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePassword.svelte	json
+=== 1853 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePassword.svelte	json
 [
 	{
 		"code": 2307,
@@ -18359,18 +17378,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 25
-		},
-		"end": {
-			"line": 6,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$app/state' or its corresponding type declarations.",
 		"start": {
 			"line": 7,
@@ -18419,7 +17426,7 @@
 	}
 ]
 
-=== 2305 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePhone.svelte	json
+=== 2098 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePhone.svelte	json
 [
 	{
 		"code": 2307,
@@ -18507,18 +17514,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 25
-		},
-		"end": {
-			"line": 9,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$app/state' or its corresponding type declarations.",
 		"start": {
 			"line": 10,
@@ -18595,7 +17590,7 @@
 	}
 ]
 
-=== 4600 src/routes/(console)/project-[region]-[project]/databases/+page.svelte	json
+=== 4181 src/routes/(console)/project-[region]-[project]/databases/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -18679,18 +17674,6 @@
 		"end": {
 			"line": 8,
 			"character": 40
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 28
-		},
-		"end": {
-			"line": 10,
-			"character": 37
 		}
 	},
 	{
@@ -18836,18 +17819,6 @@
 			"line": 28,
 			"character": 43
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 28
-		},
-		"end": {
-			"line": 29,
-			"character": 38
-		}
 	}
 ]
 
@@ -18891,7 +17862,7 @@
 	}
 ]
 
-=== 6556 src/routes/(console)/project-[region]-[project]/databases/create/+page.svelte	json
+=== 6347 src/routes/(console)/project-[region]-[project]/databases/create/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -19143,18 +18114,6 @@
 		"end": {
 			"line": 23,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 24,
-			"character": 40
-		},
-		"end": {
-			"line": 24,
-			"character": 49
 		}
 	},
 	{
@@ -21223,7 +20182,7 @@
 	}
 ]
 
-=== 1279 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/columns.svelte	json
+=== 1493 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/columns.svelte	json
 [
 	{
 		"code": 2307,
@@ -21286,20 +20245,32 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type '{ id: string; name: string; } | undefined'.",
 		"start": {
-			"line": 8,
-			"character": 44
+			"line": 21,
+			"character": 8
 		},
 		"end": {
-			"line": 8,
-			"character": 53
+			"line": 21,
+			"character": 39
+		}
+	},
+	{
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type 'string | undefined'.",
+		"start": {
+			"line": 22,
+			"character": 8
+		},
+		"end": {
+			"line": 22,
+			"character": 40
 		}
 	}
 ]
 
-=== 9859 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	json
+=== 8237 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	json
 [
 	{
 		"code": 2307,
@@ -21363,18 +20334,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../table-[table]/store' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 61
-		},
-		"end": {
-			"line": 17,
-			"character": 85
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/stores/preferences' or its corresponding type declarations.",
 		"start": {
 			"line": 18,
@@ -21383,18 +20342,6 @@
 		"end": {
 			"line": 18,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 45
-		},
-		"end": {
-			"line": 19,
-			"character": 55
 		}
 	},
 	{
@@ -21431,30 +20378,6 @@
 		"end": {
 			"line": 23,
 			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../(observer)/columnObserver' or its corresponding type declarations.",
-		"start": {
-			"line": 24,
-			"character": 40
-		},
-		"end": {
-			"line": 24,
-			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 32,
-			"character": 11
-		},
-		"end": {
-			"line": 32,
-			"character": 20
 		}
 	},
 	{
@@ -21527,18 +20450,6 @@
 		"end": {
 			"line": 38,
 			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../table-[table]/columns/store' or its corresponding type declarations.",
-		"start": {
-			"line": 39,
-			"character": 55
-		},
-		"end": {
-			"line": 39,
-			"character": 87
 		}
 	},
 	{
@@ -21699,18 +20610,6 @@
 	},
 	{
 		"code": 7006,
-		"message": "Parameter 'col' implicitly has an 'any' type.",
-		"start": {
-			"line": 553,
-			"character": 60
-		},
-		"end": {
-			"line": 553,
-			"character": 63
-		}
-	},
-	{
-		"code": 7006,
 		"message": "Parameter 'response' implicitly has an 'any' type.",
 		"start": {
 			"line": 602,
@@ -21722,27 +20621,27 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'column' implicitly has an 'any' type.",
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type '{ id: string; name: string; } | undefined'.",
 		"start": {
-			"line": 677,
-			"character": 35
+			"line": 617,
+			"character": 12
 		},
 		"end": {
-			"line": 677,
-			"character": 41
+			"line": 617,
+			"character": 43
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type 'string | undefined'.",
 		"start": {
-			"line": 677,
-			"character": 43
+			"line": 622,
+			"character": 8
 		},
 		"end": {
-			"line": 677,
-			"character": 48
+			"line": 622,
+			"character": 40
 		}
 	},
 	{
@@ -21758,15 +20657,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'option' implicitly has an 'any' type.",
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type 'SuggestedColumnSchema'.",
 		"start": {
-			"line": 761,
-			"character": 13
+			"line": 861,
+			"character": 12
 		},
 		"end": {
-			"line": 761,
-			"character": 19
+			"line": 861,
+			"character": 24
 		}
 	},
 	{
@@ -21783,18 +20682,6 @@
 	},
 	{
 		"code": 7006,
-		"message": "Parameter 'col' implicitly has an 'any' type.",
-		"start": {
-			"line": 1363,
-			"character": 29
-		},
-		"end": {
-			"line": 1363,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
 		"message": "Parameter 'event' implicitly has an 'any' type.",
 		"start": {
 			"line": 1411,
@@ -21806,15 +20693,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'col' implicitly has an 'any' type.",
+		"code": 18048,
+		"message": "'columnObj' is possibly 'undefined'.",
 		"start": {
-			"line": 1519,
-			"character": 83
+			"line": 1463,
+			"character": 68
 		},
 		"end": {
-			"line": 1519,
-			"character": 86
+			"line": 1463,
+			"character": 77
 		}
 	},
 	{
@@ -21827,18 +20714,6 @@
 		"end": {
 			"line": 1508,
 			"character": 65
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'opt' implicitly has an 'any' type.",
-		"start": {
-			"line": 1510,
-			"character": 61
-		},
-		"end": {
-			"line": 1510,
-			"character": 64
 		}
 	},
 	{
@@ -21902,7 +20777,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiNotification.svelte	json
 []
 
-=== 9288 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/indexes.svelte	json
+=== 7500 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/indexes.svelte	json
 [
 	{
 		"code": 2307,
@@ -21938,18 +20813,6 @@
 		"end": {
 			"line": 3,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 87
-		},
-		"end": {
-			"line": 4,
-			"character": 96
 		}
 	},
 	{
@@ -22022,18 +20885,6 @@
 		"end": {
 			"line": 10,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../table-[table]/rows/store' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 35
-		},
-		"end": {
-			"line": 11,
-			"character": 64
 		}
 	},
 	{
@@ -22145,18 +20996,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../table-[table]/columns/store' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 55
-		},
-		"end": {
-			"line": 22,
-			"character": 87
-		}
-	},
-	{
 		"code": 7031,
 		"message": "Binding element 'label' implicitly has an 'any' type.",
 		"start": {
@@ -22256,72 +21095,12 @@
 		"code": 7006,
 		"message": "Parameter 'column' implicitly has an 'any' type.",
 		"start": {
-			"line": 44,
-			"character": 57
-		},
-		"end": {
-			"line": 44,
-			"character": 63
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'option' implicitly has an 'any' type.",
-		"start": {
-			"line": 47,
-			"character": 53
-		},
-		"end": {
-			"line": 47,
-			"character": 59
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'column' implicitly has an 'any' type.",
-		"start": {
 			"line": 52,
 			"character": 22
 		},
 		"end": {
 			"line": 52,
 			"character": 28
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'option' implicitly has an 'any' type.",
-		"start": {
-			"line": 55,
-			"character": 57
-		},
-		"end": {
-			"line": 55,
-			"character": 63
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'column' implicitly has an 'any' type.",
-		"start": {
-			"line": 68,
-			"character": 63
-		},
-		"end": {
-			"line": 68,
-			"character": 69
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 68,
-			"character": 71
-		},
-		"end": {
-			"line": 68,
-			"character": 76
 		}
 	},
 	{
@@ -22349,6 +21128,18 @@
 		}
 	},
 	{
+		"code": 2322,
+		"message": "Type 'null' is not assignable to type 'number[] | undefined'.",
+		"start": {
+			"line": 118,
+			"character": 16
+		},
+		"end": {
+			"line": 118,
+			"character": 23
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'idx' implicitly has an 'any' type.",
 		"start": {
@@ -22358,30 +21149,6 @@
 		"end": {
 			"line": 147,
 			"character": 51
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'columnKey' implicitly has an 'any' type.",
-		"start": {
-			"line": 170,
-			"character": 40
-		},
-		"end": {
-			"line": 170,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'i' implicitly has an 'any' type.",
-		"start": {
-			"line": 170,
-			"character": 51
-		},
-		"end": {
-			"line": 170,
-			"character": 52
 		}
 	},
 	{
@@ -22434,7 +21201,7 @@
 	}
 ]
 
-=== 1520 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/input.svelte	json
+=== 1313 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/input.svelte	json
 [
 	{
 		"code": 2307,
@@ -22446,18 +21213,6 @@
 		"end": {
 			"line": 1,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 44
-		},
-		"end": {
-			"line": 4,
-			"character": 53
 		}
 	},
 	{
@@ -22574,7 +21329,7 @@
 	}
 ]
 
-=== 5038 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+layout.svelte	json
+=== 4201 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+layout.svelte	json
 [
 	{
 		"code": 2307,
@@ -22650,30 +21405,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 84
-		},
-		"end": {
-			"line": 12,
-			"character": 93
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './(suggestions)/store' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 44
-		},
-		"end": {
-			"line": 13,
-			"character": 67
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/commandCenter/panels' or its corresponding type declarations.",
 		"start": {
 			"line": 14,
@@ -22694,18 +21425,6 @@
 		"end": {
 			"line": 15,
 			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './backups/store' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 55
-		},
-		"end": {
-			"line": 16,
-			"character": 72
 		}
 	},
 	{
@@ -22839,22 +21558,10 @@
 			"line": 28,
 			"character": 56
 		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'store' implicitly has an 'any' type.",
-		"start": {
-			"line": 75,
-			"character": 44
-		},
-		"end": {
-			"line": 75,
-			"character": 49
-		}
 	}
 ]
 
-=== 3026 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+page.svelte	json
+=== 2629 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -22890,18 +21597,6 @@
 		"end": {
 			"line": 3,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 55
-		},
-		"end": {
-			"line": 4,
-			"character": 64
 		}
 	},
 	{
@@ -23011,22 +21706,10 @@
 			"line": 15,
 			"character": 56
 		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'columns' implicitly has an 'any' type.",
-		"start": {
-			"line": 27,
-			"character": 29
-		},
-		"end": {
-			"line": 27,
-			"character": 36
-		}
 	}
 ]
 
-=== 5547 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/+page.svelte	json
+=== 5338 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -23218,18 +21901,6 @@
 		"end": {
 			"line": 19,
 			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 55
-		},
-		"end": {
-			"line": 20,
-			"character": 64
 		}
 	},
 	{
@@ -23482,7 +22153,7 @@
 	}
 ]
 
-=== 6887 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/table.svelte	json
+=== 6678 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -23602,18 +22273,6 @@
 		"end": {
 			"line": 17,
 			"character": 74
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 28
-		},
-		"end": {
-			"line": 18,
-			"character": 37
 		}
 	},
 	{
@@ -24022,7 +22681,7 @@
 	}
 ]
 
-=== 11205 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte	json
+=== 10148 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte	json
 [
 	{
 		"code": 2307,
@@ -24206,66 +22865,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './helpers/errorMessages' or its corresponding type declarations.",
-		"start": {
-			"line": 56,
-			"character": 37
-		},
-		"end": {
-			"line": 56,
-			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './helpers/theme' or its corresponding type declarations.",
-		"start": {
-			"line": 57,
-			"character": 58
-		},
-		"end": {
-			"line": 57,
-			"character": 75
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './helpers/keymaps' or its corresponding type declarations.",
-		"start": {
-			"line": 58,
-			"character": 58
-		},
-		"end": {
-			"line": 58,
-			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './extensions' or its corresponding type declarations.",
-		"start": {
-			"line": 69,
-			"character": 11
-		},
-		"end": {
-			"line": 69,
-			"character": 25
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './helpers/constants' or its corresponding type declarations.",
-		"start": {
-			"line": 82,
-			"character": 11
-		},
-		"end": {
-			"line": 82,
-			"character": 32
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/console' or its corresponding type declarations.",
 		"start": {
 			"line": 83,
@@ -24298,18 +22897,6 @@
 		"end": {
 			"line": 85,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sonners' or its corresponding type declarations.",
-		"start": {
-			"line": 86,
-			"character": 76
-		},
-		"end": {
-			"line": 86,
-			"character": 88
 		}
 	},
 	{
@@ -24623,6 +23210,18 @@
 			"line": 1404,
 			"character": 24
 		}
+	},
+	{
+		"code": 2322,
+		"message": "Type 'string | null' is not assignable to type 'string'.\n  Type 'null' is not assignable to type 'string'.",
+		"start": {
+			"line": 1617,
+			"character": 8
+		},
+		"end": {
+			"line": 1617,
+			"character": 15
+		}
 	}
 ]
 
@@ -24760,7 +23359,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/icons/CheckCircleDuotone.svelte	json
 []
 
-=== 1734 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/save.svelte	json
+=== 1505 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/save.svelte	json
 [
 	{
 		"code": 2307,
@@ -24820,18 +23419,6 @@
 		"end": {
 			"line": 11,
 			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../editor/helpers/constants' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 46
-		},
-		"end": {
-			"line": 12,
-			"character": 75
 		}
 	},
 	{
@@ -27360,7 +25947,7 @@
 	}
 ]
 
-=== 4070 src/routes/(console)/project-[region]-[project]/databases/database-[database]/subNavigation.svelte	json
+=== 3863 src/routes/(console)/project-[region]-[project]/databases/database-[database]/subNavigation.svelte	json
 [
 	{
 		"code": 2307,
@@ -27408,18 +25995,6 @@
 		"end": {
 			"line": 4,
 			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 83
-		},
-		"end": {
-			"line": 5,
-			"character": 92
 		}
 	},
 	{
@@ -28112,7 +26687,7 @@
 	}
 ]
 
-=== 7876 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/+page.svelte	json
+=== 7979 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -28152,30 +26727,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../rows/store' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 62
-		},
-		"end": {
-			"line": 17,
-			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 11
-		},
-		"end": {
-			"line": 26,
-			"character": 21
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module './edit.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 27,
@@ -28184,18 +26735,6 @@
 		"end": {
 			"line": 27,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 34
-		},
-		"end": {
-			"line": 29,
-			"character": 43
 		}
 	},
 	{
@@ -28244,18 +26783,6 @@
 		"end": {
 			"line": 47,
 			"character": 98
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 48,
-			"character": 42
-		},
-		"end": {
-			"line": 48,
-			"character": 52
 		}
 	},
 	{
@@ -28404,18 +26931,6 @@
 	},
 	{
 		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 352,
-			"character": 53
-		},
-		"end": {
-			"line": 352,
-			"character": 58
-		}
-	},
-	{
-		"code": 7006,
 		"message": "Parameter 'resize' implicitly has an 'any' type.",
 		"start": {
 			"line": 390,
@@ -28427,15 +26942,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'option' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'format' does not exist on type 'never'.",
 		"start": {
-			"line": 403,
-			"character": 21
+			"line": 429,
+			"character": 71
 		},
 		"end": {
-			"line": 403,
-			"character": 27
+			"line": 429,
+			"character": 77
 		}
 	},
 	{
@@ -28451,6 +26966,30 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'format' does not exist on type 'never'.",
+		"start": {
+			"line": 430,
+			"character": 76
+		},
+		"end": {
+			"line": 430,
+			"character": 82
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'key' does not exist on type 'never'.",
+		"start": {
+			"line": 432,
+			"character": 49
+		},
+		"end": {
+			"line": 432,
+			"character": 52
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -28463,15 +27002,27 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'key' does not exist on type 'never'.",
 		"start": {
 			"line": 521,
-			"character": 47
+			"character": 87
 		},
 		"end": {
 			"line": 521,
-			"character": 52
+			"character": 90
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'key' does not exist on type 'never'.",
+		"start": {
+			"line": 525,
+			"character": 85
+		},
+		"end": {
+			"line": 525,
+			"character": 88
 		}
 	},
 	{
@@ -28487,6 +27038,30 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'key' does not exist on type 'never'.",
+		"start": {
+			"line": 534,
+			"character": 66
+		},
+		"end": {
+			"line": 534,
+			"character": 69
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'key' does not exist on type 'never'.",
+		"start": {
+			"line": 536,
+			"character": 82
+		},
+		"end": {
+			"line": 536,
+			"character": 85
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'event' implicitly has an 'any' type.",
 		"start": {
@@ -28532,6 +27107,18 @@
 		"end": {
 			"line": 587,
 			"character": 67
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'key' does not exist on type 'never'.",
+		"start": {
+			"line": 589,
+			"character": 86
+		},
+		"end": {
+			"line": 589,
+			"character": 89
 		}
 	},
 	{
@@ -28660,7 +27247,7 @@
 	}
 ]
 
-=== 2364 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/deleteColumn.svelte	json
+=== 2151 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/deleteColumn.svelte	json
 [
 	{
 		"code": 2307,
@@ -28720,18 +27307,6 @@
 		"end": {
 			"line": 5,
 			"character": 75
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../rows/store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 35
-		},
-		"end": {
-			"line": 6,
-			"character": 50
 		}
 	},
 	{
@@ -28860,7 +27435,7 @@
 	}
 ]
 
-=== 2481 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/line.svelte	json
+=== 2271 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/line.svelte	json
 [
 	{
 		"code": 2307,
@@ -28935,18 +27510,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 42
-		},
-		"end": {
-			"line": 40,
-			"character": 52
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -29008,7 +27571,7 @@
 	}
 ]
 
-=== 2281 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/point.svelte	json
+=== 2071 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/point.svelte	json
 [
 	{
 		"code": 2307,
@@ -29083,18 +27646,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 42
-		},
-		"end": {
-			"line": 40,
-			"character": 52
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
@@ -29144,7 +27695,7 @@
 	}
 ]
 
-=== 2675 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/polygon.svelte	json
+=== 2465 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/polygon.svelte	json
 [
 	{
 		"code": 2307,
@@ -29216,18 +27767,6 @@
 		"end": {
 			"line": 39,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 64
-		},
-		"end": {
-			"line": 40,
-			"character": 74
 		}
 	},
 	{
@@ -29748,7 +28287,7 @@
 	}
 ]
 
-=== 4212 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/export/+page.svelte	json
+=== 4002 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/export/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -29856,18 +28395,6 @@
 		"end": {
 			"line": 10,
 			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 26
-		},
-		"end": {
-			"line": 11,
-			"character": 36
 		}
 	},
 	{
@@ -30576,7 +29103,7 @@
 	}
 ]
 
-=== 1329 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/line.svelte	json
+=== 1115 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/line.svelte	json
 [
 	{
 		"code": 2307,
@@ -30637,22 +29164,10 @@
 			"line": 5,
 			"character": 61
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 42
-		},
-		"end": {
-			"line": 6,
-			"character": 58
-		}
 	}
 ]
 
-=== 1329 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/point.svelte	json
+=== 1115 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/point.svelte	json
 [
 	{
 		"code": 2307,
@@ -30704,18 +29219,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-icons-svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -30728,7 +29231,7 @@
 	}
 ]
 
-=== 1349 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/polygon.svelte	json
+=== 1135 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/polygon.svelte	json
 [
 	{
 		"code": 2307,
@@ -30780,18 +29283,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 64
-		},
-		"end": {
-			"line": 5,
-			"character": 80
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/elements/forms/inputPolygon.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -30804,7 +29295,7 @@
 	}
 ]
 
-=== 1107 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	json
+=== 1090 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	json
 [
 	{
 		"code": 2307,
@@ -30855,20 +29346,20 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'required' does not exist on type 'never'.",
 		"start": {
-			"line": 5,
-			"character": 34
+			"line": 180,
+			"character": 25
 		},
 		"end": {
-			"line": 5,
-			"character": 47
+			"line": 180,
+			"character": 33
 		}
 	}
 ]
 
-=== 3804 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/create.svelte	json
+=== 3386 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/create.svelte	json
 [
 	{
 		"code": 2307,
@@ -31004,30 +29495,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 71
-		},
-		"end": {
-			"line": 16,
-			"character": 80
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 34
-		},
-		"end": {
-			"line": 17,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/string' or its corresponding type declarations.",
 		"start": {
 			"line": 18,
@@ -31088,7 +29555,7 @@
 	}
 ]
 
-=== 4097 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/edit.svelte	json
+=== 3869 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/edit.svelte	json
 [
 	{
 		"code": 2307,
@@ -31188,30 +29655,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 40
-		},
-		"end": {
-			"line": 10,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 86
-		},
-		"end": {
-			"line": 12,
-			"character": 95
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 13,
@@ -31292,6 +29735,18 @@
 		"end": {
 			"line": 70,
 			"character": 53
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'array' does not exist on type 'never'.",
+		"start": {
+			"line": 110,
+			"character": 19
+		},
+		"end": {
+			"line": 110,
+			"character": 24
 		}
 	},
 	{
@@ -31468,7 +29923,7 @@
 	}
 ]
 
-=== 5026 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editRelated.svelte	json
+=== 4607 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editRelated.svelte	json
 [
 	{
 		"code": 2307,
@@ -31568,18 +30023,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 40
-		},
-		"end": {
-			"line": 10,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$database/store' or its corresponding type declarations.",
 		"start": {
 			"line": 11,
@@ -31588,18 +30031,6 @@
 		"end": {
 			"line": 11,
 			"character": 78
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 71
-		},
-		"end": {
-			"line": 13,
-			"character": 80
 		}
 	},
 	{
@@ -31900,7 +30331,7 @@
 	}
 ]
 
-=== 3656 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/displayName.svelte	json
+=== 3233 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/displayName.svelte	json
 [
 	{
 		"code": 2307,
@@ -32000,30 +30431,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../rows/store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 31
-		},
-		"end": {
-			"line": 10,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/stores/preferences' or its corresponding type declarations.",
 		"start": {
 			"line": 11,
@@ -32108,7 +30515,7 @@
 	}
 ]
 
-=== 2428 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/sheetOptions.svelte	json
+=== 2005 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/sheetOptions.svelte	json
 [
 	{
 		"code": 2307,
@@ -32136,18 +30543,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 36,
-			"character": 47
-		},
-		"end": {
-			"line": 36,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$database/store' or its corresponding type declarations.",
 		"start": {
 			"line": 37,
@@ -32156,18 +30551,6 @@
 		"end": {
 			"line": 37,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './rows/store' or its corresponding type declarations.",
-		"start": {
-			"line": 38,
-			"character": 35
-		},
-		"end": {
-			"line": 38,
-			"character": 49
 		}
 	},
 	{
@@ -33100,7 +31483,7 @@
 	}
 ]
 
-=== 2979 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table.svelte	json
+=== 2770 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -33196,18 +31579,6 @@
 		"end": {
 			"line": 13,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 55
-		},
-		"end": {
-			"line": 14,
-			"character": 64
 		}
 	},
 	{
@@ -33680,7 +32051,7 @@
 	}
 ]
 
-=== 2209 src/routes/(console)/project-[region]-[project]/databases/table.svelte	json
+=== 2002 src/routes/(console)/project-[region]-[project]/databases/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -33692,18 +32063,6 @@
 		"end": {
 			"line": 1,
 			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 50
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -34828,7 +33187,7 @@
 	}
 ]
 
-=== 3571 src/routes/(console)/project-[region]-[project]/functions/function-[function]/(components)/deploymentCard.svelte	json
+=== 3361 src/routes/(console)/project-[region]-[project]/functions/function-[function]/(components)/deploymentCard.svelte	json
 [
 	{
 		"code": 2307,
@@ -34900,18 +33259,6 @@
 		"end": {
 			"line": 14,
 			"character": 98
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 25
-		},
-		"end": {
-			"line": 15,
-			"character": 35
 		}
 	},
 	{
@@ -36332,7 +34679,7 @@
 	}
 ]
 
-=== 4086 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/table.svelte	json
+=== 3877 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -36416,18 +34763,6 @@
 		"end": {
 			"line": 21,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 28
-		},
-		"end": {
-			"line": 23,
-			"character": 37
 		}
 	},
 	{
@@ -36567,7 +34902,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+layout.svelte	json
 []
 
-=== 3013 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+page.svelte	json
+=== 2804 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -36691,18 +35026,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 28
-		},
-		"end": {
-			"line": 16,
-			"character": 37
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module './$types' or its corresponding type declarations.",
 		"start": {
 			"line": 17,
@@ -36739,7 +35062,7 @@
 	}
 ]
 
-=== 5157 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/table.svelte	json
+=== 4738 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -36863,18 +35186,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 39
-		},
-		"end": {
-			"line": 16,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/components/dualTimeView.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 17,
@@ -36883,18 +35194,6 @@
 		"end": {
 			"line": 17,
 			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 25
-		},
-		"end": {
-			"line": 18,
-			"character": 35
 		}
 	},
 	{
@@ -37031,7 +35330,7 @@
 	}
 ]
 
-=== 1490 src/routes/(console)/project-[region]-[project]/functions/function-[function]/header.svelte	json
+=== 1283 src/routes/(console)/project-[region]-[project]/functions/function-[function]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -37104,22 +35403,10 @@
 			"line": 6,
 			"character": 57
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 25
-		},
-		"end": {
-			"line": 7,
-			"character": 34
-		}
 	}
 ]
 
-=== 1082 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/dangerZone.svelte	json
+=== 874 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/dangerZone.svelte	json
 [
 	{
 		"code": 2307,
@@ -37168,22 +35455,10 @@
 			"line": 4,
 			"character": 45
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 25
-		},
-		"end": {
-			"line": 6,
-			"character": 35
-		}
 	}
 ]
 
-=== 1737 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/executeFunction.svelte	json
+=== 1529 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/executeFunction.svelte	json
 [
 	{
 		"code": 2307,
@@ -37231,18 +35506,6 @@
 		"end": {
 			"line": 4,
 			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 25
-		},
-		"end": {
-			"line": 5,
-			"character": 35
 		}
 	},
 	{
@@ -37419,7 +35682,7 @@
 	}
 ]
 
-=== 2748 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateName.svelte	json
+=== 2538 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateName.svelte	json
 [
 	{
 		"code": 2307,
@@ -37515,18 +35778,6 @@
 		"end": {
 			"line": 8,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 25
-		},
-		"end": {
-			"line": 10,
-			"character": 35
 		}
 	},
 	{
@@ -37579,7 +35830,7 @@
 	}
 ]
 
-=== 3176 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateSchedule.svelte	json
+=== 2966 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateSchedule.svelte	json
 [
 	{
 		"code": 2307,
@@ -37675,18 +35926,6 @@
 		"end": {
 			"line": 8,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 25
-		},
-		"end": {
-			"line": 10,
-			"character": 35
 		}
 	},
 	{
@@ -37763,7 +36002,7 @@
 	}
 ]
 
-=== 3474 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateScopes.svelte	json
+=== 3264 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateScopes.svelte	json
 [
 	{
 		"code": 2307,
@@ -37863,18 +36102,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 25
-		},
-		"end": {
-			"line": 10,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/types' or its corresponding type declarations.",
 		"start": {
 			"line": 11,
@@ -37959,7 +36186,7 @@
 	}
 ]
 
-=== 2748 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateTimeout.svelte	json
+=== 2538 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateTimeout.svelte	json
 [
 	{
 		"code": 2307,
@@ -38059,18 +36286,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 25
-		},
-		"end": {
-			"line": 10,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/types' or its corresponding type declarations.",
 		"start": {
 			"line": 11,
@@ -38119,7 +36334,7 @@
 	}
 ]
 
-=== 7031 src/routes/(console)/project-[region]-[project]/functions/function-[function]/table.svelte	json
+=== 6822 src/routes/(console)/project-[region]-[project]/functions/function-[function]/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -38203,18 +36418,6 @@
 		"end": {
 			"line": 12,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 25
-		},
-		"end": {
-			"line": 13,
-			"character": 34
 		}
 	},
 	{
@@ -38507,7 +36710,7 @@
 	}
 ]
 
-=== 1056 src/routes/(console)/project-[region]-[project]/functions/templates/template-[template]/header.svelte	json
+=== 849 src/routes/(console)/project-[region]-[project]/functions/templates/template-[template]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -38556,18 +36759,6 @@
 			"line": 4,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 29
-		},
-		"end": {
-			"line": 5,
-			"character": 38
-		}
 	}
 ]
 
@@ -38587,7 +36778,7 @@
 	}
 ]
 
-=== 5542 src/routes/(console)/project-[region]-[project]/messaging/+page.svelte	json
+=== 5123 src/routes/(console)/project-[region]-[project]/messaging/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -38723,18 +36914,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 31
-		},
-		"end": {
-			"line": 22,
-			"character": 40
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/stores/sdk' or its corresponding type declarations.",
 		"start": {
 			"line": 23,
@@ -38815,18 +36994,6 @@
 		"end": {
 			"line": 30,
 			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './helper' or its corresponding type declarations.",
-		"start": {
-			"line": 32,
-			"character": 52
-		},
-		"end": {
-			"line": 32,
-			"character": 62
 		}
 	},
 	{
@@ -39647,7 +37814,7 @@
 	}
 ]
 
-=== 3419 src/routes/(console)/project-[region]-[project]/messaging/create.svelte	json
+=== 5408 src/routes/(console)/project-[region]-[project]/messaging/create.svelte	json
 [
 	{
 		"code": 2307,
@@ -39759,18 +37926,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 28
-		},
-		"end": {
-			"line": 11,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/stores/wizard' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -39779,18 +37934,6 @@
 		"end": {
 			"line": 12,
 			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 48
-		},
-		"end": {
-			"line": 13,
-			"character": 64
 		}
 	},
 	{
@@ -39818,6 +37961,78 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'subject' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'subject' does not exist on type 'Partial<SMSMessageParams>'.",
+		"start": {
+			"line": 28,
+			"character": 67
+		},
+		"end": {
+			"line": 28,
+			"character": 74
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'content' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'content' does not exist on type 'Partial<PushMessageParams>'.",
+		"start": {
+			"line": 29,
+			"character": 67
+		},
+		"end": {
+			"line": 29,
+			"character": 74
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'html' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'html' does not exist on type 'Partial<SMSMessageParams>'.",
+		"start": {
+			"line": 34,
+			"character": 64
+		},
+		"end": {
+			"line": 34,
+			"character": 68
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'content' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'content' does not exist on type 'Partial<PushMessageParams>'.",
+		"start": {
+			"line": 43,
+			"character": 67
+		},
+		"end": {
+			"line": 43,
+			"character": 74
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'file' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'file' does not exist on type 'Partial<SMSMessageParams>'.",
+		"start": {
+			"line": 53,
+			"character": 81
+		},
+		"end": {
+			"line": 53,
+			"character": 85
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'data' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.",
+		"start": {
+			"line": 56,
+			"character": 32
+		},
+		"end": {
+			"line": 56,
+			"character": 36
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'item' implicitly has an 'any' type.",
 		"start": {
@@ -39827,6 +38042,30 @@
 		"end": {
 			"line": 58,
 			"character": 46
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'title' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'title' does not exist on type 'Partial<SMSMessageParams>'.",
+		"start": {
+			"line": 68,
+			"character": 69
+		},
+		"end": {
+			"line": 68,
+			"character": 74
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'body' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'body' does not exist on type 'Partial<SMSMessageParams>'.",
+		"start": {
+			"line": 69,
+			"character": 68
+		},
+		"end": {
+			"line": 69,
+			"character": 72
 		}
 	},
 	{
@@ -39843,7 +38082,7 @@
 	}
 ]
 
-=== 1657 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	json
+=== 1096 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	json
 [
 	{
 		"code": 2307,
@@ -39855,18 +38094,6 @@
 		"end": {
 			"line": 1,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './providers/store' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 49
 		}
 	},
 	{
@@ -39915,30 +38142,6 @@
 		"end": {
 			"line": 6,
 			"character": 37
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'option' is of type 'unknown'.",
-		"start": {
-			"line": 19,
-			"character": 29
-		},
-		"end": {
-			"line": 19,
-			"character": 35
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'option' is of type 'unknown'.",
-		"start": {
-			"line": 21,
-			"character": 17
-		},
-		"end": {
-			"line": 21,
-			"character": 23
 		}
 	}
 ]
@@ -40022,7 +38225,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/+layout.svelte	json
 []
 
-=== 1056 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/header.svelte	json
+=== 849 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -40070,18 +38273,6 @@
 		"end": {
 			"line": 4,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 28
-		},
-		"end": {
-			"line": 5,
-			"character": 37
 		}
 	}
 ]
@@ -40138,7 +38329,7 @@
 	}
 ]
 
-=== 2604 src/routes/(console)/project-[region]-[project]/messaging/providers/+page.svelte	json
+=== 2397 src/routes/(console)/project-[region]-[project]/messaging/providers/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -40186,18 +38377,6 @@
 		"end": {
 			"line": 4,
 			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 28
-		},
-		"end": {
-			"line": 5,
-			"character": 37
 		}
 	},
 	{
@@ -40446,7 +38625,7 @@
 	}
 ]
 
-=== 4829 src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	json
+=== 4395 src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	json
 [
 	{
 		"code": 2307,
@@ -40534,18 +38713,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 28
-		},
-		"end": {
-			"line": 8,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/stores/wizard' or its corresponding type declarations.",
 		"start": {
 			"line": 9,
@@ -40558,18 +38725,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 59
-		},
-		"end": {
-			"line": 10,
-			"character": 75
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/console' or its corresponding type declarations.",
 		"start": {
 			"line": 11,
@@ -40577,18 +38732,6 @@
 		},
 		"end": {
 			"line": 11,
-			"character": 81
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../provider.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 61
-		},
-		"end": {
-			"line": 12,
 			"character": 81
 		}
 	},
@@ -40666,30 +38809,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../helper' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 36
-		},
-		"end": {
-			"line": 19,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 30
-		},
-		"end": {
-			"line": 20,
-			"character": 39
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$routes/(console)/organization-[organization]/createMember.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 21,
@@ -40698,6 +38817,18 @@
 		"end": {
 			"line": 21,
 			"character": 96
+		}
+	},
+	{
+		"code": 2345,
+		"message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
+		"start": {
+			"line": 161,
+			"character": 32
+		},
+		"end": {
+			"line": 161,
+			"character": 77
 		}
 	},
 	{
@@ -40711,10 +38842,34 @@
 			"line": 195,
 			"character": 30
 		}
+	},
+	{
+		"code": 2532,
+		"message": "Object is possibly 'undefined'.",
+		"start": {
+			"line": 218,
+			"character": 25
+		},
+		"end": {
+			"line": 218,
+			"character": 70
+		}
+	},
+	{
+		"code": 2532,
+		"message": "Object is possibly 'undefined'.",
+		"start": {
+			"line": 219,
+			"character": 44
+		},
+		"end": {
+			"line": 219,
+			"character": 89
+		}
 	}
 ]
 
-=== 1866 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	json
+=== 1076 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	json
 [
 	{
 		"code": 2307,
@@ -40726,42 +38881,6 @@
 		"end": {
 			"line": 1,
 			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 43
-		},
-		"end": {
-			"line": 4,
-			"character": 59
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../provider.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 30
-		},
-		"end": {
-			"line": 5,
-			"character": 50
 		}
 	},
 	{
@@ -40801,27 +38920,15 @@
 		}
 	},
 	{
-		"code": 18046,
-		"message": "'option' is of type 'unknown'.",
+		"code": 2322,
+		"message": "Type 'string' is not assignable to type 'Providers'.",
 		"start": {
-			"line": 16,
-			"character": 29
+			"line": 27,
+			"character": 24
 		},
 		"end": {
-			"line": 16,
-			"character": 35
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'option' is of type 'unknown'.",
-		"start": {
-			"line": 31,
-			"character": 17
-		},
-		"end": {
-			"line": 31,
-			"character": 23
+			"line": 27,
+			"character": 33
 		}
 	}
 ]
@@ -40829,7 +38936,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/+layout.svelte	json
 []
 
-=== 1729 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/dangerZone.svelte	json
+=== 1520 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/dangerZone.svelte	json
 [
 	{
 		"code": 2307,
@@ -40893,18 +39000,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 29
-		},
-		"end": {
-			"line": 19,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/date' or its corresponding type declarations.",
 		"start": {
 			"line": 20,
@@ -40929,7 +39024,7 @@
 	}
 ]
 
-=== 1056 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/header.svelte	json
+=== 849 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -40978,22 +39073,10 @@
 			"line": 4,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 29
-		},
-		"end": {
-			"line": 5,
-			"character": 38
-		}
 	}
 ]
 
-=== 2530 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateName.svelte	json
+=== 2102 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateName.svelte	json
 [
 	{
 		"code": 2307,
@@ -41017,30 +39100,6 @@
 		"end": {
 			"line": 2,
 			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 29
-		},
-		"end": {
-			"line": 4,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../provider.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 30
-		},
-		"end": {
-			"line": 5,
-			"character": 53
 		}
 	},
 	{
@@ -41141,7 +39200,7 @@
 	}
 ]
 
-=== 3414 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateStatus.svelte	json
+=== 2768 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateStatus.svelte	json
 [
 	{
 		"code": 2307,
@@ -41241,30 +39300,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../provider.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 40
-		},
-		"end": {
-			"line": 10,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 45
-		},
-		"end": {
-			"line": 11,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -41273,18 +39308,6 @@
 		"end": {
 			"line": 12,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../helper' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 36
-		},
-		"end": {
-			"line": 13,
-			"character": 50
 		}
 	},
 	{
@@ -41337,7 +39360,7 @@
 	}
 ]
 
-=== 3609 src/routes/(console)/project-[region]-[project]/messaging/providers/table.svelte	json
+=== 3180 src/routes/(console)/project-[region]-[project]/messaging/providers/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -41385,30 +39408,6 @@
 		"end": {
 			"line": 9,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 28
-		},
-		"end": {
-			"line": 10,
-			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../provider.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 25
-		},
-		"end": {
-			"line": 11,
-			"character": 45
 		}
 	},
 	{
@@ -41729,7 +39728,7 @@
 	}
 ]
 
-=== 1490 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/header.svelte	json
+=== 1283 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -41802,18 +39801,6 @@
 			"line": 6,
 			"character": 54
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 35
-		}
 	}
 ]
 
@@ -41845,7 +39832,7 @@
 	}
 ]
 
-=== 866 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/dangerZone.svelte	json
+=== 658 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/dangerZone.svelte	json
 [
 	{
 		"code": 2307,
@@ -41873,18 +39860,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '../deleteTopic.svelte' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -41897,7 +39872,7 @@
 	}
 ]
 
-=== 643 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/details.svelte	json
+=== 435 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/details.svelte	json
 [
 	{
 		"code": 2307,
@@ -41922,22 +39897,10 @@
 			"line": 2,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 48
-		}
 	}
 ]
 
-=== 2306 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/updateName.svelte	json
+=== 2098 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/updateName.svelte	json
 [
 	{
 		"code": 2307,
@@ -41961,18 +39924,6 @@
 		"end": {
 			"line": 2,
 			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 36
 		}
 	},
 	{
@@ -42073,7 +40024,7 @@
 	}
 ]
 
-=== 3886 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/table.svelte	json
+=== 3673 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -42209,18 +40160,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 32
-		},
-		"end": {
-			"line": 17,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/console' or its corresponding type declarations.",
 		"start": {
 			"line": 18,
@@ -42293,7 +40232,7 @@
 	}
 ]
 
-=== 2462 src/routes/(console)/project-[region]-[project]/messaging/topicsModal.svelte	json
+=== 2252 src/routes/(console)/project-[region]-[project]/messaging/topicsModal.svelte	json
 [
 	{
 		"code": 2307,
@@ -42353,18 +40292,6 @@
 		"end": {
 			"line": 14,
 			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './helper' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 36
-		},
-		"end": {
-			"line": 15,
-			"character": 46
 		}
 	},
 	{
@@ -42441,7 +40368,7 @@
 	}
 ]
 
-=== 1746 src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte	json
+=== 1629 src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte	json
 [
 	{
 		"code": 2307,
@@ -42453,30 +40380,6 @@
 		"end": {
 			"line": 1,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../providers/store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 30
-		},
-		"end": {
-			"line": 3,
-			"character": 50
 		}
 	},
 	{
@@ -42538,10 +40441,22 @@
 			"line": 8,
 			"character": 53
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'data' does not exist on type 'Partial<SMSMessageParams> | Partial<PushMessageParams>'.\n  Property 'data' does not exist on type 'Partial<SMSMessageParams>'.",
+		"start": {
+			"line": 39,
+			"character": 66
+		},
+		"end": {
+			"line": 39,
+			"character": 70
+		}
 	}
 ]
 
-=== 3593 src/routes/(console)/project-[region]-[project]/overview/(components)/table.svelte	json
+=== 3385 src/routes/(console)/project-[region]-[project]/overview/(components)/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -42637,18 +40552,6 @@
 		"end": {
 			"line": 8,
 			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 46
-		},
-		"end": {
-			"line": 9,
-			"character": 56
 		}
 	},
 	{
@@ -42749,7 +40652,7 @@
 	}
 ]
 
-=== 4859 src/routes/(console)/project-[region]-[project]/overview/+layout.svelte	json
+=== 4650 src/routes/(console)/project-[region]-[project]/overview/+layout.svelte	json
 [
 	{
 		"code": 2307,
@@ -42909,18 +40812,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 26
-		},
-		"end": {
-			"line": 23,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/layout/usageHelpers' or its corresponding type declarations.",
 		"start": {
 			"line": 24,
@@ -43017,20 +40908,8 @@
 	}
 ]
 
-=== 446 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/+page@project-[region]-[project].svelte	json
+=== 239 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/+page@project-[region]-[project].svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 24
-		},
-		"end": {
-			"line": 1,
-			"character": 33
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '../../(components)/keyDetails.svelte' or its corresponding type declarations.",
@@ -43045,7 +40924,7 @@
 	}
 ]
 
-=== 1724 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/header.svelte	json
+=== 1303 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -43085,18 +40964,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 24
-		},
-		"end": {
-			"line": 4,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/components' or its corresponding type declarations.",
 		"start": {
 			"line": 5,
@@ -43129,18 +40996,6 @@
 		"end": {
 			"line": 7,
 			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 34
-		},
-		"end": {
-			"line": 8,
-			"character": 50
 		}
 	}
 ]
@@ -43512,20 +41367,8 @@
 	}
 ]
 
-=== 437 src/routes/(console)/project-[region]-[project]/overview/dev-keys/+page.svelte	json
+=== 227 src/routes/(console)/project-[region]-[project]/overview/dev-keys/+page.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../context' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 38
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/pink-svelte' or its corresponding type declarations.",
@@ -43540,20 +41383,8 @@
 	}
 ]
 
-=== 446 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/+page@project-[region]-[project].svelte	json
+=== 239 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/+page@project-[region]-[project].svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 27
-		},
-		"end": {
-			"line": 1,
-			"character": 36
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '../../(components)/keyDetails.svelte' or its corresponding type declarations.",
@@ -43568,7 +41399,7 @@
 	}
 ]
 
-=== 841 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/header.svelte	json
+=== 634 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -43605,22 +41436,10 @@
 			"line": 3,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 27
-		},
-		"end": {
-			"line": 4,
-			"character": 36
-		}
 	}
 ]
 
-=== 2381 src/routes/(console)/project-[region]-[project]/overview/header.svelte	json
+=== 2173 src/routes/(console)/project-[region]-[project]/overview/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -43656,18 +41475,6 @@
 		"end": {
 			"line": 3,
 			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 44
 		}
 	},
 	{
@@ -43756,7 +41563,7 @@
 	}
 ]
 
-=== 5861 src/routes/(console)/project-[region]-[project]/overview/onboard.svelte	json
+=== 5199 src/routes/(console)/project-[region]-[project]/overview/onboard.svelte	json
 [
 	{
 		"code": 2307,
@@ -43768,18 +41575,6 @@
 		"end": {
 			"line": 11,
 			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './platforms/+page.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 50
-		},
-		"end": {
-			"line": 12,
-			"character": 76
 		}
 	},
 	{
@@ -43876,18 +41671,6 @@
 		"end": {
 			"line": 20,
 			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 29
-		},
-		"end": {
-			"line": 21,
-			"character": 39
 		}
 	},
 	{
@@ -44057,35 +41840,11 @@
 			"line": 39,
 			"character": 37
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './platforms/+page.svelte' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 29
-		},
-		"end": {
-			"line": 40,
-			"character": 55
-		}
 	}
 ]
 
-=== 5564 src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	json
+=== 4931 src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 37
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/stores/wizard' or its corresponding type declarations.",
@@ -44096,18 +41855,6 @@
 		"end": {
 			"line": 2,
 			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 35
-		},
-		"end": {
-			"line": 8,
-			"character": 51
 		}
 	},
 	{
@@ -44156,18 +41903,6 @@
 		"end": {
 			"line": 65,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../context' or its corresponding type declarations.",
-		"start": {
-			"line": 66,
-			"character": 38
-		},
-		"end": {
-			"line": 66,
-			"character": 50
 		}
 	},
 	{
@@ -44376,7 +42111,7 @@
 	}
 ]
 
-=== 2968 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/+page@project-[region]-[project].svelte	json
+=== 2543 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/+page@project-[region]-[project].svelte	json
 [
 	{
 		"code": 2307,
@@ -44464,30 +42199,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 28
-		},
-		"end": {
-			"line": 14,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 29
-		},
-		"end": {
-			"line": 15,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/constants' or its corresponding type declarations.",
 		"start": {
 			"line": 16,
@@ -44548,7 +42259,7 @@
 	}
 ]
 
-=== 2531 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/android.svelte	json
+=== 2108 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/android.svelte	json
 [
 	{
 		"code": 2307,
@@ -44632,30 +42343,6 @@
 		"end": {
 			"line": 7,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 29
-		},
-		"end": {
-			"line": 10,
-			"character": 38
 		}
 	},
 	{
@@ -44696,7 +42383,7 @@
 	}
 ]
 
-=== 2531 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/appleIOS.svelte	json
+=== 2108 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/appleIOS.svelte	json
 [
 	{
 		"code": 2307,
@@ -44780,30 +42467,6 @@
 		"end": {
 			"line": 7,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 29
-		},
-		"end": {
-			"line": 10,
-			"character": 38
 		}
 	},
 	{
@@ -44844,7 +42507,7 @@
 	}
 ]
 
-=== 2531 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterLinux.svelte	json
+=== 2108 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterLinux.svelte	json
 [
 	{
 		"code": 2307,
@@ -44928,30 +42591,6 @@
 		"end": {
 			"line": 7,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 29
-		},
-		"end": {
-			"line": 10,
-			"character": 38
 		}
 	},
 	{
@@ -44992,7 +42631,7 @@
 	}
 ]
 
-=== 2531 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterWindows.svelte	json
+=== 2108 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterWindows.svelte	json
 [
 	{
 		"code": 2307,
@@ -45080,30 +42719,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 29
-		},
-		"end": {
-			"line": 10,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@appwrite.io/console' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -45140,7 +42755,7 @@
 	}
 ]
 
-=== 841 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/header.svelte	json
+=== 634 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -45177,22 +42792,10 @@
 			"line": 3,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 29
-		},
-		"end": {
-			"line": 4,
-			"character": 38
-		}
 	}
 ]
 
-=== 2528 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/web.svelte	json
+=== 2107 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/web.svelte	json
 [
 	{
 		"code": 2307,
@@ -45264,30 +42867,6 @@
 		"end": {
 			"line": 6,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 28
-		},
-		"end": {
-			"line": 8,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 29
-		},
-		"end": {
-			"line": 9,
-			"character": 38
 		}
 	},
 	{
@@ -45404,7 +42983,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/overview/platforms/components/VueFrameworkIcon.svelte	json
 []
 
-=== 4123 src/routes/(console)/project-[region]-[project]/overview/platforms/createAndroid.svelte	json
+=== 3487 src/routes/(console)/project-[region]-[project]/overview/platforms/createAndroid.svelte	json
 [
 	{
 		"code": 2307,
@@ -45428,18 +43007,6 @@
 		"end": {
 			"line": 2,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 51
 		}
 	},
 	{
@@ -45587,30 +43154,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 28
-		},
-		"end": {
-			"line": 26,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 56
-		},
-		"end": {
-			"line": 27,
-			"character": 65
-		}
-	},
-	{
 		"code": 18046,
 		"message": "'error' is of type 'unknown'.",
 		"start": {
@@ -45636,7 +43179,7 @@
 	}
 ]
 
-=== 4340 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	json
+=== 3704 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	json
 [
 	{
 		"code": 2307,
@@ -45660,18 +43203,6 @@
 		"end": {
 			"line": 2,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 51
 		}
 	},
 	{
@@ -45831,30 +43362,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 28
-		},
-		"end": {
-			"line": 28,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 56
-		},
-		"end": {
-			"line": 29,
-			"character": 65
-		}
-	},
-	{
 		"code": 18046,
 		"message": "'error' is of type 'unknown'.",
 		"start": {
@@ -45880,7 +43387,7 @@
 	}
 ]
 
-=== 4123 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	json
+=== 3487 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	json
 [
 	{
 		"code": 2307,
@@ -45904,18 +43411,6 @@
 		"end": {
 			"line": 2,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 51
 		}
 	},
 	{
@@ -46063,30 +43558,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 28
-		},
-		"end": {
-			"line": 27,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 56
-		},
-		"end": {
-			"line": 28,
-			"character": 65
-		}
-	},
-	{
 		"code": 18046,
 		"message": "'error' is of type 'unknown'.",
 		"start": {
@@ -46112,7 +43583,7 @@
 	}
 ]
 
-=== 4123 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	json
+=== 3487 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	json
 [
 	{
 		"code": 2307,
@@ -46136,18 +43607,6 @@
 		"end": {
 			"line": 2,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 51
 		}
 	},
 	{
@@ -46295,30 +43754,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 28
-		},
-		"end": {
-			"line": 27,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 56
-		},
-		"end": {
-			"line": 28,
-			"character": 65
-		}
-	},
-	{
 		"code": 18046,
 		"message": "'error' is of type 'unknown'.",
 		"start": {
@@ -46344,7 +43779,7 @@
 	}
 ]
 
-=== 4537 src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte	json
+=== 5752 src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte	json
 [
 	{
 		"code": 2307,
@@ -46368,18 +43803,6 @@
 		"end": {
 			"line": 2,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 51
 		}
 	},
 	{
@@ -46516,18 +43939,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './components/index' or its corresponding type declarations.",
-		"start": {
-			"line": 47,
-			"character": 11
-		},
-		"end": {
-			"line": 47,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/string' or its corresponding type declarations.",
 		"start": {
 			"line": 48,
@@ -46536,30 +43947,6 @@
 		"end": {
 			"line": 48,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 49,
-			"character": 28
-		},
-		"end": {
-			"line": 49,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 55,
-			"character": 11
-		},
-		"end": {
-			"line": 55,
-			"character": 20
 		}
 	},
 	{
@@ -46572,6 +43959,18 @@
 		"end": {
 			"line": 218,
 			"character": 44
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 231,
+			"character": 29
+		},
+		"end": {
+			"line": 231,
+			"character": 46
 		}
 	},
 	{
@@ -46597,10 +43996,130 @@
 			"line": 262,
 			"character": 88
 		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 340,
+			"character": 36
+		},
+		"end": {
+			"line": 340,
+			"character": 53
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 341,
+			"character": 58
+		},
+		"end": {
+			"line": 341,
+			"character": 75
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 369,
+			"character": 89
+		},
+		"end": {
+			"line": 369,
+			"character": 106
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 369,
+			"character": 130
+		},
+		"end": {
+			"line": 369,
+			"character": 147
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 372,
+			"character": 25
+		},
+		"end": {
+			"line": 372,
+			"character": 42
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 388,
+			"character": 34
+		},
+		"end": {
+			"line": 388,
+			"character": 51
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 390,
+			"character": 34
+		},
+		"end": {
+			"line": 390,
+			"character": 51
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 406,
+			"character": 60
+		},
+		"end": {
+			"line": 406,
+			"character": 77
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 416,
+			"character": 63
+		},
+		"end": {
+			"line": 416,
+			"character": 80
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'selectedFramework' is possibly 'undefined'.",
+		"start": {
+			"line": 421,
+			"character": 50
+		},
+		"end": {
+			"line": 421,
+			"character": 67
+		}
 	}
 ]
 
-=== 2252 src/routes/(console)/project-[region]-[project]/overview/platforms/llmBanner.svelte	json
+=== 2328 src/routes/(console)/project-[region]-[project]/overview/platforms/llmBanner.svelte	json
 [
 	{
 		"code": 2307,
@@ -46664,18 +44183,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 88
-		},
-		"end": {
-			"line": 6,
-			"character": 97
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/actions/analytics' or its corresponding type declarations.",
 		"start": {
 			"line": 7,
@@ -46708,6 +44215,18 @@
 		"end": {
 			"line": 10,
 			"character": 116
+		}
+	},
+	{
+		"code": 2345,
+		"message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
+		"start": {
+			"line": 30,
+			"character": 61
+		},
+		"end": {
+			"line": 30,
+			"character": 86
 		}
 	},
 	{
@@ -46860,7 +44379,7 @@
 	}
 ]
 
-=== 4374 src/routes/(console)/project-[region]-[project]/settings/+page.svelte	json
+=== 4166 src/routes/(console)/project-[region]-[project]/settings/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -46896,18 +44415,6 @@
 		"end": {
 			"line": 4,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 28
-		},
-		"end": {
-			"line": 5,
-			"character": 38
 		}
 	},
 	{
@@ -47104,7 +44611,7 @@
 	}
 ]
 
-=== 1873 src/routes/(console)/project-[region]-[project]/settings/changeOrganization.svelte	json
+=== 1665 src/routes/(console)/project-[region]-[project]/settings/changeOrganization.svelte	json
 [
 	{
 		"code": 2307,
@@ -47140,18 +44647,6 @@
 		"end": {
 			"line": 3,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 38
 		}
 	},
 	{
@@ -47216,7 +44711,7 @@
 	}
 ]
 
-=== 3177 src/routes/(console)/project-[region]-[project]/settings/deleteProject.svelte	json
+=== 2967 src/routes/(console)/project-[region]-[project]/settings/deleteProject.svelte	json
 [
 	{
 		"code": 2307,
@@ -47324,18 +44819,6 @@
 		"end": {
 			"line": 9,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 43
-		},
-		"end": {
-			"line": 10,
-			"character": 53
 		}
 	},
 	{
@@ -48384,7 +45867,7 @@
 	}
 ]
 
-=== 3610 src/routes/(console)/project-[region]-[project]/settings/domains/table.svelte	json
+=== 3397 src/routes/(console)/project-[region]-[project]/settings/domains/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -48456,18 +45939,6 @@
 		"end": {
 			"line": 20,
 			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../store' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 37
-		},
-		"end": {
-			"line": 23,
-			"character": 50
 		}
 	},
 	{
@@ -49268,7 +46739,7 @@
 	}
 ]
 
-=== 2957 src/routes/(console)/project-[region]-[project]/settings/updateName.svelte	json
+=== 2747 src/routes/(console)/project-[region]-[project]/settings/updateName.svelte	json
 [
 	{
 		"code": 2307,
@@ -49380,18 +46851,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 28
-		},
-		"end": {
-			"line": 11,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/stores/roles' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -49440,7 +46899,7 @@
 	}
 ]
 
-=== 3036 src/routes/(console)/project-[region]-[project]/settings/updateOAuth2Server.svelte	json
+=== 2826 src/routes/(console)/project-[region]-[project]/settings/updateOAuth2Server.svelte	json
 [
 	{
 		"code": 2307,
@@ -49587,18 +47046,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 28
-		},
-		"end": {
-			"line": 13,
-			"character": 38
-		}
-	},
-	{
 		"code": 18046,
 		"message": "'error' is of type 'unknown'.",
 		"start": {
@@ -49612,7 +47059,7 @@
 	}
 ]
 
-=== 4040 src/routes/(console)/project-[region]-[project]/settings/updateProtocols.svelte	json
+=== 3832 src/routes/(console)/project-[region]-[project]/settings/updateProtocols.svelte	json
 [
 	{
 		"code": 2307,
@@ -49708,18 +47155,6 @@
 		"end": {
 			"line": 8,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 38
 		}
 	},
 	{
@@ -49844,7 +47279,7 @@
 	}
 ]
 
-=== 4037 src/routes/(console)/project-[region]-[project]/settings/updateServices.svelte	json
+=== 3829 src/routes/(console)/project-[region]-[project]/settings/updateServices.svelte	json
 [
 	{
 		"code": 2307,
@@ -49940,18 +47375,6 @@
 		"end": {
 			"line": 8,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../store' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 38
 		}
 	},
 	{
@@ -50107,7 +47530,7 @@
 	}
 ]
 
-=== 1522 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/dangerZone.svelte	json
+=== 1315 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/dangerZone.svelte	json
 [
 	{
 		"code": 2307,
@@ -50131,18 +47554,6 @@
 		"end": {
 			"line": 2,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 28
-		},
-		"end": {
-			"line": 3,
-			"character": 37
 		}
 	},
 	{
@@ -50195,7 +47606,7 @@
 	}
 ]
 
-=== 2793 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/details.svelte	json
+=== 2586 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/details.svelte	json
 [
 	{
 		"code": 2307,
@@ -50267,18 +47678,6 @@
 		"end": {
 			"line": 6,
 			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 28
-		},
-		"end": {
-			"line": 7,
-			"character": 37
 		}
 	},
 	{
@@ -50355,7 +47754,7 @@
 	}
 ]
 
-=== 1056 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/header.svelte	json
+=== 849 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -50404,22 +47803,10 @@
 			"line": 4,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 28
-		},
-		"end": {
-			"line": 5,
-			"character": 37
-		}
 	}
 ]
 
-=== 2305 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateName.svelte	json
+=== 2096 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateName.svelte	json
 [
 	{
 		"code": 2307,
@@ -50518,18 +47905,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 28
-		},
-		"end": {
-			"line": 10,
-			"character": 37
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'null' is not assignable to type 'string'.",
 		"start": {
@@ -50555,7 +47930,7 @@
 	}
 ]
 
-=== 2718 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSecurity.svelte	json
+=== 2509 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSecurity.svelte	json
 [
 	{
 		"code": 2307,
@@ -50651,18 +48026,6 @@
 		"end": {
 			"line": 8,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 28
-		},
-		"end": {
-			"line": 10,
-			"character": 37
 		}
 	},
 	{
@@ -50779,7 +48142,7 @@
 	}
 ]
 
-=== 2305 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateURL.svelte	json
+=== 2096 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateURL.svelte	json
 [
 	{
 		"code": 2307,
@@ -50875,18 +48238,6 @@
 		"end": {
 			"line": 8,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 28
-		},
-		"end": {
-			"line": 10,
-			"character": 37
 		}
 	},
 	{
@@ -52892,7 +50243,7 @@
 	}
 ]
 
-=== 5940 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/table.svelte	json
+=== 5731 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/table.svelte	json
 [
 	{
 		"code": 2307,
@@ -53048,18 +50399,6 @@
 		"end": {
 			"line": 18,
 			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 28
-		},
-		"end": {
-			"line": 19,
-			"character": 37
 		}
 	},
 	{
@@ -54764,7 +52103,7 @@
 	}
 ]
 
-=== 6611 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateBuildSettings.svelte	json
+=== 6400 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateBuildSettings.svelte	json
 [
 	{
 		"code": 2307,
@@ -54908,18 +52247,6 @@
 		"end": {
 			"line": 12,
 			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 36
-		},
-		"end": {
-			"line": 13,
-			"character": 45
 		}
 	},
 	{
@@ -55151,15 +52478,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'adapterData' implicitly has an 'any' type.",
+		"code": 18048,
+		"message": "'adapterData.static.code' is possibly 'undefined'.",
 		"start": {
-			"line": 214,
-			"character": 17
+			"line": 276,
+			"character": 50
 		},
 		"end": {
-			"line": 214,
-			"character": 28
+			"line": 276,
+			"character": 73
 		}
 	}
 ]
@@ -55288,7 +52615,7 @@
 	}
 ]
 
-=== 3939 src/routes/(console)/project-[region]-[project]/storage/+page.svelte	json
+=== 3730 src/routes/(console)/project-[region]-[project]/storage/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -55396,18 +52723,6 @@
 		"end": {
 			"line": 14,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 28
-		},
-		"end": {
-			"line": 15,
-			"character": 37
 		}
 	},
 	{
@@ -55863,7 +53178,7 @@
 === 3 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/+layout.svelte	json
 []
 
-=== 1056 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/header.svelte	json
+=== 849 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -55912,22 +53227,10 @@
 			"line": 4,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 25
-		},
-		"end": {
-			"line": 5,
-			"character": 34
-		}
 	}
 ]
 
-=== 1490 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/header.svelte	json
+=== 1283 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/header.svelte	json
 [
 	{
 		"code": 2307,
@@ -55999,18 +53302,6 @@
 		"end": {
 			"line": 6,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 27
-		},
-		"end": {
-			"line": 7,
-			"character": 36
 		}
 	}
 ]
@@ -56091,7 +53382,7 @@
 	}
 ]
 
-=== 3696 src/routes/(console)/supportWizard.svelte	json
+=== 3474 src/routes/(console)/supportWizard.svelte	json
 [
 	{
 		"code": 2307,
@@ -56115,18 +53406,6 @@
 		"end": {
 			"line": 2,
 			"character": 92
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './wizard/support/store' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 49
-		},
-		"end": {
-			"line": 3,
-			"character": 73
 		}
 	},
 	{
@@ -57682,7 +54961,7 @@
 	}
 ]
 
-=== 2970 src/routes/(public)/oauth2/consent/+page.svelte	json
+=== 2759 src/routes/(public)/oauth2/consent/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -57814,18 +55093,6 @@
 		"end": {
 			"line": 11,
 			"character": 59
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../errors' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 56
-		},
-		"end": {
-			"line": 14,
-			"character": 67
 		}
 	},
 	{
@@ -58833,7 +56100,7 @@
 === 3 src/routes/+error.svelte	json
 []
 
-=== 4804 src/routes/+layout.svelte	json
+=== 4384 src/routes/+layout.svelte	json
 [
 	{
 		"code": 2307,
@@ -58933,18 +56200,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 39
-		},
-		"end": {
-			"line": 10,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/helpers/object' or its corresponding type declarations.",
 		"start": {
 			"line": 11,
@@ -59037,18 +56292,6 @@
 		"end": {
 			"line": 21,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../themes' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 75
-		},
-		"end": {
-			"line": 22,
-			"character": 86
 		}
 	},
 	{

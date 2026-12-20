@@ -27,9 +27,9 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 40678177,
-	"alloc_bytes": 12204293110,
-	"peak_live_growth_bytes": 4863807,
+	"allocs": 40680262,
+	"alloc_bytes": 12214372069,
+	"peak_live_growth_bytes": 4863951,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
 			"calls": 14781,
@@ -38,13 +38,13 @@
 		},
 		"js.print": {
 			"calls": 140274,
-			"allocs": 1292640,
-			"alloc_bytes": 959965752
+			"allocs": 1296489,
+			"alloc_bytes": 964702992
 		},
 		"no-unused-vars": {
 			"calls": 35481,
-			"allocs": 101713,
-			"alloc_bytes": 12170169
+			"allocs": 100275,
+			"alloc_bytes": 11650279
 		},
 		"svelte.analyze": {
 			"calls": 46879,
@@ -53,13 +53,13 @@
 		},
 		"svelte.compile.sourcemap/client": {
 			"calls": 37707,
-			"allocs": 200140,
-			"alloc_bytes": 40585021
+			"allocs": 200005,
+			"alloc_bytes": 41078989
 		},
 		"svelte.compile.sourcemap/server": {
 			"calls": 37707,
-			"allocs": 200979,
-			"alloc_bytes": 38135703
+			"allocs": 200937,
+			"alloc_bytes": 38168317
 		},
 		"svelte.compile.warnings": {
 			"calls": 75414,
@@ -138,8 +138,8 @@
 		},
 		"svelte.lint/default": {
 			"calls": 37707,
-			"allocs": 242250,
-			"alloc_bytes": 32111497
+			"allocs": 241835,
+			"alloc_bytes": 31437089
 		},
 		"svelte.lower.client": {
 			"calls": 73970,
@@ -194,12 +194,12 @@
 		"svelte.typescript_projection.ast": {
 			"calls": 37707,
 			"allocs": 102827,
-			"alloc_bytes": 8231245
+			"alloc_bytes": 8231248
 		},
 		"svelte.typescript_projection.emit": {
 			"calls": 37707,
-			"allocs": 328648,
-			"alloc_bytes": 321127643
+			"allocs": 328876,
+			"alloc_bytes": 325535821
 		},
 		"svelte.typescript_projection.resolve_as_checked": {
 			"calls": 221,
@@ -209,7 +209,7 @@
 		"svelte.typescript_projection/default": {
 			"calls": 37707,
 			"allocs": 178487,
-			"alloc_bytes": 239029958
+			"alloc_bytes": 240622700
 		},
 		"svelte.validate": {
 			"calls": 35173,
@@ -223,8 +223,8 @@
 		},
 		"svelte/button-has-type": {
 			"calls": 35481,
-			"allocs": 8220,
-			"alloc_bytes": 1804556
+			"allocs": 8258,
+			"alloc_bytes": 1813068
 		},
 		"svelte/comment-directive": {
 			"calls": 4,

@@ -71,7 +71,7 @@ impl Printer<'_> {
             // arguments reach the props.
             ">['exports']>; new <",
             plain,
-            ">(internals: Parameters<import('svelte').Component>[0], options: { props: \
+            ">(options: { target: any; props: \
                 ReturnType<__rsvelte_Render<",
             arguments,
             ">['props']> }): ReturnType<__rsvelte_Render<",
@@ -79,7 +79,7 @@ impl Printer<'_> {
             // svelte2tsx's construct signature, whose instance `bind:this` assigns.
             ">['exports']>; __rsvelte_instance: new <",
             plain,
-            ">(internals: Parameters<import('svelte').Component>[0], options: { props: \
+            ">(options: { target: any; props: \
                 ReturnType<__rsvelte_Render<",
             arguments,
             ">['props']> }) => ReturnType<__rsvelte_Render<",

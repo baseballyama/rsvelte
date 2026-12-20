@@ -30817,7 +30817,7 @@
 	}
 ]
 
-=== 3044 docs/src/examples/components/GeoPath/animated-globe.svelte	json
+=== 2821 docs/src/examples/components/GeoPath/animated-globe.svelte	json
 [
 	{
 		"code": 2307,
@@ -30949,18 +30949,6 @@
 		"end": {
 			"line": 23,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './animated-timings.js' or its corresponding type declarations.",
-		"start": {
-			"line": 25,
-			"character": 25
-		},
-		"end": {
-			"line": 25,
-			"character": 48
 		}
 	},
 	{
@@ -63402,7 +63390,7 @@
 	}
 ]
 
-=== 433 docs/src/routes/docs/playground/FileTree/FileTree.svelte	json
+=== 223 docs/src/routes/docs/playground/FileTree/FileTree.svelte	json
 [
 	{
 		"code": 2307,
@@ -63415,22 +63403,10 @@
 			"line": 1,
 			"character": 43
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './TreeView' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 39
-		}
 	}
 ]
 
-=== 430 docs/src/routes/docs/playground/FileTree/TreeView/TreeView.svelte	json
+=== 223 docs/src/routes/docs/playground/FileTree/TreeView/TreeView.svelte	json
 [
 	{
 		"code": 2307,
@@ -63443,22 +63419,10 @@
 			"line": 1,
 			"character": 43
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
 	}
 ]
 
-=== 2247 docs/src/routes/docs/playground/FileTree/TreeView/TreeViewNode.svelte	json
+=== 2038 docs/src/routes/docs/playground/FileTree/TreeView/TreeViewNode.svelte	json
 [
 	{
 		"code": 2307,
@@ -63554,18 +63518,6 @@
 		"end": {
 			"line": 9,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 40
-		},
-		"end": {
-			"line": 10,
-			"character": 49
 		}
 	},
 	{
@@ -63777,7 +63729,7 @@
 	}
 ]
 
-=== 1108 docs/src/routes/docs/showcase/Showcase.svelte	json
+=== 889 docs/src/routes/docs/showcase/Showcase.svelte	json
 [
 	{
 		"code": 2307,
@@ -63825,18 +63777,6 @@
 		"end": {
 			"line": 4,
 			"character": 82
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './dependency.remote' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 32
-		},
-		"end": {
-			"line": 5,
-			"character": 53
 		}
 	}
 ]
@@ -64136,7 +64076,7 @@
 	}
 ]
 
-=== 432 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-container.svelte	json
+=== 216 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-container.svelte	json
 [
 	{
 		"code": 2307,
@@ -64149,98 +64089,13 @@
 			"line": 1,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './chart-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 51
-		},
-		"end": {
-			"line": 4,
-			"character": 69
-		}
 	}
 ]
 
-=== 1087 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-style.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './chart-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 42
-		},
-		"end": {
-			"line": 1,
-			"character": 60
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'config' is of type 'unknown'.",
-		"start": {
-			"line": 6,
-			"character": 57
-		},
-		"end": {
-			"line": 6,
-			"character": 63
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'config' is of type 'unknown'.",
-		"start": {
-			"line": 6,
-			"character": 73
-		},
-		"end": {
-			"line": 6,
-			"character": 79
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'itemConfig' is of type 'unknown'.",
-		"start": {
-			"line": 16,
-			"character": 41
-		},
-		"end": {
-			"line": 16,
-			"character": 51
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'itemConfig' is of type 'unknown'.",
-		"start": {
-			"line": 17,
-			"character": 18
-		},
-		"end": {
-			"line": 17,
-			"character": 28
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'itemConfig' is of type 'unknown'.",
-		"start": {
-			"line": 17,
-			"character": 47
-		},
-		"end": {
-			"line": 17,
-			"character": 57
-		}
-	}
-]
+=== 3 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-style.svelte	json
+[]
 
-=== 642 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-tooltip.svelte	json
+=== 426 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-tooltip.svelte	json
 [
 	{
 		"code": 2307,
@@ -64252,18 +64107,6 @@
 		"end": {
 			"line": 1,
 			"character": 78
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './chart-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 76
-		},
-		"end": {
-			"line": 3,
-			"character": 94
 		}
 	},
 	{
@@ -66461,20 +66304,8 @@
 === 3 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svg.svelte	json
 []
 
-=== 2082 packages/layerchart/src/lib/components/CircleLegend.svelte	json
+=== 1872 packages/layerchart/src/lib/components/CircleLegend.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 45
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils/types.js' or its corresponding type declarations.",
@@ -68021,20 +67852,8 @@
 === 3 packages/layerchart/src/lib/components/Labels/Labels.svg.svelte	json
 []
 
-=== 3730 packages/layerchart/src/lib/components/Legend.svelte	json
+=== 3520 packages/layerchart/src/lib/components/Legend.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 45
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils/types.js' or its corresponding type declarations.",
@@ -70883,7 +70702,7 @@
 	}
 ]
 
-=== 1718 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.base.svelte	json
+=== 1281 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.base.svelte	json
 [
 	{
 		"code": 2307,
@@ -70919,30 +70738,6 @@
 		"end": {
 			"line": 18,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tooltip/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 27
-		},
-		"end": {
-			"line": 20,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 25,
-			"character": 34
-		},
-		"end": {
-			"line": 25,
-			"character": 47
 		}
 	},
 	{
@@ -71045,20 +70840,8 @@
 	}
 ]
 
-=== 801 packages/layerchart/src/lib/components/charts/ChartAnnotations.svelte	json
+=== 409 packages/layerchart/src/lib/components/charts/ChartAnnotations.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 40
-		},
-		"end": {
-			"line": 1,
-			"character": 52
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/contexts/chart.js' or its corresponding type declarations.",
@@ -71069,18 +70852,6 @@
 		"end": {
 			"line": 2,
 			"character": 58
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'a' implicitly has an 'any' type.",
-		"start": {
-			"line": 19,
-			"character": 7
-		},
-		"end": {
-			"line": 19,
-			"character": 8
 		}
 	},
 	{
@@ -71294,7 +71065,7 @@
 === 3 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svg.svelte	json
 []
 
-=== 1311 packages/layerchart/src/lib/components/charts/PieChart/PieChart.base.svelte	json
+=== 874 packages/layerchart/src/lib/components/charts/PieChart/PieChart.base.svelte	json
 [
 	{
 		"code": 2307,
@@ -71330,30 +71101,6 @@
 		"end": {
 			"line": 19,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../tooltip/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 27
-		},
-		"end": {
-			"line": 21,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 34
-		},
-		"end": {
-			"line": 27,
-			"character": 47
 		}
 	},
 	{
@@ -71621,20 +71368,8 @@
 === 3 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svg.svelte	json
 []
 
-=== 1317 packages/layerchart/src/lib/components/geo/GeoLegend/GeoLegend.svelte	json
+=== 1103 packages/layerchart/src/lib/components/geo/GeoLegend/GeoLegend.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils/types.js' or its corresponding type declarations.",
@@ -72523,7 +72258,7 @@
 	}
 ]
 
-=== 664 packages/layerchart/src/lib/components/hierarchy/Treemap.svelte	json
+=== 440 packages/layerchart/src/lib/components/hierarchy/Treemap.svelte	json
 [
 	{
 		"code": 2307,
@@ -72535,18 +72270,6 @@
 		"end": {
 			"line": 86,
 			"character": 23
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../utils/treemap.js' or its corresponding type declarations.",
-		"start": {
-			"line": 88,
-			"character": 29
-		},
-		"end": {
-			"line": 88,
-			"character": 53
 		}
 	},
 	{
@@ -72563,7 +72286,7 @@
 	}
 ]
 
-=== 2694 packages/layerchart/src/lib/components/layers/Canvas.svelte	json
+=== 2245 packages/layerchart/src/lib/components/layers/Canvas.svelte	json
 [
 	{
 		"code": 2307,
@@ -72635,30 +72358,6 @@
 		"end": {
 			"line": 117,
 			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../utils/canvas.js' or its corresponding type declarations.",
-		"start": {
-			"line": 118,
-			"character": 45
-		},
-		"end": {
-			"line": 118,
-			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../utils/color.js' or its corresponding type declarations.",
-		"start": {
-			"line": 119,
-			"character": 49
-		},
-		"end": {
-			"line": 119,
-			"character": 71
 		}
 	},
 	{
@@ -73069,7 +72768,7 @@
 	}
 ]
 
-=== 2265 packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	json
+=== 2054 packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	json
 [
 	{
 		"code": 2307,
@@ -73093,18 +72792,6 @@
 		"end": {
 			"line": 3,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 46
 		}
 	},
 	{
@@ -73813,7 +73500,7 @@
 	}
 ]
 
-=== 665 packages/layerchart/src/lib/server/ContextCapture.svelte	json
+=== 448 packages/layerchart/src/lib/server/ContextCapture.svelte	json
 [
 	{
 		"code": 2307,
@@ -73838,22 +73525,10 @@
 			"line": 2,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './captureStore.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 52
-		},
-		"end": {
-			"line": 3,
-			"character": 71
-		}
 	}
 ]
 
-=== 924 packages/layerchart/src/lib/server/ServerChart.svelte	json
+=== 707 packages/layerchart/src/lib/server/ServerChart.svelte	json
 [
 	{
 		"code": 2307,
@@ -73890,22 +73565,10 @@
 			"line": 4,
 			"character": 59
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './captureStore.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 37
-		},
-		"end": {
-			"line": 5,
-			"character": 56
-		}
 	}
 ]
 
-=== 660 packages/layerchart/src/lib/server/TestBarChart.svelte	json
+=== 443 packages/layerchart/src/lib/server/TestBarChart.svelte	json
 [
 	{
 		"code": 2307,
@@ -73917,18 +73580,6 @@
 		"end": {
 			"line": 1,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './captureStore.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 56
 		}
 	},
 	{
@@ -73945,20 +73596,8 @@
 	}
 ]
 
-=== 688 packages/layerchart/src/lib/server/TestLineChart.svelte	json
+=== 471 packages/layerchart/src/lib/server/TestLineChart.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './captureStore.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 56
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/components/Area/Area.svelte' or its corresponding type declarations.",

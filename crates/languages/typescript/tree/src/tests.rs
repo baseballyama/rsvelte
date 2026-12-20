@@ -421,3 +421,14 @@ fn a_hole_contains_the_spans_inside_it_only() {
     assert!(!holes.contains(Span::new(4, 5)));
     assert!(!holes.contains(Span::new(11, 24)));
 }
+
+#[test]
+fn a_list_parses_as_type_parameters_only_whole() {
+    assert!(crate::parses_as_type_parameters("T extends string"));
+    assert!(crate::parses_as_type_parameters("T, U extends T[]"));
+    assert!(!crate::parses_as_type_parameters("T extends"));
+    assert!(!crate::parses_as_type_parameters("T extends string // x"));
+    assert!(!crate::parses_as_type_parameters(
+        "T extends string>() {}; function q<U"
+    ));
+}

@@ -4,8 +4,8 @@ use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
 use rsvelte_kernel::computation::registry::{Registry, ReplacedFile, ReplacedFiles};
 use rsvelte_svelte_typescript_projection::{Unprojected, unprojected};
 use rsvelte_typescript_check::{
-    Check, Documents, MappedLanguage, MappedLanguages, TypeCheckers, TypeScriptDocument,
-    TypeScriptStandIn, TypeScriptView,
+    Check, Documents, LanguageDiagnostics, MappedLanguage, MappedLanguages, TypeCheckers,
+    TypeScriptDocument, TypeScriptStandIn, TypeScriptView,
 };
 
 use crate::Configuration;
@@ -32,12 +32,16 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
     reg.plugin(&PLUGIN);
     rsvelte_typescript_check::register_service(reg);
     rsvelte_svelte_typescript_projection::register_artifacts(reg);
+    rsvelte_svelte_compile::register_validation(reg);
+    reg.artifact::<crate::compiler::Compiled>();
     reg.finish_task(Check {
         identifier: TASK,
         documents: Documents::Matching(rsvelte_svelte_syntax::matches),
         tsc: config.check.as_ref().map(|c| c.tsc.clone()),
         stand_in: Some(rsvelte_svelte_typescript_projection::STAND_IN),
         imported: Some(rsvelte_typescript_tree::matches),
+        // The TypeScript findings alone, as svelte-check's `--diagnostic-sources js` reports.
+        languages: false,
     });
     if let Some(check) = &config.check {
         reg.contribute::<MappedLanguages>(MappedLanguage {
@@ -59,6 +63,9 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
     }
     reg.provide::<TypeScriptView>("svelte", rsvelte_svelte_syntax::matches, move |context| {
         typescript_view(context, env.as_ref())
+    });
+    reg.provide::<LanguageDiagnostics>("svelte", rsvelte_svelte_syntax::matches, |context| {
+        context.get::<crate::compiler::Compiled>().clone()
     });
     reg.provide::<TypeScriptStandIn>("svelte", rsvelte_svelte_syntax::matches, |context| {
         let rejected = matches!(

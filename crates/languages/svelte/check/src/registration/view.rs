@@ -76,7 +76,7 @@ pub(super) fn typescript_view(
         imports: imports(component),
         store_reads: read.resolution(context).map_or_default(store_reads),
         hidden: hidden(component, &context.document.text),
-        drops_unmapped: read.has_script_errors(),
+        drops_unmapped: read.has_script_errors(&context.document.text),
         inserted: Vec::new(),
     })))
 }

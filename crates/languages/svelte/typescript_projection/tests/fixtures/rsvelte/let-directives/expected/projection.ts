@@ -13,7 +13,8 @@ function $$render() {
   async () => {
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))(__rsvelte_internals(), {
+      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },
@@ -63,7 +64,8 @@ function $$render() {
             w,
           } = $$_C0.$$slot_def["comp"];
           {
-            new (__rsvelte_component(C))(__rsvelte_internals(), {
+            new (__rsvelte_component(C))({
+              target: __rsvelte_target(),
               props: {
                 children: __rsvelte_children,
                 "foo": w,
@@ -88,7 +90,8 @@ function $$render() {
     }
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))(__rsvelte_internals(), {
+      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },
@@ -107,7 +110,8 @@ function $$render() {
     }
     {
       const __rsvelte_component_0 = __rsvelte_component(C);
-      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))(__rsvelte_internals(), {
+      const __rsvelte_element0 = new (__rsvelte_bind_this(__rsvelte_component_0))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },

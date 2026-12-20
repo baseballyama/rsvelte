@@ -9,7 +9,8 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(A))(__rsvelte_internals(), {
+      new (__rsvelte_component(A))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
           "children": "foo",
@@ -22,7 +23,8 @@ function $$render() {
       A;
     }
     {
-      new (__rsvelte_component(A))(__rsvelte_internals(), {
+      new (__rsvelte_component(A))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
           "children": 2,
@@ -35,7 +37,8 @@ function $$render() {
       A;
     }
     {
-      new (__rsvelte_component(A))(__rsvelte_internals(), {
+      new (__rsvelte_component(A))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
           "children": x,
