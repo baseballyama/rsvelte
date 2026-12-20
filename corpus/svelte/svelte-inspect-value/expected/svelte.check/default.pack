@@ -15,7 +15,7 @@
 	}
 ]
 
-=== 890 apps/docs/src/components/editor/CodeEditor.svelte	json
+=== 461 apps/docs/src/components/editor/CodeEditor.svelte	json
 [
 	{
 		"code": 2307,
@@ -39,30 +39,6 @@
 		"end": {
 			"line": 2,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ace-inspect-theme' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 50
-		},
-		"end": {
-			"line": 3,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './aceprops' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 32
-		},
-		"end": {
-			"line": 8,
-			"character": 44
 		}
 	}
 ]
@@ -126,7 +102,7 @@
 === 3 apps/docs/src/components/global-opts/ScrollToButton.svelte	json
 []
 
-=== 1955 apps/docs/src/components/theming/DefineTheme.svelte	json
+=== 1209 apps/docs/src/components/theming/DefineTheme.svelte	json
 [
 	{
 		"code": 2307,
@@ -165,18 +141,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './themes.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 25
-		},
-		"end": {
-			"line": 7,
-			"character": 38
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'entry' implicitly has an 'any' type.",
 		"start": {
@@ -189,18 +153,6 @@
 		}
 	},
 	{
-		"code": 2731,
-		"message": "Implicit conversion of a 'symbol' to a 'string' will fail at runtime. Consider wrapping this expression in 'String(...)'.",
-		"start": {
-			"line": 51,
-			"character": 30
-		},
-		"end": {
-			"line": 51,
-			"character": 31
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'color' implicitly has an 'any' type.",
 		"start": {
@@ -210,18 +162,6 @@
 		"end": {
 			"line": 135,
 			"character": 25
-		}
-	},
-	{
-		"code": 2339,
-		"message": "Property 'replaceAll' does not exist on type 'string | number | symbol'.\n  Property 'replaceAll' does not exist on type 'number'.",
-		"start": {
-			"line": 139,
-			"character": 21
-		},
-		"end": {
-			"line": 139,
-			"character": 31
 		}
 	},
 	{
@@ -254,7 +194,7 @@
 	}
 ]
 
-=== 843 apps/docs/src/components/theming/Theming.svelte	json
+=== 632 apps/docs/src/components/theming/Theming.svelte	json
 [
 	{
 		"code": 2307,
@@ -278,18 +218,6 @@
 		"end": {
 			"line": 3,
 			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './themes.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 33
-		},
-		"end": {
-			"line": 7,
-			"character": 46
 		}
 	},
 	{
@@ -1181,7 +1109,7 @@
 	}
 ]
 
-=== 657 packages/svelte/src/doclib/Code.svelte	json
+=== 447 packages/svelte/src/doclib/Code.svelte	json
 [
 	{
 		"code": 2307,
@@ -1205,18 +1133,6 @@
 		"end": {
 			"line": 2,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shiki.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 40
 		}
 	}
 ]
@@ -1789,150 +1705,25 @@
 === 3 packages/svelte/src/doclib/icons/Copy.svelte	json
 []
 
-=== 431 packages/svelte/src/lib/CollapseStateProvider.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 33
-		},
-		"end": {
-			"line": 9,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util/search.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 37
-		},
-		"end": {
-			"line": 10,
-			"character": 55
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/CollapseStateProvider.svelte	json
+[]
 
-=== 213 packages/svelte/src/lib/CustomExpandable.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/CustomExpandable.svelte	json
+[]
 
-=== 422 packages/svelte/src/lib/CustomLine.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 44
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/CustomLine.svelte	json
+[]
 
-=== 609 packages/svelte/src/lib/Inspect.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 36
-		},
-		"end": {
-			"line": 7,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 67
-		},
-		"end": {
-			"line": 8,
-			"character": 78
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'prop' implicitly has an 'any' type.",
-		"start": {
-			"line": 49,
-			"character": 46
-		},
-		"end": {
-			"line": 49,
-			"character": 50
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/Inspect.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/InspectOptionsProvider.svelte	json
 []
 
-=== 422 packages/svelte/src/lib/InspectValues.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 44
-		},
-		"end": {
-			"line": 7,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 29
-		},
-		"end": {
-			"line": 8,
-			"character": 40
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/InspectValues.svelte	json
+[]
 
-=== 635 packages/svelte/src/lib/Panel.svelte	json
+=== 212 packages/svelte/src/lib/Panel.svelte	json
 [
 	{
 		"code": 2307,
@@ -1945,445 +1736,41 @@
 			"line": 40,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 53,
-			"character": 86
-		},
-		"end": {
-			"line": 53,
-			"character": 98
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 54,
-			"character": 58
-		},
-		"end": {
-			"line": 54,
-			"character": 69
-		}
 	}
 ]
 
-=== 440 packages/svelte/src/lib/PanelToolbar.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './components/icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 66
-		},
-		"end": {
-			"line": 4,
-			"character": 78
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/PanelToolbar.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/PanelValue.svelte	json
 []
 
-=== 213 packages/svelte/src/lib/Resize.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 45
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/Resize.svelte	json
+[]
 
-=== 2289 packages/svelte/src/lib/Wrapper.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './attachments/focus.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 24
-		},
-		"end": {
-			"line": 7,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './components/icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 21
-		},
-		"end": {
-			"line": 8,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 58
-		},
-		"end": {
-			"line": 12,
-			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 29
-		},
-		"end": {
-			"line": 15,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 23
-		},
-		"end": {
-			"line": 17,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util/search.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 53
-		},
-		"end": {
-			"line": 18,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util/hotkeys.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 27
-		},
-		"end": {
-			"line": 19,
-			"character": 46
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'cb' implicitly has an 'any' type.",
-		"start": {
-			"line": 68,
-			"character": 25
-		},
-		"end": {
-			"line": 68,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'event' implicitly has an 'any' type.",
-		"start": {
-			"line": 85,
-			"character": 34
-		},
-		"end": {
-			"line": 85,
-			"character": 39
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'event' implicitly has an 'any' type.",
-		"start": {
-			"line": 96,
-			"character": 36
-		},
-		"end": {
-			"line": 96,
-			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'event' implicitly has an 'any' type.",
-		"start": {
-			"line": 107,
-			"character": 31
-		},
-		"end": {
-			"line": 107,
-			"character": 36
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/Wrapper.svelte	json
+[]
 
-=== 1025 packages/svelte/src/lib/components/ArrayView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 34
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'prop' implicitly has an 'any' type.",
-		"start": {
-			"line": 16,
-			"character": 36
-		},
-		"end": {
-			"line": 16,
-			"character": 40
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 35,
-			"character": 27
-		},
-		"end": {
-			"line": 35,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/ArrayView.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/Bullet.svelte	json
 []
 
-=== 1280 packages/svelte/src/lib/components/ClassView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 34
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 23,
-			"character": 27
-		},
-		"end": {
-			"line": 23,
-			"character": 38
-		}
-	},
-	{
-		"code": 2345,
-		"message": "Argument of type 'unknown' is not assignable to parameter of type 'PropertyKey'.",
-		"start": {
-			"line": 41,
-			"character": 40
-		},
-		"end": {
-			"line": 41,
-			"character": 43
-		}
-	},
-	{
-		"code": 2345,
-		"message": "Argument of type 'unknown' is not assignable to parameter of type 'PropertyKey'.",
-		"start": {
-			"line": 49,
-			"character": 40
-		},
-		"end": {
-			"line": 49,
-			"character": 43
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/ClassView.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/CollapseButton.svelte	json
 []
 
-=== 213 packages/svelte/src/lib/components/Count.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 45
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Count.svelte	json
+[]
 
-=== 414 packages/svelte/src/lib/components/DateView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 36,
-			"character": 27
-		},
-		"end": {
-			"line": 36,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/DateView.svelte	json
+[]
 
-=== 624 packages/svelte/src/lib/components/Default.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 35
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 19,
-			"character": 29
-		},
-		"end": {
-			"line": 19,
-			"character": 40
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Default.svelte	json
+[]
 
 === 210 packages/svelte/src/lib/components/DevOnly.svelte	json
 [
@@ -2401,103 +1788,16 @@
 	}
 ]
 
-=== 225 packages/svelte/src/lib/components/Entry.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 48
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Entry.svelte	json
+[]
 
-=== 214 packages/svelte/src/lib/components/ErrorView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/ErrorView.svelte	json
+[]
 
-=== 1083 packages/svelte/src/lib/components/Expandable.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../attachments/focus.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 44
-		},
-		"end": {
-			"line": 4,
-			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 37
-		},
-		"end": {
-			"line": 8,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 79
-		},
-		"end": {
-			"line": 9,
-			"character": 91
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Expandable.svelte	json
+[]
 
-=== 1093 packages/svelte/src/lib/components/FunctionBody.svelte	json
+=== 668 packages/svelte/src/lib/components/FunctionBody.svelte	json
 [
 	{
 		"code": 2307,
@@ -2534,34 +1834,10 @@
 			"line": 3,
 			"character": 31
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 37
-		},
-		"end": {
-			"line": 18,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 33
-		},
-		"end": {
-			"line": 19,
-			"character": 45
-		}
 	}
 ]
 
-=== 635 packages/svelte/src/lib/components/FunctionView.svelte	json
+=== 210 packages/svelte/src/lib/components/FunctionView.svelte	json
 [
 	{
 		"code": 2307,
@@ -2574,83 +1850,11 @@
 			"line": 1,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 34
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
 	}
 ]
 
-=== 1365 packages/svelte/src/lib/components/GetterSetter.svelte	json
+=== 306 packages/svelte/src/lib/components/GetterSetter.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 67
-		},
-		"end": {
-			"line": 4,
-			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 51
-		},
-		"end": {
-			"line": 6,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 69
-		},
-		"end": {
-			"line": 7,
-			"character": 81
-		}
-	},
 	{
 		"code": 7016,
 		"message": "Could not find a declaration file for module './icons/CloseIcon.svelte'. 'packages/svelte/src/lib/components/icons/CloseIcon.svelte' implicitly has an 'any' type.",
@@ -2662,38 +1866,13 @@
 			"line": 15,
 			"character": 50
 		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 160,
-			"character": 29
-		},
-		"end": {
-			"line": 160,
-			"character": 40
-		}
 	}
 ]
 
-=== 214 packages/svelte/src/lib/components/HTMLImageElementView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/HTMLImageElementView.svelte	json
+[]
 
-=== 1088 packages/svelte/src/lib/components/HTMLValue.svelte	json
+=== 663 packages/svelte/src/lib/components/HTMLValue.svelte	json
 [
 	{
 		"code": 2307,
@@ -2730,90 +1909,16 @@
 			"line": 10,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 37
-		},
-		"end": {
-			"line": 13,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 33
-		},
-		"end": {
-			"line": 14,
-			"character": 45
-		}
 	}
 ]
 
-=== 214 packages/svelte/src/lib/components/HTMLView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/HTMLView.svelte	json
+[]
 
-=== 610 packages/svelte/src/lib/components/HTMLViewFull.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 35
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'prop' implicitly has an 'any' type.",
-		"start": {
-			"line": 17,
-			"character": 7
-		},
-		"end": {
-			"line": 17,
-			"character": 11
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/HTMLViewFull.svelte	json
+[]
 
-=== 1590 packages/svelte/src/lib/components/Highlight.svelte	json
+=== 962 packages/svelte/src/lib/components/Highlight.svelte	json
 [
 	{
 		"code": 2307,
@@ -2825,18 +1930,6 @@
 		"end": {
 			"line": 1,
 			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util/highlight-text.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -2876,30 +1969,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 35
-		},
-		"end": {
-			"line": 11,
-			"character": 51
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'term' implicitly has an 'any' type.",
-		"start": {
-			"line": 32,
-			"character": 13
-		},
-		"end": {
-			"line": 32,
-			"character": 17
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'c' implicitly has an 'any' type.",
 		"start": {
@@ -2913,580 +1982,70 @@
 	}
 ]
 
-=== 225 packages/svelte/src/lib/components/Input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 58
-		},
-		"end": {
-			"line": 4,
-			"character": 82
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Input.svelte	json
+[]
 
-=== 214 packages/svelte/src/lib/components/InspectErrorView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 64
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/InspectErrorView.svelte	json
+[]
 
-=== 1050 packages/svelte/src/lib/components/IteratorView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 49
-		},
-		"end": {
-			"line": 2,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 32
-		},
-		"end": {
-			"line": 4,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 36
-		},
-		"end": {
-			"line": 10,
-			"character": 48
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 71,
-			"character": 27
-		},
-		"end": {
-			"line": 71,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/IteratorView.svelte	json
+[]
 
-=== 638 packages/svelte/src/lib/components/Key.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 37
-		},
-		"end": {
-			"line": 4,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 52
-		},
-		"end": {
-			"line": 5,
-			"character": 64
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Key.svelte	json
+[]
 
-=== 414 packages/svelte/src/lib/components/MapEntryView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 24,
-			"character": 27
-		},
-		"end": {
-			"line": 24,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/MapEntryView.svelte	json
+[]
 
-=== 414 packages/svelte/src/lib/components/MapView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 16,
-			"character": 27
-		},
-		"end": {
-			"line": 16,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/MapView.svelte	json
+[]
 
-=== 1032 packages/svelte/src/lib/components/Node.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 52
-		},
-		"end": {
-			"line": 2,
-			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 51
-		},
-		"end": {
-			"line": 5,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 57
-		},
-		"end": {
-			"line": 6,
-			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 52
-		},
-		"end": {
-			"line": 9,
-			"character": 64
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'p' implicitly has an 'any' type.",
-		"start": {
-			"line": 75,
-			"character": 38
-		},
-		"end": {
-			"line": 75,
-			"character": 39
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Node.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/NodeActionButton.svelte	json
 []
 
-=== 225 packages/svelte/src/lib/components/NodeIconButton.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 66
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/NodeIconButton.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/NodeNote.svelte	json
 []
 
-=== 624 packages/svelte/src/lib/components/ObjectView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 50
-		},
-		"end": {
-			"line": 2,
-			"character": 62
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 33,
-			"character": 27
-		},
-		"end": {
-			"line": 33,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/ObjectView.svelte	json
+[]
 
-=== 428 packages/svelte/src/lib/components/OneLineView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 37
-		},
-		"end": {
-			"line": 4,
-			"character": 50
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/OneLineView.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/Options.svelte	json
 []
 
-=== 648 packages/svelte/src/lib/components/Preview.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 43
-		},
-		"end": {
-			"line": 7,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 49
-		},
-		"end": {
-			"line": 8,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 29
-		},
-		"end": {
-			"line": 14,
-			"character": 53
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Preview.svelte	json
+[]
 
-=== 414 packages/svelte/src/lib/components/PromiseView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 37
-		},
-		"end": {
-			"line": 4,
-			"character": 50
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 78,
-			"character": 27
-		},
-		"end": {
-			"line": 78,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/PromiseView.svelte	json
+[]
 
-=== 213 packages/svelte/src/lib/components/PropertyList.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 56
-		},
-		"end": {
-			"line": 2,
-			"character": 68
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/PropertyList.svelte	json
+[]
 
-=== 214 packages/svelte/src/lib/components/RegexpView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/RegexpView.svelte	json
+[]
 
-=== 227 packages/svelte/src/lib/components/Row.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../attachments/focus.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 9
-		},
-		"end": {
-			"line": 14,
-			"character": 34
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Row.svelte	json
+[]
 
-=== 1017 packages/svelte/src/lib/components/Search.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 25
-		},
-		"end": {
-			"line": 3,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 23
-		},
-		"end": {
-			"line": 6,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util/search.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 76
-		},
-		"end": {
-			"line": 7,
-			"character": 95
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'p' implicitly has an 'any' type.",
-		"start": {
-			"line": 60,
-			"character": 24
-		},
-		"end": {
-			"line": 60,
-			"character": 25
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'path' implicitly has an 'any' type.",
-		"start": {
-			"line": 61,
-			"character": 41
-		},
-		"end": {
-			"line": 61,
-			"character": 45
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Search.svelte	json
+[]
 
-=== 225 packages/svelte/src/lib/components/Select.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transition/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 48
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Select.svelte	json
+[]
 
-=== 414 packages/svelte/src/lib/components/SetView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 16,
-			"character": 27
-		},
-		"end": {
-			"line": 16,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/SetView.svelte	json
+[]
 
-=== 729 packages/svelte/src/lib/components/StringValue.svelte	json
+=== 304 packages/svelte/src/lib/components/StringValue.svelte	json
 [
 	{
 		"code": 7016,
@@ -3499,288 +2058,29 @@
 			"line": 10,
 			"character": 48
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 37
-		},
-		"end": {
-			"line": 12,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 44
-		},
-		"end": {
-			"line": 13,
-			"character": 56
-		}
 	}
 ]
 
-=== 838 packages/svelte/src/lib/components/StringView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 34
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 40
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 60,
-			"character": 29
-		},
-		"end": {
-			"line": 60,
-			"character": 40
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/StringView.svelte	json
+[]
 
-=== 624 packages/svelte/src/lib/components/SvelteStoreView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 65
-		},
-		"end": {
-			"line": 4,
-			"character": 77
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 38,
-			"character": 31
-		},
-		"end": {
-			"line": 38,
-			"character": 42
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/SvelteStoreView.svelte	json
+[]
 
-=== 1075 packages/svelte/src/lib/components/Tools.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 37
-		},
-		"end": {
-			"line": 8,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 49
-		},
-		"end": {
-			"line": 9,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util/search.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 35
-		},
-		"end": {
-			"line": 10,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 25
-		},
-		"end": {
-			"line": 12,
-			"character": 43
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Tools.svelte	json
+[]
 
-=== 427 packages/svelte/src/lib/components/Type.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../contexts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 34
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 45
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/Type.svelte	json
+[]
 
-=== 414 packages/svelte/src/lib/components/TypedArrayView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 43
-		},
-		"end": {
-			"line": 1,
-			"character": 56
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 24,
-			"character": 27
-		},
-		"end": {
-			"line": 24,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/TypedArrayView.svelte	json
+[]
 
-=== 414 packages/svelte/src/lib/components/URLSearchParamsView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'showPreview' implicitly has an 'any' type.",
-		"start": {
-			"line": 32,
-			"character": 27
-		},
-		"end": {
-			"line": 32,
-			"character": 38
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/URLSearchParamsView.svelte	json
+[]
 
-=== 214 packages/svelte/src/lib/components/URLView.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/URLView.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/icons/AndOrIcon.svelte	json
 []
@@ -3800,21 +2100,8 @@
 === 3 packages/svelte/src/lib/components/icons/Console.svelte	json
 []
 
-=== 229 packages/svelte/src/lib/components/icons/ExpandCollapseIcon.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../transition/rotate.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 21
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/icons/ExpandCollapseIcon.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/icons/Fullscreen.svelte	json
 []
@@ -3828,21 +2115,8 @@
 === 3 packages/svelte/src/lib/components/icons/OpacityIcon.svelte	json
 []
 
-=== 229 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../transition/rotate.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 21
-		},
-		"end": {
-			"line": 5,
-			"character": 49
-		}
-	}
-]
+=== 3 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	json
+[]
 
 === 3 packages/svelte/src/lib/components/icons/ResetResizeIcon.svelte	json
 []
@@ -4502,7 +2776,7 @@
 	}
 ]
 
-=== 1840 packages/svelte/src/routes/(app)/playground/[...example]/+page.svelte	json
+=== 1293 packages/svelte/src/routes/(app)/playground/[...example]/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -4574,30 +2848,6 @@
 		"end": {
 			"line": 6,
 			"character": 40
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './examples.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 23
-		},
-		"end": {
-			"line": 7,
-			"character": 38
-		}
-	},
-	{
-		"code": 2677,
-		"message": "A type predicate's type must be assignable to its parameter's type.\n  Type 'string | number | symbol' is not assignable to type 'string'.\n    Type 'number' is not assignable to type 'string'.",
-		"start": {
-			"line": 13,
-			"character": 50
-		},
-		"end": {
-			"line": 13,
-			"character": 60
 		}
 	}
 ]
@@ -5278,7 +3528,7 @@
 	}
 ]
 
-=== 431 packages/svelte/src/routes/(app)/testing/global/+page.svelte	json
+=== 216 packages/svelte/src/routes/(app)/testing/global/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -5290,18 +3540,6 @@
 		"end": {
 			"line": 1,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../deep-nest.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 23
-		},
-		"end": {
-			"line": 3,
-			"character": 40
 		}
 	}
 ]
@@ -5325,7 +3563,7 @@
 	}
 ]
 
-=== 429 packages/svelte/src/routes/(app)/testing/search/+page.svelte	json
+=== 216 packages/svelte/src/routes/(app)/testing/search/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -5337,18 +3575,6 @@
 		"end": {
 			"line": 1,
 			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './haystack.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 61
-		},
-		"end": {
-			"line": 2,
-			"character": 76
 		}
 	}
 ]
@@ -5624,7 +3850,7 @@
 	}
 ]
 
-=== 436 packages/svelte/src/routes/(app)/theming/vars/+page.svelte	json
+=== 218 packages/svelte/src/routes/(app)/theming/vars/+page.svelte	json
 [
 	{
 		"code": 2307,
@@ -5636,18 +3862,6 @@
 		"end": {
 			"line": 1,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vars-defaults.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 19
-		},
-		"end": {
-			"line": 2,
-			"character": 39
 		}
 	}
 ]

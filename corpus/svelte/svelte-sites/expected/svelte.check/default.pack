@@ -18,20 +18,8 @@
 === 3 sites/hn.svelte.dev/src/lib/PreloadingIndicator.svelte	json
 []
 
-=== 430 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	json
+=== 213 sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './htmlSubsetParse' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 36
-		},
-		"end": {
-			"line": 1,
-			"character": 55
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -157,7 +145,7 @@
 	}
 ]
 
-=== 942 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	json
+=== 918 sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte	json
 [
 	{
 		"code": 2307,
@@ -184,8 +172,8 @@
 		}
 	},
 	{
-		"code": 2552,
-		"message": "Cannot find name 'HNStory'. Did you mean 'History'?",
+		"code": 2304,
+		"message": "Cannot find name 'HNStory'.",
 		"start": {
 			"line": 4,
 			"character": 22

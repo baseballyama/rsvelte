@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1617 packages/accordion/src/Accordion.svelte	json
+=== 1399 packages/accordion/src/Accordion.svelte	json
 [
 	{
 		"code": 2307,
@@ -35,18 +35,6 @@
 		"end": {
 			"line": 37,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Panel.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 39,
-			"character": 50
-		},
-		"end": {
-			"line": 39,
-			"character": 68
 		}
 	},
 	{
@@ -151,7 +139,7 @@
 	}
 ]
 
-=== 1410 packages/accordion/src/Panel.svelte	json
+=== 1192 packages/accordion/src/Panel.svelte	json
 [
 	{
 		"code": 2307,
@@ -187,18 +175,6 @@
 		"end": {
 			"line": 35,
 			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Panel.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 37,
-			"character": 50
-		},
-		"end": {
-			"line": 37,
-			"character": 68
 		}
 	},
 	{
@@ -511,7 +487,7 @@
 	}
 ]
 
-=== 3389 packages/banner/src/Banner.svelte	json
+=== 2813 packages/banner/src/Banner.svelte	json
 [
 	{
 		"code": 2307,
@@ -562,18 +538,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 92,
-			"character": 51
-		},
-		"end": {
-			"line": 92,
-			"character": 58
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -610,39 +574,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'reason' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCBannerFoundation'.",
 		"start": {
-			"line": 246,
-			"character": 21
+			"line": 265,
+			"character": 13
 		},
 		"end": {
-			"line": 246,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'reason' implicitly has an 'any' type.",
-		"start": {
-			"line": 250,
-			"character": 22
-		},
-		"end": {
-			"line": 250,
-			"character": 28
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'action' implicitly has an 'any' type.",
-		"start": {
-			"line": 257,
-			"character": 28
-		},
-		"end": {
-			"line": 257,
-			"character": 34
+			"line": 265,
+			"character": 17
 		}
 	},
 	{
@@ -1231,7 +1171,7 @@
 	}
 ]
 
-=== 2290 packages/checkbox/src/Checkbox.svelte	json
+=== 1893 packages/checkbox/src/Checkbox.svelte	json
 [
 	{
 		"code": 2307,
@@ -1282,18 +1222,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 92,
-			"character": 40
-		},
-		"end": {
-			"line": 92,
-			"character": 47
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -1339,18 +1267,6 @@
 		"end": {
 			"line": 232,
 			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 334,
-			"character": 33
-		},
-		"end": {
-			"line": 334,
-			"character": 38
 		}
 	}
 ]
@@ -1735,7 +1651,7 @@
 	}
 ]
 
-=== 4143 packages/chips/src/Chip.svelte	json
+=== 1503 packages/chips/src/Chip.svelte	json
 [
 	{
 		"code": 2307,
@@ -1798,188 +1714,32 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc/deprecated/trailingaction/constants' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCChipFoundation'.",
 		"start": {
-			"line": 109,
-			"character": 42
+			"line": 361,
+			"character": 13
 		},
 		"end": {
-			"line": 109,
-			"character": 85
+			"line": 361,
+			"character": 17
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCChipFoundation'.",
 		"start": {
-			"line": 110,
-			"character": 29
+			"line": 366,
+			"character": 16
 		},
 		"end": {
-			"line": 110,
-			"character": 36
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Text.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 111,
-			"character": 54
-		},
-		"end": {
-			"line": 111,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './TrailingAction.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 112,
-			"character": 55
-		},
-		"end": {
-			"line": 112,
-			"character": 82
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Chip.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 113,
-			"character": 45
-		},
-		"end": {
-			"line": 113,
-			"character": 62
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'target' implicitly has an 'any' type.",
-		"start": {
-			"line": 273,
-			"character": 28
-		},
-		"end": {
-			"line": 273,
-			"character": 34
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 273,
-			"character": 36
-		},
-		"end": {
-			"line": 273,
-			"character": 45
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'attr' implicitly has an 'any' type.",
-		"start": {
-			"line": 287,
-			"character": 21
-		},
-		"end": {
-			"line": 287,
-			"character": 25
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'key' implicitly has an 'any' type.",
-		"start": {
-			"line": 312,
-			"character": 25
-		},
-		"end": {
-			"line": 312,
-			"character": 28
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'source' implicitly has an 'any' type.",
-		"start": {
-			"line": 312,
-			"character": 30
-		},
-		"end": {
-			"line": 312,
-			"character": 36
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'removedAnnouncement' implicitly has an 'any' type.",
-		"start": {
-			"line": 314,
-			"character": 22
-		},
-		"end": {
-			"line": 314,
-			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'selected' implicitly has an 'any' type.",
-		"start": {
-			"line": 319,
-			"character": 24
-		},
-		"end": {
-			"line": 319,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'shouldIgnore' implicitly has an 'any' type.",
-		"start": {
-			"line": 319,
-			"character": 34
-		},
-		"end": {
-			"line": 319,
-			"character": 46
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'attr' implicitly has an 'any' type.",
-		"start": {
-			"line": 340,
-			"character": 29
-		},
-		"end": {
-			"line": 340,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 340,
-			"character": 35
-		},
-		"end": {
-			"line": 340,
-			"character": 40
+			"line": 366,
+			"character": 23
 		}
 	}
 ]
 
-=== 3839 packages/chips/src/ChipSet.svelte	json
+=== 1858 packages/chips/src/ChipSet.svelte	json
 [
 	{
 		"code": 2307,
@@ -2030,42 +1790,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc/deprecated/chip/constants' or its corresponding type declarations.",
-		"start": {
-			"line": 76,
-			"character": 35
-		},
-		"end": {
-			"line": 76,
-			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 77,
-			"character": 29
-		},
-		"end": {
-			"line": 77,
-			"character": 36
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Chip.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 78,
-			"character": 45
-		},
-		"end": {
-			"line": 78,
-			"character": 62
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'chipId' implicitly has an 'any' type.",
 		"start": {
@@ -2091,42 +1815,6 @@
 	},
 	{
 		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 264,
-			"character": 38
-		},
-		"end": {
-			"line": 264,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 267,
-			"character": 39
-		},
-		"end": {
-			"line": 267,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'chipId' implicitly has an 'any' type.",
-		"start": {
-			"line": 271,
-			"character": 27
-		},
-		"end": {
-			"line": 271,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
 		"message": "Parameter 'chip' implicitly has an 'any' type.",
 		"start": {
 			"line": 272,
@@ -2138,75 +1826,27 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCChipSetFoundation'.",
 		"start": {
-			"line": 273,
+			"line": 331,
+			"character": 13
+		},
+		"end": {
+			"line": 331,
 			"character": 17
-		},
-		"end": {
-			"line": 273,
-			"character": 26
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCChipSetFoundation'.",
 		"start": {
-			"line": 276,
-			"character": 26
+			"line": 342,
+			"character": 16
 		},
 		"end": {
-			"line": 276,
-			"character": 31
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 298,
-			"character": 35
-		},
-		"end": {
-			"line": 298,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 301,
-			"character": 26
-		},
-		"end": {
-			"line": 301,
-			"character": 31
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'selectedValue' implicitly has an 'any' type.",
-		"start": {
-			"line": 301,
-			"character": 33
-		},
-		"end": {
-			"line": 301,
-			"character": 46
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'shouldNotifyClients' implicitly has an 'any' type.",
-		"start": {
-			"line": 301,
-			"character": 48
-		},
-		"end": {
-			"line": 301,
-			"character": 67
+			"line": 342,
+			"character": 23
 		}
 	}
 ]
@@ -2251,7 +1891,7 @@
 	}
 ]
 
-=== 2235 packages/chips/src/Text.svelte	json
+=== 2018 packages/chips/src/Text.svelte	json
 [
 	{
 		"code": 2307,
@@ -2287,18 +1927,6 @@
 		"end": {
 			"line": 49,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Text.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 51,
-			"character": 54
-		},
-		"end": {
-			"line": 51,
-			"character": 71
 		}
 	},
 	{
@@ -2339,7 +1967,7 @@
 	}
 ]
 
-=== 2144 packages/chips/src/TrailingAction.svelte	json
+=== 1765 packages/chips/src/TrailingAction.svelte	json
 [
 	{
 		"code": 2307,
@@ -2390,30 +2018,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 67,
-			"character": 29
-		},
-		"end": {
-			"line": 67,
-			"character": 36
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './TrailingAction.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 68,
-			"character": 55
-		},
-		"end": {
-			"line": 68,
-			"character": 82
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -2426,27 +2030,27 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'trigger' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCChipTrailingActionFoundation'.",
 		"start": {
-			"line": 150,
-			"character": 26
+			"line": 167,
+			"character": 13
 		},
 		"end": {
-			"line": 150,
-			"character": 33
+			"line": 167,
+			"character": 17
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'key' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCChipTrailingActionFoundation'.",
 		"start": {
-			"line": 154,
-			"character": 25
+			"line": 173,
+			"character": 16
 		},
 		"end": {
-			"line": 154,
-			"character": 28
+			"line": 173,
+			"character": 23
 		}
 	}
 ]
@@ -2543,106 +2147,21 @@
 	}
 ]
 
-=== 878 packages/common/src/CommonIcon.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './internal/useActions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 25,
-			"character": 35
-		},
-		"end": {
-			"line": 25,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './internal/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 27
-		},
-		"end": {
-			"line": 26,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './smui.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 32,
-			"character": 9
-		},
-		"end": {
-			"line": 32,
-			"character": 26
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 33,
-			"character": 35
-		},
-		"end": {
-			"line": 33,
-			"character": 47
-		}
-	}
-]
+=== 3 packages/common/src/CommonIcon.svelte	json
+[]
 
-=== 878 packages/common/src/CommonLabel.svelte	json
+=== 209 packages/common/src/CommonLabel.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './internal/useActions.js' or its corresponding type declarations.",
+		"code": 2590,
+		"message": "Expression produces a union type that is too complex to represent.",
 		"start": {
-			"line": 30,
-			"character": 35
+			"line": 2,
+			"character": 11
 		},
 		"end": {
-			"line": 30,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './internal/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 31,
-			"character": 27
-		},
-		"end": {
-			"line": 31,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './smui.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 37,
-			"character": 9
-		},
-		"end": {
-			"line": 37,
-			"character": 26
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 38,
-			"character": 30
-		},
-		"end": {
-			"line": 38,
-			"character": 42
+			"line": 23,
+			"character": 15
 		}
 	}
 ]
@@ -2650,139 +2169,29 @@
 === 3 packages/common/src/ContextFragment.svelte	json
 []
 
-=== 666 packages/common/src/SmuiElement.svelte	json
+=== 208 packages/common/src/SmuiElement.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './internal/useActions.js' or its corresponding type declarations.",
+		"code": 2590,
+		"message": "Expression produces a union type that is too complex to represent.",
 		"start": {
-			"line": 24,
-			"character": 35
-		},
-		"end": {
-			"line": 24,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './internal/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 25,
-			"character": 29
-		},
-		"end": {
-			"line": 25,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './smui.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 30,
-			"character": 9
-		},
-		"end": {
-			"line": 30,
-			"character": 26
-		}
-	}
-]
-
-=== 663 packages/common/src/Svg.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './internal/useActions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 35
-		},
-		"end": {
-			"line": 8,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './internal/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 29
-		},
-		"end": {
-			"line": 9,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './smui.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 33
-		},
-		"end": {
-			"line": 10,
-			"character": 50
-		}
-	}
-]
-
-=== 885 packages/common/src/classadder/ClassAdder.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../smui.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 9
-		},
-		"end": {
-			"line": 27,
-			"character": 27
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../internal/useActions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 35
-		},
-		"end": {
-			"line": 28,
-			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../internal/classMap.js' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 27
-		},
-		"end": {
-			"line": 29,
+			"line": 3,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 30,
-			"character": 30
 		},
 		"end": {
-			"line": 30,
-			"character": 43
+			"line": 3,
+			"character": 61
 		}
 	}
 ]
 
-=== 1096 packages/data-table/src/Body.svelte	json
+=== 3 packages/common/src/Svg.svelte	json
+[]
+
+=== 3 packages/common/src/classadder/ClassAdder.svelte	json
+[]
+
+=== 663 packages/data-table/src/Body.svelte	json
 [
 	{
 		"code": 2307,
@@ -2819,34 +2228,10 @@
 			"line": 17,
 			"character": 62
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Row.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 48
-		},
-		"end": {
-			"line": 19,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Body.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 49
-		},
-		"end": {
-			"line": 20,
-			"character": 66
-		}
 	}
 ]
 
-=== 1087 packages/data-table/src/Cell.svelte	json
+=== 663 packages/data-table/src/Cell.svelte	json
 [
 	{
 		"code": 2307,
@@ -2883,34 +2268,10 @@
 			"line": 80,
 			"character": 72
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 82,
-			"character": 33
-		},
-		"end": {
-			"line": 82,
-			"character": 40
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Cell.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 83,
-			"character": 49
-		},
-		"end": {
-			"line": 83,
-			"character": 66
-		}
 	}
 ]
 
-=== 9969 packages/data-table/src/DataTable.svelte	json
+=== 3363 packages/data-table/src/DataTable.svelte	json
 [
 	{
 		"code": 2307,
@@ -2961,66 +2322,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 87,
-			"character": 58
-		},
-		"end": {
-			"line": 87,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 88,
-			"character": 41
-		},
-		"end": {
-			"line": 88,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Head.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 89,
-			"character": 49
-		},
-		"end": {
-			"line": 89,
-			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Body.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 90,
-			"character": 49
-		},
-		"end": {
-			"line": 90,
-			"character": 66
-		}
-	},
-	{
-		"code": 2344,
-		"message": "Type 'string | number | symbol' does not satisfy the constraint 'string'.\n  Type 'number' is not assignable to type 'string'.",
-		"start": {
-			"line": 121,
-			"character": 30
-		},
-		"end": {
-			"line": 121,
-			"character": 52
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -3045,399 +2346,39 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'accessor' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCDataTableFoundation'.",
 		"start": {
-			"line": 267,
-			"character": 27
+			"line": 385,
+			"character": 13
 		},
 		"end": {
-			"line": 267,
-			"character": 35
+			"line": 385,
+			"character": 17
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCDataTableFoundation'.",
 		"start": {
-			"line": 269,
-			"character": 38
+			"line": 392,
+			"character": 16
 		},
 		"end": {
-			"line": 269,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'name' implicitly has an 'any' type.",
-		"start": {
-			"line": 269,
-			"character": 45
-		},
-		"end": {
-			"line": 269,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 272,
-			"character": 38
-		},
-		"end": {
-			"line": 272,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'name' implicitly has an 'any' type.",
-		"start": {
-			"line": 272,
-			"character": 45
-		},
-		"end": {
-			"line": 272,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 272,
-			"character": 51
-		},
-		"end": {
-			"line": 272,
-			"character": 56
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 275,
-			"character": 38
-		},
-		"end": {
-			"line": 275,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 275,
-			"character": 45
-		},
-		"end": {
-			"line": 275,
-			"character": 54
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 278,
-			"character": 41
-		},
-		"end": {
-			"line": 278,
-			"character": 46
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 278,
-			"character": 48
-		},
-		"end": {
-			"line": 278,
-			"character": 57
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'data' implicitly has an 'any' type.",
-		"start": {
-			"line": 281,
-			"character": 25
-		},
-		"end": {
-			"line": 281,
-			"character": 29
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'styles' implicitly has an 'any' type.",
-		"start": {
-			"line": 296,
-			"character": 35
-		},
-		"end": {
-			"line": 296,
-			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'rowIndex' implicitly has an 'any' type.",
-		"start": {
-			"line": 299,
-			"character": 27
-		},
-		"end": {
-			"line": 299,
-			"character": 35
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 299,
-			"character": 37
-		},
-		"end": {
-			"line": 299,
-			"character": 46
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'accessor' implicitly has an 'any' type.",
-		"start": {
-			"line": 304,
-			"character": 24
-		},
-		"end": {
-			"line": 304,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'rowIndex' implicitly has an 'any' type.",
-		"start": {
-			"line": 305,
-			"character": 24
-		},
-		"end": {
-			"line": 305,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'el' implicitly has an 'any' type.",
-		"start": {
-			"line": 306,
-			"character": 34
-		},
-		"end": {
-			"line": 306,
-			"character": 36
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'accessor' implicitly has an 'any' type.",
-		"start": {
-			"line": 309,
-			"character": 18
-		},
-		"end": {
-			"line": 309,
-			"character": 26
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'accessor' implicitly has an 'any' type.",
-		"start": {
-			"line": 316,
-			"character": 27
-		},
-		"end": {
-			"line": 316,
-			"character": 35
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'rowIndex' implicitly has an 'any' type.",
-		"start": {
-			"line": 317,
-			"character": 36
-		},
-		"end": {
-			"line": 317,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'data' implicitly has an 'any' type.",
-		"start": {
-			"line": 334,
-			"character": 34
-		},
-		"end": {
-			"line": 334,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'detail' implicitly has an 'any' type.",
-		"start": {
-			"line": 353,
+			"line": 392,
 			"character": 23
-		},
-		"end": {
-			"line": 353,
-			"character": 29
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'rowIndex' implicitly has an 'any' type.",
+		"code": 2345,
+		"message": "Argument of type '{ rowId: string; row: HTMLTableRowElement; }' is not assignable to parameter of type 'RowClickEventData'.\n  Type '{ rowId: string; row: HTMLTableRowElement; }' is missing the following properties from type 'RowClickEventData': altKey, ctrlKey, metaKey, shiftKey",
 		"start": {
-			"line": 361,
+			"line": 456,
 			"character": 30
 		},
 		"end": {
-			"line": 361,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 361,
-			"character": 40
-		},
-		"end": {
-			"line": 361,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'rowIndex' implicitly has an 'any' type.",
-		"start": {
-			"line": 364,
-			"character": 31
-		},
-		"end": {
-			"line": 364,
-			"character": 39
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'name' implicitly has an 'any' type.",
-		"start": {
-			"line": 364,
-			"character": 41
-		},
-		"end": {
-			"line": 364,
-			"character": 45
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 364,
-			"character": 47
-		},
-		"end": {
-			"line": 364,
-			"character": 52
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'checked' implicitly has an 'any' type.",
-		"start": {
-			"line": 367,
-			"character": 36
-		},
-		"end": {
-			"line": 367,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'rowIndex' implicitly has an 'any' type.",
-		"start": {
-			"line": 374,
-			"character": 37
-		},
-		"end": {
-			"line": 374,
-			"character": 45
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'checked' implicitly has an 'any' type.",
-		"start": {
-			"line": 374,
-			"character": 47
-		},
-		"end": {
-			"line": 374,
-			"character": 54
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter '_columnIndex' implicitly has an 'any' type.",
-		"start": {
-			"line": 380,
-			"character": 44
-		},
-		"end": {
-			"line": 380,
-			"character": 56
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter '_sortValue' implicitly has an 'any' type.",
-		"start": {
-			"line": 380,
-			"character": 58
-		},
-		"end": {
-			"line": 380,
-			"character": 68
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'accessor' implicitly has an 'any' type.",
-		"start": {
-			"line": 464,
-			"character": 12
-		},
-		"end": {
-			"line": 464,
-			"character": 20
+			"line": 456,
+			"character": 64
 		}
 	},
 	{
@@ -3490,7 +2431,7 @@
 	}
 ]
 
-=== 1095 packages/data-table/src/Head.svelte	json
+=== 661 packages/data-table/src/Head.svelte	json
 [
 	{
 		"code": 2307,
@@ -3526,30 +2467,6 @@
 		"end": {
 			"line": 11,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Cell.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 49
-		},
-		"end": {
-			"line": 13,
-			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Head.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 49
-		},
-		"end": {
-			"line": 14,
-			"character": 66
 		}
 	}
 ]
@@ -3606,7 +2523,7 @@
 	}
 ]
 
-=== 879 packages/data-table/src/Row.svelte	json
+=== 663 packages/data-table/src/Row.svelte	json
 [
 	{
 		"code": 2307,
@@ -3642,18 +2559,6 @@
 		"end": {
 			"line": 34,
 			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Row.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 36,
-			"character": 48
-		},
-		"end": {
-			"line": 36,
-			"character": 64
 		}
 	}
 ]
@@ -3742,7 +2647,7 @@
 	}
 ]
 
-=== 5611 packages/dialog/src/Dialog.svelte	json
+=== 2540 packages/dialog/src/Dialog.svelte	json
 [
 	{
 		"code": 2307,
@@ -3793,18 +2698,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 113,
-			"character": 44
-		},
-		"end": {
-			"line": 113,
-			"character": 51
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -3838,186 +2731,6 @@
 		"end": {
 			"line": 241,
 			"character": 56
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 327,
-			"character": 21
-		},
-		"end": {
-			"line": 327,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'target' implicitly has an 'any' type.",
-		"start": {
-			"line": 336,
-			"character": 27
-		},
-		"end": {
-			"line": 336,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'selector' implicitly has an 'any' type.",
-		"start": {
-			"line": 336,
-			"character": 35
-		},
-		"end": {
-			"line": 336,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 338,
-			"character": 27
-		},
-		"end": {
-			"line": 338,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'action' implicitly has an 'any' type.",
-		"start": {
-			"line": 351,
-			"character": 21
-		},
-		"end": {
-			"line": 351,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'action' implicitly has an 'any' type.",
-		"start": {
-			"line": 355,
-			"character": 22
-		},
-		"end": {
-			"line": 355,
-			"character": 28
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 360,
-			"character": 24
-		},
-		"end": {
-			"line": 360,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 366,
-			"character": 36
-		},
-		"end": {
-			"line": 366,
-			"character": 39
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 366,
-			"character": 41
-		},
-		"end": {
-			"line": 366,
-			"character": 48
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 372,
-			"character": 38
-		},
-		"end": {
-			"line": 372,
-			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 372,
-			"character": 43
-		},
-		"end": {
-			"line": 372,
-			"character": 50
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 384,
-			"character": 35
-		},
-		"end": {
-			"line": 384,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 384,
-			"character": 40
-		},
-		"end": {
-			"line": 384,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 386,
-			"character": 37
-		},
-		"end": {
-			"line": 386,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 386,
-			"character": 42
-		},
-		"end": {
-			"line": 386,
-			"character": 49
 		}
 	},
 	{
@@ -4170,7 +2883,7 @@
 	}
 ]
 
-=== 1472 packages/drawer/src/Drawer.svelte	json
+=== 1310 packages/drawer/src/Drawer.svelte	json
 [
 	{
 		"code": 2307,
@@ -4221,39 +2934,27 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCDismissibleDrawerFoundation'.",
 		"start": {
-			"line": 46,
-			"character": 9
-		},
-		"end": {
-			"line": 46,
+			"line": 124,
 			"character": 16
+		},
+		"end": {
+			"line": 124,
+			"character": 20
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'element' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCDismissibleDrawerFoundation'.",
 		"start": {
-			"line": 172,
-			"character": 28
+			"line": 135,
+			"character": 14
 		},
 		"end": {
-			"line": 172,
-			"character": 35
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 172,
-			"character": 37
-		},
-		"end": {
-			"line": 172,
-			"character": 46
+			"line": 135,
+			"character": 18
 		}
 	}
 ]
@@ -4458,7 +3159,7 @@
 	}
 ]
 
-=== 1863 packages/floating-label/src/FloatingLabel.svelte	json
+=== 1637 packages/floating-label/src/FloatingLabel.svelte	json
 [
 	{
 		"code": 2307,
@@ -4506,18 +3207,6 @@
 		"end": {
 			"line": 50,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './FloatingLabel.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 51,
-			"character": 49
-		},
-		"end": {
-			"line": 51,
-			"character": 75
 		}
 	},
 	{
@@ -4682,7 +3371,7 @@
 	}
 ]
 
-=== 1696 packages/icon-button/src/IconButton.svelte	json
+=== 1524 packages/icon-button/src/IconButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -4745,39 +3434,27 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCIconButtonToggleFoundation'.",
 		"start": {
-			"line": 92,
-			"character": 54
+			"line": 257,
+			"character": 17
 		},
 		"end": {
-			"line": 92,
-			"character": 61
+			"line": 257,
+			"character": 24
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCIconButtonToggleFoundation'.",
 		"start": {
-			"line": 93,
-			"character": 48
+			"line": 278,
+			"character": 16
 		},
 		"end": {
-			"line": 93,
-			"character": 55
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtData' implicitly has an 'any' type.",
-		"start": {
-			"line": 247,
-			"character": 25
-		},
-		"end": {
-			"line": 247,
-			"character": 32
+			"line": 278,
+			"character": 23
 		}
 	}
 ]
@@ -5310,7 +3987,7 @@
 	}
 ]
 
-=== 1520 packages/list/src/Item.svelte	json
+=== 1303 packages/list/src/Item.svelte	json
 [
 	{
 		"code": 2307,
@@ -5383,18 +4060,6 @@
 			"line": 90,
 			"character": 44
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Item.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 92,
-			"character": 44
-		},
-		"end": {
-			"line": 92,
-			"character": 61
-		}
 	}
 ]
 
@@ -5438,7 +4103,7 @@
 	}
 ]
 
-=== 3868 packages/list/src/List.svelte	json
+=== 3434 packages/list/src/List.svelte	json
 [
 	{
 		"code": 2307,
@@ -5522,30 +4187,6 @@
 		"end": {
 			"line": 63,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './List.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 64,
-			"character": 40
-		},
-		"end": {
-			"line": 64,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Item.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 65,
-			"character": 44
-		},
-		"end": {
-			"line": 65,
-			"character": 61
 		}
 	},
 	{
@@ -5862,7 +4503,7 @@
 	}
 ]
 
-=== 2839 packages/menu-surface/src/MenuSurface.svelte	json
+=== 2391 packages/menu-surface/src/MenuSurface.svelte	json
 [
 	{
 		"code": 2307,
@@ -5910,30 +4551,6 @@
 		"end": {
 			"line": 44,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './MenuSurface.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 45,
-			"character": 47
-		},
-		"end": {
-			"line": 45,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './MenuSurface.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 46,
-			"character": 25
-		},
-		"end": {
-			"line": 46,
-			"character": 49
 		}
 	},
 	{
@@ -6034,7 +4651,7 @@
 	}
 ]
 
-=== 6313 packages/menu/src/Menu.svelte	json
+=== 2455 packages/menu/src/Menu.svelte	json
 [
 	{
 		"code": 2307,
@@ -6109,210 +4726,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 43,
-			"character": 48
-		},
-		"end": {
-			"line": 43,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Menu.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 44,
-			"character": 41
-		},
-		"end": {
-			"line": 44,
-			"character": 58
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 109,
-			"character": 33
-		},
-		"end": {
-			"line": 109,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 109,
-			"character": 40
-		},
-		"end": {
-			"line": 109,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 115,
-			"character": 38
-		},
-		"end": {
-			"line": 115,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 115,
-			"character": 45
-		},
-		"end": {
-			"line": 115,
-			"character": 54
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 121,
-			"character": 37
-		},
-		"end": {
-			"line": 121,
-			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'attr' implicitly has an 'any' type.",
-		"start": {
-			"line": 121,
-			"character": 44
-		},
-		"end": {
-			"line": 121,
-			"character": 48
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 121,
-			"character": 50
-		},
-		"end": {
-			"line": 121,
-			"character": 55
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 127,
-			"character": 42
-		},
-		"end": {
-			"line": 127,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'attr' implicitly has an 'any' type.",
-		"start": {
-			"line": 127,
-			"character": 49
-		},
-		"end": {
-			"line": 127,
-			"character": 53
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 133,
-			"character": 39
-		},
-		"end": {
-			"line": 133,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'attr' implicitly has an 'any' type.",
-		"start": {
-			"line": 133,
-			"character": 46
-		},
-		"end": {
-			"line": 133,
-			"character": 50
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'element' implicitly has an 'any' type.",
-		"start": {
-			"line": 139,
-			"character": 29
-		},
-		"end": {
-			"line": 139,
-			"character": 36
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'className' implicitly has an 'any' type.",
-		"start": {
-			"line": 139,
-			"character": 38
-		},
-		"end": {
-			"line": 139,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'skipRestoreFocus' implicitly has an 'any' type.",
-		"start": {
-			"line": 141,
-			"character": 21
-		},
-		"end": {
-			"line": 141,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'element' implicitly has an 'any' type.",
-		"start": {
-			"line": 147,
-			"character": 24
-		},
-		"end": {
-			"line": 147,
-			"character": 31
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'accessor' implicitly has an 'any' type.",
 		"start": {
@@ -6326,54 +4739,6 @@
 	},
 	{
 		"code": 7006,
-		"message": "Parameter 'evtData' implicitly has an 'any' type.",
-		"start": {
-			"line": 156,
-			"character": 23
-		},
-		"end": {
-			"line": 156,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 171,
-			"character": 25
-		},
-		"end": {
-			"line": 171,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 185,
-			"character": 32
-		},
-		"end": {
-			"line": 185,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 194,
-			"character": 40
-		},
-		"end": {
-			"line": 194,
-			"character": 45
-		}
-	},
-	{
-		"code": 7006,
 		"message": "Parameter 'item' implicitly has an 'any' type.",
 		"start": {
 			"line": 207,
@@ -6382,6 +4747,18 @@
 		"end": {
 			"line": 207,
 			"character": 33
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCMenuFoundation'.",
+		"start": {
+			"line": 214,
+			"character": 13
+		},
+		"end": {
+			"line": 214,
+			"character": 17
 		}
 	},
 	{
@@ -6802,7 +5179,7 @@
 	}
 ]
 
-=== 1494 packages/segmented-button/src/Segment.svelte	json
+=== 1320 packages/segmented-button/src/Segment.svelte	json
 [
 	{
 		"code": 2307,
@@ -6853,44 +5230,32 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCSegmentedButtonSegmentFoundation'.",
 		"start": {
-			"line": 49,
-			"character": 54
+			"line": 184,
+			"character": 13
 		},
 		"end": {
-			"line": 49,
-			"character": 61
+			"line": 184,
+			"character": 17
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './Segment.types.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCSegmentedButtonSegmentFoundation'.",
 		"start": {
-			"line": 50,
-			"character": 58
+			"line": 190,
+			"character": 16
 		},
 		"end": {
-			"line": 50,
-			"character": 78
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 155,
-			"character": 29
-		},
-		"end": {
-			"line": 155,
-			"character": 34
+			"line": 190,
+			"character": 23
 		}
 	}
 ]
 
-=== 3998 packages/segmented-button/src/SegmentedButton.svelte	json
+=== 3629 packages/segmented-button/src/SegmentedButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -6941,39 +5306,15 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 38,
-			"character": 37
-		},
-		"end": {
-			"line": 38,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2724,
+		"message": "'\"./mdc\"' has no exported member named 'MDCSegmentedButtonFoundation'. Did you mean 'MDCSegmentedButtonSegmentFoundation'?",
 		"start": {
 			"line": 39,
-			"character": 47
+			"character": 11
 		},
 		"end": {
 			"line": 39,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Segment.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 58
-		},
-		"end": {
-			"line": 40,
-			"character": 78
+			"character": 39
 		}
 	},
 	{
@@ -7162,7 +5503,7 @@
 	}
 ]
 
-=== 11877 packages/select/src/Select.svelte	json
+=== 8966 packages/select/src/Select.svelte	json
 [
 	{
 		"code": 2307,
@@ -7306,30 +5647,6 @@
 		"end": {
 			"line": 277,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 282,
-			"character": 9
-		},
-		"end": {
-			"line": 282,
-			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 283,
-			"character": 38
-		},
-		"end": {
-			"line": 283,
-			"character": 45
 		}
 	},
 	{
@@ -7477,171 +5794,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'text' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCSelectFoundation'.",
 		"start": {
-			"line": 634,
-			"character": 26
+			"line": 726,
+			"character": 16
 		},
 		"end": {
-			"line": 634,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 650,
-			"character": 31
-		},
-		"end": {
-			"line": 650,
-			"character": 36
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 653,
-			"character": 30
-		},
-		"end": {
-			"line": 653,
-			"character": 35
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 656,
-			"character": 27
-		},
-		"end": {
-			"line": 656,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 660,
-			"character": 27
-		},
-		"end": {
-			"line": 660,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 666,
-			"character": 31
-		},
-		"end": {
-			"line": 666,
-			"character": 36
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'index' implicitly has an 'any' type.",
-		"start": {
-			"line": 671,
-			"character": 33
-		},
-		"end": {
-			"line": 671,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'nextChar' implicitly has an 'any' type.",
-		"start": {
-			"line": 673,
-			"character": 29
-		},
-		"end": {
-			"line": 673,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'startingIndex' implicitly has an 'any' type.",
-		"start": {
-			"line": 673,
-			"character": 39
-		},
-		"end": {
-			"line": 673,
-			"character": 52
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'normalizedX' implicitly has an 'any' type.",
-		"start": {
-			"line": 680,
-			"character": 26
-		},
-		"end": {
-			"line": 680,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter '_selectedValue' implicitly has an 'any' type.",
-		"start": {
-			"line": 685,
+			"line": 726,
 			"character": 23
-		},
-		"end": {
-			"line": 685,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'labelWidth' implicitly has an 'any' type.",
-		"start": {
-			"line": 698,
-			"character": 23
-		},
-		"end": {
-			"line": 698,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'shouldFloat' implicitly has an 'any' type.",
-		"start": {
-			"line": 704,
-			"character": 21
-		},
-		"end": {
-			"line": 704,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'isRequired' implicitly has an 'any' type.",
-		"start": {
-			"line": 707,
-			"character": 27
-		},
-		"end": {
-			"line": 707,
-			"character": 37
 		}
 	},
 	{
@@ -7706,7 +5867,7 @@
 	}
 ]
 
-=== 1058 packages/select/src/helper-text/HelperText.svelte	json
+=== 1094 packages/select/src/helper-text/HelperText.svelte	json
 [
 	{
 		"code": 2307,
@@ -7745,32 +5906,32 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCSelectHelperTextFoundation'.",
 		"start": {
-			"line": 31,
-			"character": 48
+			"line": 101,
+			"character": 13
 		},
 		"end": {
-			"line": 31,
-			"character": 55
+			"line": 101,
+			"character": 17
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCSelectHelperTextFoundation'.",
 		"start": {
-			"line": 93,
-			"character": 19
+			"line": 108,
+			"character": 16
 		},
 		"end": {
-			"line": 93,
-			"character": 24
+			"line": 108,
+			"character": 23
 		}
 	}
 ]
 
-=== 1817 packages/select/src/icon/Icon.svelte	json
+=== 662 packages/select/src/icon/Icon.svelte	json
 [
 	{
 		"code": 2307,
@@ -7806,78 +5967,6 @@
 		"end": {
 			"line": 27,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 42
-		},
-		"end": {
-			"line": 29,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 88,
-			"character": 19
-		},
-		"end": {
-			"line": 88,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 91,
-			"character": 35
-		},
-		"end": {
-			"line": 91,
-			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 91,
-			"character": 44
-		},
-		"end": {
-			"line": 91,
-			"character": 51
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 93,
-			"character": 37
-		},
-		"end": {
-			"line": 93,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 93,
-			"character": 46
-		},
-		"end": {
-			"line": 93,
-			"character": 53
 		}
 	}
 ]
@@ -11644,45 +9733,8 @@
 	}
 ]
 
-=== 673 packages/site/src/routes/demo/common/_UseActions.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './_UseActionsPannable' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 23
-		},
-		"end": {
-			"line": 22,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './_UseActionsSwipeable' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 24
-		},
-		"end": {
-			"line": 23,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './_UseActionsTappable' or its corresponding type declarations.",
-		"start": {
-			"line": 24,
-			"character": 23
-		},
-		"end": {
-			"line": 24,
-			"character": 46
-		}
-	}
-]
+=== 3 packages/site/src/routes/demo/common/_UseActions.svelte	json
+[]
 
 === 445 packages/site/src/routes/demo/common/_UseActionsComponent.svelte	json
 [
@@ -18908,7 +16960,7 @@
 	}
 ]
 
-=== 2969 packages/snackbar/src/kitchen/Kitchen.svelte	json
+=== 2749 packages/snackbar/src/kitchen/Kitchen.svelte	json
 [
 	{
 		"code": 2307,
@@ -18983,18 +17035,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './Kitchen.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 59,
-			"character": 44
-		},
-		"end": {
-			"line": 59,
-			"character": 64
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -19056,7 +17096,7 @@
 	}
 ]
 
-=== 2307 packages/switch/src/Switch.svelte	json
+=== 2106 packages/switch/src/Switch.svelte	json
 [
 	{
 		"code": 2307,
@@ -19107,30 +17147,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 95,
-			"character": 62
-		},
-		"end": {
-			"line": 95,
-			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 96,
-			"character": 44
-		},
-		"end": {
-			"line": 96,
-			"character": 51
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -19176,6 +17192,18 @@
 		"end": {
 			"line": 243,
 			"character": 40
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCSwitchRenderFoundation'.",
+		"start": {
+			"line": 340,
+			"character": 16
+		},
+		"end": {
+			"line": 340,
+			"character": 23
 		}
 	}
 ]
@@ -19472,7 +17500,7 @@
 	}
 ]
 
-=== 2852 packages/tab-indicator/src/TabIndicator.svelte	json
+=== 4397 packages/tab-indicator/src/TabIndicator.svelte	json
 [
 	{
 		"code": 2307,
@@ -19511,18 +17539,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 46,
-			"character": 9
-		},
-		"end": {
-			"line": 46,
-			"character": 16
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -19535,8 +17551,80 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCFadingTabIndicatorFoundation | MDCSlidingTabIndicatorFoundation'.\n  Property 'destroy' does not exist on type 'MDCFadingTabIndicatorFoundation'.",
+		"start": {
+			"line": 111,
+			"character": 16
+		},
+		"end": {
+			"line": 111,
+			"character": 23
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'instance' is possibly 'undefined'.",
+		"start": {
+			"line": 116,
+			"character": 6
+		},
+		"end": {
+			"line": 116,
+			"character": 14
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCFadingTabIndicatorFoundation | MDCSlidingTabIndicatorFoundation'.\n  Property 'init' does not exist on type 'MDCFadingTabIndicatorFoundation'.",
+		"start": {
+			"line": 116,
+			"character": 15
+		},
+		"end": {
+			"line": 116,
+			"character": 19
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'instance' is possibly 'undefined'.",
+		"start": {
+			"line": 135,
+			"character": 4
+		},
+		"end": {
+			"line": 135,
+			"character": 12
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCFadingTabIndicatorFoundation | MDCSlidingTabIndicatorFoundation'.\n  Property 'init' does not exist on type 'MDCFadingTabIndicatorFoundation'.",
+		"start": {
+			"line": 135,
+			"character": 13
+		},
+		"end": {
+			"line": 135,
+			"character": 17
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCFadingTabIndicatorFoundation | MDCSlidingTabIndicatorFoundation'.\n  Property 'destroy' does not exist on type 'MDCFadingTabIndicatorFoundation'.",
+		"start": {
+			"line": 138,
+			"character": 16
+		},
+		"end": {
+			"line": 138,
+			"character": 23
+		}
+	},
+	{
 		"code": 7053,
-		"message": "Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ fade: any; slide: any; }'.",
+		"message": "Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ fade: typeof MDCFadingTabIndicatorFoundation; slide: typeof MDCSlidingTabIndicatorFoundation; }'.",
 		"start": {
 			"line": 145,
 			"character": 6
@@ -19744,7 +17832,7 @@
 	}
 ]
 
-=== 2641 packages/tab/src/Tab.svelte	json
+=== 2425 packages/tab/src/Tab.svelte	json
 [
 	{
 		"code": 2307,
@@ -19828,18 +17916,6 @@
 		"end": {
 			"line": 97,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './Tab.types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 98,
-			"character": 39
-		},
-		"end": {
-			"line": 98,
-			"character": 55
 		}
 	},
 	{
@@ -20032,7 +18108,7 @@
 	}
 ]
 
-=== 9341 packages/textfield/src/Textfield.svelte	json
+=== 5714 packages/textfield/src/Textfield.svelte	json
 [
 	{
 		"code": 2307,
@@ -20143,27 +18219,15 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2724,
+		"message": "'\"./mdc\"' has no exported member named 'MDCTextFieldHelperTextFoundation'. Did you mean 'MDCTextFieldFoundation'?",
 		"start": {
-			"line": 272,
-			"character": 9
+			"line": 270,
+			"character": 4
 		},
 		"end": {
-			"line": 272,
-			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 273,
-			"character": 41
-		},
-		"end": {
-			"line": 273,
-			"character": 48
+			"line": 270,
+			"character": 36
 		}
 	},
 	{
@@ -20240,222 +18304,6 @@
 	},
 	{
 		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 643,
-			"character": 46
-		},
-		"end": {
-			"line": 643,
-			"character": 53
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 643,
-			"character": 55
-		},
-		"end": {
-			"line": 643,
-			"character": 62
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 645,
-			"character": 48
-		},
-		"end": {
-			"line": 645,
-			"character": 55
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 645,
-			"character": 57
-		},
-		"end": {
-			"line": 645,
-			"character": 64
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 647,
-			"character": 51
-		},
-		"end": {
-			"line": 647,
-			"character": 58
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'observer' implicitly has an 'any' type.",
-		"start": {
-			"line": 664,
-			"character": 53
-		},
-		"end": {
-			"line": 664,
-			"character": 61
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'name' implicitly has an 'any' type.",
-		"start": {
-			"line": 670,
-			"character": 23
-		},
-		"end": {
-			"line": 670,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 670,
-			"character": 29
-		},
-		"end": {
-			"line": 670,
-			"character": 34
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'name' implicitly has an 'any' type.",
-		"start": {
-			"line": 673,
-			"character": 26
-		},
-		"end": {
-			"line": 673,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 677,
-			"character": 42
-		},
-		"end": {
-			"line": 677,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 677,
-			"character": 51
-		},
-		"end": {
-			"line": 677,
-			"character": 58
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 689,
-			"character": 44
-		},
-		"end": {
-			"line": 689,
-			"character": 51
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 689,
-			"character": 53
-		},
-		"end": {
-			"line": 689,
-			"character": 60
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'shouldFloat' implicitly has an 'any' type.",
-		"start": {
-			"line": 697,
-			"character": 21
-		},
-		"end": {
-			"line": 697,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'shouldShake' implicitly has an 'any' type.",
-		"start": {
-			"line": 701,
-			"character": 21
-		},
-		"end": {
-			"line": 701,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'isRequired' implicitly has an 'any' type.",
-		"start": {
-			"line": 703,
-			"character": 27
-		},
-		"end": {
-			"line": 703,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'normalizedX' implicitly has an 'any' type.",
-		"start": {
-			"line": 711,
-			"character": 39
-		},
-		"end": {
-			"line": 711,
-			"character": 50
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'labelWidth' implicitly has an 'any' type.",
-		"start": {
-			"line": 717,
-			"character": 23
-		},
-		"end": {
-			"line": 717,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
 		"message": "Parameter 'e' implicitly has an 'any' type.",
 		"start": {
 			"line": 114,
@@ -20504,7 +18352,7 @@
 	}
 ]
 
-=== 1446 packages/textfield/src/character-counter/CharacterCounter.svelte	json
+=== 1108 packages/textfield/src/character-counter/CharacterCounter.svelte	json
 [
 	{
 		"code": 2307,
@@ -20543,51 +18391,27 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCTextFieldCharacterCounterFoundation'.",
 		"start": {
-			"line": 21,
-			"character": 57
+			"line": 64,
+			"character": 13
 		},
 		"end": {
-			"line": 21,
-			"character": 64
+			"line": 64,
+			"character": 17
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCTextFieldCharacterCounterFoundation'.",
 		"start": {
-			"line": 55,
-			"character": 19
+			"line": 71,
+			"character": 16
 		},
 		"end": {
-			"line": 55,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'currentLength' implicitly has an 'any' type.",
-		"start": {
-			"line": 58,
-			"character": 24
-		},
-		"end": {
-			"line": 58,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'maxLength' implicitly has an 'any' type.",
-		"start": {
-			"line": 58,
-			"character": 39
-		},
-		"end": {
-			"line": 58,
-			"character": 48
+			"line": 71,
+			"character": 23
 		}
 	}
 ]
@@ -20656,7 +18480,7 @@
 	}
 ]
 
-=== 1827 packages/textfield/src/icon/Icon.svelte	json
+=== 662 packages/textfield/src/icon/Icon.svelte	json
 [
 	{
 		"code": 2307,
@@ -20692,78 +18516,6 @@
 		"end": {
 			"line": 29,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 31,
-			"character": 45
-		},
-		"end": {
-			"line": 31,
-			"character": 52
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 100,
-			"character": 19
-		},
-		"end": {
-			"line": 100,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 103,
-			"character": 35
-		},
-		"end": {
-			"line": 103,
-			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 103,
-			"character": 44
-		},
-		"end": {
-			"line": 103,
-			"character": 51
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evtType' implicitly has an 'any' type.",
-		"start": {
-			"line": 105,
-			"character": 37
-		},
-		"end": {
-			"line": 105,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 105,
-			"character": 46
-		},
-		"end": {
-			"line": 105,
-			"character": 53
 		}
 	}
 ]
@@ -20880,7 +18632,7 @@
 	}
 ]
 
-=== 6661 packages/tooltip/src/Tooltip.svelte	json
+=== 1341 packages/tooltip/src/Tooltip.svelte	json
 [
 	{
 		"code": 2307,
@@ -20931,42 +18683,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
-		"start": {
-			"line": 78,
-			"character": 9
-		},
-		"end": {
-			"line": 78,
-			"character": 16
-		}
-	},
-	{
-		"code": 2344,
-		"message": "Type 'string | number | symbol' does not satisfy the constraint 'string'.\n  Type 'number' is not assignable to type 'string'.",
-		"start": {
-			"line": 109,
-			"character": 21
-		},
-		"end": {
-			"line": 109,
-			"character": 43
-		}
-	},
-	{
-		"code": 2344,
-		"message": "Type 'string | number | symbol' does not satisfy the constraint 'string'.\n  Type 'number' is not assignable to type 'string'.",
-		"start": {
-			"line": 113,
-			"character": 21
-		},
-		"end": {
-			"line": 113,
-			"character": 43
-		}
-	},
-	{
 		"code": 2322,
 		"message": "Type 'k' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n  Type 'string | number | symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.\n    Type 'symbol' is not assignable to type 'string | number | bigint | boolean | null | undefined'.",
 		"start": {
@@ -20976,294 +18692,6 @@
 		"end": {
 			"line": 179,
 			"character": 61
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'propertyName' implicitly has an 'any' type.",
-		"start": {
-			"line": 261,
-			"character": 33
-		},
-		"end": {
-			"line": 261,
-			"character": 45
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'attr' implicitly has an 'any' type.",
-		"start": {
-			"line": 301,
-			"character": 27
-		},
-		"end": {
-			"line": 301,
-			"character": 31
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'attr' implicitly has an 'any' type.",
-		"start": {
-			"line": 304,
-			"character": 27
-		},
-		"end": {
-			"line": 304,
-			"character": 31
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 304,
-			"character": 33
-		},
-		"end": {
-			"line": 304,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'element' implicitly has an 'any' type.",
-		"start": {
-			"line": 308,
-			"character": 30
-		},
-		"end": {
-			"line": 308,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'element' implicitly has an 'any' type.",
-		"start": {
-			"line": 311,
-			"character": 31
-		},
-		"end": {
-			"line": 311,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 317,
-			"character": 29
-		},
-		"end": {
-			"line": 317,
-			"character": 32
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 317,
-			"character": 34
-		},
-		"end": {
-			"line": 317,
-			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 319,
-			"character": 31
-		},
-		"end": {
-			"line": 319,
-			"character": 34
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 319,
-			"character": 36
-		},
-		"end": {
-			"line": 319,
-			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 321,
-			"character": 35
-		},
-		"end": {
-			"line": 321,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 321,
-			"character": 40
-		},
-		"end": {
-			"line": 321,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 323,
-			"character": 37
-		},
-		"end": {
-			"line": 323,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 323,
-			"character": 42
-		},
-		"end": {
-			"line": 323,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 325,
-			"character": 37
-		},
-		"end": {
-			"line": 325,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 325,
-			"character": 42
-		},
-		"end": {
-			"line": 325,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 327,
-			"character": 39
-		},
-		"end": {
-			"line": 327,
-			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 327,
-			"character": 44
-		},
-		"end": {
-			"line": 327,
-			"character": 51
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 329,
-			"character": 35
-		},
-		"end": {
-			"line": 329,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 329,
-			"character": 40
-		},
-		"end": {
-			"line": 329,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'evt' implicitly has an 'any' type.",
-		"start": {
-			"line": 336,
-			"character": 37
-		},
-		"end": {
-			"line": 336,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'handler' implicitly has an 'any' type.",
-		"start": {
-			"line": 336,
-			"character": 42
-		},
-		"end": {
-			"line": 336,
-			"character": 49
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'propertyName' implicitly has an 'any' type.",
-		"start": {
-			"line": 354,
-			"character": 29
-		},
-		"end": {
-			"line": 354,
-			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 354,
-			"character": 43
-		},
-		"end": {
-			"line": 354,
-			"character": 48
 		}
 	}
 ]
@@ -21456,7 +18884,7 @@
 	}
 ]
 
-=== 1350 packages/top-app-bar/src/TopAppBar.svelte	json
+=== 3102 packages/top-app-bar/src/TopAppBar.svelte	json
 [
 	{
 		"code": 2307,
@@ -21495,20 +18923,80 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './mdc' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCTopAppBarBaseFoundation | MDCTopAppBarFoundation | MDCFixedTopAppBarFoundation | MDCShortTopAppBarFoundation'.\n  Property 'destroy' does not exist on type 'MDCTopAppBarBaseFoundation'.",
 		"start": {
-			"line": 60,
-			"character": 9
+			"line": 183,
+			"character": 15
 		},
 		"end": {
-			"line": 60,
+			"line": 183,
+			"character": 22
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'instance' is possibly 'undefined'.",
+		"start": {
+			"line": 188,
+			"character": 6
+		},
+		"end": {
+			"line": 188,
+			"character": 14
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCTopAppBarBaseFoundation | MDCTopAppBarFoundation | MDCFixedTopAppBarFoundation | MDCShortTopAppBarFoundation'.\n  Property 'init' does not exist on type 'MDCTopAppBarBaseFoundation'.",
+		"start": {
+			"line": 188,
+			"character": 15
+		},
+		"end": {
+			"line": 188,
+			"character": 19
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'instance' is possibly 'undefined'.",
+		"start": {
+			"line": 194,
+			"character": 4
+		},
+		"end": {
+			"line": 194,
+			"character": 12
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'init' does not exist on type 'MDCTopAppBarBaseFoundation | MDCTopAppBarFoundation | MDCFixedTopAppBarFoundation | MDCShortTopAppBarFoundation'.\n  Property 'init' does not exist on type 'MDCTopAppBarBaseFoundation'.",
+		"start": {
+			"line": 194,
+			"character": 13
+		},
+		"end": {
+			"line": 194,
+			"character": 17
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'destroy' does not exist on type 'MDCTopAppBarBaseFoundation | MDCTopAppBarFoundation | MDCFixedTopAppBarFoundation | MDCShortTopAppBarFoundation'.\n  Property 'destroy' does not exist on type 'MDCTopAppBarBaseFoundation'.",
+		"start": {
+			"line": 197,
 			"character": 16
+		},
+		"end": {
+			"line": 197,
+			"character": 23
 		}
 	},
 	{
 		"code": 7053,
-		"message": "Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ static: any; short: any; fixed: any; standard: any; }'.",
+		"message": "Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ static: typeof MDCTopAppBarBaseFoundation; short: typeof MDCShortTopAppBarFoundation; fixed: typeof MDCFixedTopAppBarFoundation; standard: typeof MDCTopAppBarFoundation; }'.",
 		"start": {
 			"line": 205,
 			"character": 6

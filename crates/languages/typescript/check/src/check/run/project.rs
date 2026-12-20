@@ -191,6 +191,7 @@ fn own_project(
             reached,
             external: HashSet::new(),
         },
+        modules: None,
     })
 }
 
