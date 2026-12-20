@@ -957,7 +957,7 @@ fe12c8cd9e161f278307ddcd657276d24877739090738b85601fd9fac2e097ab
 06c4ec79025ce9b2b290bbcd5e910d6ef6f42686515514951391d815912724eb
 
 === 65 docs/src/lib/registry/blocks/sidebar-01/components/app-sidebar.svelte	ast.sha256
-06ff1fb2b7865018cc217cee119277953dafcfe12b3c2c7bff63785a8c0f7d8c
+b5f7008822f8c5f21ada15691e29c4b92de5b3f4c6b82e13a4ab712fc50050e2
 
 === 65 docs/src/lib/registry/blocks/sidebar-01/components/search-form.svelte	ast.sha256
 869972835df2aff936c8990bf3fbe6dfd3f056127257c3d7ea61e3d254a8f3cb
@@ -969,7 +969,7 @@ fe12c8cd9e161f278307ddcd657276d24877739090738b85601fd9fac2e097ab
 4f7a5badf9feb1a4cd8656cd3c9c2184e7fb79d4d9dbbc51d9ecc9abcb298c9e
 
 === 65 docs/src/lib/registry/blocks/sidebar-02/components/app-sidebar.svelte	ast.sha256
-8109cf9b3682fb6d594fe20b18326e1aebeefed96753eb20133845050d4f30ef
+b9662949f75e474c3851bbe94543915b885fae962f3f0f2dbaff1470112b3a03
 
 === 65 docs/src/lib/registry/blocks/sidebar-02/components/version-switcher.svelte	ast.sha256
 b8603695e4ac7bed49e40538e7c54f279a228de297d2e812fa82a31a6aa69866
@@ -978,22 +978,22 @@ b8603695e4ac7bed49e40538e7c54f279a228de297d2e812fa82a31a6aa69866
 83895c48866505b075261f5bfd28ed88aee46391f0d57a4b5078cd882b41c06b
 
 === 65 docs/src/lib/registry/blocks/sidebar-03/components/app-sidebar.svelte	ast.sha256
-98fd268383101358b0bb86f90f3957a9d268ce47e9abde83c6bd22e96e55efbd
+daefbb073bcbbb9112a289e6595ab00f189ea6dad4e3c08f91e8fc818bd2801f
 
 === 65 docs/src/lib/registry/blocks/sidebar-04/+page.svelte	ast.sha256
 d62f9602da2fcf8a6332b0d4e4c72e95e3c6dee4d91ee46cd23cfbc69079814c
 
 === 65 docs/src/lib/registry/blocks/sidebar-04/components/app-sidebar.svelte	ast.sha256
-a51c5bad97b2213260d015e35e365619c64743146d72c88ab1d985b9863d9dfe
+c5a1f35cb95b7c9f8d3ef73e261e5a1c5bf1cfac0b1c678e4ca98f3230261558
 
 === 65 docs/src/lib/registry/blocks/sidebar-05/+page.svelte	ast.sha256
 844ac989cba9ee38dc469b590c68efbd012db8ed1b14d637d8b9e0f42787daf4
 
 === 65 docs/src/lib/registry/blocks/sidebar-05/components/app-sidebar.svelte	ast.sha256
-61fab2f769ff266fbf8159c179376a264c264ff67a9d0004f5689edfaec57082
+ea49e51d664047db8e789e2caa8a7848e476eb26d3b2928041fe10c2079718de
 
 === 65 docs/src/lib/registry/blocks/sidebar-06/components/app-sidebar.svelte	ast.sha256
-277c237a18df61dba2a6ae6ca0fb75502f217785f4a29703889035f2ae5e0404
+8adf803b3dbf3e046db3577c07e8c3acd34f954270fc9fd5db6d8b154abf2b70
 
 === 65 docs/src/lib/registry/blocks/sidebar-06/components/nav-main.svelte	ast.sha256
 a0495cdc24ff53bd80a89ff616a5680ad82ee1593f68e4caf102a3fa088e3a97
@@ -1005,7 +1005,7 @@ a0495cdc24ff53bd80a89ff616a5680ad82ee1593f68e4caf102a3fa088e3a97
 ba891b4616352f0d3520e9ea9d32d075783b54fd3f0ac8bd93899d91e0a7ee27
 
 === 65 docs/src/lib/registry/blocks/sidebar-07/components/app-sidebar.svelte	ast.sha256
-60e51e1fa9522fe85665304a4199ee3f321cfde868ddb32a805a5f4b1cccd21d
+c564aed24501f27c9dc0a4ad688a5b6f4c2c0a9f25929dea43bad25271766ef7
 
 === 65 docs/src/lib/registry/blocks/sidebar-07/components/nav-main.svelte	ast.sha256
 b3edc917ac10764aa50e697073a264e27e0dd126d8ce651dbf4fb9e59716d227
@@ -1041,7 +1041,7 @@ e50cd9982f548bc97c0808d2b0a76c90c45699b5333b90542f06d5a716046240
 40677c972af085ac13664fa40fb87e3941b50940000ea3004fbc8ceeab2835a0
 
 === 65 docs/src/lib/registry/blocks/sidebar-09/components/app-sidebar.svelte	ast.sha256
-329f19063f1333d3a26e1ac2b3bd9ed5087cf930aee9f2a799fe466e2c1638f7
+c3e7eec50eaed995ff8c1c1abaae18a8416bc735e287470c5f03c7cff64b7892
 
 === 65 docs/src/lib/registry/blocks/sidebar-09/components/nav-user.svelte	ast.sha256
 6a72481ea98ac64d02be8cb0cc6d2acbb8ff52d982dd80f95dabdaddb10016f6
@@ -1050,7 +1050,7 @@ e50cd9982f548bc97c0808d2b0a76c90c45699b5333b90542f06d5a716046240
 d2509132a2a58f3248983965d57f1fa064b51174497e5cfacd7737795bad15a2
 
 === 65 docs/src/lib/registry/blocks/sidebar-10/components/app-sidebar.svelte	ast.sha256
-3790fd7a3b4fe3566dce85a950d6120ae87951d2e5afd77f2de2f931b03bfc07
+0c5f2249cef899a4f70b168019b60241d6066d3a2cd65771a159c13cd7438ab9
 
 === 65 docs/src/lib/registry/blocks/sidebar-10/components/nav-actions.svelte	ast.sha256
 be89ca582f8353a7834ff7e293b3de541b3832a24af57cc542c886be69e609d3
@@ -1074,13 +1074,13 @@ aa52cc55e34554d60a00a025e900337cca96083a106af937560e76d79cb1e472
 637daf590fe515a448fab2fc0f1fddcdf0e993df6f89971dba0f24ab34f6c3b8
 
 === 65 docs/src/lib/registry/blocks/sidebar-11/components/app-sidebar.svelte	ast.sha256
-a7127a9fcc656c0765a950e0b044b1c3f9bb14cecb4a018d773dae9141d58891
+7a395c70146126918f792cb0a67267f341b803422f1faec7d8d7e22c1584bafa
 
 === 65 docs/src/lib/registry/blocks/sidebar-12/+page.svelte	ast.sha256
 0dbc3b95dd1ef18d75f8844dc92cb6851533afd356fed0e624b6acb77de642b9
 
 === 65 docs/src/lib/registry/blocks/sidebar-12/components/app-sidebar.svelte	ast.sha256
-b6d8a73f05e55e49d560c6ac2630227af4bd338efa46d4a6b5afa384f60c8523
+61157b7d8b1f946472d5a52bb68e4a2b224c896f19cc2176eec975a6694d2be2
 
 === 65 docs/src/lib/registry/blocks/sidebar-12/components/calendars.svelte	ast.sha256
 93376000f29268372b75b1028a60a8822e4160302949a5129b9a2a120349cc57
@@ -4926,10 +4926,10 @@ e0f99079d0e08ae269d452593f640345b858a74ac0b40535d61ae0016627957c
 ae4e630539ef9b4d7363f6a24af8d0272b195ef18c55b3238ddc9cc64e90687a
 
 === 65 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper-item.svelte	ast.sha256
-41ffc7ca2f3a25df714ac2abbeccbd4154c7634e51fddfcf112ce752239db6b0
+71789d3de3000ee54924e76014b856a6c54f8703ce74dc6f52f547c049d56286
 
 === 65 sv-addons/registry/template/src/lib/registry/ui/stepper/stepper.svelte	ast.sha256
-130e499ba321291c08bd718059bce0834f40e0da983d6c7976bd3ecd78bbad21
+be4e2f4f142e95a6aec2d56d1fbf2e63df4c9911b1c9bcf4b9f525188172d1f6
 
 === 65 sv-addons/registry/template/src/lib/registry/ui/textarea/input.svelte	ast.sha256
 494a88003d802adaf933b1bf0802ebd45eeb9eda64b4a92eb7de088aa51bc880

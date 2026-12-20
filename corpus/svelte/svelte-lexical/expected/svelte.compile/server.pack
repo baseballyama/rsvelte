@@ -2756,6 +2756,24 @@ export default function Sidebar($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
+=== 346 demos/qalam/src/lib/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 84,
+			"column": 10,
+			"character": 2373
+		},
+		"end": {
+			"line": 84,
+			"column": 60,
+			"character": 2423
+		}
+	}
+]
+
 === 5676 demos/qalam/src/lib/Toolbar.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -6484,6 +6502,24 @@ export default function InsertBlueskyDialog($$renderer, $$props) {
 		});
 	});
 }
+=== 348 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 128,
+			"column": 10,
+			"character": 3605
+		},
+		"end": {
+			"line": 128,
+			"column": 45,
+			"character": 3640
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	css
 
   .modal.svelte-vihosr {
@@ -6929,6 +6965,24 @@ export default function InsertTableDialog($$renderer, $$props) {
 		$.bind_props($$props, { open });
 	});
 }
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 10,
+			"character": 2031
+		},
+		"end": {
+			"line": 72,
+			"column": 45,
+			"character": 2066
+		}
+	}
+]
+
 === 48 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	css
 
   .modal.svelte-15n62ux {
@@ -7028,6 +7082,24 @@ export default function InsertTweetDialog($$renderer, $$props) {
 		$.bind_props($$props, { open });
 	});
 }
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 10,
+			"character": 1941
+		},
+		"end": {
+			"line": 68,
+			"column": 45,
+			"character": 1976
+		}
+	}
+]
+
 === 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	css
 
   .modal.svelte-s77q3h {
@@ -7123,6 +7195,24 @@ export default function InsertYoutubeDialog($$renderer, $$props) {
 		$.bind_props($$props, { open });
 	});
 }
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 10,
+			"character": 1979
+		},
+		"end": {
+			"line": 66,
+			"column": 45,
+			"character": 2014
+		}
+	}
+]
+
 === 1796 packages/svelte-lexical/src/lib/core/Composer.svelte	js
 import * as $ from 'svelte/internal/server';
 import { createEmptyHistoryState } from '@lexical/history';
@@ -9272,6 +9362,66 @@ export default function ImageComponent($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 1457 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 44,
+			"character": 2229
+		},
+		"end": {
+			"line": 79,
+			"column": 50,
+			"character": 2235
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 52,
+			"character": 2237
+		},
+		"end": {
+			"line": 79,
+			"column": 59,
+			"character": 2244
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `src`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 274,
+			"column": 27,
+			"character": 7265
+		},
+		"end": {
+			"line": 274,
+			"column": 30,
+			"character": 7268
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 334,
+			"column": 6,
+			"character": 8731
+		},
+		"end": {
+			"line": 334,
+			"column": 31,
+			"character": 8756
+		}
+	}
+]
+
 === 5074 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -12111,6 +12261,24 @@ export default function BlueskyPostComponent($$renderer, $$props) {
 		});
 	});
 }
+=== 378 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 28,
+			"column": 6,
+			"character": 798
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 832
+		}
+	}
+]
+
 === 1988 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	js
 import * as $ from 'svelte/internal/server';
 import { useCollaborationContext } from './CollaborationContext.js';

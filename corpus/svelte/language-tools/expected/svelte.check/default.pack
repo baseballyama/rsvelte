@@ -2269,11 +2269,11 @@
 === 3 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	json
 []
 
-=== 193 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	json
+=== 232 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+		"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 0,
 			"character": 19

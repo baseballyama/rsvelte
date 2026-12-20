@@ -502,7 +502,7 @@
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 5000 src/lib/components/_extras/navbars/team-switcher.svelte	lint.txt
+=== 5008 src/lib/components/_extras/navbars/team-switcher.svelte	lint.txt
 1:1 21:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -520,7 +520,7 @@
 17:1 17:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-20:28 20:39 svelte/valid-compile "This reference only captures the initial value of `defaultTeam`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+20:28 20:39 svelte/valid-compile "This reference only captures the initial value of `defaultTeam`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 26:1 26:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -18875,7 +18875,7 @@
 44:1 44:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 45:1 45:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 6474 src/lib/components/paginations/pagination-06.svelte	lint.txt
+=== 6498 src/lib/components/paginations/pagination-06.svelte	lint.txt
 1:1 31:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -18899,11 +18899,11 @@
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 27:1 27:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-27:3 27:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+27:3 27:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 28:1 28:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-28:3 28:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+28:3 28:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-29:3 29:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+29:3 29:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -18949,7 +18949,7 @@
 76:1 76:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 77:1 77:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 10380 src/lib/components/paginations/pagination-07.svelte	lint.txt
+=== 10404 src/lib/components/paginations/pagination-07.svelte	lint.txt
 1:1 33:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -18975,11 +18975,11 @@
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-29:3 29:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+29:3 29:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-30:3 30:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+30:3 30:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-31:3 31:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+31:3 31:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 37:1 37:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -19069,7 +19069,7 @@
 110:1 110:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 111:1 111:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 10156 src/lib/components/paginations/pagination-08.svelte	lint.txt
+=== 10180 src/lib/components/paginations/pagination-08.svelte	lint.txt
 1:1 33:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -19095,11 +19095,11 @@
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-29:3 29:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+29:3 29:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-30:3 30:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+30:3 30:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-31:3 31:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+31:3 31:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 37:1 37:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -19186,7 +19186,7 @@
 113:1 113:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 114:1 114:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 11482 src/lib/components/paginations/pagination-09.svelte	lint.txt
+=== 11506 src/lib/components/paginations/pagination-09.svelte	lint.txt
 1:1 35:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -19211,11 +19211,11 @@
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-28:3 28:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+28:3 28:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-29:3 29:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+29:3 29:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-30:3 30:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+30:3 30:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 33:1 33:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -19472,7 +19472,7 @@
 121:1 121:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 122:1 122:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 9209 src/lib/components/paginations/pagination-11.svelte	lint.txt
+=== 9217 src/lib/components/paginations/pagination-11.svelte	lint.txt
 1:1 23:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -19491,7 +19491,7 @@
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 21:1 21:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-21:63 21:73 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+21:63 21:73 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 22:1 22:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 27:1 27:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -19582,7 +19582,7 @@
 97:1 97:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 98:1 98:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 9305 src/lib/components/paginations/pagination-12.svelte	lint.txt
+=== 9329 src/lib/components/paginations/pagination-12.svelte	lint.txt
 1:1 33:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -19608,11 +19608,11 @@
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-29:3 29:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+29:3 29:14 svelte/valid-compile "This reference only captures the initial value of `currentPage`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-30:3 30:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+30:3 30:27 svelte/valid-compile "This reference only captures the initial value of `paginationItemsToDisplay`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-31:3 31:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+31:3 31:13 svelte/valid-compile "This reference only captures the initial value of `totalPages`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:1 35:54 svelte/no-unused-class-name "Unused class \"flex\"."
 35:1 35:54 svelte/no-unused-class-name "Unused class \"items-center\"."
@@ -24260,7 +24260,7 @@
 118:1 118:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 119:1 119:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 12802 src/lib/components/selects/select-45.svelte	lint.txt
+=== 13042 src/lib/components/selects/select-45.svelte	lint.txt
 1:1 90:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -24364,6 +24364,7 @@
 104:1 104:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 105:1 105:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 105:7 105:49 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+105:7 105:49 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 106:1 106:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 106:7 106:53 svelte/no-unused-class-name "Unused class \"flex\"."
 106:7 106:53 svelte/no-unused-class-name "Unused class \"min-w-0\"."
@@ -27896,7 +27897,7 @@
 215:1 215:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 216:1 216:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 50784 src/lib/components/tables/table-13.svelte	lint.txt
+=== 51745 src/lib/components/tables/table-13.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:9 1:25 svelte/valid-compile "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated(script_context_deprecated)"
 1:26 1:35 svelte/max-attributes-per-line "'lang' should be on a new line."
@@ -28379,12 +28380,16 @@
 492:1 492:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 496:1 496:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 496:2 496:100 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+496:2 496:100 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 497:1 497:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 497:2 497:54 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+497:2 497:54 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 498:1 498:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 498:2 498:69 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+498:2 498:69 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 499:1 499:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 499:2 499:76 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+499:2 499:76 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 501:1 501:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 502:1 502:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 502:3 502:45 svelte/no-unused-class-name "Unused class \"[&>*:not(:first-child)]:mt-2\"."
@@ -28758,7 +28763,7 @@
 239:1 239:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 240:1 240:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 31692 src/lib/components/tables/table-15.svelte	lint.txt
+=== 33132 src/lib/components/tables/table-15.svelte	lint.txt
 1:1 195:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -28952,10 +28957,13 @@
 205:1 205:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 206:1 206:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 206:7 206:54 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+206:7 206:54 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 207:1 207:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 207:7 207:95 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+207:7 207:95 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 208:1 208:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 208:7 209:72 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+208:7 209:72 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 209:1 209:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 211:1 211:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 212:1 212:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
@@ -29082,10 +29090,13 @@
 289:1 289:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 290:1 290:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 290:7 290:52 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+290:7 290:52 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 291:1 291:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 291:7 291:93 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+291:7 291:93 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 292:1 292:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 292:7 293:70 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+292:7 293:70 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 293:1 293:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 295:1 295:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 296:1 296:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
@@ -29129,7 +29140,7 @@
 321:1 321:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 322:1 322:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 33334 src/lib/components/tables/table-16.svelte	lint.txt
+=== 33574 src/lib/components/tables/table-16.svelte	lint.txt
 1:1 273:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -29447,6 +29458,7 @@
 324:1 324:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 328:1 328:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 328:2 328:82 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+328:2 328:82 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 329:1 329:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 330:1 330:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 331:1 331:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -30252,7 +30264,7 @@
 385:1 385:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 386:1 386:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 37212 src/lib/components/tables/table-19.svelte	lint.txt
+=== 37460 src/lib/components/tables/table-19.svelte	lint.txt
 1:1 220:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -30395,7 +30407,7 @@
 147:1 147:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 148:1 148:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 149:1 149:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-149:13 149:21 svelte/valid-compile "This reference only captures the initial value of `pageSize`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+149:13 149:21 svelte/valid-compile "This reference only captures the initial value of `pageSize`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 150:1 150:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 151:1 151:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 152:1 152:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -30595,6 +30607,7 @@
 322:1 322:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 323:1 323:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 323:7 323:77 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+323:7 323:77 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 324:1 324:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 325:1 325:8 svelte/indent "Expected indentation of 14 spaces but found 7 whitespaces."
 326:1 326:9 svelte/indent "Expected indentation of 16 spaces but found 8 whitespaces."
@@ -33819,7 +33832,7 @@
 52:1 52:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 53:1 53:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 10259 src/lib/components/timelines/timeline-10.svelte	lint.txt
+=== 10497 src/lib/components/timelines/timeline-10.svelte	lint.txt
 1:1 86:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -33909,6 +33922,7 @@
 91:1 91:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 92:1 92:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 92:4 92:52 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+92:4 92:52 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 93:1 93:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 93:33 93:81 svelte/max-attributes-per-line "'class' should be on a new line."
 93:33 93:81 svelte/sort-attributes "Attribute 'class' should go before 'step'."
@@ -35681,7 +35695,7 @@
 93:17 93:29 no-redeclare "'mergeObjects' is already defined."
 104:6 104:9 getter-return "Expected method 'get' to always return a value."
 
-=== 3147 src/lib/components/ui/data-table/flex-render.svelte	lint.txt
+=== 3861 src/lib/components/ui/data-table/flex-render.svelte	lint.txt
 1:1 6:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -35708,13 +35722,16 @@
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 33:1 33:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 33:2 33:43 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+33:2 33:43 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 35:3 35:52 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+35:3 35:52 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 36:1 36:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 37:1 37:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 38:1 38:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 38:3 38:40 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+38:3 38:40 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 39:1 39:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 41:1 41:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -37494,7 +37511,7 @@
 19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 21:1 21:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 4192 src/lib/components/ui/timeline/timeline.svelte	lint.txt
+=== 4200 src/lib/components/ui/timeline/timeline.svelte	lint.txt
 1:1 42:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -37518,7 +37535,7 @@
 23:1 23:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-26:26 26:38 svelte/valid-compile "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+26:26 26:38 svelte/valid-compile "This reference only captures the initial value of `defaultValue`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 30:1 30:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
@@ -37973,7 +37990,7 @@
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3417 src/lib/demo/component-head.svelte	lint.txt
+=== 3465 src/lib/demo/component-head.svelte	lint.txt
 1:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -37982,14 +37999,14 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-12:19 12:28 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-12:54 12:63 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+12:19 12:28 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+12:54 12:63 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-13:41 13:50 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-13:78 13:87 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+13:41 13:50 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+13:78 13:87 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-14:41 14:50 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-14:60 14:69 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+14:41 14:50 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+14:60 14:69 svelte/valid-compile "This reference only captures the initial value of `component`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 19:27 19:48 svelte/max-attributes-per-line "'content' should be on a new line."
@@ -39931,7 +39948,7 @@
 42:1 42:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 43:1 43:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 12139 src/routes/+page.svelte	lint.txt
+=== 12615 src/routes/+page.svelte	lint.txt
 1:1 8:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -40051,8 +40068,10 @@
 76:1 76:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 77:1 77:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 77:5 77:83 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+77:5 77:83 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 78:1 78:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 78:5 78:63 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+78:5 78:63 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 79:1 79:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 79:36 79:61 svelte/max-attributes-per-line "'alt' should be on a new line."
 79:36 79:61 svelte/sort-attributes "Attribute 'alt' should go before 'slug'."

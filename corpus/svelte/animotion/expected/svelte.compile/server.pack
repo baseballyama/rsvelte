@@ -31,6 +31,24 @@ export default function Action_1($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
+=== 378 src/lib/components/action.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 31,
+			"column": 2,
+			"character": 674
+		},
+		"end": {
+			"line": 31,
+			"column": 59,
+			"character": 731
+		}
+	}
+]
+
 === 19624 src/lib/components/code.svelte	js
 import * as $ from 'svelte/internal/server';
 import Action from '$lib/components/action.svelte';
@@ -1465,6 +1483,38 @@ export default function Slides($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
+=== 752 src/lib/components/slides.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 591
+		},
+		"end": {
+			"line": 26,
+			"column": 53,
+			"character": 643
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 645
+		},
+		"end": {
+			"line": 30,
+			"column": 3,
+			"character": 766
+		}
+	}
+]
+
 === 47 src/lib/components/transition.svelte	css
 
 	.ignore.svelte-1oofcvt {
@@ -1578,6 +1628,38 @@ export default function Transition_1($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
+=== 726 src/lib/components/transition.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 147,
+			"column": 2,
+			"character": 3355
+		},
+		"end": {
+			"line": 147,
+			"column": 67,
+			"character": 3420
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 153,
+			"column": 2,
+			"character": 3522
+		},
+		"end": {
+			"line": 153,
+			"column": 27,
+			"character": 3547
+		}
+	}
+]
+
 === 358 src/routes/+layout.svelte	js
 import * as $ from 'svelte/internal/server';
 import '../styles/app.css';

@@ -417,11 +417,11 @@ export default function ExampleArea($$renderer, $$props) {
 		$$renderer.push(`<!----></div>`);
 	});
 }
-=== 362 src/comp/ExampleArea.svelte	warnings.json
+=== 370 src/comp/ExampleArea.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `example`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `example`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 9,
 			"column": 15,
@@ -509,6 +509,24 @@ export default function PrerenderedArea($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
+=== 311 src/comp/PrerenderedArea.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 58,
+			"column": 85,
+			"character": 1497
+		},
+		"end": {
+			"line": 58,
+			"column": 99,
+			"character": 1511
+		}
+	}
+]
+
 === 226 src/comp/RTLToggle.svelte	css
 
   .input-output-toggle.svelte-1pt4ts5 {
@@ -597,11 +615,11 @@ export default function Ripple($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
-=== 1803 src/comp/Ripple.svelte	warnings.json
+=== 1843 src/comp/Ripple.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `sizeIn`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `sizeIn`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 29,
@@ -615,7 +633,7 @@ export default function Ripple($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `speed`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `speed`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 29,
 			"column": 49,
@@ -629,7 +647,7 @@ export default function Ripple($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `opacityIn`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `opacityIn`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 32,
@@ -643,7 +661,7 @@ export default function Ripple($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `speed`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `speed`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 55,
@@ -657,7 +675,7 @@ export default function Ripple($$renderer, $$props) {
 	},
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `speed`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `speed`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 30,
 			"column": 63,
@@ -1030,6 +1048,52 @@ export default function _layout($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 1031 src/routes/+layout.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 8,
+			"character": 1909
+		},
+		"end": {
+			"line": 55,
+			"column": 36,
+			"character": 1937
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 60,
+			"column": 14,
+			"character": 2018
+		},
+		"end": {
+			"line": 60,
+			"column": 37,
+			"character": 2041
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 67,
+			"column": 14,
+			"character": 2225
+		},
+		"end": {
+			"line": 67,
+			"column": 37,
+			"character": 2248
+		}
+	}
+]
+
 === 966 src/routes/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import { base } from '$app/paths';
@@ -1172,6 +1236,24 @@ export default function Code($$renderer, $$props) {
 		$$renderer.push(`<!----> <div class="actions"><button class="button">Randomize row heights</button> <button class="button">Same row heights</button> <button class="button">Randomize content</button> <button class="button">array size -10</button></div>`);
 	});
 }
+=== 347 src/routes/examples/events/code.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 119,
+			"column": 6,
+			"character": 3553
+		},
+		"end": {
+			"line": 119,
+			"column": 63,
+			"character": 3610
+		}
+	}
+]
+
 === 303 src/routes/examples/horizontal/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import ExampleArea from '$comp/ExampleArea.svelte';
@@ -1348,6 +1430,24 @@ export default function Code($$renderer, $$props) {
 		$$renderer.push(`<!----> <div class="actions"><button class="button">Randomize row heights</button> <button class="button">Same row heights</button> <button class="button">Randomize content</button> <button class="button">array size -10</button></div>`);
 	});
 }
+=== 347 src/routes/examples/positioning/code.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 136,
+			"column": 6,
+			"character": 3652
+		},
+		"end": {
+			"line": 136,
+			"column": 63,
+			"character": 3709
+		}
+	}
+]
+
 === 303 src/routes/examples/table/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 import ExampleArea from '$comp/ExampleArea.svelte';

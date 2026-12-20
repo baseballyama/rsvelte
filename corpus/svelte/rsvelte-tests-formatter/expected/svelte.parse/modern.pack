@@ -504,13 +504,13 @@ b0fb043da92bd58a28c7254d6c5adcc52d61ffcd75229c545bb10caa103329eb
 57b01ce8263891390690663f0d48dd80136cf612e164e66f8b7b7435b7f49d45
 
 === 65 const_tag_line_comment/a_block_comment_is_not_treated_as_a_line_comment/dfd12cb86a630e8f.svelte	ast.sha256
-cb2d728fe8ddfba95ea7af84db58db222bffe842222170a2484a68e1b8a3f380
+2113c7022bf9bce342139eac9449f8670d651b0b059cf8ebc697dc7fb3160e12
 
 === 65 const_tag_line_comment/a_const_without_a_trailing_comment_is_unchanged/aa4f7828d9b3165f.svelte	ast.sha256
 ccfe79374b3e4456a5b95de2594b364e7a0b2c11adbcb10c0d3efb18f8d23a83
 
 === 65 const_tag_line_comment/a_regex_literal_followed_by_a_real_comment_still_breaks/16da57cccecd6f20.svelte	ast.sha256
-d220bd944d74a5f0c849fdb45325bb15f8df27883880ac34b624e4f025897d81
+ad22d4a9f87ee7aa60f1e1dc11089e448c599e4062bf9cab7c5f964b173b8732
 
 === 65 const_tag_line_comment/a_regex_literal_is_not_a_line_comment/8fb88ec9beed7075.svelte	ast.sha256
 8507c3ae1bcd79d0b3def2e2a12fc1700cc613fca3f8cfd726194604c6f55ea2
@@ -519,10 +519,10 @@ d220bd944d74a5f0c849fdb45325bb15f8df27883880ac34b624e4f025897d81
 f26e18145d49105f8495b5348b1149991cc1573ac485553c0325ea9694be8fba
 
 === 65 const_tag_line_comment/a_trailing_line_comment_does_not_swallow_the_closing_brace/6f41de20fb78df05.svelte	ast.sha256
-1449d2e0d01bb08077a163101085d202efb490933ddc0b8ba065765b3ed1b425
+c3c05b3605f08a991bf1ceac45fab948ebfeaba47649f5f8352722c479295d17
 
 === 65 const_tag_line_comment/the_fix_is_idempotent/996596f05a4aac4f.svelte	ast.sha256
-7aec680b812ba2bfff625f8e4e59dfa89ac791057bd29fe301164c2247900a62
+f460720ca5f847f417fe22d0a9920ef4e2f3cab18e4aac206f320e09e84b0c83
 
 === 65 css_native/unparseable_style_body_is_spliced_without_a_blank_line/f8bd54d445626702.svelte	ast.sha256
 398ab855aa8f5ccb244267be73defcf02c6e3e0f76bfb1fcd5783d1ba2227898
@@ -7039,10 +7039,10 @@ a6680b046d61d29229917ec929a02d9a88d686f530ed1400de1b5d4b76d95d31
 === 65 typescript/mustache_ts_casts_round_trip/ddab471432ec6493.svelte	ast.sha256
 9bc9f13319fea6c185c40aa814034c160a9e90053048792418cc84d1b9cd0f75
 
-=== 223 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.json
+=== 262 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 10,
@@ -7074,10 +7074,10 @@ a6680b046d61d29229917ec929a02d9a88d686f530ed1400de1b5d4b76d95d31
 	}
 }
 
-=== 221 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.json
+=== 260 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 6,
@@ -7090,10 +7090,10 @@ a6680b046d61d29229917ec929a02d9a88d686f530ed1400de1b5d4b76d95d31
 	}
 }
 
-=== 223 typescript/plain_script_with_typeof_generic_formats_as_ts/021c26b1a4368b0c.svelte	error.json
+=== 262 typescript/plain_script_with_typeof_generic_formats_as_ts/021c26b1a4368b0c.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 14,
@@ -7106,10 +7106,10 @@ a6680b046d61d29229917ec929a02d9a88d686f530ed1400de1b5d4b76d95d31
 	}
 }
 
-=== 223 typescript/plain_script_with_typeof_generic_formats_as_ts/d64ae6148180ecd1.svelte	error.json
+=== 262 typescript/plain_script_with_typeof_generic_formats_as_ts/d64ae6148180ecd1.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 15,
@@ -7122,10 +7122,10 @@ a6680b046d61d29229917ec929a02d9a88d686f530ed1400de1b5d4b76d95d31
 	}
 }
 
-=== 223 typescript/plain_ts_script_ambiguous_generic_expr_formats_as_js/6f506a9c7c78c0d3.svelte	error.json
+=== 262 typescript/plain_ts_script_ambiguous_generic_expr_formats_as_js/6f506a9c7c78c0d3.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 13,

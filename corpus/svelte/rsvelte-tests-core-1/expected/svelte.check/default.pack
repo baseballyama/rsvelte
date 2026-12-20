@@ -747,14 +747,14 @@
 [
 	{
 		"code": -1,
-		"message": "Expected token )\nhttps://svelte.dev/e/expected_token",
+		"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 0,
-			"character": 60
+			"character": 44
 		},
 		"end": {
 			"line": 0,
-			"character": 60
+			"character": 44
 		}
 	}
 ]
@@ -4286,11 +4286,11 @@
 	}
 ]
 
-=== 193 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	json
+=== 232 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+		"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 0,
 			"character": 16
@@ -7971,11 +7971,11 @@
 	}
 ]
 
-=== 193 compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/9096b19bedcfe51e.svelte	json
+=== 232 compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/9096b19bedcfe51e.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+		"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 0,
 			"character": 65

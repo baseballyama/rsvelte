@@ -99,10 +99,12 @@
 91:52 91:57 svelte/sort-attributes "Attribute 'light' should go before 'text'."
 91:58 91:62 svelte/sort-attributes "Attribute 'flat' should go before 'icon'."
 
-=== 912 src/routes/components/cards.svelte	lint.txt
+=== 1788 src/routes/components/cards.svelte	lint.txt
+13:8 13:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 17:7 17:32 svelte/sort-attributes "Attribute 'subheader' should go before 'title'."
 18:7 18:45 svelte/sort-attributes "Attribute 'avatar' should go before 'title'."
 18:45 18:46 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
+20:8 20:20 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 21:27 21:64 svelte/max-attributes-per-line "'src' should be on a new line."
 21:65 21:76 svelte/sort-attributes "Attribute 'alt' should go before 'src'."
 23:3 23:63 svelte/no-unused-class-name "Unused class \"p-5\"."
@@ -110,60 +112,88 @@
 23:3 23:63 svelte/no-unused-class-name "Unused class \"pt-3\"."
 23:3 23:63 svelte/no-unused-class-name "Unused class \"text-gray-700\"."
 23:3 23:63 svelte/no-unused-class-name "Unused class \"body-2\"."
+23:8 23:19 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 23:20 23:62 svelte/max-attributes-per-line "'class' should be on a new line."
+32:8 32:22 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 33:5 33:22 svelte/no-unused-class-name "Unused class \"p-2\"."
 
-=== 1979 src/routes/components/chips.svelte	lint.txt
+=== 4831 src/routes/components/chips.svelte	lint.txt
 10:7 10:13 svelte/valid-compile "`closed` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 11:7 11:14 svelte/valid-compile "`clicked` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 14:1 14:23 svelte/no-unused-class-name "Unused class \"mt-6\"."
 14:1 14:23 svelte/no-unused-class-name "Unused class \"mb-2\"."
+18:3 18:35 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+19:3 19:36 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 19:36 19:36 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 23:1 23:19 svelte/no-unused-class-name "Unused class \"my-4\"."
 27:1 27:23 svelte/no-unused-class-name "Unused class \"mt-6\"."
 27:1 27:23 svelte/no-unused-class-name "Unused class \"mb-2\"."
+33:3 33:35 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+34:3 34:36 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 34:36 34:36 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 42:3 42:15 svelte/sort-attributes "Attribute 'color' should go before 'icon'."
+43:3 43:35 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+44:3 44:36 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 44:36 44:36 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 52:3 52:16 svelte/sort-attributes "Attribute 'color' should go before 'icon'."
+53:3 53:35 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+54:3 54:36 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 54:36 54:36 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 62:3 62:20 svelte/sort-attributes "Attribute 'color' should go before 'icon'."
+63:3 63:35 svelte/valid-compile "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+64:3 64:36 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 64:36 64:36 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 68:1 68:19 svelte/no-unused-class-name "Unused class \"my-4\"."
 69:27 69:46 svelte/max-attributes-per-line "'code' should be on a new line."
 69:27 69:46 svelte/sort-attributes "Attribute 'code' should go before 'lang'."
+74:8 74:21 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 75:18 75:51 svelte/max-attributes-per-line "'on:click' should be on a new line."
+75:18 75:51 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+81:8 81:21 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 82:18 82:52 svelte/max-attributes-per-line "'on:click' should be on a new line."
+82:18 82:52 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 733 src/routes/components/data-tables.svelte	lint.txt
+=== 934 src/routes/components/data-tables.svelte	lint.txt
 7:7 7:11 svelte/valid-compile "`data` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 8:7 8:14 svelte/valid-compile "`loading` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 14:23 14:28 no-undef "'fetch' is not defined."
 19:5 19:15 no-undef "'setTimeout' is not defined."
 25:1 25:32 svelte/no-unused-class-name "Unused class \"overflow-auto\"."
 25:1 25:32 svelte/no-unused-class-name "Unused class \"p-1\"."
+29:5 35:7 svelte/valid-compile "Using `on:update` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 36:5 65:7 svelte/sort-attributes "Attribute 'columns' should go before 'data'."
 
-=== 370 src/routes/components/date-pickers.svelte	lint.txt
+=== 573 src/routes/components/date-pickers.svelte	lint.txt
 6:7 6:15 svelte/valid-compile "`selected` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 10:1 10:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+12:13 12:50 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 12:48 12:50 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 1347 src/routes/components/dialogs.svelte	lint.txt
+=== 3435 src/routes/components/dialogs.svelte	lint.txt
 7:7 7:17 svelte/valid-compile "`showDialog` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 8:7 8:18 svelte/valid-compile "`showDialog2` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
+12:7 12:19 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 13:3 13:49 svelte/no-unused-class-name "Unused class \"text-gray-700\"."
 13:3 13:49 svelte/no-unused-class-name "Unused class \"dark:text-gray-100\"."
+14:8 14:22 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 15:18 15:55 svelte/max-attributes-per-line "'on:click' should be on a new line."
+15:18 15:55 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 16:18 16:55 svelte/max-attributes-per-line "'on:click' should be on a new line."
+16:18 16:55 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 20:20 20:44 svelte/max-attributes-per-line "'bind:value' should be on a new line."
+21:7 21:19 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 22:3 22:49 svelte/no-unused-class-name "Unused class \"text-gray-700\"."
 22:3 22:49 svelte/no-unused-class-name "Unused class \"dark:text-gray-100\"."
+23:8 23:22 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 24:18 24:56 svelte/max-attributes-per-line "'on:click' should be on a new line."
+24:18 24:56 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 25:18 25:56 svelte/max-attributes-per-line "'on:click' should be on a new line."
+25:18 25:56 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 29:1 29:19 svelte/no-unused-class-name "Unused class \"py-2\"."
+30:11 30:47 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 33:1 33:19 svelte/no-unused-class-name "Unused class \"py-2\"."
 34:29 34:66 svelte/max-attributes-per-line "'on:click' should be on a new line."
+34:29 34:66 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 606 src/routes/components/images.svelte	lint.txt
 12:9 12:70 svelte/no-unused-class-name "Unused class \"a\"."
@@ -196,7 +226,7 @@
 54:5 54:13 svelte/sort-attributes "Attribute 'disabled' should go before 'disabledClasses'."
 54:13 54:13 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
-=== 1139 src/routes/components/menus.svelte	lint.txt
+=== 1560 src/routes/components/menus.svelte	lint.txt
 4:10 4:14 no-unused-vars "'List' is defined but never used."
 5:10 5:16 no-unused-vars "'Select' is defined but never used."
 6:10 6:14 no-unused-vars "'Icon' is defined but never used."
@@ -209,6 +239,8 @@
 26:52 26:53 svelte/html-self-closing "Require self-closing on HTML void elements."
 28:17 28:24 svelte/max-attributes-per-line "'items' should be on a new line."
 28:17 28:24 svelte/sort-attributes "Attribute 'items' should go before 'bind:open'."
+29:8 29:24 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
+30:13 30:44 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 660 src/routes/components/navigation-drawers.svelte	lint.txt
 12:3 12:22 svelte/sort-attributes "Attribute 'label' should go before 'bind:checked'."
@@ -305,7 +337,7 @@
 33:27 33:36 svelte/sort-attributes "Attribute 'max' should go before 'min'."
 33:57 33:67 svelte/sort-attributes "Attribute 'disabled' should go before 'min'."
 
-=== 3598 src/routes/components/snackbars.svelte	lint.txt
+=== 5444 src/routes/components/snackbars.svelte	lint.txt
 9:7 9:19 svelte/valid-compile "`showSnackbar` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 10:7 10:22 svelte/valid-compile "`showSnackbarTop` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 11:7 11:29 svelte/valid-compile "`showSnackbarBottomLeft` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
@@ -321,25 +353,34 @@
 33:57 33:57 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 36:3 36:20 svelte/no-unused-class-name "Unused class \"mt-8\"."
 39:3 39:20 svelte/no-unused-class-name "Unused class \"mt-8\"."
+46:8 46:21 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 47:18 47:57 svelte/max-attributes-per-line "'on:click' should be on a new line."
+47:18 47:57 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 51:25 51:28 svelte/max-attributes-per-line "'top' should be on a new line."
 56:3 56:16 svelte/sort-attributes "Attribute 'color' should go before 'noAction'."
 58:3 58:7 svelte/sort-attributes "Attribute 'left' should go before 'noAction'."
 59:38 59:38 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 61:3 61:24 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
+61:8 61:21 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 61:22 61:24 svelte/html-self-closing "Disallow self-closing on HTML elements."
 64:1 64:19 svelte/no-unused-class-name "Unused class \"py-2\"."
 66:5 66:43 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
+66:5 66:43 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 69:1 69:19 svelte/no-unused-class-name "Unused class \"py-2\"."
+72:5 72:46 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 75:1 75:19 svelte/no-unused-class-name "Unused class \"py-2\"."
+78:5 78:53 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 78:53 78:53 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 81:1 81:18 svelte/no-unused-class-name "Unused class \"mt-10\"."
 83:33 83:53 svelte/max-attributes-per-line "'label' should be on a new line."
 83:33 83:53 svelte/sort-attributes "Attribute 'label' should go before 'bind:value'."
+86:3 86:20 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 86:20 86:20 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 90:3 90:16 svelte/sort-attributes "Attribute 'color' should go before 'disabled'."
+91:3 91:19 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 91:19 91:19 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 95:3 95:16 svelte/sort-attributes "Attribute 'color' should go before 'disabled'."
+96:3 96:19 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 96:19 96:19 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
 === 6263 src/routes/components/text-fields.svelte	lint.txt
@@ -428,10 +469,12 @@
 66:21 66:36 svelte/max-attributes-per-line "'append' should be on a new line."
 66:21 66:36 svelte/sort-attributes "Attribute 'append' should go before 'disabled'."
 
-=== 0 src/routes/components/tooltips.svelte	lint.txt
+=== 217 src/routes/components/tooltips.svelte	lint.txt
+9:8 9:24 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
-=== 3264 src/routes/components/treeviews.svelte	lint.txt
+=== 3466 src/routes/components/treeviews.svelte	lint.txt
 6:7 6:15 svelte/valid-compile "`selected` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
+11:3 11:44 svelte/valid-compile "Using `on:select` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 12:3 47:3 svelte/sort-attributes "Attribute 'items' should go before 'on:select'."
 13:1 13:3 svelte/indent "Expected indentation of 4 spaces but found 2 spaces."
 14:1 14:5 svelte/indent "Expected indentation of 6 spaces but found 4 spaces."

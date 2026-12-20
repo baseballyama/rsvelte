@@ -1405,8 +1405,8 @@ https://svelte.dev/e/js_parse_error
 0:52 0:30-0:52 0:27-0:56
 0:56 0:27-0:56
 
-=== 53 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/2504ed6a23607760.svelte	error.txt
-Unexpected token
+=== 90 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/2504ed6a23607760.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 
 === 53 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/47bf36251424d824.svelte	error.txt
@@ -1418,8 +1418,8 @@ Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 53 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/bec813216ad0a9bf.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+Unexpected token
+https://svelte.dev/e/js_parse_error
 
 === 220 acorn_unchecked_ts_grammar_hosts_4084/every_host_erases_the_annotation_upstream_also_erases/0904d0657e31cf1b.svelte	selection.txt
 0:38 0:38-0:82
@@ -7199,9 +7199,9 @@ https://svelte.dev/e/expected_token
 Expected identifier or destructure pattern
 https://svelte.dev/e/expected_pattern
 
-=== 53 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 90 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 
 === 53 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/10c874f4dba66b14.svelte	error.txt
 Expected token }
@@ -28759,13 +28759,23 @@ https://svelte.dev/e/css_selector_invalid
 0:39 0:0-0:39
 1:0 0:39-1:0
 
-=== 77 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	error.txt
-Expected a valid CSS identifier
-https://svelte.dev/e/css_expected_identifier
+=== 151 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	selection.txt
+0:0 0:0-0:21
+0:5 0:5-0:14 0:0-0:21
+0:12 0:12-0:13 0:5-0:14 0:0-0:21
+0:13 0:12-0:13 0:5-0:14 0:0-0:21
+0:14 0:5-0:14 0:0-0:21
+0:21 0:0-0:21
+1:0 0:21-1:0
 
-=== 77 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	error.txt
-Expected a valid CSS identifier
-https://svelte.dev/e/css_expected_identifier
+=== 151 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	selection.txt
+0:0 0:0-0:21
+0:5 0:5-0:14 0:0-0:21
+0:12 0:12-0:13 0:5-0:14 0:0-0:21
+0:13 0:12-0:13 0:5-0:14 0:0-0:21
+0:14 0:5-0:14 0:0-0:21
+0:21 0:0-0:21
+1:0 0:21-1:0
 
 === 77 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/7733d0ce2f3be523.svelte	error.txt
 Expected a valid CSS identifier
@@ -28783,9 +28793,14 @@ https://svelte.dev/e/css_expected_identifier
 Expected a valid CSS identifier
 https://svelte.dev/e/css_expected_identifier
 
-=== 77 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	error.txt
-Expected a valid CSS identifier
-https://svelte.dev/e/css_expected_identifier
+=== 151 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	selection.txt
+0:0 0:0-0:21
+0:5 0:5-0:14 0:0-0:21
+0:12 0:12-0:13 0:5-0:14 0:0-0:21
+0:13 0:12-0:13 0:5-0:14 0:0-0:21
+0:14 0:5-0:14 0:0-0:21
+0:21 0:0-0:21
+1:0 0:21-1:0
 
 === 77 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/e2a71600612d7577.svelte	error.txt
 Expected a valid CSS identifier

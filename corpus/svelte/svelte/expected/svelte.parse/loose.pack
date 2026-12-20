@@ -495,17 +495,17 @@ c6225fd03e06a412fa0be74d28ff17e1aedf75f877e64658016899d36e4e504f
 
 === 223 packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token )\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
-		"column": 31,
-		"character": 31
+		"column": 21,
+		"character": 21
 	},
 	"end": {
 		"line": 1,
-		"column": 31,
-		"character": 31
+		"column": 21,
+		"character": 21
 	}
 }
 
@@ -589,7 +589,7 @@ c6225fd03e06a412fa0be74d28ff17e1aedf75f877e64658016899d36e4e504f
 64753e7a81f947f59edf4aec1c23f432c116c78c4d1f9d8919173a1707920836
 
 === 65 packages/svelte/tests/compiler-errors/samples/runes-export-let/main.svelte	ast.sha256
-2574f462d61018b42c445657e19a880efd91ba3c64a46b88ef8509a583cd2604
+c57089493d545be1562bcc306c2b240764b235cee047220f6c25f13cadac236d
 
 === 65 packages/svelte/tests/compiler-errors/samples/runes-invalid-each-binding-this/main.svelte	ast.sha256
 8314edba254570197322ece888e30a3fc3fcc0ed4ce0e8a54211f24d710ac84a
@@ -705,7 +705,7 @@ b01d5c6da7fb66c5b28e9c6ca503a0db59fbab400fbb80fa60341965f155ad57
 ab80e8d7a18142638a79d4f73c50290a2f796015b598fa404735a509d6ceaf79
 
 === 65 packages/svelte/tests/compiler-errors/samples/store-autosub-context-module/main.svelte	ast.sha256
-f4a865287a3eb01702e62666b3e044418031890067c587b59f25a04bd81afa29
+5b6c7b2d9cf0a55041869ef0791c5b9f43227bd90f322dfc6dc0d9079d1fae54
 
 === 65 packages/svelte/tests/compiler-errors/samples/store-contextual/main.svelte	ast.sha256
 cac3b4478404e7b7472f3af117eada285ca80a2f790ba61676138f23b2111e56
@@ -995,7 +995,7 @@ e3ea15ddb9f01fce3a4742806b740b539bb5e77f91ed1bfd01ca8c5a0042afa0
 02c4d886131fb5ddd9418ccda866c225ced4730d668102f86a71afa2c298bcd8
 
 === 65 packages/svelte/tests/css/samples/comment-html/input.svelte	ast.sha256
-d13b20ccfd3ec7c38982daddbd1d912075377faa179f7dca2b51c5c650a4a681
+2694e286673fb8adebc5f298df5239aa0bbee21273b84fc9e99f5365c173b021
 
 === 65 packages/svelte/tests/css/samples/comment-repeated/input.svelte	ast.sha256
 0d7e466ebdcb2690652a49d23a6176e085a11b8d3b8682059b7f8440f88d4cab
@@ -1756,31 +1756,31 @@ a9f10813657ecff0c8082f73abd33751b876bd4e8a470d7b0e11123eed75ae1a
 74b8b1a429733468d72316136f16c27483b49ce0e4d6bd2517026beb324712e1
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-$derived-derived-var-2/output.svelte	ast.sha256
-da218b7bec4c0300e07c7ae0d84f8f9088b3ce42c6fd240e2ebcf337fe03b76b
+84c478d6df510d784cc760c0988ee8fa91b84f2f6c2ddb8b9cb3ca3c69253ac5
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-$derived-derived-var-3/input.svelte	ast.sha256
 7a73eeb291a1dee18aedc9bd2b83a39432d9fe2cc678e54d54ec3f00e36fb3e4
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-$derived-derived-var-3/output.svelte	ast.sha256
-af0b330dbb17c90fb3a385407061b55f5ed52df619f77d259e29eee4ff887453
+c3b90f8e39c297939b8bef39193c72b3aee6547174e4e13b7c4063d4cbeebb91
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-$state-state-var-1/input.svelte	ast.sha256
 060b097cf1fae1453037016c3e593c89eb5370bdfdf25643614584aaf6e6a12c
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-$state-state-var-1/output.svelte	ast.sha256
-815fac0d8c69fe7116aaa6de72a7580ccafb95337b8a7d9c2f9f22f7c4fd61cd
+305c390803b696fb43aaf1e493f9025a64db62533898220157bb59eaa63fd491
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-$state-state-var-2/input.svelte	ast.sha256
 636a21f99d68cd627e27a420bca797d6b7aac3c59a9de9d07a083677a57403ff
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-$state-state-var-2/output.svelte	ast.sha256
-54d091b21a65a1c38bcb9a9353327dda7df817252e44b917311dbb51e485860c
+576a45123711a4b080a4287643ab3c905ea2f1a9b50ea3bde4813d7d18e3e5c7
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-slot-change-name/input.svelte	ast.sha256
 3bcc1efc5a8c558f395b6a31df3e90424ac2f2316cbcfb2fdb8ecbde8d2f699d
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-slot-change-name/output.svelte	ast.sha256
-01111c2be8eed1b6db468034d9e408a84c1877d83be44fe4ba7aef2a1b804001
+9e000a9aadf270630eaa619c5431b7f3bff83a7a5142affaeafd9e18360f4c22
 
 === 65 packages/svelte/tests/migrate/samples/impossible-migrate-slot-non-identifier/input.svelte	ast.sha256
 47cc04ea930da86c0fa538b75fa4ce2d7c40ba188034890a39aca46e318f97a9
@@ -1845,10 +1845,10 @@ a52040d545b1adafb85f84cf6373634ee4a44a543cd0b2196ac820263b25123a
 392be390ae2309fb3522ed5e839e7425119542c27ce97ff30c06d3820105552d
 
 === 65 packages/svelte/tests/migrate/samples/props-export-alias/input.svelte	ast.sha256
-6dd8f9361da7a204c7045205def4725dba1ece5d5d954c5014d4d03546ba7360
+61f3b5ffcf03378ca0d201460e3ca8282ed1ad323413a53c52c120eb1e1425a6
 
 === 65 packages/svelte/tests/migrate/samples/props-export-alias/output.svelte	ast.sha256
-40ceba133a2f51df77efd9ee8e614405995e88993ea69aa4c5eb96eea03b22e8
+90adebea4dbcfc3c3b1e41f7143fdad1451e3768418487223d861b86dd33cd16
 
 === 65 packages/svelte/tests/migrate/samples/props-interface/output.svelte	ast.sha256
 e2d3846662b1306399a34515f124286e4ff360ca1046cb6f0523756a701e4e41
@@ -2277,7 +2277,7 @@ a6dfbb91b5fac76add1be5542a536c07806a2fcd0b9fde559b97a799233fc8d2
 b2bf57332938e2b422a43658da28dcdf80790abea74ba4d8e9fa7a47ff30335a
 
 === 65 packages/svelte/tests/parser-modern/samples/comment-before-script/input.svelte	ast.sha256
-6d9f6a80def547eb38878975aa8cbccb5b8078e84aa638575c008c6285206113
+4ba07e3ace0e7346eef720a2a815e4ba43c3776ad9fcd1684cd684c557512f16
 
 === 65 packages/svelte/tests/parser-modern/samples/comment-in-tag/input.svelte	ast.sha256
 ff1354a2aa5f034ac54510afd0796a2a67c0a968b5c282227539665d8cd15c83
@@ -5506,7 +5506,7 @@ e80adae1c487e9fe48b69fe8cf7f5fd62f0d159804dd7b2d5fc1b52eff639a80
 ed27317b915b445a13056f4af9faf530dc2d85ed81cdacf9f68a1ded5be9a669
 
 === 65 packages/svelte/tests/runtime-runes/samples/create-context/main.svelte	ast.sha256
-7d2c78e8376d898c25b649722090de88a1572dd5a716890d9221e3f3974535cc
+f435b664d79b13127de775ca5a252ed6ec5e0620027fdc856a537199e489fa57
 
 === 65 packages/svelte/tests/runtime-runes/samples/create-raw-snippet-invalid-render/main.svelte	ast.sha256
 38603faa412617ff7308d307b99d6f59cb90139a703f5acfafd764e0d71ede62
@@ -6814,10 +6814,10 @@ ac13ba8bbfcb822e0cb7267f97b61d4664ae7475c8feea1ffad54f499cc3101a
 8f16575b822fffb166291a5fc786195a717c9575089e924b0c0a5f6e571aa733
 
 === 65 packages/svelte/tests/runtime-runes/samples/new-branch-reschedule-2/main.svelte	ast.sha256
-37d8fa8d81c78605f3c878652cf7aafb445683351b318b71a19d280ea0c6cbcf
+64bc68799d8323ebb2da33b00007001bf83f334f0474739674add0bbf6e9d5ef
 
 === 65 packages/svelte/tests/runtime-runes/samples/new-branch-reschedule/main.svelte	ast.sha256
-a38600f70e597f9ae7b4fbb91b17a8e45d2ea79d79b4d3d79a63d49e62f0ddd1
+5f71024f3159c3531358847af3df7cd5171711d1ead3cd574fea39a248b2d6c7
 
 === 65 packages/svelte/tests/runtime-runes/samples/non-configurable-errors/main.svelte	ast.sha256
 67a476da776278ba4db2d558f358b3fbf0e09e79ccb96569cfe982e73a0240b5
@@ -7450,7 +7450,7 @@ a16e4b4c919002251f436947787076a9591d9c6d1d0ab114de5ff40852884a14
 ce94258228a2e721ca07c7ebaa054ed078a255a2ae46872576ed9088ebf7e952
 
 === 65 packages/svelte/tests/runtime-runes/samples/snippet-optional-arguments-defaults/main.svelte	ast.sha256
-5cadae2cee99a6c87f26e824c71d33e5aecf90f732fdfa68bf7ce75a1310dca4
+024ce3c2741ca222aea77376cd165a7190bb757ce054bf3badeacd87e35e71a9
 
 === 65 packages/svelte/tests/runtime-runes/samples/snippet-optional-arguments/main.svelte	ast.sha256
 3b53723c04946b567c34f3253173188dfe4effba821f4da7926933d7d5a39970
@@ -8323,7 +8323,7 @@ da4b743e2f31349137e8d6b540eb0b497b47b5a62bc13d1c561ad88ddf01d366
 da3e48daba73c79007560071a7b2913c4c88d8070f49f60abeb148d0cee9ca95
 
 === 65 packages/svelte/tests/sourcemaps/samples/script-after-comment/input.svelte	ast.sha256
-e9c312b662e608cf4d58d654bc7f7ac98bb74c6804c8eec87d49d60f4a603adc
+e4ec87c33aba7150490e8fe79265fecd56771028a78274cfe2700f80b723d8a3
 
 === 65 packages/svelte/tests/sourcemaps/samples/script/input.svelte	ast.sha256
 356ea0117df24ddb9a5e8e99c4bc39245be6883be04624253cdedb4033edeee5
@@ -9018,10 +9018,10 @@ f6a7135545b75f3781e1847729dc890d03631e0dece1e6121339f9c2f6edb7cb
 	}
 }
 
-=== 223 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	error.json
+=== 232 packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected keyword 'case'\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 17,

@@ -223,10 +223,10 @@ f6d223199ccc87f47f1698f0b95a5b6e2a998a29b3d9013480ac22be46d5eb74
 === 65 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	ast.sha256
 7e9a4b697e8ed6fb336316120ebc9ac0924480c2a7b0cdd7ea4a13de79f94db6
 
-=== 221 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.json
+=== 260 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 4,
 		"column": 8,
@@ -418,10 +418,10 @@ d72ead32adac3aafb4754491d0a6dd064a9427276c89bb99040d6c4b2723d2a1
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	ast.sha256
 eeda84c4f0b5b6073133c4fc366ddf82afe0960141ff6c185527566da6664bbb
 
-=== 223 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.json
+=== 262 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 19,
@@ -434,10 +434,10 @@ eeda84c4f0b5b6073133c4fc366ddf82afe0960141ff6c185527566da6664bbb
 	}
 }
 
-=== 223 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.json
+=== 262 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 16,
@@ -540,7 +540,7 @@ a399604d2c98468c74833a3f7e7ed0a391bbe18ee9c59867b2941acda8e73dd9
 7edfcf13a3fed5fb624c768a4bc65430ec5f8b0cf73b9dc09551b7c806cb1e66
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-with-module.svelte	ast.sha256
-39030607f5c68f83aee55bf8c6a1a7af356784810b5ed934bd831c9c097775b3
+c3f5594da32be5c028b81c8186831f5294430572cac2fa2f0e8d0845f5be4c86
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/code-actions/remove-imports-inline.svelte	ast.sha256
 731fcad40b76765d5166b92eaf1a0b35fa4135a7b7e2dc5d97648a2b6b111590
@@ -877,7 +877,7 @@ d5bc251a7723a2399c984536eb0017f31148001e1051ba8f7cb644a6fa6d8447
 338ce63de09adddb8c279152619eed5e8d447a26e11bacc4c81d686921eded73
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/completions/ts-directive-comment.svelte	ast.sha256
-cf00e7bbe30998a14ee535640d3a7491856aa529884852dcfa902a23dcb4c6c5
+53fece57ef34cd0f256c5906b598b261a24e78eb2f964498f987ca66c6c812d9
 
 === 65 packages/language-server/test/plugins/typescript/testfiles/declaration-map/import-from-base64-sourcemap.svelte	ast.sha256
 3a441e73b305ce139bcea0cc97027d14cb933063f9254f7d589de53d81b4a4fb
@@ -1999,10 +1999,10 @@ dd6472c7790a16fec35bdfc0794e17a4edf7e40bef2b549a30f8e5087966148b
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	ast.sha256
 31831b3d8a4fdb15ebee489cf81aaa506b29819276ce202af23be3c6126f21e8
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 16,
@@ -2049,7 +2049,7 @@ f9139bd54d9114c496ac204c724278db967d2e693b42c0fd447243068b3ed66f
 e6149f5fa04771fce0ded87d5be85b91ab5679507878753121164dd166abe033
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	ast.sha256
-068b41d83fa7522a6204db57e2f9e2221692284d26f82ae5b6950edb4892306d
+8d1df6a811e2f097aa41bf4c9bfd71458edb8f2954d286b7fd4d20b7fb57f040
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	ast.sha256
 a87251cc94c0111ab008186af69156a4915741b077ab409406c24f2be8d34cbb
@@ -2224,7 +2224,7 @@ e2d87cc5e06d42ea51b8816a268d3daeb4101302f5bef7cc9027b396d1041040
 b13a0a46a6e4820d00b4423be0d2de9a8db7dcc1b0df016abbdceef1eaf4058a
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	ast.sha256
-f6d1c9803c831abf46c589525d04cff64fc412980056379ebc113eb5f9367e9c
+25dfdc3189a3226f8f09d129579e4e5f373c9df47d1d20b766cb930e3248dab5
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	ast.sha256
 ba23db83b9f27fd44d89cb19e49ccf52621074c7a7fd0918a8955f06571c67e1
@@ -2270,7 +2270,7 @@ b799b2e023ad5249366a4e85e48a325559c438fc7cec544aa209e443ce17411b
 b628e8f7d9d4b5442e68075b4a3efe31b8da51b0bdaac0b7f9b77c7c9cea6cea
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/rewrite-imports/input.svelte	ast.sha256
-d1068331ba5cf6b231ba021911e24131443a56db3d2c5e6c4b459e8ea52dd1a7
+00e92ac912391b7b65223c7c0c883e4ec098335d27bba6b88317097d2a54c648
 
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/runes-best-effort-types.v5/input.svelte	ast.sha256
 dd1d9085688594294a91942d979632056479cc47d25cbebc7f7a0277776f4ac1
@@ -2427,10 +2427,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	ast.sha256
 690b104c32dd7ce09e0b5e441d3b73208374f93417034cf850b45fb553b5eece
 
-=== 227 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.json
+=== 266 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 10,
 		"column": 15,
@@ -2443,10 +2443,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 225 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.json
+=== 264 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 9,
 		"column": 15,
@@ -2459,10 +2459,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 225 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.json
+=== 264 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 9,
 		"column": 15,
@@ -2475,10 +2475,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 21,
@@ -2491,10 +2491,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 4,
 		"column": 19,
@@ -2507,10 +2507,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 21,
@@ -2523,10 +2523,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 5,
 		"column": 16,
@@ -2539,10 +2539,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 240 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.json
+=== 279 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error",
+	"message": "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 4,
@@ -2555,10 +2555,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 11,
@@ -2571,10 +2571,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 13,
@@ -2587,10 +2587,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 13,
@@ -2603,10 +2603,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 13,
@@ -2619,10 +2619,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 22,
@@ -2635,10 +2635,10 @@ cd3ee2fe527466008ee95069aec0e317ac9b19c80fcac8f5419618dc78853f9a
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 74,
@@ -2729,10 +2729,10 @@ b9d7cf14d104cabb34da412623cd224ba82ab1c548f709df19f9497970e430a9
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	ast.sha256
 2d77c26c087b5e697598b05a3f8970a5836238e4604c8c8a84e87096f17d7d6e
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 25,
@@ -2751,10 +2751,10 @@ b9d7cf14d104cabb34da412623cd224ba82ab1c548f709df19f9497970e430a9
 === 65 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	ast.sha256
 59d88910790520bde2f791d6c7f2eacfc27deff93ecd977b7d84910274e9480f
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.json
+=== 262 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 19,

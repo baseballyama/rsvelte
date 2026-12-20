@@ -2423,6 +2423,38 @@ export default function B589311b97e30106($$renderer, $$props) {
 	$$renderer.push(`<b>${$.escape(typeof p)}</b>`);
 	$.bind_props($$props, { p });
 }
+=== 644 accessor_default_3587/a_prop_with_no_default_and_a_legacy_accessor/b589311b97e30106.svelte	warnings.json
+[
+	{
+		"code": "options_deprecated_accessors",
+		"message": "The `accessors` option has been deprecated. It will have no effect in runes mode\nhttps://svelte.dev/e/options_deprecated_accessors",
+		"start": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		},
+		"end": {
+			"line": 1,
+			"column": 25,
+			"character": 25
+		}
+	},
+	{
+		"code": "legacy_mode_deprecated",
+		"message": "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated",
+		"start": {
+			"line": 1,
+			"column": 26,
+			"character": 26
+		},
+		"end": {
+			"line": 1,
+			"column": 39,
+			"character": 39
+		}
+	}
+]
+
 === 195 accessor_default_3587/a_prop_with_no_default_and_a_legacy_accessor/cf971499bde27b56.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -3161,10 +3193,10 @@ export default function _573bbaeac5163e7($$renderer, $$props) {
 		$$renderer.push(`<p>${$.escape(((x) => x)(1))}</p>`);
 	});
 }
-=== 223 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/2504ed6a23607760.svelte	error.json
+=== 262 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/2504ed6a23607760.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 18,
@@ -3211,17 +3243,17 @@ export default function _573bbaeac5163e7($$renderer, $$props) {
 
 === 223 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/bec813216ad0a9bf.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token )\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
-		"column": 60,
-		"character": 60
+		"column": 44,
+		"character": 44
 	},
 	"end": {
 		"line": 1,
-		"column": 60,
-		"character": 60
+		"column": 44,
+		"character": 44
 	}
 }
 
@@ -3344,6 +3376,24 @@ export default function Cb7919e86f0b2ca2($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 acorn_unchecked_ts_grammar_hosts_4084/every_host_erases_the_annotation_upstream_also_erases/cb7919e86f0b2ca2.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 45,
+			"character": 45
+		},
+		"end": {
+			"line": 1,
+			"column": 73,
+			"character": 73
+		}
+	}
+]
+
 === 174 acorn_unchecked_ts_grammar_hosts_4084/every_host_erases_the_annotation_upstream_also_erases/cfeff903e4cede32.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -6641,7 +6691,7 @@ export default function A50c4f19353112e0($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 1,
 			"column": 35,
@@ -6740,7 +6790,7 @@ export default function _3a75cbad79b13d0($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 1,
 			"column": 35,
@@ -6913,7 +6963,7 @@ export default function _8d9aca83bac5add($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 2,
 			"column": 0,
@@ -9301,8 +9351,22 @@ import * as $ from 'svelte/internal/server';
 export default function _1c8d31d26ba9ffe($$renderer) {
 	$$renderer.push(`<b${$.attr_class('', void 0, { 'x': "a‮b" })}>y</b>`);
 }
-=== 432 bidirectional_control_characters_slots_3227/a_template_expression_literal_is_walked/41c8d31d26ba9ffe.svelte	warnings.json
+=== 767 bidirectional_control_characters_slots_3227/a_template_expression_literal_is_walked/41c8d31d26ba9ffe.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 3,
+			"character": 3
+		},
+		"end": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		}
+	},
 	{
 		"code": "bidirectional_control_characters",
 		"message": "A bidirectional control character was detected in your code. These characters can be used to alter the visual direction of your code and could have unintended consequences\nhttps://svelte.dev/e/bidirectional_control_characters",
@@ -10482,7 +10546,7 @@ export default function Bc5502cdefa123e1($$renderer) {
 
 	$$renderer.push(`<input type="radio"${$.attr('value', 1)}${$.attr('checked', rows[i].picked === 1, true)}/> <input type="radio"${$.attr('value', 2)}${$.attr('checked', rows[i].picked === 2, true)}/>`);
 }
-=== 641 bind_group_names_3576/identical_expressions_in_one_each_block_still_share/471473e048d90599.svelte	js
+=== 657 bind_group_names_3576/identical_expressions_in_one_each_block_still_share/471473e048d90599.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _71473e048d90599($$renderer) {
@@ -10498,12 +10562,12 @@ export default function _71473e048d90599($$renderer) {
 		let row = each_array[$$index];
 		let i = $$index;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', row.picked.includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', row.picked.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (row.picked ?? []).includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', (row.picked ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 649 bind_group_names_3576/identical_expressions_in_one_each_block_still_share/476ce97db14f1a4c.svelte	js
+=== 665 bind_group_names_3576/identical_expressions_in_one_each_block_still_share/476ce97db14f1a4c.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _76ce97db14f1a4c($$renderer) {
@@ -10519,12 +10583,12 @@ export default function _76ce97db14f1a4c($$renderer) {
 		let row = each_array[$$index];
 		let i = $$index;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', rows[i].picked.includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', rows[i].picked.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (rows[i].picked ?? []).includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', (rows[i].picked ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 584 bind_group_names_3576/identical_expressions_in_one_each_block_still_share/d820a8c87bb4e973.svelte	js
+=== 600 bind_group_names_3576/identical_expressions_in_one_each_block_still_share/d820a8c87bb4e973.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function D820a8c87bb4e973($$renderer) {
@@ -10539,12 +10603,12 @@ export default function D820a8c87bb4e973($$renderer) {
 	for (let i = 0, $$length = each_array.length; i < $$length; i++) {
 		let row = each_array[i];
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', top.includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', top.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (top ?? []).includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', (top ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 910 bind_group_names_3576/the_each_block_is_part_of_the_key/04d6134e851acdad.svelte	js
+=== 926 bind_group_names_3576/the_each_block_is_part_of_the_key/04d6134e851acdad.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _4d6134e851acdad($$renderer) {
@@ -10560,7 +10624,7 @@ export default function _4d6134e851acdad($$renderer) {
 		let row = each_array[$$index];
 		let i = $$index;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', row.picked.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (row.picked ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]--> <!--[-->`);
@@ -10571,12 +10635,12 @@ export default function _4d6134e851acdad($$renderer) {
 		let row = each_array_1[$$index_1];
 		let i = $$index_1;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', row.picked.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (row.picked ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 800 bind_group_names_3576/the_each_block_is_part_of_the_key/260ff5fd91641f23.svelte	js
+=== 816 bind_group_names_3576/the_each_block_is_part_of_the_key/260ff5fd91641f23.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _60ff5fd91641f23($$renderer) {
@@ -10591,7 +10655,7 @@ export default function _60ff5fd91641f23($$renderer) {
 	for (let i = 0, $$length = each_array.length; i < $$length; i++) {
 		let row = each_array[i];
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', top.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (top ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]--> <!--[-->`);
@@ -10601,12 +10665,12 @@ export default function _60ff5fd91641f23($$renderer) {
 	for (let i = 0, $$length = each_array_1.length; i < $$length; i++) {
 		let row = each_array_1[i];
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', top.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (top ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 918 bind_group_names_3576/the_each_block_is_part_of_the_key/a271e26c247a39c6.svelte	js
+=== 934 bind_group_names_3576/the_each_block_is_part_of_the_key/a271e26c247a39c6.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function A271e26c247a39c6($$renderer) {
@@ -10622,7 +10686,7 @@ export default function A271e26c247a39c6($$renderer) {
 		let row = each_array[$$index];
 		let i = $$index;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', rows[i].picked.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (rows[i].picked ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]--> <!--[-->`);
@@ -10633,12 +10697,12 @@ export default function A271e26c247a39c6($$renderer) {
 		let row = each_array_1[$$index_1];
 		let i = $$index_1;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', rows[i].picked.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (rows[i].picked ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 645 bind_group_names_3576/two_directives_in_one_each_block_can_differ/043dd6a0d3bf8c84.svelte	js
+=== 661 bind_group_names_3576/two_directives_in_one_each_block_can_differ/043dd6a0d3bf8c84.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _43dd6a0d3bf8c84($$renderer) {
@@ -10654,12 +10718,12 @@ export default function _43dd6a0d3bf8c84($$renderer) {
 		let row = each_array[$$index];
 		let i = $$index;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', row.picked.includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', rows[i].picked.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (row.picked ?? []).includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', (rows[i].picked ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 585 bind_group_names_3576/two_directives_in_one_each_block_can_differ/05168d3f2a54a186.svelte	js
+=== 601 bind_group_names_3576/two_directives_in_one_each_block_can_differ/05168d3f2a54a186.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _5168d3f2a54a186($$renderer) {
@@ -10674,12 +10738,12 @@ export default function _5168d3f2a54a186($$renderer) {
 	for (let i = 0, $$length = each_array.length; i < $$length; i++) {
 		let row = each_array[i];
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', top.includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', top2.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (top ?? []).includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', (top2 ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 640 bind_group_names_3576/two_directives_in_one_each_block_can_differ/6f0c6bea525c579d.svelte	js
+=== 656 bind_group_names_3576/two_directives_in_one_each_block_can_differ/6f0c6bea525c579d.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _f0c6bea525c579d($$renderer) {
@@ -10695,7 +10759,7 @@ export default function _f0c6bea525c579d($$renderer) {
 		let row = each_array[$$index];
 		let i = $$index;
 
-		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', row.picked.includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', row.other.includes(i), true)}/>`);
+		$$renderer.push(`<input type="checkbox"${$.attr('value', i)}${$.attr('checked', (row.picked ?? []).includes(i), true)}/> <input type="checkbox"${$.attr('value', i)}${$.attr('checked', (row.other ?? []).includes(i), true)}/>`);
 	}
 
 	$$renderer.push(`<!--]-->`);
@@ -11165,7 +11229,7 @@ export default function _85ddf39c9d22a5e($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 9,
 			"column": 0,
@@ -11262,7 +11326,7 @@ export default function _2769841ba3d2dc0($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 9,
 			"column": 0,
@@ -11347,7 +11411,7 @@ export default function _a706259c7d1c39d($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 9,
 			"column": 0,
@@ -11612,7 +11676,7 @@ export default function F5c3acf18f7e251e($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 9,
 			"column": 0,
@@ -12982,7 +13046,7 @@ export default function _477df843a451973($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 10,
 			"column": 0,
@@ -13458,7 +13522,7 @@ export default function _b2ab26b6095a5ca($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 10,
 			"column": 0,
@@ -14681,10 +14745,10 @@ export default function _4cc7846ca3dcb30($$renderer) {
 	}
 }
 
-=== 223 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.json
+=== 262 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.json
 {
-	"code": "expected_token",
-	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 16,
@@ -16268,11 +16332,11 @@ import * as $ from 'svelte/internal/server';
 export default function _e20f5a93e433d6f($$renderer) {
 	$$renderer.push(`<p>￾</p>`);
 }
-=== 132 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/23199b2e15d2cf1f.svelte	js
+=== 134 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/23199b2e15d2cf1f.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _3199b2e15d2cf1f($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
 === 134 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/2327f2a0bba9003a.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -16286,35 +16350,35 @@ import * as $ from 'svelte/internal/server';
 export default function _0ebafd89350e519($$renderer) {
 	$$renderer.push(`<p>𝄞</p>`);
 }
-=== 132 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/351625e4773e0812.svelte	js
+=== 134 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/351625e4773e0812.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _51625e4773e0812($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
-=== 132 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/35b372526b0d2737.svelte	js
+=== 135 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/35b372526b0d2737.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _5b372526b0d2737($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>𰀀</p>`);
 }
-=== 139 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/641fad349673531c.svelte	js
+=== 134 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/641fad349673531c.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _41fad349673531c($$renderer) {
-	$$renderer.push(`<p>&amp;#0;</p>`);
+	$$renderer.push(`<p>�</p>`);
 }
-=== 132 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/8bd60082be9d6996.svelte	js
+=== 134 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/8bd60082be9d6996.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _bd60082be9d6996($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
-=== 132 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/94e31ed4912272be.svelte	js
+=== 135 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/94e31ed4912272be.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _4e31ed4912272be($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>􏿿</p>`);
 }
 === 135 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/bc64de4b4dd00823.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -16322,17 +16386,17 @@ import * as $ from 'svelte/internal/server';
 export default function Bc64de4b4dd00823($$renderer) {
 	$$renderer.push(`<p>😀</p>`);
 }
-=== 132 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e8a2c4adb6ccbe84.svelte	js
+=== 134 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e8a2c4adb6ccbe84.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function E8a2c4adb6ccbe84($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
-=== 132 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e970dd3fd5a78f1f.svelte	js
+=== 134 character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e970dd3fd5a78f1f.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function E970dd3fd5a78f1f($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
 === 146 character_reference_decoding_3337/uppercase_hex_marker_decodes_like_the_lowercase_one/6ba3cb60819e37af.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -16364,11 +16428,11 @@ import * as $ from 'svelte/internal/server';
 export default function Ad9929edf5d604fe($$renderer) {
 	$$renderer.push(`<p>A</p>`);
 }
-=== 132 character_references_3337/an_overlong_digit_run_is_consumed_whole/f7d34b077a2852e7.svelte	js
+=== 134 character_references_3337/an_overlong_digit_run_is_consumed_whole/f7d34b077a2852e7.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function F7d34b077a2852e7($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
 === 132 character_references_3337/lowercase_hex_marker_is_the_control/70096b390b9ec579.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -16406,11 +16470,11 @@ import * as $ from 'svelte/internal/server';
 export default function _8aa56dcaddcb84a($$renderer) {
 	$$renderer.push(`<p>😀</p>`);
 }
-=== 139 character_references_3337/numeric_controls_are_unchanged/68eea0670db877d1.svelte	js
+=== 134 character_references_3337/numeric_controls_are_unchanged/68eea0670db877d1.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _8eea0670db877d1($$renderer) {
-	$$renderer.push(`<p>&amp;#0;</p>`);
+	$$renderer.push(`<p>�</p>`);
 }
 === 135 character_references_3337/numeric_controls_are_unchanged/9acaac632df049d2.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -16442,29 +16506,29 @@ import * as $ from 'svelte/internal/server';
 export default function D45120437d48fd2c($$renderer) {
 	$$renderer.push(`<p>￾</p>`);
 }
-=== 132 character_references_3337/surrogates_and_out_of_range_become_nul/2385270dfff8a393.svelte	js
+=== 135 character_references_3337/surrogates_and_out_of_range_become_nul/2385270dfff8a393.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _385270dfff8a393($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>􏿿</p>`);
 }
-=== 132 character_references_3337/surrogates_and_out_of_range_become_nul/368487c447382949.svelte	js
+=== 134 character_references_3337/surrogates_and_out_of_range_become_nul/368487c447382949.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _68487c447382949($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
-=== 132 character_references_3337/surrogates_and_out_of_range_become_nul/9e340d837809712a.svelte	js
+=== 134 character_references_3337/surrogates_and_out_of_range_become_nul/9e340d837809712a.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _e340d837809712a($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
-=== 132 character_references_3337/surrogates_and_out_of_range_become_nul/eea53b16a9cc1031.svelte	js
+=== 134 character_references_3337/surrogates_and_out_of_range_become_nul/eea53b16a9cc1031.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function Eea53b16a9cc1031($$renderer) {
-	$$renderer.push(`<p> </p>`);
+	$$renderer.push(`<p>�</p>`);
 }
 === 155 character_references_3337/textarea_does_not_apply_the_semicolonless_legacy_set/2c6c8f2d4ba57e0a.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -16528,11 +16592,29 @@ export default function Ef48726c0ace2e07($$renderer, $$props) {
 
 	$$renderer.push(`<a${$.attributes({ ...rest }, 'svelte-mn5rzv', { on: active() })}>t</a>`);
 }
+=== 341 class_directive_shorthand_spread_4117/a_differently_named_value_beside_a_spread_is_still_transformed/ef48726c0ace2e07.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 3,
+			"character": 107
+		},
+		"end": {
+			"line": 6,
+			"column": 20,
+			"character": 124
+		}
+	}
+]
+
 === 40 class_directive_shorthand_spread_4117/a_shorthand_beside_a_spread_is_passed_uncalled/38eb2f68e5de47a0.svelte	css
 
 	.active.svelte-1odgzd8 { color: red }
 
-=== 291 class_directive_shorthand_spread_4117/a_shorthand_beside_a_spread_is_passed_uncalled/38eb2f68e5de47a0.svelte	js
+=== 301 class_directive_shorthand_spread_4117/a_shorthand_beside_a_spread_is_passed_uncalled/38eb2f68e5de47a0.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _8eb2f68e5de47a0($$renderer, $$props) {
@@ -16540,8 +16622,26 @@ export default function _8eb2f68e5de47a0($$renderer, $$props) {
 	let active = $.derived(() => to === "x");
 	let rest = { id: 'r' };
 
-	$$renderer.push(`<a${$.attributes({ ...rest }, 'svelte-1odgzd8', { active })}>t</a>`);
+	$$renderer.push(`<a${$.attributes({ ...rest }, 'svelte-1odgzd8', { active: active() })}>t</a>`);
 }
+=== 341 class_directive_shorthand_spread_4117/a_shorthand_beside_a_spread_is_passed_uncalled/38eb2f68e5de47a0.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 3,
+			"character": 107
+		},
+		"end": {
+			"line": 6,
+			"column": 15,
+			"character": 119
+		}
+	}
+]
+
 === 40 class_directive_shorthand_spread_4117/a_shorthand_without_a_spread_is_still_transformed/eb6f8113de96ea96.svelte	css
 
 	.active.svelte-1hiuog7 { color: red }
@@ -16556,8 +16656,22 @@ export default function Eb6f8113de96ea96($$renderer, $$props) {
 
 	$$renderer.push(`<a${$.attr_class('svelte-1hiuog7', void 0, { 'active': active() })}>t</a>`);
 }
-=== 285 class_directive_shorthand_spread_4117/a_shorthand_without_a_spread_is_still_transformed/eb6f8113de96ea96.svelte	warnings.json
+=== 623 class_directive_shorthand_spread_4117/a_shorthand_without_a_spread_is_still_transformed/eb6f8113de96ea96.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 3,
+			"character": 107
+		},
+		"end": {
+			"line": 6,
+			"column": 15,
+			"character": 119
+		}
+	},
 	{
 		"code": "a11y_missing_attribute",
 		"message": "`<a>` element should have an href attribute\nhttps://svelte.dev/e/a11y_missing_attribute",
@@ -16578,7 +16692,7 @@ export default function Eb6f8113de96ea96($$renderer, $$props) {
 
 	.active.svelte-krr5yp { color: red }
 
-=== 290 class_directive_shorthand_spread_4117/an_explicit_self_named_value_beside_a_spread_is_passed_uncalled/c7e90a096a2ab3d9.svelte	js
+=== 300 class_directive_shorthand_spread_4117/an_explicit_self_named_value_beside_a_spread_is_passed_uncalled/c7e90a096a2ab3d9.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function C7e90a096a2ab3d9($$renderer, $$props) {
@@ -16586,8 +16700,26 @@ export default function C7e90a096a2ab3d9($$renderer, $$props) {
 	let active = $.derived(() => to === "x");
 	let rest = { id: 'r' };
 
-	$$renderer.push(`<a${$.attributes({ ...rest }, 'svelte-krr5yp', { active })}>t</a>`);
+	$$renderer.push(`<a${$.attributes({ ...rest }, 'svelte-krr5yp', { active: active() })}>t</a>`);
 }
+=== 341 class_directive_shorthand_spread_4117/an_explicit_self_named_value_beside_a_spread_is_passed_uncalled/c7e90a096a2ab3d9.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 6,
+			"column": 3,
+			"character": 107
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 128
+		}
+	}
+]
+
 === 243 class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/0421c429446ee84e.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -17401,11 +17533,11 @@ export default function _c82e71cb7cee39c($$renderer, $$props) {
 
 	$$renderer.push(`<!---->${$.escape(v)}${$.escape(cond)}`);
 }
-=== 355 client_definedness_3259_3599_3601/assignment_and_sequence_initializers_stay_unknown/0c82e71cb7cee39c.svelte	warnings.json
+=== 363 client_definedness_3259_3599_3601/assignment_and_sequence_initializers_stay_unknown/0c82e71cb7cee39c.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `un`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `un`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 4,
 			"column": 13,
@@ -17691,6 +17823,24 @@ export default function B9b15bc44fd64aaf($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 client_read_reactivity_3263_3289_3298/const_tag_bound_to_a_function_stays_reactive/b9b15bc44fd64aaf.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 10,
+			"character": 57
+		},
+		"end": {
+			"line": 4,
+			"column": 24,
+			"character": 71
+		}
+	}
+]
+
 === 422 client_read_reactivity_3263_3289_3298/const_tag_reading_an_enclosing_const_tag_is_not_reactive/971536f279c5349b.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -17717,6 +17867,38 @@ export default function _71536f279c5349b($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 747 client_read_reactivity_3263_3289_3298/const_tag_reading_an_enclosing_const_tag_is_not_reactive/971536f279c5349b.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 26,
+			"character": 26
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 36,
+			"character": 36
+		},
+		"end": {
+			"line": 1,
+			"column": 58,
+			"character": 58
+		}
+	}
+]
+
 === 522 client_read_reactivity_3263_3289_3298/const_tag_reading_reactive_state_stays_reactive/c828d606c8eea726.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -17751,6 +17933,38 @@ export default function C828d606c8eea726($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 751 client_read_reactivity_3263_3289_3298/const_tag_reading_reactive_state_stays_reactive/c828d606c8eea726.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 10,
+			"character": 111
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 125
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 34,
+			"character": 135
+		},
+		"end": {
+			"line": 6,
+			"column": 56,
+			"character": 157
+		}
+	}
+]
+
 === 145 client_read_reactivity_3263_3289_3298/custom_element_never_written_state_read_is_not_reactive/734e144ac6f2638f.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -17943,6 +18157,38 @@ export default function B57d3eccdf2c4b11($$renderer) {
 		}
 	});
 }
+=== 663 client_shared_evaluator_3466_3636/component_let_shadowing_respects_each_slot_scope/b57d3eccdf2c4b11.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 9,
+			"character": 91
+		},
+		"end": {
+			"line": 5,
+			"column": 18,
+			"character": 100
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 7,
+			"column": 4,
+			"character": 115
+		},
+		"end": {
+			"line": 7,
+			"column": 16,
+			"character": 127
+		}
+	}
+]
+
 === 307 client_shared_evaluator_3466_3636/const_tag_over_an_unfoldable_global_member_stays_reactive/1645899a227facc2.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -17959,6 +18205,24 @@ export default function _645899a227facc2($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 client_shared_evaluator_3466_3636/const_tag_over_an_unfoldable_global_member_stays_reactive/1645899a227facc2.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 46,
+			"character": 46
+		}
+	}
+]
+
 === 291 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/452b659d7b8c5f37.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -17975,6 +18239,24 @@ export default function _52b659d7b8c5f37($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/452b659d7b8c5f37.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 43,
+			"character": 43
+		}
+	}
+]
+
 === 282 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/82ee05a901ba08a3.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -17991,6 +18273,24 @@ export default function _2ee05a901ba08a3($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/82ee05a901ba08a3.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
+		}
+	}
+]
+
 === 293 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/847ee0c002306ea7.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -18007,6 +18307,24 @@ export default function _47ee0c002306ea7($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/847ee0c002306ea7.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 42,
+			"character": 42
+		}
+	}
+]
+
 === 294 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/c790243388df71b1.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -18023,6 +18341,24 @@ export default function C790243388df71b1($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/c790243388df71b1.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 46,
+			"character": 46
+		}
+	}
+]
+
 === 302 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/c8c8460f51bf0bf7.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -18039,6 +18375,24 @@ export default function C8c8460f51bf0bf7($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 client_shared_evaluator_3466_3636/const_tags_use_the_shared_globals_table_for_knownness/c8c8460f51bf0bf7.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 43,
+			"character": 43
+		}
+	}
+]
+
 === 192 client_shared_evaluator_3466_3636/function_declaration_alias_stays_reactive/ae6a224b6f6d145f.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -19032,6 +19386,24 @@ export default function _e6c9a94f00f1e7a($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 comment_cursor_3070_3098/client_const_initializer_comment_reaches_the_generated_callback_parameter/5e6c9a94f00f1e7a.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 16,
+			"character": 77
+		},
+		"end": {
+			"line": 6,
+			"column": 42,
+			"character": 103
+		}
+	}
+]
+
 === 418 comment_cursor_3070_3098/client_each_collection_comment_stays_in_the_collection_thunk/b2bb535219388ed1.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -20503,6 +20875,24 @@ export default function _7783ac0a4553537($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compile_result_legacy_ast_3295/compilation_rebuilds_legacy_expression_locations_at_the_json_boundary/97783ac0a4553537.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 27,
+			"character": 27
+		},
+		"end": {
+			"line": 1,
+			"column": 52,
+			"character": 52
+		}
+	}
+]
+
 === 390 compile_result_legacy_ast_3295/complex_binding_locations_keep_upstreams_empty_line_column_quirk/cb70cc39fe38f533.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -20788,20 +21178,6 @@ export default function _6322438fcd2984f($$renderer) {
 === 664 compiler/phases/phase2_analyze/store_subscriptions/tests/test_module_function_does_not_cause_false_scoped_subscription/26322438fcd2984f.svelte	warnings.json
 [
 	{
-		"code": "script_context_deprecated",
-		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
-		"start": {
-			"line": 1,
-			"column": 8,
-			"character": 8
-		},
-		"end": {
-			"line": 1,
-			"column": 24,
-			"character": 24
-		}
-	},
-	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
 		"start": {
@@ -20813,6 +21189,20 @@ export default function _6322438fcd2984f($$renderer) {
 			"line": 7,
 			"column": 40,
 			"character": 158
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
 		}
 	}
 ]
@@ -20890,6 +21280,24 @@ export default function _1eafdafbfc2a0c0($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 376 compiler/phases/phase2_analyze/store_subscriptions/tests/test_store_getter_first_reference_order/21eafdafbfc2a0c0.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 8,
+			"character": 180
+		},
+		"end": {
+			"line": 8,
+			"column": 23,
+			"character": 195
+		}
+	}
+]
+
 === 499 compiler/phases/phase2_analyze/store_subscriptions/tests/test_ternary_consequent_store_subscription_detected/c28da9e20907d75c.svelte	js
 import * as $ from 'svelte/internal/server';
 import { getContext } from 'svelte';
@@ -20974,6 +21382,24 @@ export default function _55735ff90f3a1bc($$renderer) {
 
 	$$renderer.push(`<div></div>`);
 }
+=== 304 compiler/phases/phase2_analyze/tests/directive_name_is_referenced_even_without_expression_loc/555735ff90f3a1bc.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 51
+		},
+		"end": {
+			"line": 4,
+			"column": 14,
+			"character": 60
+		}
+	}
+]
+
 === 596 compiler/phases/phase2_analyze/tests/directive_names_and_spreads_are_template_references/a77dfb7d5b780a56.svelte	js
 import * as $ from 'svelte/internal/server';
 import { slide } from 'svelte/transition';
@@ -20995,6 +21421,24 @@ export default function A77dfb7d5b780a56($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 306 compiler/phases/phase2_analyze/tests/directive_names_and_spreads_are_template_references/a77dfb7d5b780a56.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 7,
+			"column": 5,
+			"character": 181
+		},
+		"end": {
+			"line": 7,
+			"column": 15,
+			"character": 191
+		}
+	}
+]
+
 === 283 compiler/phases/phase2_analyze/tests/each_binding_references_do_not_mark_shadowed_export_as_used/7351aaad581c76d9.svelte	error.json
 {
 	"code": "legacy_export_invalid",
@@ -21071,6 +21515,24 @@ import * as $ from 'svelte/internal/server';
 export default function _0bf85d75039fd00($$renderer) {
 	function handle_keydown() {}
 }
+=== 357 compiler/phases/phase2_analyze/tests/legacy_special_element_event_is_a_template_binding_reference/70bf85d75039fd00.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to listen to the keydown event is deprecated. Use the event attribute `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 15,
+			"character": 15
+		},
+		"end": {
+			"line": 1,
+			"column": 42,
+			"character": 42
+		}
+	}
+]
+
 === 234 compiler/phases/phase2_analyze/tests/meta_property_name_slots_are_not_global_conflicts/b23da24be7d6f8bb.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -21654,6 +22116,24 @@ export default function F0d00eef0449b4cd($$renderer) {
 		});
 	}
 }
+=== 374 compiler/phases/phase3_transform/client/tests/constant_fold_does_not_resolve_a_binding_from_a_sibling_snippet/f0d00eef0449b4cd.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 3,
+			"column": 8,
+			"character": 52
+		},
+		"end": {
+			"line": 3,
+			"column": 28,
+			"character": 72
+		}
+	}
+]
+
 === 285 compiler/phases/phase3_transform/client/tests/dev_public_derived_field_keeps_jsdoc_in_its_synthesized_arrow/011ad07a3574bf1f.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -21981,8 +22461,22 @@ export default function _51f73a1fa5693ab($$renderer) {
 
 	$$renderer.push(`<button${$.attr_class('copy svelte-19l2hqz', void 0, { 'success': copy })}></button> <button${$.attr_class('export svelte-19l2hqz', void 0, { 'success': export_button })}></button>`);
 }
-=== 720 compiler/phases/phase3_transform/client/tests/nesting_compound_preserves_comma_separated_parent_alternatives/851f73a1fa5693ab.svelte	warnings.json
+=== 1397 compiler/phases/phase3_transform/client/tests/nesting_compound_preserves_comma_separated_parent_alternatives/851f73a1fa5693ab.svelte	warnings.json
 [
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 21,
+			"character": 81
+		},
+		"end": {
+			"line": 2,
+			"column": 41,
+			"character": 101
+		}
+	},
 	{
 		"code": "a11y_consider_explicit_label",
 		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
@@ -21995,6 +22489,20 @@ export default function _51f73a1fa5693ab($$renderer) {
 			"line": 2,
 			"column": 51,
 			"character": 111
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 3,
+			"column": 23,
+			"character": 135
+		},
+		"end": {
+			"line": 3,
+			"column": 52,
+			"character": 164
 		}
 	},
 	{
@@ -22104,13 +22612,13 @@ export default function _6919677bb92b22a($$renderer) {
 
 	$$renderer.push(`<button>${$.escape(b())}${$.escape(c())}</button>`);
 }
-=== 407 compiler/phases/phase3_transform/client/tests/projected_fallback_restores_generated_name_counters/90d8b8cca686d8cc.svelte	js
+=== 415 compiler/phases/phase3_transform/client/tests/projected_fallback_restores_generated_name_counters/90d8b8cca686d8cc.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _0d8b8cca686d8cc($$renderer, $$props) {
 	let { children, codeblock, innerClass, class: classname } = $$props;
 
-	const $$d = $.derived(codewrapper),
+	const $$d = $.derived(() => codewrapper()),
 		base = $.derived(() => $$d().base),
 		inner = $.derived(() => $$d().inner);
 
@@ -22721,7 +23229,7 @@ function s($$renderer, a = true ? false ? 1 : 2 : 3) {
 export default function _c6021622b004448($$renderer) {
 	s($$renderer);
 }
-=== 298 compiler/phases/phase3_transform/client/tests/snippet_defaults_preserve_parenthesized_expression_nodes/8ec93c90f7a277c5.svelte	js
+=== 296 compiler/phases/phase3_transform/client/tests/snippet_defaults_preserve_parenthesized_expression_nodes/8ec93c90f7a277c5.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _ec93c90f7a277c5($$renderer) {
@@ -22729,7 +23237,7 @@ export default function _ec93c90f7a277c5($$renderer) {
 
 	function s(
 		$$renderer,
-		a = obj.a ? (obj.a ? 1 : 2) : 3,
+		a = obj.a ? obj.a ? 1 : 2 : 3,
 		b = (obj.a, obj.a)
 	) {
 		$$renderer.push(`<span>${$.escape(a)}${$.escape(b)}</span>`);
@@ -24449,6 +24957,24 @@ export default function _7b2f422281cf8f7($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_await_then_destructuring/67b2f422281cf8f7.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 33,
+			"character": 33
+		},
+		"end": {
+			"line": 1,
+			"column": 70,
+			"character": 70
+		}
+	}
+]
+
 === 264 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_await_then_destructuring/6d3b9808e9410ae2.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -24557,7 +25083,7 @@ export default function _82f7cb49bfefec1($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 7,
 			"column": 0,
@@ -24634,7 +25160,7 @@ export default function _b8a4fed3e00e1c0($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 7,
 			"column": 0,
@@ -24665,7 +25191,7 @@ export default function A9ce7df906916c0f($$renderer, $$props) {
 
 	$$renderer.push(`<button>display</button>`);
 }
-=== 884 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_bind_cluster/b1caf4250b746adf.svelte	js
+=== 892 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_bind_cluster/b1caf4250b746adf.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function B1caf4250b746adf($$renderer) {
@@ -24676,7 +25202,7 @@ export default function B1caf4250b746adf($$renderer) {
 	let select = 'a';
 	let textarea = 'textarea';
 
-	$$renderer.push(`<form><input${$.attr('value', text)}/> <input type="checkbox"${$.attr('checked', checkbox, true)}/> <input type="radio" name="radio" value="a"${$.attr('checked', radio_group === 'a', true)}/> <input type="checkbox" name="checkbox" value="a"${$.attr('checked', checkbox_group.includes('a'), true)}/> `);
+	$$renderer.push(`<form><input${$.attr('value', text)}/> <input type="checkbox"${$.attr('checked', checkbox, true)}/> <input type="radio" name="radio" value="a"${$.attr('checked', radio_group === 'a', true)}/> <input type="checkbox" name="checkbox" value="a"${$.attr('checked', (checkbox_group ?? []).includes('a'), true)}/> `);
 
 	$$renderer.select({ value: select }, ($$renderer) => {
 		$$renderer.option({ value: 'a' }, ($$renderer) => {
@@ -24735,11 +25261,11 @@ export default function Ecd944b05fb31a18($$renderer, $$props) {
 		$.bind_props($$props, { name });
 	});
 }
-=== 358 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_bind_cluster/ecd944b05fb31a18.svelte	warnings.json
+=== 366 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_bind_cluster/ecd944b05fb31a18.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `props`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 3,
 			"column": 21,
@@ -24801,7 +25327,7 @@ export default function _825989c77b18eab($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 543 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_block_close_anchor/0b555c20b8d94f68.svelte	js
+=== 573 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_block_close_anchor/0b555c20b8d94f68.svelte	js
 import * as $ from 'svelte/internal/server';
 import Foo from './Foo.svelte';
 import Bar from './Bar.svelte';
@@ -24821,6 +25347,7 @@ export default function _b555c20b8d94f68($$renderer) {
 	} else {
 		$$renderer.push('<!--[!-->');
 		Bar($$renderer, {});
+		$$renderer.push(`<!---->`);
 	}
 
 	$$renderer.push(`<!--]-->`);
@@ -25412,6 +25939,24 @@ export default function _6341d13d4e4a987($$renderer) {
 
 	$$renderer.push(`<div${$.attr_class('', void 0, { 'foo': a, 'bar': b })}></div>`);
 }
+=== 340 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/06341d13d4e4a987.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 66,
+			"character": 66
+		},
+		"end": {
+			"line": 1,
+			"column": 79,
+			"character": 79
+		}
+	}
+]
+
 === 193 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/0d9d29dfd2ba85aa.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25420,6 +25965,24 @@ export default function _d9d29dfd2ba85aa($$renderer) {
 
 	$$renderer.push(`<div${$.attr_class('y', void 0, { 'foo': a })}></div>`);
 }
+=== 340 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/0d9d29dfd2ba85aa.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 55,
+			"character": 55
+		},
+		"end": {
+			"line": 1,
+			"column": 68,
+			"character": 68
+		}
+	}
+]
+
 === 185 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/4ab87bc7511ff951.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25438,6 +26001,24 @@ export default function _8dfe2d905a4cac3($$renderer) {
 
 	$$renderer.push(`<div${$.attr_class('x svelte-ps2pns', void 0, { 'foo': a })}></div>`);
 }
+=== 340 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/68dfe2d905a4cac3.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 53,
+			"character": 53
+		},
+		"end": {
+			"line": 1,
+			"column": 66,
+			"character": 66
+		}
+	}
+]
+
 === 174 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/6d170da354ff9778.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25450,6 +26031,24 @@ import * as $ from 'svelte/internal/server';
 export default function Aebb3676006f6bf0($$renderer) {
 	$$renderer.push(`<span${$.attr_class('', void 0, { 'foo': true })}></span>`);
 }
+=== 338 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/aebb3676006f6bf0.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 6,
+			"character": 6
+		},
+		"end": {
+			"line": 1,
+			"column": 22,
+			"character": 22
+		}
+	}
+]
+
 === 219 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/b1e634b6b08b6c3b.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25467,6 +26066,24 @@ export default function D98270116ce79f8a($$renderer) {
 
 	$$renderer.push(`<div${$.attr_class('', void 0, { 'foo': a })}></div>`);
 }
+=== 340 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/d98270116ce79f8a.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 43,
+			"character": 43
+		},
+		"end": {
+			"line": 1,
+			"column": 56,
+			"character": 56
+		}
+	}
+]
+
 === 191 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_class_style_directives/f44d090de1612f3a.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25647,6 +26264,24 @@ export default function _1050f8723fb63d6($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/31050f8723fb63d6.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 33,
+			"character": 33
+		}
+	}
+]
+
 === 132 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/6b75f546abb077e6.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25655,6 +26290,24 @@ export default function _b75f546abb077e6($$renderer) {
 
 	debugger;
 }
+=== 306 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/6b75f546abb077e6.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		}
+	}
+]
+
 === 148 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/c7932f18f6ebf095.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25665,6 +26318,24 @@ export default function C7932f18f6ebf095($$renderer) {
 
 	debugger;
 }
+=== 310 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/c7932f18f6ebf095.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 35,
+			"character": 35
+		},
+		"end": {
+			"line": 1,
+			"column": 45,
+			"character": 45
+		}
+	}
+]
+
 === 400 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/daaec64e1064e805.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25682,6 +26353,24 @@ export default function Daaec64e1064e805($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/daaec64e1064e805.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 19,
+			"character": 19
+		},
+		"end": {
+			"line": 1,
+			"column": 37,
+			"character": 37
+		}
+	}
+]
+
 === 163 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/dc30c1678729c79b.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25693,6 +26382,24 @@ export default function Dc30c1678729c79b($$renderer) {
 
 	debugger;
 }
+=== 310 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/dc30c1678729c79b.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 54,
+			"character": 54
+		},
+		"end": {
+			"line": 1,
+			"column": 67,
+			"character": 67
+		}
+	}
+]
+
 === 276 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/eb19f8381ffb8562.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25709,6 +26416,24 @@ export default function Eb19f8381ffb8562($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_debug_tags/eb19f8381ffb8562.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 28,
+			"character": 28
+		}
+	}
+]
+
 === 763 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/1bc072884a4f64e9.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25739,6 +26464,24 @@ export default function _bc072884a4f64e9($$renderer, $$props) {
 		$.bind_props($$props, { nums });
 	});
 }
+=== 314 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/1bc072884a4f64e9.svelte	warnings.json
+[
+	{
+		"code": "legacy_mode_deprecated",
+		"message": "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated",
+		"start": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 767 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/3d23525a1ea60c3b.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25769,6 +26512,24 @@ export default function _d23525a1ea60c3b($$renderer, $$props) {
 		$.bind_props($$props, { nums });
 	});
 }
+=== 314 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/3d23525a1ea60c3b.svelte	warnings.json
+[
+	{
+		"code": "legacy_mode_deprecated",
+		"message": "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated",
+		"start": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 501 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/84c042fec75b88ba.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25789,6 +26550,24 @@ export default function _4c042fec75b88ba($$renderer, $$props) {
 	$$renderer.push(`<!--]-->`);
 	$.bind_props($$props, { items });
 }
+=== 314 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/84c042fec75b88ba.svelte	warnings.json
+[
+	{
+		"code": "legacy_mode_deprecated",
+		"message": "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated",
+		"start": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 751 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/92c153601cf4d893.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -25817,6 +26596,24 @@ export default function _2c153601cf4d893($$renderer, $$props) {
 		$.bind_props($$props, { nums });
 	});
 }
+=== 314 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_const_in_each/92c153601cf4d893.svelte	warnings.json
+[
+	{
+		"code": "legacy_mode_deprecated",
+		"message": "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated",
+		"start": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 132 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_constant_fold/0664e1a800b74e26.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -26228,7 +27025,7 @@ export default function _413bc4c12c47408($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 1,
 			"column": 60,
@@ -26279,6 +27076,38 @@ export default function _01fb7733e8fe1a0($$renderer) {
 
 	$$renderer.push(`<!----></div>`);
 }
+=== 642 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_each_and_let_destructure/701fb7733e8fe1a0.svelte	warnings.json
+[
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 8,
+			"column": 2,
+			"character": 130
+		},
+		"end": {
+			"line": 10,
+			"column": 20,
+			"character": 245
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 15,
+			"column": 2,
+			"character": 309
+		},
+		"end": {
+			"line": 17,
+			"column": 20,
+			"character": 414
+		}
+	}
+]
+
 === 284 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_each_and_let_destructure/8d9b20c860ad3677.svelte	error.json
 {
 	"code": "legacy_export_invalid",
@@ -26402,8 +27231,22 @@ export default function Fe34e8c6a33d31ad($$renderer) {
 
 	$$renderer.push(`<!----></div>`);
 }
-=== 693 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_each_and_let_destructure/fe34e8c6a33d31ad.svelte	warnings.json
+=== 1621 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_each_and_let_destructure/fe34e8c6a33d31ad.svelte	warnings.json
 [
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 36,
+			"character": 127
+		},
+		"end": {
+			"line": 7,
+			"column": 52,
+			"character": 143
+		}
+	},
 	{
 		"code": "event_directive_deprecated",
 		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
@@ -26416,6 +27259,34 @@ export default function Fe34e8c6a33d31ad($$renderer) {
 			"line": 10,
 			"column": 37,
 			"character": 240
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 13,
+			"column": 36,
+			"character": 309
+		},
+		"end": {
+			"line": 13,
+			"column": 54,
+			"character": 327
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 44,
+			"character": 432
+		},
+		"end": {
+			"line": 18,
+			"column": 64,
+			"character": 452
 		}
 	},
 	{
@@ -26434,13 +27305,13 @@ export default function Fe34e8c6a33d31ad($$renderer) {
 	}
 ]
 
-=== 215 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_element_binds/4ec55f700d4c5ead.svelte	js
+=== 223 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_element_binds/4ec55f700d4c5ead.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _ec55f700d4c5ead($$renderer) {
 	let g = [];
 
-	$$renderer.push(`<input type="checkbox" value="a"${$.attr('checked', g.includes('a'), true)}/>`);
+	$$renderer.push(`<input type="checkbox" value="a"${$.attr('checked', (g ?? []).includes('a'), true)}/>`);
 }
 === 207 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_element_binds/82bb1968832368aa.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -27165,6 +28036,24 @@ export default function _e48a39ea721bdab($$renderer) {
 		}
 	});
 }
+=== 309 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/1e48a39ea721bdab.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 56,
+			"character": 56
+		},
+		"end": {
+			"line": 1,
+			"column": 70,
+			"character": 70
+		}
+	}
+]
+
 === 279 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/6a27c1f4dc833757.svelte	js
 import * as $ from 'svelte/internal/server';
 import Comp from './Comp.svelte';
@@ -27178,6 +28067,24 @@ export default function _a27c1f4dc833757($$renderer) {
 		}
 	});
 }
+=== 309 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/6a27c1f4dc833757.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 70,
+			"character": 70
+		},
+		"end": {
+			"line": 1,
+			"column": 78,
+			"character": 78
+		}
+	}
+]
+
 === 316 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/8775be0cfc571268.svelte	js
 import * as $ from 'svelte/internal/server';
 import Comp from './Comp.svelte';
@@ -27192,6 +28099,24 @@ export default function _775be0cfc571268($$renderer) {
 		}
 	});
 }
+=== 309 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/8775be0cfc571268.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 56,
+			"character": 56
+		},
+		"end": {
+			"line": 1,
+			"column": 69,
+			"character": 69
+		}
+	}
+]
+
 === 305 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/a2f7f50f76025e1c.svelte	js
 import * as $ from 'svelte/internal/server';
 import Comp from './Comp.svelte';
@@ -27206,6 +28131,24 @@ export default function A2f7f50f76025e1c($$renderer) {
 		}
 	});
 }
+=== 309 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/a2f7f50f76025e1c.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 56,
+			"character": 56
+		},
+		"end": {
+			"line": 1,
+			"column": 61,
+			"character": 61
+		}
+	}
+]
+
 === 329 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/cc5a0170371ad564.svelte	js
 import * as $ from 'svelte/internal/server';
 import Comp from './Comp.svelte';
@@ -27220,6 +28163,24 @@ export default function Cc5a0170371ad564($$renderer) {
 		}
 	});
 }
+=== 309 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_let_directives/cc5a0170371ad564.svelte	warnings.json
+[
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 56,
+			"character": 56
+		},
+		"end": {
+			"line": 1,
+			"column": 70,
+			"character": 70
+		}
+	}
+]
+
 === 243 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_needs_context_wrapper/f728ba526fb6819a.svelte	js
 import * as $ from 'svelte/internal/server';
 import { onMount } from 'svelte';
@@ -27280,6 +28241,24 @@ export default function Ab6f70d66c7f24a0($$renderer, $$props) {
 
 	$$renderer.push(`<!---->${$.escape($$slots.default)}`);
 }
+=== 319 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_props_slots_deconflict/ab6f70d66c7f24a0.svelte	warnings.json
+[
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 1,
+			"column": 39,
+			"character": 39
+		},
+		"end": {
+			"line": 1,
+			"column": 46,
+			"character": 46
+		}
+	}
+]
+
 === 287 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_props_slots_deconflict/b0aa39e17129e597.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -27289,6 +28268,24 @@ export default function B0aa39e17129e597($$renderer, $$props) {
 
 	$$renderer.push(`<!---->${$.escape(x)}${$.escape($$slots.default)}`);
 }
+=== 319 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_props_slots_deconflict/b0aa39e17129e597.svelte	warnings.json
+[
+	{
+		"code": "slots_deprecated",
+		"message": "`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead\nhttps://svelte.dev/e/slots_deprecated",
+		"start": {
+			"line": 1,
+			"column": 51,
+			"character": 51
+		},
+		"end": {
+			"line": 1,
+			"column": 58,
+			"character": 58
+		}
+	}
+]
+
 === 183 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_read_wrapping/00fda228c76f1522.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -27926,26 +28923,116 @@ export default function _9a8e45be5085c41($$renderer) {}
 import * as $ from 'svelte/internal/server';
 
 export default function _017b20486c8e115($$renderer) {}
+=== 351 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/1017b20486c8e115.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 13,
+			"character": 13
+		},
+		"end": {
+			"line": 1,
+			"column": 25,
+			"character": 25
+		}
+	}
+]
+
 === 135 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/2b6ccf2c0a0a8a4e.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _b6ccf2c0a0a8a4e($$renderer) {
 	$$renderer.push(`<!---->text`);
 }
+=== 384 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/2b6ccf2c0a0a8a4e.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:visibilitychange` to listen to the visibilitychange event is deprecated. Use the event attribute `onvisibilitychange` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 17,
+			"character": 17
+		},
+		"end": {
+			"line": 1,
+			"column": 40,
+			"character": 40
+		}
+	}
+]
+
 === 101 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/3aeaf23d29e3cc8a.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function _aeaf23d29e3cc8a($$renderer) {}
+=== 357 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/3aeaf23d29e3cc8a.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:keydown` to listen to the keydown event is deprecated. Use the event attribute `onkeydown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 15,
+			"character": 15
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 101 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/a7267098da8c834f.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function A7267098da8c834f($$renderer) {}
+=== 351 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/a7267098da8c834f.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 17,
+			"character": 17
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 132 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/ca521de046a7ac46.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function Ca521de046a7ac46($$renderer) {
 	$$renderer.push(`<p>x</p>`);
 }
+=== 314 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/ca521de046a7ac46.svelte	warnings.json
+[
+	{
+		"code": "legacy_mode_deprecated",
+		"message": "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated",
+		"start": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 207 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/cb9e2e2463378882.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -27960,6 +29047,24 @@ import * as $ from 'svelte/internal/server';
 export default function Fd8f7c814d0a65e3($$renderer) {
 	$$renderer.push(`<!---->text`);
 }
+=== 354 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_special_elements/fd8f7c814d0a65e3.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:resize` to listen to the resize event is deprecated. Use the event attribute `onresize` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 15,
+			"character": 15
+		},
+		"end": {
+			"line": 1,
+			"column": 28,
+			"character": 28
+		}
+	}
+]
+
 === 221 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_spread_attributes/1847502eac965a71.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -27969,6 +29074,24 @@ export default function _847502eac965a71($$renderer) {
 
 	$$renderer.push(`<div${$.attributes({ ...spread }, void 0, { foo: on })}></div>`);
 }
+=== 340 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_spread_attributes/1847502eac965a71.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 81,
+			"character": 81
+		},
+		"end": {
+			"line": 1,
+			"column": 95,
+			"character": 95
+		}
+	}
+]
+
 === 230 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_spread_attributes/2fa3a7d657e3f51b.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -28209,6 +29332,24 @@ export default function Ec67a7ad1840af86($$renderer) {
 		}
 	);
 }
+=== 340 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_svelte_element_attributes/ec67a7ad1840af86.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		},
+		"end": {
+			"line": 1,
+			"column": 42,
+			"character": 42
+		}
+	}
+]
+
 === 146 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_whitespace_samples/6e51195a90dd3afd.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -28336,6 +29477,24 @@ export default function _96bf091f0f20cea($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compiler/phases/phase3_transform/server/ast/tests/folded_empty_expression_keeps_renderer_push/596bf091f0f20cea.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 31,
+			"character": 31
+		}
+	}
+]
+
 === 270 compiler/phases/phase3_transform/server/ast/tests/folded_empty_expression_keeps_renderer_push/bd64c1c0f9b19bfb.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -28352,6 +29511,24 @@ export default function Bd64c1c0f9b19bfb($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compiler/phases/phase3_transform/server/ast/tests/folded_empty_expression_keeps_renderer_push/bd64c1c0f9b19bfb.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 30,
+			"character": 30
+		}
+	}
+]
+
 === 265 compiler/phases/phase3_transform/server/ast/tests/folded_empty_expression_keeps_renderer_push/e34257cafbef3dbb.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -28368,6 +29545,24 @@ export default function E34257cafbef3dbb($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 compiler/phases/phase3_transform/server/ast/tests/folded_empty_expression_keeps_renderer_push/e34257cafbef3dbb.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 25,
+			"character": 25
+		}
+	}
+]
+
 === 165 compiler/phases/phase3_transform/server/ast/tests/module_script_at_module_scope/9b2d7ccbce7d154f.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -29502,38 +30697,6 @@ export default function _0d66496a2f92045($$renderer) {
 	}
 }
 
-=== 293 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	error.json
-{
-	"code": "dollar_binding_invalid",
-	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
-	"start": {
-		"line": 10,
-		"column": 5,
-		"character": 108
-	},
-	"end": {
-		"line": 10,
-		"column": 6,
-		"character": 109
-	}
-}
-
-=== 291 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	error.json
-{
-	"code": "dollar_binding_invalid",
-	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
-	"start": {
-		"line": 2,
-		"column": 10,
-		"character": 19
-	},
-	"end": {
-		"line": 2,
-		"column": 11,
-		"character": 20
-	}
-}
-
 === 271 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	error.json
 {
 	"code": "slot_attribute_duplicate",
@@ -29627,86 +30790,6 @@ export default function _0d66496a2f92045($$renderer) {
 		"line": 1,
 		"column": 30,
 		"character": 30
-	}
-}
-
-=== 297 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	error.json
-{
-	"code": "css_global_block_invalid_placement",
-	"message": "A `:global` selector cannot be inside a pseudoclass\nhttps://svelte.dev/e/css_global_block_invalid_placement",
-	"start": {
-		"line": 3,
-		"column": 5,
-		"character": 28
-	},
-	"end": {
-		"line": 3,
-		"column": 12,
-		"character": 35
-	}
-}
-
-=== 338 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	error.json
-{
-	"code": "css_global_block_invalid_modifier_start",
-	"message": "A `:global` selector can only be modified if it is a descendant of other selectors\nhttps://svelte.dev/e/css_global_block_invalid_modifier_start",
-	"start": {
-		"line": 8,
-		"column": 8,
-		"character": 75
-	},
-	"end": {
-		"line": 8,
-		"column": 10,
-		"character": 77
-	}
-}
-
-=== 299 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	error.json
-{
-	"code": "css_global_block_invalid_modifier",
-	"message": "A `:global` selector cannot modify an existing selector\nhttps://svelte.dev/e/css_global_block_invalid_modifier",
-	"start": {
-		"line": 8,
-		"column": 3,
-		"character": 70
-	},
-	"end": {
-		"line": 8,
-		"column": 10,
-		"character": 77
-	}
-}
-
-=== 328 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	error.json
-{
-	"code": "css_global_block_invalid_declaration",
-	"message": "A top-level `:global {...}` block can only contain rules, not declarations\nhttps://svelte.dev/e/css_global_block_invalid_declaration",
-	"start": {
-		"line": 13,
-		"column": 2,
-		"character": 109
-	},
-	"end": {
-		"line": 13,
-		"column": 12,
-		"character": 119
-	}
-}
-
-=== 299 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	error.json
-{
-	"code": "css_global_block_invalid_combinator",
-	"message": "A `:global` selector cannot follow a `>` combinator\nhttps://svelte.dev/e/css_global_block_invalid_combinator",
-	"start": {
-		"line": 7,
-		"column": 4,
-		"character": 54
-	},
-	"end": {
-		"line": 7,
-		"column": 13,
-		"character": 63
 	}
 }
 
@@ -29925,6 +31008,24 @@ export default function _08dddb78fd72c1e($$renderer) {
 
 	Comp($$renderer, {});
 }
+=== 337 component_attribute_assign_exemption/a_component_attribute_arrow_body_is_exempt/208dddb78fd72c1e.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:foo` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 5,
+			"column": 6,
+			"character": 172
+		},
+		"end": {
+			"line": 5,
+			"column": 32,
+			"character": 198
+		}
+	}
+]
+
 === 708 component_attribute_assign_exemption/a_component_attribute_arrow_body_is_exempt/87eee51554118348.svelte	js
 import * as $ from 'svelte/internal/server';
 import Comp from './Comp.svelte';
@@ -30222,7 +31323,7 @@ export default function _47b7bcd2da76fa3($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 5,
 			"column": 0,
@@ -30335,7 +31436,7 @@ export default function _06411c6159e5d99($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 5,
 			"column": 0,
@@ -30512,7 +31613,7 @@ export default function _7b63782b9b33e5d($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 5,
 			"column": 0,
@@ -30693,7 +31794,7 @@ export default function _2fc07d3a253bb1c($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 6,
 			"column": 0,
@@ -33099,6 +34200,24 @@ export default function _4a55d51ff2b9cd5($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 374 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/24a55d51ff2b9cd5.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 7,
+			"character": 49
+		},
+		"end": {
+			"line": 4,
+			"column": 21,
+			"character": 63
+		}
+	}
+]
+
 === 358 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/26643e4c6d326949.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33121,6 +34240,24 @@ export default function _6643e4c6d326949($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 374 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/26643e4c6d326949.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 7,
+			"character": 49
+		},
+		"end": {
+			"line": 4,
+			"column": 21,
+			"character": 63
+		}
+	}
+]
+
 === 318 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/3e5f84b3058154a8.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33139,6 +34276,24 @@ export default function _e5f84b3058154a8($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 374 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/3e5f84b3058154a8.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 7,
+			"character": 49
+		},
+		"end": {
+			"line": 4,
+			"column": 21,
+			"character": 63
+		}
+	}
+]
+
 === 473 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/7cbd81365a12ba94.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33167,6 +34322,24 @@ export default function _cbd81365a12ba94($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 374 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/7cbd81365a12ba94.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 7,
+			"character": 49
+		},
+		"end": {
+			"line": 4,
+			"column": 21,
+			"character": 63
+		}
+	}
+]
+
 === 428 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/7d802b34be9ce00d.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33191,6 +34364,24 @@ export default function _d802b34be9ce00d($$renderer, $$props) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 374 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/7d802b34be9ce00d.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 7,
+			"character": 49
+		},
+		"end": {
+			"line": 4,
+			"column": 21,
+			"character": 63
+		}
+	}
+]
+
 === 412 const_reexpands_into_a_snippet_wrapper/an_enclosing_const_is_re_expanded_into_an_elements_snippet_wrapper/e495951683ee0c74.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33238,6 +34429,24 @@ export default function _c06b60a8d57ecb3($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/2c06b60a8d57ecb3.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 129
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 149
+		}
+	}
+]
+
 === 479 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/81d0bbbff44bf328.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33263,6 +34472,24 @@ export default function _1d0bbbff44bf328($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/81d0bbbff44bf328.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 109
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 129
+		}
+	}
+]
+
 === 500 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/d1c66a0609fc2d2c.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33290,6 +34517,24 @@ export default function D1c66a0609fc2d2c($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/d1c66a0609fc2d2c.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 103
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 123
+		}
+	}
+]
+
 === 556 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/d2a1f57461f57dfc.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33319,6 +34564,24 @@ export default function D2a1f57461f57dfc($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/d2a1f57461f57dfc.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 102
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 122
+		}
+	}
+]
+
 === 672 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/f276abab3ecd298a.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33349,6 +34612,24 @@ export default function F276abab3ecd298a($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_index_drops_the_callback_parameter/f276abab3ecd298a.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 112
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 132
+		}
+	}
+]
+
 === 691 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/4b76e2f397313d27.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33379,6 +34660,24 @@ export default function _b76e2f397313d27($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/4b76e2f397313d27.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 122
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 142
+		}
+	}
+]
+
 === 511 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/4e282b1a544cb326.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33406,6 +34705,24 @@ export default function _e282b1a544cb326($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/4e282b1a544cb326.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 113
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 133
+		}
+	}
+]
+
 === 490 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/58b100397910d439.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33431,6 +34748,24 @@ export default function _8b100397910d439($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/58b100397910d439.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 119
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 139
+		}
+	}
+]
+
 === 567 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/9f5454fbb63dcac2.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33460,6 +34795,24 @@ export default function _f5454fbb63dcac2($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/9f5454fbb63dcac2.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 112
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 132
+		}
+	}
+]
+
 === 540 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/e167b33a3320cb5b.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33485,6 +34838,24 @@ export default function E167b33a3320cb5b($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_shadowing_the_item_makes_the_read_static/e167b33a3320cb5b.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 139
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 159
+		}
+	}
+]
+
 === 709 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/1cb5c5bf258c62ad.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33515,6 +34886,24 @@ export default function _cb5c5bf258c62ad($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/1cb5c5bf258c62ad.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 122
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 142
+		}
+	}
+]
+
 === 529 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/37bdbb14f64745cd.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33542,6 +34931,24 @@ export default function _7bdbb14f64745cd($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/37bdbb14f64745cd.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 113
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 133
+		}
+	}
+]
+
 === 508 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/6e39de14f985014c.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33567,6 +34974,24 @@ export default function _e39de14f985014c($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/6e39de14f985014c.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 119
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 139
+		}
+	}
+]
+
 === 585 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/a917192ed0d21a05.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33596,6 +35021,24 @@ export default function A917192ed0d21a05($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/a917192ed0d21a05.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 112
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 132
+		}
+	}
+]
+
 === 558 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/d04e805d3a00ab86.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33621,6 +35064,24 @@ export default function D04e805d3a00ab86($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/a_const_under_another_name_leaves_the_item_reactive/d04e805d3a00ab86.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 139
+		},
+		"end": {
+			"line": 8,
+			"column": 20,
+			"character": 159
+		}
+	}
+]
+
 === 483 const_shadows_each_3609/a_snippet_parameter_shadowing_the_index_is_still_reactive/dec640f05bf6de10.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33673,6 +35134,24 @@ export default function _3113672d1b97037($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 374 const_shadows_each_3609/an_inner_each_item_takes_the_name_back/03113672d1b97037.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 7,
+			"column": 0,
+			"character": 76
+		},
+		"end": {
+			"line": 7,
+			"column": 20,
+			"character": 96
+		}
+	}
+]
+
 === 525 const_shadows_each_3609/an_unshadowed_index_read_keeps_the_callback_parameter/b31358207816e029.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33727,6 +35206,24 @@ export default function _6c9b0ea19c14243($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 376 const_shadows_each_3609/the_shadow_does_not_outlive_its_block/36c9b0ea19c14243.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 111
+		},
+		"end": {
+			"line": 7,
+			"column": 27,
+			"character": 131
+		}
+	}
+]
+
 === 289 const_tag_missing_equals_3246/a_body_that_cannot_start_a_pattern_reports_its_own_code/5da8a1932277557c.svelte	error.json
 {
 	"code": "unexpected_reserved_word",
@@ -33775,6 +35272,24 @@ export default function _d4bcba1e8b8f964($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/0d4bcba1e8b8f964.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 31,
+			"character": 31
+		}
+	}
+]
+
 === 272 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/2690b5138e4c639e.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33791,6 +35306,24 @@ export default function _690b5138e4c639e($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/2690b5138e4c639e.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 24,
+			"character": 24
+		}
+	}
+]
+
 === 296 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/3732c06fd657cadc.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33807,6 +35340,24 @@ export default function _732c06fd657cadc($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/3732c06fd657cadc.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 31,
+			"character": 31
+		}
+	}
+]
+
 === 293 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/583cd9cafb252fb2.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33823,6 +35374,24 @@ export default function _83cd9cafb252fb2($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/583cd9cafb252fb2.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 30,
+			"character": 30
+		}
+	}
+]
+
 === 274 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/774ed625e475d9be.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33839,6 +35408,24 @@ export default function _74ed625e475d9be($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/774ed625e475d9be.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 26,
+			"character": 26
+		}
+	}
+]
+
 === 281 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/77ef980ee8416190.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33855,6 +35442,24 @@ export default function _7ef980ee8416190($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/77ef980ee8416190.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 30,
+			"character": 30
+		}
+	}
+]
+
 === 395 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/ae9d5f5cd26cb396.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33872,6 +35477,24 @@ export default function Ae9d5f5cd26cb396($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/ae9d5f5cd26cb396.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
+		}
+	}
+]
+
 === 289 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/d34bf141d3704504.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -33888,6 +35511,24 @@ export default function D34bf141d3704504($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_missing_equals_3246/a_const_tag_with_an_initializer_still_compiles/d34bf141d3704504.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 28,
+			"character": 28
+		}
+	}
+]
+
 === 223 const_tag_missing_equals_3246/a_const_tag_without_an_initializer_is_a_missing_equals/7780b642a40c9c30.svelte	error.json
 {
 	"code": "expected_token",
@@ -34128,6 +35769,24 @@ export default function _0d467652b200964($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_multibyte/multibyte_const_lhs_client/10d467652b200964.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 27,
+			"character": 27
+		}
+	}
+]
+
 === 293 const_tag_parse_error_3691/a_bare_sequence_initializer_still_reports_its_own_error/240e2dda67c04b94.svelte	error.json
 {
 	"code": "const_tag_invalid_expression",
@@ -34162,6 +35821,24 @@ export default function _a14414448fa7ac9($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_parse_error_3691/a_valid_const_tag_still_compiles/1a14414448fa7ac9.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 10,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 30,
+			"character": 72
+		}
+	}
+]
+
 === 309 const_tag_parse_error_3691/a_valid_const_tag_still_compiles/2220be5005e2b86e.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -34180,6 +35857,24 @@ export default function _220be5005e2b86e($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_parse_error_3691/a_valid_const_tag_still_compiles/2220be5005e2b86e.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 10,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 30,
+			"character": 72
+		}
+	}
+]
+
 === 307 const_tag_parse_error_3691/a_valid_const_tag_still_compiles/4c354b41cc2c6f51.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -34198,6 +35893,24 @@ export default function _c354b41cc2c6f51($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_parse_error_3691/a_valid_const_tag_still_compiles/4c354b41cc2c6f51.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 10,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 28,
+			"character": 70
+		}
+	}
+]
+
 === 308 const_tag_parse_error_3691/a_valid_const_tag_still_compiles/f245e4c9da48fbbd.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -34216,6 +35929,24 @@ export default function F245e4c9da48fbbd($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_parse_error_3691/a_valid_const_tag_still_compiles/f245e4c9da48fbbd.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 4,
+			"column": 10,
+			"character": 52
+		},
+		"end": {
+			"line": 4,
+			"column": 29,
+			"character": 71
+		}
+	}
+]
+
 === 223 const_tag_parse_error_3691/an_unparseable_initializer_is_rejected/0dc5dd56714c83ad.svelte	error.json
 {
 	"code": "js_parse_error",
@@ -34424,6 +36155,24 @@ export default function _b289aa16e0b71f6($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_pattern_pin/h131_const_with_multibyte_default_compiles/3b289aa16e0b71f6.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 29,
+			"character": 29
+		}
+	}
+]
+
 === 287 const_tag_pattern_pin/h132_pattern_default_is_preserved/6bb4edc145b28f87.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -34440,6 +36189,24 @@ export default function _bb4edc145b28f87($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_pattern_pin/h132_pattern_default_is_preserved/6bb4edc145b28f87.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 35,
+			"character": 35
+		}
+	}
+]
+
 === 324 const_tag_pattern_pin/h133_object_rest_binding_is_destructured/f77461e54be98ab1.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -34456,6 +36223,24 @@ export default function F77461e54be98ab1($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_pattern_pin/h133_object_rest_binding_is_destructured/f77461e54be98ab1.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 1,
+			"column": 51,
+			"character": 51
+		}
+	}
+]
+
 === 321 const_tag_pattern_pin/h134_computed_key_does_not_shadow_outer_binding_ssr/2f78a7e9388a160d.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -34474,6 +36259,24 @@ export default function _f78a7e9388a160d($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
+=== 375 const_tag_pattern_pin/h134_computed_key_does_not_shadow_outer_binding_ssr/2f78a7e9388a160d.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 41,
+			"character": 41
+		},
+		"end": {
+			"line": 1,
+			"column": 78,
+			"character": 78
+		}
+	}
+]
+
 === 155 constant_fold_value_type_3027/a_fold_keeps_the_operands_type/026d34f978e73bea.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -35615,6 +37418,24 @@ import * as $ from 'svelte/internal/server';
 export default function _01910e95e7f858c($$renderer) {
 	$$renderer.push(`<div${$.attr_class('container svelte-13usfnm', void 0, { 'dragging': x })}><i class="svelte-13usfnm">x</i></div>`);
 }
+=== 340 css_amp_compound_keeps_its_own_constraints/the_constraint_being_satisfied_keeps_the_rule/001910e95e7f858c.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 23,
+			"character": 23
+		},
+		"end": {
+			"line": 1,
+			"column": 41,
+			"character": 41
+		}
+	}
+]
+
 === 101 css_amp_compound_keeps_its_own_constraints/the_constraint_being_satisfied_keeps_the_rule/203698f4b5c7a436.svelte	css
 
 	.container.svelte-1t49i27 { color: blue; &.dragging { i:where(.svelte-1t49i27) { color: red; } } }
@@ -35891,7 +37712,7 @@ export default function D29873c13781d225($$renderer) {
 
 === 84 css_chain_ancestry_guard_1735/selectedcontent_ancestor_chain_kept/f2d1796fb88d00e5.svelte	css
 selectedcontent.svelte-1p7nkz2 > .a:where(.svelte-1p7nkz2) { & + & { color: red; } }
-=== 424 css_chain_ancestry_guard_1735/selectedcontent_ancestor_chain_kept/f2d1796fb88d00e5.svelte	js
+=== 428 css_chain_ancestry_guard_1735/selectedcontent_ancestor_chain_kept/f2d1796fb88d00e5.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function F2d1796fb88d00e5($$renderer) {
@@ -35909,7 +37730,7 @@ export default function F2d1796fb88d00e5($$renderer) {
 		true
 	);
 
-	$$renderer.push(`<!></select>`);
+	$$renderer.push(`<!----></select>`);
 }
 === 39 css_chain_ancestry_guard_1735/snippet_render_site_ancestry_simple_chain_pruned/fcead38fb7f4db99.svelte	css
 /* (unused) .foo > .a { color: red; }*/
@@ -38875,6 +40696,24 @@ export default function _a275304b7702a2c($$renderer) {
 
 	$$renderer.push(`<div${$.attr_class('box svelte-x3m1v7', void 0, { 'active': on })}></div>`);
 }
+=== 340 css_nesting_class_directive/nesting_compound_with_class_directive_is_used/3a275304b7702a2c.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 2,
+			"column": 17,
+			"character": 49
+		},
+		"end": {
+			"line": 2,
+			"column": 34,
+			"character": 66
+		}
+	}
+]
+
 === 60 css_nesting_class_directive/nesting_compound_with_static_class_is_used/27b816c08b8d2012.svelte	css
 .box.svelte-n8n2ln { color: red; &.active { color: blue; } }
 === 168 css_nesting_class_directive/nesting_compound_with_static_class_is_used/27b816c08b8d2012.svelte	js
@@ -39910,22 +41749,6 @@ export default function _ab4544ed560e35f($$renderer) {}
 		"line": 3,
 		"column": 8,
 		"character": 26
-	}
-}
-
-=== 254 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	error.json
-{
-	"code": "css_expected_identifier",
-	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
-	"start": {
-		"line": 3,
-		"column": 0,
-		"character": 25
-	},
-	"end": {
-		"line": 3,
-		"column": 0,
-		"character": 25
 	}
 }
 
@@ -42692,7 +44515,7 @@ export default function Ab89d597d044422e($$renderer) {
 [
 	{
 		"code": "svelte_component_deprecated",
-		"message": "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
 		"start": {
 			"line": 2,
 			"column": 0,
@@ -42737,6 +44560,24 @@ export default function _8a4a7ebf367484d($$renderer) {
 
 	$$renderer.push(`<!--]--></section>`);
 }
+=== 320 css_wrapper_sibling_desync_1708/svelte_fragment_scopable_child_keeps_sibling/48a4a7ebf367484d.svelte	warnings.json
+[
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 2,
+			"column": 6,
+			"character": 60
+		},
+		"end": {
+			"line": 2,
+			"column": 67,
+			"character": 121
+		}
+	}
+]
+
 === 59 css_wrapper_sibling_desync_1708/svelte_self_scopable_child_keeps_sibling/22665086cc9899ef.svelte	css
 .a.svelte-f8ifc2 + .a:where(.svelte-f8ifc2) { color: red; }
 === 742 css_wrapper_sibling_desync_1708/svelte_self_scopable_child_keeps_sibling/22665086cc9899ef.svelte	js

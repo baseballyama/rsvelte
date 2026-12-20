@@ -13321,9 +13321,9 @@ world</pre>
 
 <p>{(x as string).length}</p>
 
-=== 101 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 138 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | <p>{value as string}</p>
     |          ^
 
@@ -13339,9 +13339,9 @@ https://svelte.dev/e/expected_token
   let x = 1;
 </script>
 
-=== 133 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 170 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
   1 | <script>let x = 1;</script>
 > 2 | <p>{x as string}</p>
     |      ^

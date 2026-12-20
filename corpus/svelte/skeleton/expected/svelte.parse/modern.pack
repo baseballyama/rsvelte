@@ -372,7 +372,7 @@ f4491193c329827204010317baf3fa2f1d69287fb13c6923e757ee98721a8ea1
 904c7993fbf4d739f09d252f6560478bbcec0e8970df68192898d4b7109336ca
 
 === 65 packages/skeleton-svelte/src/components/locale-provider/anatomy/root.svelte	ast.sha256
-30bac11936121aaf78ac6e8ac79d08d2d47ea610ff292feb266224a48212cb8c
+f2240b487341c2fcc74ce46eb4a01cce61fb381085ff4f2a9da9362664f609f2
 
 === 65 packages/skeleton-svelte/src/components/marquee/anatomy/content.svelte	ast.sha256
 80bcb421c314ebd27879f80ca7001be93b7ac25c5330dc266514173153ac4637
@@ -465,7 +465,7 @@ ef16163ed5cf5a1b917805089066db5721b6a02805ace8d77f68e78631df2720
 9a903e214549bdfe8f8ae72ff38e121511363c49035ff643d18e113061db6e9c
 
 === 65 packages/skeleton-svelte/src/components/navigation/anatomy/root.svelte	ast.sha256
-e905264f7bf4c5666261c2c00ea6bf886f64a0ad14d551b1d7f2880e3bb80f3e
+9d7546a7ca8aad7d6d49ccf9175f754c51da89aa9941de467b8ede64da891df8
 
 === 65 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-anchor.svelte	ast.sha256
 07f50cc6605cfa8a7666b758406e6e5368c9de3998efbc60a8c40b3361f0bf84
@@ -540,7 +540,7 @@ c48e9d51712900f5a9700793e857affe169a54cf57ce61479899b4d932501f7d
 c73d96c43391f3da337f48413e6ebeddeaca29bf78bbaa80c2cdf2147eccb599
 
 === 65 packages/skeleton-svelte/src/components/portal/anatomy/root.svelte	ast.sha256
-a669c33ee3eda1f001967392eea82d199c5422b42d94f5ee4fb8f6f9eadc6b44
+fd2eb8162bf60f273151349564520b339a44eef01c6e8c12e784e2e8efb68766
 
 === 65 packages/skeleton-svelte/src/components/progress/anatomy/circle-range.svelte	ast.sha256
 a97402399894b650a8b9a249d7f660930a53152eaf03b0afa4d3cc7ef1078d91
@@ -600,7 +600,7 @@ ec9d9680cf373895bfa008249b2d5c975bb1c39cb9a5790be459d24fc9698220
 6682aee237aad8849c1f53ac0e33d97389a6c46afa07bbfc1a6a18458b1ffc73
 
 === 65 packages/skeleton-svelte/src/components/rating-group/anatomy/item.svelte	ast.sha256
-77a1d9b8f1f03bba814cb4c991fc82163e158562bc74b6cc6d15267fa3a9d40a
+9df8acb09ac26de9dbb39cc6d6308fb475178809508b1fdc37664d9bbc39db68
 
 === 65 packages/skeleton-svelte/src/components/rating-group/anatomy/label.svelte	ast.sha256
 33009f21570728ef75b924af79bd1cb39a3e29ace09362109f198c58928eb066
@@ -873,7 +873,7 @@ e9c35572c02a19b42abef243973adf43b918d6720deb61dafa21ee4e5255f607
 ccca7fd53d6dc89c58814cc398c12e86fa9ca723eba9c0c93e7cc3861e275d21
 
 === 65 packages/skeleton-svelte/src/components/tree-view/anatomy/label.svelte	ast.sha256
-dbb8e25a45be6ae38f16ed1642a552179777ad5c37e17612cd576744176c8f52
+33b6621e467af736a3830bd755eab53e2afee5047d6bec9ca568bdfb146ba864
 
 === 65 packages/skeleton-svelte/src/components/tree-view/anatomy/node-context.svelte	ast.sha256
 ff8fb16a94911f41bafe5fe549a5805e7f6b706e99d1e0112c79789b59211c94
@@ -1845,7 +1845,7 @@ d0ea3bbc8a835d087999600f240569f1e905f89e5217f717dee5f8aa6c70978a
 2a09c36f80b5321df7afe4a86b39b03f87a3490450781c197d7063d9ae982d17
 
 === 65 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	ast.sha256
-61647af81a0823aa3d4fe9332c91b9f41441f8b56621bb1bfaa34f4e9a1d5bc2
+a6f2ef7d7fab3ff7f97a465b0e565d0c0158990f37c5bc38c5b323d302d8cfb5
 
 === 65 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/page.svelte	ast.sha256
 2490a003419eca0bcff64fd4b95ee7dbe61fe019452767b3c769d4d94ba362a1
@@ -1938,7 +1938,7 @@ fce4c44bb1782b44468c4e7d7a58f0bf28cc6c3945e321d85458620b23fe4594
 ab22b962c0fe27cc16716082063e6920e1c00d1ba533fd703d923b7acf2acf0b
 
 === 65 sites/themes.skeleton.dev/src/lib/components/common/CodeBlock/CodeBlock.svelte	ast.sha256
-7ef910e1f6298b163f5cad17068b796fe77f42e095eb6cdcb7168f9be2a025d3
+f1d197a23261aa671aa6c90ad137388a1d650404e131636ad0dc55ec162e7aa6
 
 === 65 sites/themes.skeleton.dev/src/lib/components/common/LightSwitch/LightSwitch.svelte	ast.sha256
 8559fc0461400dbb790dcaf669cccf2fec02e9d8d7bf72fac6d8887ec71fcc44
@@ -2010,5 +2010,5 @@ fa410073159aaae29daf5189085d0852f07b22da07a9daa6c1f1ca3d08e81862
 63681e6b98605e08457f5761499ffcdbe8f6df9a9faa3cf3df4c2dddf4568c90
 
 === 65 sites/themes.skeleton.dev/src/routes/+layout.svelte	ast.sha256
-c8a17275661d0fd989353abfaf0e54a014856b85b093e62ce817a923eb67c812
+7e3605076ec608f2bd5a3a47f26efe6045b7d2c9f381c841d0f6b1b1b2e6e132
 

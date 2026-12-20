@@ -447,10 +447,10 @@ ef2e83502f01040399437570fbbfad01e7cbb3b4c99e04a61902dd54448dc137
 3f1191905f275fc34420367b40c36ea5d87714c3bfd35eb1607eadb2c32c383e
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/4-indent/test01-input.svelte	ast.sha256
-282c3722f55c1ead6f9a88c78719a5760fdcac2ea75d7e8faa58e90cb6f81200
+3a561d5e196d45e32c9a57f2dc077d636bb9a05ddb7eb5e1627c08bfd553a85a
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/4-indent/test01-output.svelte	ast.sha256
-55d259e9d3a21e95fec591b855d8ed2224ff07cd854435bf37fcbef81e26c27d
+bdee676a9b33c3d0908a3a8163b8be94c6ddbd3e356328c996f49fba051b8652
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/align-attributes-vertically/attrs01-input.svelte	ast.sha256
 70e4c0d3e2125771a27459cf8847e1f0a6b892992d59054803605d7c442fc353
@@ -465,10 +465,10 @@ af5ca7288051bd9e4dd747c658126d430ab8509ce9865993ff7721c3b3400125
 0d31d137d5708bae4ec2987dacf498d04c37485878ce6567817e36cd8b147159
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	ast.sha256
-5b7224a70aa77bdd7e0262861e6540c3a4e99605a764850c2eaa04f0439d6fbe
+bb613a25a7280848f7a3a6d7ea69073e5dabe58d1b31100131b8f363cb510227
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-output.svelte	ast.sha256
-0d7828d9655bcfb1d0da9cdeb588a674b637619e0a740184dbed21987fbc124c
+2e6a40c7e5ee207a862cc67c9ff0290213a461796a1d7fd6aacabc8750d123ad
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/html-text02-input.svelte	ast.sha256
 7443b0e8b22519b01b67220f346774e5bf98ff169ce14693d68b0141c2da3f4d
@@ -477,220 +477,220 @@ af5ca7288051bd9e4dd747c658126d430ab8509ce9865993ff7721c3b3400125
 e76a1dbf467da1e37d21a41b814a184a56a9a69fe29be5b81e25f56ff6050ebb
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/import-declaration01-input.svelte	ast.sha256
-3ed12e052bdfc0ac7b9a98afa4cb383e79382a8d43cf8aeeeceb1a3c6fce509a
+d75761754fa4baaa1cc14fcd232a6fc3ae0d40d38f22247fdb8838d3329b8e6b
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/import-declaration01-output.svelte	ast.sha256
-215ca29ef61060a05bf8fc64980a805bdcaa10becdd052e826a73c56507aca1c
+fddcfd5e6c837e0fe8deb83758e9003d979c6de5c9b8d97a4c7cac0e05e63e66
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/indent-script/indent-script-input.svelte	ast.sha256
-d6066f488e99dd14cdcff94c08fc1bfa9c0371259851ead6e4c162c98c83c669
+c783d76b817d0b8a3cba61a76289a557482671d173baa17774aa5b48fdf1eef1
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/indent-script/indent-script-output.svelte	ast.sha256
-e9d3963bfc119762c530f5a793f09fb75bd3be4074836412c2621263aa76947a
+dbb67ee4fa86dae0a8698b13d96a13d828a6a1f2a3d972f2b7e600a12e3e15f7
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-array01-input.svelte	ast.sha256
-de8de6cdac9bd7bc15f82e53fbe6388c6ae49107412e4873933afc699739eaae
+ff3f92c91d9443199a50abecd6e03b47bb4cb9d363318b481d08f39b9e998574
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-array01-output.svelte	ast.sha256
-899c8d0bc72f87a569d270225247255d3ca3755c0c13478bbee3f46b7e54fcd0
+d11206974dbcb82c27cb15293573eb763c5d91a458a8969f2fde552a0d270c42
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary01-input.svelte	ast.sha256
-65328b2fdad73a2591273bb4db7900674aea9462bf60fce82bd10c75ff12ec61
+505a1eec8e87aa605af178be92587dff2b90a3f603830d9cb0d25ca3f8b58071
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary01-output.svelte	ast.sha256
-cf8fce8ff659ded61661fe2183037b8504339e33adb346fbffdba1659819873b
+e79c54e63c08370332a83086d52101657f5c5a66d724857b4c6cc2ff5a4ed1db
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary02-input.svelte	ast.sha256
-0c4cf2b5b3d282ffb619941f3d7fc8e203e02b190408b6ae40dc15c3eb900727
+5c8a240f1dd5a90dea3979f2a822be6bb3131f23a762a8c3b0316d78c141505d
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary02-output.svelte	ast.sha256
-cc9d72f6de20d6fb6c96229a6f9c4377e0561983f90f12bc5e53c4c48040e6a9
+49c5399678200887a54151a897f050abd24659f75640083e1b0ad0180c84d6c8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary03-input.svelte	ast.sha256
-b91fbb69020119cd888ffd35a0970f152fbaf4ddd1c33983221e838cb4b34879
+3b677d6fe126d5be309103cb311c9e13ab48ab08727561c5ee074f238fe804fa
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-binary03-output.svelte	ast.sha256
-576bbc3dcb830b75f3f36d1960d665768c23f355fb1d99099bf3da5cc2ce3a26
+5c1b827605e3cd7fa4812f4510e93a85feb3a932367f683c4f48dc1a5ef52437
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-block01-input.svelte	ast.sha256
-b6f1084400a6bea800a96bd1ae5c6e17e21de34099d4065454b671d8342e4cf7
+47aea28b83845b690042db5ab5d96d7fc6c8236de7e76cef7f1ce076d031ee6f
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-block01-output.svelte	ast.sha256
-1d11fcacaf744649ed3ca054488776e8fe87af50d445830d50e98fac9e35c48f
+31c3839a7376fb75fe7d8654dff0ff80cfaf8e291131f21cb8e05fc1be332e53
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-break01-input.svelte	ast.sha256
-826d728e9e3cc62b208a02256e6eb420f70d197d6044c6d6a7722c06fac916f1
+7ac6d2faf401d659126e1f1c8f1d3b146ab83096d8988f5b095ddd9442076d89
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-break01-output.svelte	ast.sha256
-91a44c57afad7d66af3fea8c9c1d3b8f87a34ca476d63e673f201aa1776324fd
+b0b55ed7ce388950147399787cf6e810bb2ad3037800ba9e42407d1cab373e93
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-call01-input.svelte	ast.sha256
-3c717c912aabe575b69ed915ec02f90b85eca38b6461bee206254c0a44d989f3
+e3411c2d97c536b23587aa517b8c7a78d1bc6a3c9f71e46036d1c741290fbc3e
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-call01-output.svelte	ast.sha256
-07e618c2434d073ff7e37eccffa70782d648f3ecf6dd7d2a5c8ce7ba0dea1980
+e1ca294cc741ac6f2aa7b6625f0daef54300d79dec43d971512303fff27d3905
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-class01-input.svelte	ast.sha256
-45a74da80f6aa39f27dd85a8d41ae830616f010250a1850ac17b63b89b47a8c6
+53c833d4cba748129d4ab0e57914c44d5d31dde1b41571c76484bd031ecd14b2
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-class01-output.svelte	ast.sha256
-06d60de1e360a02c46cac6b95cb1958f66845e77dee31d5c6d3d4fa893186de7
+b2edff7c3ec2b441610c335961a7ac5158a681797454e7cdc81be8b9937923df
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-conditional01-input.svelte	ast.sha256
-26dfdc421c4325a20c814135f3dd9a2d56f1cb1352eb2115a53e72f54f2fda8c
+b8292dbbd72c5ab59de9fb2f49db4dca7d6957e80b7cdec2ccf2523cff8f528f
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-conditional01-output.svelte	ast.sha256
-a0c49263408ff1e720bac997ef5c7eb6c126aef18f04329a6623f8cdb965a5e8
+468f39be06e2a30a05ffda6df6e358aa3a418aef13474175f543ad3f2c0b21a4
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-do-while01-input.svelte	ast.sha256
-7a89f3a79d31cb957e412afcb85382d92955510a1d86e1721cf059b3168ceb3c
+b53c5e2734d2ee616185341557bc214ba57197920f5b1c546ee9bc6875723fec
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-do-while01-output.svelte	ast.sha256
-57c4373a600715bbd0f86ee5d7b218f7b2e5506f2f6a7cc1badeb7fa09524fbe
+711ba097710446c49fee92e830646cca838a0df75aec0711a0334f136c2a5697
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-input.svelte	ast.sha256
-8b9f3a0c64487fdfe9394d7e2949a2d9c6621cd7c071f9c10a09cd90835eb96f
+13635e47b5a781b3f0092432d4f2b09880c0ed17eb46907fa4209a9a649fc3a7
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export01-output.svelte	ast.sha256
-1c2c8ca11295181b669649a57c629f987eeb773ad1e80b5256c79bf29f938d87
+93c0bf9af8b73846e1830f65e92f3579192e7fe440fdd9e3467dd254da64acb5
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-input.svelte	ast.sha256
-bb55ebd6d59608ff7f7395dc7b0943883883dc93fa59978906fb07b0bc7d0b95
+127c4fa2634148473349866b4ffb211d8d7790277cd2cca064b67ab7b3e58fb8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-export02-output.svelte	ast.sha256
-2c69a31228e199f62a922b37a173b6f175d54244ff5017c0c80b5431eb6db15b
+92f818075cea251fce79235fa259854c35ef617e16585a88fc6e8df4b044d0d3
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-expr01-input.svelte	ast.sha256
-7a75df2288bea0b9795120468a6e2e87d9ae51b7a83f94259d19648ccde607d0
+7bb82d8f2c84185102045e8027861dd256a6eb61da3ff5c55ade31cc7cdd826a
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-expr01-output.svelte	ast.sha256
-7139f1568390b59dfd5741f629631f2438aa73085f81e766d1597078ae0b3873
+f8d2b7c215fe2afdff70fef331a3363d9a22e58d344b1256eb27c6871a490cfe
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-for01-input.svelte	ast.sha256
-d100e415be41ff7c8fd2a0294917c6f375aa00abb6263b90d19cef685d67c1fd
+7ca4b9a0293c130f3ead3dfbaf2ad0cf496516aa457e6af3c411b3a850a8be4a
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-for01-output.svelte	ast.sha256
-d9dfe3e1d3bfd8e6aabed43f0ace918228215b6ddbffd7f4a9f7fee08e83ad5b
+78065b7a674bfed9328dbc5e325037913ea807e0349a31cddb064edc18186da3
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-function01-input.svelte	ast.sha256
-4e1cf00750450a4e596ddb03d83991028c0dd765dee9445c94bd13732bdeae89
+9ab857e71d76a58e6449998226ec89cc594e22e1a992865a2f329b70b0b2349d
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-function01-output.svelte	ast.sha256
-26afd9fc6f4b7a59457bb1a55e6236cef506badea7774a6c3e1686c10aa7921c
+87e74a54f2ba1efe22feb9cd7893627bae94fcc1d927cdcd6bba79297f453167
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-if01-input.svelte	ast.sha256
-b8fe058e00e8fe93668b53543acb99dfa40ab1cf65ceb86c17ea79cd453a8bd4
+ac9c391f257b5b05ea411cbcf5b59e88899b5de4c4e3793b1abe0c8c3810a252
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-if01-output.svelte	ast.sha256
-61f885569dfd7d650e101440e48526d5b1ec13738e2280c119ff8d16495c7278
+f21232d53a8c5b3566f9bc3e204a5be5e28a4e59d67c42b1dac8c9aa0c0ed0b0
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import01-input.svelte	ast.sha256
-2e003899f79f34ef65d882c5e888a99385f2932298bea9d8acd3efbc2ea2bfc3
+63a6dc12c325a223fc78c00c2a95a2ba6fefb17c3fc81c840a4662ac9b055786
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import01-output.svelte	ast.sha256
-70d4b2a174d2fa4f7fc01822578f4b7a45d03e9c62fbaff0805a86224e991159
+1a7ad8bc7d3f997db48eeb68c1370c83a170f340f4e46bff72eb370019a52da3
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import02-input.svelte	ast.sha256
-ee806618cd32559ed2cd22046a6d23a79ccf699077465577a3705e6eff826783
+9ef969ec31a5bc2f28d06bf2948c550b03b848aa094e5db08fc8fb37457ad006
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-import02-output.svelte	ast.sha256
-48e749e293ddce25d94b1194960146309de28cab233a5e727483a6ea118cceab
+0914fbb673dfb512f9297cd7147460bc4a5d393305472deccf17886b38751472
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-member01-input.svelte	ast.sha256
-bb677d5e995c5312e8095dc0465633cd0a4a5c6ab7322cc961897bdc13bf86bf
+31176990b1932d4224cd9541fa183537bc7fe76402c8900438ddc6a0d27d99b6
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-member01-output.svelte	ast.sha256
-0e4bb2db48cb1faefb428eb907dc7cf7b3f4a28991e8c864e11d71830e505bc6
+1f4dfe367a1700640ab7a0b3cd84f914caec0102f068d639a09adcd01ae8661d
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-methods01-input.svelte	ast.sha256
-7f16e6b14f82eaecbb168bf0cd622753bb7ecf326e59658bd78e5a2b978fd93d
+c27602ab3306f3a524a47df6d16c6d8d3ff3b4e2829df05e1afdb34a1b6e3968
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-methods01-output.svelte	ast.sha256
-300a43a0b7f8fe63f0d758647f059600a397d14623a4ca875bcc8676e5c85c9c
+7a289d138214177c7304e53316eff5820abc6af92c5a0a684117bb44a34517bc
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-prop01-input.svelte	ast.sha256
-f7bb4deb7b479b7a44ad1f5c1ae679debb7d98b171d363f864eaada1be93ad2d
+d30af189797ef918bf37a88c35d80a2799d8ab352d931fc0bf6367ea7d7581c1
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-prop01-output.svelte	ast.sha256
-3d188fa580c5aa81fc90a9244d733fa718ca4d9ebb3876b4d5263f03351ba1be
+27c6b5763d1bbf44140901b78ef9a7df67595cea48c399de3c5ecfac4a57a18a
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-switch01-input.svelte	ast.sha256
-d055cfa703357395754a86cf243de6e16b7f272958427804a010a920a2c49615
+0d3f4377901f03f7b703df2fcc2f9dd1836a935b8ef2d7bec8533a35ccc995a7
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-switch01-output.svelte	ast.sha256
-6699cd657fb17f4bf0809d156f809e47b147132622b29ea499da1978f39dc9b7
+f42a695cb7e84e104c862d8b8882991571e19a12ec763d8bff00404cb9cd3744
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-try01-input.svelte	ast.sha256
-a22cfc4793fade0b812a90ceec2ada9c7fa5d0dc2914a359e1bba0bef7bdb4c6
+7f8e860d707cb7b37179311994c0f3665b7bbb4d253112796c202ea1fb553b42
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-try01-output.svelte	ast.sha256
-bb89cb6179f19d1097e6005ebbcba7125c175fc60b03d2e34181718d97bd0134
+9bef4056e7f229b6d3add9c5941c3f3e9253f83a28743c87a28bf263f7769f63
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-unary01-input.svelte	ast.sha256
-aac55564e437290a27a51abfe6cbe04398e4fd28ce27cc293f2c680c64fb9f58
+b2a47c2a37b10aee03213929a52bb98742f79ce13b3ff689323bf627e46ce112
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-unary01-output.svelte	ast.sha256
-a2ff4f2fe9e21c98421690a31897ff84eeecddb6642b67a39cad014f365705dc
+2737c34b1d087d69433942879f11d0b5b3f7350fae74db9d30f4302099a99fdf
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-yield-expression01-input.svelte	ast.sha256
-ca97f036a721be415f154991d2659cba5486f3a214d376235c7793867f9a77a0
+01e4b30fa36d70a6852d7df459fc86b90ebbb3eb31631cdcedcd470b3df41936
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-yield-expression01-output.svelte	ast.sha256
-23e1654b289f1548d73703a7b06d7d6da42ecd97804e0d2bede4f140b9455e44
+2188a2235ae89387e304324a6ab235587fa7d575d6c4a7e9b71131e0f25e0b0c
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/style-directive01-input.svelte	ast.sha256
-f417d64835d288e64795c003c62e8a3be626343e596cb2e43fc80a12637da72a
+675987d6996cdc9080664517254fa5989f0c157abe6cb302eb86d92dcd1bb17b
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/style-directive01-output.svelte	ast.sha256
-9612c0aca7d267495fbcf04024ff181f40e4acb4ae00cfbc23ed9f89fe6e04b7
+6dcbac5e643004ca755a25fa9d9723148d830829b31c43359119b49820368373
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/switch-case/script-switch01-input.svelte	ast.sha256
-01044dda701d79a638bdcfcf0204f30b14d98b240ad0d12f131ac5db3d3c000e
+81c6a3f9eb6ffcaf8d4a295a16797b3bac63f45a47fea7448873fbf2002a01bb
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/switch-case/script-switch01-output.svelte	ast.sha256
-5be5ab8e273f63fdf006df6906ffc6cd84ce1377546b945273f32067f184c53c
+ec6691ed013b2b54412bbb0fcd7abde6054286c660be9bcb41752be17683a486
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test01-input.svelte	ast.sha256
-8a892a3eba84454b7602a76dd55ded9f46c85b94fce7a28bf91dcbd27247c2ac
+cfef6c5d5e3522f85383dd784c4e360cd357283d1115ebaa7362ff2f395b8ec3
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test01-output.svelte	ast.sha256
-051e498878fde33f3eaebd4cd1c61ed22f6f7a9facb7472b7a582a6433dd56ff
+8d1aa73b98a499beb1180fcf54ad767d2655ee2f16229422240e41c5a1d233e4
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test02-input.svelte	ast.sha256
-fd3a9c188251d2c5da5e93a7c878d77567326b060ae2dc49c2e0b6ed755207d3
+f200d99aefe2143bb1b618b150bacea934ebae9953b515b6207fe9bb46bc8a13
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/tab-indent/test02-output.svelte	ast.sha256
-25dc30823e0cda92345c4ee67ef66faa250e9cccda0604ddc84bda5b92a76670
+6f29ccc15d7a5a6b597dd4f7322bd36ceea55f2fd47f1468d7a35b377190c8f7
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/test01-input.svelte	ast.sha256
-29e822bb1333d6e02c5e7386e4b024abb51f584c9bec166792aaff1bead07c34
+eb2e544a9198264d2cf904659b01e2fe7838c4686f524b14475d3b4f65ba61b6
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/test01-output.svelte	ast.sha256
-25c374db2644b75e61389f503a96f31beda3663e4aa25109998268ad72b4d553
+ba531b5055be5ffcb820d5eaf5ffc0b9545915d98fa02c9e44178a235eac76e8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-input.svelte	ast.sha256
-3e256311a885d6cb5c766db31f4677e3a922c61bb31dcca538d2b3cc12c8ebdd
+d3784c51cca538d1ca00961cdc584cd6994b436d5f562d6c9a5205367ea6c9c7
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-abstract-accessor-property-output.svelte	ast.sha256
-43a6a7d7be8902fd869f0e741471382b364d9113306329c88682888652724f5e
+3bd52092c38a54cf3f6327fc6cbecafe021a61acd266d50b855629f1e7389a27
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-input.svelte	ast.sha256
-cdb552d228e4b24b19dbde0ba75d621912f42a3247b6d4ca7fdba39c4d3f5b1a
+b693b09a1f4e2da4e003cc3cb2659b91235dbe9056a9ff49fabe011a7ac104e5
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property01-output.svelte	ast.sha256
-f4f3283c7f03e18300b6226315e50e7ccf417b3b4550b8faf6e415eb500b9c12
+8814ad6759e09e8c382a0d56c01dc84b0e744e3969ea43c03ad6a7e5a61d02f0
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property02-input.svelte	ast.sha256
-be73ebcdd30028592300f9b3a3d38f49933b2a7f3fe4bb4415018373d2886017
+e34385e5d4004dd263e208489e63af5219d1ddcea99bcbceaa039b8b7fd020da
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property02-output.svelte	ast.sha256
-fc9528d5ec0f718357ad7845b36d45e1482580f3b551776ef7bab6e3dce6a0f7
+ffb3c5fedffb4e9fcad2aea317043f7715e83e3b054233094e9f155c16e57972
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property03-input.svelte	ast.sha256
-33dcb167b35429bd11e0114e351e9accdaef5891d1cbc3f4187544ef05d9aafb
+0b205ed6496a34b3fb7a06cdabb845e90c0769bf146add50a765518d81da0f5f
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property03-output.svelte	ast.sha256
-ca24b1026005423b6d003987250e2c471369a8c5b4264c97273f7931335db561
+0318e2fce5b06ac8b3c988c6a1ff7d385af5e79f8e4734f66272b37b6e26bf5c
 
 === 311 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property04-input.svelte	error.json
 {
@@ -725,70 +725,70 @@ ca24b1026005423b6d003987250e2c471369a8c5b4264c97273f7931335db561
 }
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-input.svelte	ast.sha256
-ca295041dc075c7a440485ca8838a8e35cdbe4f41e29ba843f8aa77d3ca788fa
+32cb790de1f7ea56d31f899cdd21c8cfd9d2f76d3901b6f2ef575ead79d34495
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-accessor-property05-output.svelte	ast.sha256
-87af1102ebe053e20534ee4765cf659ab586f5121fdfd4d2f7a899a7a735376a
+79f0b8a5634872309024e59c9e33d754ac770de64f867755406f7df055917156
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion01-input.svelte	ast.sha256
-5ff93c2a666e88adcaa6b4e881c676b039410054233e9d078fc48e253a5508de
+f784c79bfe1a113dbda3ee65eed24c22692f58dfaad728dbd2d279f026c8bde2
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion01-output.svelte	ast.sha256
-cdd71c57c566e16c2da6270e8739e3de8c34bcdb79d530abb62ab264af78a9f2
+2ab750b4088da4ccc7abed4bba1c0ce4ecb7f68486b84ee045e5b69b8628eda1
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion02-input.svelte	ast.sha256
-6f46b31c687906ea044ec06df813978ac4d199fe7e20c23739ea80a0bcfd5515
+34d592ad818009da6f92d1db6f013e51e68e228a71dae3199152983fcce0b688
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion02-output.svelte	ast.sha256
-294d18dfd6eae487de644b1f6da1edf0dab34fcf5d457133a5f30f94df2b0154
+31574e5b945169b1b187597056fcbc8a77dca2db622a5d37b0fc6133cd43458d
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion03-input.svelte	ast.sha256
-a9f51c3c69711e7883f8ff4ccd1431b63f6a2fd82cfe8f90a0f1bc82483748ad
+120f325ed8be382aff9ccafb1a0d4df64a15d3f061704b8fdd2e1879728e05b8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion03-output.svelte	ast.sha256
-7eaa3aa3242aa3428225ae76185dd537edd5a3e38157293a338a7bfa8904dba5
+88686a9dd3a9126971b5d07ffab61b484cb45d31b2d8ce97aaf6b6956b1a58ae
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion04-input.svelte	ast.sha256
-200106e368b8e4eaff87b52f91d85713ff6e3618c323e049b487505882245243
+8b6f1a62b0ac37af4b7ea3a58975fc56710fb40d9583c53427c2d6a1b419b771
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-assertion04-output.svelte	ast.sha256
-a3d6e4401510e68a854bca2a04be4237be654c3335a7c18f5220289f860877be
+adde74020017b8e9b53498a48a6506407b3f934f2a0cb693f72714d1da0e3777
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes01-input.svelte	ast.sha256
-2fdb6eec0a1fc1e24c3489687e17e17814621d67d46b1fbe71dbd1b675b2d4c3
+a2e518d2f676aeea9c983d4cc66c4b6280047102b141b9afcb2c7a74c53c4eb6
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes01-output.svelte	ast.sha256
-d74c200bd540477e6283cd6a9beb7078a765861bc227ef26196a3fd20a8478d8
+e36418ec0bae7d180f2a422be183dc73378faedbc9a78aaceb6f042c153822a2
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes02-input.svelte	ast.sha256
-097f1ef1c9e0f623224944ce77122b6df4692f14541f7425a45567e487a86d3f
+57d82aa13248ab6d0e8ab5e269adc096dfa0cb958a718f8daf39e687a30ff4ae
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes02-output.svelte	ast.sha256
-1d7cac6a372efb99782555f495efd4e18a5a8ff7ba6909dabe10e67aba84d3df
+56c2ccfc3e722301686b85ede7dd697d78ef5282a5c76a50d895ab321fe6c437
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes03-input.svelte	ast.sha256
-7335bb953aeec90a39408740eec96291836ab3776b9e7cbf6fd369401831eda0
+d5ba16dbda94d35e5ceff9903c0eca38f68f49d566f2ecbf65e2a618d8466c02
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes03-output.svelte	ast.sha256
-7248902d5521d0766f4dec3a9045005593b95da84c94eaf599c2aa2646d7647c
+0a065e854512a9805ab7eafbd71728f3518feb4f37d71179545498c3118179b9
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes04-input.svelte	ast.sha256
-81dae6e8d40c3229f212cf47cc0c98ae686bea6b4647cd75f78a41c698e489d0
+dac8ef9f71273818a63b8f2a095384b3448632bad8514be8dd2272f4f48e1b1b
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-import-attributes04-output.svelte	ast.sha256
-83bef7d5d085af88072b4ade139a6f58993372efceb664f59fbc391dc371aa6c
+b79a9fe59b79ecdf3819a2fdfb5dd5f2679af666bf40cfeb638d5bcafa66d087
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-instantiation-expression01-input.svelte	ast.sha256
-256223eb9b5868bd174dfe7871b07699a36704bcf5f9fb36bd16795c1562c127
+89e6bbd92316d66e0d14fa5b77838d4ea43214ea695ac0db8682407c32f1f3d8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-instantiation-expression01-output.svelte	ast.sha256
-8aadf3fa7554f570dd53d97b687b01425ea16f6783a0741f46a8e6197e8c236d
+be3295690f162408f0471aa4bea3e9fc6fd31155d0822560cccf62120dad2532
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-satisfies-operators01-input.svelte	ast.sha256
-256cade2fb5627e7bc42e26626c48f14e2571d3c87e83d8f69e2407c76d8aef8
+9ffe0923ae257e8d78cb303518b6632b779aab8ac10eb801f7a922983d0b1887
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts-v5/ts-satisfies-operators01-output.svelte	ast.sha256
-c2d92d0350d9f393c460d9065c30f0166ae88f2b7af04622146c800b63be0258
+9c9b2437802d947c198a690f51aa693060127c5b57b6745de6e96b63ad857a27
 
 === 263 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	error.json
 {
@@ -855,22 +855,22 @@ c2d92d0350d9f393c460d9065c30f0166ae88f2b7af04622146c800b63be0258
 }
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-input.svelte	ast.sha256
-0acf49c8784e0704e93b86231d92869e523187af62a39cf8eb4b727fbb6a707c
+c81262c01ea313c2bb8d151671eb7b403d69eb182fa278bdb7aca13bd6e692ac
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class03-output.svelte	ast.sha256
-09d37bfad357ddff48d3b9799a15582f2c161c1aa6bc923fc4dd5d29d1db9d75
+3a433aed1761924d6a9479366783d0c1c80c2626cf61ac6a1edd0a82ef033fab
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-input.svelte	ast.sha256
-978c8693c7a0034ea3723fbf898eee1679d2dac49096ea87ff2f7edb592f1c0d
+e7ef8e9db09d6d3df1fb87e00a176974fc8d23a02d646c7fc6dcb7e945ff4577
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-conditional-type01-output.svelte	ast.sha256
-90e7aebed365a5adfedf3dbafadc339c085e670c084b63bff5c2037340c141a8
+a711229c1a8f9bbd593194ff4aaa78f61d39bc7f8abfc5461f3bea8a6169c02d
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-input.svelte	ast.sha256
-7d03a0cc5772577a864c19c23988b69b84fd03b649ad6857a2e0e6678a66bbd9
+0cd08d18f04cdcde9b5d9048862839ea6c4b6c711a1030ff88cea06db0fcbe29
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-d-ts-eslint-output.svelte	ast.sha256
-a9aa5be13da9ccd6e3afcca601b4eff765d7a6ef4c5a1bdf15492740116dd690
+5c75fa48d5c9d8bccf62678f70ace618e252988d41ae3760cdcb73b99bf75dfc
 
 === 257 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	error.json
 {
@@ -937,64 +937,64 @@ a9aa5be13da9ccd6e3afcca601b4eff765d7a6ef4c5a1bdf15492740116dd690
 }
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-input.svelte	ast.sha256
-cc35e5815919df04e6922cb1a00604476d87bcaccb24e3b22df1fc8a9799c3fc
+95be662b93778909bb929c41b5eab3e80caa245e247a12893c9a31b7c33b2e39
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-enum01-output.svelte	ast.sha256
-d8143230558aa55b1954e4fcd3f14b9c7ab0aa863f1ff814960ec6e5562dafcc
+18d8f500554529bfe4ac5e12b5e824bf3523f33a9452031e84401b4257ac2616
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-input.svelte	ast.sha256
-2ea8e5551b83797062e6f9c6840f4ba112e7ae32641f5edc85e83928d6093a52
+76bcfe64010969d162e12b91f4e9f01a63d075973e9f121996a6bdd62c56d79b
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-function02-output.svelte	ast.sha256
-357c8994ca53e04d269c141e47c5f85724777f525c1c5b3f10c4d7a0acbb85b0
+4b7a9615ae3807f43c671445c1f8e3794dc5188f83f54131cf8218e169ceb639
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-export01-input.svelte	ast.sha256
-8eb535b988dac7af53de98337d44366869c1d746376fc9d52b6a1375e4b71360
+9c8a545cab5ddb021c450718f47cdd0308fa327bfcf45613918d583fc6dcdff1
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-export01-output.svelte	ast.sha256
-24294f3849cf645f682cb6db6a2881c1dcc038cc6ca2511f42422b9d04b03644
+fecd838b6946758877f0c345694f52259b1bf8e438a94de9d9e747f8d133ec6a
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-input.svelte	ast.sha256
-905df76327043c88f2c61c59c1402b881bf62dcdc109794ad6fc0c8bb3e0ac6b
+e2f8f317afece08a9bcc762761ae2550844372f939e2997eb48b8a0a6794ccab
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-import-type01-output.svelte	ast.sha256
-8a11ba08fbbca6756e21de6d712cb65b46e244ec7cfdee4028dc42e0b789eec6
+def9143d3850b73ecd0b4b0f8813c08a005b86ef338a11baa38a64a358a3295f
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface01-input.svelte	ast.sha256
-ba48a532bb6c66394edd26ca8e9b154eb52945d92eb6d5ed247d4fbbb49e32e5
+a0748ed5ce26b6eb4f7d361667667b65fab710a6e37f8fb6f6a1ed274f7d716b
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface01-output.svelte	ast.sha256
-6ed1f23289ddad92e0b07f447fb55542fa45dc371669d7f66c6141b8dc183af7
+8cde7607f77af87ca6634b48fa17abef00d1ee3ee3cecb636e93460e31348ac2
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface02-input.svelte	ast.sha256
-93b77f7bcd659f9ef60f56e3e08efc263946b050d1d592d32c2a020096f4d6d6
+1ca5728b3f68c841f6a994e58de8fa8c5b40925f7858b6bcfdd62889d090c881
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface02-output.svelte	ast.sha256
-c27fb49bbde8afe2bfaa8ba761b5311f99718d73a8b98e77a2cd9afbfa13fd87
+c46932594f5657d9d8ce093e01f2a7d10c7eff941ef880a4060ab9bc026f296f
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface03-input.svelte	ast.sha256
-c3f88a3a569931e1e90bcef00c1709dd1006099ce6ebe5accd321fd63e3ea949
+1a36b0b20e392e4469a5484b7f990efefd6b5da9fe5cedd4a665188d9bb184aa
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-interface03-output.svelte	ast.sha256
-90fa1d91945577c66097c6cdf3c41f2a233c9634fbdad49ab92af827a9628954
+49dcc3250d93c56e9b0770abf7647e1a00ed5b91b330ab2add4f28d3983c7dcf
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-static-block01-input.svelte	ast.sha256
-1fe0fe05054bc799a1b66337852681e82443a090e5479e17c0d909e89d663f80
+ef5736ade98eb9d72b77c27d13e9cd0081af731e21eab0239d7431f0f6bbbeb5
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-static-block01-output.svelte	ast.sha256
-11e2bcfdc18cc904851ac0e0656c504fa3cf99e22c21658d65289772b7a3bdfe
+fabb98793c51540af36fa3305f9f3b80c057ec00bd0fc5606da567fc5bc0957c
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-template-literal-type01-input.svelte	ast.sha256
-0cefe5bbe53354c5ac23cdf1380329bd1553b9dd07b991a6036dd68eac20c77f
+c7379e3dd91bc09701b345a8a12cf57a6690c37d0476f6d64943ef43976d651e
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-template-literal-type01-output.svelte	ast.sha256
-d151e4f3e4121fb6a53a1823f53eb067710c91f604f20db21394c7d2cd6b8f83
+935914b43e0c110d6d1aca45c9263bfaaa168dc7d39d1079b35d762c256ea466
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation01-input.svelte	ast.sha256
-a821815646b156fae56f0d1da638512999d770c484225610a869c0d9619a1c9a
+20c26306d73816b38e1ab56cc3b50de77bd0908b86decbe3318ea56aae2e6204
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation01-output.svelte	ast.sha256
-ef8cfd634d95b5342e8714689a75a9c0c448d961fb4fc5d93ef1a4a64e46d784
+45ef20fef8d72ae5f61977d3745aac201dc4c849da445b61c04575cf79c5a8ee
 
 === 249 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation02-input.svelte	error.json
 {
@@ -1029,10 +1029,10 @@ ef8cfd634d95b5342e8714689a75a9c0c448d961fb4fc5d93ef1a4a64e46d784
 }
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-input.svelte	ast.sha256
-79c1a2e07832dda9b42cac0014c69407a965f379d0f11b629a3ad2a65b8b290a
+f5ad587a43b7bd3b82348fbddad285334bb5b21817015b7987201c993cc181b9
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-annotation03-output.svelte	ast.sha256
-2a1054eb454127babe4f7c375cc5d55be33f44d1f5434cbb3d12c9e7ae62d0d6
+293b9d589a2e1068cf6e8c64e1da2d5606dd2eee07a4b0679222b0212162365f
 
 === 249 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export01-input.svelte	error.json
 {
@@ -1067,40 +1067,40 @@ ef8cfd634d95b5342e8714689a75a9c0c448d961fb4fc5d93ef1a4a64e46d784
 }
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export02-input.svelte	ast.sha256
-8cb98e843d0c84ab56c4447df78a7cfc27af1130636e809dbd2066838b2d206b
+7be2421a3e78e5ed86a9d87bc53fa12c0610c75bf0a30994719ac5b819012076
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export02-output.svelte	ast.sha256
-8077fe0636671af1634179796add6b98f9fb689a4f2ec0156d1ca58ec14e9149
+94c1bda4f271400296581dc7c156b6d949cf057839aca7790fc3784a7025d3d1
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export03-input.svelte	ast.sha256
-c215dc40aef9a105f6a45fd668b76a93c0402206c041511ce2a06e8eb7f77d85
+297116a5989e209f15d3e4a3590ef9d7c95d2f84b124b3f374a86408528eec4b
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-only-import-export03-output.svelte	ast.sha256
-dcae567690a9f270b647ce3219802766c31be7243dc6ea17d56f695020da7189
+ae4d59c60561c381551f1958618b3d5c68cc64fa3b627001c8be6f48d1f1f8b0
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters01-input.svelte	ast.sha256
-31de0d3e0883cdff557236b846128d5137f98228ddbe2713028bb1cb4868b4dd
+8f4d578fc89ae6504b443ddbbbbf2d800d72cd3f4a6e584075f7e5b2c31c35f5
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters01-output.svelte	ast.sha256
-509105f195b0789c5dddaba526b661efb36b3c6d756d04df39f28f0370ddef80
+53a8f32eff3d5550e309fdf10bc6083d885a967a9560b54b200fd98fc39acd00
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters02-input.svelte	ast.sha256
-33cfd861d4bb12b1abcb2674448f4a379d8ebcc8fbc85370c00f6084c6022d89
+c70414e7b04052b0f2295686c81c66caece0899e936fd8031368480bd6cf3ba0
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-type-parameters02-output.svelte	ast.sha256
-9736af81b93c8e8a224b92285a4f714c0d1057c1917e1bff3a9fd3e09554f112
+ba22b995e63f7b4c9616a1ccef1fcd9968afab4b1f3242ebdedd4a3e3cb793cb
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types01-input.svelte	ast.sha256
-2d14046c6cba8f9945c412e3b54a460a3f34b1ee93363d2b9c30aae074428ad5
+ac4df0d3000c01ef72b96dc8757135fe85074af5e945c9d2de31161c4e5867d6
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types01-output.svelte	ast.sha256
-20b0747b9abccde4755a0e5ae0b8ebaf5177a1dde9130ca6ed358b06b13f6f8a
+237d5fb1712c0b0c7db4758a1a5e540572e642fd0e3fa6635a79afb2d54064c8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types02-input.svelte	ast.sha256
-e5f1b0abaddfd99a755aa279490e9a89f2952851c91560dcc2e762eee2c37e28
+8af565be50cd83b4e07e6d302adb0282afe2536d4e99ef4645a959d7a390eb4c
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types02-output.svelte	ast.sha256
-96da363e83a8c0bce8f1b16eecde4d2d01b8ab47dcbbfc56a0033ede4e894d62
+d887a1c409a317f66990d067bef16a97ce567a5bd5b5bd31313d947e306017d1
 
 === 223 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-types03-input.svelte	error.json
 {
@@ -1202,7 +1202,7 @@ e5f1b0abaddfd99a755aa279490e9a89f2952851c91560dcc2e762eee2c37e28
 af9d8468d006be9f5b26ce565562c1fdb0130fbf1a0c744aa0ce1f522f9e740a
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/valid/pug01-input.svelte	ast.sha256
-9c59c824c1fe487588ec10c944bb8dc14aad14c2159be8052b97b312f3ed3381
+7b281a2da569a38e54f12bd35bb9a05cb093459d714119a76ffc0ec53c5f6afb
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/max-attributes-per-line/invalid/max3/test01-input.svelte	ast.sha256
 56f7375338adea0ca9e7ac025be0cf596d2a0c30fba908161622b4d2e41f3653
@@ -1973,7 +1973,7 @@ c2ee47061aaf2b5fcc734c9aac9a1a4ec8837c6f5b01ec092fc1a398fd5eea0b
 d98528a887e21689c694084b293ba8339e3068503e4637177ab571dc2052ebb5
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-reactive-functions/valid/test01-input.svelte	ast.sha256
-568c1f06b5cab111f810b5c9cde2760156aebacb1f6a9e78de306c138ef5eb3c
+24f7e2a4b3ab937176f681b9f4dbe9835f9d1d4c1d89a38688be2fdae0aaa361
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-restricted-html-elements/invalid/array-input.svelte	ast.sha256
 e062a62fd408e374fde2b06bbf72f0c1ac4563f1ab6879dcccd513884ad7dd22
@@ -2144,16 +2144,16 @@ aa6d2b5c6eb5d22f79d3febbd1c6def21333d003fcb6255abaf881d66fef7953
 29626626bdd9c3a841a2f3e54d05ff325238de24a2ef3b71010460e57b5a92c8
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/ignoreComments/test01-input.svelte	ast.sha256
-00549feefae7ff841299556f4ee86e60d700fb70870ac78645cdb65f977981f7
+f7207667fd46dcc523665449034b2330ebe5ce17a1390e8c0cfc10c7351753dc
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/ignoreComments/test01-output.svelte	ast.sha256
-2caba1c1c455da0d9653691458e9acc439a284ef2e493866209b5828a3cc0bc2
+f868a12090668d4b49533fcf12156902cd05262a69c03f95b687f39a1c2a219c
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/skipBlankLines/test01-output.svelte	ast.sha256
-2bf0b76e3c854948157a7a537fb07c5b2d2b33c03132741dc9a08972ceddbd45
+5fa76d5cb63a79f4a0fa5f3ad6679ef0595fefe96add753f2b7ad7fd3b5e48d3
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/invalid/test01-output.svelte	ast.sha256
-3a70b78e1f63b6de67d6df3c7c34fdee9ba71b6619331e43b7190d4711771998
+5afaf701711ad56f314d74626bf43f0fab76bef0c08ef353833fdf0c321ebdda
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-trailing-spaces/valid/test01-input.svelte	ast.sha256
 f2de54f1fe59631aa19522df11703081e4140228fb660b7bf3863976cbff9cb5
@@ -2467,16 +2467,16 @@ e6dcac2575ebdb451a4749c0aef7fee655e6aaca26a794be90049776dbf42366
 cc1b8753b9029bd49c728fdf78225ad4a2abb337e3f2e5334f42b9cf7894e632
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested1-input.svelte	ast.sha256
-b3d393f803eea30f6b5a57261165619e412853a0ce1e748b648809a7fa8ff2d3
+056a948ced8b8e1375dc9fdcb9b845fd2c8b6183ce979b879311c3218f582635
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested2-input.svelte	ast.sha256
-47d8adc2e820d6ac434911f3fb3a65f6816a6a7721bdf0fd0fd70d603edd607c
+0ba1828e188dd3ed25235149ec3f98b2c5cb06853d38eda533dd0d34bd8402c0
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested3-input.svelte	ast.sha256
-b3e99f87284432ee28b9c8144cc52530d63c54a8a591cdc5f3e50295da4d3af1
+88c09f0e77c7c5b1f6aae6afaa0ca5ca19a3602ef6b8d44e015888bbb80c877c
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-nested5-input.svelte	ast.sha256
-e6e63beedc52c1fbabc5bebd3057cbe4bbb8f16a0c916ae351127a78b71133d8
+e0a1d3cbb67482a4d4fcdba932e9f0a06051a286dd28fe40ef7cfdd5ed0dcd10
 
 === 65 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/spread-root1-input.svelte	ast.sha256
 d965c5ba795cbcdfa57e3a3d234431d84302041c600795029952575428b3c094

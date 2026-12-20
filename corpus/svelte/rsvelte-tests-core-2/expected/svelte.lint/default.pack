@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 746 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/314a4d60357a4221.svelte	lint.txt
+=== 917 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/314a4d60357a4221.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -10,8 +10,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:6 6:14 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:6 6:14 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 800 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/8cd8b5ee8383fb3a.svelte	lint.txt
+=== 972 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/8cd8b5ee8383fb3a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -23,8 +24,9 @@
 6:1 6:20 svelte/require-each-key "Each block should have a key"
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 6:25 6:33 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:25 6:33 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 746 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/9f48ce53b8daebed.svelte	lint.txt
+=== 917 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/9f48ce53b8daebed.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -35,8 +37,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:6 6:14 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:6 6:14 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 747 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/a370fe860a76a598.svelte	lint.txt
+=== 919 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/a370fe860a76a598.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -47,8 +50,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:13 6:21 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:13 6:21 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 678 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/c61efba6485d29b1.svelte	lint.txt
+=== 850 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/c61efba6485d29b1.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -58,8 +62,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:16 6:24 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:16 6:24 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 747 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/d31f446bafd62659.svelte	lint.txt
+=== 919 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/d31f446bafd62659.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -70,8 +75,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:10 6:18 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:10 6:18 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 746 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/d9b6fb7d1002b8a3.svelte	lint.txt
+=== 917 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/d9b6fb7d1002b8a3.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -82,8 +88,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:4 6:12 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:4 6:12 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 746 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/dbc9431f1b0cadc6.svelte	lint.txt
+=== 917 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/dbc9431f1b0cadc6.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -94,8 +101,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:7 6:15 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:7 6:15 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 747 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/e9f5a078bbf7e57b.svelte	lint.txt
+=== 919 debug_tag_static_fragment_3376/a_bare_debug_in_a_regular_element_is_dropped_from_client_output/e9f5a078bbf7e57b.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -106,8 +114,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:14 6:22 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:14 6:22 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 745 debug_tag_static_fragment_3376/a_bare_debug_outside_a_regular_element_still_emits/a6e17bd621255b64.svelte	lint.txt
+=== 915 debug_tag_static_fragment_3376/a_bare_debug_outside_a_regular_element_still_emits/a6e17bd621255b64.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -118,8 +127,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:1 6:9 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:1 6:9 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 747 debug_tag_static_fragment_3376/a_bare_debug_outside_a_regular_element_still_emits/c2ba5e533abb07f2.svelte	lint.txt
+=== 919 debug_tag_static_fragment_3376/a_bare_debug_outside_a_regular_element_still_emits/c2ba5e533abb07f2.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -130,8 +140,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:30 6:38 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:30 6:38 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 745 debug_tag_static_fragment_3376/a_bare_debug_outside_a_regular_element_still_emits/fbc608faf9bb49e8.svelte	lint.txt
+=== 915 debug_tag_static_fragment_3376/a_bare_debug_outside_a_regular_element_still_emits/fbc608faf9bb49e8.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -142,8 +153,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:1 6:9 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:1 6:9 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 676 debug_tag_static_fragment_3376/a_debug_with_identifiers_still_emits_in_the_same_slot/98e1b692cca2002a.svelte	lint.txt
+=== 847 debug_tag_static_fragment_3376/a_debug_with_identifiers_still_emits_in_the_same_slot/98e1b692cca2002a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -153,8 +165,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:6 6:20 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:6 6:20 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 679 debug_tag_static_fragment_3376/a_debug_with_identifiers_still_emits_in_the_same_slot/c0b071e18e453fa4.svelte	lint.txt
+=== 850 debug_tag_static_fragment_3376/a_debug_with_identifiers_still_emits_in_the_same_slot/c0b071e18e453fa4.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -164,8 +177,9 @@
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:6 6:18 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:6 6:18 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 747 debug_tag_static_fragment_3376/nested_regular_elements_were_already_dropping_it/04ab637fec0c90b2.svelte	lint.txt
+=== 919 debug_tag_static_fragment_3376/nested_regular_elements_were_already_dropping_it/04ab637fec0c90b2.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -176,8 +190,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:11 6:19 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:11 6:19 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 747 debug_tag_static_fragment_3376/nested_regular_elements_were_already_dropping_it/1bc56b715200ec08.svelte	lint.txt
+=== 919 debug_tag_static_fragment_3376/nested_regular_elements_were_already_dropping_it/1bc56b715200ec08.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -188,8 +203,9 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:12 6:20 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:12 6:20 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
-=== 747 debug_tag_static_fragment_3376/nested_regular_elements_were_already_dropping_it/796a0c2e6c174433.svelte	lint.txt
+=== 919 debug_tag_static_fragment_3376/nested_regular_elements_were_already_dropping_it/796a0c2e6c174433.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 no-unused-vars "'items' is assigned a value but never used."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
@@ -200,6 +216,7 @@
 4:6 4:9 no-unused-vars "'str' is assigned a value but never used."
 4:6 4:9 svelte/prefer-const "'str' is never reassigned. Use 'const' instead."
 6:14 6:22 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+6:14 6:22 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
 === 974 decl_splitter_comment_brace_2546/a_comment_brace_does_not_swallow_the_next_declaration/d6ed5899688cdb8d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -283,8 +300,10 @@
 3:8 3:9 svelte/prefer-const "'c' is never reassigned. Use 'const' instead."
 3:11 3:12 svelte/prefer-const "'d' is never reassigned. Use 'const' instead."
 
-=== 162 declaration_tag_destructured_state/a_default_that_reads_state_is_not_thunked/29836e69f5badfc7.svelte	lint.txt
+=== 594 declaration_tag_destructured_state/a_default_that_reads_state_is_not_thunked/29836e69f5badfc7.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:12 4:13 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:13 5:14 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 7:1 7:41 svelte/button-has-type "Missing an explicit type attribute for button."
 
 === 81 declaration_tag_destructured_state/a_destructured_tag_beside_another_declarator_stays_one_declaration/91359d3abe6edd84.svelte	lint.txt
@@ -419,7 +438,7 @@
 === 81 declaration_tag_keyword_3692/the_word_class_is_the_regex_one_not_the_identifier_one/c73089ced34bb578.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 625 declaration_tag_loc/a_declaration_tag_carries_acorn_locations_and_a_const_tag_does_not/fd7583d03451a636.svelte	lint.txt
+=== 862 declaration_tag_loc/a_declaration_tag_carries_acorn_locations_and_a_const_tag_does_not/fd7583d03451a636.svelte	lint.txt
 1:6 1:7 no-unused-vars "'a' is assigned a value but never used."
 1:6 1:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 1:13 1:14 no-unused-vars "'b' is assigned a value but never used."
@@ -428,6 +447,7 @@
 3:1 3:15 svelte/require-each-key "Each block should have a key"
 3:8 3:9 no-undef "'x' is not defined."
 3:15 3:29 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+3:15 3:29 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 3:23 3:24 no-unused-vars "'z' is assigned a value but never used."
 
 === 587 declaration_tag_loc/a_declaration_tag_ends_each_node_at_its_last_token/67445fed9cb05d0f.svelte	lint.txt
@@ -493,7 +513,7 @@
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:27 4:28 no-unused-vars "'c' is assigned a value but never used."
 
-=== 675 declaration_tag_template_reads/a_declaration_tag_reads_a_const_tag_and_a_let_binding_through_get/d9eacb41ee119357.svelte	lint.txt
+=== 912 declaration_tag_template_reads/a_declaration_tag_reads_a_const_tag_and_a_let_binding_through_get/d9eacb41ee119357.svelte	lint.txt
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:7 2:9 no-unused-vars "'pr' is assigned a value but never used."
@@ -502,9 +522,10 @@
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:1 4:16 svelte/require-each-key "Each block should have a key"
 4:16 4:34 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+4:16 4:34 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 4:41 4:42 no-unused-vars "'c' is assigned a value but never used."
 
-=== 575 declaration_tag_template_reads/a_declaration_tag_reads_a_snippet_parameter_through_its_getter/8be4789daa39dc4e.svelte	lint.txt
+=== 799 declaration_tag_template_reads/a_declaration_tag_reads_a_snippet_parameter_through_its_getter/8be4789daa39dc4e.svelte	lint.txt
 1:13 1:15 no-unused-vars "'xs' is assigned a value but never used."
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -513,8 +534,9 @@
 3:5 3:6 no-unused-vars "'v' is assigned a value but never used."
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:25 4:26 no-unused-vars "'c' is assigned a value but never used."
+4:29 4:30 svelte/valid-compile "This reference only captures the initial value of `v`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 575 declaration_tag_template_reads/a_declaration_tag_reads_a_snippet_parameter_through_its_getter/c060880027130aa3.svelte	lint.txt
+=== 799 declaration_tag_template_reads/a_declaration_tag_reads_a_snippet_parameter_through_its_getter/c060880027130aa3.svelte	lint.txt
 1:13 1:15 no-unused-vars "'xs' is assigned a value but never used."
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -523,12 +545,15 @@
 3:5 3:6 no-unused-vars "'v' is assigned a value but never used."
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:23 4:24 no-unused-vars "'c' is assigned a value but never used."
+4:27 4:28 svelte/valid-compile "This reference only captures the initial value of `v`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 67 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/3712605b728d84a2.svelte	lint.txt
+=== 291 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/3712605b728d84a2.svelte	lint.txt
 2:18 2:19 no-unused-vars "'c' is assigned a value but never used."
+2:22 2:23 svelte/valid-compile "This reference only captures the initial value of `p`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 67 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/43b60ae94c924ef8.svelte	lint.txt
+=== 294 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/43b60ae94c924ef8.svelte	lint.txt
 2:18 2:19 no-unused-vars "'c' is assigned a value but never used."
+2:22 2:26 svelte/valid-compile "This reference only captures the initial value of `rest`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 144 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/782fc66a80ad8d6c.svelte	lint.txt
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -537,15 +562,18 @@
 === 67 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/d499ca953a1eb81e.svelte	lint.txt
 2:18 2:19 no-unused-vars "'c' is assigned a value but never used."
 
-=== 67 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/ddc3cc0cd3182ef1.svelte	lint.txt
+=== 291 declaration_tag_template_reads/a_read_the_instance_pipeline_already_applied_is_not_applied_twice/ddc3cc0cd3182ef1.svelte	lint.txt
 2:18 2:19 no-unused-vars "'c' is assigned a value but never used."
+2:22 2:23 svelte/valid-compile "This reference only captures the initial value of `p`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 210 declaration_tag_template_reads/a_template_binding_beside_a_prop_gets_its_own_read/10f87b1686027fa2.svelte	lint.txt
+=== 658 declaration_tag_template_reads/a_template_binding_beside_a_prop_gets_its_own_read/10f87b1686027fa2.svelte	lint.txt
 1:35 1:37 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:16 svelte/require-each-key "Each block should have a key"
 2:23 2:24 no-unused-vars "'c' is assigned a value but never used."
+2:27 2:28 svelte/valid-compile "This reference only captures the initial value of `p`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+2:31 2:32 svelte/valid-compile "This reference only captures the initial value of `v`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
-=== 571 declaration_tag_template_reads/a_template_binding_that_shadows_an_instance_one_still_gets_the_template_read/0820db216233646c.svelte	lint.txt
+=== 795 declaration_tag_template_reads/a_template_binding_that_shadows_an_instance_one_still_gets_the_template_read/0820db216233646c.svelte	lint.txt
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:7 2:9 no-unused-vars "'pr' is assigned a value but never used."
@@ -554,6 +582,7 @@
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:1 4:16 svelte/require-each-key "Each block should have a key"
 4:23 4:24 no-unused-vars "'c' is assigned a value but never used."
+4:27 4:28 svelte/valid-compile "This reference only captures the initial value of `v`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 509 declaration_tag_template_reads/a_template_binding_that_shadows_an_instance_one_still_gets_the_template_read/b663104f1349fcb2.svelte	lint.txt
 1:13 1:15 no-unused-vars "'xs' is assigned a value but never used."
@@ -564,23 +593,26 @@
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:26 4:27 no-unused-vars "'c' is assigned a value but never used."
 
-=== 450 declaration_tag_template_reads/an_instance_signal_is_wrapped_once_not_twice/52da6fd3da012aaa.svelte	lint.txt
+=== 674 declaration_tag_template_reads/an_instance_signal_is_wrapped_once_not_twice/52da6fd3da012aaa.svelte	lint.txt
 1:13 1:15 no-unused-vars "'xs' is assigned a value but never used."
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 4:18 4:19 no-unused-vars "'c' is assigned a value but never used."
+4:22 4:23 svelte/valid-compile "This reference only captures the initial value of `v`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 4:29 4:52 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 450 declaration_tag_template_reads/an_instance_signal_is_wrapped_once_not_twice/6d38445b9eaa5fda.svelte	lint.txt
+=== 898 declaration_tag_template_reads/an_instance_signal_is_wrapped_once_not_twice/6d38445b9eaa5fda.svelte	lint.txt
 1:13 1:15 no-unused-vars "'xs' is assigned a value but never used."
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 3:1 3:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 4:23 4:24 no-unused-vars "'c' is assigned a value but never used."
+4:27 4:28 svelte/valid-compile "This reference only captures the initial value of `v`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+4:31 4:32 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 4:57 4:80 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 679 declaration_tag_template_reads/the_at_const_control_is_unchanged_on_every_host/3275728212621129.svelte	lint.txt
+=== 916 declaration_tag_template_reads/the_at_const_control_is_unchanged_on_every_host/3275728212621129.svelte	lint.txt
 1:13 1:15 no-unused-vars "'xs' is assigned a value but never used."
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
@@ -589,9 +621,10 @@
 3:5 3:6 no-unused-vars "'v' is assigned a value but never used."
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:16 4:30 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+4:16 4:30 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 4:24 4:25 no-unused-vars "'c' is assigned a value but never used."
 
-=== 733 declaration_tag_template_reads/the_at_const_control_is_unchanged_on_every_host/b31f9dee368645b8.svelte	lint.txt
+=== 970 declaration_tag_template_reads/the_at_const_control_is_unchanged_on_every_host/b31f9dee368645b8.svelte	lint.txt
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:7 2:9 no-unused-vars "'pr' is assigned a value but never used."
@@ -601,9 +634,10 @@
 4:1 4:19 svelte/require-each-key "Each block should have a key"
 4:14 4:15 no-unused-vars "'q' is defined but never used."
 4:19 4:33 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+4:19 4:33 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 4:27 4:28 no-unused-vars "'c' is assigned a value but never used."
 
-=== 675 declaration_tag_template_reads/the_at_const_control_is_unchanged_on_every_host/c62fdc05d0cbd045.svelte	lint.txt
+=== 912 declaration_tag_template_reads/the_at_const_control_is_unchanged_on_every_host/c62fdc05d0cbd045.svelte	lint.txt
 1:13 1:15 svelte/prefer-const "'xs' is never reassigned. Use 'const' instead."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:7 2:9 no-unused-vars "'pr' is assigned a value but never used."
@@ -612,6 +646,7 @@
 3:5 3:6 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 4:1 4:16 svelte/require-each-key "Each block should have a key"
 4:16 4:30 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+4:16 4:30 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 4:24 4:25 no-unused-vars "'c' is assigned a value but never used."
 
 === 686 declarator_leading_comment_2601/a_leading_comment_does_not_hide_the_state_lowering/e004c2d1a960072c.svelte	lint.txt
@@ -1521,7 +1556,7 @@
 5:6 5:9 svelte/prefer-const "'obj' is never reassigned. Use 'const' instead."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:11 6:15 no-unused-vars "'wrap' is defined but never used."
-8:1 8:86 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+8:1 8:86 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 8:31 8:83 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 8:60 8:61 no-unused-vars "'v' is defined but never used."
 
@@ -1540,15 +1575,17 @@
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:9 svelte/prefer-const "'obj' is never reassigned. Use 'const' instead."
 
-=== 240 dev_assign_component_in_element/a_legacy_on_directive_follows_the_same_rule/0b23468b7bff2430.svelte	lint.txt
+=== 435 dev_assign_component_in_element/a_legacy_on_directive_follows_the_same_rule/0b23468b7bff2430.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:9 svelte/prefer-const "'obj' is never reassigned. Use 'const' instead."
+5:6 5:33 svelte/valid-compile "Using `on:x` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 240 dev_assign_component_in_element/a_legacy_on_directive_follows_the_same_rule/f1b295e0d0efc839.svelte	lint.txt
+=== 436 dev_assign_component_in_element/a_legacy_on_directive_follows_the_same_rule/f1b295e0d0efc839.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:9 svelte/prefer-const "'obj' is never reassigned. Use 'const' instead."
+5:11 5:38 svelte/valid-compile "Using `on:x` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 240 dev_assign_component_in_element/slot_content_inside_an_element_is_a_fragment_again/d4780109567e6793.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -2321,10 +2358,11 @@
 2:30 2:36 no-undef "'window' is not defined."
 2:46 2:52 no-undef "'window' is not defined."
 
-=== 219 direct_component_parent_3141/a_component_is_a_svelte_fragment_parent/3f62284308924503.svelte	lint.txt
+=== 400 direct_component_parent_3141/a_component_is_a_svelte_fragment_parent/3f62284308924503.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:14 2:15 no-unused-vars "'x' is assigned a value but never used."
 2:17 2:22 no-unused-vars "'depth' is assigned a value but never used."
+5:4 5:55 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 
 === 438 direct_component_parent_3141/a_slot_attribute_below_an_element_is_still_rejected/5d01780c621a7ffe.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -2339,18 +2377,20 @@
 5:47 5:61 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
 5:47 5:61 svelte/valid-compile "`{@const}` must be the immediate child of `{#snippet}`, `{#if}`, `{:else if}`, `{:else}`, `{#each}`, `{:then}`, `{:catch}`, `<svelte:fragment>`, `<svelte:boundary>` or `<Component>`\nhttps://svelte.dev/e/const_tag_invalid_placement(const_tag_invalid_placement)"
 
-=== 521 direct_component_parent_3141/const_tag_placement_still_separates_the_two/fc37ded0263343d6.svelte	lint.txt
+=== 758 direct_component_parent_3141/const_tag_placement_still_separates_the_two/fc37ded0263343d6.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:14 2:15 no-unused-vars "'x' is assigned a value but never used."
 2:17 2:22 no-unused-vars "'depth' is assigned a value but never used."
-5:1 5:71 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+5:1 5:71 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 5:28 5:42 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+5:28 5:42 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
-=== 417 direct_component_parent_3141/svelte_component_owns_the_slots_of_its_direct_children/4dbec8445896559a.svelte	lint.txt
+=== 635 direct_component_parent_3141/svelte_component_owns_the_slots_of_its_direct_children/4dbec8445896559a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:14 2:15 no-unused-vars "'x' is assigned a value but never used."
 2:17 2:22 no-unused-vars "'depth' is assigned a value but never used."
-5:1 5:70 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+5:1 5:70 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+5:31 5:43 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 401 direct_component_parent_3141/svelte_element_is_not_a_svelte_fragment_parent/012c59bae8486be3.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -2369,11 +2409,12 @@
 2:14 2:15 no-unused-vars "'x' is assigned a value but never used."
 5:47 5:98 svelte/valid-compile "`<svelte:fragment>` must be the direct child of a component\nhttps://svelte.dev/e/svelte_fragment_invalid_placement(svelte_fragment_invalid_placement)"
 
-=== 416 direct_component_parent_3141/svelte_self_owns_the_slots_of_its_direct_children/7a4405b5ebfbb7a3.svelte	lint.txt
+=== 634 direct_component_parent_3141/svelte_self_owns_the_slots_of_its_direct_children/7a4405b5ebfbb7a3.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:8 2:9 no-unused-vars "'C' is assigned a value but never used."
 2:14 2:15 no-unused-vars "'x' is assigned a value but never used."
 5:16 5:84 svelte/valid-compile "`<svelte:self>` is deprecated — use self-imports (e.g. `import Self from './Self.svelte'`) instead\nhttps://svelte.dev/e/svelte_self_deprecated(svelte_self_deprecated)"
+5:50 5:62 svelte/valid-compile "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated(slot_attribute_deprecated)"
 
 === 86 directive_attribute_locations/loose_unterminated_multiline_comments_keep_eof_location/88ab87e758711917.svelte	lint.txt
 2:3 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
@@ -2387,11 +2428,11 @@
 === 112 directive_attribute_locations/missing_directive_names_remain_errors/86c3da5bf1f2a6f6.svelte	lint.txt
 1:5 - - "Parsing error: `transition:|global` name cannot be empty\nhttps://svelte.dev/e/directive_missing_name"
 
-=== 943 directive_attribute_locations/multiline_attribute_comments_keep_exact_locations/d8488d50b4a17def.svelte	lint.txt
+=== 951 directive_attribute_locations/multiline_attribute_comments_keep_exact_locations/d8488d50b4a17def.svelte	lint.txt
 1:1 2:21 svelte/valid-compile "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"
 1:1 2:21 svelte/valid-compile "`<div>` with a click handler must have an ARIA role\nhttps://svelte.dev/e/a11y_no_static_element_interactions(a11y_no_static_element_interactions)"
 2:6 2:14 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
-2:6 2:14 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+2:6 2:14 svelte/valid-compile "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 2:14 2:14 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
 === 855 directive_await_host_product_3318/directive_await_matches_official_on_every_host/0253e87c45d25dc8.svelte	lint.txt
@@ -3385,10 +3426,11 @@
 1:24 1:25 no-unused-vars "'h' is assigned a value but never used."
 1:24 1:25 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 
-=== 223 directive_missing_name_3280/a_directive_with_a_name_still_compiles/b47f86b19d7371b4.svelte	lint.txt
+=== 389 directive_missing_name_3280/a_directive_with_a_name_still_compiles/b47f86b19d7371b4.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 no-unused-vars "'h' is assigned a value but never used."
 1:24 1:25 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
+2:6 2:11 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
 === 738 directive_missing_name_3280/a_directive_with_a_name_still_compiles/b875d393111d8b35.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
@@ -3398,12 +3440,13 @@
 2:1 2:36 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
 2:9 2:26 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 389 directive_missing_name_3280/a_directive_with_a_name_still_compiles/b97c7a33f8030d0f.svelte	lint.txt
+=== 559 directive_missing_name_3280/a_directive_with_a_name_still_compiles/b97c7a33f8030d0f.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 no-unused-vars "'h' is assigned a value but never used."
 1:24 1:25 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:2 2:3 no-undef "'C' is not defined."
+2:4 2:12 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:8 2:12 no-unused-vars "'item' is defined but never used."
 
 === 292 directive_missing_name_3280/a_directive_with_a_name_still_compiles/c67c53988301e9fd.svelte	lint.txt
@@ -3422,19 +3465,21 @@
 1:24 1:25 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:6 2:24 svelte/valid-compile "Attributes should not contain ':' characters to prevent ambiguity with Svelte directives\nhttps://svelte.dev/e/attribute_illegal_colon(attribute_illegal_colon)"
 
-=== 394 directive_missing_name_3280/a_directive_with_a_name_still_compiles/e40e3c198a7b54e8.svelte	lint.txt
+=== 595 directive_missing_name_3280/a_directive_with_a_name_still_compiles/e40e3c198a7b54e8.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 no-unused-vars "'h' is assigned a value but never used."
 1:24 1:25 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:1 2:16 svelte/no-unused-class-name "Unused class \"red\"."
+2:6 2:15 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 2:12 2:15 no-undef "'red' is not defined."
 
-=== 284 directive_missing_name_3280/a_directive_with_a_name_still_compiles/ed3381f4e92371d8.svelte	lint.txt
+=== 485 directive_missing_name_3280/a_directive_with_a_name_still_compiles/ed3381f4e92371d8.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 no-unused-vars "'h' is assigned a value but never used."
 1:24 1:25 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:1 2:20 svelte/no-unused-class-name "Unused class \"red\"."
+2:6 2:19 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
 === 223 directive_missing_name_3280/a_directive_with_a_name_still_compiles/fd083ec05f0ada25.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
@@ -3826,7 +3871,7 @@
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:19 10:40 svelte/no-inline-styles "Found disallowed style directive."
 
-=== 1338 directive_modifiers_3221_3222_3223/a_single_once_on_a_component_handler_is_accepted/a869d05e559bb571.svelte	lint.txt
+=== 1540 directive_modifiers_3221_3222_3223/a_single_once_on_a_component_handler_is_accepted/a869d05e559bb571.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3843,8 +3888,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:11 10:50 svelte/valid-compile "`<svelte:self>` is deprecated — use self-imports (e.g. `import Self from './Self.svelte'`) instead\nhttps://svelte.dev/e/svelte_self_deprecated(svelte_self_deprecated)"
+10:24 10:47 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 1428 directive_modifiers_3221_3222_3223/a_single_once_on_a_component_handler_is_accepted/b5c60f696a2be07e.svelte	lint.txt
+=== 1630 directive_modifiers_3221_3222_3223/a_single_once_on_a_component_handler_is_accepted/b5c60f696a2be07e.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:11 3:15 no-unused-vars "'flip' is defined but never used."
@@ -3860,10 +3906,11 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
-10:1 10:57 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+10:1 10:57 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 10:31 10:54 svelte/max-attributes-per-line "'on:click|once' should be on a new line."
+10:31 10:54 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 1142 directive_modifiers_3221_3222_3223/a_single_once_on_a_component_handler_is_accepted/d9691fcfd8c01c9e.svelte	lint.txt
+=== 1343 directive_modifiers_3221_3222_3223/a_single_once_on_a_component_handler_is_accepted/d9691fcfd8c01c9e.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:11 3:15 no-unused-vars "'flip' is defined but never used."
@@ -3879,6 +3926,7 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:7 10:30 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 104 directive_modifiers_3221_3222_3223/an_empty_directive_name_before_a_modifier_is_still_empty/02fd0096fa4622d8.svelte	lint.txt
 10:5 - - "Parsing error: `use:|once` name cannot be empty\nhttps://svelte.dev/e/directive_missing_name"
@@ -3920,7 +3968,7 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 
-=== 1372 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/100a2b0aebcf10df.svelte	lint.txt
+=== 1575 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/100a2b0aebcf10df.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3939,9 +3987,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:24 svelte/no-unused-class-name "Unused class \"on\"."
+10:8 10:21 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:14 10:16 no-undef "'on' is not defined."
 
-=== 1373 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/1112988a41e6c3b0.svelte	lint.txt
+=== 1577 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/1112988a41e6c3b0.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3960,9 +4009,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:14 10:33 svelte/no-unused-class-name "Unused class \"on\"."
+10:19 10:32 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:25 10:27 no-undef "'on' is not defined."
 
-=== 1260 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/22b63842e96f8109.svelte	lint.txt
+=== 1464 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/22b63842e96f8109.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -3980,8 +4030,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:14 10:35 svelte/no-unused-class-name "Unused class \"on\"."
+10:19 10:34 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1372 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/3bdf2391b7cb6f16.svelte	lint.txt
+=== 1575 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/3bdf2391b7cb6f16.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4000,9 +4051,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:15 svelte/no-unused-class-name "Unused class \"on\"."
+10:6 10:14 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:12 10:14 no-undef "'on' is not defined."
 
-=== 1259 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/42cc4b3f6f147e7d.svelte	lint.txt
+=== 1462 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/42cc4b3f6f147e7d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4020,8 +4072,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:27 svelte/no-unused-class-name "Unused class \"on\"."
+10:6 10:26 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1283 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/58629a49f97d2e41.svelte	lint.txt
+=== 1487 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/58629a49f97d2e41.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4039,8 +4092,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:30 10:50 svelte/max-attributes-per-line "'class:on|once' should be on a new line."
+10:30 10:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1190 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/5eeacf662988c356.svelte	lint.txt
+=== 1394 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/5eeacf662988c356.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4057,8 +4111,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:32 10:58 svelte/no-unused-class-name "Unused class \"on\"."
+10:37 10:57 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1259 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/75f8d65e54f860ec.svelte	lint.txt
+=== 1462 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/75f8d65e54f860ec.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4076,8 +4131,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:26 svelte/no-unused-class-name "Unused class \"on\"."
+10:8 10:23 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1391 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/7f852607dfbd08aa.svelte	lint.txt
+=== 1595 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/7f852607dfbd08aa.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4096,9 +4152,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:30 10:38 svelte/max-attributes-per-line "'class:on' should be on a new line."
+10:30 10:38 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:36 10:38 no-undef "'on' is not defined."
 
-=== 1373 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/80db5aee24399dd1.svelte	lint.txt
+=== 1577 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/80db5aee24399dd1.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4117,9 +4174,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:14 10:28 svelte/no-unused-class-name "Unused class \"on\"."
+10:19 10:27 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:25 10:27 no-undef "'on' is not defined."
 
-=== 1372 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/823c58ce929c03fd.svelte	lint.txt
+=== 1575 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/823c58ce929c03fd.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4138,9 +4196,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:20 svelte/no-unused-class-name "Unused class \"on\"."
+10:6 10:19 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:12 10:14 no-undef "'on' is not defined."
 
-=== 1303 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/8a15acae98b7e34e.svelte	lint.txt
+=== 1507 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/8a15acae98b7e34e.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4158,9 +4217,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:32 10:51 svelte/no-unused-class-name "Unused class \"on\"."
+10:37 10:50 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:43 10:45 no-undef "'on' is not defined."
 
-=== 1278 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/b3645036a79ec6a5.svelte	lint.txt
+=== 1482 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/b3645036a79ec6a5.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4178,8 +4238,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:30 10:45 svelte/max-attributes-per-line "'class:on' should be on a new line."
+10:30 10:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1259 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/b8a2b4d3f5986c4e.svelte	lint.txt
+=== 1462 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/b8a2b4d3f5986c4e.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4197,8 +4258,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:22 svelte/no-unused-class-name "Unused class \"on\"."
+10:6 10:21 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1396 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/b9d7048cb719163a.svelte	lint.txt
+=== 1600 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/b9d7048cb719163a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4217,9 +4279,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:30 10:43 svelte/max-attributes-per-line "'class:on|once' should be on a new line."
+10:30 10:43 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:36 10:38 no-undef "'on' is not defined."
 
-=== 1260 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/c844880193713ef4.svelte	lint.txt
+=== 1464 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/c844880193713ef4.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4237,8 +4300,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:14 10:40 svelte/no-unused-class-name "Unused class \"on\"."
+10:19 10:39 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1190 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/c9ccad162d853bf6.svelte	lint.txt
+=== 1394 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/c9ccad162d853bf6.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4255,8 +4319,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:32 10:53 svelte/no-unused-class-name "Unused class \"on\"."
+10:37 10:52 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1259 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/cd392ba8c3be4450.svelte	lint.txt
+=== 1462 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/cd392ba8c3be4450.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4274,8 +4339,9 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:31 svelte/no-unused-class-name "Unused class \"on\"."
+10:8 10:28 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 1372 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/ea3bc98a82bf436a.svelte	lint.txt
+=== 1575 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/ea3bc98a82bf436a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4294,9 +4360,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:1 10:19 svelte/no-unused-class-name "Unused class \"on\"."
+10:8 10:16 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:14 10:16 no-undef "'on' is not defined."
 
-=== 1303 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/fce23ac87a3fbc0a.svelte	lint.txt
+=== 1507 directive_modifiers_3221_3222_3223/class_modifier_is_not_part_of_the_class_name/fce23ac87a3fbc0a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4314,9 +4381,10 @@
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
 10:32 10:46 svelte/no-unused-class-name "Unused class \"on\"."
+10:37 10:45 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 10:43 10:45 no-undef "'on' is not defined."
 
-=== 1266 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/5aa9b6542452b817.svelte	lint.txt
+=== 1438 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/5aa9b6542452b817.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:11 3:15 no-unused-vars "'flip' is defined but never used."
@@ -4333,9 +4401,10 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:7 10:16 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:11 10:12 no-unused-vars "'x' is defined but never used."
 
-=== 1326 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/604fc629204b37f8.svelte	lint.txt
+=== 1498 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/604fc629204b37f8.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4353,9 +4422,10 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:6 10:11 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:10 10:11 no-unused-vars "'x' is defined but never used."
 
-=== 1266 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/7c670cba90b3e337.svelte	lint.txt
+=== 1438 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/7c670cba90b3e337.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:11 3:15 no-unused-vars "'flip' is defined but never used."
@@ -4372,9 +4442,10 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:7 10:12 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:11 10:12 no-unused-vars "'x' is defined but never used."
 
-=== 1326 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/86057ba859bbf4e2.svelte	lint.txt
+=== 1498 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/86057ba859bbf4e2.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4392,9 +4463,10 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:8 10:13 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:12 10:13 no-unused-vars "'x' is defined but never used."
 
-=== 1256 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/de446b40329d2de7.svelte	lint.txt
+=== 1429 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/de446b40329d2de7.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4411,9 +4483,10 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:37 10:46 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:41 10:42 no-unused-vars "'x' is defined but never used."
 
-=== 1326 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/e7633866e5c5f7c7.svelte	lint.txt
+=== 1498 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/e7633866e5c5f7c7.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4431,9 +4504,10 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:6 10:15 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:10 10:11 no-unused-vars "'x' is defined but never used."
 
-=== 1326 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/efa7cdded1ca09ab.svelte	lint.txt
+=== 1498 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/efa7cdded1ca09ab.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4451,9 +4525,10 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:8 10:17 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:12 10:13 no-unused-vars "'x' is defined but never used."
 
-=== 1256 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/f5f913bac1ea9a2f.svelte	lint.txt
+=== 1429 directive_modifiers_3221_3222_3223/let_modifier_is_not_part_of_the_slot_variable_name/f5f913bac1ea9a2f.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -4470,6 +4545,7 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:11 8:17 no-unused-vars "'action' is defined but never used."
+10:37 10:42 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 10:41 10:42 no-unused-vars "'x' is defined but never used."
 
 === 1517 directive_modifiers_3221_3222_3223/repeated_important_style_modifier_is_rejected_on_every_host/0bae74a61413a544.svelte	lint.txt
@@ -5032,7 +5108,7 @@
 10:37 10:61 svelte/shorthand-directive "Expected shorthand directive."
 10:37 10:61 svelte/valid-compile "`style:` directive can only use the `important` modifier\nhttps://svelte.dev/e/style_directive_invalid_modifier(style_directive_invalid_modifier)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/26ad54b7a5b012f7.svelte	lint.txt
+=== 1371 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/26ad54b7a5b012f7.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5049,8 +5125,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:6 10:21 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/3afe5d6d4f76dcbe.svelte	lint.txt
+=== 1372 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/3afe5d6d4f76dcbe.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5067,8 +5144,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:14 10:24 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/47b3740d54f43438.svelte	lint.txt
+=== 1371 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/47b3740d54f43438.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5085,8 +5163,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:8 10:23 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1133 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/51ccfa87f17f211a.svelte	lint.txt
+=== 1302 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/51ccfa87f17f211a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5102,8 +5181,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:37 10:47 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1291 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/54ed405cfc9152c2.svelte	lint.txt
+=== 1460 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/54ed405cfc9152c2.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5121,8 +5201,9 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:30 10:45 svelte/max-attributes-per-line "'use:action|once' should be on a new line."
+10:30 10:45 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/5b402ec8328eccc4.svelte	lint.txt
+=== 1372 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/5b402ec8328eccc4.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5139,8 +5220,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:16 10:31 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1133 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/5bac5471e9650698.svelte	lint.txt
+=== 1302 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/5bac5471e9650698.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5156,26 +5238,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:37 10:52 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/6e33cb18a43b9a1a.svelte	lint.txt
-2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:9 2:13 no-unused-vars "'Comp' is defined but never used."
-3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-3:11 3:15 no-unused-vars "'flip' is defined but never used."
-4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-4:6 4:10 no-unused-vars "'flag' is assigned a value but never used."
-4:6 4:10 svelte/prefer-const "'flag' is never reassigned. Use 'const' instead."
-5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:6 5:11 no-unused-vars "'color' is assigned a value but never used."
-5:6 5:11 svelte/prefer-const "'color' is never reassigned. Use 'const' instead."
-6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:6 6:11 no-unused-vars "'items' is assigned a value but never used."
-6:6 6:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
-7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-7:11 7:18 no-unused-vars "'handler' is defined but never used."
-8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/94f0226009cfab05.svelte	lint.txt
+=== 1371 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/6e33cb18a43b9a1a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5192,8 +5257,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:6 10:16 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/9678f07eda12635c.svelte	lint.txt
+=== 1371 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/94f0226009cfab05.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5210,8 +5276,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:8 10:18 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/99eb87783103e7d0.svelte	lint.txt
+=== 1372 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/9678f07eda12635c.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5228,8 +5295,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:16 10:26 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/a2b75ecc6f1548da.svelte	lint.txt
+=== 1372 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/99eb87783103e7d0.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5246,8 +5314,9 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:18 10:28 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1203 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/cead2004fb218ce7.svelte	lint.txt
+=== 1372 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/a2b75ecc6f1548da.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5264,8 +5333,28 @@
 7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:14 10:29 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
-=== 1286 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/d675114bc1d8ac05.svelte	lint.txt
+=== 1372 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/cead2004fb218ce7.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:9 2:13 no-unused-vars "'Comp' is defined but never used."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:11 3:15 no-unused-vars "'flip' is defined but never used."
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:6 4:10 no-unused-vars "'flag' is assigned a value but never used."
+4:6 4:10 svelte/prefer-const "'flag' is never reassigned. Use 'const' instead."
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:6 5:11 no-unused-vars "'color' is assigned a value but never used."
+5:6 5:11 svelte/prefer-const "'color' is never reassigned. Use 'const' instead."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:6 6:11 no-unused-vars "'items' is assigned a value but never used."
+6:6 6:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:11 7:18 no-unused-vars "'handler' is defined but never used."
+8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:18 10:33 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
+
+=== 1455 directive_modifiers_3221_3222_3223/use_modifier_is_not_part_of_the_action_name/d675114bc1d8ac05.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -5283,6 +5372,7 @@
 7:11 7:18 no-unused-vars "'handler' is defined but never used."
 8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:30 10:40 svelte/max-attributes-per-line "'use:action' should be on a new line."
+10:30 10:40 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
 === 303 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/1d75f30307ff3530.svelte	lint.txt
 1:2 1:8 no-undef "'Widget' is not defined."
@@ -5290,17 +5380,20 @@
 1:21 1:24 svelte/valid-compile "Can only bind to state or props\nhttps://svelte.dev/e/bind_invalid_value(bind_invalid_value)"
 1:25 1:27 svelte/html-closing-bracket-spacing "Expected space before '>', but not found."
 
-=== 172 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/4ed271828322e5c8.svelte	lint.txt
+=== 373 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/4ed271828322e5c8.svelte	lint.txt
 1:1 1:20 svelte/no-unused-class-name "Unused class \"red\"."
 1:4 1:19 svelte/shorthand-directive "Expected shorthand directive."
+1:4 1:19 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:15 1:18 no-undef "'red' is not defined."
 
-=== 104 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/64f962a19189a73f.svelte	lint.txt
+=== 305 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/64f962a19189a73f.svelte	lint.txt
 1:1 1:14 svelte/no-unused-class-name "Unused class \"red\"."
+1:4 1:13 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:10 1:13 no-undef "'red' is not defined."
 
-=== 106 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/790f0d4ed8926b24.svelte	lint.txt
+=== 307 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/790f0d4ed8926b24.svelte	lint.txt
 1:1 1:22 svelte/no-unused-class-name "Unused class \"red\"."
+1:4 1:21 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 1:15 1:20 no-undef "'other' is not defined."
 
 === 303 directive_shorthand_loc/shorthand_directive_expression_has_no_loc_and_an_explicit_one_keeps_it/983174459eefeddb.svelte	lint.txt
@@ -5520,13 +5613,14 @@
 2:1 2:31 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
 2:9 2:21 svelte/valid-compile "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 427 directive_value_3463/the_legal_neighbours_still_compile/21108917fb4cb81d.svelte	lint.txt
+=== 628 directive_value_3463/the_legal_neighbours_still_compile/21108917fb4cb81d.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 no-unused-vars "'n' is assigned a value but never used."
 1:24 1:25 svelte/prefer-const "'n' is never reassigned. Use 'const' instead."
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:1 2:18 svelte/no-unused-class-name "Unused class \"n\"."
+2:6 2:17 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
 === 504 directive_value_3463/the_legal_neighbours_still_compile/2e8ea50ae157dcf6.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
@@ -5537,11 +5631,12 @@
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:6 2:23 svelte/no-inline-styles "Found disallowed style directive."
 
-=== 373 directive_value_3463/the_legal_neighbours_still_compile/2ee43246c500aa21.svelte	lint.txt
+=== 539 directive_value_3463/the_legal_neighbours_still_compile/2ee43246c500aa21.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 svelte/prefer-const "'n' is never reassigned. Use 'const' instead."
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
+2:6 2:17 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 2:12 2:17 svelte/html-quotes "Unexpected to be enclosed by any quotes."
 
 === 437 directive_value_3463/the_legal_neighbours_still_compile/30428d2fe30d0bff.svelte	lint.txt
@@ -5552,7 +5647,7 @@
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:6 2:31 svelte/no-inline-styles "Found disallowed style directive."
 
-=== 534 directive_value_3463/the_legal_neighbours_still_compile/45f709936735e3ff.svelte	lint.txt
+=== 704 directive_value_3463/the_legal_neighbours_still_compile/45f709936735e3ff.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 no-unused-vars "'n' is assigned a value but never used."
@@ -5560,13 +5655,15 @@
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:2 2:3 no-undef "'C' is not defined."
+2:4 2:12 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:8 2:12 no-unused-vars "'item' is defined but never used."
 
-=== 301 directive_value_3463/the_legal_neighbours_still_compile/4a74d65d247ecb7c.svelte	lint.txt
+=== 467 directive_value_3463/the_legal_neighbours_still_compile/4a74d65d247ecb7c.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 svelte/prefer-const "'n' is never reassigned. Use 'const' instead."
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
+2:6 2:15 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
 === 608 directive_value_3463/the_legal_neighbours_still_compile/4b235c8f901174b3.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
@@ -5633,15 +5730,16 @@
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:6 2:25 svelte/valid-compile "Attributes should not contain ':' characters to prevent ambiguity with Svelte directives\nhttps://svelte.dev/e/attribute_illegal_colon(attribute_illegal_colon)"
 
-=== 427 directive_value_3463/the_legal_neighbours_still_compile/dc981c6366a56111.svelte	lint.txt
+=== 628 directive_value_3463/the_legal_neighbours_still_compile/dc981c6366a56111.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 svelte/prefer-const "'n' is never reassigned. Use 'const' instead."
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:1 2:14 svelte/no-unused-class-name "Unused class \"n\"."
+2:6 2:13 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 
-=== 532 directive_value_3463/the_legal_neighbours_still_compile/de73ddcc843e2c6a.svelte	lint.txt
+=== 702 directive_value_3463/the_legal_neighbours_still_compile/de73ddcc843e2c6a.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 no-unused-vars "'n' is assigned a value but never used."
@@ -5649,28 +5747,32 @@
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
 2:2 2:3 no-undef "'C' is not defined."
+2:4 2:16 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 2:14 2:15 no-unused-vars "'x' is defined but never used."
 
-=== 373 directive_value_3463/the_legal_neighbours_still_compile/debe0764fe1e2365.svelte	lint.txt
+=== 539 directive_value_3463/the_legal_neighbours_still_compile/debe0764fe1e2365.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 svelte/prefer-const "'n' is never reassigned. Use 'const' instead."
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
+2:6 2:17 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 2:12 2:17 svelte/html-quotes "Unexpected to be enclosed by any quotes."
 
-=== 406 directive_value_3463/the_legal_neighbours_still_compile/eaaadba1c0ffbee3.svelte	lint.txt
+=== 572 directive_value_3463/the_legal_neighbours_still_compile/eaaadba1c0ffbee3.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 svelte/prefer-const "'n' is never reassigned. Use 'const' instead."
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
+2:6 2:16 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 2:11 2:13 svelte/no-spaces-around-equal-signs-in-attribute "Unexpected spaces found around equal signs."
 
-=== 368 directive_value_3463/the_legal_neighbours_still_compile/ef023894ddf4461f.svelte	lint.txt
+=== 534 directive_value_3463/the_legal_neighbours_still_compile/ef023894ddf4461f.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
 1:13 1:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 1:24 1:25 svelte/prefer-const "'n' is never reassigned. Use 'const' instead."
 1:42 1:43 no-unused-vars "'h' is assigned a value but never used."
 1:42 1:43 svelte/prefer-const "'h' is never reassigned. Use 'const' instead."
+2:6 2:11 svelte/valid-compile "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated(action_deprecated)"
 
 === 368 directive_value_3463/the_legal_neighbours_still_compile/f12d6afbad4e8f3c.svelte	lint.txt
 1:13 1:14 no-unused-vars "'x' is assigned a value but never used."
@@ -6304,8 +6406,8 @@
 === 138 each_block_as_const/each_block_with_as_const_alias/9529e3a6290cc92a.svelte	lint.txt
 1:21 - - "Parsing error: 'const' is a reserved word in JavaScript and cannot be used here\nhttps://svelte.dev/e/unexpected_reserved_word"
 
-=== 80 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	lint.txt
-1:25 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
+=== 119 each_block_as_const/each_block_with_as_typeannotation_alias/777574d3543f09b6.svelte	lint.txt
+1:25 - - "Parsing error: Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error"
 
 === 108 each_block_as_const/each_block_without_typescript_cast_still_works/398a6ff674f75eb0.svelte	lint.txt
 1:1 1:22 svelte/require-each-key "Each block should have a key"
@@ -6479,7 +6581,7 @@
 6:28 6:30 no-unused-vars "'it' is assigned a value but never used."
 6:28 6:30 svelte/valid-compile "`it` has already been declared\nhttps://svelte.dev/e/declaration_duplicate(declaration_duplicate)"
 
-=== 746 each_fallback_const_scope_3377/a_fallback_const_may_reuse_the_index_name/1f122b3f825298cf.svelte	lint.txt
+=== 983 each_fallback_const_scope_3377/a_fallback_const_may_reuse_the_index_name/1f122b3f825298cf.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6489,9 +6591,10 @@
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 6:21 6:22 no-unused-vars "'i' is defined but never used."
 6:31 6:45 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:31 6:45 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:39 6:40 no-unused-vars "'i' is assigned a value but never used."
 
-=== 689 each_fallback_const_scope_3377/a_fallback_const_may_reuse_the_item_name/68ed0463178e7ae9.svelte	lint.txt
+=== 926 each_fallback_const_scope_3377/a_fallback_const_may_reuse_the_item_name/68ed0463178e7ae9.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6500,9 +6603,10 @@
 6:1 6:20 svelte/require-each-key "Each block should have a key"
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 6:28 6:43 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:28 6:43 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:36 6:38 no-unused-vars "'it' is assigned a value but never used."
 
-=== 692 each_fallback_const_scope_3377/a_fallback_const_shadowing_an_unrelated_binding_leaves_the_body_callback_alone/2fefe06541254355.svelte	lint.txt
+=== 929 each_fallback_const_scope_3377/a_fallback_const_shadowing_an_unrelated_binding_leaves_the_body_callback_alone/2fefe06541254355.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6511,9 +6615,10 @@
 6:1 6:20 svelte/require-each-key "Each block should have a key"
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 6:28 6:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:28 6:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:36 6:41 no-unused-vars "'other' is assigned a value but never used."
 
-=== 692 each_fallback_const_scope_3377/a_fallback_const_shadowing_the_collection_leaves_the_body_callback_alone/cbe38cd50eb4b79a.svelte	lint.txt
+=== 929 each_fallback_const_scope_3377/a_fallback_const_shadowing_the_collection_leaves_the_body_callback_alone/cbe38cd50eb4b79a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6522,9 +6627,10 @@
 6:1 6:20 svelte/require-each-key "Each block should have a key"
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 6:28 6:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:28 6:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:36 6:41 no-unused-vars "'items' is assigned a value but never used."
 
-=== 621 each_fallback_const_scope_3377/a_fallback_const_still_folds_in_its_own_branch/1d036a0498700504.svelte	lint.txt
+=== 858 each_fallback_const_scope_3377/a_fallback_const_still_folds_in_its_own_branch/1d036a0498700504.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6533,6 +6639,7 @@
 6:1 6:20 svelte/require-each-key "Each block should have a key"
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 6:28 6:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:28 6:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
 === 517 each_fallback_const_scope_3377/a_fallback_snippet_shadowing_the_collection_leaves_the_body_callback_alone/a20e27a3b3f239eb.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6543,16 +6650,17 @@
 6:1 6:20 svelte/require-each-key "Each block should have a key"
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 
-=== 569 each_fallback_const_scope_3377/a_keyed_each_is_unaffected_too/e3b4cdb7392095d5.svelte	lint.txt
+=== 806 each_fallback_const_scope_3377/a_keyed_each_is_unaffected_too/e3b4cdb7392095d5.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:11 no-unused-vars "'other' is assigned a value but never used."
 3:6 3:11 svelte/prefer-const "'other' is never reassigned. Use 'const' instead."
 6:33 6:51 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:33 6:51 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:41 6:46 no-unused-vars "'items' is assigned a value but never used."
 
-=== 692 each_fallback_const_scope_3377/a_non_colliding_fallback_const_is_unchanged/69fee4f8b4dd4fc9.svelte	lint.txt
+=== 929 each_fallback_const_scope_3377/a_non_colliding_fallback_const_is_unchanged/69fee4f8b4dd4fc9.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -6561,6 +6669,7 @@
 6:1 6:20 svelte/require-each-key "Each block should have a key"
 6:17 6:19 no-unused-vars "'it' is defined but never used."
 6:28 6:46 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:28 6:46 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:36 6:41 no-unused-vars "'fresh' is assigned a value but never used."
 
 === 229 each_fallback_store_order_18803/a_store_read_only_in_the_fallback_is_declared_first/43f7719af549a8fa.svelte	lint.txt
@@ -7263,19 +7372,17 @@
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 4:12 4:13 no-unused-vars "'a' is defined but never used."
 
-=== 487 early_errors_3243/typescript_declaration_merging_still_compiles/45de1cc6ff44c062.svelte	lint.txt
+=== 356 early_errors_3243/typescript_declaration_merging_still_compiles/45de1cc6ff44c062.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:7 2:8 no-unused-vars "'K' is defined but never used."
 2:32 2:34 no-unused-private-class-members "'#m' is defined but never used."
-2:32 2:45 svelte/valid-compile "`#m` has already been declared\nhttps://svelte.dev/e/duplicate_class_field(duplicate_class_field)"
 2:35 2:36 no-unused-vars "'a' is defined but never used."
 
-=== 410 early_errors_3243/typescript_declaration_merging_still_compiles/489277972efabd1f.svelte	lint.txt
+=== 280 early_errors_3243/typescript_declaration_merging_still_compiles/489277972efabd1f.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:7 2:8 no-unused-vars "'K' is defined but never used."
-2:31 2:43 svelte/valid-compile "`m` has already been declared\nhttps://svelte.dev/e/duplicate_class_field(duplicate_class_field)"
 2:33 2:34 no-unused-vars "'a' is defined but never used."
 
 === 359 early_errors_3243/typescript_declaration_merging_still_compiles/8c85ed5ab3539546.svelte	lint.txt
@@ -8082,7 +8189,7 @@
 7:28 7:37 svelte/max-attributes-per-line "'title' should be on a new line."
 7:38 7:52 svelte/valid-compile "`bind:value` can only be used with `<input>`, `<textarea>`, `<select>`\nhttps://svelte.dev/e/bind_invalid_target(bind_invalid_target)"
 
-=== 679 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/0dd97a052009a785.svelte	lint.txt
+=== 850 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/0dd97a052009a785.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:10 svelte/prefer-const "'rest' is never reassigned. Use 'const' instead."
@@ -8091,6 +8198,7 @@
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:8 5:9 no-unused-vars "'f' is assigned a value but never used."
 7:17 7:22 svelte/max-attributes-per-line "'let:x' should be on a new line."
+7:17 7:22 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 7:21 7:22 no-unused-vars "'x' is defined but never used."
 
 === 883 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/0f97d57d37724d12.svelte	lint.txt
@@ -8464,7 +8572,7 @@
 7:28 7:42 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 7:28 7:42 svelte/valid-compile "`bind:value` can only be used with `<input>`, `<textarea>`, `<select>`\nhttps://svelte.dev/e/bind_invalid_target(bind_invalid_target)"
 
-=== 559 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/912508a05bc338bf.svelte	lint.txt
+=== 759 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/912508a05bc338bf.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:10 svelte/prefer-const "'rest' is never reassigned. Use 'const' instead."
@@ -8472,6 +8580,7 @@
 4:6 4:7 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:17 7:29 svelte/max-attributes-per-line "'on:click' should be on a new line."
+7:17 7:29 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 832 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/933abb75dd368012.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -8562,7 +8671,7 @@
 5:8 5:9 no-unused-vars "'f' is assigned a value but never used."
 7:16 7:25 svelte/valid-compile "`<svelte:window>` does not support non-event attributes or spread attributes\nhttps://svelte.dev/e/illegal_element_attribute(illegal_element_attribute)"
 
-=== 1048 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/c08b84b6e9bb640b.svelte	lint.txt
+=== 1219 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/c08b84b6e9bb640b.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -8573,6 +8682,7 @@
 5:8 5:9 no-unused-vars "'f' is assigned a value but never used."
 7:1 7:24 svelte/valid-compile "Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`\nhttps://svelte.dev/e/element_invalid_self_closing_tag(element_invalid_self_closing_tag)"
 7:16 7:21 svelte/max-attributes-per-line "'let:x' should be on a new line."
+7:16 7:21 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 7:20 7:21 no-unused-vars "'x' is defined but never used."
 7:22 7:24 svelte/html-self-closing "Disallow self-closing on HTML elements."
 
@@ -8656,7 +8766,7 @@
 7:29 7:38 svelte/max-attributes-per-line "'{...rest}' should be on a new line."
 7:29 7:38 svelte/valid-compile "`<svelte:body>` does not support non-event attributes or spread attributes\nhttps://svelte.dev/e/svelte_body_illegal_attribute(svelte_body_illegal_attribute)"
 
-=== 739 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/e38f2c6d3c71364c.svelte	lint.txt
+=== 910 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/e38f2c6d3c71364c.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:9 2:13 no-unused-vars "'Comp' is defined but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -8666,6 +8776,7 @@
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:8 5:9 no-unused-vars "'f' is assigned a value but never used."
 7:18 7:23 svelte/max-attributes-per-line "'let:x' should be on a new line."
+7:18 7:23 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 7:22 7:23 no-unused-vars "'x' is defined but never used."
 
 === 1001 error_check_precedence_3262_3268/host_attribute_precedence_matches_official/e41c7427c5587e76.svelte	lint.txt
@@ -8920,16 +9031,19 @@
 2:6 2:9 svelte/prefer-const "'obj' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 100 expected_whitespace_2581/debug_tag_needs_no_separator/232f999990d3fc4f.svelte	lint.txt
+=== 271 expected_whitespace_2581/debug_tag_needs_no_separator/232f999990d3fc4f.svelte	lint.txt
 1:1 1:14 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:1 1:14 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 1:9 1:12 no-undef "'foo' is not defined."
 
-=== 134 expected_whitespace_2581/debug_tag_needs_no_separator/4d7a068d3c5d9cd3.svelte	lint.txt
+=== 305 expected_whitespace_2581/debug_tag_needs_no_separator/4d7a068d3c5d9cd3.svelte	lint.txt
 1:1 1:10 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:1 1:10 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 1:8 1:10 svelte/mustache-spacing "Expected no space before '}', but found."
 
-=== 100 expected_whitespace_2581/debug_tag_needs_no_separator/f9539a1b2894544d.svelte	lint.txt
+=== 271 expected_whitespace_2581/debug_tag_needs_no_separator/f9539a1b2894544d.svelte	lint.txt
 1:1 1:12 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:1 1:12 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 1:8 1:11 no-undef "'foo' is not defined."
 
 === 42 expected_whitespace_2581/legal_separators_still_compile/0fc042c2cf20b086.svelte	lint.txt
@@ -8957,8 +9071,9 @@
 2:1 2:2 no-undef "'p' is not defined."
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 
-=== 213 expected_whitespace_2581/legal_separators_still_compile/41c1318880bce816.svelte	lint.txt
+=== 449 expected_whitespace_2581/legal_separators_still_compile/41c1318880bce816.svelte	lint.txt
 1:8 1:28 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:28 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:18 1:19 no-unused-vars "'a' is assigned a value but never used."
 1:24 1:27 no-undef "'obj' is not defined."
 
@@ -8969,8 +9084,9 @@
 1:6 1:7 no-undef "'a' is not defined."
 1:19 1:20 no-undef "'b' is not defined."
 
-=== 170 expected_whitespace_2581/legal_separators_still_compile/4fc39ffb379d6670.svelte	lint.txt
+=== 406 expected_whitespace_2581/legal_separators_still_compile/4fc39ffb379d6670.svelte	lint.txt
 1:8 1:22 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:22 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:16 1:17 no-unused-vars "'a' is assigned a value but never used."
 
 === 135 expected_whitespace_2581/legal_separators_still_compile/56c5848aea1b74a0.svelte	lint.txt
@@ -9404,13 +9520,15 @@
 === 80 expression_slot_classification_3350/const_tag_classifies_its_failure/5486a546db391a84.svelte	lint.txt
 1:23 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
 
-=== 142 expression_slot_classification_3350/const_tag_classifies_its_failure/75c3ee4fa1627bdb.svelte	lint.txt
+=== 378 expression_slot_classification_3350/const_tag_classifies_its_failure/75c3ee4fa1627bdb.svelte	lint.txt
 1:6 1:7 no-undef "'q' is not defined."
 1:8 1:22 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:22 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 
-=== 183 expression_slot_classification_3350/const_tag_classifies_its_failure/782c099b4a4c20c4.svelte	lint.txt
+=== 419 expression_slot_classification_3350/const_tag_classifies_its_failure/782c099b4a4c20c4.svelte	lint.txt
 1:6 1:7 no-undef "'q' is not defined."
 1:8 1:29 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+1:8 1:29 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 1:27 1:28 no-undef "'o' is not defined."
 
 === 80 expression_slot_classification_3350/const_tag_classifies_its_failure/c48c297ee1c7e790.svelte	lint.txt
@@ -9425,10 +9543,11 @@
 === 145 expression_slot_classification_3350/debug_tag_classifies_its_failure/4576588d5dacec1c.svelte	lint.txt
 1:8 - - "Parsing error: {@debug ...} arguments must be identifiers, not arbitrary expressions\nhttps://svelte.dev/e/debug_tag_invalid_arguments"
 
-=== 215 expression_slot_classification_3350/debug_tag_classifies_its_failure/622392abdbb7bad2.svelte	lint.txt
+=== 387 expression_slot_classification_3350/debug_tag_classifies_its_failure/622392abdbb7bad2.svelte	lint.txt
 1:13 1:14 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 1:20 1:21 svelte/prefer-const "'b' is never reassigned. Use 'const' instead."
 1:35 1:48 svelte/no-at-debug-tags "Unexpected `{@debug}`."
+1:35 1:48 svelte/valid-compile "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated(debug_tag_deprecated)"
 
 === 80 expression_slot_classification_3350/debug_tag_classifies_its_failure/fd620721ac7f1b5a.svelte	lint.txt
 1:10 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
@@ -10130,40 +10249,40 @@
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 7:1 7:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 686 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/1ce1ce13d716a63d.svelte	lint.txt
+=== 694 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/1ce1ce13d716a63d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:9 no-unused-vars "'k' is assigned a value but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:24 5:25 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:24 5:25 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 7:1 7:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 686 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/7de2da20a1a7178d.svelte	lint.txt
+=== 694 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/7de2da20a1a7178d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:9 no-unused-vars "'k' is assigned a value but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:21 5:22 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:21 5:22 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 7:1 7:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 686 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/ada31409900eef3a.svelte	lint.txt
+=== 694 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/ada31409900eef3a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:9 no-unused-vars "'k' is assigned a value but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:19 5:20 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:19 5:20 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 7:1 7:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 686 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/baeb6319826b895f.svelte	lint.txt
+=== 694 global_call_fold_3557/a_reactive_argument_keeps_the_call_reactive/baeb6319826b895f.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:9 no-unused-vars "'k' is assigned a value but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-5:19 5:20 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:19 5:20 svelte/valid-compile "This reference only captures the initial value of `w`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 7:1 7:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
 === 616 global_call_fold_3557/a_shadowed_global_is_not_the_global/1d8e84376dc8911a.svelte	lint.txt
@@ -10252,27 +10371,27 @@
 2:8 2:9 no-unused-vars "'k' is assigned a value but never used."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 769 global_call_spread_3555/a_near_miss_global_is_not_known/168f701a80d3837c.svelte	lint.txt
+=== 777 global_call_spread_3555/a_near_miss_global_is_not_known/168f701a80d3837c.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:20 6:21 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:20 6:21 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 769 global_call_spread_3555/a_near_miss_global_is_not_known/2e120a4b089557a9.svelte	lint.txt
+=== 777 global_call_spread_3555/a_near_miss_global_is_not_known/2e120a4b089557a9.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:16 6:17 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:16 6:17 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_near_miss_global_is_not_known/ad7605406d188658.svelte	lint.txt
+=== 837 global_call_spread_3555/a_near_miss_global_is_not_known/ad7605406d188658.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10280,10 +10399,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:24 6:25 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:24 6:25 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_near_miss_global_is_not_known/bc870d2b4d25139f.svelte	lint.txt
+=== 837 global_call_spread_3555/a_near_miss_global_is_not_known/bc870d2b4d25139f.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10291,10 +10410,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:22 6:23 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:22 6:23 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_near_miss_global_is_not_known/c73b520edaaea1fa.svelte	lint.txt
+=== 837 global_call_spread_3555/a_near_miss_global_is_not_known/c73b520edaaea1fa.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10302,10 +10421,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:24 6:25 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:24 6:25 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_near_miss_global_is_not_known/e8502294b5af557b.svelte	lint.txt
+=== 837 global_call_spread_3555/a_near_miss_global_is_not_known/e8502294b5af557b.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10313,10 +10432,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:22 6:23 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:22 6:23 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/36d958eec610c058.svelte	lint.txt
+=== 837 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/36d958eec610c058.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10324,10 +10443,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:23 6:24 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:23 6:24 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/4c73deaab65253bb.svelte	lint.txt
+=== 837 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/4c73deaab65253bb.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10335,10 +10454,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:31 6:32 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:31 6:32 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/662525a8158a0109.svelte	lint.txt
+=== 837 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/662525a8158a0109.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10346,7 +10465,7 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:23 6:24 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:23 6:24 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
 === 611 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/721896c64114ff59.svelte	lint.txt
@@ -10370,7 +10489,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/b3dd257f30a69b10.svelte	lint.txt
+=== 837 global_call_spread_3555/a_spread_argument_keeps_the_nullish_guard/b3dd257f30a69b10.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10378,10 +10497,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:31 6:32 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:31 6:32 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/2460640a8e9a84c9.svelte	lint.txt
+=== 837 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/2460640a8e9a84c9.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10389,10 +10508,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:23 6:24 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:23 6:24 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/2e00df81d167c7e4.svelte	lint.txt
+=== 837 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/2e00df81d167c7e4.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10400,10 +10519,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:27 6:28 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:27 6:28 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/6fc127903dfbd349.svelte	lint.txt
+=== 837 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/6fc127903dfbd349.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10411,10 +10530,10 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:19 6:20 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:19 6:20 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/89f0de43ad304f15.svelte	lint.txt
+=== 837 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/89f0de43ad304f15.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10422,7 +10541,7 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:29 6:30 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:29 6:30 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
 === 678 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/ce58d984039140e7.svelte	lint.txt
@@ -10436,7 +10555,7 @@
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
-=== 829 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/f9904bbe054020f6.svelte	lint.txt
+=== 837 global_call_spread_3555/the_same_callees_without_a_spread_stay_known/f9904bbe054020f6.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:10 no-unused-vars "'xs' is assigned a value but never used."
@@ -10444,7 +10563,7 @@
 4:11 4:14 no-unused-vars "'foo' is defined but never used."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-6:19 6:20 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:19 6:20 svelte/valid-compile "This reference only captures the initial value of `n`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 8:1 8:24 svelte/button-has-type "Missing an explicit type attribute for button."
 
 === 244 global_in_functional_pseudo_3403/matches_the_official_scoped_set/0f06170666f5c87d.svelte	lint.txt
@@ -11512,26 +11631,29 @@
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:2 4:9 no-undef "'console' is not defined."
 
-=== 363 inspect_operand_slot_3441/a_plain_inspect_initializer_on_client_dev/aa97fc3659968c06.svelte	lint.txt
+=== 553 inspect_operand_slot_3441/a_plain_inspect_initializer_on_client_dev/aa97fc3659968c06.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:9 no-unused-vars "'t' is assigned a value but never used."
 3:12 3:20 svelte/no-inspect "Do not use $inspect directive"
+3:12 3:23 svelte/valid-compile "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement(inspect_invalid_placement)"
 
-=== 410 inspect_operand_slot_3441/a_with_inspect_initializer_on_server_dev/c295403bf92ffd40.svelte	lint.txt
+=== 600 inspect_operand_slot_3441/a_with_inspect_initializer_on_server_dev/c295403bf92ffd40.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:8 3:9 no-unused-vars "'t' is assigned a value but never used."
 3:12 3:20 svelte/no-inspect "Do not use $inspect directive"
+3:12 3:41 svelte/valid-compile "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement(inspect_invalid_placement)"
 3:29 3:36 no-undef "'console' is not defined."
 
-=== 471 inspect_operand_slot_3441/an_inspect_as_an_array_element_on_client_prod/45a2bd7db74e7d85.svelte	lint.txt
+=== 661 inspect_operand_slot_3441/an_inspect_as_an_array_element_on_client_prod/45a2bd7db74e7d85.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:13 3:21 svelte/no-inspect "Do not use $inspect directive"
+3:13 3:42 svelte/valid-compile "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement(inspect_invalid_placement)"
 3:30 3:37 no-undef "'console' is not defined."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:2 4:9 no-undef "'console' is not defined."
@@ -11598,14 +11720,16 @@
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 
-=== 141 inspect_value_position_3213/an_instance_script_argument_slot_keeps_an_operand/6e19587c57d0bf02.svelte	lint.txt
+=== 331 inspect_value_position_3213/an_instance_script_argument_slot_keeps_an_operand/6e19587c57d0bf02.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:13 2:21 svelte/no-inspect "Do not use $inspect directive"
+2:13 2:24 svelte/valid-compile "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement(inspect_invalid_placement)"
 
-=== 217 inspect_value_position_3213/an_instance_script_declarator_keeps_its_initializer/d5272b9e0cb2e154.svelte	lint.txt
+=== 407 inspect_value_position_3213/an_instance_script_declarator_keeps_its_initializer/d5272b9e0cb2e154.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
 2:10 2:18 svelte/no-inspect "Do not use $inspect directive"
+2:10 2:21 svelte/valid-compile "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement(inspect_invalid_placement)"
 
 === 342 instance_script_dropped_comment_4517/a_comment_after_the_last_statement_precedes_the_component_call/6050179597212228.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -12606,8 +12730,8 @@
 === 93 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/3fe1ccf99d6f4de2.svelte	lint.txt
 1:43 - - "Parsing error: Unexpected character '\u0006'\nhttps://svelte.dev/e/js_parse_error"
 
-=== 80 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	lint.txt
-1:48 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 87 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/4359fe0ee1f2b351.svelte	lint.txt
+1:48 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
 === 80 js_whitespace_parser_2561/the_parser_whitespace_set_is_the_js_one/440d0a985ae24eb5.svelte	lint.txt
 1:43 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
@@ -13258,22 +13382,25 @@
 === 82 keyword_regex_2724/regex_after_return_is_not_a_template_close_tag/7f088d636603423d.svelte	lint.txt
 1:13 1:18 svelte/prefer-const "'value' is never reassigned. Use 'const' instead."
 
-=== 346 known_value_evaluator_3437/a_const_tag_over_a_truly_unknown_unary_stays_reactive/7be1cd4e9da737bd.svelte	lint.txt
+=== 582 known_value_evaluator_3437/a_const_tag_over_a_truly_unknown_unary_stays_reactive/7be1cd4e9da737bd.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:2 5:17 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+5:2 5:17 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 346 known_value_evaluator_3437/a_const_tag_over_a_truly_unknown_unary_stays_reactive/eeeffce61044d57c.svelte	lint.txt
+=== 582 known_value_evaluator_3437/a_const_tag_over_a_truly_unknown_unary_stays_reactive/eeeffce61044d57c.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:2 5:17 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+5:2 5:17 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 346 known_value_evaluator_3437/a_const_tag_over_void_of_an_unknown_operand_is_known/82cd0a52f59c1fd1.svelte	lint.txt
+=== 582 known_value_evaluator_3437/a_const_tag_over_void_of_an_unknown_operand_is_known/82cd0a52f59c1fd1.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:2 5:21 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+5:2 5:21 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 81 known_value_evaluator_3437/a_direct_void_of_an_unknown_operand_folds_to_undefined/08e7bf9cd2c94009.svelte	lint.txt
@@ -13438,14 +13565,16 @@
 === 78 legacy_compile_options_warnings/removed_component_options_are_not_reported_for_modules/df58784351b00a89.svelte.js	lint.txt
 1:12 1:13 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 
-=== 129 legacy_derived_server_fold/a_legacy_derived_is_not_folded_into_the_template/86156e7f76cbd96d.svelte	lint.txt
+=== 305 legacy_derived_server_fold/a_legacy_derived_is_not_folded_into_the_template/86156e7f76cbd96d.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:10 3:18 no-undef "'$derived' is not defined."
 
 === 81 legacy_derived_server_fold/a_runes_mode_derived_is_still_folded/6b604e32d46adf16.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 243 legacy_derived_server_fold/the_declaration_still_subscribes_to_the_store/17575a31c5ff0f56.svelte	lint.txt
+=== 419 legacy_derived_server_fold/the_declaration_still_subscribes_to_the_store/17575a31c5ff0f56.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -13595,8 +13724,9 @@
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:2 4:15 svelte/valid-compile "`$:` is not allowed in runes mode, use `$derived` or `$effect` instead\nhttps://svelte.dev/e/legacy_reactive_statement_invalid(legacy_reactive_statement_invalid)"
 
-=== 76 legacy_error_parity_3274_3276/not_implemented_let_directive_has_no_prefix/5f1b624538cd7c87.svelte	lint.txt
+=== 247 legacy_error_parity_3274_3276/not_implemented_let_directive_has_no_prefix/5f1b624538cd7c87.svelte	lint.txt
 1:30 1:35 svelte/max-attributes-per-line "'let:v' should be on a new line."
+1:30 1:35 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
 === 134 legacy_error_parity_3274_3276/shorthand_property_assignment_reports_acorns_error/53f41a05f9761fd1.svelte	lint.txt
 1:5 - - "Parsing error: Shorthand property assignments are valid only in destructuring patterns\nhttps://svelte.dev/e/js_parse_error"
@@ -13626,40 +13756,47 @@
 1:18 - - "Parsing error: Invalid component definition — must be an `{expression}`\nhttps://svelte.dev/e/svelte_component_invalid_this"
 
 === 315 legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/95aa9c3bcf22adaa.svelte	lint.txt
-1:1 1:36 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:36 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:24 1:33 svelte/html-quotes "Unexpected to be enclosed by any quotes."
 1:26 1:31 no-undef "'Child' is not defined."
 
 === 243 legacy_error_parity_3274_3276/svelte_component_this_must_be_an_expression/ad9dbb728ce25668.svelte	lint.txt
-1:1 1:34 svelte/valid-compile "`<svelte:component>` is deprecated in runes mode — components are dynamic by default\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
+1:1 1:34 svelte/valid-compile "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated(svelte_component_deprecated)"
 1:25 1:30 no-undef "'Child' is not defined."
 
 === 79 legacy_error_parity_3274_3276/trailing_tokens_after_a_complete_expression_stay_expected_token/d8731a9107201201.svelte	lint.txt
 1:7 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
 
-=== 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/07266428759bbcff.svelte	lint.txt
+=== 176 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/07266428759bbcff.svelte	lint.txt
+2:17 2:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 
-=== 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/07c9dd3b245643a3.svelte	lint.txt
+=== 176 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/07c9dd3b245643a3.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 
-=== 157 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/33e1184f396133c8.svelte	lint.txt
+=== 333 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/33e1184f396133c8.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
+4:17 4:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 
 === 157 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/6913d007a893adc3.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 
-=== 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/6fca023e2a168048.svelte	lint.txt
+=== 176 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/6fca023e2a168048.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 
-=== 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/b2bcb075d4522ddf.svelte	lint.txt
+=== 176 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/b2bcb075d4522ddf.svelte	lint.txt
+3:19 3:32 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 
 === 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/bc5c81b82b3f26f9.svelte	lint.txt
 
-=== 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/dbb0ceea3911b818.svelte	lint.txt
+=== 176 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/dbb0ceea3911b818.svelte	lint.txt
+2:17 2:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 
 === 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/ead7fe23046fb14e.svelte	lint.txt
 
-=== 0 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/ebff809db41aef58.svelte	lint.txt
+=== 176 legacy_fragment_span_options/legacy_html_fragment_span_covers_svelte_options/ebff809db41aef58.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 
 === 578 legacy_instance_dev_instrumentation/legacy_await_operand_of_equality_settles_both/f98960521c172ed0.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -14196,38 +14333,43 @@
 
 === 0 malformed_markup_positions/well_formed_markup_still_compiles/f4120cad1616bb13.svelte	lint.txt
 
-=== 92 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	lint.txt
-2:18 - - "Parsing error: Unterminated string constant\nhttps://svelte.dev/e/js_parse_error"
+=== 149 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/2e89c1157ec74951.svelte	lint.txt
+1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:11 2:14 no-unused-vars "'row' is defined but never used."
 
-=== 84 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	lint.txt
-2:16 - - "Parsing error: Unterminated comment\nhttps://svelte.dev/e/js_parse_error"
+=== 42 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/4e771fa40bd97617.svelte	lint.txt
+3:125 - - "Parsing error: '*/' expected."
 
-=== 95 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	lint.txt
-1:19 - - "Parsing error: Unterminated regular expression\nhttps://svelte.dev/e/js_parse_error"
+=== 60 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/7370e3b0d921b9a6.svelte	lint.txt
+1:11 1:14 no-unused-vars "'row' is defined but never used."
 
-=== 92 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	lint.txt
-2:18 - - "Parsing error: Unterminated string constant\nhttps://svelte.dev/e/js_parse_error"
+=== 149 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/739c024643461abe.svelte	lint.txt
+1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:11 2:14 no-unused-vars "'row' is defined but never used."
 
-=== 95 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	lint.txt
-2:19 - - "Parsing error: Unterminated regular expression\nhttps://svelte.dev/e/js_parse_error"
+=== 149 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/740eda764e0c6d24.svelte	lint.txt
+1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:11 2:14 no-unused-vars "'row' is defined but never used."
 
-=== 85 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	lint.txt
-2:19 - - "Parsing error: Unterminated template\nhttps://svelte.dev/e/js_parse_error"
+=== 149 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/83677579220f056e.svelte	lint.txt
+1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:11 2:14 no-unused-vars "'row' is defined but never used."
 
-=== 92 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	lint.txt
-2:17 - - "Parsing error: Unterminated string constant\nhttps://svelte.dev/e/js_parse_error"
+=== 149 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/9050855e3dca6c79.svelte	lint.txt
+1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:11 2:14 no-unused-vars "'row' is defined but never used."
 
-=== 80 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	lint.txt
-1:43 - - "Parsing error: Expected token )\nhttps://svelte.dev/e/expected_token"
+=== 60 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/ac06de890973951c.svelte	lint.txt
+1:11 1:14 no-unused-vars "'row' is defined but never used."
 
-=== 85 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	lint.txt
-1:19 - - "Parsing error: Unterminated template\nhttps://svelte.dev/e/js_parse_error"
+=== 60 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/cbcfea7d5e126f53.svelte	lint.txt
+1:11 1:14 no-unused-vars "'row' is defined but never used."
 
-=== 84 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	lint.txt
-1:16 - - "Parsing error: Unterminated comment\nhttps://svelte.dev/e/js_parse_error"
+=== 42 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/edb4326baad78ed4.svelte	lint.txt
+2:124 - - "Parsing error: '*/' expected."
 
-=== 92 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	lint.txt
-1:18 - - "Parsing error: Unterminated string constant\nhttps://svelte.dev/e/js_parse_error"
+=== 60 malformed_snippet_header/a_paren_count_that_stops_inside_a_literal_or_comment_is_a_js_parse_error/f3d69febbb423077.svelte	lint.txt
+1:11 1:14 no-unused-vars "'row' is defined but never used."
 
 === 89 malformed_snippet_header/an_apostrophe_in_a_parameter_comment_is_not_a_string/bba758e354c38861.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -14235,14 +14377,14 @@
 === 89 malformed_snippet_header/an_apostrophe_in_a_parameter_comment_is_not_a_string/fdb42f015f7a5656.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 
-=== 80 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	lint.txt
-1:16 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 119 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/8584ad3a7a51e39c.svelte	lint.txt
+1:15 - - "Parsing error: Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error"
 
 === 80 malformed_snippet_header/an_optional_parameter_marker_without_lang_ts_fails_after_the_question_mark/b3bb5205f2b15d5c.svelte	lint.txt
 1:16 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
 
 === 80 malformed_snippet_header/an_unclosed_snippet_parameter_list_requires_the_closing_paren/4b3afcfbeea8e458.svelte	lint.txt
-1:31 - - "Parsing error: Expected token )\nhttps://svelte.dev/e/expected_token"
+1:21 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
 
 === 60 malformed_snippet_header/balanced_literals_and_comments_in_a_header_compile/23027a36b068b3c3.svelte	lint.txt
 1:11 1:14 no-unused-vars "'row' is defined but never used."
@@ -14302,11 +14444,11 @@
 === 87 malformed_snippet_header/type_parameters_are_matched_as_upstream/89713342cf27a956.svelte	lint.txt
 2:15 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
-=== 106 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	lint.txt
-2:25 - - "Parsing error: Unterminated string constant\nhttps://svelte.dev/e/unterminated_string_constant"
+=== 85 malformed_snippet_header/type_parameters_are_matched_as_upstream/90bcb294528162d3.svelte	lint.txt
+2:25 - - "Parsing error: Unterminated template\nhttps://svelte.dev/e/js_parse_error"
 
-=== 106 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	lint.txt
-2:25 - - "Parsing error: Unterminated string constant\nhttps://svelte.dev/e/unterminated_string_constant"
+=== 92 malformed_snippet_header/type_parameters_are_matched_as_upstream/bd84f87d4116a0bf.svelte	lint.txt
+2:24 - - "Parsing error: Unterminated string constant\nhttps://svelte.dev/e/js_parse_error"
 
 === 149 malformed_snippet_header/type_params_keep_their_inner_whitespace/be13e292dd0e50e2.svelte	lint.txt
 1:1 1:28 svelte/block-lang "The lang attribute of the <script> block should be omitted."
@@ -14873,7 +15015,7 @@
 2:1 2:9 svelte/no-inspect "Do not use $inspect directive"
 2:18 2:25 no-undef "'console' is not defined."
 
-=== 584 module_inspect_slot_3611/a_component_script_module_never_sees_the_placeholder/8a919f1d8f265066.svelte	lint.txt
+=== 774 module_inspect_slot_3611/a_component_script_module_never_sees_the_placeholder/8a919f1d8f265066.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -14881,6 +15023,7 @@
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:8 4:9 no-unused-vars "'t' is assigned a value but never used."
 4:12 4:20 svelte/no-inspect "Do not use $inspect directive"
+4:12 4:23 svelte/valid-compile "`$inspect(...)` can only be used as a standalone statement or template expression\nhttps://svelte.dev/e/inspect_invalid_placement(inspect_invalid_placement)"
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 201 module_inspect_slot_3611/a_declarator_initializer_keeps_its_slot_and_the_next_statement/8ec6933a34b9a8ef.svelte.js	lint.txt
@@ -15059,13 +15202,13 @@
 1:5 1:9 svelte/prefer-const "'base' is never reassigned. Use 'const' instead."
 4:3 4:11 svelte/no-inspect "Do not use $inspect directive"
 
-=== 746 module_instance_scope_resolution/instance_prop_shadows_same_named_module_export/cd6520e4b118f28a.svelte	lint.txt
+=== 762 module_instance_scope_resolution/instance_prop_shadows_same_named_module_export/cd6520e4b118f28a.svelte	lint.txt
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 6:1 6:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 7:1 7:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 7:11 7:16 no-unused-vars "'style' is assigned a value but never used."
-7:26 7:33 svelte/valid-compile "This reference only captures the initial value of `initial`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
-7:37 7:44 svelte/valid-compile "This reference only captures the initial value of `animate`. Did you mean to reference it inside a derived instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+7:26 7:33 svelte/valid-compile "This reference only captures the initial value of `initial`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+7:37 7:44 svelte/valid-compile "This reference only captures the initial value of `animate`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 78 module_proxy_deny_list_4212/a_dev_equality_is_proxied_and_a_prod_equality_is_not/70b6fdf822f66ec0.svelte.js	lint.txt
 1:34 1:35 svelte/prefer-const "'s' is never reassigned. Use 'const' instead."
@@ -16496,12 +16639,13 @@
 5:28 5:82 svelte/max-attributes-per-line "'f' should be on a new line."
 5:28 5:82 svelte/sort-attributes "Attribute 'f' should go before 'bind:handle'."
 
-=== 527 mutate_root_is_not_a_method_call/a_method_call_in_the_chain_is_not_a_mutation_from_a_script_function/eadb1c80e8971df9.svelte	lint.txt
+=== 723 mutate_root_is_not_a_method_call/a_method_call_in_the_chain_is_not_a_mutation_from_a_script_function/eadb1c80e8971df9.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:11 svelte/valid-compile "`stage` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:28 6:37 svelte/max-attributes-per-line "'on:x' should be on a new line."
+6:28 6:37 svelte/valid-compile "Using `on:x` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
 === 577 mutate_root_is_not_a_method_call/a_method_call_in_the_chain_is_not_a_mutation_from_an_inline_handler/3ad70d339a0c72cf.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -16515,11 +16659,13 @@
 4:24 4:78 svelte/max-attributes-per-line "'on:mouseenter' should be on a new line."
 4:24 4:78 svelte/valid-compile "Using `on:mouseenter` to listen to the mouseenter event is deprecated. Use the event attribute `onmouseenter` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 
-=== 39 named_slot_let_scope/a_default_slot_read_and_a_shadowed_name_still_are/4ca8ab9b56056aa1.svelte	lint.txt
+=== 209 named_slot_let_scope/a_default_slot_read_and_a_shadowed_name_still_are/4ca8ab9b56056aa1.svelte	lint.txt
 1:2 1:3 no-undef "'C' is not defined."
+1:4 1:19 svelte/valid-compile "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated(let_directive_deprecated)"
 
-=== 121 named_slot_let_scope/a_default_slot_read_and_a_shadowed_name_still_are/987edb77adf74fa1.svelte	lint.txt
+=== 302 named_slot_let_scope/a_default_slot_read_and_a_shadowed_name_still_are/987edb77adf74fa1.svelte	lint.txt
 1:2 1:3 no-undef "'C' is not defined."
+2:3 2:72 svelte/valid-compile "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated(svelte_fragment_deprecated)"
 2:33 2:48 svelte/max-attributes-per-line "'let:options' should be on a new line."
 
 === 495 named_slot_let_scope/a_named_slot_read_collects_no_legacy_reference/17043c0c929eddd7.svelte	lint.txt
@@ -17303,12 +17449,12 @@
 === 145 on_directive_attribute_header/plain_string_event_handler_remains_invalid/5f02410e51f6b513.svelte	lint.txt
 1:18 - - "Parsing error: Directive value must be a JavaScript expression enclosed in curly braces\nhttps://svelte.dev/e/directive_invalid_value"
 
-=== 858 on_directive_attribute_header/unicode_name_comments_and_modifiers_preserve_attribute_header/dac2e707703ddfd0.svelte	lint.txt
+=== 865 on_directive_attribute_header/unicode_name_comments_and_modifiers_preserve_attribute_header/dac2e707703ddfd0.svelte	lint.txt
 1:1 2:53 svelte/button-has-type "Missing an explicit type attribute for button."
 1:1 2:62 svelte/valid-compile "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label(a11y_consider_explicit_label)"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:16 2:52 svelte/first-attribute-linebreak "Expected no linebreak before this attribute."
-2:16 2:52 svelte/valid-compile "Using `on:東京` to listen to the 東京 event is deprecated. Use the event attribute `on東京` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
+2:16 2:52 svelte/valid-compile "Using `on:東京` to listen to the 東京 event is deprecated. Use the event attribute `on東京capture` instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 2:44 2:51 no-undef "'handler' is not defined."
 2:52 2:52 svelte/html-closing-bracket-new-line "Expected 1 line break before closing bracket, but no line breaks found."
 
@@ -17556,14 +17702,16 @@
 1:17 1:26 svelte/valid-compile "The `immutable` option has been deprecated. It will have no effect in runes mode\nhttps://svelte.dev/e/options_deprecated_immutable(options_deprecated_immutable)"
 2:13 2:14 svelte/prefer-const "'x' is never reassigned. Use 'const' instead."
 
-=== 42 options_runes_false_store_subs/an_undeclared_dollar_name_is_a_store_in_legacy_mode/65330783d7b2b943.svelte	lint.txt
+=== 218 options_runes_false_store_subs/an_undeclared_dollar_name_is_a_store_in_legacy_mode/65330783d7b2b943.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 2:5 2:9 no-undef "'$foo' is not defined."
 
 === 250 options_runes_false_store_subs/an_undeclared_dollar_name_is_a_store_in_legacy_mode/c794b4da21c4f82d.svelte	lint.txt
 1:5 1:9 no-undef "'$foo' is not defined."
 1:5 1:9 svelte/valid-compile "`$foo` is an illegal variable name. To reference a global variable called `$foo`, use `globalThis.$foo`\nhttps://svelte.dev/e/global_reference_invalid(global_reference_invalid)"
 
-=== 504 options_runes_false_store_subs/rune_named_store_calls_are_not_removed/dc5ed1c85eda4444.svelte	lint.txt
+=== 680 options_runes_false_store_subs/rune_named_store_calls_are_not_removed/dc5ed1c85eda4444.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 3:10 3:16 no-undef "'$state' is not defined."
@@ -17573,7 +17721,8 @@
 5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:2 5:10 no-undef "'$inspect' is not defined."
 
-=== 332 options_runes_false_store_subs/svelte_options_runes_false_makes_a_rune_name_a_store_subscription/9cc3cb627bc66c28.svelte	lint.txt
+=== 508 options_runes_false_store_subs/svelte_options_runes_false_makes_a_rune_name_a_store_subscription/9cc3cb627bc66c28.svelte	lint.txt
+1:17 1:30 svelte/valid-compile "Legacy mode is deprecated. Remove `runes={false}` from `<svelte:options>`\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)"
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:7 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 3:10 3:16 no-undef "'$state' is not defined."
@@ -17667,13 +17816,13 @@
 2:1 2:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 2:8 2:13 no-unused-vars "'Child' is defined but never used."
 
-=== 604 ownership_validator_unbuildable_path/a_shadowed_prop_name_declares_no_validator/0e2f57a96da61f16.svelte	lint.txt
+=== 612 ownership_validator_unbuildable_path/a_shadowed_prop_name_declares_no_validator/0e2f57a96da61f16.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:6 3:10 svelte/prefer-const "'list' is never reassigned. Use 'const' instead."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:8 4:9 no-unused-vars "'q' is assigned a value but never used."
-4:12 4:13 svelte/valid-compile "This reference only captures the initial value of `p`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+4:12 4:13 svelte/valid-compile "This reference only captures the initial value of `p`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 487 ownership_validator_unbuildable_path/a_shadowed_prop_name_declares_no_validator/37484ea8b2de8bc1.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -19287,8 +19436,8 @@ Rule: "@typescript-eslint/no-unused-vars"
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:2 6:37 svelte/valid-compile "Avoid 'new class' — instead, declare the class at the top level scope\nhttps://svelte.dev/e/perf_avoid_inline_class(perf_avoid_inline_class)"
 
-=== 41 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/29a76cd13f320fec.svelte	lint.txt
-1:11 1:12 no-undef "'a' is not defined."
+=== 40 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/29a76cd13f320fec.svelte	lint.txt
+2:24 - - "Parsing error: ')' expected."
 
 === 629 parse_ast_comment_attachment_4133/a_comment_before_a_parenthesized_template_expression_is_dropped_with_the_parens/c0fa0bf9bc74b579.svelte	lint.txt
 1:1 1:64 svelte/valid-compile "Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type=\"button\">` or `<a>` might be more appropriate\nhttps://svelte.dev/e/a11y_click_events_have_key_events(a11y_click_events_have_key_events)"
@@ -20063,17 +20212,17 @@ Rule: "@typescript-eslint/no-unused-vars"
 === 121 parser_hardening/high_codepoint_type_selector_parses/09576c64dce4eb66.svelte	lint.txt
 1:8 1:9 svelte/valid-compile "Unused CSS selector \"×\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
 
-=== 80 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	lint.txt
-1:14 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 87 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/0f1f907a1ad44d35.svelte	lint.txt
+1:14 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
-=== 80 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	lint.txt
-1:20 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 87 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/3dd12a7cda8e4165.svelte	lint.txt
+1:20 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
-=== 79 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	lint.txt
-1:9 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 86 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/58cef0969dcf6b6c.svelte	lint.txt
+1:9 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
-=== 79 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	lint.txt
-1:8 - - "Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error"
+=== 86 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/8bdf1ffdc0afa0d0.svelte	lint.txt
+1:8 - - "Parsing error: Unexpected end of input\nhttps://svelte.dev/e/unexpected_eof"
 
 === 79 parser_hardening/loose_unterminated_attribute_mustache_does_not_panic/e49f51aa2c20c21b.svelte	lint.txt
 1:9 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
@@ -20165,16 +20314,16 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:7 2:8 svelte/prefer-const "'a' is never reassigned. Use 'const' instead."
 
-=== 325 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/05b2487cbe722987.svelte	lint.txt
+=== 364 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/05b2487cbe722987.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 no-unused-vars "'v' is assigned a value but never used."
 2:6 2:7 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
-2:10 2:10 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:10 2:10 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 300 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/0987dd6e6407d320.svelte	lint.txt
+=== 339 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/0987dd6e6407d320.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:11 2:12 no-unused-vars "'f' is defined but never used."
-2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:14 2:14 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:42 2:43 no-unused-vars "'a' is defined but never used."
 
 === 242 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/31199e86a6586877.svelte	lint.txt
@@ -20182,20 +20331,20 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:11 2:12 no-unused-vars "'f' is defined but never used."
 2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 242 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/39fb701037e389d2.svelte	lint.txt
+=== 281 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/39fb701037e389d2.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:11 2:12 no-unused-vars "'f' is defined but never used."
-2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:14 2:14 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 257 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3a490aac23c3444d.svelte	lint.txt
+=== 296 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3a490aac23c3444d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:8 2:9 no-unused-vars "'C' is defined but never used."
-2:24 2:24 svelte/valid-compile "The keyword 'private' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:24 2:24 svelte/valid-compile "The keyword 'private' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 300 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3d56d9801c12773d.svelte	lint.txt
+=== 339 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/3d56d9801c12773d.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:11 2:12 no-unused-vars "'f' is defined but never used."
-2:12 2:12 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:12 2:12 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:13 2:14 no-unused-vars "'T' is defined but never used."
 
 === 242 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/47c9312bd7216844.svelte	lint.txt
@@ -20203,39 +20352,39 @@ Rule: "@typescript-eslint/no-unused-vars"
 2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:16 2:17 no-unused-vars "'A' is defined but never used."
 
-=== 281 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/571789c13b1b8d12.svelte	lint.txt
+=== 320 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/571789c13b1b8d12.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:8 2:9 no-unused-vars "'C' is defined but never used."
-2:10 2:10 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:10 2:10 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:21 2:22 no-undef "'I' is not defined."
 
-=== 259 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/a1651bcbdae2de8a.svelte	lint.txt
+=== 298 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/a1651bcbdae2de8a.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
-2:2 2:2 svelte/valid-compile "The keyword 'interface' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:2 2:2 svelte/valid-compile "The keyword 'interface' is reserved (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 2:12 2:13 no-unused-vars "'I' is defined but never used."
 
-=== 325 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca077147de19dd9b.svelte	lint.txt
+=== 364 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca077147de19dd9b.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 no-unused-vars "'v' is assigned a value but never used."
 2:6 2:7 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
-2:12 2:12 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:12 2:12 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 242 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca21d6f4785b170c.svelte	lint.txt
+=== 281 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/ca21d6f4785b170c.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:11 2:12 no-unused-vars "'f' is defined but never used."
-2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:14 2:14 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 325 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/e714ffce293f85b2.svelte	lint.txt
+=== 364 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/e714ffce293f85b2.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 no-unused-vars "'v' is assigned a value but never used."
 2:6 2:7 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
-2:12 2:12 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:12 2:12 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
-=== 325 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/f58d1a5521286042.svelte	lint.txt
+=== 364 plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/f58d1a5521286042.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 2:6 2:7 no-unused-vars "'v' is assigned a value but never used."
 2:6 2:7 svelte/prefer-const "'v' is never reassigned. Use 'const' instead."
-2:14 2:14 svelte/valid-compile "Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+2:14 2:14 svelte/valid-compile "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
 
 === 58 plain_js_typescript_diagnostics_3304/compile_module_uses_plain_acorn_diagnostics_for_a_svelte_js_module/23721d800577f5ba.svelte.js	lint.txt
 1:10 1:11 no-unused-vars "'f' is defined but never used."

@@ -80,6 +80,7 @@ svelte/rsvelte-tests-core-2/module_compile_ts_strip/server_async_derived_array_d
 svelte/rsvelte-tests-core-2/module_compile_ts_strip/server_rejects_ts_annotations/4276e78cf7fc238a.svelte.js	official-rejected
 svelte/rsvelte-tests-core-2/module_inspect_slot_3611/a_declarator_initializer_keeps_its_slot_and_the_next_statement/8ec6933a34b9a8ef.svelte.js	skipped
 svelte/rsvelte-tests-core-2/module_inspect_slot_3611/an_inspect_with_declarator_keeps_its_binding_and_value/5ec595030be1bb54.svelte.js	skipped
+svelte/rsvelte-tests-core-2/module_inspect_slot_3611/an_inspect_with_declarator_keeps_its_binding_and_value/6ad6a6f4f0466bcc.svelte.js	official-rejected
 svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_other_server_rune_lowerings_are_unchanged/dc1e292e8acf5fe8.svelte.js	skipped
 svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_server_lowers_a_module_inspect_in_dev/0faaa1e66aed13bb.svelte.js	skipped
 svelte/rsvelte-tests-core-2/module_inspect_slot_3611/the_slot_survives_wherever_the_call_stood/8cd844f2321caaf2.svelte.js	skipped
@@ -475,7 +476,6 @@ svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExte
 svelte/typescript/classes/classDeclarations/classImplementsMergedClassInterface.svelte.ts	unexpected
 svelte/typescript/classes/classDeclarations/classWithPredefinedTypesAsNames.svelte.ts	refused
 svelte/typescript/classes/classExpression.svelte.ts	skipped
-svelte/typescript/classes/classStaticBlock/classStaticBlock1.svelte.ts	official-rejected
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock7.svelte.ts	official-rejected
 svelte/typescript/classes/constructorDeclarations/classConstructorAccessibility.svelte.ts	skipped

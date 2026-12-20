@@ -928,8 +928,8 @@ https://svelte.dev/e/js_parse_error
     |                                       ^
 
 === 188 acorn_unchecked_ts_grammar_hosts_4084/a_real_syntax_error_is_still_a_syntax_error/bec813216ad0a9bf.svelte	error.txt
-Expected token )
-https://svelte.dev/e/expected_token
+Unexpected token
+https://svelte.dev/e/js_parse_error
 > 1 | <script lang="ts"></script>{#snippet s(p = (;)}{p}{/snippet}
     |                                                             ^
 
@@ -7523,9 +7523,9 @@ https://svelte.dev/e/expected_pattern
 > 1 | {#await p}w{:then 1}{r}{/await}
     |                  ^
 
-=== 113 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 150 block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/0b24bfbbdce0218c.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | {#each arr as v = 1}{v}{/each}
     |                ^
 
@@ -15272,24 +15272,6 @@ a<Foo a="x" />
   <p>implicit</p>
 </Component>
 
-=== 128 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	svelte
-<svelte:options runes={false} />
-
-<script>
-  function ok($) {}
-  function ok2() {
-    let $;
-  }
-
-  // error
-  let $;
-</script>
-
-=== 54 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	svelte
-<script>
-  import { $ } from "./somewhere";
-</script>
-
 === 76 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	svelte
 <Component>
   <div slot="content" />
@@ -15321,68 +15303,6 @@ Attributes need to be unique
 https://svelte.dev/e/attribute_duplicate
 > 1 | <!-- ééééé --><div a="1" a="2"></div>
     |                         ^^^^^
-
-=== 70 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	svelte
-<style>
-  /* invalid */
-  :is(:global) {
-    color: red;
-  }
-</style>
-
-=== 116 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	svelte
-<style>
-  /* ok */
-  div :global.x {
-    color: red;
-  }
-
-  /* not ok */
-  :global.x {
-    color: red;
-  }
-</style>
-
-=== 116 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	svelte
-<style>
-  /* ok */
-  div :global.x {
-    color: red;
-  }
-
-  /* not ok */
-  .x:global {
-    color: red;
-  }
-</style>
-
-=== 147 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	svelte
-<style>
-  /* ok */
-  .x :global {
-    color: red;
-  }
-
-  :global .y {
-    color: red;
-  }
-
-  /* not ok */
-  :global {
-    color: red;
-  }
-</style>
-
-=== 84 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	svelte
-<style>
-  /* ok */
-  .x :global {
-  }
-
-  /* not ok */
-  .x > :global {
-  }
-</style>
 
 === 50 compiler/tests/dollar_import_diagnostic_uses_the_imported_identifier/22cf7bd0b1ec7220.svelte	svelte
 <script>
@@ -15530,9 +15450,9 @@ https://svelte.dev/e/attribute_duplicate
 <div><script lang="ts"></script></div>
 <p>{x}</p>
 
-=== 226 compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/9096b19bedcfe51e.svelte	error.txt
-Expected token }
-https://svelte.dev/e/expected_token
+=== 263 compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/9096b19bedcfe51e.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
+https://svelte.dev/e/js_parse_error
 > 1 | <script>let x = 1; const s = '<script lang="ts">';</script><p>{x as number}</p>
     |                                                                                ^
 
@@ -23328,11 +23248,6 @@ p { color: { red }; background: blue; }
 <style>
 	a:-moz-x
 		color: red
-</style>
-
-=== 34 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	svelte
-<style>
-	this is not css
 </style>
 
 === 53 css_sass_error_position/unprocessed_indented_sass_errors_after_the_first_property_colon/b00e59ebc1ef01f6.svelte	svelte

@@ -31713,11 +31713,11 @@
 	}
 ]
 
-=== 193 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	json
+=== 232 typescript/non_ts_component_does_not_parse_ts_syntax/9bf10663481a3c3d.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+		"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 0,
 			"character": 10
@@ -31748,11 +31748,11 @@
 	}
 ]
 
-=== 191 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	json
+=== 230 typescript/plain_script_with_ts_template_expr_triggers_ts_retry/676842df71c3cf7b.svelte	json
 [
 	{
 		"code": -1,
-		"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+		"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
 		"start": {
 			"line": 1,
 			"character": 6

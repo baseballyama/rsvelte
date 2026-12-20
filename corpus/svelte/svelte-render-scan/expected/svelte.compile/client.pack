@@ -217,11 +217,11 @@ export default function RenderScan($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 371 src/lib/components/RenderScan.svelte	warnings.json
+=== 721 src/lib/components/RenderScan.svelte	warnings.json
 [
 	{
 		"code": "state_referenced_locally",
-		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialEnabled`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
 		"start": {
 			"line": 22,
 			"column": 22,
@@ -231,6 +231,20 @@ $.delegate(['click']);
 			"line": 22,
 			"column": 36,
 			"character": 530
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 7,
+			"character": 1388
+		},
+		"end": {
+			"line": 55,
+			"column": 20,
+			"character": 1401
 		}
 	}
 ]
@@ -551,7 +565,7 @@ export default function _layout($$anchor, $$props) {
 		}
 	}
 
-=== 15518 src/routes/+page.svelte	js
+=== 15603 src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -793,7 +807,9 @@ export default function _page($$anchor, $$props) {
 
 				return $.get(installer);
 			},
-			($$value) => $.set(installer, $$value)
+			($$value) => $.set(installer, input_1.type === 'checkbox'
+				? $.proxy_selection($.get(installer), $$value)
+				: $$value)
 		);
 
 		$.append($$anchor, label);
@@ -918,3 +934,49 @@ export default function _page($$anchor, $$props) {
 }
 
 $.delegate(['click']);
+=== 1034 src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 99,
+			"column": 3,
+			"character": 2904
+		},
+		"end": {
+			"line": 99,
+			"column": 33,
+			"character": 2934
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 217,
+			"column": 25,
+			"character": 6972
+		},
+		"end": {
+			"line": 217,
+			"column": 61,
+			"character": 7008
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 235,
+			"column": 8,
+			"character": 7404
+		},
+		"end": {
+			"line": 235,
+			"column": 43,
+			"character": 7439
+		}
+	}
+]
+

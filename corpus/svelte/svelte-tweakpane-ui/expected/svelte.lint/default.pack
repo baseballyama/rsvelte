@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 2302 src/examples/docs/SvelteTweakpaneEventExample.svelte	lint.txt
+=== 2705 src/examples/docs/SvelteTweakpaneEventExample.svelte	lint.txt
 1:1 22:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -16,11 +16,13 @@
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 20:1 20:2 svelte/indent "Expected indentation of 0 spaces but found 1 whitespace."
 24:34 24:43 svelte/max-attributes-per-line "'max' should be on a new line."
+24:71 24:91 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 25:39 25:70 svelte/max-attributes-per-line "'label' should be on a new line."
 26:39 26:70 svelte/max-attributes-per-line "'label' should be on a new line."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+30:2 32:4 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
@@ -146,7 +148,7 @@
 28:1 28:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 5221 src/examples/tests/TestAutoObject.svelte	lint.txt
+=== 5623 src/examples/tests/TestAutoObject.svelte	lint.txt
 1:1 39:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -187,6 +189,7 @@
 38:1 38:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 42:1 42:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 43:1 43:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+43:2 49:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 44:1 44:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 45:1 45:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 46:1 46:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -195,6 +198,7 @@
 49:1 49:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 52:1 52:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 53:1 53:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+53:2 59:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 54:1 54:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 55:1 55:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 56:1 56:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -219,7 +223,7 @@
 14:1 14:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 12767 src/examples/tests/TestAutoValue.svelte	lint.txt
+=== 14379 src/examples/tests/TestAutoValue.svelte	lint.txt
 1:1 26:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -267,6 +271,7 @@
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+31:2 37:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 32:1 32:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 33:1 33:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -276,6 +281,7 @@
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 41:1 41:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 42:1 42:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+42:2 48:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 43:1 43:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 44:1 44:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 45:1 45:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -285,6 +291,7 @@
 52:1 52:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 53:1 53:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 54:1 54:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+54:2 60:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 55:1 55:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 56:1 56:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 57:1 57:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -294,6 +301,7 @@
 63:1 63:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 64:1 64:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 65:1 65:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+65:2 71:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 66:1 66:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 67:1 67:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 68:1 68:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -303,6 +311,7 @@
 75:1 75:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 76:1 76:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 77:1 77:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+77:2 83:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 78:1 78:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 79:1 79:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 80:1 80:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -312,6 +321,7 @@
 86:1 86:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 87:1 87:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 88:1 88:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+88:2 94:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 89:1 89:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 90:1 90:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 91:1 91:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -321,6 +331,7 @@
 98:1 98:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 99:1 99:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 100:1 100:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+100:2 106:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 101:1 101:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 102:1 102:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 103:1 103:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -330,6 +341,7 @@
 109:1 109:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 110:1 110:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 111:1 111:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+111:2 117:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 112:1 112:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 113:1 113:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 114:1 114:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -338,7 +350,7 @@
 117:1 117:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 122:32 122:55 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 
-=== 3461 src/examples/tests/TestBinding.svelte	lint.txt
+=== 3863 src/examples/tests/TestBinding.svelte	lint.txt
 1:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -356,6 +368,7 @@
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:2 23:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 20:1 20:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -366,6 +379,7 @@
 27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+29:2 35:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 31:1 31:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 32:1 32:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -373,7 +387,7 @@
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 35:1 35:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3590 src/examples/tests/TestCheckbox.svelte	lint.txt
+=== 4194 src/examples/tests/TestCheckbox.svelte	lint.txt
 1:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -393,7 +407,9 @@
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+19:2 19:22 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+20:2 26:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 21:1 21:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 22:1 22:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 23:1 23:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -403,6 +419,7 @@
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+31:2 37:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 32:1 32:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 33:1 33:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -778,7 +795,7 @@
 96:1 96:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 96:29 96:50 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 
-=== 6268 src/examples/tests/TestColor.svelte	lint.txt
+=== 7072 src/examples/tests/TestColor.svelte	lint.txt
 1:1 15:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -804,6 +821,7 @@
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+20:2 26:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 21:1 21:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 22:1 22:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 23:1 23:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -813,6 +831,7 @@
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+31:2 37:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 32:1 32:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 33:1 33:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -822,6 +841,7 @@
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 41:1 41:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 42:1 42:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+42:2 48:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 43:1 43:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 44:1 44:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 45:1 45:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -831,6 +851,7 @@
 51:1 51:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 52:1 52:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 53:1 53:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+53:2 59:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 54:1 54:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 55:1 55:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 56:1 56:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -838,7 +859,7 @@
 58:1 58:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 59:1 59:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3209 src/examples/tests/TestCubicBezier.svelte	lint.txt
+=== 3611 src/examples/tests/TestCubicBezier.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -854,6 +875,7 @@
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+15:2 21:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 16:1 16:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 17:1 17:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -863,6 +885,7 @@
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+26:2 32:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 27:1 27:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 28:1 28:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -892,7 +915,7 @@
 17:19 17:37 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3208 src/examples/tests/TestFile.svelte	lint.txt
+=== 3610 src/examples/tests/TestFile.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -908,6 +931,7 @@
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+15:2 21:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 16:1 16:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 17:1 17:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -917,6 +941,7 @@
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+26:2 32:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 27:1 27:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 28:1 28:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -931,7 +956,7 @@
 3:6 3:19 svelte/valid-compile "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update(non_reactive_update)"
 6:34 6:47 svelte/max-attributes-per-line "'label' should be on a new line."
 
-=== 709 src/examples/tests/TestFpsEvent.svelte	lint.txt
+=== 911 src/examples/tests/TestFpsEvent.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -940,6 +965,7 @@
 9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+11:2 11:43 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 11:24 11:31 no-undef "'console' is not defined."
 
 === 2481 src/examples/tests/TestGridLayoutPane.svelte	lint.txt
@@ -996,7 +1022,7 @@
 29:5 29:18 svelte/consistent-selector-style "Selector should select by element type instead of class"
 35:5 35:18 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
-=== 4347 src/examples/tests/TestImage.svelte	lint.txt
+=== 4949 src/examples/tests/TestImage.svelte	lint.txt
 1:1 17:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1019,12 +1045,14 @@
 20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 21:1 21:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 22:1 22:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+22:2 24:4 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 23:1 23:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+30:2 36:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 32:1 32:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1035,6 +1063,7 @@
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 41:1 41:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 42:1 42:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+42:2 48:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 43:1 43:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 44:1 44:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 45:1 45:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1042,7 +1071,7 @@
 47:1 47:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 48:1 48:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3541 src/examples/tests/TestIntervalSlider.svelte	lint.txt
+=== 3943 src/examples/tests/TestIntervalSlider.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1060,6 +1089,7 @@
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:2 23:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 20:1 20:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1071,6 +1101,7 @@
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+30:2 36:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 32:1 32:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1107,7 +1138,7 @@
 12:29 12:49 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3464 src/examples/tests/TestList.svelte	lint.txt
+=== 3866 src/examples/tests/TestList.svelte	lint.txt
 1:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1125,6 +1156,7 @@
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:2 23:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 20:1 20:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1135,6 +1167,7 @@
 27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+29:2 35:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 30:1 30:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 31:1 31:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 32:1 32:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1285,7 +1318,7 @@
 45:1 45:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 45:20 45:27 svelte/max-attributes-per-line "'min' should be on a new line."
 
-=== 4090 src/examples/tests/TestPoint.svelte	lint.txt
+=== 4694 src/examples/tests/TestPoint.svelte	lint.txt
 1:1 14:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1308,7 +1341,9 @@
 20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 21:1 21:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 22:1 22:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+22:2 22:22 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 23:1 23:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+23:2 29:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 24:1 24:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 25:1 25:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 26:1 26:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1321,6 +1356,7 @@
 35:1 35:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 37:1 37:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+37:2 43:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 38:1 38:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 39:1 39:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 40:1 40:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1328,7 +1364,7 @@
 42:1 42:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 43:1 43:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3375 src/examples/tests/TestRadioGrid.svelte	lint.txt
+=== 3777 src/examples/tests/TestRadioGrid.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1345,6 +1381,7 @@
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+16:2 22:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 17:1 17:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 18:1 18:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 19:1 19:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1355,6 +1392,7 @@
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+28:2 34:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 30:1 30:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1362,7 +1400,7 @@
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 34:1 34:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 4301 src/examples/tests/TestRing.svelte	lint.txt
+=== 4703 src/examples/tests/TestRing.svelte	lint.txt
 1:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1387,6 +1425,7 @@
 23:1 23:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+25:2 31:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 26:1 26:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 27:1 27:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 28:1 28:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1400,6 +1439,7 @@
 38:1 38:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 39:1 39:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 40:1 40:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+40:2 46:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 41:1 41:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 42:1 42:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 43:1 43:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1417,7 +1457,7 @@
 8:22 8:28 svelte/max-attributes-per-line "'wide' should be on a new line."
 9:24 9:41 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 
-=== 3541 src/examples/tests/TestRotationEuler.svelte	lint.txt
+=== 3943 src/examples/tests/TestRotationEuler.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1435,6 +1475,7 @@
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:2 23:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 20:1 20:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1446,6 +1487,7 @@
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+30:2 36:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 32:1 32:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1453,7 +1495,7 @@
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3541 src/examples/tests/TestRotationQuaternion.svelte	lint.txt
+=== 3943 src/examples/tests/TestRotationQuaternion.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1471,6 +1513,7 @@
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:2 23:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 20:1 20:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1482,6 +1525,7 @@
 28:1 28:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+30:2 36:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 31:1 31:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 32:1 32:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1489,7 +1533,7 @@
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 36:1 36:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3209 src/examples/tests/TestSlider.svelte	lint.txt
+=== 3611 src/examples/tests/TestSlider.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1505,6 +1549,7 @@
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+15:2 21:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 16:1 16:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 17:1 17:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1514,6 +1559,7 @@
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+26:2 32:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 27:1 27:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 28:1 28:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1548,7 +1594,7 @@
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 32:24 32:41 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 
-=== 3209 src/examples/tests/TestStepper.svelte	lint.txt
+=== 3611 src/examples/tests/TestStepper.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1564,6 +1610,7 @@
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+15:2 21:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 16:1 16:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 17:1 17:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1573,6 +1620,7 @@
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 25:1 25:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+26:2 32:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 27:1 27:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 28:1 28:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 29:1 29:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1611,7 +1659,7 @@
 33:18 33:25 svelte/max-attributes-per-line "'min' should be on a new line."
 35:19 35:26 svelte/max-attributes-per-line "'min' should be on a new line."
 
-=== 3334 src/examples/tests/TestTabIndexBinding.svelte	lint.txt
+=== 4142 src/examples/tests/TestTabIndexBinding.svelte	lint.txt
 1:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1628,10 +1676,12 @@
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 20:1 20:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 20:32 20:52 svelte/max-attributes-per-line "'on:click' should be on a new line."
+20:32 20:52 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 21:1 21:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 22:1 22:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 23:1 23:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 23:32 23:52 svelte/max-attributes-per-line "'on:click' should be on a new line."
+23:32 23:52 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 24:1 24:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 25:1 25:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1641,16 +1691,18 @@
 30:1 30:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 31:1 31:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 31:32 31:52 svelte/max-attributes-per-line "'on:click' should be on a new line."
+31:32 31:52 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 32:1 32:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 33:1 33:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 34:1 34:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 34:32 34:52 svelte/max-attributes-per-line "'on:click' should be on a new line."
+34:32 34:52 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 35:1 35:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 36:1 36:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 37:1 37:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 39:1 39:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 1995 src/examples/tests/TestTabIndexBindingAlt.svelte	lint.txt
+=== 2399 src/examples/tests/TestTabIndexBindingAlt.svelte	lint.txt
 1:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1666,14 +1718,16 @@
 18:1 18:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 19:1 19:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 19:37 19:63 svelte/max-attributes-per-line "'on:click' should be on a new line."
+19:37 19:63 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 20:1 20:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 21:1 21:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 22:1 22:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 22:37 22:63 svelte/max-attributes-per-line "'on:click' should be on a new line."
+22:37 22:63 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 23:1 23:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 24:1 24:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 4981 src/examples/tests/TestTabsNested.svelte	lint.txt
+=== 6193 src/examples/tests/TestTabsNested.svelte	lint.txt
 1:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1694,16 +1748,19 @@
 23:1 23:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 24:1 24:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 24:34 24:54 svelte/max-attributes-per-line "'on:click' should be on a new line."
+24:34 24:54 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 25:1 25:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 26:1 26:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 27:1 27:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 27:34 27:54 svelte/max-attributes-per-line "'on:click' should be on a new line."
+27:34 27:54 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 28:1 28:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 29:1 29:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 30:1 30:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 31:1 31:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 32:1 32:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 32:32 32:52 svelte/max-attributes-per-line "'on:click' should be on a new line."
+32:32 32:52 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 33:1 33:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 35:1 35:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1715,22 +1772,25 @@
 41:1 41:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 42:1 42:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 42:34 42:54 svelte/max-attributes-per-line "'on:click' should be on a new line."
+42:34 42:54 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 43:1 43:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 44:1 44:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 45:1 45:7 svelte/indent "Expected indentation of 12 spaces but found 6 whitespaces."
 45:34 45:54 svelte/max-attributes-per-line "'on:click' should be on a new line."
+45:34 45:54 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 46:1 46:6 svelte/indent "Expected indentation of 10 spaces but found 5 whitespaces."
 47:1 47:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 48:1 48:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 49:1 49:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 50:1 50:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 50:32 50:52 svelte/max-attributes-per-line "'on:click' should be on a new line."
+50:32 50:52 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 51:1 51:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 52:1 52:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 53:1 53:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 55:1 55:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 1817 src/examples/tests/TestTabsSort.svelte	lint.txt
+=== 2019 src/examples/tests/TestTabsSort.svelte	lint.txt
 1:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1747,11 +1807,12 @@
 18:1 18:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 19:1 19:5 svelte/indent "Expected indentation of 8 spaces but found 4 whitespaces."
 19:31 19:50 svelte/max-attributes-per-line "'on:click' should be on a new line."
+19:31 19:50 svelte/valid-compile "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 20:1 20:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 21:1 21:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 22:1 22:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
-=== 3750 src/examples/tests/TestText.svelte	lint.txt
+=== 4152 src/examples/tests/TestText.svelte	lint.txt
 1:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1771,6 +1832,7 @@
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+19:2 25:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 20:1 20:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 21:1 21:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 22:1 22:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1781,6 +1843,7 @@
 29:1 29:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+31:2 37:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 32:1 32:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 33:1 33:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1830,7 +1893,7 @@
 56:1 56:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 56:21 56:46 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 
-=== 3916 src/examples/tests/TestTextarea.svelte	lint.txt
+=== 4318 src/examples/tests/TestTextarea.svelte	lint.txt
 1:1 11:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1851,6 +1914,7 @@
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+20:2 26:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 21:1 21:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 22:1 22:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 23:1 23:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1862,6 +1926,7 @@
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 33:1 33:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+33:2 39:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 34:1 34:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 35:1 35:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 36:1 36:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1883,7 +1948,7 @@
 14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 14:27 14:46 svelte/max-attributes-per-line "'bind:value' should be on a new line."
 
-=== 3707 src/examples/tests/TestWheel.svelte	lint.txt
+=== 4109 src/examples/tests/TestWheel.svelte	lint.txt
 1:1 10:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -1902,6 +1967,7 @@
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+18:2 24:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 19:1 19:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 20:1 20:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 21:1 21:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1914,6 +1980,7 @@
 30:1 30:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 31:1 31:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 32:1 32:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+32:2 38:4 svelte/valid-compile "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated(event_directive_deprecated)"
 33:1 33:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 34:1 34:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
 35:1 35:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."

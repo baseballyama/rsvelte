@@ -192,9 +192,9 @@ h1 {
 }
 </style>
 
-=== 101 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 108 rsvelte_capi/envelope/parse_error_returns_ok_false_envelope/8e1bcd9b9718852e.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | <button onclick={
     |                 ^
 
@@ -1785,9 +1785,9 @@ https://svelte.dev/e/expected_whitespace
 > 1 | {#snippet}
     |         ^
 
-=== 69 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 76 rsvelte_language_server/folding/tests/no_input_panics/2a41f21ad90803ef.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | {
     | ^
 
@@ -2018,9 +2018,9 @@ const a = `{#if}`;
 === 23 rsvelte_language_server/hover/tests/an_attribute_hover_carries_its_range/c0d262fbc96b450d.svelte	svelte
 <div lang="en">x</div>
 
-=== 82 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 89 rsvelte_language_server/hover/tests/at_tags_hover/1dbb24bfa4df915d.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | {@debug 
     |       ^
 
@@ -5581,9 +5581,9 @@ export const a = 1;
 
 <p>{a}</p>
 
-=== 75 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	error.txt
-Unexpected token
-https://svelte.dev/e/js_parse_error
+=== 82 rsvelte_language_server/tsgo_symbols/tests/a_result_without_anonymous_functions_is_left_alone/477348a05994e72e.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
 > 1 | <p>{
     |    ^
 

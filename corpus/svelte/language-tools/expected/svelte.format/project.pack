@@ -1669,8 +1669,8 @@ function log(msg: string) {}
 <FixAllImported />
 <FixAllImported2 />
 
-=== 130 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
-Unexpected token
+=== 167 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
+Unexpected token (did you forget to add `lang="ts"`?)
 https://svelte.dev/e/js_parse_error
 > 1 | <button onclick={(e: Event) => {}}></button>
     |                   ^

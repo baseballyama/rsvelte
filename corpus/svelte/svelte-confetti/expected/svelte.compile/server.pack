@@ -190,6 +190,24 @@ export default function Confetti($$renderer, $$props) {
 		$$renderer.push(`<!--]-->`);
 	});
 }
+=== 345 src/lib/Confetti.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 73,
+			"column": 4,
+			"character": 3175
+		},
+		"end": {
+			"line": 73,
+			"column": 17,
+			"character": 3188
+		}
+	}
+]
+
 === 3175 src/routes/+page.svelte	css
 
 	:root {
@@ -1758,6 +1776,948 @@ export default function _page($$renderer) {
 	ConfettiOnClick($$renderer, {});
 	$$renderer.push(`<!----> <br/> <br/> <br/> <br/> You could also further style the confetti itself. Don't like the animation? Do it yourself! Target the confetti with <code class="inline svelte-1uha8ag">:global(.confetti)</code> and change the animation using <code class="inline svelte-1uha8ag">animation-name</code>, all values are set as css variables so you can easily use them yourself.</div></div> <h2 class="svelte-1uha8ag">Properties</h2> <div class="block svelte-1uha8ag"><p class="svelte-1uha8ag">This is a list of all configurable properties.</p> <div class="table svelte-1uha8ag"><strong class="svelte-1uha8ag">Property</strong> <strong class="svelte-1uha8ag">Default</strong> <strong class="svelte-1uha8ag">Description</strong> <code class="svelte-1uha8ag">size</code> <code class="svelte-1uha8ag">10</code> <div>The max size in pixels of the individual confetti pieces.</div> <code class="svelte-1uha8ag">x</code> <code class="svelte-1uha8ag">[-0.5, 0.5]</code> <div>The max horizontal range of the confetti pieces. Negative is left, positive is right. [-1, 1] would mean maximum of 200px left and 200px right.</div> <code class="svelte-1uha8ag">y</code> <code class="svelte-1uha8ag">[0.25, 1]</code> <div>The max vertical range of the confetti pieces. Negative is down, positive is up. [-1, 1] would mean maximum of 200px down and 200px up.</div> <code class="svelte-1uha8ag">duration</code> <code class="svelte-1uha8ag">2000</code> <div>Duration of the animation for each individual piece.</div> <code class="svelte-1uha8ag">infinite</code> <code class="svelte-1uha8ag">false</code> <div>If set to true the animation will play indefinitely.</div> <code class="svelte-1uha8ag">delay</code> <code class="svelte-1uha8ag">[0, 50]</code> <div>Used to set a random delay for each piece. A large difference between each number will mean a longer spray time.</div> <code class="svelte-1uha8ag">colorRange</code> <code class="svelte-1uha8ag">[0, 360]</code> <div>Color range on the HSL color wheel. 0 to 360 is full RGB. 75 To 150 would be only green colors.</div> <code class="svelte-1uha8ag">colorArray</code> <code class="svelte-1uha8ag">[]</code> <div>Can be used to pick a random color from this array. Set just one array elements to have a single color. Accepts any viable css background property, including gradients and images.</div> <code class="svelte-1uha8ag">amount</code> <code class="svelte-1uha8ag">50</code> <div>Amount of particles spawned. The larger your spray the more pieces you might want. Be careful with too many as it might impact performance.</div> <code class="svelte-1uha8ag">iterationCount</code> <code class="svelte-1uha8ag">1</code> <div>How many times the animation will play before stopping. Is overwritten by the "infinite" property.</div> <code class="svelte-1uha8ag">fallDistance</code> <code class="svelte-1uha8ag">"100px"</code> <div>How far each piece falls. Accepts any css property, px, rem, vh, etc, but not 0.</div> <code class="svelte-1uha8ag">rounded</code> <code class="svelte-1uha8ag">false</code> <div>Set to true to make each confetti piece rounded.</div> <code class="svelte-1uha8ag">cone</code> <code class="svelte-1uha8ag">false</code> <div>Set to true to make the explosion appear in a cone like shape which might feel more realistic when dealing with a larger amount.</div> <code class="svelte-1uha8ag">noGravity</code> <code class="svelte-1uha8ag">false</code> <div>Set to true to make the particles accelerate at a constant speed without "falling" down. Give it a more explosion like effect.</div> <code class="svelte-1uha8ag">xSpread</code> <code class="svelte-1uha8ag">0.15</code> <div>A number from 0 to 1 that determines how far the particles spread horizontally. A low number will mean the x near the peak and the x near the end are similar.</div> <code class="svelte-1uha8ag">destroyOnComplete</code> <code class="svelte-1uha8ag">true</code> <div>By default the elements are removed when the animation is complete. Set to false to prevent this behaviour.</div> <code class="svelte-1uha8ag">disableForReducedMotion</code> <code class="svelte-1uha8ag">false</code> <div>Disable animations for those with reduced motion preferences.</div></div></div> <div class="block svelte-1uha8ag">Made by <a href="https://github.com/Mitcheljager" class="svelte-1uha8ag">Mitchel Jager</a></div></div>`);
 }
+=== 24242 src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 42,
+			"column": 12,
+			"character": 1352
+		},
+		"end": {
+			"line": 42,
+			"column": 24,
+			"character": 1364
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 48,
+			"column": 12,
+			"character": 1454
+		},
+		"end": {
+			"line": 48,
+			"column": 24,
+			"character": 1466
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 54,
+			"column": 12,
+			"character": 1566
+		},
+		"end": {
+			"line": 54,
+			"column": 24,
+			"character": 1578
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 60,
+			"column": 12,
+			"character": 1676
+		},
+		"end": {
+			"line": 60,
+			"column": 24,
+			"character": 1688
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 66,
+			"column": 12,
+			"character": 1786
+		},
+		"end": {
+			"line": 66,
+			"column": 24,
+			"character": 1798
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 72,
+			"column": 12,
+			"character": 1906
+		},
+		"end": {
+			"line": 72,
+			"column": 24,
+			"character": 1918
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 78,
+			"column": 12,
+			"character": 2040
+		},
+		"end": {
+			"line": 78,
+			"column": 24,
+			"character": 2052
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 84,
+			"column": 12,
+			"character": 2198
+		},
+		"end": {
+			"line": 84,
+			"column": 24,
+			"character": 2210
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 90,
+			"column": 12,
+			"character": 2428
+		},
+		"end": {
+			"line": 90,
+			"column": 24,
+			"character": 2440
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 96,
+			"column": 12,
+			"character": 2599
+		},
+		"end": {
+			"line": 96,
+			"column": 24,
+			"character": 2611
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 104,
+			"column": 12,
+			"character": 2885
+		},
+		"end": {
+			"line": 104,
+			"column": 24,
+			"character": 2897
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 110,
+			"column": 12,
+			"character": 3017
+		},
+		"end": {
+			"line": 110,
+			"column": 24,
+			"character": 3029
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 116,
+			"column": 12,
+			"character": 3150
+		},
+		"end": {
+			"line": 116,
+			"column": 24,
+			"character": 3162
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 122,
+			"column": 12,
+			"character": 3254
+		},
+		"end": {
+			"line": 122,
+			"column": 24,
+			"character": 3266
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 128,
+			"column": 12,
+			"character": 3391
+		},
+		"end": {
+			"line": 128,
+			"column": 24,
+			"character": 3403
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 134,
+			"column": 12,
+			"character": 3544
+		},
+		"end": {
+			"line": 134,
+			"column": 24,
+			"character": 3556
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 140,
+			"column": 12,
+			"character": 3755
+		},
+		"end": {
+			"line": 140,
+			"column": 24,
+			"character": 3767
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 146,
+			"column": 12,
+			"character": 3872
+		},
+		"end": {
+			"line": 146,
+			"column": 24,
+			"character": 3884
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 154,
+			"column": 12,
+			"character": 4138
+		},
+		"end": {
+			"line": 154,
+			"column": 24,
+			"character": 4150
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 160,
+			"column": 12,
+			"character": 4307
+		},
+		"end": {
+			"line": 160,
+			"column": 24,
+			"character": 4319
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 217,
+			"column": 13,
+			"character": 5783
+		},
+		"end": {
+			"line": 217,
+			"column": 25,
+			"character": 5795
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 237,
+			"column": 13,
+			"character": 6475
+		},
+		"end": {
+			"line": 237,
+			"column": 25,
+			"character": 6487
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 249,
+			"column": 13,
+			"character": 6780
+		},
+		"end": {
+			"line": 249,
+			"column": 25,
+			"character": 6792
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 261,
+			"column": 13,
+			"character": 7080
+		},
+		"end": {
+			"line": 261,
+			"column": 25,
+			"character": 7092
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 273,
+			"column": 13,
+			"character": 7377
+		},
+		"end": {
+			"line": 273,
+			"column": 25,
+			"character": 7389
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 285,
+			"column": 13,
+			"character": 7685
+		},
+		"end": {
+			"line": 285,
+			"column": 25,
+			"character": 7697
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 297,
+			"column": 13,
+			"character": 8001
+		},
+		"end": {
+			"line": 297,
+			"column": 25,
+			"character": 8013
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 317,
+			"column": 13,
+			"character": 8709
+		},
+		"end": {
+			"line": 317,
+			"column": 25,
+			"character": 8721
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 329,
+			"column": 13,
+			"character": 8939
+		},
+		"end": {
+			"line": 329,
+			"column": 25,
+			"character": 8951
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 341,
+			"column": 13,
+			"character": 9173
+		},
+		"end": {
+			"line": 341,
+			"column": 25,
+			"character": 9185
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 353,
+			"column": 13,
+			"character": 9406
+		},
+		"end": {
+			"line": 353,
+			"column": 25,
+			"character": 9418
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 373,
+			"column": 13,
+			"character": 10030
+		},
+		"end": {
+			"line": 373,
+			"column": 25,
+			"character": 10042
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 385,
+			"column": 13,
+			"character": 10255
+		},
+		"end": {
+			"line": 385,
+			"column": 25,
+			"character": 10267
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 399,
+			"column": 13,
+			"character": 10612
+		},
+		"end": {
+			"line": 399,
+			"column": 25,
+			"character": 10624
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 411,
+			"column": 13,
+			"character": 10883
+		},
+		"end": {
+			"line": 411,
+			"column": 25,
+			"character": 10895
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 433,
+			"column": 13,
+			"character": 11485
+		},
+		"end": {
+			"line": 433,
+			"column": 25,
+			"character": 11497
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 445,
+			"column": 13,
+			"character": 11710
+		},
+		"end": {
+			"line": 445,
+			"column": 25,
+			"character": 11722
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 459,
+			"column": 13,
+			"character": 12033
+		},
+		"end": {
+			"line": 459,
+			"column": 25,
+			"character": 12045
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 479,
+			"column": 13,
+			"character": 12658
+		},
+		"end": {
+			"line": 479,
+			"column": 25,
+			"character": 12670
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 491,
+			"column": 13,
+			"character": 12918
+		},
+		"end": {
+			"line": 491,
+			"column": 25,
+			"character": 12930
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 505,
+			"column": 13,
+			"character": 13423
+		},
+		"end": {
+			"line": 505,
+			"column": 25,
+			"character": 13435
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 517,
+			"column": 13,
+			"character": 13664
+		},
+		"end": {
+			"line": 517,
+			"column": 25,
+			"character": 13676
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 531,
+			"column": 13,
+			"character": 14364
+		},
+		"end": {
+			"line": 531,
+			"column": 25,
+			"character": 14376
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 551,
+			"column": 13,
+			"character": 15168
+		},
+		"end": {
+			"line": 551,
+			"column": 25,
+			"character": 15180
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 563,
+			"column": 13,
+			"character": 15440
+		},
+		"end": {
+			"line": 563,
+			"column": 25,
+			"character": 15452
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 575,
+			"column": 13,
+			"character": 15798
+		},
+		"end": {
+			"line": 575,
+			"column": 25,
+			"character": 15810
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 589,
+			"column": 13,
+			"character": 16289
+		},
+		"end": {
+			"line": 589,
+			"column": 25,
+			"character": 16301
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 601,
+			"column": 13,
+			"character": 16632
+		},
+		"end": {
+			"line": 601,
+			"column": 25,
+			"character": 16644
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 615,
+			"column": 13,
+			"character": 17175
+		},
+		"end": {
+			"line": 615,
+			"column": 25,
+			"character": 17187
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 635,
+			"column": 13,
+			"character": 17847
+		},
+		"end": {
+			"line": 635,
+			"column": 25,
+			"character": 17859
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 647,
+			"column": 13,
+			"character": 18097
+		},
+		"end": {
+			"line": 647,
+			"column": 25,
+			"character": 18109
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 659,
+			"column": 10,
+			"character": 18346
+		},
+		"end": {
+			"line": 659,
+			"column": 22,
+			"character": 18358
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 679,
+			"column": 13,
+			"character": 18902
+		},
+		"end": {
+			"line": 679,
+			"column": 25,
+			"character": 18914
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 691,
+			"column": 13,
+			"character": 19167
+		},
+		"end": {
+			"line": 691,
+			"column": 25,
+			"character": 19179
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 705,
+			"column": 13,
+			"character": 19745
+		},
+		"end": {
+			"line": 705,
+			"column": 25,
+			"character": 19757
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 717,
+			"column": 13,
+			"character": 19988
+		},
+		"end": {
+			"line": 717,
+			"column": 25,
+			"character": 20000
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 740,
+			"column": 13,
+			"character": 20615
+		},
+		"end": {
+			"line": 740,
+			"column": 25,
+			"character": 20627
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 758,
+			"column": 13,
+			"character": 21305
+		},
+		"end": {
+			"line": 758,
+			"column": 25,
+			"character": 21317
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 776,
+			"column": 10,
+			"character": 22092
+		},
+		"end": {
+			"line": 776,
+			"column": 22,
+			"character": 22104
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 826,
+			"column": 13,
+			"character": 25696
+		},
+		"end": {
+			"line": 826,
+			"column": 25,
+			"character": 25708
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 840,
+			"column": 13,
+			"character": 26036
+		},
+		"end": {
+			"line": 840,
+			"column": 25,
+			"character": 26048
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 864,
+			"column": 13,
+			"character": 26694
+		},
+		"end": {
+			"line": 864,
+			"column": 25,
+			"character": 26706
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 878,
+			"column": 13,
+			"character": 26990
+		},
+		"end": {
+			"line": 878,
+			"column": 25,
+			"character": 27002
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 902,
+			"column": 13,
+			"character": 27763
+		},
+		"end": {
+			"line": 902,
+			"column": 25,
+			"character": 27775
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 926,
+			"column": 13,
+			"character": 28606
+		},
+		"end": {
+			"line": 926,
+			"column": 25,
+			"character": 28618
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 952,
+			"column": 13,
+			"character": 29661
+		},
+		"end": {
+			"line": 952,
+			"column": 25,
+			"character": 29673
+		}
+	},
+	{
+		"code": "slot_attribute_deprecated",
+		"message": "Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/slot_attribute_deprecated",
+		"start": {
+			"line": 984,
+			"column": 13,
+			"character": 31071
+		},
+		"end": {
+			"line": 984,
+			"column": 25,
+			"character": 31083
+		}
+	}
+]
+
 === 1221 src/routes/CodeBlock.svelte	css
 
   .tabs.svelte-1yb6ciw {
@@ -1857,6 +2817,38 @@ export default function CodeBlock($$renderer, $$props) {
 
 	$$renderer.push(`<!--]--></code></p>`);
 }
+=== 685 src/routes/CodeBlock.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 18,
+			"column": 26,
+			"character": 262
+		},
+		"end": {
+			"line": 18,
+			"column": 59,
+			"character": 295
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 21,
+			"character": 400
+		},
+		"end": {
+			"line": 24,
+			"column": 56,
+			"character": 435
+		}
+	}
+]
+
 === 388 src/routes/ConfettiOnClick.svelte	css
 
   .box.svelte-1soaze9 {
