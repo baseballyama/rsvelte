@@ -116,7 +116,9 @@ impl<'r> StoreSubscriptions<'r> {
                     span(r),
                 );
             }
-            let declared = scoping.find_binding(res.instance_scope(), store).is_some();
+            // Svelte strips the types before it analyzes, so a type-only binding declares nothing.
+            let declared = (scoping.find_binding(res.instance_scope(), store))
+                .is_some_and(|symbol| scoping.symbol_flags(symbol).is_value());
             if !declared && name[1..].starts_with(|c: char| c.is_ascii_lowercase()) {
                 return global_reference_invalid(name, span(references[0]));
             }

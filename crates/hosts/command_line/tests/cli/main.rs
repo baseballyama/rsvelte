@@ -27,6 +27,7 @@ mod tool_plugins;
 mod typecheck;
 mod typecheck_ambient_modules;
 mod typecheck_checker;
+mod typecheck_compiler;
 mod typecheck_component_values;
 mod typecheck_config_dir;
 mod typecheck_declarations;

@@ -2491,6 +2491,7 @@ version = "0.7.6"
 dependencies = [
  "rsvelte_kernel",
  "rsvelte_plugin_interface",
+ "rsvelte_svelte_compile",
  "rsvelte_svelte_semantic",
  "rsvelte_svelte_syntax",
  "rsvelte_svelte_typescript_projection",
