@@ -154,6 +154,7 @@ fn typecheck_reports_no_missing_export_of_a_rejected_component() {
         ),
         ("src/typed.ts", "export const x = 1;\n"),
     ]);
+    let report = report.replace('\\', "/");
     let path = |file: &str| report.lines().filter(|line| line.starts_with(file)).count();
     let untyped = "error TS7016: Could not find a declaration file for module './Broken.svelte'.";
     let lines: Vec<&str> = report
@@ -184,13 +185,13 @@ fn typecheck_reports_no_missing_export_of_a_rejected_component() {
 fn typecheck_reads_an_import_of_a_rejected_javascript_component_as_untyped() {
     let component =
         |lang: &str, script: &str| format!("<script{lang}>\n\t{script}\n</script>\n\n<div {{\n");
-    let ts = component(" lang=\"ts\"", "let { v }: { v: number } = $props();");
-    let js_export = component("", "export const y = 1;");
-    let ts_export = component(" lang=\"ts\"", "export const y = 1;");
+    let typescript = component(" lang=\"ts\"", "let { v }: { v: number } = $props();");
+    let exporting = component("", "export const y = 1;");
+    let typescript_exporting = component(" lang=\"ts\"", "export const y = 1;");
     let report = check(&[
-        ("src/Ts.svelte", &ts),
-        ("src/JsExport.svelte", &js_export),
-        ("src/TsExport.svelte", &ts_export),
+        ("src/Ts.svelte", &typescript),
+        ("src/JsExport.svelte", &exporting),
+        ("src/TsExport.svelte", &typescript_exporting),
         (
             "src/Page.svelte",
             "<script lang=\"ts\">\n\timport Ts from \"./Ts.svelte\";\n\
@@ -200,11 +201,10 @@ fn typecheck_reads_an_import_of_a_rejected_javascript_component_as_untyped() {
         ),
     ]);
     // Each line's place and code, such as `src/Page.svelte(2,17): error TS2306`.
-    let file = "src/Page.svelte".native();
     let page: Vec<String> = (report.lines())
-        .filter(|line| line.starts_with(&file))
-        .filter_map(|line| line.get(..line.find(": error ")? + ": error TS0000".len()))
-        .map(str::to_owned)
+        .map(|line| line.replace('\\', "/"))
+        .filter(|line| line.starts_with("src/Page.svelte"))
+        .filter_map(|line| Some(line[..line.find(": error ")? + ": error TS0000".len()].to_owned()))
         .collect();
     assert_eq!(
         page,
@@ -212,8 +212,7 @@ fn typecheck_reads_an_import_of_a_rejected_javascript_component_as_untyped() {
             "src/Page.svelte(2,17): error TS2306",
             "src/Page.svelte(3,23): error TS7016",
             "src/Page.svelte(4,9): error TS1192",
-        ]
-        .map(Native::native),
+        ],
         "{report}"
     );
 }
