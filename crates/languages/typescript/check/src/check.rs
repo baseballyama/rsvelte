@@ -110,6 +110,8 @@ pub struct Import {
     pub at: Span,
     pub specifier: String,
     pub names: Vec<String>,
+    /// The exports the import names, such as `a` of `{ a as b }`.
+    pub imported: Vec<String>,
 }
 
 /// Findings svelte-check hides: of `codes`, or of any code when it is empty, that start in `at`
