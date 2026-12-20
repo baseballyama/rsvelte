@@ -47,10 +47,18 @@ const COMPONENT = new Set([
 const MODULE = new Set(['filename', 'generate', 'rootDir', 'warningFilter']);
 
 /**
- * `compile`, `compileModule` and `parse` over `binding`.
+ * `compile`, `compileModule` and `parse` over `binding`. Throws unless `installed`, the version of
+ * the svelte that runs the output, is the one whose output the binding reproduces: a component
+ * compiled for one svelte can fail at mount on another.
  * @param {Compiler} binding
+ * @param {string} installed
  */
-export function compiler(binding) {
+export function compiler(binding, installed) {
+	if (installed !== binding.VERSION) {
+		throw new Error(
+			`rsvelte/compiler reproduces svelte ${binding.VERSION}, but svelte ${installed} is installed: install svelte@${binding.VERSION}`,
+		);
+	}
 	return {
 		/**
 		 * @param {string} source
