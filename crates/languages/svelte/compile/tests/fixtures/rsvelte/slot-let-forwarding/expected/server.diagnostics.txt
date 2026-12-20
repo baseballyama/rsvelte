@@ -1,4 +1,10 @@
 warning slot_element_deprecated 8:2-8:34 Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead
     https://svelte.dev/e/slot_element_deprecated
+warning let_directive_deprecated 8:8-8:15 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated
+warning slot_attribute_deprecated 9:7-9:15 Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead
+    https://svelte.dev/e/slot_attribute_deprecated
 warning slot_element_deprecated 10:3-10:44 Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead
     https://svelte.dev/e/slot_element_deprecated
+warning let_directive_deprecated 10:18-10:35 `let:` directives are deprecated. Use snippet parameters instead
+    https://svelte.dev/e/let_directive_deprecated

@@ -1,0 +1,12 @@
+warning class_directive_deprecated 12:6-12:18 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated
+warning class_directive_deprecated 13:20-13:32 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated
+warning class_directive_deprecated 14:20-14:42 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated
+warning class_directive_deprecated 15:6-15:30 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated
+warning class_directive_deprecated 16:6-16:24 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated
+warning class_directive_deprecated 17:24-17:40 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+    https://svelte.dev/e/class_directive_deprecated

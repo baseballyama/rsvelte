@@ -1,0 +1,2 @@
+warning const_tag_deprecated 9:16-9:40 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+    https://svelte.dev/e/const_tag_deprecated
