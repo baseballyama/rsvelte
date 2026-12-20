@@ -319,13 +319,14 @@ impl Resolution {
         self.semantic().nodes().get_node(node).scope_id()
     }
 
-    /// Whether `scope` is a JavaScript function's. A `{#snippet}` is not one.
+    /// Whether `scope` is a JavaScript function's or a class static block's, each of which
+    /// upstream's scopes count one function deeper. A `{#snippet}` is not one.
     #[must_use]
     pub fn is_function_scope(&self, scope: ScopeId) -> bool {
         let node = self.scoping().get_node_id(scope);
         matches!(
             self.semantic().nodes().kind(node),
-            AstKind::Function(_) | AstKind::ArrowFunctionExpression(_)
+            AstKind::Function(_) | AstKind::ArrowFunctionExpression(_) | AstKind::StaticBlock(_)
         )
     }
 

@@ -37,3 +37,15 @@ fn a_script_comment_ignores_a_local_state_reference() {
         assert_eq!(compiled(&code), [], "{script}");
     }
 }
+
+#[test]
+fn the_comments_before_a_script_tag_reach_only_that_script() {
+    // svelte 5.62.0: every comment next to the tag counts, and none across another script.
+    let across = "<!-- svelte-ignore state_referenced_locally -->\n<script module>const m = 1;\
+        </script>\n<script>let { a } = $props(); console.log(a);</script>";
+    assert_eq!(texts("state_referenced_locally", across), ["a"]);
+    let both = "<!-- svelte-ignore state_referenced_locally -->\n<!-- svelte-ignore \
+        non_reactive_update -->\n<script>let { a } = $props(); console.log(a); let b = 1; b = \
+        2;</script>\n<p>{b}</p>";
+    assert_eq!(compiled(both), []);
+}

@@ -17,12 +17,12 @@ use rsvelte_typescript_tree::{
     DeclarationIdentifier, ExpressionIdentifier, ParametersIdentifier, PatternIdentifier,
     document_span,
 };
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::found::{Found, Stage};
 use super::template::{bidirectional, bidirectional_runs};
 use super::{Options, Scripts, Section, warning};
-use crate::compiler_syntax_tree::CompilerSyntaxTree;
+use crate::compiler_syntax_tree::{CompilerSyntaxTree, Each, NodeKind};
 use crate::resolve::{BindingKind, Resolution, Roots, TemplateName, TemplateScope, is_rune};
 
 /// Where in the walk a node is.
@@ -39,11 +39,8 @@ struct Place {
     /// or the scope a template expression's outermost function is in, since upstream gives the
     /// template a scope of its own that no script binding shares.
     program: Option<ScopeId>,
-    /// Below an argument of `$state(…)` or `$state.raw(…)`; upstream does not count the
-    /// argument itself.
-    state_argument: bool,
-    /// An argument of `$state(…)` or `$state.raw(…)`.
-    state_call_argument: bool,
+    /// Inside a variable declarator's initializer, with no function between.
+    initializer: bool,
 }
 
 const TOP: Place = Place {
@@ -51,8 +48,7 @@ const TOP: Place = Place {
     functions: 0,
     depth: 0,
     program: None,
-    state_argument: false,
-    state_call_argument: false,
+    initializer: false,
 };
 
 struct Walk<'w> {
@@ -69,9 +65,14 @@ struct Walk<'w> {
     /// The bindings `export { … }` marks reassigned, from the specifier's start on.
     exported: &'w FxHashMap<SymbolId, u32>,
     section: Section,
-    /// In a template's `{let …}` tag, the scope its bindings live in: upstream walks the tag at
-    /// that scope's depth.
+    /// In a template's `{let …}` or `{@const}` tag, the scope its bindings live in: upstream
+    /// walks the tag at that scope's depth.
     declaration_scope: Option<ScopeId>,
+    /// In a `{let …}` or `{const …}` tag, which runs once, so it sees initial values of more
+    /// kinds of binding than a script does.
+    declaration_tag: bool,
+    /// The `{#each}` items that are their block's key, which the block never updates in place.
+    identity_keyed: FxHashSet<SymbolId>,
     found: &'w mut Found,
     /// The place of the node about to be entered.
     place: Place,
@@ -111,6 +112,15 @@ pub(super) fn walk(
         exported,
         section: Section::Module,
         declaration_scope: None,
+        declaration_tag: false,
+        identity_keyed: template.map_or_else(FxHashSet::default, |template| {
+            (template.nodes.iter())
+                .filter_map(|node| match &node.kind {
+                    NodeKind::Each(each) => identity_keyed(each, scripts),
+                    _ => None,
+                })
+                .collect()
+        }),
         found,
         place: TOP,
         entered: Vec::new(),
@@ -169,13 +179,17 @@ impl Walk<'_> {
         let declared_scope = scoping.symbol_scope_id(symbol);
         // The declarator's visitor gives a binding its rune kind, so earlier reads see a plain one.
         let declared_before = scoping.symbol_span(symbol).start < at.start;
-        let same_depth = match (self.place.program, self.declaration_scope) {
-            (Some(program), _) => {
-                self.function_depth(declared_scope, program) == Some(self.place.depth)
-            }
-            (None, Some(scope)) => declared_scope == scope && self.place.depth == 0,
-            (None, None) => false,
-        };
+        // A `{let …}` tag reads every binding in view at the tag's own depth.
+        let tag_read =
+            self.declaration_tag && self.place.program.is_none() && self.place.depth == 0;
+        let same_depth = tag_read
+            || match (self.place.program, self.declaration_scope) {
+                (Some(program), _) => {
+                    self.function_depth(declared_scope, program) == Some(self.place.depth)
+                }
+                (None, Some(scope)) => declared_scope == scope && self.place.depth == 0,
+                (None, None) => false,
+            };
         if !declared_before || !same_depth {
             return;
         }
@@ -205,14 +219,18 @@ impl Walk<'_> {
             | BindingKind::DerivedBy
             | BindingKind::Property
             | BindingKind::RestProperty => true,
+            // Items change in place unless they are the key; a keyed index changes as items
+            // move; a snippet parameter is a getter.
+            BindingKind::Each => tag_read && !self.identity_keyed.contains(&symbol),
+            BindingKind::KeyedIndex | BindingKind::Snippet => tag_read,
             _ => false,
         };
         if !reactive || written {
             return;
         }
         let name = identifier.name.as_str();
-        let kind = if self.place.state_argument {
-            "derived"
+        let kind = if self.place.initializer {
+            "`$derived(...)`"
         } else {
             "closure"
         };
@@ -346,8 +364,6 @@ impl<'a> Visit<'a> for Walk<'_> {
         let parents = self.entered.len();
         self.entered.push(place);
         let mut inner = place;
-        inner.state_argument |= place.state_call_argument;
-        inner.state_call_argument = false;
         let at = oxc_span::GetSpan::span(&kind);
         match kind {
             AstKind::IdentifierReference(identifier) => {
@@ -382,8 +398,8 @@ impl<'a> Visit<'a> for Walk<'_> {
                 inner.function = true;
                 inner.functions += 1;
                 inner.depth += 1;
-                // Upstream looks for an enclosing `$state(…)` only up to the nearest function.
-                inner.state_argument = false;
+                // Upstream looks for an enclosing declarator only up to the nearest function.
+                inner.initializer = false;
             }
             AstKind::Class(class) if class.r#type == ClassType::ClassDeclaration => {
                 // A component's module allows a class at its top level, a component at the
@@ -464,7 +480,6 @@ impl<'a> Visit<'a> for Walk<'_> {
         self.visit_expression(&it.callee);
         let mut argument = inner;
         argument.depth += u32::from(matches!(rune, Some("$derived" | "$inspect")));
-        argument.state_call_argument = matches!(rune, Some("$state" | "$state.raw"));
         for a in &it.arguments {
             self.place = argument;
             self.next.called = matches!(a, Argument::Identifier(_));
@@ -487,9 +502,11 @@ impl<'a> Visit<'a> for Walk<'_> {
         self.place.depth += u32::from(props);
         self.visit_binding_pattern(&it.id);
         self.place = inner;
+        self.place.initializer = true;
         if let Some(init) = &it.init {
             self.visit_expression(init);
         }
+        self.place = inner;
         self.leave_node(kind);
     }
 
@@ -552,6 +569,12 @@ impl Roots for Walk<'_> {
         self.declaration_scope = None;
     }
 
+    fn declaration_tag(&mut self, declaration: DeclarationIdentifier) {
+        self.declaration_tag = true;
+        self.declaration(declaration);
+        self.declaration_tag = false;
+    }
+
     fn pattern(&mut self, pattern: PatternIdentifier) {
         self.place = TOP;
         self.visit_formal_parameter(self.scripts.javascript.get_pattern(pattern));
@@ -567,6 +590,21 @@ impl Roots for Walk<'_> {
     fn enter(&mut self, _: TemplateScope) {}
 
     fn leave(&mut self) {}
+}
+
+/// The item an `{#each}` block declares when the block's key is that same name.
+fn identity_keyed(each: &Each, scripts: &Scripts<'_>) -> Option<SymbolId> {
+    let javascript = scripts.javascript;
+    let context = javascript.get_pattern(each.context?);
+    let oxc_ast::ast::BindingPattern::BindingIdentifier(item) = &context.pattern else {
+        return None;
+    };
+    let Expression::Identifier(key) = javascript.get_expression(each.key?) else {
+        return None;
+    };
+    (key.name == item.name)
+        .then(|| item.symbol_id.get())
+        .flatten()
 }
 
 #[cfg(test)]

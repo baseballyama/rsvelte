@@ -38,6 +38,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::analyze::Analysis;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, CompilerSyntaxTree};
 use rsvelte_svelte_semantic::resolve::Resolution;
+pub use rsvelte_svelte_syntax::names::PASSIVE_EVENTS;
 use rsvelte_typescript_tree::{ExpressionIdentifier, Tree};
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -48,9 +49,6 @@ use super::script::Read;
 use super::{Builder, Prepared, props_id_declaration, takes_props, uses_slots};
 use crate::input::{Renderer, Target};
 use crate::render_plan::RenderPlan;
-
-/// Svelte's passive events: a listener for them cannot prevent the default.
-pub const PASSIVE_EVENTS: &[&str] = &["touchstart", "touchmove"];
 
 type R<T> = Result<T, Diagnostic>;
 
