@@ -124,7 +124,18 @@ pub(super) fn modules(
         return Ok(Vec::new());
     }
     let positions: Vec<u32> = imports.iter().map(|i| i.position).collect();
-    session.modules_at(project, &paths[file], &positions)
+    let modules = session.modules_at(project, &paths[file], &positions)?;
+    // A file that is not a module has no symbol to name it, so a relative import names it by path.
+    Ok((modules.into_iter().zip(imports))
+        .map(|(module, checked)| module.or_else(|| relative(&paths[file], &checked.import)))
+        .collect())
+}
+
+/// The file a relative import of `importer` names by its path.
+fn relative(importer: &Path, import: &Import) -> Option<PathBuf> {
+    let specifier = &import.specifier;
+    let relative = specifier.starts_with("./") || specifier.starts_with("../");
+    relative.then_some(normalized(&importer.parent()?.join(specifier)))
 }
 
 /// Each import of a typed document that `modules` resolves to one of `untyped_documents`.
@@ -182,6 +193,8 @@ fn searched(specifier: &str, module: &Path) -> bool {
 
 /// `Value refers to a value, but is being used as a type here.`
 const VALUE_AS_TYPE: u32 = 2749;
+/// `File '{0}' is not a module.`
+const NOT_A_MODULE: u32 = 2306;
 
 /// `Module has no exported member`, alone, with a suggestion, or with a default to import.
 /// What an import reports of a module that lacks what it names: no such export, alone, with a
@@ -189,9 +202,9 @@ const VALUE_AS_TYPE: u32 = 2749;
 const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
 
 /// Whether `found` is one TypeScript does not report on an import that is `any`: a read of a name
-/// one of `untyped` binds, as a type, or what its declaration says the module lacks. The
+/// one of `untyped` binds, as a type, or what its declaration says the module lacks or is not. The
 /// projection's export of a JavaScript component is a value only, and a stand-in may export less
-/// than the component.
+/// than the component or be no module.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
     untyped: &[UntypedImport<'_>],
@@ -206,6 +219,7 @@ pub(super) fn hides(
         VALUE_AS_TYPE => {
             untyped.any(|untyped| untyped.import.names.iter().any(|name| name == read))
         }
+        NOT_A_MODULE => untyped.any(|untyped| untyped.import.at == span),
         code if NOT_EXPORTED.contains(&code) => {
             // The declaration that names it: the first specifier after the name.
             let declaration = (req.imports[found.file].iter())
