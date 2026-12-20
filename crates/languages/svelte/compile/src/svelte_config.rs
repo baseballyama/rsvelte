@@ -28,6 +28,7 @@ use serde::Deserialize;
 
 #[cfg(test)]
 mod tests;
+mod warning_filter;
 
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -51,7 +52,9 @@ pub struct SvelteConfig {
     pub kit: Option<Kit>,
     /// `compilerOptions.experimental.async`.
     pub experimental_async: ExperimentalAsync,
-    /// `warningFilter`, or else `onwarn`, as one function: the warning to report, or `None`.
+    /// `warningFilter`, or else `onwarn`, as one function: the warning to report, or `None`. Read
+    /// from the file, it is a `warningFilter` that tests the warning's code and message against
+    /// literals.
     pub on_warning: Option<WarningHandler>,
 }
 
@@ -206,12 +209,34 @@ impl<'a> Evaluator<'a> {
             }),
             _ => None,
         };
+        let on_warning = options
+            .and_then(|options| self.function(options, "warningFilter"))
+            .and_then(|function| self.warning_filter(function))
+            .map(|filter| {
+                WarningHandler(Arc::new(move |warning: Warning| {
+                    filter.holds(&warning).then_some(warning)
+                }))
+            });
         SvelteConfig {
             runes,
             kit,
             experimental_async,
-            ..SvelteConfig::default()
+            on_warning,
         }
+    }
+
+    /// The value of property `key` of an object literal where it is code, such as a function:
+    /// the last one wins, and a key or spread it cannot evaluate makes it unknown.
+    fn function(&self, object: &'a ObjectExpression<'a>, key: &str) -> Option<&'a Expression<'a>> {
+        for property in object.properties.iter().rev() {
+            let ObjectPropertyKind::ObjectProperty(property) = property else {
+                return None;
+            };
+            if self.key(&property.key, 0)? == key {
+                return Some(&property.value);
+            }
+        }
+        None
     }
 
     /// A static property's truth, or `None` when it is unset or has code in it.
