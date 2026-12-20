@@ -471,8 +471,9 @@ fn a_bindable_prop_member_is_written_through_the_prop() {
     }
 }
 
+/// svelte 5.62.0 proxies a prop whatever its default, since a parent may pass any value.
 #[test]
-fn a_prop_proxies_where_upstream_reads_it_and_not_where_it_follows_the_default() {
+fn a_prop_proxies_whatever_its_default() {
     for (script, expected) in [
         (
             "let { d = null, c = $bindable(d) } = $props();",
@@ -484,7 +485,7 @@ fn a_prop_proxies_where_upstream_reads_it_and_not_where_it_follows_the_default()
         ),
         (
             "let { d = null } = $props(); let s = $state(0); function f() { s = d; }",
-            "$.set(s,d());",
+            "$.set(s,d(),true);",
         ),
     ] {
         let source = format!("<script>{script}</script>{{s}}{{c}}");

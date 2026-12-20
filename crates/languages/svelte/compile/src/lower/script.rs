@@ -506,22 +506,6 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
     }
 }
 
-/// Upstream `should_proxy` on a value it has already visited, where a prop's name has become a
-/// call or a member read and so proxies whatever its default.
-#[must_use]
-pub(super) fn should_proxy_read(res: &Resolution, e: &Expression<'_>) -> bool {
-    let prop = match e {
-        Expression::Identifier(identifier) => res.symbol(identifier).is_some_and(|symbol| {
-            matches!(
-                res.binding(symbol).kind,
-                BindingKind::Property | BindingKind::BindableProperty
-            )
-        }),
-        _ => false,
-    };
-    prop || res.should_proxy(e)
-}
-
 /// Makes the instance script's directives that open the component's function, or the server's
 /// context callback in it, its prologue: upstream prints a directive bare, where it is one there.
 /// Any other string statement is none, wherever it lands.

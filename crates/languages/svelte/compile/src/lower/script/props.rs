@@ -7,8 +7,8 @@ use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::SPAN;
 use rsvelte_svelte_semantic::resolve::BindingKind;
 
+use super::ScriptRewrite;
 use super::writes::is_prop_source;
-use super::{ScriptRewrite, should_proxy_read};
 use crate::lower::builder::Runtime;
 use crate::lower::javascript::{is_simple_expression, prop_key};
 use crate::lower::names::Names;
@@ -133,7 +133,7 @@ pub(super) fn lower_client_props<'o>(
         }
         let initial = info.initial.map(|i| {
             let initializer = rw.expression(i);
-            if info.kind == BindingKind::BindableProperty && should_proxy_read(res, i) {
+            if info.kind == BindingKind::BindableProperty && res.should_proxy(i) {
                 b.runtime("proxy", [initializer])
             } else {
                 initializer

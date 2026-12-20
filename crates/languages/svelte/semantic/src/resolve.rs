@@ -515,11 +515,10 @@ fn proxyable(res: Option<&Resolution>, e: &Expression<'_>) -> bool {
                 return true;
             }
             let info = res.binding(symbol);
-            // Analysis rewires a prop's initial from `$props()` to its default.
+            // A prop may be passed any value, whatever its default.
             let initial = match info.kind {
-                BindingKind::Property
-                | BindingKind::BindableProperty
-                | BindingKind::RestProperty => info.initial,
+                BindingKind::Property | BindingKind::BindableProperty => return true,
+                BindingKind::RestProperty => info.initial,
                 _ => res.initializer(symbol),
             };
             initial.is_none_or(|initializer| proxyable(None, initializer))
