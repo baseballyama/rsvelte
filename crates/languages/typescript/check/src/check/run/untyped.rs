@@ -183,20 +183,43 @@ fn searched(specifier: &str, module: &Path) -> bool {
 /// `Value refers to a value, but is being used as a type here.`
 const VALUE_AS_TYPE: u32 = 2749;
 
-/// Whether `found` reads a name one of `untyped` binds as a type. TypeScript gives such a name
-/// every meaning, as `any`; the projection's export of a JavaScript component is a value only.
+/// `Module has no exported member`, alone, with a suggestion, or with a default to import.
+/// What an import reports of a module that lacks what it names: no such export, alone, with a
+/// suggestion or with a default to import instead; no default export.
+const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
+
+/// Whether `found` is one TypeScript does not report on an import that is `any`: a read of a name
+/// one of `untyped` binds, as a type, or what its declaration says the module lacks. The
+/// projection's export of a JavaScript component is a value only, and a stand-in may export less
+/// than the component.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
     untyped: &[UntypedImport<'_>],
-    source: &str,
+    req: &CheckRequest<'_>,
 ) -> bool {
-    found.code == VALUE_AS_TYPE
-        && found.span.is_some_and(|span| {
-            let read = span.text(source);
-            (untyped.iter()).any(|untyped| {
-                untyped.file == found.file && untyped.import.names.iter().any(|name| name == read)
+    let Some(span) = found.span else {
+        return false;
+    };
+    let read = span.text(req.text(found.file));
+    let mut untyped = untyped.iter().filter(|untyped| untyped.file == found.file);
+    match found.code {
+        VALUE_AS_TYPE => {
+            untyped.any(|untyped| untyped.import.names.iter().any(|name| name == read))
+        }
+        code if NOT_EXPORTED.contains(&code) => {
+            // The declaration that names it: the first specifier after the name.
+            let declaration = (req.imports[found.file].iter())
+                .map(|checked| &checked.import)
+                .filter(|import| import.at.start_offset >= span.end_offset)
+                .min_by_key(|import| import.at.start_offset);
+            declaration.is_some_and(|import| {
+                let mut names = import.imported.iter().chain(&import.names);
+                names.any(|name| name == read)
+                    && untyped.any(|untyped| std::ptr::eq(untyped.import, import))
             })
-        })
+        }
+        _ => false,
+    }
 }
 
 /// The paths of the JavaScript documents, checked at `paths` or not: the one answer the run

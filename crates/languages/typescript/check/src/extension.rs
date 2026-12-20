@@ -117,6 +117,7 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
         tsc,
         stand_in: None,
         imported: None,
+        languages: true,
     });
     Ok(())
 }

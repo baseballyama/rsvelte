@@ -40,7 +40,12 @@ fn project(options: &str) -> Project {
     project
 }
 
-const LOCAL: &str = "src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
+/// The local JavaScript component's lines: the compiler's error, which oxc words and places as its
+/// own parser does where svelte-check reports acorn's at 2:11, then TypeScript's. The compiler
+/// checks no file outside the project's directory, as svelte-check finds none there.
+const LOCAL: &str = "src/Annotated.svelte(2,6): error js_parse_error: Missing initializer in \
+                     destructuring declaration\nhttps://svelte.dev/e/js_parse_error\n\
+                     src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
                      TypeScript files.\n";
 const TYPED: &str = "src/Page.svelte(7,24): error TS2322: Type 'string' is not assignable to type \
                      'number'.\n\
@@ -61,7 +66,7 @@ fn typecheck_reads_a_package_javascript_component_as_untyped_where_javascript_is
         format!(
             "{LOCAL}src/Page.svelte(2,21): error TS7016: Could not find a declaration file for \
              module 'dep/src/Annotated.svelte'. '{}' implicitly has an 'any' type.\n\
-             {TYPED}\nFound 4 errors in 2 files.\n",
+             {TYPED}\nFound 5 errors in 2 files.\n",
             typescript(&linked)
         )
         .native()
@@ -81,7 +86,7 @@ fn typecheck_loads_a_package_javascript_component_within_the_node_module_javascr
              used in TypeScript files.\n\
              src/Page.svelte(7,9): error TS2322: Type 'string' is not assignable to type \
              'number'.\n\
-             {TYPED}\nFound 5 errors in 3 files.\n"
+             {TYPED}\nFound 6 errors in 3 files.\n"
         )
         .native()
     );

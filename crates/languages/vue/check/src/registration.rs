@@ -40,6 +40,7 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
         tsc: config.check.as_ref().map(|c| c.tsc.clone()),
         stand_in: None,
         imported: None,
+        languages: false,
     });
     let env = config
         .check

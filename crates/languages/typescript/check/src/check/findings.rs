@@ -38,6 +38,7 @@ struct Finding {
 pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, report: Report) {
     let Report {
         diagnostics: found,
+        unloaded,
         root,
     } = report;
     let mut per_doc: Vec<Vec<Finding>> = (0..docs.len()).map(|_| Vec::new()).collect();
@@ -130,7 +131,7 @@ pub(super) fn write_findings(docs: &[Prepared], outs: Vec<&mut TaskOutput>, repo
             });
         }
     }
-    write_outputs(docs, outs, per_doc, unmapped, &root);
+    write_outputs(docs, outs, per_doc, unmapped, (&unloaded, &root));
 }
 
 /// svelte-check's filter of a finding in the types `upsertKitFile` inserts: it keeps three codes,
@@ -158,13 +159,18 @@ fn write_outputs(
     outs: Vec<&mut TaskOutput>,
     per_doc: Vec<Vec<Finding>>,
     unmapped: Vec<Vec<String>>,
-    root: &Path,
+    (unloaded, root): (&[bool], &Path),
 ) {
     // svelte-check prints TypeScript's absolute paths; its recorded output, which the corpus and
     // the fixtures compare with this report, names a path in the project from its root.
     let root = format!("{}{}", root.display(), std::path::MAIN_SEPARATOR);
     // svelte-check and vue-tsc count positions in the text TypeScript reads: without the mark.
-    for (((d, out), mut keyed), unmapped) in docs.iter().zip(outs).zip(per_doc).zip(unmapped) {
+    let docs = docs.iter().zip(unloaded);
+    for ((((d, &unloaded), out), mut keyed), unmapped) in docs.zip(outs).zip(per_doc).zip(unmapped)
+    {
+        if !unloaded {
+            out.diagnostics.extend(d.language.iter().cloned());
+        }
         keyed.sort_by_key(|f| (f.semantic, f.generated, f.span.start_offset));
         let found: Vec<_> = keyed
             .into_iter()

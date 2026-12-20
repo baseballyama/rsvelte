@@ -1,0 +1,2 @@
+error global_reference_invalid 5:2-5:4 `$w` is an illegal variable name. To reference a global variable called `$w`, use `globalThis.$w`
+    https://svelte.dev/e/global_reference_invalid
