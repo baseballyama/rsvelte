@@ -56,6 +56,8 @@ pub(crate) struct TypeScriptDiagnostic {
 #[derive(Debug)]
 pub(crate) struct Report {
     pub diagnostics: Vec<TypeScriptDiagnostic>,
+    /// Whether TypeScript loads no document of this index, so svelte-check does not report it.
+    pub unloaded: Vec<bool>,
     /// The tsconfig's directory, or the current one: a real path.
     pub root: PathBuf,
 }
@@ -198,16 +200,17 @@ impl Tsc {
         )
         .map_err(failed)?;
         // The session ends when it drops, which frees the snapshot with the process.
-        let documents = (paths.as_slice(), &index);
-        let diagnostics = self.findings(
-            req,
-            checked,
-            &own.selected,
-            documents,
-            &untyped_documents,
-            &untyped,
-        )?;
-        Ok(Report { diagnostics, root })
+        // A document the program does not reach at all is one the run was given, which
+        // svelte-check checks as a root.
+        let unloaded: Vec<bool> = (paths.iter())
+            .map(|path| untyped_documents.unloaded(path, &own.selected.reached))
+            .collect();
+        let diagnostics = self.findings(req, checked, &index, &unloaded, &untyped)?;
+        Ok(Report {
+            diagnostics,
+            unloaded,
+            root,
+        })
     }
 
     /// The checker's session, with what listing the project's files left of it, and the
@@ -250,20 +253,16 @@ impl Tsc {
     }
 
     /// The errors of `checked`, at the lines of the documents `index` names, with the TS7016 of
-    /// each `untyped` import.
+    /// each `untyped` import, but none in a document TypeScript does not load.
     fn findings(
         &self,
         req: &CheckRequest<'_>,
         checked: Checked,
-        selected: &Selected,
-        (paths, index): (&[PathBuf], &HashMap<&Path, usize>),
-        untyped_documents: &UntypedDocuments,
+        index: &HashMap<&Path, usize>,
+        unloaded: &[bool],
         untyped: &[UntypedImport<'_>],
     ) -> Result<Vec<TypeScriptDiagnostic>, String> {
         let [program, syntactic, semantic] = checked.found;
-        // A document the program does not reach at all is one the run was given, which
-        // svelte-check checks as a root.
-        let unloaded = |file: usize| untyped_documents.unloaded(&paths[file], &selected.reached);
         let lines: Vec<LineIndex> = (0..req.files.len())
             .map(|i| LineIndex::with_breaks(req.text(i), LineBreaks::Ecmascript))
             .collect();
@@ -279,7 +278,7 @@ impl Tsc {
             })
             .filter(|found| {
                 !found.as_ref().is_ok_and(|found| {
-                    unloaded(found.file) || untyped::hides(found, untyped, req.text(found.file))
+                    unloaded[found.file] || untyped::hides(found, untyped, req.text(found.file))
                 })
             })
             .chain(untyped.iter().map(|import| Ok(import.finding())))

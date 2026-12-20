@@ -2,7 +2,7 @@
 //! svelte2tsx unpacks to the value the name comes from.
 
 use crate::typecheck::Native;
-use crate::typecheck_events::check;
+use crate::typecheck_events::{check, slot_deprecated};
 
 /// The components of the first test: one per kind of name, and the consumer.
 const NAMES: &[(&str, &str)] = &[
@@ -101,13 +101,29 @@ const NAMES: &[(&str, &str)] = &[
 
 /// An `{#each}` item, an `{:then}` value and a component's `let:` type the prop, destructured
 /// or nested; an index, an error and a `{@const}` are any, unless a script name of that name is
-/// what svelte2tsx's copy reads. svelte-check 4.7.8 reports these twelve lines.
+/// what svelte2tsx's copy reads. svelte-check 4.7.8 reports these lines, warnings first.
 #[test]
 fn typecheck_types_a_slot_prop_by_the_template_name_it_reads() {
     let report = check(NAMES);
+    let deprecated: String = [
+        "Each.svelte(4,29)",
+        "Keyed.svelte(4,32)",
+        "Destructured.svelte(4,30)",
+    ]
+    .into_iter()
+    .chain([
+        "Nested.svelte(4,39)",
+        "Await.svelte(4,26)",
+        "Await.svelte(4,55)",
+    ])
+    .chain(["Const.svelte(4,39)", "Shadow.svelte(5,29)"])
+    .map(|at| slot_deprecated(&format!("src/{at}")))
+    .collect();
     assert_eq!(
         report,
-        "src/App.svelte(11,61): error TS2339: Property 'foo' does not exist on type 'number'.\n\
+        [
+        deprecated,
+            "src/App.svelte(11,61): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          src/App.svelte(11,82): error TS2339: Property 'foo' does not exist on type 'number[]'.\n\
          src/App.svelte(11,91): error TS2339: Property 'foo' does not exist on type '{ item: \
          number; }'.\n\
@@ -121,12 +137,14 @@ fn typecheck_types_a_slot_prop_by_the_template_name_it_reads() {
          src/App.svelte(18,19): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          src/App.svelte(18,58): error TS2339: Property 'foo' does not exist on type 'string'.\n\
          \nFound 12 errors in 1 file.\n"
-            .native(),
+                .native(),
+        ]
+        .concat(),
     );
 }
 
 /// svelte2tsx's scope of a block's names lasts to the block's end: its `{:else}` and pending
-/// branch read them too. svelte-check 4.7.8 reports these four lines, and none outside them.
+/// branch read them too. svelte-check 4.7.8 reports these lines, and none outside them.
 #[test]
 fn typecheck_reads_a_block_name_in_the_blocks_other_branches() {
     let report = check(&[
@@ -149,19 +167,24 @@ fn typecheck_reads_a_block_name_in_the_blocks_other_branches() {
     ]);
     assert_eq!(
         report,
-        "src/Fallback.svelte(4,49): error TS2552: Cannot find name 'item'. Did you mean 'items'?\n\
+        [
+        slot_deprecated("src/Fallback.svelte(4,42)"),
+            slot_deprecated("src/Fallback.svelte(5,11)"),
+            "src/Fallback.svelte(4,49): error TS2552: Cannot find name 'item'. Did you mean 'items'?\n\
          src/Fallback.svelte(5,33): error TS18004: No value exists in scope for the shorthand \
          property 'v'. Either declare one or provide an initializer.\n\
          src/App.svelte(4,61): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          src/App.svelte(4,106): error TS2339: Property 'foo' does not exist on type 'number'.\n\
          \nFound 4 errors in 2 files.\n"
-            .native(),
+                .native(),
+        ]
+        .concat(),
     );
 }
 
 /// A `let:` value a component forwards from a generic one is typed for the generics' constraints,
 /// as svelte2tsx's instance of the generic component infers them. svelte-check 4.7.8 reports
-/// these two lines.
+/// these lines, warnings first.
 #[test]
 fn typecheck_types_a_value_forwarded_from_a_generic_component_by_its_constraint() {
     let report = check(&[
@@ -191,9 +214,14 @@ fn typecheck_types_a_value_forwarded_from_a_generic_component_by_its_constraint(
     ]);
     assert_eq!(
         report,
-        "src/App.svelte(4,17): error TS18046: 'x' is of type 'unknown'.\n\
+        [
+            slot_deprecated("src/Generic.svelte(4,1)"),
+            slot_deprecated("src/Bounded.svelte(4,1)"),
+            "src/App.svelte(4,17): error TS18046: 'x' is of type 'unknown'.\n\
          src/App.svelte(4,58): error TS2339: Property 'foo' does not exist on type 'string'.\n\
          \nFound 2 errors in 1 file.\n"
-            .native(),
+                .native(),
+        ]
+        .concat(),
     );
 }
