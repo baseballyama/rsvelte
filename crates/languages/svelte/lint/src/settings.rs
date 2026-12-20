@@ -1,5 +1,6 @@
-use std::sync::{Arc, OnceLock};
+use std::sync::OnceLock;
 
+use rsvelte_svelte_compile::svelte_config::{Kit, SvelteConfig};
 use serde::Deserialize;
 
 use crate::pattern::Pattern;
@@ -38,63 +39,6 @@ pub enum Postcss {
         #[serde(rename = "configFilePath")]
         config_file_path: Option<String>,
     },
-}
-
-#[derive(Clone, Debug, Default, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct Kit {
-    #[serde(default)]
-    pub files: KitFiles,
-}
-
-#[derive(Clone, Debug, Default, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct KitFiles {
-    pub routes: Option<String>,
-}
-
-/// The parts of a `svelte.config.js` rules read.
-///
-/// It is what `svelte-eslint-parser` takes from its `svelteConfig` option or, without one, from
-/// the nearest file above the document. A project can have several, so the host answers it per
-/// document ([`crate::project::SvelteConfiguration`]).
-#[derive(Clone, Debug, Default)]
-pub struct SvelteConfig {
-    /// `compilerOptions.runes` when it is static; `<svelte:options runes>` wins over it.
-    pub runes: Option<bool>,
-    pub kit: Option<Kit>,
-    /// `compilerOptions.experimental.async`.
-    pub experimental_async: ExperimentalAsync,
-    /// `warningFilter`, or else `onwarn`, as one function: the warning to report, or `None`.
-    pub on_warning: Option<WarningHandler>,
-}
-
-/// `compilerOptions.experimental.async`, which Svelte's `compile` takes only as a boolean.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum ExperimentalAsync {
-    /// Unset, `false`, or a value with code in it.
-    #[default]
-    Off,
-    On,
-    /// A static value that is not a boolean, which fails every compile.
-    Invalid,
-}
-
-/// A compiler warning as `svelte.config.js`'s `onwarn` and `warningFilter` see it.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Warning {
-    pub code: String,
-    pub message: String,
-}
-
-/// The function the host builds from `svelte.config.js`.
-#[derive(Clone)]
-pub struct WarningHandler(pub Arc<dyn Fn(Warning) -> Option<Warning> + Send + Sync>);
-
-impl std::fmt::Debug for WarningHandler {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("WarningHandler")
-    }
 }
 
 impl LintSettings {
