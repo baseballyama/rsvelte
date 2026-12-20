@@ -24,6 +24,7 @@ mod prepare;
 mod rest_reads;
 mod script;
 mod server;
+mod shorthand_names;
 mod slot_element;
 mod snippets;
 mod stores;
@@ -143,6 +144,9 @@ pub(crate) fn lower_with_facts<'o>(
         });
     if typescript {
         rsvelte_typescript_compile::strip::Strip::new(allocator).visit_program(&mut program);
+    }
+    if let Some(mut unlocate) = shorthand_names::Unlocate::of(component) {
+        unlocate.visit_program(&mut program);
     }
     Ok(program)
 }
