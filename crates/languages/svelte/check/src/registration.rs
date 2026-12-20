@@ -43,17 +43,18 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
         // The TypeScript findings alone, as svelte-check's `--diagnostic-sources js` reports.
         languages: false,
     });
-    if let Some(check) = &config.check {
-        reg.contribute::<MappedLanguages>(MappedLanguage {
-            extension: ".svelte",
-            content_mapper: check.content_mapper.clone(),
-        });
-        reg.contribute::<TypeCheckers>(check.tsc.checker.clone());
-    }
     let env = config
         .check
         .as_ref()
         .map(|c| typescript_env(&c.svelte, &c.content_mapper).map(Arc::new));
+    if let Some(check) = &config.check {
+        reg.contribute::<MappedLanguages>(MappedLanguage {
+            extension: ".svelte",
+            content_mapper: check.content_mapper.clone(),
+            env: env.as_ref().and_then(|env| env.as_ref().ok()).cloned(),
+        });
+        reg.contribute::<TypeCheckers>(check.tsc.checker.clone());
+    }
     for (path, text) in (env.iter().flatten()).flat_map(|env| &env.replaced) {
         reg.contribute::<ReplacedFiles>(ReplacedFile {
             tasks: &[TASK, rsvelte_typescript_check::TASK],
