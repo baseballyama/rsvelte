@@ -247,13 +247,13 @@ A bare trailing `export` or `import` is such a script, and so is an `import` ins
 ## A regular expression that runs to the end of a script line
 
 In `if (1) { /abc } let { n }: { n: number } = $props();`, the regular expression runs to the end
-of the line. Both tools report the compiler's `js_parse_error` at the `/`. svelte-check 4.7.8 then
+of the line. Both tools report the compiler's `js_parse_error` at the `/`. Then svelte-check 4.7.8
 reads text with svelte2tsx's ignore markers inside the literal. It reports TS1161 at the end of
-the line, TS2304 `Cannot find name 'Ωignore_endΩ'`, two arithmetic errors, TS2304 for `n` in the
-markup, and TS2306 at an import of the component.
+the line, TS2304 `Cannot find name 'Ωignore_endΩ'` and two arithmetic errors. It also reports
+TS2304 for `n` in the markup and TS2306 at an import of the component.
 
-rsvelte reads the script as written: TS1161 at the `/`, and the component's props at an import. Matching the markers would take text-level svelte2tsx
-compatibility, which is a non-goal.
+rsvelte reads the script as written: TS1161 at the `/`, and the component's props at an import.
+Matching the markers would take text-level svelte2tsx compatibility, which is a non-goal.
 
 ## A named import of a JavaScript component without `allowJs`
 
