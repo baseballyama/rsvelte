@@ -139,7 +139,7 @@ fn beyond_depth(
         return Ok(external);
     }
     let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
-    let depth = (&external, base.max_node_module_js_depth);
+    let depth = (&external, base.node_module_javascript_depth);
     untyped::beyond_depth(req, (session, project), paths, &roots, depth)
 }
 

@@ -358,7 +358,7 @@ fn typecheck_does_not_check_what_only_an_untyped_package_component_imports() {
 /// imports, and not the one of another package that component imports, which is one level
 /// deeper: that one is not checked. svelte-check 4.7.8 reports nothing.
 #[test]
-fn typecheck_does_not_check_a_javascript_component_beyond_max_node_module_js_depth() {
+fn typecheck_does_not_check_a_javascript_component_beyond_the_node_module_javascript_depth() {
     let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
     let project = Project::new(&[
         ("app/rsvelte.config.json", &config),

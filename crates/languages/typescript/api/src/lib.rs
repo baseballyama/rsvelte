@@ -35,7 +35,7 @@ pub struct Project {
     /// `compilerOptions.skipLibCheck`: TypeScript does not check declaration files.
     pub skip_lib_check: bool,
     /// `compilerOptions.maxNodeModuleJsDepth`: how deep in packages TypeScript loads JavaScript.
-    pub max_node_module_js_depth: u32,
+    pub node_module_javascript_depth: u32,
     /// `declaration` or `composite`: TypeScript reports what stops it from writing the
     /// declarations, even under `noEmit`.
     pub emit_declarations: bool,
@@ -157,7 +157,7 @@ struct CompilerOptions {
     #[serde(rename = "skipLibCheck")]
     skip_lib_check: Option<bool>,
     #[serde(rename = "maxNodeModuleJsDepth")]
-    max_node_module_js_depth: Option<u32>,
+    node_module_javascript_depth: Option<u32>,
     declaration: Option<bool>,
     composite: Option<bool>,
 }
@@ -322,7 +322,9 @@ impl Session {
                             errors,
                             skip_lib_check: options.skip_lib_check == Some(true),
                             // TypeScript's default.
-                            max_node_module_js_depth: options.max_node_module_js_depth.unwrap_or(0),
+                            node_module_javascript_depth: options
+                                .node_module_javascript_depth
+                                .unwrap_or(0),
                             emit_declarations: options.declaration == Some(true)
                                 || options.composite == Some(true),
                         })
