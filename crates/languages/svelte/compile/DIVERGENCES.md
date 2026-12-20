@@ -136,7 +136,7 @@ The corpus compares JavaScript as a syntax tree
 
 ## Source maps
 
-Svelte maps the output with esrap's locations, and rsvelte follows them: each node maps its start
+Svelte maps the output with esrap's locations, and rsvelte follows them. Each node maps its start
 at the first text it prints, and a name upstream builds without a location maps nowhere. The
 `svelte.compile.sourcemap` ledger compares the position of each name
 ([its README](../../../language_independent/corpus/README.md)). Three kinds of unit still differ.
