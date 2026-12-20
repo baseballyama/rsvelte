@@ -244,6 +244,17 @@ A bare trailing `export` or `import` is such a script, and so is an `import` ins
   `typecheck_declares_no_global_for_a_rejected_component_s_script` in the command line crate's
   `tests/cli/typecheck_rejected.rs`.
 
+## A regular expression that runs to the end of a script line
+
+In `if (1) { /abc } let { n }: { n: number } = $props();`, the regular expression runs to the end
+of the line. Svelte's parse fails, and svelte-check 4.7.8 reads text with svelte2tsx's ignore
+markers inside the literal. It reports TS1161 at the end of the line, TS2304
+`Cannot find name 'Ωignore_endΩ'`, two arithmetic errors, and TS2306 at an import of the
+component.
+
+rsvelte reads the script as written: TS1161 at the `/`, and the component's props at an import. Matching the markers would take text-level svelte2tsx
+compatibility, which is a non-goal.
+
 ## A named import of a JavaScript component without `allowJs`
 
 Without `allowJs`, svelte-check 4.7.8 reads a JavaScript component as a `.js` file that TypeScript
