@@ -13,9 +13,8 @@ use rsvelte_typescript_tree::{ProgramIdentifier, document_span};
 use super::markup::lang_attribute;
 use crate::project::{PostcssConfiguration, PostcssConfigurationOnDisk};
 use crate::rule::File;
-use crate::settings::ExperimentalAsync;
 use crate::words::words;
-use crate::{LintSettings, SvelteConfig, settings};
+use crate::{ExperimentalAsync, LintSettings, SvelteConfig, settings};
 
 mod nested;
 
@@ -229,15 +228,6 @@ pub(crate) fn compile<'a>(
     }))
 }
 
-/// Svelte's `options_invalid_value` for a boolean option, which it reports at the start.
-fn invalid_option(name: &str) -> Diagnostic {
-    rsvelte_svelte_syntax::svelte_diagnostics::error(
-        "options_invalid_value",
-        format!("Invalid compiler option: {name} should be true or false, if specified"),
-        Span::new(0, 0),
-    )
-}
-
 /// Upstream's `processIgnore`, over the warnings of a style in CSS only.
 fn apply<'a>(
     file: &File<'a>,
@@ -254,12 +244,9 @@ fn apply<'a>(
         used: vec![false; ignores.items.len()],
     };
     // Svelte validates its options before it parses the component.
-    let experimental_async = match experimental_async {
-        ExperimentalAsync::Off => false,
-        ExperimentalAsync::On => true,
-        ExperimentalAsync::Invalid => {
-            return failed(invalid_option("experimental.async"));
-        }
+    let experimental_async = match experimental_async.enabled() {
+        Ok(enabled) => enabled,
+        Err(error) => return failed(error),
     };
     let compile = match compile {
         Ok(compile) => compile,
@@ -283,12 +270,7 @@ fn apply<'a>(
         .filter(|_| stripped.is_none())
         .cloned();
     let first_error = parse_error.or_else(|| {
-        let mut others = rsvelte_svelte_compile::compile_errors(file.context, compile.runes);
-        if experimental_async {
-            others
-                .raised
-                .retain(|(_, error)| error.code != "experimental_async");
-        }
+        let others = rsvelte_svelte_compile::compile_errors(file.context, compile.runes);
         compile
             .first_error_with(component, experimental_async, &others.raised)
             .or(others.after_analysis)

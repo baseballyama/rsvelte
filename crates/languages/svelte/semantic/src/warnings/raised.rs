@@ -65,7 +65,8 @@ impl CompileWarnings {
         self.first_error_with(component, experimental_async, &[])
     }
 
-    /// [`Self::first_error`] among these and the `others` that the compiler raises besides.
+    /// [`Self::first_error`] among these and the `others` that the compiler raises besides; the
+    /// `experimental_async` among `others` are no error when that option is on.
     #[must_use]
     pub fn first_error_with(
         &self,
@@ -88,7 +89,11 @@ impl CompileWarnings {
         let (_, first) = self
             .errors
             .iter()
-            .chain(others)
+            .chain(
+                others
+                    .iter()
+                    .filter(|(_, error)| !experimental_async || error.code != "experimental_async"),
+            )
             .map(|(raised, error)| (*raised, Ok(error)))
             .chain(awaits)
             .min_by_key(|(raised, _)| *raised)?;

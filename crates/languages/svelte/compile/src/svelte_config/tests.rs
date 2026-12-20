@@ -1,5 +1,4 @@
-use super::parse;
-use crate::ExperimentalAsync;
+use super::{ExperimentalAsync, parse};
 
 /// `kit.files.routes`, `kit: {}` for a `kit` without it, or `none` without a static `kit`.
 fn routes(source: &str) -> String {
