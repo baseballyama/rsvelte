@@ -95,6 +95,11 @@ pub(super) fn base_project(
             }
         }
     }
+    if untyped == UntypedJavaScript::None {
+        let documents = (&selected, paths, javascript);
+        let beyond = beyond_depth(req, session, (&project, selection_project), documents)?;
+        selected.external.extend(beyond);
+    }
     let resolve = (req, paths, javascript);
     let modules = if selected.external.is_empty() {
         None
@@ -111,6 +116,31 @@ pub(super) fn base_project(
         selected,
         modules,
     })
+}
+
+/// The JavaScript documents of packages, among those `selected` reached, that TypeScript finds
+/// beyond the `base` project's `maxNodeModuleJsDepth`, where `allowJs` loads JavaScript.
+fn beyond_depth(
+    req: &CheckRequest<'_>,
+    session: &mut Session,
+    (base, project): (&Project, &Project),
+    (selected, paths, javascript): (&Selected, &[PathBuf], &HashSet<PathBuf>),
+) -> Result<HashSet<PathBuf>, String> {
+    let mut external = HashSet::new();
+    for path in javascript
+        .iter()
+        .filter(|path| selected.reached.contains(*path))
+    {
+        if session.from_external_library(project, path)? == Some(true) {
+            external.insert(path.clone());
+        }
+    }
+    if external.is_empty() {
+        return Ok(external);
+    }
+    let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
+    let depth = (&external, base.max_node_module_js_depth);
+    untyped::beyond_depth(req, (session, project), paths, &roots, depth)
 }
 
 /// The modules each typed document's imports read in `project`, the selection's, so that the
