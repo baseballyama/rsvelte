@@ -81,11 +81,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                         .as_deref()
                         .expect("a head has an identity"),
                 );
-                lists
-                    .initializer
-                    .push(b.statement(b.runtime("head", [hash, callback])));
+                // Upstream maps `$.head` to the element's name.
+                let name = oxc_span::Span::new(element.name.start_offset, element.name.end_offset);
+                let head = b.runtime_at("head", name, [hash, callback]);
+                lists.initializer.push(b.statement(head));
             }
-            ElementKind::Title => self.title(element.children, lists),
+            ElementKind::Title => self.title(element, lists),
             ElementKind::Metadata(Some(
                 tag @ (MetadataTag::Window | MetadataTag::Document | MetadataTag::Body),
             )) => {

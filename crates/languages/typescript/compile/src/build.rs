@@ -118,6 +118,13 @@ impl<'o> Builder<'o> {
         Expression::new_static_member_expression(SPAN, object, property, false, self)
     }
 
+    /// `object.property`, the property named at `span`, which the source map points back to.
+    #[must_use]
+    pub fn member_at(&self, object: Expression<'o>, property: &str, span: Span) -> Expression<'o> {
+        let property = IdentifierName::new(span, self.str(property), self);
+        Expression::new_static_member_expression(SPAN, object, property, false, self)
+    }
+
     #[must_use]
     pub fn computed(&self, object: Expression<'o>, property: Expression<'o>) -> Expression<'o> {
         Expression::new_computed_member_expression(SPAN, object, property, false, self)
@@ -518,6 +525,20 @@ impl<'o> Builder<'o> {
     #[must_use]
     pub fn let_(&self, name: &str, init: Option<Expression<'o>>) -> Statement<'o> {
         self.declare(VariableDeclarationKind::Let, name, init)
+    }
+
+    /// `let name = init;`, the name declared at `span`, which the source map points back to.
+    #[must_use]
+    pub fn let_at(&self, name: &str, span: Span, init: Option<Expression<'o>>) -> Statement<'o> {
+        let declarator = self.declarator(self.binding_at(name, span), init);
+        self.declaration(VariableDeclarationKind::Let, [declarator])
+    }
+
+    /// `const name = init;`, the name declared at `span`, which the source map points back to.
+    #[must_use]
+    pub fn const_at(&self, name: &str, span: Span, init: Expression<'o>) -> Statement<'o> {
+        let declarator = self.declarator(self.binding_at(name, span), Some(init));
+        self.declaration(VariableDeclarationKind::Const, [declarator])
     }
 
     #[must_use]

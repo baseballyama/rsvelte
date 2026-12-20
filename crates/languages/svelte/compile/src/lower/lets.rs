@@ -127,7 +127,7 @@ fn convert<'o>(
     defaults: bool,
 ) -> Option<BindingPattern<'o>> {
     match value {
-        Expression::Identifier(name) => Some(b.binding(&name.name)),
+        Expression::Identifier(name) => Some(b.binding_at(&name.name, name.span)),
         Expression::ObjectExpression(object) => {
             let mut properties = Vec::new();
             let mut rest = None;
@@ -140,13 +140,10 @@ fn convert<'o>(
                             return None;
                         };
                         let value = convert(b, &p.value, defaults)?;
-                        properties.push(BindingProperty::new(
-                            SPAN,
-                            b.key(&key.name),
-                            value,
-                            p.shorthand,
-                            b,
-                        ));
+                        // Upstream turns the expression into the pattern, so each name keeps its
+                        // place.
+                        let key = PropertyKey::new_static_identifier(key.span, b.str(&key.name), b);
+                        properties.push(BindingProperty::new(SPAN, key, value, p.shorthand, b));
                     }
                     ObjectPropertyKind::SpreadProperty(spread)
                         if i + 1 == object.properties.len() =>
@@ -197,13 +194,15 @@ fn convert<'o>(
 /// The pattern a default's left side stands for, which the parser reads as an assignment target.
 fn target<'o>(b: &Builder<'o>, value: &AssignmentTarget<'_>) -> Option<BindingPattern<'o>> {
     match value {
-        AssignmentTarget::AssignmentTargetIdentifier(name) => Some(b.binding(&name.name)),
+        AssignmentTarget::AssignmentTargetIdentifier(name) => {
+            Some(b.binding_at(&name.name, name.span))
+        }
         AssignmentTarget::ObjectAssignmentTarget(object) => {
             let mut properties = Vec::with_capacity(object.properties.len());
             for property in &object.properties {
                 let (key, value, shorthand) = match property {
                     AssignmentTargetProperty::AssignmentTargetPropertyIdentifier(p) => {
-                        let name = b.binding(&p.binding.name);
+                        let name = b.binding_at(&p.binding.name, p.binding.span);
                         let value = match &p.init {
                             Some(init) => with_default(b, name, init),
                             None => name,

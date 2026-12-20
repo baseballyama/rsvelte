@@ -20,14 +20,14 @@ pub(super) use classes::Classes;
 pub(super) use exports::Export;
 use oxc_allocator::{CloneIn, GetAllocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
-    Argument, ArrowFunctionExpression, BindingIdentifier, ClassBody, Expression, Function,
-    IdentifierReference, ImportDeclaration, MemberExpression, MethodDefinition, ObjectProperty,
-    SimpleAssignmentTarget, Statement, SwitchCase, VariableDeclaration, VariableDeclarator,
-    WithClause, WithClauseKeyword,
+    Argument, ArrowFunctionExpression, BindingIdentifier, BindingPattern, ClassBody, Expression,
+    FormalParameter, Function, IdentifierReference, ImportDeclaration, MemberExpression,
+    MethodDefinition, ObjectProperty, SimpleAssignmentTarget, Statement, SwitchCase,
+    VariableDeclaration, VariableDeclarator, WithClause, WithClauseKeyword,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::{ReferenceId, SymbolId};
-use oxc_span::Span;
+use oxc_span::{GetSpan, SPAN, Span};
 use oxc_syntax::scope::ScopeFlags;
 pub use patterns::is_expression_async;
 pub(super) use program::{ScriptContext, lower_declaration_tag, lower_script, props_id};
@@ -142,7 +142,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
     fn read(&self, identifier: &IdentifierReference<'_>) -> Option<Expression<'o>> {
         let b = self.b;
         if identifier.name == "$$props" && self.renames_props(self.res.symbol(identifier)) {
-            return Some(b.id_at(SANITIZED_PROPS, identifier.span));
+            return Some(b.id(SANITIZED_PROPS));
         }
         if self.is_store(identifier) {
             return Some(self.store_read(identifier));
@@ -198,7 +198,9 @@ impl<'o> ScriptRewrite<'_, 'o> {
                     Read::Plain => None,
                     Read::Get => Some(b.runtime("get", [x()])),
                     Read::Call => Some(b.call(x(), [])),
-                    Read::Field(object) => Some(b.member(b.runtime("get", [b.id(object)]), name)),
+                    Read::Field(object) => {
+                        Some(b.member_at(b.runtime("get", [b.id(object)]), name, span))
+                    }
                 }
             }
             (Target::Server, BindingKind::Derived | BindingKind::DerivedBy) if var() => {
@@ -262,10 +264,13 @@ impl<'o> ScriptRewrite<'_, 'o> {
         for argument in &mut arguments {
             self.visit_argument(argument);
         }
-        Some(b.call(
-            b.member(b.id("$"), name),
-            arguments_to_expressions(arguments),
-        ))
+        let arguments = arguments_to_expressions(arguments);
+        // Upstream maps an effect's callee to the rune.
+        Some(if name.starts_with("user_") {
+            b.runtime_at(name, call.callee.span(), arguments)
+        } else {
+            b.runtime(name, arguments)
+        })
     }
 }
 
@@ -393,10 +398,22 @@ fn held_members<'e, 'o>(it: &'e Expression<'o>) -> [Option<&'e MemberExpression<
 }
 
 impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
-    // Upstream renames a declared `$$props` with its reads.
+    // A renamed `$$props` parameter is upstream's new name, so the parameter maps nowhere either.
+    fn visit_formal_parameter(&mut self, it: &mut FormalParameter<'o>) {
+        if let BindingPattern::BindingIdentifier(name) = &it.pattern
+            && name.name == "$$props"
+            && self.renames_props(name.symbol_id.get())
+        {
+            it.span = SPAN;
+        }
+        walk_mut::walk_formal_parameter(self, it);
+    }
+
+    // Upstream renames a declared `$$props` with its reads, to a new name that maps nowhere.
     fn visit_binding_identifier(&mut self, it: &mut BindingIdentifier<'o>) {
         if it.name == "$$props" && self.renames_props(it.symbol_id.get()) {
             it.name = self.b.str(SANITIZED_PROPS).into();
+            it.span = SPAN;
         }
     }
 
@@ -460,7 +477,7 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
     }
 
     fn visit_statement(&mut self, it: &mut Statement<'o>) {
-        let span = oxc_span::GetSpan::span(it);
+        let span = GetSpan::span(it);
         if self.target == Target::Server && removed_on_server(self.res, it) {
             self.removed.push(span);
             *it = Statement::new_empty_statement(span, self.b);
@@ -550,7 +567,7 @@ pub(super) fn with_prologue<'o>(
 /// Upstream gives the block that holds the script's statements this position, so that its printer
 /// writes the script's comments there.
 pub(super) fn instance_span(component: rsvelte_svelte_semantic::input::ComponentInput<'_>) -> Span {
-    component.instance.map_or(oxc_span::SPAN, |instance| {
+    component.instance.map_or(SPAN, |instance| {
         component.javascript.get_program(instance).span
     })
 }

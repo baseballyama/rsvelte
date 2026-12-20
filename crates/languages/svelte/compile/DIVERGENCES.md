@@ -133,3 +133,21 @@ The corpus compares JavaScript as a syntax tree
   - The tree does not say whether `new A` had an argument list, so `(new A as any).b` prints as
     `new A().b` where TypeScript writes `(new A).b`.
   - Test: `tests/parentheses.rs` in `crates/languages/typescript/compile`.
+
+## Source maps
+
+Svelte maps the output with esrap's locations, and rsvelte follows them: each node maps its start
+at the first text it prints, and a name upstream builds without a location maps nowhere. The
+`svelte.compile.sourcemap` ledger compares the position of each name
+([its README](../../../language_independent/corpus/README.md)). Three kinds of unit still differ.
+
+- Lines. Svelte 5.57.3 gives a template expression or a script acorn's locations, which also end a
+  line at `\r`, U+2028 and U+2029, and gives the rest locations that only `\n` ends. So a file
+  with one of the others before a name maps that name a line apart from the rest of the same map.
+  rsvelte counts only `\n` for every name, as Svelte does for an element or a block.
+- A sequence. esrap wraps every sequence in parentheses, so a statement whose expression is one,
+  such as a destructuring assignment Svelte rewrites, maps its start at the `(`. rsvelte prints
+  the sequence bare (see [JavaScript layout](#javascript-layout)), so that start falls on the first
+  name, often `$`.
+- A comment. oxc and esrap place some comments in different spots, such as a comment between `if (`
+  and its test, and a name printed after the comment loses its start.
