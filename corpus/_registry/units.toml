@@ -5246,6 +5246,7 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/d4bb55ff2d386e22.svelte".skip]
 "svelte.compile/server" = "upstream bug: the server passes a `style:` value's raw text, so an entity in it is escaped twice (`a&amp;amp;b`), unlike the client"
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
 
 ["svelte/rsvelte/pattern/css/attribute-selector-value-escapes.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 matches an attribute selector's value with its CSS escapes undecoded (`a\\20 b` is not `a b`), so it prunes or misplaces the rule for the element CSS matches"
@@ -11649,3 +11650,21 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/svelte/packages/svelte/tests/runtime-legacy/samples/attribute-static-quotemarks/main.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/svelte/packages/svelte/tests/runtime-runes/samples/component-prop-unescaped/main.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/lint/html-quotes/02-escape-avoidance.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/pattern/adversarial/attributes/attribute-quoting-hostile.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
+
+["svelte/rsvelte/pattern/issues/3149-scoped-class-escape.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
