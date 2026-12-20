@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/client: 31831 match
+# svelte.compile.sourcemap/client: 31834 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -124,7 +124,6 @@ svelte/gitlight/src/routes/+page.svelte	skipped
 svelte/headscale-ui/src/routes/devices.html/+page.svelte	official-rejected
 svelte/headscale-ui/src/routes/users.html/+page.svelte	official-rejected
 svelte/kener/src/routes/(docs)/docs/LandingStatusDemo.svelte	skipped
-svelte/kite-public/src/lib/components/ChaosIndex.svelte	missing
 svelte/kite-public/src/lib/components/ClusteringExplainerModal.svelte	skipped
 svelte/kite-public/src/lib/components/Header.svelte	skipped
 svelte/kite-public/src/lib/components/contribute/ContributeOnboarding.svelte	skipped
@@ -1742,8 +1741,6 @@ svelte/rsvelte-tests-core-3/rune_argument_await_comment_splice/every_rune_argume
 svelte/rsvelte-tests-core-3/rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/aa070296b685ac5d.svelte	official-rejected
 svelte/rsvelte-tests-core-3/rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/b37577480c8e8e0f.svelte	official-rejected
 svelte/rsvelte-tests-core-3/rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/de1574cf67855729.svelte	official-rejected
-svelte/rsvelte-tests-core-3/rune_declarator_leading_comment_3070/a_line_comment_breaks_the_thunk_parens_across_lines/4d9ee73b11bf11ac.svelte	missing
-svelte/rsvelte-tests-core-3/rune_declarator_leading_comment_3070/derived_lead_comment_goes_into_the_synthesized_thunk_parens/3848ca1e9aa9a8c5.svelte	missing
 svelte/rsvelte-tests-core-3/rune_name_binding_mode_3238/a_nested_rune_spelled_const_compiles_in_legacy_mode/f4db08e4bbf6b3f1.svelte	official-rejected
 svelte/rsvelte-tests-core-3/rune_name_binding_mode_3238/a_top_level_rune_spelled_const_is_still_rejected/d755a4666f81c917.svelte	official-rejected
 svelte/rsvelte-tests-core-3/rune_name_binding_mode_3238/expressions_inside_a_binding_slot_are_still_references/892220198e101dcf.svelte	official-rejected

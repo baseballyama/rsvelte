@@ -149,5 +149,7 @@ at the first text it prints, and a name upstream builds without a location maps 
   such as a destructuring assignment Svelte rewrites, maps its start at the `(`. rsvelte prints
   the sequence bare (see [JavaScript layout](#javascript-layout)), so that start falls on the first
   name, often `$`.
-- A comment. oxc and esrap place some comments in different spots, such as a comment between `if (`
-  and its test, and a name printed after the comment loses its start.
+- A parenthesis Svelte drops. A node that starts at a `(` esrap does not print, such as
+  `(i / n) * w` or `(value as T).name`, maps that `(` at the first name it prints, before the
+  name's own segment at the same column. A consumer takes the first, so the name points at the
+  `(`. rsvelte keeps one segment, the name's own.
