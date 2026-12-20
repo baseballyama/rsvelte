@@ -62,9 +62,12 @@ impl Drop for Kept {
 /// What few documents have.
 struct Rare {
     acorn_rejection: Option<acorn_grammar::Stop>,
+    acorn_rejection_outside_programs: Option<acorn_grammar::Stop>,
     /// How many pairs of parentheses wrapped each node that had any where upstream's parser keeps
     /// them, sorted by span.
     parentheses: Vec<(oxc_span::Span, u8)>,
+    /// Where the parts hold whitespace between tokens that ECMAScript does not allow, in order.
+    non_ecmascript_whitespace: Vec<u32>,
 }
 
 struct Trees<'a> {
@@ -209,6 +212,23 @@ impl Tree {
         (self.0.borrow_dependent().rare.as_ref())
             .and_then(|rare| rare.acorn_rejection)
             .map(acorn_grammar::rejection)
+    }
+
+    /// [`Tree::acorn_rejection`] in the parts that are not programs, such as a template's
+    /// expressions, which a host that takes its programs out before acorn reads still meets.
+    #[must_use]
+    pub fn acorn_rejection_outside_programs(&self) -> Option<SyntaxError> {
+        (self.0.borrow_dependent().rare.as_ref())
+            .and_then(|rare| rare.acorn_rejection_outside_programs)
+            .map(acorn_grammar::rejection)
+    }
+
+    /// Where the parts hold whitespace between tokens that oxc reads, as tsc does, and ECMAScript
+    /// does not allow: U+0085 and U+200B, which Babel throws on.
+    #[must_use]
+    pub fn non_ecmascript_whitespace(&self) -> &[u32] {
+        (self.0.borrow_dependent().rare.as_ref())
+            .map_or(&[], |rare| rare.non_ecmascript_whitespace.as_slice())
     }
 
     /// The syntax errors oxc reported in the parts that the host the builder read for lets pass,

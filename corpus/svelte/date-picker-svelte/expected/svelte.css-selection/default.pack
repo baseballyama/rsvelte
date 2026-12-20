@@ -1,0 +1,60 @@
+# rsvelte pack 1
+=== 77 src/lib/DateInput.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/DatePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/TimePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/+layout.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 1439 src/routes/+page.svelte	selection.txt
+119:1 119:1-119:9 119:1-126:2
+119:9 119:2-119:9 119:1-119:9 119:1-126:2
+120:2 120:2-120:9 120:2-120:15 119:11-126:1 119:10-126:2 119:1-126:2
+120:9 120:2-120:9 120:2-120:15 119:11-126:1 119:10-126:2 119:1-126:2
+120:11 120:11-120:15 120:2-120:15 119:11-126:1 119:10-126:2 119:1-126:2
+120:15 120:11-120:15 120:2-120:15 119:11-126:1 119:10-126:2 119:1-126:2
+121:2 121:2-121:5 121:2-121:11 119:11-126:1 119:10-126:2 119:1-126:2
+121:5 121:2-121:5 121:2-121:11 119:11-126:1 119:10-126:2 119:1-126:2
+121:7 121:7-121:11 121:2-121:11 119:11-126:1 119:10-126:2 119:1-126:2
+121:11 121:7-121:11 121:2-121:11 119:11-126:1 119:10-126:2 119:1-126:2
+122:2 122:2-122:12 122:2-122:18 119:11-126:1 119:10-126:2 119:1-126:2
+122:12 122:2-122:12 122:2-122:18 119:11-126:1 119:10-126:2 119:1-126:2
+122:14 122:14-122:18 122:2-122:18 119:11-126:1 119:10-126:2 119:1-126:2
+122:18 122:14-122:18 122:2-122:18 119:11-126:1 119:10-126:2 119:1-126:2
+123:3 123:2-125:3 119:11-126:1 119:10-126:2 119:1-126:2
+124:3 124:3-124:24 124:3-124:33 123:29-125:2 123:28-125:3 123:2-125:3 119:11-126:1 119:10-126:2 119:1-126:2
+124:24 124:3-124:24 124:3-124:33 123:29-125:2 123:28-125:3 123:2-125:3 119:11-126:1 119:10-126:2 119:1-126:2
+124:26 124:26-124:29 124:26-124:33 124:3-124:33 123:29-125:2 123:28-125:3 123:2-125:3 119:11-126:1 119:10-126:2 119:1-126:2
+124:33 124:30-124:33 124:26-124:33 124:3-124:33 123:29-125:2 123:28-125:3 123:2-125:3 119:11-126:1 119:10-126:2 119:1-126:2
+
+=== 0 src/routes/404/+page.svelte	selection.txt
+
+=== 0 src/routes/DemoDateInput.svelte	selection.txt
+
+=== 0 src/routes/DemoDatePicker.svelte	selection.txt
+
+=== 0 src/routes/bug/+page.svelte	selection.txt
+
+=== 0 src/routes/bug/isdisableddate/+page.svelte	selection.txt
+
+=== 0 src/routes/bug/timeprecision/+page.svelte	selection.txt
+
+=== 0 src/routes/demo/+page.svelte	selection.txt
+
+=== 77 src/routes/prop.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/split.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+

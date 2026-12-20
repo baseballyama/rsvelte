@@ -6159,6 +6159,9 @@
 === 3 compiler/phases/phase3_transform/client/tests/projected_replacement_crossing_removed_typescript_falls_back/9070ccecab26f416.svelte	json
 []
 
+=== 3 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	json
+[]
+
 === 3 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	json
 []
 

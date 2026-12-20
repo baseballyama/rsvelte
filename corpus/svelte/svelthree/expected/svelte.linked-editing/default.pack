@@ -1,0 +1,5 @@
+# rsvelte pack 1
+=== 54 src/lib/utils/RendererUtils.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 27:2-27:8
+27:2 27:8 0:1-0:7 27:2-27:8
+

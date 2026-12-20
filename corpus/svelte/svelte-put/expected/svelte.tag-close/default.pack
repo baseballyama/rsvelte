@@ -1,0 +1,1951 @@
+# rsvelte pack 1
+=== 32 packages/avatar/src/Avatar.svelte	tag-close.txt
+0:8 $0</script>
+56:7 $0</style>
+
+=== 149 packages/preprocess-markdown/src/enhance-code-block/ButtonCollapse.svelte	tag-close.txt
+0:25 $0</script>
+10:18 $0</script>
+14:17 $0</label>
+16:23 $0</span>
+16:33 label>
+24:2 $0</svg>
+27:3 $0</path>
+28:4 svg>
+29:3 label>
+32:22 $0</style>
+
+=== 176 packages/preprocess-markdown/src/enhance-code-block/ButtonCopy.svelte	tag-close.txt
+0:25 $0</script>
+25:18 $0</script>
+61:2 $0</button>
+62:24 $0</span>
+62:30 button>
+69:3 $0</svg>
+74:5 $0</path>
+75:6 svg>
+80:5 $0</path>
+81:6 svg>
+83:4 button>
+87:22 $0</style>
+
+=== 143 packages/preprocess-markdown/src/enhance-code-block/ButtonFullScreen.svelte	tag-close.txt
+0:25 $0</script>
+9:18 $0</script>
+56:66 $0</label>
+57:23 $0</span>
+57:43 label>
+67:2 $0</svg>
+71:5 svg>
+75:5 svg>
+76:3 label>
+79:22 $0</style>
+
+=== 319 packages/preprocess-markdown/src/enhance-code-block/CodeBlock.svelte	tag-close.txt
+0:25 $0</script>
+27:18 $0</script>
+67:31 $0</span>
+69:8 $0</span>
+69:17 span>
+83:1 $0</section>
+85:39 $0</label>
+89:10 $0</span>
+89:19 label>
+99:4 section>
+101:60 $0</label>
+103:4 section>
+105:32 $0</div>
+106:43 $0</div>
+108:31 $0</div>
+122:5 div>
+124:90 $0</div>
+128:5 div>
+129:4 div>
+130:3 section>
+133:22 $0</style>
+
+=== 80 packages/preprocess-markdown/src/enhance-code-block/CodeBlockGroup.svelte	tag-close.txt
+0:25 $0</script>
+83:18 $0</script>
+127:1 $0</div>
+137:40 div>
+140:22 $0</style>
+
+=== 326 packages/preprocess-markdown/src/enhance-code-block/FileIcon.svelte	tag-close.txt
+0:25 $0</script>
+6:18 $0</script>
+19:3 $0</svg>
+19:10 $0</title>
+19:22 svg>
+31:3 $0</svg>
+31:10 $0</title>
+31:22 svg>
+43:3 $0</svg>
+43:10 $0</title>
+43:20 svg>
+55:3 $0</svg>
+55:10 $0</title>
+55:17 svg>
+67:3 $0</svg>
+67:10 $0</title>
+67:16 svg>
+79:3 $0</svg>
+79:10 $0</title>
+79:18 svg>
+90:3 $0</svg>
+92:5 svg>
+96:7 $0</style>
+
+=== 16 packages/qr/src/img/QR.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 31 packages/qr/src/svg/QR.svelte	tag-close.txt
+0:8 $0</script>
+49:58 $0</svg>
+
+=== 248 sites/docs/src/lib/components/color-scheme-menu/ColorSchemeMenu.svelte	tag-close.txt
+0:18 $0</script>
+32:60 $0</div>
+40:24 $0</span>
+40:48 label>
+43:85 label>
+44:3 div>
+51:31 $0</div>
+52:37 $0</ul>
+54:42 $0</li>
+67:8 $0</label>
+70:30 $0</span>
+70:48 label>
+71:9 form>
+72:8 li>
+73:7 ul>
+75:5 div>
+76:4 div>
+77:3 div>
+80:22 $0</style>
+
+=== 46 sites/docs/src/lib/components/connected-list/ConnectedList.svelte	tag-close.txt
+0:18 $0</script>
+6:66 $0</ul>
+12:7 $0</style>
+
+=== 117 sites/docs/src/lib/components/connected-list/ConnectedListItem.svelte	tag-close.txt
+0:18 $0</script>
+11:64 $0</li>
+12:59 $0</div>
+15:5 div>
+17:79 div>
+19:3 li>
+20:19 $0</div>
+24:3 li>
+27:22 $0</style>
+
+=== 88 sites/docs/src/lib/components/menu-label/MenuLabel.svelte	tag-close.txt
+0:18 $0</script>
+19:1 $0</label>
+20:23 $0</span>
+20:29 label>
+29:2 $0</svg>
+46:3 label>
+
+=== 71 sites/docs/src/lib/components/page-load-indicator/PageLoadIndicator.svelte	tag-close.txt
+0:18 $0</script>
+26:1 $0</div>
+28:3 $0</progress>
+28:10 div>
+34:4 div>
+
+=== 182 sites/docs/src/lib/components/runes/Runes.svelte	tag-close.txt
+0:18 $0</script>
+37:39 $0</div>
+44:2 $0</button>
+45:51 button>
+46:24 $0</span>
+46:37 button>
+47:3 div>
+54:2 $0</div>
+55:43 div>
+56:5 $0</p>
+58:58 $0</a>
+58:72 p>
+59:4 div>
+60:3 div>
+
+=== 33 sites/docs/src/lib/components/status-badge/StatusBadge.svelte	tag-close.txt
+0:18 $0</script>
+22:75 $0</span>
+
+=== 242 sites/docs/src/lib/notifications/components/BaseNotification.svelte	tag-close.txt
+0:25 $0</script>
+17:18 $0</script>
+34:1 $0</article>
+40:2 $0</button>
+41:35 button>
+42:24 $0</span>
+42:33 button>
+43:3 article>
+45:82 $0</div>
+46:48 div>
+48:37 $0</div>
+49:78 $0</p>
+51:5 div>
+55:4 div>
+63:5 div>
+64:3 article>
+67:7 $0</style>
+
+=== 59 sites/docs/src/lib/notifications/components/NotificationPortal.svelte	tag-close.txt
+0:18 $0</script>
+105:1 $0</ol>
+122:5 ol>
+126:22 $0</style>
+
+=== 218 sites/docs/src/lib/notifications/components/Svelte5.svelte	tag-close.txt
+0:25 $0</script>
+8:18 $0</script>
+19:79 $0</BaseNotification>
+20:24 $0</div>
+21:5 $0</p>
+22:13 $0</code>
+22:25 p>
+23:78 $0</a>
+23:88 p>
+26:5 $0</a>
+26:33 p>
+28:4 div>
+30:4 $0</button>
+30:25 div>
+32:3 BaseNotification>
+
+=== 98 sites/docs/src/lib/notifications/components/Toast.svelte	tag-close.txt
+0:25 $0</script>
+8:18 $0</script>
+14:28 $0</BaseNotification>
+15:4 $0</p>
+15:15 BaseNotification>
+
+=== 75 sites/docs/src/packages/async-stack/_page/examples/await.svelte	tag-close.txt
+0:18 $0</script>
+36:92 $0</button>
+40:31 $0</p>
+45:61 $0</button>
+45:73 p>
+
+=== 169 sites/docs/src/packages/async-stack/_page/examples/comprehensive/Notification.svelte	tag-close.txt
+0:25 $0</script>
+9:18 $0</script>
+32:1 $0</div>
+33:4 $0</p>
+33:86 div>
+34:67 $0</button>
+35:31 button>
+36:24 $0</span>
+36:33 button>
+37:3 div>
+45:4 div>
+48:7 $0</style>
+
+=== 44 sites/docs/src/packages/async-stack/_page/examples/comprehensive/NotificationPortal.svelte	tag-close.txt
+0:8 $0</script>
+10:1 $0</aside>
+18:5 aside>
+
+=== 51 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	tag-close.txt
+0:18 $0</script>
+8:57 $0</button>
+9:44 $0</button>
+
+=== 162 sites/docs/src/packages/async-stack/_page/examples/interactive/InteractiveNotification.svelte	tag-close.txt
+0:18 $0</script>
+15:1 $0</div>
+16:30 $0</p>
+16:42 div>
+17:20 $0</p>
+17:31 div>
+18:25 $0</div>
+19:44 $0</button>
+19:52 div>
+20:59 $0</button>
+20:69 div>
+21:3 div>
+
+=== 69 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	tag-close.txt
+0:8 $0</script>
+27:3 $0</p>
+37:3 $0</span>
+39:4 p>
+42:72 $0</button>
+
+=== 175 sites/docs/src/packages/async-stack/_page/examples/modal/ConfirmationModal.svelte	tag-close.txt
+0:18 $0</script>
+35:32 $0</p>
+35:41 dialog>
+36:4 $0</p>
+36:19 dialog>
+37:54 $0</form>
+38:65 $0</button>
+38:69 form>
+39:50 $0</button>
+39:55 form>
+40:3 dialog>
+43:7 $0</style>
+
+=== 44 sites/docs/src/packages/async-stack/_page/examples/modal/ModalPortal.svelte	tag-close.txt
+0:8 $0</script>
+5:57 $0</aside>
+7:89 aside>
+
+=== 109 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	tag-close.txt
+0:18 $0</script>
+10:47 $0</div>
+11:41 $0</button>
+11:56 div>
+13:46 $0</p>
+13:66 div>
+15:44 $0</p>
+15:70 div>
+
+=== 265 sites/docs/src/packages/async-stack/_page/examples/toast/Toast.svelte	tag-close.txt
+0:25 $0</script>
+18:18 $0</script>
+35:1 $0</article>
+40:2 $0</button>
+41:35 button>
+42:24 $0</span>
+42:33 button>
+43:3 article>
+44:66 $0</div>
+45:48 div>
+47:30 $0</div>
+48:60 $0</p>
+50:5 div>
+51:6 $0</p>
+51:17 div>
+52:4 div>
+60:5 div>
+61:3 article>
+64:7 $0</style>
+
+=== 59 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	tag-close.txt
+0:18 $0</script>
+104:1 $0</ol>
+121:5 ol>
+125:22 $0</style>
+
+=== 72 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	tag-close.txt
+0:18 $0</script>
+6:57 $0</div>
+7:81 div>
+8:87 div>
+9:87 div>
+10:83 div>
+
+=== 2108 sites/docs/src/packages/async-stack/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+21:8 $0</figure>
+24:20 figure>
+25:12 $0</figcaption>
+29:2 figure>
+32:63 $0</div>
+42:79 $0</enhanced-code-block>
+58:31 $0</h2>
+62:49 $0</fieldset>
+63:10 $0</legend>
+63:19 fieldset>
+64:18 $0</p>
+64:52 fieldset>
+66:64 $0</div>
+68:4 fieldset>
+71:15 $0</ConnectedList>
+72:21 $0</ConnectedListItem>
+76:4 ConnectedList>
+77:21 $0</ConnectedListItem>
+81:4 ConnectedList>
+82:21 $0</ConnectedListItem>
+86:4 ConnectedList>
+87:21 $0</ConnectedListItem>
+91:4 ConnectedList>
+94:43 $0</enhanced-code-block>
+110:15 $0</h2>
+175:25 $0</variant>
+191:42 $0</div>
+195:2 variant>
+211:18 $0</script>
+218:2 variant>
+260:43 $0</enhanced-code-block>
+265:48 $0</typeof>
+275:18 $0</script>
+279:2 typeof>
+284:2 typeof>
+286:26 $0</h3>
+286:51 variant>
+300:18 $0</script>
+305:2 variant>
+310:49 $0</fieldset>
+311:10 $0</legend>
+311:19 fieldset>
+313:2 variant>
+318:30 $0</h3>
+318:52 variant>
+326:42 $0</div>
+330:2 variant>
+342:18 $0</script>
+350:2 variant>
+362:39 $0</div>
+366:2 variant>
+368:16 $0</h2>
+368:44 variant>
+374:194 $0</li>
+377:8 $0</script>
+379:2 li>
+382:7 $0</aside>
+383:6 $0</ul>
+387:56 ul>
+391:4 aside>
+392:2 li>
+402:23 $0</li>
+406:3 li>
+411:19 $0</h2>
+411:44 variant>
+416:18 $0</script>
+422:2 variant>
+429:29 $0</Resolved>
+458:49 $0</fieldset>
+459:10 $0</legend>
+459:19 fieldset>
+460:18 $0</p>
+460:52 fieldset>
+462:64 $0</div>
+464:4 fieldset>
+465:2 Resolved>
+471:49 $0</fieldset>
+472:10 $0</legend>
+472:19 fieldset>
+474:2 Resolved>
+476:43 $0</enhanced-code-block>
+484:2 Resolved>
+491:42 $0</h3>
+491:76 Resolved>
+495:43 $0</enhanced-code-block>
+498:8 $0</script>
+504:2 enhanced-code-block>
+517:18 $0</script>
+522:2 enhanced-code-block>
+524:30 enhanced-code-block>
+527:2 Resolved>
+533:32 $0</div>
+535:2 Resolved>
+536:49 $0</fieldset>
+537:10 $0</legend>
+537:19 fieldset>
+539:2 Resolved>
+541:43 $0</enhanced-code-block>
+558:2 Resolved>
+560:39 $0</div>
+564:57 $0</dialog>
+568:80 $0</dialog>
+570:2 dialog>
+572:31 $0</h3>
+572:76 $0</a>
+572:91 h3>
+572:118 Resolved>
+576:32 $0</div>
+578:2 Resolved>
+579:49 $0</fieldset>
+580:10 $0</legend>
+580:19 fieldset>
+582:2 Resolved>
+584:43 $0</enhanced-code-block>
+598:2 Resolved>
+
+=== 33 sites/docs/src/packages/avatar/_page/examples/custom.markup.svelte	tag-close.txt
+0:8 $0</script>
+4:81 $0</Avatar>
+
+=== 34 sites/docs/src/packages/avatar/_page/examples/custom.styling.svelte	tag-close.txt
+0:18 $0</script>
+14:22 $0</style>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/direct-url.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/gravatar.helper.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/gravatar.minimal.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/gravatar.verbose.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/multiple.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/uiAvatar.helper.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/uiAvatar.minimal.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/avatar/_page/examples/uiAvatar.verbose.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 800 sites/docs/src/packages/avatar/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+24:79 $0</enhanced-code-block>
+40:63 $0</div>
+46:31 $0</h2>
+50:15 $0</ConnectedList>
+51:21 $0</ConnectedListItem>
+55:4 ConnectedList>
+56:21 $0</ConnectedListItem>
+60:4 ConnectedList>
+61:21 $0</ConnectedListItem>
+65:4 ConnectedList>
+66:21 $0</ConnectedListItem>
+70:4 ConnectedList>
+71:21 $0</ConnectedListItem>
+75:4 ConnectedList>
+86:8 $0</script>
+102:46 $0</div>
+106:36 $0</div>
+108:2 div>
+117:46 $0</div>
+118:5 $0</div>
+125:2 div>
+127:36 $0</div>
+137:2 div>
+140:71 $0</enhanced-code-block>
+155:46 $0</div>
+156:5 $0</div>
+163:2 div>
+165:36 $0</div>
+175:2 div>
+178:71 $0</enhanced-code-block>
+193:46 $0</div>
+197:36 $0</div>
+197:50 div>
+207:46 $0</div>
+211:36 $0</div>
+211:55 div>
+219:46 $0</div>
+221:5 $0</div>
+231:2 div>
+233:37 $0</div>
+233:56 div>
+240:26 $0</h2>
+249:20 $0</Avatar>
+
+=== 687 sites/docs/src/packages/clickoutside/_page/examples/demo.svelte	tag-close.txt
+0:18 $0</script>
+25:1 $0</fieldset>
+26:41 $0</legend>
+26:62 fieldset>
+32:2 $0</div>
+33:5 $0</p>
+34:9 $0</code>
+34:27 p>
+34:64 $0</strong>
+34:75 p>
+35:4 div>
+36:6 $0</ol>
+37:7 $0</li>
+38:30 $0</strong>
+38:37 li>
+38:61 $0</strong>
+38:69 li>
+39:10 $0</code>
+39:26 li>
+40:5 ol>
+41:7 $0</li>
+42:25 $0</strong>
+42:30 li>
+42:54 $0</strong>
+42:60 li>
+43:10 $0</code>
+43:26 li>
+44:5 ol>
+45:7 $0</li>
+46:30 $0</strong>
+46:35 li>
+46:60 $0</strong>
+46:67 li>
+47:10 $0</code>
+47:26 li>
+48:5 ol>
+49:7 $0</li>
+49:28 $0</code>
+49:46 li>
+49:91 ol>
+50:4 div>
+51:3 fieldset>
+52:48 $0</div>
+53:14 $0</p>
+54:9 $0</code>
+54:25 p>
+57:6 $0</strong>
+57:15 p>
+60:4 div>
+61:48 $0</button>
+67:4 div>
+68:3 fieldset>
+
+=== 182 sites/docs/src/packages/clickoutside/_page/examples/exclude.svelte	tag-close.txt
+0:18 $0</script>
+20:69 $0</div>
+28:2 $0</div>
+30:43 div>
+31:3 div>
+32:33 $0</div>
+36:3 $0</button>
+38:4 div>
+39:98 $0</button>
+41:4 div>
+42:3 div>
+50:2 $0</div>
+52:42 div>
+53:3 div>
+
+=== 31 sites/docs/src/packages/clickoutside/_page/examples/quick-start.svelte	tag-close.txt
+0:18 $0</script>
+8:51 $0</div>
+
+=== 265 sites/docs/src/packages/clickoutside/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+11:79 $0</enhanced-code-block>
+27:63 $0</div>
+38:42 $0</h2>
+56:18 $0</script>
+60:28 $0</div>
+61:60 $0</div>
+61:65 div>
+70:47 $0</div>
+78:55 $0</div>
+81:42 $0</div>
+92:37 $0</p>
+99:47 $0</div>
+112:45 $0</fieldset>
+113:10 $0</legend>
+113:19 fieldset>
+
+=== 54 sites/docs/src/packages/cloudflare-turnstile/_page/examples/quick-start.svelte	tag-close.txt
+0:18 $0</script>
+20:3 $0</p>
+21:47 $0</span>
+21:69 p>
+
+=== 329 sites/docs/src/packages/cloudflare-turnstile/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+13:79 $0</enhanced-code-block>
+29:63 $0</div>
+37:74 $0</fieldset>
+38:10 $0</legend>
+38:19 fieldset>
+42:43 $0</enhanced-code-block>
+59:39 $0</div>
+110:55 $0</string>
+110:79 $0</string>
+129:18 $0</script>
+137:2 string>
+139:94 $0</div>
+157:52 $0</div>
+158:92 div>
+159:19 $0</p>
+161:4 div>
+162:2 div>
+174:20 $0</div>
+
+=== 50 sites/docs/src/packages/copy/_page/examples/custom-event.svelte	tag-close.txt
+0:8 $0</script>
+4:56 $0</button>
+5:77 $0</button>
+
+=== 130 sites/docs/src/packages/copy/_page/examples/custom-text.svelte	tag-close.txt
+0:18 $0</script>
+16:72 $0</div>
+19:89 $0</button>
+21:3 div>
+24:4 $0</p>
+24:8 div>
+25:62 $0</div>
+27:34 $0</p>
+29:5 div>
+31:3 div>
+
+=== 200 sites/docs/src/packages/copy/_page/examples/custom-trigger.svelte	tag-close.txt
+0:18 $0</script>
+11:85 $0</div>
+14:57 $0</button>
+14:64 div>
+15:4 $0</p>
+15:8 div>
+20:2 $0</div>
+21:5 $0</p>
+21:16 div>
+22:3 div>
+25:4 $0</p>
+25:8 div>
+26:62 $0</div>
+28:34 $0</p>
+30:5 div>
+32:3 div>
+
+=== 192 sites/docs/src/packages/copy/_page/examples/no-parameters.svelte	tag-close.txt
+0:18 $0</script>
+18:72 $0</div>
+21:70 $0</button>
+24:10 $0</strong>
+24:17 button>
+24:31 $0</span>
+24:45 button>
+25:3 div>
+26:4 $0</p>
+26:8 div>
+27:62 $0</div>
+29:34 $0</p>
+31:5 div>
+33:3 div>
+
+=== 192 sites/docs/src/packages/copy/_page/examples/synthetic-copy.svelte	tag-close.txt
+0:18 $0</script>
+12:72 $0</div>
+15:93 $0</button>
+18:10 $0</strong>
+18:17 button>
+18:31 $0</span>
+18:47 button>
+19:3 div>
+20:4 $0</p>
+20:8 div>
+21:62 $0</div>
+23:34 $0</p>
+25:5 div>
+27:3 div>
+
+=== 678 sites/docs/src/packages/copy/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+13:79 $0</enhanced-code-block>
+29:63 $0</div>
+37:62 $0</span>
+37:123 $0</span>
+37:302 $0</span>
+37:384 $0</span>
+37:414 $0</span>
+37:444 $0</span>
+39:119 $0</span>
+39:228 $0</span>
+41:49 $0</fieldset>
+42:10 $0</legend>
+42:19 fieldset>
+50:36 $0</span>
+57:36 $0</span>
+61:37 $0</p>
+62:64 p>
+65:160 $0</span>
+65:244 $0</span>
+67:49 $0</fieldset>
+68:10 $0</legend>
+68:19 fieldset>
+76:36 $0</span>
+83:48 $0</button>
+90:49 $0</fieldset>
+91:10 $0</legend>
+91:19 fieldset>
+103:42 $0</div>
+109:49 $0</fieldset>
+110:10 $0</legend>
+110:19 fieldset>
+138:24 $0</div>
+141:23 $0</div>
+149:8 $0</figure>
+151:14 $0</figcaption>
+151:107 $0</a>
+151:114 figcaption>
+151:184 figure>
+
+=== 50 sites/docs/src/packages/dragscroll/_page/examples/limitation-scroll-snap.svelte	tag-close.txt
+0:8 $0</script>
+8:1 $0</ul>
+12:3 $0</li>
+14:4 ul>
+
+=== 80 sites/docs/src/packages/dragscroll/_page/examples/no-parameters.svelte	tag-close.txt
+0:8 $0</script>
+13:93 $0</div>
+17:47 $0</div>
+24:5 $0</div>
+26:6 div>
+28:4 div>
+
+=== 234 sites/docs/src/packages/dragscroll/_page/examples/option-axis.svelte	tag-close.txt
+0:18 $0</script>
+13:65 $0</div>
+14:42 $0</div>
+15:5 $0</p>
+15:29 div>
+16:56 $0</label>
+19:4 div>
+20:56 $0</label>
+23:4 div>
+24:56 $0</label>
+27:4 div>
+28:3 div>
+34:2 $0</div>
+38:48 $0</div>
+45:6 $0</div>
+47:7 div>
+49:5 div>
+51:3 div>
+
+=== 107 sites/docs/src/packages/dragscroll/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+12:79 $0</enhanced-code-block>
+30:39 $0</div>
+57:43 $0</div>
+58:41 $0</div>
+66:40 $0</div>
+
+=== 32 sites/docs/src/packages/inline-svg/_page/examples/action.svelte	tag-close.txt
+0:8 $0</script>
+10:7 $0</style>
+
+=== 564 sites/docs/src/packages/inline-svg/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+12:63 $0</div>
+20:79 $0</enhanced-code-block>
+36:17 $0</h2>
+47:54 $0</div>
+58:42 $0</div>
+60:40 $0</svg>
+62:2 svg>
+64:41 $0</h3>
+71:65 $0</svg>
+79:85 $0</svg>
+87:65 $0</svg>
+92:60 $0</div>
+98:30 $0</h3>
+126:22 $0</h2>
+131:30 $0</svg>
+138:37 $0</p>
+141:114 $0</a>
+141:138 p>
+149:43 $0</enhanced-code-block>
+218:47 $0</h3>
+225:65 $0</svg>
+233:64 $0</svg>
+242:65 $0</svg>
+248:42 $0</div>
+256:36 $0</h3>
+267:42 $0</div>
+292:39 $0</div>
+328:43 $0</enhanced-code-block>
+386:42 $0</div>
+420:8 $0</script>
+432:8 $0</script>
+485:79 $0</enhanced-code-block>
+
+=== 103 sites/docs/src/packages/intersect/_page/examples/event-intersect.svelte	tag-close.txt
+0:18 $0</script>
+13:1 $0</div>
+15:5 $0</p>
+17:10 $0</span>
+17:41 p>
+18:10 $0</span>
+18:73 p>
+20:4 div>
+
+=== 39 sites/docs/src/packages/intersect/_page/examples/event-intersectonce.svelte	tag-close.txt
+0:18 $0</script>
+20:1 $0</ul>
+29:6 ul>
+
+=== 42 sites/docs/src/packages/intersect/_page/examples/initialization-options.svelte	tag-close.txt
+0:8 $0</script>
+5:23 $0</main>
+13:4 main>
+
+=== 32 sites/docs/src/packages/intersect/_page/examples/quick-start.svelte	tag-close.txt
+0:18 $0</script>
+14:45 $0</div>
+
+=== 317 sites/docs/src/packages/intersect/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+15:79 $0</enhanced-code-block>
+31:63 $0</div>
+57:39 $0</div>
+63:55 $0</fieldset>
+64:10 $0</legend>
+64:19 fieldset>
+65:27 $0</div>
+66:7 $0</p>
+66:75 div>
+67:7 $0</p>
+67:62 $0</strong>
+67:87 p>
+67:97 div>
+68:4 fieldset>
+79:65 $0</fieldset>
+80:10 $0</legend>
+80:19 fieldset>
+81:25 $0</p>
+81:92 fieldset>
+
+=== 34 sites/docs/src/packages/lockscroll/_page/examples/quick-start.svelte	tag-close.txt
+0:8 $0</script>
+10:57 $0</button>
+
+=== 61 sites/docs/src/packages/lockscroll/_page/examples/scroll-container.svelte	tag-close.txt
+0:18 $0</script>
+9:98 $0</section>
+11:5 $0</p>
+19:4 section>
+
+=== 64 sites/docs/src/packages/lockscroll/_page/examples/svelte-rune.svelte	tag-close.txt
+0:8 $0</script>
+15:39 $0</div>
+16:73 div>
+17:87 div>
+18:90 div>
+
+=== 482 sites/docs/src/packages/lockscroll/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+12:79 $0</enhanced-code-block>
+28:63 $0</div>
+34:21 $0</h2>
+36:90 $0</body>
+38:59 $0</fieldset>
+39:10 $0</legend>
+39:19 fieldset>
+41:2 body>
+48:53 $0</body>
+50:59 $0</fieldset>
+51:10 $0</legend>
+51:19 fieldset>
+53:2 body>
+62:49 $0</fieldset>
+63:10 $0</legend>
+63:19 fieldset>
+65:2 body>
+75:18 $0</script>
+86:2 body>
+90:49 $0</button>
+90:69 body>
+101:42 body>
+104:40 body>
+111:8 $0</script>
+134:2 body>
+142:39 $0</div>
+143:75 div>
+144:89 div>
+145:92 div>
+147:2 body>
+
+=== 16 sites/docs/src/packages/modal/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 79 sites/docs/src/packages/movable/_page/examples/handle.svelte	tag-close.txt
+0:18 $0</script>
+6:74 $0</div>
+7:85 $0</div>
+7:88 div>
+8:58 $0</div>
+8:63 div>
+
+=== 54 sites/docs/src/packages/movable/_page/examples/ignore.svelte	tag-close.txt
+0:8 $0</script>
+15:1 $0</div>
+17:56 $0</p>
+17:67 div>
+
+=== 77 sites/docs/src/packages/movable/_page/examples/limit-ancestor.svelte	tag-close.txt
+0:18 $0</script>
+6:91 $0</div>
+7:24 $0</p>
+7:90 div>
+11:2 $0</div>
+13:3 div>
+
+=== 30 sites/docs/src/packages/movable/_page/examples/limit-delta.svelte	tag-close.txt
+0:8 $0</script>
+4:98 $0</div>
+
+=== 29 sites/docs/src/packages/movable/_page/examples/limit-screen.svelte	tag-close.txt
+0:8 $0</script>
+7:1 $0</div>
+
+=== 29 sites/docs/src/packages/movable/_page/examples/limit-single-axis.svelte	tag-close.txt
+0:8 $0</script>
+7:1 $0</div>
+
+=== 31 sites/docs/src/packages/movable/_page/examples/quick-start.svelte	tag-close.txt
+0:18 $0</script>
+4:77 $0</div>
+
+=== 944 sites/docs/src/packages/movable/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+16:79 $0</enhanced-code-block>
+32:63 $0</div>
+38:21 $0</h2>
+40:78 $0</span>
+42:93 $0</fieldset>
+43:10 $0</legend>
+43:19 fieldset>
+44:25 $0</p>
+44:56 fieldset>
+85:93 $0</fieldset>
+86:10 $0</legend>
+86:19 fieldset>
+87:25 $0</p>
+87:82 fieldset>
+107:42 $0</div>
+123:73 $0</fieldset>
+124:10 $0</legend>
+124:19 fieldset>
+125:25 $0</p>
+126:68 $0</code>
+126:75 p>
+127:4 fieldset>
+128:57 $0</div>
+130:4 fieldset>
+145:73 $0</fieldset>
+146:10 $0</legend>
+146:19 fieldset>
+147:25 $0</p>
+149:7 $0</code>
+149:14 p>
+151:4 fieldset>
+152:64 $0</div>
+154:4 fieldset>
+162:39 $0</div>
+174:93 $0</fieldset>
+175:10 $0</legend>
+175:19 fieldset>
+176:25 $0</p>
+176:57 $0</span>
+176:63 p>
+176:119 $0</span>
+176:127 p>
+176:138 fieldset>
+183:25 $0</h2>
+183:69 $0</code>
+183:78 h2>
+185:42 $0</div>
+193:93 $0</fieldset>
+194:10 $0</legend>
+194:19 fieldset>
+195:25 $0</p>
+195:31 $0</code>
+195:42 p>
+195:79 $0</span>
+195:84 p>
+195:120 fieldset>
+210:42 $0</div>
+
+=== 255 sites/docs/src/packages/noti/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+12:34 $0</h2>
+16:79 $0</enhanced-code-block>
+84:18 $0</script>
+94:18 $0</script>
+106:18 $0</script>
+122:18 $0</script>
+140:18 $0</script>
+188:24 $0</name>
+198:18 $0</script>
+201:2 name>
+204:3 $0</p>
+204:93 name>
+207:3 $0</p>
+207:114 name>
+
+=== 70 sites/docs/src/packages/popover/_page/examples/quick-start.svelte	tag-close.txt
+0:8 $0</script>
+6:82 $0</button>
+14:1 $0</div>
+15:4 $0</p>
+15:48 div>
+
+=== 62 sites/docs/src/packages/popover/_page/examples/tooltip/HintedText.svelte	tag-close.txt
+0:18 $0</script>
+52:11 $0</button>
+60:1 $0</span>
+61:43 span>
+
+=== 174 sites/docs/src/packages/popover/_page/examples/tooltip/usage.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</span>
+6:28 $0</code>
+6:50 span>
+6:66 $0</code>
+6:80 span>
+10:15 $0</p>
+11:7 $0</span>
+11:17 p>
+12:48 $0</HintedText>
+12:61 p>
+13:7 $0</span>
+13:62 p>
+
+=== 305 sites/docs/src/packages/popover/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+17:79 $0</enhanced-code-block>
+39:59 $0</fieldset>
+40:10 $0</legend>
+40:19 fieldset>
+44:39 $0</div>
+54:57 $0</span>
+58:69 $0</button>
+61:49 $0</div>
+62:5 $0</p>
+62:22 div>
+66:57 $0</span>
+73:3 $0</p>
+163:43 $0</enhanced-code-block>
+179:61 $0</fieldset>
+180:10 $0</legend>
+180:19 fieldset>
+
+=== 50 sites/docs/src/packages/preaction/_page/examples/demo.svelte	tag-close.txt
+0:18 $0</script>
+42:50 $0</button>
+48:46 $0</div>
+
+=== 667 sites/docs/src/packages/preaction/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+12:67 $0</div>
+24:79 $0</enhanced-code-block>
+44:59 $0</fieldset>
+45:10 $0</legend>
+45:19 fieldset>
+47:18 $0</p>
+47:83 fieldset>
+58:18 $0</script>
+67:74 $0</button>
+73:69 $0</div>
+79:39 $0</div>
+88:27 $0</h3>
+88:60 $0</span>
+88:63 h3>
+88:82 $0</code>
+88:93 h3>
+110:26 $0</h3>
+110:59 $0</span>
+110:62 h3>
+110:74 $0</code>
+110:80 h3>
+153:26 $0</Node>
+153:60 $0</Node>
+156:27 $0</Node>
+162:39 $0</div>
+166:2 Node>
+168:27 $0</h3>
+168:60 $0</span>
+168:63 h3>
+168:75 $0</code>
+168:82 h3>
+168:101 Node>
+173:8 $0</script>
+176:2 Node>
+179:37 Node>
+182:23 $0</h2>
+182:66 Node>
+188:36 Node>
+194:8 $0</script>
+198:2 Node>
+200:36 Node>
+205:60 $0</div>
+213:2 Node>
+
+=== 626 sites/docs/src/packages/preprocess-auto-slug/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+15:16 $0</ConnectedList>
+16:21 $0</ConnectedListItem>
+17:7 $0</p>
+17:68 ConnectedListItem>
+18:4 ConnectedList>
+19:21 $0</ConnectedListItem>
+20:7 $0</p>
+20:22 $0</code>
+20:26 p>
+20:66 ConnectedListItem>
+21:4 ConnectedList>
+22:21 $0</ConnectedListItem>
+23:7 $0</p>
+23:35 ConnectedListItem>
+24:4 ConnectedList>
+31:79 $0</enhanced-code-block>
+65:4 $0</h2>
+71:21 $0</h2>
+72:58 $0</a>
+72:61 h2>
+81:39 $0</div>
+91:43 $0</enhanced-code-block>
+95:35 $0</h2>
+95:60 enhanced-code-block>
+100:27 $0</h2>
+101:64 $0</a>
+101:67 h2>
+103:2 enhanced-code-block>
+104:27 $0</h2>
+105:64 $0</a>
+105:67 h2>
+107:2 enhanced-code-block>
+
+=== 237 sites/docs/src/packages/preprocess-external-link/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+11:41 $0</a>
+17:83 $0</a>
+22:79 $0</enhanced-code-block>
+60:8 $0</script>
+65:25 $0</a>
+66:43 $0</a>
+67:49 $0</a>
+70:30 $0</a>
+73:24 $0</a>
+79:8 $0</script>
+84:25 $0</a>
+85:43 $0</a>
+86:49 $0</a>
+89:72 $0</a>
+92:66 $0</a>
+
+=== 76 sites/docs/src/packages/preprocess-inline-svg/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+8:68 $0</div>
+18:79 $0</enhanced-code-block>
+54:60 $0</div>
+
+=== 16 sites/docs/src/packages/qr/_page/examples/img-action.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 sites/docs/src/packages/qr/_page/examples/img-background-fill.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 29 sites/docs/src/packages/qr/_page/examples/img-component-with-snippet.svelte	tag-close.txt
+0:8 $0</script>
+15:1 $0</QR>
+
+=== 16 sites/docs/src/packages/qr/_page/examples/img-component.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 56 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	tag-close.txt
+0:18 $0</script>
+17:46 $0</div>
+19:47 $0</a>
+19:67 div>
+
+=== 16 sites/docs/src/packages/qr/_page/examples/svg-action.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 53 sites/docs/src/packages/qr/_page/examples/svg-component-with-snippet.svelte	tag-close.txt
+0:8 $0</script>
+10:1 $0</QR>
+12:48 $0</svg>
+15:4 QR>
+
+=== 16 sites/docs/src/packages/qr/_page/examples/svg-component.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 55 sites/docs/src/packages/qr/_page/examples/svg-headless.svelte	tag-close.txt
+0:18 $0</script>
+9:46 $0</div>
+12:51 $0</a>
+12:71 div>
+
+=== 877 sites/docs/src/packages/qr/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+21:79 $0</enhanced-code-block>
+37:63 $0</div>
+49:59 $0</div>
+51:20 $0</div>
+59:2 div>
+61:5 $0</div>
+71:2 div>
+75:66 $0</enhanced-code-block>
+88:39 $0</div>
+96:60 $0</div>
+98:20 $0</div>
+102:2 div>
+104:23 $0</div>
+106:2 div>
+115:59 $0</div>
+117:20 $0</div>
+125:2 div>
+137:67 $0</div>
+145:66 $0</enhanced-code-block>
+158:39 $0</div>
+166:60 $0</div>
+168:20 $0</div>
+172:2 div>
+183:60 $0</div>
+185:20 $0</div>
+189:2 div>
+191:23 $0</div>
+193:2 div>
+200:42 $0</div>
+266:42 $0</div>
+283:18 $0</script>
+313:26 $0</svg>
+317:24 $0</svg>
+322:18 $0</SvgQR>
+325:16 $0</SvgQR>
+329:34 $0</ImgQR>
+332:30 $0</ImgQR>
+338:42 $0</enhanced-code-block>
+341:8 $0</script>
+343:2 enhanced-code-block>
+354:20 $0</QR>
+362:25 $0</svg>
+365:6 enhanced-code-block>
+369:2 enhanced-code-block>
+373:8 $0</script>
+375:2 enhanced-code-block>
+388:20 $0</QR>
+399:2 enhanced-code-block>
+402:2 ImgQR>
+
+=== 142 sites/docs/src/packages/resize/_page/examples/example.svelte	tag-close.txt
+0:18 $0</script>
+33:50 $0</div>
+34:4 $0</p>
+35:51 $0</span>
+35:57 p>
+37:3 div>
+43:4 div>
+44:42 $0</div>
+45:29 $0</label>
+45:80 div>
+52:3 div>
+
+=== 134 sites/docs/src/packages/resize/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+16:79 $0</enhanced-code-block>
+32:63 $0</div>
+43:18 $0</script>
+61:84 $0</fieldset>
+62:10 $0</legend>
+62:19 fieldset>
+
+=== 374 sites/docs/src/packages/shortcut/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+7:79 $0</enhanced-code-block>
+23:63 $0</div>
+34:18 $0</script>
+77:39 $0</div>
+94:69 $0</p>
+95:116 $0</a>
+95:124 p>
+114:42 $0</div>
+143:69 $0</p>
+144:116 $0</a>
+144:124 p>
+216:42 $0</div>
+224:69 $0</p>
+225:116 $0</a>
+225:124 p>
+267:18 $0</script>
+292:18 $0</script>
+310:23 $0</svelte:window>
+316:39 $0</div>
+324:42 $0</div>
+354:18 $0</script>
+383:42 $0</div>
+
+=== 280 sites/docs/src/packages/swipeable/_page/examples/demo.svelte	tag-close.txt
+0:18 $0</script>
+42:55 $0</div>
+43:17 $0</p>
+43:63 div>
+44:55 $0</button>
+44:62 div>
+46:68 $0</ul>
+53:3 $0</li>
+57:7 li>
+69:4 $0</article>
+72:54 $0</p>
+73:48 p>
+74:11 $0</span>
+74:15 p>
+75:31 $0</span>
+75:40 p>
+76:6 article>
+78:39 $0</p>
+78:50 article>
+79:5 li>
+84:7 li>
+86:4 ul>
+
+=== 262 sites/docs/src/packages/swipeable/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+9:79 $0</enhanced-code-block>
+28:18 $0</script>
+40:56 $0</div>
+47:49 $0</fieldset>
+48:8 $0</legend>
+48:17 fieldset>
+49:32 $0</div>
+51:2 fieldset>
+79:39 $0</div>
+135:39 $0</div>
+169:16 $0</ul>
+170:61 $0</li>
+170:71 ul>
+189:71 $0</170>
+199:89 170>
+
+=== 2781 sites/docs/src/packages/toc/docs.md.svelte	tag-close.txt
+0:8 $0</script>
+13:79 $0</enhanced-code-block>
+29:63 $0</div>
+39:28 $0</ConnectedList>
+40:21 $0</ConnectedListItem>
+44:4 ConnectedList>
+45:21 $0</ConnectedListItem>
+49:4 ConnectedList>
+50:21 $0</ConnectedListItem>
+54:4 ConnectedList>
+55:21 $0</ConnectedListItem>
+60:4 ConnectedList>
+61:21 $0</ConnectedListItem>
+65:4 ConnectedList>
+68:119 $0</span>
+68:152 $0</span>
+70:39 $0</div>
+76:21 $0</h2>
+81:8 $0</script>
+89:27 $0</main>
+91:6 $0</h1>
+91:20 main>
+94:11 $0</section>
+95:8 $0</h2>
+95:27 section>
+97:10 $0</ul>
+99:14 $0</li>
+101:46 $0</a>
+103:14 li>
+104:12 ul>
+106:8 section>
+108:4 main>
+111:11 $0</section>
+112:8 $0</h2>
+112:33 section>
+113:7 $0</p>
+113:12 section>
+114:4 main>
+116:11 $0</section>
+117:8 $0</h3>
+117:33 section>
+118:7 $0</p>
+118:12 section>
+119:4 main>
+137:1 $0</main>
+138:36 $0</h1>
+139:80 $0</a>
+139:83 h1>
+140:4 main>
+141:52 $0</section>
+142:43 $0</h2>
+143:87 $0</a>
+143:90 h2>
+145:6 section>
+146:8 $0</ul>
+147:10 $0</li>
+149:11 $0</a>
+149:25 li>
+151:8 ul>
+152:10 $0</li>
+156:40 $0</a>
+156:59 li>
+158:8 ul>
+159:10 $0</li>
+163:40 $0</a>
+163:65 li>
+165:8 ul>
+166:10 $0</li>
+170:39 $0</a>
+170:64 li>
+172:8 ul>
+173:6 section>
+174:4 main>
+175:58 $0</section>
+176:49 $0</h2>
+177:93 $0</a>
+177:96 h2>
+179:6 section>
+180:7 $0</p>
+180:12 section>
+181:4 main>
+182:58 $0</section>
+183:49 $0</h3>
+184:93 $0</a>
+184:96 h3>
+186:6 section>
+187:7 $0</p>
+187:12 section>
+188:4 main>
+192:19 $0</h2>
+196:60 $0</div>
+239:26 $0</h3>
+241:176 $0</main>
+244:27 $0</main>
+247:63 $0</svelte:body>
+250:21 $0</svelte:body>
+253:42 $0</div>
+263:2 svelte:body>
+265:26 $0</h3>
+265:36 svelte:body>
+267:79 $0</a>
+270:9 $0</section>
+271:6 $0</h2>
+271:25 section>
+273:8 $0</ul>
+275:12 $0</li>
+278:46 $0</a>
+280:14 li>
+282:10 ul>
+284:6 section>
+286:2 a>
+298:9 $0</section>
+299:6 $0</h2>
+299:25 section>
+301:8 $0</ul>
+303:12 $0</li>
+305:75 $0</a>
+305:83 li>
+307:10 ul>
+309:6 section>
+311:2 a>
+316:39 $0</div>
+320:2 a>
+322:35 $0</h2>
+322:64 a>
+340:85 $0</IntersectionObserverInit>
+422:123 $0</section>
+426:9 $0</section>
+428:6 $0</h2>
+428:40 section>
+429:5 $0</p>
+429:20 section>
+431:2 section>
+435:42 $0</div>
+439:2 section>
+462:20 $0</h2>
+462:56 section>
+468:4 $0</h2>
+468:29 section>
+471:45 $0</h2>
+473:89 $0</a>
+473:92 h2>
+476:2 section>
+534:18 $0</script>
+547:2 section>
+550:83 $0</main>
+553:2 section>
+556:39 $0</div>
+565:2 section>
+567:29 $0</h2>
+567:50 section>
+671:26 $0</h2>
+671:44 section>
+683:8 $0</script>
+697:2 section>
+700:51 $0</main>
+703:27 $0</main>
+705:6 $0</h1>
+705:20 main>
+707:11 $0</section>
+708:8 $0</h2>
+708:27 section>
+715:10 $0</ul>
+722:14 $0</li>
+725:75 li>
+728:48 li>
+730:12 ul>
+732:8 section>
+734:4 main>
+735:2 main>
+742:58 $0</main>
+745:50 $0</main>
+754:9 $0</section>
+755:6 $0</h2>
+755:25 section>
+762:8 $0</ul>
+769:12 $0</li>
+771:10 ul>
+773:6 section>
+775:2 main>
+
+=== 0 sites/docs/src/packages/tooltip/docs.md.svelte	tag-close.txt
+
+=== 1222 sites/docs/src/routes/(site)/+layout.svelte	tag-close.txt
+0:18 $0</script>
+62:70 $0</div>
+63:95 $0</header>
+64:75 $0</nav>
+65:55 $0</a>
+67:73 $0</span>
+67:85 a>
+68:5 nav>
+70:75 $0</a>
+71:49 a>
+72:27 $0</span>
+72:38 a>
+73:6 nav>
+76:72 $0</a>
+78:26 $0</span>
+78:34 a>
+79:5 nav>
+80:4 header>
+84:3 $0</div>
+85:57 $0</MenuLabel>
+85:69 div>
+86:46 $0</MenuLabel>
+86:65 div>
+87:4 header>
+88:3 div>
+90:43 $0</div>
+92:55 $0</nav>
+94:49 $0</ul>
+95:8 $0</li>
+96:36 $0</p>
+96:46 li>
+97:56 $0</ul>
+98:10 $0</li>
+104:9 $0</a>
+106:10 li>
+108:8 ul>
+109:7 li>
+110:6 ul>
+111:8 $0</li>
+112:36 $0</p>
+112:46 li>
+113:56 $0</ul>
+115:11 $0</li>
+121:9 $0</a>
+122:47 a>
+124:14 $0</sup>
+128:11 a>
+129:10 li>
+130:9 ul>
+132:23 $0</li>
+133:57 $0</p>
+133:69 li>
+134:24 $0</ul>
+136:13 $0</li>
+142:11 $0</a>
+143:49 a>
+145:12 li>
+146:11 ul>
+148:9 li>
+149:8 ul>
+150:7 li>
+151:6 ul>
+152:5 nav>
+153:4 div>
+154:56 div>
+158:62 $0</main>
+160:5 div>
+164:68 $0</nav>
+167:4 $0</p>
+170:6 $0</a>
+170:31 p>
+172:5 nav>
+173:94 $0</div>
+174:27 $0</p>
+174:54 div>
+175:41 $0</div>
+176:54 div>
+177:8 $0</p>
+178:70 $0</a>
+178:86 p>
+179:7 div>
+180:6 div>
+181:5 nav>
+183:40 $0</div>
+185:41 $0</p>
+185:55 div>
+186:51 $0</ul>
+189:11 $0</li>
+195:9 $0</a>
+197:10 li>
+198:9 ul>
+200:7 div>
+202:5 nav>
+203:4 div>
+204:3 div>
+208:22 $0</style>
+
+=== 425 sites/docs/src/routes/(site)/docs/+page.md.svelte	tag-close.txt
+0:8 $0</script>
+9:58 $0</p>
+18:48 $0</table>
+19:9 $0</thead>
+20:55 $0</tr>
+21:10 $0</th>
+21:14 tr>
+22:10 $0</th>
+22:23 tr>
+23:10 $0</th>
+23:19 tr>
+24:10 $0</th>
+24:18 tr>
+25:6 thead>
+26:4 table>
+27:37 $0</tbody>
+30:33 $0</tr>
+31:12 $0</td>
+32:58 $0</a>
+34:12 td>
+35:10 tr>
+36:12 $0</td>
+36:27 tr>
+37:25 $0</td>
+38:83 $0</a>
+48:12 td>
+49:10 tr>
+50:21 $0</td>
+50:47 tr>
+51:8 tbody>
+53:4 table>
+71:30 $0</p>
+75:2 $0</a>
+77:3 p>
+
+=== 230 sites/docs/src/routes/(site)/docs/[id=pkg]/+page.svelte	tag-close.txt
+0:18 $0</script>
+27:61 $0</div>
+28:41 $0</h1>
+30:3 div>
+31:65 $0</a>
+33:24 $0</span>
+33:32 a>
+34:3 div>
+37:59 $0</p>
+45:40 $0</a>
+58:55 $0</p>
+84:85 $0</p>
+86:70 $0</a>
+86:95 p>
+94:30 $0</p>
+95:42 $0</a>
+95:70 p>
+98:22 $0</style>
+
+=== 35 sites/docs/src/routes/(site)/docs/architecture/+page.md.svelte	tag-close.txt
+12:30 $0</p>
+13:142 $0</a>
+15:4 p>
+
+=== 84 sites/docs/src/routes/(site)/docs/contributing/+page.md.svelte	tag-close.txt
+8:15 $0</h2>
+14:3 $0</p>
+16:35 $0</span>
+18:4 p>
+27:30 $0</p>
+28:142 $0</a>
+30:4 p>
+
+=== 35 sites/docs/src/routes/(site)/docs/guidelines/+page.md.svelte	tag-close.txt
+23:30 $0</p>
+24:140 $0</a>
+26:4 p>
+
+=== 485 sites/docs/src/routes/(site)/search/+page.svelte	tag-close.txt
+0:18 $0</script>
+34:32 $0</div>
+35:22 $0</h1>
+35:30 div>
+36:51 $0</form>
+37:26 $0</div>
+38:38 $0</label>
+39:57 label>
+41:5 div>
+42:55 $0</button>
+42:63 div>
+43:4 form>
+45:4 $0</label>
+45:49 form>
+47:3 div>
+50:39 $0</ul>
+52:18 $0</li>
+54:39 li>
+56:39 $0</article>
+57:44 $0</p>
+58:53 $0</a>
+58:67 p>
+59:10 article>
+61:36 $0</ul>
+63:15 $0</li>
+64:24 $0</p>
+64:68 $0</a>
+64:77 p>
+64:81 li>
+67:16 $0</p>
+67:49 li>
+69:16 $0</p>
+69:33 li>
+71:13 ul>
+73:11 article>
+75:9 li>
+77:7 ul>
+79:5 div>
+
+=== 75 sites/docs/src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+60:13 $0</svelte:head>
+62:8 $0</title>
+62:22 svelte:head>
+
+=== 207 sites/docs/src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:69 $0</main>
+5:35 $0</div>
+6:83 div>
+7:75 $0</h1>
+7:87 div>
+8:3 main>
+9:4 $0</p>
+11:46 $0</a>
+11:54 p>
+12:3 main>
+13:73 $0</div>
+14:53 $0</a>
+14:66 div>
+15:81 $0</a>
+15:95 div>
+16:3 main>
+
+=== 778 sites/docs/src/routes/design/+page.svelte	tag-close.txt
+0:30 $0</main>
+1:35 $0</h1>
+1:61 main>
+2:4 $0</p>
+2:30 main>
+4:4 $0</p>
+5:56 $0</a>
+5:73 p>
+6:3 main>
+7:4 $0</p>
+8:76 $0</a>
+8:93 p>
+9:3 main>
+10:4 $0</p>
+11:65 $0</a>
+11:82 p>
+12:3 main>
+13:4 $0</p>
+15:63 $0</a>
+16:25 $0</span>
+16:47 a>
+17:93 a>
+18:4 p>
+19:3 main>
+21:6 $0</div>
+22:5 $0</p>
+22:20 div>
+23:53 $0</a>
+25:4 div>
+26:3 main>
+28:4 $0</p>
+31:3 main>
+33:10 $0</section>
+34:5 $0</p>
+34:37 section>
+35:28 $0</div>
+36:49 div>
+38:4 section>
+39:3 main>
+41:10 $0</section>
+42:5 $0</p>
+42:50 section>
+43:28 $0</div>
+44:49 div>
+46:4 section>
+47:3 main>
+49:10 $0</section>
+50:5 $0</p>
+53:4 section>
+54:3 main>
+56:10 $0</section>
+57:5 $0</p>
+60:4 section>
+61:3 main>
+63:10 $0</section>
+64:5 $0</p>
+68:4 section>
+69:3 main>
+71:10 $0</section>
+72:5 $0</p>
+75:4 section>
+76:3 main>
+
+=== 787 sites/docs/src/routes/design/button/+page.svelte	tag-close.txt
+0:8 $0</script>
+9:37 $0</main>
+10:32 $0</table>
+11:18 $0</thead>
+12:42 $0</tr>
+13:20 $0</th>
+13:29 tr>
+14:20 $0</th>
+14:29 tr>
+15:20 $0</th>
+15:29 tr>
+16:20 $0</th>
+16:29 tr>
+17:20 $0</th>
+17:29 tr>
+18:20 $0</th>
+18:30 tr>
+19:5 thead>
+20:4 table>
+22:18 $0</tbody>
+24:31 $0</tr>
+25:50 $0</th>
+27:7 tr>
+28:9 $0</td>
+29:26 $0</button>
+30:39 button>
+31:48 $0</span>
+31:58 button>
+32:8 td>
+33:7 tr>
+34:9 $0</td>
+36:27 $0</button>
+37:14 $0</span>
+37:24 button>
+38:9 td>
+40:7 tr>
+41:9 $0</td>
+42:39 $0</button>
+43:39 button>
+44:48 $0</span>
+44:58 button>
+45:8 td>
+46:7 tr>
+47:9 $0</td>
+48:39 $0</button>
+49:39 button>
+50:48 $0</span>
+50:58 button>
+51:8 td>
+52:7 tr>
+53:9 $0</td>
+54:35 $0</button>
+55:39 button>
+56:48 $0</span>
+56:58 button>
+57:8 td>
+58:7 tr>
+59:6 tbody>
+61:4 table>
+62:3 main>
+
+=== 83 sites/docs/src/routes/design/callout/+page.svelte	tag-close.txt
+0:18 $0</script>
+22:48 $0</main>
+24:29 $0</p>
+24:37 main>
+27:29 $0</p>
+27:37 main>
+

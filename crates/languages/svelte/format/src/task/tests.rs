@@ -97,3 +97,28 @@ fn a_script_the_compiler_rejects_is_formatted_as_the_plugin_reads_it() {
     );
     assert_eq!(task_output(source_text).files[0].text, source_text);
 }
+
+#[test]
+fn the_task_formats_a_script_whose_generics_acorn_would_reject() {
+    // prettier-plugin-svelte 4.2.0 formats each: Svelte only strips `generics`.
+    for generics in [
+        "T extends\u{85}string",
+        "T extends\u{200B}string",
+        "T extends '\\01'",
+        "T extends 08",
+    ] {
+        let source_text = format!(
+            "<script lang=\"ts\" generics=\"{generics}\">\n\tlet x: T;\n</script>\n<p>{{x}}</p>\n"
+        );
+        let output = task_output(&source_text);
+        assert_eq!(
+            (output.files.first().map(|file| file.text.as_str())),
+            Some(
+                format(&source_text, &Options::default())
+                    .expect("formats")
+                    .as_str()
+            ),
+            "{source_text:?}"
+        );
+    }
+}

@@ -1,0 +1,8 @@
+# rsvelte pack 1
+=== 233 src/routes/__layout.svelte	colors.txt
+43:9-43:25 0.9686274509803922 0.24705882352941178 0.24705882352941178 1	rgb(247, 63, 63)	#f73f3f	hsl(0, 92%, 61%)	hwb(0 25% 3%)	lab(55.77% 68.52 43.2)	lch(55.77% 81 32.23)	oklab(64.523% 0.19799 0.09619)	oklch(64.523% 0.22011 25.911)
+
+=== 0 src/routes/_index.svelte	colors.txt
+
+=== 0 src/routes/index.svelte	colors.txt
+

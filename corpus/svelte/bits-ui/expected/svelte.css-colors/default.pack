@@ -1,0 +1,1246 @@
+# rsvelte pack 1
+=== 0 docs/src/lib/components/api-ref/css-vars/css-vars-details-mobile.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/css-vars/css-vars-table.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/data-attrs/data-attrs-table.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/data-attrs/data-attrs-value-content-mobile.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/data-attrs/data-attrs-value-content.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/prop-copy.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/props/props-bindable-badge.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/props/props-required-badge.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/props/props-table.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/props/props-type-content-mobile.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-ref/props/props-type-content.svelte	colors.txt
+
+=== 0 docs/src/lib/components/api-section.svelte	colors.txt
+
+=== 0 docs/src/lib/components/callout.svelte	colors.txt
+
+=== 0 docs/src/lib/components/code-renders/app-css.svelte	colors.txt
+
+=== 0 docs/src/lib/components/component-preview.svelte	colors.txt
+
+=== 0 docs/src/lib/components/copy-code-button.svelte	colors.txt
+
+=== 0 docs/src/lib/components/copy-page-dropdown.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demo-code-container.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demo-code-tabs.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demo-container.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo-checkout-steps.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo-custom-item.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo-horizontal-cards.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo-single.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo-transitions.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/accordion-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/alert-dialog-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/aspect-ratio-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/avatar-demo-link-preview.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/avatar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/button-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/calendar-demo-max.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/calendar-demo-presets.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/calendar-demo-selects.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/calendar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/checkbox-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/checkbox-demo-group.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/checkbox-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/collapsible-demo-transitions.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/collapsible-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/collapsible-hidden-until-found-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/combobox-demo-auto-scroll-delay.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/combobox-demo-transition.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/combobox-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/command-demo-dialog.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/command-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/command-grid-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/context-menu-demo-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/context-menu-demo-transition.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/context-menu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/date-field-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/date-field-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/date-picker-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/date-range-field-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/date-range-picker-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/dialog-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/dialog-demo-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/dialog-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/dropdown-menu-demo-nested.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/dropdown-menu-demo-transition.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/dropdown-menu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/label-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/link-preview-demo-transition.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/menubar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/meter-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/meter-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/navigation-menu-demo-force-mount.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/navigation-menu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/navigation-menu-no-hover-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/navigation-menu-no-viewport-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/navigation-menu-submenu-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/navigation-menu-submenu-viewport-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/pagination-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/pin-input-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/popover-demo-hover.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/popover-demo-overlay.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/popover-demo-transition.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/popover-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/portal-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/progress-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/progress-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/radio-group-demo-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/radio-group-demo-readonly.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/radio-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/range-calendar-demo-exclude-disabled.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/range-calendar-demo-max.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/range-calendar-demo-min-max.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/range-calendar-demo-min.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/range-calendar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/rating-group-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/rating-group-demo-half-stars.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/rating-group-demo-no-hover.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/rating-group-demo-rtl.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/rating-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/scroll-area-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/scroll-area-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/select-demo-auto-scroll-delay.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/select-demo-custom-anchor.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/select-demo-custom-value.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/select-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/select-demo-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/select-demo-transition.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/select-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/separator-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/slider-demo-custom-steps.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/slider-demo-multiple.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/slider-demo-thumb-labels.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/slider-demo-tick-labels.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/slider-demo-ticks.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/slider-demo-vertical.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/slider-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/switch-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/switch-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tabs-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/time-field-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/time-field-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/time-range-field-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/toggle-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/toggle-group-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/toolbar-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-controlled-trigger-id.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-custom-anchor.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-custom.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-delay-duration.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-group.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-singleton-force-mount.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-singleton.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-skip-delay.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-tether.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo-transition.svelte	colors.txt
+
+=== 0 docs/src/lib/components/demos/tooltip-demo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/doc-page-header.svelte	colors.txt
+
+=== 0 docs/src/lib/components/doc-page.svelte	colors.txt
+
+=== 0 docs/src/lib/components/docs-pager.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/command-wrapper.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/framer-command.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/avatar.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/badge.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/button.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/container.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/input.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/radio.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/search.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/framer/icons/slider.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/copied.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/copy.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/figma.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/framer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/github.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/linear.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/raycast.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/slack.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/vercel.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/icons/youtube.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/linear/icons/assign-to-me.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/linear/icons/assign-to.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/linear/icons/change-labels.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/linear/icons/change-priority.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/linear/icons/change-status.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/linear/icons/set-due-date.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/linear/linear-command.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/logo.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/icons/clipboard.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/icons/finder.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/icons/hammer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/icons/raycast-dark.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/icons/raycast-light.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/icons/star.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/icons/window.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/item.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/raycast-command.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/sub-command.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/raycast/sub-item.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/theme-switcher.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/home.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/icons/contact.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/icons/docs.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/icons/feedback.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/icons/plus.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/icons/projects.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/icons/teams.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/item.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/projects.svelte	colors.txt
+
+=== 0 docs/src/lib/components/examples/command/vercel/vercel-command.svelte	colors.txt
+
+=== 494 docs/src/lib/components/homepage/card-air.svelte	colors.txt
+108:29-108:51 0.7294117647058823 0.7294117647058823 0.7294117647058823 0	rgba(186, 186, 186, 0)	#bababa00	hsla(0, 0%, 73%, 0)	hwb(0 73% 27% / 0)	lab(75.51% 0 -0.01 / 0)	lch(75.51% 0.01 296.81 / 0)	oklab(78.892% 0 -0.00009 / 0)	oklch(78.892% 0.00009 271.152 / 0)
+108:53-108:75 0.7294117647058823 0.7294117647058823 0.7294117647058823 1	rgb(186, 186, 186)	#bababa	hsl(0, 0%, 73%)	hwb(0 73% 27%)	lab(75.51% 0 -0.01)	lch(75.51% 0.01 296.81)	oklab(78.892% 0 -0.00009)	oklch(78.892% 0.00009 271.152)
+
+=== 1470 docs/src/lib/components/homepage/card-sound.svelte	colors.txt
+57:29-57:51 0.7294117647058823 0.7294117647058823 0.7294117647058823 0	rgba(186, 186, 186, 0)	#bababa00	hsla(0, 0%, 73%, 0)	hwb(0 73% 27% / 0)	lab(75.51% 0 -0.01 / 0)	lch(75.51% 0.01 296.81 / 0)	oklab(78.892% 0 -0.00009 / 0)	oklch(78.892% 0.00009 271.152 / 0)
+57:53-57:75 0.7294117647058823 0.7294117647058823 0.7294117647058823 1	rgb(186, 186, 186)	#bababa	hsl(0, 0%, 73%)	hwb(0 73% 27%)	lab(75.51% 0 -0.01)	lch(75.51% 0.01 296.81)	oklab(78.892% 0 -0.00009)	oklch(78.892% 0.00009 271.152)
+65:27-65:49 0.7294117647058823 0.7294117647058823 0.7294117647058823 0	rgba(186, 186, 186, 0)	#bababa00	hsla(0, 0%, 73%, 0)	hwb(0 73% 27% / 0)	lab(75.51% 0 -0.01 / 0)	lch(75.51% 0.01 296.81 / 0)	oklab(78.892% 0 -0.00009 / 0)	oklch(78.892% 0.00009 271.152 / 0)
+65:51-65:73 0.7294117647058823 0.7294117647058823 0.7294117647058823 1	rgb(186, 186, 186)	#bababa	hsl(0, 0%, 73%)	hwb(0 73% 27%)	lab(75.51% 0 -0.01)	lch(75.51% 0.01 296.81)	oklab(78.892% 0 -0.00009)	oklch(78.892% 0.00009 271.152)
+73:27-73:49 0.7294117647058823 0.7294117647058823 0.7294117647058823 0	rgba(186, 186, 186, 0)	#bababa00	hsla(0, 0%, 73%, 0)	hwb(0 73% 27% / 0)	lab(75.51% 0 -0.01 / 0)	lch(75.51% 0.01 296.81 / 0)	oklab(78.892% 0 -0.00009 / 0)	oklch(78.892% 0.00009 271.152 / 0)
+73:51-73:73 0.7294117647058823 0.7294117647058823 0.7294117647058823 1	rgb(186, 186, 186)	#bababa	hsl(0, 0%, 73%)	hwb(0 73% 27%)	lab(75.51% 0 -0.01)	lch(75.51% 0.01 296.81)	oklab(78.892% 0 -0.00009)	oklch(78.892% 0.00009 271.152)
+
+=== 988 docs/src/lib/components/homepage/card-timer.svelte	colors.txt
+119:29-119:51 0.7294117647058823 0.7294117647058823 0.7294117647058823 0	rgba(186, 186, 186, 0)	#bababa00	hsla(0, 0%, 73%, 0)	hwb(0 73% 27% / 0)	lab(75.51% 0 -0.01 / 0)	lch(75.51% 0.01 296.81 / 0)	oklab(78.892% 0 -0.00009 / 0)	oklch(78.892% 0.00009 271.152 / 0)
+119:53-119:75 0.7294117647058823 0.7294117647058823 0.7294117647058823 1	rgb(186, 186, 186)	#bababa	hsl(0, 0%, 73%)	hwb(0 73% 27%)	lab(75.51% 0 -0.01)	lch(75.51% 0.01 296.81)	oklab(78.892% 0 -0.00009)	oklch(78.892% 0.00009 271.152)
+127:27-127:49 0.7294117647058823 0.7294117647058823 0.7294117647058823 0	rgba(186, 186, 186, 0)	#bababa00	hsla(0, 0%, 73%, 0)	hwb(0 73% 27% / 0)	lab(75.51% 0 -0.01 / 0)	lch(75.51% 0.01 296.81 / 0)	oklab(78.892% 0 -0.00009 / 0)	oklch(78.892% 0.00009 271.152 / 0)
+127:51-127:73 0.7294117647058823 0.7294117647058823 0.7294117647058823 1	rgb(186, 186, 186)	#bababa	hsl(0, 0%, 73%)	hwb(0 73% 27%)	lab(75.51% 0 -0.01)	lch(75.51% 0.01 296.81)	oklab(78.892% 0 -0.00009)	oklch(78.892% 0.00009 271.152)
+
+=== 0 docs/src/lib/components/homepage/card-toggle.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/home-select.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/home-slider.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/home-switch.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/home-toolbar.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/svg-accessible-dark.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/svg-accessible.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/svg-consistent.svelte	colors.txt
+
+=== 0 docs/src/lib/components/homepage/svg-customizable.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/claude.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/github.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/stackblitz.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/switch-off.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/switch-on.svelte	colors.txt
+
+=== 0 docs/src/lib/components/icons/x-com.svelte	colors.txt
+
+=== 0 docs/src/lib/components/light-switch.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/a.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/blockquote.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/blueprint.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/code.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/h1.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/h2.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/h3.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/h4.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/h5.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/h6.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/hr.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/img.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/li.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/ol.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/p.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/pre.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/table.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/td.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/th.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/tr.svelte	colors.txt
+
+=== 0 docs/src/lib/components/markdown/ul.svelte	colors.txt
+
+=== 0 docs/src/lib/components/metadata.svelte	colors.txt
+
+=== 0 docs/src/lib/components/navigation/mobile-link.svelte	colors.txt
+
+=== 0 docs/src/lib/components/navigation/mobile-menu-icon.svelte	colors.txt
+
+=== 0 docs/src/lib/components/navigation/mobile-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/navigation/sidebar-nav-items.svelte	colors.txt
+
+=== 0 docs/src/lib/components/navigation/sidebar-nav-main-items.svelte	colors.txt
+
+=== 0 docs/src/lib/components/navigation/sidebar-nav.svelte	colors.txt
+
+=== 0 docs/src/lib/components/open-in-stackblitz.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-header/page-header-description.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-header/page-header-heading.svelte	colors.txt
+
+=== 0 docs/src/lib/components/page-header/page-header.svelte	colors.txt
+
+=== 0 docs/src/lib/components/preview-switch.svelte	colors.txt
+
+=== 0 docs/src/lib/components/search.svelte	colors.txt
+
+=== 0 docs/src/lib/components/sidebar-sponsor-mobile.svelte	colors.txt
+
+=== 0 docs/src/lib/components/sidebar-sponsor.svelte	colors.txt
+
+=== 0 docs/src/lib/components/site-header.svelte	colors.txt
+
+=== 0 docs/src/lib/components/stackblitz-demo-layout.svelte	colors.txt
+
+=== 0 docs/src/lib/components/steps.svelte	colors.txt
+
+=== 0 docs/src/lib/components/tailwind-indicator.svelte	colors.txt
+
+=== 0 docs/src/lib/components/toc/toc-tree.svelte	colors.txt
+
+=== 0 docs/src/lib/components/toc/toc.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/alert/alert-description.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/alert/alert-title.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/alert/alert.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/badge.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/button/button.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/popover/popover-content.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/scroll-area.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table-body.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table-caption.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table-cell.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table-footer.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table-head.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table-header.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table-row.svelte	colors.txt
+
+=== 0 docs/src/lib/components/ui/table/table.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/+error.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/docs/[...slug]/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/sandbox/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/sink/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/sink/alert-dialog.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/sink/combobox.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/sink/date-field.svelte	colors.txt
+
+=== 0 docs/src/routes/(docs)/sink/range-cal.svelte	colors.txt
+
+=== 0 docs/src/routes/(examples)/examples/command/+layout.svelte	colors.txt
+
+=== 0 docs/src/routes/(examples)/examples/command/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/(examples)/examples/command/sink/+page.svelte	colors.txt
+
+=== 0 docs/src/routes/+layout.svelte	colors.txt
+
+=== 2264 docs/src/routes/+page.svelte	colors.txt
+298:27-298:51 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+298:56-298:78 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+299:3-299:10 0.15294117647058825 0.15294117647058825 0.15294117647058825 1	rgb(39, 39, 39)	#272727	hsl(0, 0%, 15%)	hwb(0 15% 85%)	lab(15.64% 0 0)	lch(15.64% 0 296.81)	oklab(27.273999999999997% 0 -0.00003)	oklch(27.274% 0.00003 271.152)
+323:4-323:26 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+324:4-324:8 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+349:4-349:26 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+350:4-350:11 0.09019607843137255 0.09019607843137255 0.09019607843137255 1	rgb(23, 23, 23)	#171717	hsl(0, 0%, 9%)	hwb(0 9% 91%)	lab(7.74% 0 0)	lch(7.74% 0 296.81)	oklab(20.463% 0 -0.00002)	oklch(20.463% 0.00002 271.152)
+375:4-375:26 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+376:4-376:8 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+401:4-401:26 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+402:4-402:11 0.09019607843137255 0.09019607843137255 0.09019607843137255 1	rgb(23, 23, 23)	#171717	hsl(0, 0%, 9%)	hwb(0 9% 91%)	lab(7.74% 0 0)	lch(7.74% 0 296.81)	oklab(20.463% 0 -0.00002)	oklch(20.463% 0.00002 271.152)
+
+=== 0 docs/src/routes/stackblitz/+page.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/accordion/components/accordion-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/accordion/components/accordion-header.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/accordion/components/accordion-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/accordion/components/accordion-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/accordion/components/accordion.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-action.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-cancel.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/aspect-ratio/components/aspect-ratio.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/avatar/components/avatar-fallback.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/avatar/components/avatar-image.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/avatar/components/avatar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/button/components/button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-cell.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-day.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-body.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-head.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-row.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-head-cell.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-header.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-heading.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-month-select.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-next-button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-prev-button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar-year-select.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/calendar/components/calendar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/checkbox/components/checkbox-group-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/checkbox/components/checkbox-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/checkbox/components/checkbox-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/checkbox/components/checkbox.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/collapsible/components/collapsible-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/collapsible/components/collapsible-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/collapsible/components/collapsible.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/combobox/components/combobox-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/combobox/components/combobox-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/combobox/components/combobox.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/_command-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-empty.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-group-heading.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-group-items.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-link-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-list.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-loading.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-separator.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command-viewport.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/command/components/command.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/context-menu/components/context-menu.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-field/components/date-field-hidden-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-field/components/date-field-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-field/components/date-field-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-field/components/date-field-segment.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-field/components/date-field.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-calendar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-picker/components/date-picker.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker-calendar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dialog/components/dialog-close.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dialog/components/dialog-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dialog/components/dialog-description.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dialog/components/dialog-overlay.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dialog/components/dialog-title.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dialog/components/dialog-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dialog/components/dialog.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dropdown-menu/components/dropdown-menu-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/dropdown-menu/components/dropdown-menu-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/label/components/label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/link-preview/components/link-preview.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-arrow.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-checkbox-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-checkbox-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-group-heading.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-radio-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-radio-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-separator.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-sub-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-sub-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-sub-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-sub.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menu/components/menu.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menubar/components/menubar-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menubar/components/menubar-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menubar/components/menubar-menu.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menubar/components/menubar-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/menubar/components/menubar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/meter/components/meter.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-content-impl.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-indicator-impl.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-indicator.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-link.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-list.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-sub.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-viewport.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/pagination/components/pagination-next-button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/pagination/components/pagination-page.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/pagination/components/pagination-prev-button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/pagination/components/pagination.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/pin-input/components/pin-input-cell.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/pin-input/components/pin-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/popover/components/popover-arrow.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/popover/components/popover-close.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/popover/components/popover-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/popover/components/popover-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/popover/components/popover-overlay.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/popover/components/popover-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/popover/components/popover.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/progress/components/progress.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/radio-group/components/radio-group-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/radio-group/components/radio-group-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/radio-group/components/radio-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar-cell.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar-day.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/rating-group/components/rating-group-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/rating-group/components/rating-group-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/rating-group/components/rating-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-corner-impl.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-corner.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-auto.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-hover.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-scroll.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-shared.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-visible.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-x.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-y.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-thumb-impl.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-thumb.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-viewport.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-group-heading.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-hidden-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-scroll-down-button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-scroll-up-button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-value.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select-viewport.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/select/components/select.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/separator/components/separator.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/slider/components/slider-range.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/slider/components/slider-thumb-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/slider/components/slider-thumb.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/slider/components/slider-tick-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/slider/components/slider-tick.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/slider/components/slider.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/switch/components/switch-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/switch/components/switch-thumb.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/switch/components/switch.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tabs/components/tabs-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tabs/components/tabs-list.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tabs/components/tabs-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tabs/components/tabs.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-field/components/time-field-hidden-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-field/components/time-field-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-field/components/time-field-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-field/components/time-field-segment.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-field/components/time-field.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field-label.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toggle-group/components/toggle-group-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toggle-group/components/toggle-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toggle/components/toggle.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-button.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-group-item.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-group.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-link.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/toolbar/components/toolbar.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-arrow.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-provider.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-trigger.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/tooltip/components/tooltip.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/arrow/arrow.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/config/components/bits-config.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/dismissible-layer/dismissible-layer.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/escape-layer/escape-layer.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-anchor.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-arrow.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-content-static.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/focus-scope/focus-scope.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/hidden-input.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/mounted.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-content.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer-force-mount.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer-inner.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/portal/portal-consumer.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/portal/portal.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/presence-layer/presence-layer.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/scroll-lock/scroll-lock.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/text-selection-layer/text-selection-layer.svelte	colors.txt
+
+=== 0 packages/bits-ui/src/lib/bits/utilities/visually-hidden/visually-hidden.svelte	colors.txt
+
+=== 0 tests/src/routes/+layout.svelte	colors.txt
+
+=== 0 tests/src/routes/+page.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-hidden-until-found-test.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-multi-hidden-until-found-test.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-multi-test-controlled.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-multi-test.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-single-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-single-test-controlled.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-single-test.svelte	colors.txt
+
+=== 0 tests/src/tests/accordion/accordion-test-isolated.svelte	colors.txt
+
+=== 0 tests/src/tests/alert-dialog/alert-dialog-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/alert-dialog/alert-dialog-test.svelte	colors.txt
+
+=== 0 tests/src/tests/avatar/avatar-test.svelte	colors.txt
+
+=== 0 tests/src/tests/calendar/calendar-multi-test.svelte	colors.txt
+
+=== 0 tests/src/tests/calendar/calendar-selects-test.svelte	colors.txt
+
+=== 0 tests/src/tests/calendar/calendar-test.svelte	colors.txt
+
+=== 0 tests/src/tests/checkbox/checkbox-group-test.svelte	colors.txt
+
+=== 0 tests/src/tests/checkbox/checkbox-test.svelte	colors.txt
+
+=== 0 tests/src/tests/collapsible/collapsible-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/collapsible/collapsible-hidden-until-found-test.svelte	colors.txt
+
+=== 0 tests/src/tests/collapsible/collapsible-test.svelte	colors.txt
+
+=== 0 tests/src/tests/combobox/combobox-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/combobox/combobox-multi-test.svelte	colors.txt
+
+=== 0 tests/src/tests/combobox/combobox-test.svelte	colors.txt
+
+=== 0 tests/src/tests/command/command-grid-test.svelte	colors.txt
+
+=== 0 tests/src/tests/command/command-scroll-test.svelte	colors.txt
+
+=== 0 tests/src/tests/command/command-test.svelte	colors.txt
+
+=== 0 tests/src/tests/context-menu/context-menu-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/context-menu/context-menu-integration-test.svelte	colors.txt
+
+=== 0 tests/src/tests/context-menu/context-menu-nested-submenu-test.svelte	colors.txt
+
+=== 0 tests/src/tests/context-menu/context-menu-nested-test.svelte	colors.txt
+
+=== 0 tests/src/tests/context-menu/context-menu-test.svelte	colors.txt
+
+=== 0 tests/src/tests/context-menu/context-menu-tooltip-test.svelte	colors.txt
+
+=== 0 tests/src/tests/date-field/date-field-test.svelte	colors.txt
+
+=== 0 tests/src/tests/date-picker/date-picker-test.svelte	colors.txt
+
+=== 0 tests/src/tests/date-range-field/date-range-field-test.svelte	colors.txt
+
+=== 0 tests/src/tests/date-range-picker/date-range-picker-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-alert-dialog-nested-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-integration-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-nested-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-scrollbar-gutter-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-single-focusable-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dialog/dialog-tooltip-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dropdown-menu/dropdown-menu-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dropdown-menu/dropdown-menu-multiple-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dropdown-menu/dropdown-menu-scroll-padding-test.svelte	colors.txt
+
+=== 0 tests/src/tests/dropdown-menu/dropdown-menu-test.svelte	colors.txt
+
+=== 0 tests/src/tests/label/label-test.svelte	colors.txt
+
+=== 0 tests/src/tests/link-preview/link-preview-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/link-preview/link-preview-test.svelte	colors.txt
+
+=== 0 tests/src/tests/menubar/menubar-menu-test.svelte	colors.txt
+
+=== 0 tests/src/tests/menubar/menubar-test.svelte	colors.txt
+
+=== 0 tests/src/tests/meter/meter-test.svelte	colors.txt
+
+=== 0 tests/src/tests/navigation-menu/navigation-menu-test.svelte	colors.txt
+
+=== 0 tests/src/tests/pagination/pagination-test.svelte	colors.txt
+
+=== 0 tests/src/tests/pin-input/pin-input-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-hidden-trigger-tabs-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-hover-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-multiple-triggers-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-overlay-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-scroll-jitter-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-siblings-test.svelte	colors.txt
+
+=== 0 tests/src/tests/popover/popover-test.svelte	colors.txt
+
+=== 0 tests/src/tests/portal/portal-test.svelte	colors.txt
+
+=== 0 tests/src/tests/progress/progress-test.svelte	colors.txt
+
+=== 0 tests/src/tests/radio-group/radio-group-popover-test.svelte	colors.txt
+
+=== 0 tests/src/tests/radio-group/radio-group-scroll-layout-test.svelte	colors.txt
+
+=== 0 tests/src/tests/radio-group/radio-group-test.svelte	colors.txt
+
+=== 0 tests/src/tests/range-calendar/range-calendar-selects-test.svelte	colors.txt
+
+=== 0 tests/src/tests/range-calendar/range-calendar-test.svelte	colors.txt
+
+=== 0 tests/src/tests/rating-group/rating-group-test.svelte	colors.txt
+
+=== 0 tests/src/tests/scroll-area/scroll-area-test.svelte	colors.txt
+
+=== 0 tests/src/tests/select/select-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/select/select-multi-test.svelte	colors.txt
+
+=== 0 tests/src/tests/select/select-scroll-jump-test.svelte	colors.txt
+
+=== 0 tests/src/tests/select/select-test.svelte	colors.txt
+
+=== 0 tests/src/tests/select/select-value-child-test.svelte	colors.txt
+
+=== 0 tests/src/tests/select/select-value-children-multi-test.svelte	colors.txt
+
+=== 0 tests/src/tests/select/select-viewport-test.svelte	colors.txt
+
+=== 0 tests/src/tests/separator/separator-test.svelte	colors.txt
+
+=== 0 tests/src/tests/slider/slider-in-accordion-test.svelte	colors.txt
+
+=== 0 tests/src/tests/slider/slider-range-test.svelte	colors.txt
+
+=== 0 tests/src/tests/slider/slider-test-multi.svelte	colors.txt
+
+=== 0 tests/src/tests/slider/slider-test-with-labels.svelte	colors.txt
+
+=== 0 tests/src/tests/switch/switch-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tabs/tabs-test.svelte	colors.txt
+
+=== 0 tests/src/tests/time-field/time-field-test.svelte	colors.txt
+
+=== 0 tests/src/tests/time-range-field/time-range-field-test.svelte	colors.txt
+
+=== 0 tests/src/tests/toggle-group/toggle-group-multi-test.svelte	colors.txt
+
+=== 0 tests/src/tests/toggle-group/toggle-group-test.svelte	colors.txt
+
+=== 0 tests/src/tests/toggle/toggle-test.svelte	colors.txt
+
+=== 0 tests/src/tests/toolbar/toolbar-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-many-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-popover-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-safe-polygon-intermediate-target-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-singleton-controlled-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-singleton-edge-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-singleton-force-mount-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-singleton-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-tether-gap-test.svelte	colors.txt
+
+=== 0 tests/src/tests/tooltip/tooltip-tether-test.svelte	colors.txt
+
+=== 0 tests/src/tests/utilities/bits-config/bits-config-test.svelte	colors.txt
+
+=== 0 tests/src/tests/utilities/is-using-keyboard/is-using-keyboard-test.svelte	colors.txt
+

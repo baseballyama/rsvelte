@@ -1,0 +1,217 @@
+# rsvelte pack 1
+=== 114 src/lib/DateInput.svelte	tag-close.txt
+0:18 $0</script>
+202:93 $0</div>
+240:3 $0</div>
+252:4 $0</DateTimePicker>
+254:5 div>
+255:4 div>
+259:19 $0</style>
+
+=== 515 src/lib/DatePicker.svelte	tag-close.txt
+0:18 $0</script>
+259:76 $0</div>
+260:42 $0</div>
+261:19 $0</div>
+270:6 $0</svg>
+273:9 button>
+275:5 div>
+276:31 $0</div>
+286:30 select>
+289:6 div>
+291:6 $0</svg>
+291:69 div>
+293:5 div>
+294:30 $0</div>
+301:24 $0</option>
+301:29 select>
+303:6 div>
+305:6 $0</svg>
+305:69 div>
+307:5 div>
+316:6 $0</svg>
+316:66 button>
+318:5 div>
+319:4 div>
+320:22 $0</div>
+324:30 $0</div>
+324:76 div>
+326:30 $0</div>
+326:80 div>
+329:4 div>
+332:21 $0</div>
+348:12 $0</span>
+348:34 div>
+349:7 div>
+351:5 div>
+357:3 div>
+360:19 $0</style>
+
+=== 151 src/lib/TimePicker.svelte	tag-close.txt
+0:18 $0</script>
+162:19 $0</span>
+162:63 div>
+173:19 $0</span>
+173:65 div>
+185:20 $0</span>
+185:66 div>
+197:21 $0</span>
+197:73 div>
+204:19 $0</style>
+
+=== 376 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+43:20 $0</div>
+44:9 $0</header>
+45:20 $0</div>
+46:47 $0</a>
+46:67 div>
+47:22 $0</div>
+48:48 $0</a>
+48:54 div>
+49:48 $0</a>
+49:54 div>
+52:79 $0</a>
+52:85 div>
+54:5 div>
+55:4 header>
+56:21 $0</div>
+61:4 $0</a>
+63:6 $0</svg>
+70:9 a>
+72:5 div>
+78:4 $0</button>
+85:6 $0</svg>
+87:9 button>
+89:5 div>
+90:4 header>
+91:3 div>
+92:19 $0</div>
+94:3 div>
+97:19 $0</style>
+
+=== 350 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+40:13 $0</svelte:head>
+41:8 $0</title>
+41:28 svelte:head>
+44:3 $0</p>
+46:3 $0</p>
+47:4 $0</ul>
+48:5 $0</li>
+48:14 ul>
+49:5 $0</li>
+49:21 ul>
+50:5 $0</li>
+50:34 ul>
+51:5 $0</li>
+54:3 ul>
+55:5 $0</li>
+55:25 ul>
+58:17 $0</h2>
+59:23 $0</pre>
+71:20 $0</h2>
+71:31 div>
+74:21 $0</h2>
+74:33 div>
+78:4 $0</h2>
+80:21 $0</div>
+118:7 $0</style>
+
+=== 17 src/routes/404/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 385 src/routes/DemoDateInput.svelte	tag-close.txt
+0:18 $0</script>
+43:7 $0</Split>
+65:31 $0</svelte:fragment>
+66:21 $0</h3>
+66:28 svelte:fragment>
+67:22 $0</Prop>
+67:31 svelte:fragment>
+86:54 $0</Prop>
+86:71 svelte:fragment>
+88:22 $0</Prop>
+89:39 $0</span>
+89:51 Prop>
+90:4 svelte:fragment>
+91:31 $0</Prop>
+92:39 $0</span>
+92:67 Prop>
+93:4 svelte:fragment>
+94:25 $0</Prop>
+95:39 $0</span>
+95:64 Prop>
+96:4 svelte:fragment>
+97:3 Split>
+
+=== 274 src/routes/DemoDatePicker.svelte	tag-close.txt
+0:18 $0</script>
+23:7 $0</Split>
+24:31 $0</div>
+34:3 Split>
+35:19 $0</div>
+36:21 $0</h3>
+36:28 div>
+37:22 $0</Prop>
+37:31 div>
+46:54 $0</Prop>
+46:71 div>
+48:31 $0</Prop>
+49:39 $0</span>
+49:67 Prop>
+50:4 div>
+51:25 $0</Prop>
+52:39 $0</span>
+52:64 Prop>
+53:4 div>
+54:3 Split>
+
+=== 17 src/routes/bug/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/bug/isdisableddate/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 src/routes/bug/timeprecision/+page.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 111 src/routes/demo/+page.svelte	tag-close.txt
+0:18 $0</script>
+5:13 $0</svelte:head>
+6:8 $0</title>
+6:35 svelte:head>
+11:4 $0</h1>
+15:4 $0</h2>
+20:4 $0</h2>
+
+=== 227 src/routes/prop.svelte	tag-close.txt
+0:18 $0</script>
+28:18 $0</div>
+30:50 $0</div>
+30:59 div>
+33:21 $0</select>
+36:21 $0</option>
+36:42 select>
+38:21 $0</option>
+38:38 select>
+41:4 div>
+54:80 $0</div>
+63:4 div>
+65:57 div>
+67:7 $0</div>
+69:4 div>
+73:19 $0</style>
+
+=== 142 src/routes/split.svelte	tag-close.txt
+0:17 $0</div>
+1:23 $0</section>
+2:24 section>
+4:24 section>
+5:3 div>
+6:24 $0</section>
+7:24 section>
+9:24 section>
+10:3 div>
+13:19 $0</style>
+

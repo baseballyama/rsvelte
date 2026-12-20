@@ -1,0 +1,107 @@
+# rsvelte pack 1
+=== 2 src/examples/docs/SvelteTweakpaneEventExample.svelte	folding.json
+[]
+=== 2 src/examples/docs/SvelteTweakpaneRange.svelte	folding.json
+[]
+=== 2 src/examples/docs/SvelteTweakpaneThemeBasic.svelte	folding.json
+[]
+=== 2 src/examples/docs/SvelteTweakpaneThemeCustom.svelte	folding.json
+[]
+=== 2 src/examples/docs/SvelteTweakpaneThemeExtend.svelte	folding.json
+[]
+=== 2 src/examples/docs/SvelteTweakpaneThemeOverride.svelte	folding.json
+[]
+=== 2 src/examples/docs/SvelteTweakpaneThemePicker.svelte	folding.json
+[]
+=== 2 src/examples/docs/SvelteTweakpaneWideSlideExample.svelte	folding.json
+[]
+=== 2 src/examples/docs/VanillaTweakpaneRange.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestAutoObject.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestAutoObjectNesting.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestAutoValue.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestBinding.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestCheckbox.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestCls.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestCollapseExpand.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestColor.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestCubicBezier.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestElementIfStatement.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestFile.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestFormat.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestFpsEvent.svelte	folding.json
+[]
+=== 121 src/examples/tests/TestGridLayoutPane.svelte	folding.json
+[{"startLine":17,"endLine":19},{"startLine":22,"endLine":23},{"startLine":26,"endLine":28},{"startLine":31,"endLine":32}]
+=== 61 src/examples/tests/TestGridLayoutWrapper.svelte	folding.json
+[{"startLine":28,"endLine":31},{"startLine":34,"endLine":35}]
+=== 2 src/examples/tests/TestImage.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestIntervalSlider.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestIntervalSliderWide.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestInvisibleFolder.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestList.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestOrder.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestPane.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestPaneAdvanced.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestPoint.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestRadioGrid.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestRing.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestRingWide.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestRotationEuler.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestRotationQuaternion.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestSlider.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestSliderWide.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestStepper.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestStepperValue.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestStoreInitialization.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestTabIndexBinding.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestTabIndexBindingAlt.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestTabsNested.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestTabsSort.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestText.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestTextStringDetection.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestTextarea.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestTitlelessDraggable.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestWheel.svelte	folding.json
+[]
+=== 2 src/examples/tests/TestWheelWide.svelte	folding.json
+[]

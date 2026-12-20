@@ -12,12 +12,16 @@ use super::shared::kit_navigation::{
 use super::shared::kit_route::runs_for;
 use crate::rule::{File, Files, RuleDefinition, RuleOptions, SvelteRule};
 
+mod declared;
 mod each;
+mod module;
 #[cfg(test)]
 mod tests;
 mod value;
 
+use declared::Declared;
 use each::each_items;
+use module::Imported;
 use value::{Check, Visited};
 
 pub(super) static RULE: RuleDefinition = RuleDefinition {
@@ -34,9 +38,8 @@ fn configure(options: &RuleOptions<'_>) -> Result<Box<dyn SvelteRule>, String> {
 #[derive(Debug)]
 struct NoNavigationWithoutResolve(Options);
 
-/// What a place accepts besides `resolve()`; a type fact (`ResolvedPathname`) needs a type
-/// provider this crate does not have yet, so it never allows. Where upstream would read that type
-/// off a value the file writes, [`Check::values`] reads the value instead.
+/// What a place accepts besides `resolve()` and a value declared `ResolvedPathname`. Where
+/// upstream would infer that type off a value the file writes, [`Check::values`] reads the value.
 #[derive(Clone, Copy, Default)]
 #[expect(clippy::struct_excessive_bools, reason = "one flag per kind of URL")]
 struct Allow {
@@ -67,6 +70,7 @@ impl SvelteRule for NoNavigationWithoutResolve {
         let items = file
             .component()
             .map_or_default(|component| each_items(component, script.tree, &statics));
+        let imported = Imported(file);
         let check = Check {
             script: &script,
             resolve: &resolve,
@@ -74,6 +78,7 @@ impl SvelteRule for NoNavigationWithoutResolve {
             resolution: file.resolution(),
             statics,
             items,
+            declared: Declared::new(script.semantic(), Some(&imported)),
         };
         for (navigation, call) in calls {
             let (ignored, message, empty) = match navigation {

@@ -1,0 +1,363 @@
+# rsvelte pack 1
+=== 0 src/docs/ui/analytics/analytics.svelte	colors.txt
+
+=== 0 src/docs/ui/aside.svelte	colors.txt
+
+=== 0 src/docs/ui/hr.svelte	colors.txt
+
+=== 0 src/docs/ui/linkH2.svelte	colors.txt
+
+=== 0 src/docs/ui/mobileNavmenu.svelte	colors.txt
+
+=== 0 src/docs/ui/roundedCode.svelte	colors.txt
+
+=== 0 src/docs/ui/row.svelte	colors.txt
+
+=== 0 src/docs/ui/shell.svelte	colors.txt
+
+=== 0 src/lib/avatar/avatar-group.svelte	colors.txt
+
+=== 0 src/lib/avatar/avatar-with-icon.svelte	colors.txt
+
+=== 0 src/lib/avatar/avatar.svelte	colors.txt
+
+=== 0 src/lib/badge/badge.svelte	colors.txt
+
+=== 0 src/lib/button/button.svelte	colors.txt
+
+=== 0 src/lib/calendar/calendar.svelte	colors.txt
+
+=== 0 src/lib/calendar/weekday.svelte	colors.txt
+
+=== 0 src/lib/checkbox/checkbox.svelte	colors.txt
+
+=== 0 src/lib/choicebox/group.svelte	colors.txt
+
+=== 0 src/lib/choicebox/item.svelte	colors.txt
+
+=== 0 src/lib/code/codeSnip.svelte	colors.txt
+
+=== 0 src/lib/collapse/collapseCode.svelte	colors.txt
+
+=== 0 src/lib/collapse/content.svelte	colors.txt
+
+=== 0 src/lib/collapse/item.svelte	colors.txt
+
+=== 0 src/lib/collapse/root.svelte	colors.txt
+
+=== 0 src/lib/collapse/trigger.svelte	colors.txt
+
+=== 0 src/lib/copyButton/copy-button.svelte	colors.txt
+
+=== 0 src/lib/description/description.svelte	colors.txt
+
+=== 0 src/lib/emptyState/root.svelte	colors.txt
+
+=== 0 src/lib/error/error.svelte	colors.txt
+
+=== 0 src/lib/icons/accessibility.svelte	colors.txt
+
+=== 0 src/lib/icons/arrow-circle-up.svelte	colors.txt
+
+=== 0 src/lib/icons/arrow-left.svelte	colors.txt
+
+=== 0 src/lib/icons/arrow-right.svelte	colors.txt
+
+=== 0 src/lib/icons/arrow-up-right.svelte	colors.txt
+
+=== 0 src/lib/icons/arrow-up.svelte	colors.txt
+
+=== 0 src/lib/icons/asterisk.svelte	colors.txt
+
+=== 0 src/lib/icons/calendar.svelte	colors.txt
+
+=== 0 src/lib/icons/chart-bar-peak.svelte	colors.txt
+
+=== 0 src/lib/icons/check-circle.svelte	colors.txt
+
+=== 0 src/lib/icons/check-square-fill.svelte	colors.txt
+
+=== 0 src/lib/icons/check-square.svelte	colors.txt
+
+=== 0 src/lib/icons/check.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-down-small.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-down.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-left-small.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-left.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-right-small.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-right.svelte	colors.txt
+
+=== 0 src/lib/icons/chevron-up-small.svelte	colors.txt
+
+=== 0 src/lib/icons/copy.svelte	colors.txt
+
+=== 0 src/lib/icons/cpu.svelte	colors.txt
+
+=== 0 src/lib/icons/cross.svelte	colors.txt
+
+=== 0 src/lib/icons/device-alternate.svelte	colors.txt
+
+=== 0 src/lib/icons/error.svelte	colors.txt
+
+=== 0 src/lib/icons/grid-square.svelte	colors.txt
+
+=== 0 src/lib/icons/hook.svelte	colors.txt
+
+=== 0 src/lib/icons/information-fill-small.svelte	colors.txt
+
+=== 0 src/lib/icons/information.svelte	colors.txt
+
+=== 0 src/lib/icons/link-external.svelte	colors.txt
+
+=== 0 src/lib/icons/link.svelte	colors.txt
+
+=== 0 src/lib/icons/list-unordered.svelte	colors.txt
+
+=== 0 src/lib/icons/loader-circle.svelte	colors.txt
+
+=== 0 src/lib/icons/lock-closed-small.svelte	colors.txt
+
+=== 0 src/lib/icons/lock-closed.svelte	colors.txt
+
+=== 0 src/lib/icons/lock-open-small.svelte	colors.txt
+
+=== 0 src/lib/icons/lock-open.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-bitbucket-color.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-facebook.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-geist.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-github.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-gitlab.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-slack-color.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-twitter-x-small.svelte	colors.txt
+
+=== 0 src/lib/icons/logo-twitter-x.svelte	colors.txt
+
+=== 0 src/lib/icons/magnifying-glass.svelte	colors.txt
+
+=== 0 src/lib/icons/menu-alt.svelte	colors.txt
+
+=== 0 src/lib/icons/minus.svelte	colors.txt
+
+=== 0 src/lib/icons/moon.svelte	colors.txt
+
+=== 0 src/lib/icons/more-horizontal.svelte	colors.txt
+
+=== 0 src/lib/icons/rotate-counter-clockwise.svelte	colors.txt
+
+=== 0 src/lib/icons/shield-check.svelte	colors.txt
+
+=== 0 src/lib/icons/shield-globe.svelte	colors.txt
+
+=== 0 src/lib/icons/shield.svelte	colors.txt
+
+=== 0 src/lib/icons/star-fill.svelte	colors.txt
+
+=== 0 src/lib/icons/star.svelte	colors.txt
+
+=== 0 src/lib/icons/sun.svelte	colors.txt
+
+=== 0 src/lib/icons/user-plus.svelte	colors.txt
+
+=== 0 src/lib/icons/warning.svelte	colors.txt
+
+=== 0 src/lib/icons/webhook.svelte	colors.txt
+
+=== 0 src/lib/input/input.svelte	colors.txt
+
+=== 0 src/lib/input/searchInput.svelte	colors.txt
+
+=== 0 src/lib/keyboardInput/group.svelte	colors.txt
+
+=== 0 src/lib/keyboardInput/root.svelte	colors.txt
+
+=== 0 src/lib/menu/button.svelte	colors.txt
+
+=== 0 src/lib/menu/content.svelte	colors.txt
+
+=== 0 src/lib/menu/item.svelte	colors.txt
+
+=== 0 src/lib/menu/link.svelte	colors.txt
+
+=== 0 src/lib/menu/root.svelte	colors.txt
+
+=== 0 src/lib/modal/action.svelte	colors.txt
+
+=== 0 src/lib/modal/body.svelte	colors.txt
+
+=== 0 src/lib/modal/content.svelte	colors.txt
+
+=== 0 src/lib/modal/footer.svelte	colors.txt
+
+=== 0 src/lib/modal/header.svelte	colors.txt
+
+=== 0 src/lib/modal/root.svelte	colors.txt
+
+=== 0 src/lib/modal/subtitle.svelte	colors.txt
+
+=== 0 src/lib/modal/title.svelte	colors.txt
+
+=== 0 src/lib/note/note.svelte	colors.txt
+
+=== 0 src/lib/pagination/pagination.svelte	colors.txt
+
+=== 0 src/lib/progress/progress.svelte	colors.txt
+
+=== 0 src/lib/projectBanner/banner.svelte	colors.txt
+
+=== 0 src/lib/select/content.svelte	colors.txt
+
+=== 0 src/lib/select/item.svelte	colors.txt
+
+=== 0 src/lib/select/root.svelte	colors.txt
+
+=== 0 src/lib/select/trigger.svelte	colors.txt
+
+=== 0 src/lib/select/value.svelte	colors.txt
+
+=== 0 src/lib/showMore/showMore.svelte	colors.txt
+
+=== 0 src/lib/snippet/snippet.svelte	colors.txt
+
+=== 0 src/lib/spinner/spinner.svelte	colors.txt
+
+=== 0 src/lib/splitButton/button.svelte	colors.txt
+
+=== 0 src/lib/splitButton/content.svelte	colors.txt
+
+=== 0 src/lib/splitButton/item.svelte	colors.txt
+
+=== 0 src/lib/splitButton/root.svelte	colors.txt
+
+=== 0 src/lib/statusDot/statusDot.svelte	colors.txt
+
+=== 0 src/lib/switch/control.svelte	colors.txt
+
+=== 0 src/lib/switch/root.svelte	colors.txt
+
+=== 0 src/lib/table/body.svelte	colors.txt
+
+=== 0 src/lib/table/caption.svelte	colors.txt
+
+=== 0 src/lib/table/cell.svelte	colors.txt
+
+=== 0 src/lib/table/col.svelte	colors.txt
+
+=== 0 src/lib/table/colgroup.svelte	colors.txt
+
+=== 0 src/lib/table/footer.svelte	colors.txt
+
+=== 0 src/lib/table/head.svelte	colors.txt
+
+=== 0 src/lib/table/header.svelte	colors.txt
+
+=== 0 src/lib/table/row.svelte	colors.txt
+
+=== 0 src/lib/table/table.svelte	colors.txt
+
+=== 0 src/lib/tabs/tabs.svelte	colors.txt
+
+=== 0 src/lib/text/text.svelte	colors.txt
+
+=== 0 src/lib/text/textGradient.svelte	colors.txt
+
+=== 0 src/lib/textarea/textarea.svelte	colors.txt
+
+=== 0 src/lib/themeSwitcher/themeSwitcher.svelte	colors.txt
+
+=== 0 src/lib/toggle/toggle.svelte	colors.txt
+
+=== 0 src/lib/tooltip/tooltip.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/avatar/+page.svelte	colors.txt
+
+=== 0 src/routes/badge/+page.svelte	colors.txt
+
+=== 0 src/routes/button/+page.svelte	colors.txt
+
+=== 0 src/routes/calendar/+page.svelte	colors.txt
+
+=== 0 src/routes/changelog/+page.svelte	colors.txt
+
+=== 0 src/routes/checkbox/+page.svelte	colors.txt
+
+=== 0 src/routes/choicebox/+page.svelte	colors.txt
+
+=== 0 src/routes/collapse/+page.svelte	colors.txt
+
+=== 0 src/routes/colors/+page.svelte	colors.txt
+
+=== 0 src/routes/copy-button/+page.svelte	colors.txt
+
+=== 0 src/routes/description/+page.svelte	colors.txt
+
+=== 0 src/routes/empty-state/+page.svelte	colors.txt
+
+=== 0 src/routes/error/+page.svelte	colors.txt
+
+=== 0 src/routes/feedback/+page.svelte	colors.txt
+
+=== 0 src/routes/input/+page.svelte	colors.txt
+
+=== 0 src/routes/installation/+page.svelte	colors.txt
+
+=== 0 src/routes/keyboard-input/+page.svelte	colors.txt
+
+=== 0 src/routes/menu/+page.svelte	colors.txt
+
+=== 0 src/routes/modal/+page.svelte	colors.txt
+
+=== 0 src/routes/note/+page.svelte	colors.txt
+
+=== 0 src/routes/pagination/+page.svelte	colors.txt
+
+=== 0 src/routes/progress/+page.svelte	colors.txt
+
+=== 0 src/routes/project-banner/+page.svelte	colors.txt
+
+=== 0 src/routes/radio/+page.svelte	colors.txt
+
+=== 0 src/routes/select/+page.svelte	colors.txt
+
+=== 0 src/routes/show-more/+page.svelte	colors.txt
+
+=== 0 src/routes/snippet/+page.svelte	colors.txt
+
+=== 0 src/routes/spinner/+page.svelte	colors.txt
+
+=== 0 src/routes/split-button/+page.svelte	colors.txt
+
+=== 0 src/routes/status-dot/+page.svelte	colors.txt
+
+=== 0 src/routes/switch/+page.svelte	colors.txt
+
+=== 0 src/routes/table/+page.svelte	colors.txt
+
+=== 0 src/routes/tabs/+page.svelte	colors.txt
+
+=== 0 src/routes/text/+page.svelte	colors.txt
+
+=== 0 src/routes/textarea/+page.svelte	colors.txt
+
+=== 0 src/routes/theme-switcher/+page.svelte	colors.txt
+
+=== 0 src/routes/toggle/+page.svelte	colors.txt
+
+=== 0 src/routes/tooltip/+page.svelte	colors.txt
+

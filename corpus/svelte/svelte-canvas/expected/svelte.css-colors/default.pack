@@ -1,0 +1,67 @@
+# rsvelte pack 1
+=== 0 src/lib/components/Canvas.svelte	colors.txt
+
+=== 0 src/lib/components/Layer.svelte	colors.txt
+
+=== 671 src/routes/_components/Code.svelte	colors.txt
+136:22-136:47 1 1 1 0.25	rgba(255, 255, 255, 0.25)	#ffffff40	hsla(0, 0%, 100%, 0.25)	hwb(0 100% 0% / 0.25)	lab(100% 0.01 -0.01 / 0.25)	lch(100% 0.01 296.81 / 0.25)	oklab(100% 0 -0.00011 / 0.25)	oklch(100% 0.00011 271.152 / 0.25)
+140:22-140:46 1 1 1 0.5	rgba(255, 255, 255, 0.5)	#ffffff80	hsla(0, 0%, 100%, 0.5)	hwb(0 100% 0% / 0.5)	lab(100% 0.01 -0.01 / 0.5)	lch(100% 0.01 296.81 / 0.5)	oklab(100% 0 -0.00011 / 0.5)	oklch(100% 0.00011 271.152 / 0.5)
+150:22-150:46 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+
+=== 0 src/routes/_components/Demo/Blob.svelte	colors.txt
+
+=== 0 src/routes/_components/Demo/Circle.svelte	colors.txt
+
+=== 0 src/routes/_components/Demo/Demo.svelte	colors.txt
+
+=== 0 src/routes/_components/Demo/DemoLayer.svelte	colors.txt
+
+=== 0 src/routes/_components/Demo/Rect.svelte	colors.txt
+
+=== 0 src/routes/_components/Demo/Text.svelte	colors.txt
+
+=== 0 src/routes/_components/Demo/Tooltip.svelte	colors.txt
+
+=== 0 src/routes/_components/Example.svelte	colors.txt
+
+=== 0 src/routes/_components/Layout.svelte	colors.txt
+
+=== 0 src/routes/_components/NavMenu.svelte	colors.txt
+
+=== 194 src/routes/examples/canvas-svg/App.svelte	colors.txt
+51:12-51:16 0.8 0.8 0.8 1	rgb(204, 204, 204)	#cccccc	hsl(0, 0%, 80%)	hwb(0 80% 20%)	lab(82.05% 0 -0.01)	lch(82.05% 0.01 296.81)	oklab(84.52199999999999% 0 -0.0001)	oklch(84.522% 0.0001 271.152)
+
+=== 0 src/routes/examples/canvas-svg/Bubble.svelte	colors.txt
+
+=== 0 src/routes/examples/dvd-bounce/App.svelte	colors.txt
+
+=== 0 src/routes/examples/dvd-bounce/Background.svelte	colors.txt
+
+=== 0 src/routes/examples/dvd-bounce/Logo.svelte	colors.txt
+
+=== 0 src/routes/examples/globe/App.svelte	colors.txt
+
+=== 0 src/routes/examples/hello-world/App.svelte	colors.txt
+
+=== 0 src/routes/examples/layer-events/App.svelte	colors.txt
+
+=== 0 src/routes/examples/layer-events/Ball.svelte	colors.txt
+
+=== 0 src/routes/examples/pixel-ratio/App.svelte	colors.txt
+
+=== 0 src/routes/examples/reactive-render/App.svelte	colors.txt
+
+=== 0 src/routes/examples/resize/App.svelte	colors.txt
+
+=== 0 src/routes/examples/resize/ResizableLayer.svelte	colors.txt
+
+=== 0 src/routes/examples/resize/ResizableLayerHandle.svelte	colors.txt
+
+=== 0 src/routes/examples/resize/ResizableLayerSurface.svelte	colors.txt
+
+=== 0 src/routes/examples/scatterplot/App.svelte	colors.txt
+
+=== 0 src/routes/examples/scatterplot/Axis.svelte	colors.txt
+
+=== 0 src/routes/examples/scatterplot/Point.svelte	colors.txt
+

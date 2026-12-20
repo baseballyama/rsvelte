@@ -1,0 +1,245 @@
+# rsvelte pack 1
+=== 221 examples/basic-routing/src/App.svelte	tag-close.txt
+0:4 $0</h1>
+1:4 $0</h2>
+4:4 $0</ul>
+5:8 $0</li>
+5:21 $0</a>
+5:27 li>
+5:31 ul>
+6:8 $0</li>
+6:33 $0</a>
+6:42 li>
+6:46 ul>
+7:8 $0</li>
+7:30 $0</a>
+7:46 li>
+7:50 ul>
+8:8 $0</li>
+8:35 $0</a>
+8:46 li>
+8:50 ul>
+14:8 $0</script>
+
+=== 68 examples/basic-routing/src/routes/Home.svelte	tag-close.txt
+0:4 $0</h2>
+2:3 $0</p>
+8:3 $0</p>
+10:3 $0</p>
+10:7 $0</em>
+10:14 p>
+
+=== 191 examples/basic-routing/src/routes/Name.svelte	tag-close.txt
+0:4 $0</h2>
+2:3 $0</p>
+4:7 $0</b>
+4:23 p>
+5:7 $0</b>
+5:44 p>
+7:3 $0</p>
+7:43 $0</code>
+7:65 p>
+8:3 $0</p>
+8:7 $0</em>
+8:14 p>
+8:69 $0</code>
+8:82 p>
+8:97 $0</code>
+8:114 p>
+10:18 $0</script>
+
+=== 23 examples/basic-routing/src/routes/NotFound.svelte	tag-close.txt
+0:4 $0</h2>
+2:3 $0</p>
+
+=== 99 examples/basic-routing/src/routes/Wild.svelte	tag-close.txt
+0:4 $0</h2>
+2:3 $0</p>
+2:35 $0</code>
+2:43 p>
+2:102 $0</code>
+2:115 p>
+4:3 $0</p>
+6:18 $0</script>
+
+=== 222 examples/dynamic-imports/src/App.svelte	tag-close.txt
+0:4 $0</h1>
+1:4 $0</h2>
+4:4 $0</ul>
+5:8 $0</li>
+5:21 $0</a>
+5:27 li>
+5:31 ul>
+6:8 $0</li>
+6:33 $0</a>
+6:42 li>
+6:75 ul>
+7:8 $0</li>
+7:30 $0</a>
+7:47 li>
+7:115 ul>
+8:8 $0</li>
+8:35 $0</a>
+8:46 li>
+8:50 ul>
+14:8 $0</script>
+
+=== 137 examples/dynamic-imports/src/routes/Home.svelte	tag-close.txt
+0:4 $0</h2>
+2:3 $0</p>
+3:200 $0</a>
+3:206 $0</code>
+3:216 a>
+3:230 p>
+4:151 $0</code>
+4:158 p>
+7:3 $0</p>
+9:3 $0</p>
+9:7 $0</em>
+9:14 p>
+
+=== 51 examples/dynamic-imports/src/routes/Loading.svelte	tag-close.txt
+0:4 $0</h2>
+2:3 $0</p>
+3:3 $0</p>
+5:18 $0</script>
+
+=== 133 examples/dynamic-imports/src/routes/Wild.svelte	tag-close.txt
+0:4 $0</h2>
+2:3 $0</p>
+2:35 $0</code>
+2:43 p>
+2:102 $0</code>
+2:115 p>
+4:3 $0</p>
+6:3 $0</p>
+6:87 $0</code>
+6:96 p>
+8:18 $0</script>
+
+=== 36 src/Router.svelte	tag-close.txt
+0:25 $0</script>
+300:18 $0</script>
+
+=== 552 test/app/src/App.svelte	tag-close.txt
+1:4 $0</h1>
+4:29 $0</ul>
+5:8 $0</li>
+5:40 $0</a>
+5:46 li>
+5:50 ul>
+6:8 $0</li>
+6:34 $0</a>
+6:37 $0</b>
+6:44 a>
+6:48 li>
+6:52 ul>
+7:8 $0</li>
+15:15 $0</a>
+15:24 li>
+17:6 ul>
+18:8 $0</li>
+18:43 $0</a>
+18:54 li>
+18:58 ul>
+22:30 $0</p>
+23:75 p>
+24:43 p>
+25:76 p>
+29:70 $0</a>
+32:3 $0</p>
+33:41 $0</code>
+33:60 p>
+35:38 $0</code>
+35:60 p>
+37:37 $0</code>
+37:70 p>
+51:4 $0</h2>
+52:37 $0</ul>
+54:12 $0</li>
+55:76 $0</a>
+55:98 li>
+61:30 li>
+63:10 ul>
+68:4 $0</h2>
+69:37 $0</ul>
+71:12 $0</li>
+73:17 $0</a>
+73:39 li>
+76:74 $0</i>
+82:14 li>
+83:10 ul>
+88:3 $0</p>
+
+=== 53 test/app/src/routes/Catalog.svelte	tag-close.txt
+0:17 $0</h1>
+2:54 $0</a>
+3:50 $0</a>
+5:8 $0</script>
+
+=== 58 test/app/src/routes/Foo.svelte	tag-close.txt
+1:7 $0</p>
+1:49 $0</b>
+1:63 p>
+6:7 $0</p>
+9:8 $0</script>
+
+=== 156 test/app/src/routes/Home.svelte	tag-close.txt
+0:23 $0</h2>
+2:3 $0</p>
+3:3 $0</p>
+4:4 $0</ul>
+5:8 $0</li>
+8:6 ul>
+9:8 $0</li>
+9:61 ul>
+10:8 $0</li>
+13:6 ul>
+14:8 $0</li>
+14:49 ul>
+15:8 $0</li>
+15:33 ul>
+
+=== 53 test/app/src/routes/Loading.svelte	tag-close.txt
+0:23 $0</h2>
+2:19 $0</p>
+4:27 $0</p>
+7:8 $0</script>
+
+=== 24 test/app/src/routes/Lucky.svelte	tag-close.txt
+0:15 $0</h1>
+2:3 $0</p>
+
+=== 123 test/app/src/routes/Name.svelte	tag-close.txt
+0:23 $0</h2>
+3:21 $0</b>
+3:47 p>
+5:9 $0</b>
+5:46 p>
+8:3 $0</p>
+8:7 $0</em>
+8:14 p>
+8:69 $0</code>
+8:86 p>
+10:8 $0</script>
+
+=== 29 test/app/src/routes/Nested.svelte	tag-close.txt
+0:23 $0</h2>
+5:8 $0</script>
+
+=== 24 test/app/src/routes/NotFound.svelte	tag-close.txt
+0:23 $0</h2>
+2:3 $0</p>
+
+=== 63 test/app/src/routes/Regex.svelte	tag-close.txt
+0:23 $0</h2>
+2:3 $0</p>
+2:35 $0</code>
+2:61 p>
+4:8 $0</script>
+
+=== 40 test/app/src/routes/Wild.svelte	tag-close.txt
+0:23 $0</h2>
+2:3 $0</p>
+4:8 $0</script>
+

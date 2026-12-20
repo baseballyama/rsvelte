@@ -1,0 +1,279 @@
+# rsvelte pack 1
+=== 0 src/lib/components/AiSettingsView.svelte	selection.txt
+
+=== 0 src/lib/components/AppList.svelte	selection.txt
+
+=== 0 src/lib/components/BaseList.svelte	selection.txt
+
+=== 0 src/lib/components/Calculator.svelte	selection.txt
+
+=== 0 src/lib/components/ClipboardHistoryView.svelte	selection.txt
+
+=== 0 src/lib/components/CommandDeeplinkConfirm.svelte	selection.txt
+
+=== 0 src/lib/components/Extensions.svelte	selection.txt
+
+=== 0 src/lib/components/FileSearchView.svelte	selection.txt
+
+=== 0 src/lib/components/HeaderInput.svelte	selection.txt
+
+=== 0 src/lib/components/Icon.svelte	selection.txt
+
+=== 0 src/lib/components/ImportSnippets.svelte	selection.txt
+
+=== 0 src/lib/components/InfoList.svelte	selection.txt
+
+=== 0 src/lib/components/KeyboardShortcut.svelte	selection.txt
+
+=== 0 src/lib/components/LoadingIndicator.svelte	selection.txt
+
+=== 0 src/lib/components/NodeRenderer.svelte	selection.txt
+
+=== 0 src/lib/components/OAuthView.svelte	selection.txt
+
+=== 0 src/lib/components/PasswordInput.svelte	selection.txt
+
+=== 0 src/lib/components/PluginRunner.svelte	selection.txt
+
+=== 0 src/lib/components/QuicklinkForm.svelte	selection.txt
+
+=== 0 src/lib/components/SearchSnippets.svelte	selection.txt
+
+=== 0 src/lib/components/SettingsView.svelte	selection.txt
+
+=== 0 src/lib/components/SnippetForm.svelte	selection.txt
+
+=== 0 src/lib/components/command-palette/ActionBar.svelte	selection.txt
+
+=== 0 src/lib/components/command-palette/CommandPalette.svelte	selection.txt
+
+=== 0 src/lib/components/extensions/CategoryFilter.svelte	selection.txt
+
+=== 0 src/lib/components/extensions/ExtensionDetailView.svelte	selection.txt
+
+=== 0 src/lib/components/extensions/ExtensionInstallConfirm.svelte	selection.txt
+
+=== 0 src/lib/components/extensions/ExtensionListItem.svelte	selection.txt
+
+=== 0 src/lib/components/extensions/ExtensionListView.svelte	selection.txt
+
+=== 0 src/lib/components/extensions/ImageLightbox.svelte	selection.txt
+
+=== 0 src/lib/components/layout/Content.svelte	selection.txt
+
+=== 0 src/lib/components/layout/Header.svelte	selection.txt
+
+=== 0 src/lib/components/layout/MainLayout.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/Grid.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/GridEmptyView.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/GridItem.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/GridSection.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/List.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/ListItem.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/ListSection.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/detail/Detail.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/detail/Metadata.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLabel.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLink.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataSeparator.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagList.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagListItem.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/form/Description.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/form/Dropdown.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/form/Form.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/form/LinkAccessory.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/form/TextArea.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/form/TextField.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/list/ItemDetail.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/shared/AccessoryDropdown.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/shared/ActionBar.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/shared/ActionMenu.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownItem.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownSection.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/shared/ListItemBase.svelte	selection.txt
+
+=== 0 src/lib/components/nodes/shared/Toast.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/accordion/accordion.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-next.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-previous.svelte	selection.txt
+
+=== 0 src/lib/components/ui/carousel/carousel.svelte	selection.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	selection.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-close.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	selection.txt
+
+=== 0 src/lib/components/ui/kbd/kbd.svelte	selection.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/popover/popover-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-group.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-label.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	selection.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	selection.txt
+
+=== 0 src/lib/components/ui/tabs/tabs.svelte	selection.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	selection.txt
+
+=== 0 src/routes/+layout.svelte	selection.txt
+
+=== 0 src/routes/+page.svelte	selection.txt
+
+=== 294 src/routes/hud/+page.svelte	selection.txt
+42:1 42:1-42:14 42:1-44:2
+42:14 42:1-42:14 42:1-44:2
+43:2 43:2-43:18 43:2-43:31 42:16-44:1 42:15-44:2 42:1-44:2
+43:18 43:2-43:18 43:2-43:31 42:16-44:1 42:15-44:2 42:1-44:2
+43:20 43:20-43:31 43:2-43:31 42:16-44:1 42:15-44:2 42:1-44:2
+43:31 43:20-43:31 43:2-43:31 42:16-44:1 42:15-44:2 42:1-44:2
+

@@ -1,9 +1,12 @@
 // Starts `rsvelte lsp` for each workspace folder that installs @rsvelte/cli, so each folder is
 // served by its own version of rsvelte, in that folder, as its commands run there.
+import path from 'node:path';
 import * as vscode from 'vscode';
 import { LanguageClient } from 'vscode-languageclient/node';
 import { outermost } from './folders.ts';
 import { findProgram } from './program.ts';
+import { closeTags } from './tags.ts';
+import { typescriptArguments, type Setting } from './typescript.ts';
 
 /** The languages `rsvelte lsp` lints and formats. */
 const LANGUAGES = ['svelte', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact'];
@@ -19,11 +22,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		output,
 		vscode.commands.registerCommand('rsvelte.restartServer', restart),
 		vscode.commands.registerCommand('rsvelte.showOutputChannel', () => output.show()),
+		// The Svelte extension closes tags itself, and both would write the end tag.
+		...(vscode.extensions.getExtension('svelte.svelte-vscode') === undefined
+			? [closeTags(clientOf)]
+			: []),
 		vscode.workspace.onDidChangeWorkspaceFolders(restart),
 		vscode.workspace.onDidChangeConfiguration((event) => {
 			if (
 				event.affectsConfiguration('rsvelte.enable') ||
-				event.affectsConfiguration('rsvelte.path')
+				event.affectsConfiguration('rsvelte.path') ||
+				event.affectsConfiguration('rsvelte.typescript')
 			)
 				void restart();
 		}),
@@ -44,6 +52,14 @@ function restart(): Promise<void> {
 		// A failed start must not stop every later one.
 		.catch((error: unknown) => output.error(`rsvelte did not start: ${String(error)}`));
 	return queue;
+}
+
+/** The running client whose folder holds `document`. */
+function clientOf(document: vscode.TextDocument): LanguageClient | undefined {
+	return clients.find((client) => {
+		const folder = client.clientOptions.workspaceFolder?.uri.fsPath;
+		return folder !== undefined && document.uri.fsPath.startsWith(folder + path.sep);
+	});
 }
 
 async function stop(): Promise<void> {
@@ -72,10 +88,18 @@ async function serve({
 	folder: vscode.WorkspaceFolder;
 	program: string;
 }): Promise<LanguageClient | undefined> {
+	const setting = vscode.workspace
+		.getConfiguration('rsvelte', folder)
+		.get<Setting>('typescript', 'auto');
+	const svelte = vscode.extensions.getExtension('svelte.svelte-vscode') !== undefined;
 	const client = new LanguageClient(
 		'rsvelte',
 		`rsvelte (${folder.name})`,
-		{ command: program, args: ['lsp'], options: { cwd: folder.uri.fsPath } },
+		{
+			command: program,
+			args: ['lsp', ...typescriptArguments(setting, svelte)],
+			options: { cwd: folder.uri.fsPath },
+		},
 		{
 			documentSelector: LANGUAGES.map((language) => ({
 				scheme: 'file',

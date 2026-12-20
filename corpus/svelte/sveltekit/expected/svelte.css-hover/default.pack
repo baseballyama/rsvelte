@@ -1,0 +1,1314 @@
+# rsvelte pack 1
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	hover.txt
+
+=== 0 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	hover.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	hover.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	hover.txt
+
+=== 0 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	hover.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	hover.txt
+
+=== 151 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	hover.txt
+8:1 8:1-8:4 marked 1297b14c6c127d6d
+8:4 8:1-8:4 marked 1297b14c6c127d6d
+9:2 9:2-9:29 markdown 4ce119a38252a035
+9:18 9:2-9:29 markdown 4ce119a38252a035
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	hover.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	hover.txt
+
+=== 0 packages/enhanced-img/test/Input.svelte	hover.txt
+
+=== 0 packages/enhanced-img/test/Output.svelte	hover.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	hover.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	hover.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	hover.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	hover.txt
+
+=== 0 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	hover.txt
+
+=== 0 packages/kit/src/runtime/components/error.svelte	hover.txt
+
+=== 0 packages/kit/src/runtime/components/layout.svelte	hover.txt
+
+=== 0 packages/kit/src/runtime/components/root.svelte	hover.txt
+
+=== 981 packages/kit/test/apps/async/src/routes/+error.svelte	hover.txt
+17:1 17:1-17:3 marked 709ceeef6079642c
+17:3 17:1-17:3 marked 709ceeef6079642c
+18:1 18:1-18:2 marked e4176e62aa86f829
+18:2 18:1-18:2 marked e4176e62aa86f829
+19:2 19:2-19:16 markdown 32217843fc8d8176
+19:8 19:2-19:16 markdown 32217843fc8d8176
+22:1 22:1-22:3 marked 709ceeef6079642c
+22:3 22:1-22:3 marked 709ceeef6079642c
+23:2 23:2-23:18 markdown f5d87eb78f886392
+23:11 23:2-23:18 markdown f5d87eb78f886392
+24:2 24:2-24:18 markdown 84ea4dcc11995a85
+24:13 24:2-24:18 markdown 84ea4dcc11995a85
+25:2 25:2-25:21 markdown 32217843fc8d8176
+25:8 25:2-25:21 markdown 32217843fc8d8176
+26:2 26:2-26:12 markdown 8e6072be2336815a
+26:7 26:2-26:12 markdown 8e6072be2336815a
+29:1 29:1-29:2 marked e4176e62aa86f829
+29:2 29:1-29:2 marked e4176e62aa86f829
+30:2 30:2-30:18 markdown 32217843fc8d8176
+30:8 30:2-30:18 markdown 32217843fc8d8176
+34:2 34:2-34:4 marked f97cd8049d24512f
+34:4 34:2-34:4 marked f97cd8049d24512f
+35:3 35:3-35:17 markdown f5d87eb78f886392
+35:12 35:3-35:17 markdown f5d87eb78f886392
+
+=== 0 packages/kit/test/apps/async/src/routes/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/fork/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	hover.txt
+
+=== 585 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	hover.txt
+34:1 34:1-34:6 marked dc4816bc52edf02c
+34:6 34:1-34:6 marked dc4816bc52edf02c
+35:2 35:2-35:15 markdown 9c48a48d1ce19a1f
+35:9 35:2-35:15 markdown 9c48a48d1ce19a1f
+36:2 36:2-36:24 markdown acf020595c8fad10
+36:16 36:2-36:24 markdown acf020595c8fad10
+37:2 37:2-37:18 markdown 9b5b93cc6befd3e1
+37:11 37:2-37:18 markdown 9b5b93cc6befd3e1
+38:2 38:2-38:14 markdown 8f5b6e8f47444608
+38:5 38:2-38:14 markdown 8f5b6e8f47444608
+39:2 39:2-39:17 markdown c5cde87b0f1ea3bd
+39:9 39:2-39:17 markdown c5cde87b0f1ea3bd
+40:2 40:2-40:18 markdown 9658abd1483a3653
+40:12 40:2-40:18 markdown 9658abd1483a3653
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	hover.txt
+
+=== 165 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	hover.txt
+14:1 14:1-14:22 marked 710aa4676ecae122
+14:22 14:1-14:22 marked 710aa4676ecae122
+15:2 15:2-15:24 markdown d7ed7b708bc8a5e3
+15:9 15:2-15:24 markdown d7ed7b708bc8a5e3
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	hover.txt
+
+=== 981 packages/kit/test/apps/basics/src/routes/+error.svelte	hover.txt
+13:1 13:1-13:3 marked 709ceeef6079642c
+13:3 13:1-13:3 marked 709ceeef6079642c
+14:1 14:1-14:2 marked e4176e62aa86f829
+14:2 14:1-14:2 marked e4176e62aa86f829
+15:2 15:2-15:16 markdown 32217843fc8d8176
+15:8 15:2-15:16 markdown 32217843fc8d8176
+18:1 18:1-18:3 marked 709ceeef6079642c
+18:3 18:1-18:3 marked 709ceeef6079642c
+19:2 19:2-19:18 markdown f5d87eb78f886392
+19:11 19:2-19:18 markdown f5d87eb78f886392
+20:2 20:2-20:18 markdown 84ea4dcc11995a85
+20:13 20:2-20:18 markdown 84ea4dcc11995a85
+21:2 21:2-21:21 markdown 32217843fc8d8176
+21:8 21:2-21:21 markdown 32217843fc8d8176
+22:2 22:2-22:12 markdown 8e6072be2336815a
+22:7 22:2-22:12 markdown 8e6072be2336815a
+25:1 25:1-25:2 marked e4176e62aa86f829
+25:2 25:1-25:2 marked e4176e62aa86f829
+26:2 26:2-26:18 markdown 32217843fc8d8176
+26:8 26:2-26:18 markdown 32217843fc8d8176
+30:2 30:2-30:4 marked f97cd8049d24512f
+30:4 30:2-30:4 marked f97cd8049d24512f
+31:3 31:3-31:17 markdown f5d87eb78f886392
+31:12 31:3-31:17 markdown f5d87eb78f886392
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	hover.txt
+
+=== 557 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	hover.txt
+4:1 4:1-4:14 marked df05b1e1374b868f
+4:14 4:1-4:14 marked df05b1e1374b868f
+5:2 5:2-5:23 markdown 4ce119a38252a035
+5:18 5:2-5:23 markdown 4ce119a38252a035
+6:2 6:2-6:15 markdown 9c48a48d1ce19a1f
+6:9 6:2-6:15 markdown 9c48a48d1ce19a1f
+7:2 7:2-7:24 markdown acf020595c8fad10
+7:16 7:2-7:24 markdown acf020595c8fad10
+10:1 10:1-10:2 marked 752249fee61cf0df
+10:2 10:1-10:2 marked 752249fee61cf0df
+11:2 11:2-11:16 markdown 9c48a48d1ce19a1f
+11:9 11:2-11:16 markdown 9c48a48d1ce19a1f
+12:2 12:2-12:14 markdown 32217843fc8d8176
+12:8 12:2-12:14 markdown 32217843fc8d8176
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	hover.txt
+
+=== 828 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	hover.txt
+16:1 16:1-16:14 marked df05b1e1374b868f
+16:14 16:1-16:14 marked df05b1e1374b868f
+17:2 17:2-17:23 markdown 4ce119a38252a035
+17:18 17:2-17:23 markdown 4ce119a38252a035
+18:2 18:2-18:15 markdown 9c48a48d1ce19a1f
+18:9 18:2-18:15 markdown 9c48a48d1ce19a1f
+19:2 19:2-19:24 markdown acf020595c8fad10
+19:16 19:2-19:24 markdown acf020595c8fad10
+22:1 22:1-22:2 marked 752249fee61cf0df
+22:2 22:1-22:2 marked 752249fee61cf0df
+23:2 23:2-23:16 markdown 9c48a48d1ce19a1f
+23:9 23:2-23:16 markdown 9c48a48d1ce19a1f
+24:2 24:2-24:14 markdown 32217843fc8d8176
+24:8 24:2-24:14 markdown 32217843fc8d8176
+27:1 27:1-27:4 marked 71a44b0552fa651c
+27:4 27:1-27:4 marked 71a44b0552fa651c
+28:2 28:2-28:27 markdown 4ce119a38252a035
+28:18 28:2-28:27 markdown 4ce119a38252a035
+29:2 29:2-29:15 markdown 3afd81d167474656
+29:8 29:2-29:15 markdown 3afd81d167474656
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	hover.txt
+
+=== 151 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	hover.txt
+7:1 7:1-7:3 marked 709ceeef6079642c
+7:3 7:1-7:3 marked 709ceeef6079642c
+8:2 8:2-8:20 markdown 7c07cbf22aac3117
+8:13 8:2-8:20 markdown 7c07cbf22aac3117
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	hover.txt
+
+=== 165 packages/kit/test/apps/basics/src/routes/css/+page.svelte	hover.txt
+18:1 18:1-18:13 marked e9f2295f5f45b85d
+18:13 18:1-18:13 marked e9f2295f5f45b85d
+19:2 19:2-19:13 markdown 8e6072be2336815a
+19:7 19:2-19:13 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	hover.txt
+
+=== 150 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	hover.txt
+3:1 3:1-3:2 marked e4176e62aa86f829
+3:2 3:1-3:2 marked e4176e62aa86f829
+4:2 4:2-4:13 markdown 8e6072be2336815a
+4:7 4:2-4:13 markdown 8e6072be2336815a
+
+=== 150 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	hover.txt
+3:1 3:1-3:3 marked 709ceeef6079642c
+3:3 3:1-3:3 marked 709ceeef6079642c
+4:2 4:2-4:15 markdown 8e6072be2336815a
+4:7 4:2-4:15 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/env/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	hover.txt
+
+=== 156 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	hover.txt
+9:1 9:1-9:3 marked 709ceeef6079642c
+9:3 9:1-9:3 marked 709ceeef6079642c
+10:2 10:2-10:13 markdown 8e6072be2336815a
+10:7 10:2-10:13 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	hover.txt
+
+=== 150 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	hover.txt
+3:1 3:1-3:2 marked e4176e62aa86f829
+3:2 3:1-3:2 marked e4176e62aa86f829
+4:2 4:2-4:12 markdown 8e6072be2336815a
+4:7 4:2-4:12 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	hover.txt
+
+=== 156 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	hover.txt
+9:1 9:1-9:3 marked 709ceeef6079642c
+9:3 9:1-9:3 marked 709ceeef6079642c
+10:2 10:2-10:13 markdown 8e6072be2336815a
+10:7 10:2-10:13 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	hover.txt
+
+=== 150 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	hover.txt
+5:1 5:1-5:3 marked 709ceeef6079642c
+5:3 5:1-5:3 marked 709ceeef6079642c
+6:2 6:2-6:12 markdown 8e6072be2336815a
+6:7 6:2-6:12 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	hover.txt
+
+=== 316 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	hover.txt
+6:1 6:1-6:11 marked ba4729d635342b56
+6:11 6:1-6:11 marked ba4729d635342b56
+7:2 7:2-7:19 markdown a01e9ee13082d9b0
+7:12 7:2-7:19 markdown a01e9ee13082d9b0
+10:1 10:1-10:8 marked 50e7004c4113ec6b
+10:8 10:1-10:8 marked 50e7004c4113ec6b
+11:2 11:2-11:16 markdown 3afd81d167474656
+11:8 11:2-11:16 markdown 3afd81d167474656
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	hover.txt
+
+=== 201 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	hover.txt
+11:1 11:1-11:9 marked 86c53b098764197a
+11:2 11:1-11:9 marked 86c53b098764197a
+11:9 11:1-11:9 marked 86c53b098764197a
+12:2 12:2-12:12 markdown 8e6072be2336815a
+12:7 12:2-12:12 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	hover.txt
+
+=== 557 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	hover.txt
+4:1 4:1-4:14 marked df05b1e1374b868f
+4:14 4:1-4:14 marked df05b1e1374b868f
+5:2 5:2-5:23 markdown 4ce119a38252a035
+5:18 5:2-5:23 markdown 4ce119a38252a035
+6:2 6:2-6:15 markdown 9c48a48d1ce19a1f
+6:9 6:2-6:15 markdown 9c48a48d1ce19a1f
+7:2 7:2-7:24 markdown acf020595c8fad10
+7:16 7:2-7:24 markdown acf020595c8fad10
+10:1 10:1-10:2 marked 752249fee61cf0df
+10:2 10:1-10:2 marked 752249fee61cf0df
+11:2 11:2-11:16 markdown 9c48a48d1ce19a1f
+11:9 11:2-11:16 markdown 9c48a48d1ce19a1f
+12:2 12:2-12:14 markdown 32217843fc8d8176
+12:8 12:2-12:14 markdown 32217843fc8d8176
+
+=== 0 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	hover.txt
+
+=== 150 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	hover.txt
+4:1 4:1-4:7 marked eb3db65fc482de50
+4:7 4:1-4:7 marked eb3db65fc482de50
+5:2 5:2-5:15 markdown 8e6072be2336815a
+5:7 5:2-5:15 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	hover.txt
+
+=== 150 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	hover.txt
+3:1 3:1-3:2 marked e4176e62aa86f829
+3:2 3:1-3:2 marked e4176e62aa86f829
+4:2 4:2-4:13 markdown 8e6072be2336815a
+4:7 4:2-4:13 markdown 8e6072be2336815a
+
+=== 150 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	hover.txt
+3:1 3:1-3:2 marked e4176e62aa86f829
+3:2 3:1-3:2 marked e4176e62aa86f829
+4:2 4:2-4:12 markdown 8e6072be2336815a
+4:7 4:2-4:12 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/options-2/src/routes/+error.svelte	hover.txt
+
+=== 163 packages/kit/test/apps/options-2/src/routes/+page.svelte	hover.txt
+12:1 12:1-12:2 marked 752249fee61cf0df
+12:2 12:1-12:2 marked 752249fee61cf0df
+13:2 13:2-13:23 markdown 10677f3eb6f1efb5
+13:17 13:2-13:23 markdown 10677f3eb6f1efb5
+
+=== 151 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	hover.txt
+5:1 5:1-5:3 marked 709ceeef6079642c
+5:3 5:1-5:3 marked 709ceeef6079642c
+6:2 6:2-6:20 markdown 7c07cbf22aac3117
+6:13 6:2-6:20 markdown 7c07cbf22aac3117
+
+=== 0 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	hover.txt
+
+=== 162 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	hover.txt
+10:1 10:1-10:2 marked e4176e62aa86f829
+10:2 10:1-10:2 marked e4176e62aa86f829
+11:2 11:2-11:12 markdown 8e6072be2336815a
+11:7 11:2-11:12 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	hover.txt
+
+=== 151 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	hover.txt
+3:1 3:1-3:3 marked 709ceeef6079642c
+3:3 3:1-3:3 marked 709ceeef6079642c
+4:2 4:2-4:25 markdown 4ce119a38252a035
+4:18 4:2-4:25 markdown 4ce119a38252a035
+
+=== 0 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	hover.txt
+
+=== 159 packages/kit/test/apps/options-3/src/routes/+layout.svelte	hover.txt
+9:1 9:1-9:12 marked df05b1e1374b868f
+9:12 9:1-9:12 marked df05b1e1374b868f
+10:2 10:2-10:13 markdown 8e6072be2336815a
+10:7 10:2-10:13 markdown 8e6072be2336815a
+
+=== 0 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/components/Message.svelte	hover.txt
+
+=== 150 packages/kit/test/apps/options/source/components/SharedCSS.svelte	hover.txt
+5:1 5:1-5:2 marked e4176e62aa86f829
+5:2 5:1-5:2 marked e4176e62aa86f829
+6:2 6:2-6:13 markdown 8e6072be2336815a
+6:7 6:2-6:13 markdown 8e6072be2336815a
+
+=== 314 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	hover.txt
+3:1 3:1-3:13 marked fb09c9eeab3ba9d1
+3:13 3:1-3:13 marked fb09c9eeab3ba9d1
+4:2 4:2-4:14 markdown 17e4e10758d72b88
+4:7 4:2-4:14 markdown 17e4e10758d72b88
+5:2 5:2-5:15 markdown 3afd81d167474656
+5:8 5:2-5:15 markdown 3afd81d167474656
+6:2 6:2-6:1950 markdown 9658abd1483a3653
+6:12 6:2-6:1950 markdown 9658abd1483a3653
+
+=== 0 packages/kit/test/apps/options/source/pages/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/error/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	hover.txt
+
+=== 163 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	hover.txt
+13:1 13:1-13:2 marked e4176e62aa86f829
+13:2 13:1-13:2 marked e4176e62aa86f829
+14:2 14:2-14:51 markdown 7c07cbf22aac3117
+14:13 14:2-14:51 markdown 7c07cbf22aac3117
+
+=== 162 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	hover.txt
+15:1 15:1-15:3 marked 709ceeef6079642c
+15:3 15:1-15:3 marked 709ceeef6079642c
+16:2 16:2-16:12 markdown 8e6072be2336815a
+16:7 16:2-16:12 markdown 8e6072be2336815a
+
+=== 150 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	hover.txt
+3:1 3:1-3:2 marked e4176e62aa86f829
+3:2 3:1-3:2 marked e4176e62aa86f829
+4:2 4:2-4:13 markdown 8e6072be2336815a
+4:7 4:2-4:13 markdown 8e6072be2336815a
+
+=== 229 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	hover.txt
+3:1 3:1-3:2 marked e4176e62aa86f829
+3:2 3:1-3:2 marked e4176e62aa86f829
+4:2 4:2-4:13 markdown 8e6072be2336815a
+4:7 4:2-4:13 markdown 8e6072be2336815a
+5:2 5:2-5:17 markdown f5d87eb78f886392
+5:11 5:2-5:17 markdown f5d87eb78f886392
+
+=== 150 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	hover.txt
+3:1 3:1-3:4 marked 71a44b0552fa651c
+3:4 3:1-3:4 marked 71a44b0552fa651c
+4:2 4:2-4:13 markdown 8e6072be2336815a
+4:7 4:2-4:13 markdown 8e6072be2336815a
+
+=== 319 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	hover.txt
+8:1 8:1-8:4 marked 71a44b0552fa651c
+8:4 8:1-8:4 marked 71a44b0552fa651c
+9:2 9:2-9:35 markdown 9658abd1483a3653
+9:12 9:2-9:35 markdown 9658abd1483a3653
+10:2 10:2-10:15 markdown 3afd81d167474656
+10:8 10:2-10:15 markdown 3afd81d167474656
+11:2 11:2-11:14 markdown 17e4e10758d72b88
+11:7 11:2-11:14 markdown 17e4e10758d72b88
+
+=== 307 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	hover.txt
+3:1 3:1-3:2 marked e4176e62aa86f829
+3:2 3:1-3:2 marked e4176e62aa86f829
+4:2 4:2-4:28 markdown 9658abd1483a3653
+4:12 4:2-4:28 markdown 9658abd1483a3653
+5:2 5:2-5:15 markdown 3afd81d167474656
+5:8 5:2-5:15 markdown 3afd81d167474656
+6:2 6:2-6:14 markdown 17e4e10758d72b88
+6:7 6:2-6:14 markdown 17e4e10758d72b88
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/performance/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/slash/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	hover.txt
+
+=== 60 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/+layout.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	hover.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	hover.txt
+
+=== 0 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	hover.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	hover.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	hover.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	hover.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	hover.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	hover.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	hover.txt
+
+=== 0 packages/package/test/watch/expected/post-error.svelte	hover.txt
+
+=== 0 playgrounds/basic/src/routes/+page.svelte	hover.txt
+

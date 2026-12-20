@@ -1,0 +1,1297 @@
+# rsvelte pack 1
+=== 2 docs/src/App.svelte	folding.json
+[]
+=== 2 docs/src/components/ComponentTocLabel.svelte	folding.json
+[]
+=== 2 docs/src/components/HomePageActions.svelte	folding.json
+[]
+=== 2 docs/src/pages/[...404].svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Accordion/BatchDisableAccordion.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Accordion/ExpandableAccordion.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/BadgeIndicator/FormattedCount.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Breadcrumbs/Breadcrumbs.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Breakpoint/Breakpoint.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Breakpoint/BreakpointObserver.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Button/AdjacentIconOnlyButtons.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Button/ProgrammaticFocus.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Button/SelectedIconOnlyButton.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Checkbox/CheckboxGroupReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Checkbox/CheckboxReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Checkbox/MultipleCheckboxes.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ClickableTile/ReactiveClickableTile.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetAsync.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetCustomText.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetDisabledMulti.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetExpanded.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetFeedback.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetHideButtons.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetHideCopyButton.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetHideShowMore.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetInModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetMultiLine.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetOverride.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetPortalTooltip.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetRowCounts.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetSyntaxHighlight.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipAlignment.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetTooltipPosition.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CodeSnippet/CodeSnippetWrapText.svelte	folding.json
+[]
+=== 31 docs/src/pages/framed/CodeSnippet/HiddenCodeSnippet.svelte	folding.json
+[{"startLine":26,"endLine":27}]
+=== 2 docs/src/pages/framed/ComboBox/AllowCustomValue.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/ClearFilterOnOpen.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/ComboBoxClear.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/ComboBoxHighlightMatch.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/ComboBoxPortalMenu.svelte	folding.json
+[]
+=== 31 docs/src/pages/framed/ComboBox/ComboBoxSlot.svelte	folding.json
+[{"startLine":28,"endLine":29}]
+=== 2 docs/src/pages/framed/ComboBox/FilterableComboBox.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/FilterableComboBoxCustomLabel.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/ReactiveComboBox.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/ScrollEndComboBox.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/TypeaheadComboBox.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/TypeaheadCustomFilter.svelte	folding.json
+[]
+=== 31 docs/src/pages/framed/ComboBox/VirtualizeItemHeight.svelte	folding.json
+[{"startLine":32,"endLine":33}]
+=== 2 docs/src/pages/framed/ComboBox/VirtualizeOverscan.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ComboBox/VirtualizeThreshold.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContentSwitcher/ContentSwitcherConditional.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContentSwitcher/ContentSwitcherReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenu.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenuNested.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenuOptionProps.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenuPreventDefault.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenuRadioGroupNested.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenuSelectableNested.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenuTarget.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ContextMenu/ContextMenuTargets.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CopyButton/CopyButtonAsync.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CopyButton/CopyButtonInModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CopyButton/CopyButtonOverride.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CopyButton/CopyButtonPortalTooltip.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CopyInput/CopyInputAsync.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CopyInput/CopyInputInModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/CopyInput/CopyInputPortalTooltip.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableAppendColumns.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableColumnVisibility.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableCustomCellRowState.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableEditableCells.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableEditableCellsRefreshCells.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableExpandIcon.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableExpandableZebra.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableExport.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableFilterMode.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableFooter.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableHeaderWidth.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableNonExpandableRows.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableNonSelectableRows.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTablePagination.svelte	folding.json
+[]
+=== 61 docs/src/pages/framed/DataTable/DataTableRowClass.svelte	folding.json
+[{"startLine":76,"endLine":77},{"startLine":80,"endLine":81}]
+=== 2 docs/src/pages/framed/DataTable/DataTableSortPreventDefault.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/DataTableSortProp.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/StickyHeaderMaxHeight.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/VirtualizeMaxVisibleRows.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DataTable/VirtualizeOverscan.svelte	folding.json
+[]
+=== 31 docs/src/pages/framed/DataTable/VirtualizeRowHeight.svelte	folding.json
+[{"startLine":42,"endLine":43}]
+=== 2 docs/src/pages/framed/DataTable/VirtualizedDataTable.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerAllowInput.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerCalendarInstance.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerCloseOnSelect.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerCustomFormat.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerDialog.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerDisableAnimation.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerFlatpickrProps.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerLocale.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerMinMax.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerMonth.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerMonthCustomFormat.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerMonthProgrammatic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerNonEnglishLocale.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerPopover.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerProgrammatic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerRange.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerSingle.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerYear.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/DatePicker/DatePickerYearProgrammatic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Dialog/Dialog.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Dialog/DialogCloseTriggers.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Dialog/DialogPreventOutsideClick.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Dialog/ModalDialog.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Disclosure/ReactiveDisclosure.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Dropdown/DropdownPortalMenu.svelte	folding.json
+[]
+=== 31 docs/src/pages/framed/Dropdown/DropdownSlot.svelte	folding.json
+[{"startLine":28,"endLine":29}]
+=== 2 docs/src/pages/framed/Dropdown/ScrollToSelected.svelte	folding.json
+[]
+=== 31 docs/src/pages/framed/Dropdown/VirtualizeItemHeight.svelte	folding.json
+[{"startLine":27,"endLine":28}]
+=== 2 docs/src/pages/framed/Dropdown/VirtualizeOverscan.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Dropdown/VirtualizeThreshold.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ExpandableTile/ExpandableTileReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderClearFiles.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderDropContainerValidation.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderMaxFileSize.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesCustom.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderOrderFilesPrepend.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderPerFileStatus.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderPreventDuplicate.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FileUploader/FileUploaderProgrammaticInputAccess.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalBasic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalDialog.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalDirection.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicAlign.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalIntrinsicWidth.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalOverflow.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalPopover.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FloatingPortal/FloatingPortalSlotDirection.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/FluidForm/FluidFormModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/AspectRatioColumns.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/CondensedGrid.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/FullWidthGrid.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/Grid.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/NarrowGrid.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/OffsetColumns.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/PaddedGrid.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Grid/ResponsiveGrid.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ImageLoader/ProgrammaticImageLoader.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/InlineNotification/InlineNotificationReusable.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Loading/Loading.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuBasic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuDirection.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuIntrinsicAlign.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuIntrinsicWidth.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuItemDanger.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuItemDividers.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuItemIcons.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuItemNested.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuItemShortcuts.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuScrollable.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuSizeLarge.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Menu/MenuSizeMedium.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MenuButton/MenuButtonKeepOpen.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MenuButton/MenuButtonRadioGroup.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MenuButton/MenuButtonScrollable.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/3ButtonComposedModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/3ButtonModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ComposedModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ComposedModalHideCloseButton.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ComposedModalPreventClose.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ComposedModalPrimaryButtonLoading.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/DangerComposedModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/DangerModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/FullWidthComposedModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/FullWidthModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/Modal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalButtonWithIcon.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalCustomFocus.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalExtraSmall.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalHideCloseButton.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalLarge.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalMultiple.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalPreventClose.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalPreventOutsideClick.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalPrimaryButtonLoading.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalScrollingContent.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalSmall.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalWithDropdowns.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ModalWithForm.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/PassiveModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Modal/ProgressModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MultiSelect/MultiSelectFuzzyFilter.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MultiSelect/MultiSelectHighlightMatch.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MultiSelect/MultiSelectPortalMenu.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MultiSelect/MultiSelectSelectAll.svelte	folding.json
+[]
+=== 61 docs/src/pages/framed/MultiSelect/MultiSelectSlot.svelte	folding.json
+[{"startLine":28,"endLine":29},{"startLine":32,"endLine":33}]
+=== 2 docs/src/pages/framed/MultiSelect/MultiSelectSortedItems.svelte	folding.json
+[]
+=== 61 docs/src/pages/framed/MultiSelect/VirtualizeItemHeight.svelte	folding.json
+[{"startLine":28,"endLine":29},{"startLine":32,"endLine":33}]
+=== 2 docs/src/pages/framed/MultiSelect/VirtualizeOverscan.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/MultiSelect/VirtualizeThreshold.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueueBasic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueueDeduplication.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueueMax.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueueOffsets.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueuePersistent.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueuePosition.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueueRemove.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NotificationQueue/NotificationQueueUpdate.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NumberInput/NumberInputDecimal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NumberInput/NumberInputEmpty.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/NumberInput/NumberInputStepperEvents.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/OverflowMenu/OverflowMenuCancelableClose.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/OverflowMenu/OverflowMenuPortalMenu.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/OverflowMenu/OverflowMenuPreventDefault.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/OverflowMenu/OverflowMenuScrollable.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Pagination/PageWindow.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/PaginationNav/PaginationNavReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/PasswordInput/ResetPasswordModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/PinCodeInput/PinCodeInputBindable.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/PinCodeInput/PinCodeInputProgrammatic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/PinCodeInput/PinCodeInputUx.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Popover/WithButton.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Portal/BasicPortal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Portal/ComposedModalPortal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Portal/CustomTagPortal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Portal/CustomTargetPortal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Portal/ModalPortal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Portal/MultiplePortals.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ProgressIndicator/ProgrammaticProgressIndicator.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RadioButton/RadioButtonReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RadioButton/RadioButtonStandalone.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RadioTile/RadioTileReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RadioTile/RadioTileReactiveOneWay.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RecursiveList/RecursiveList.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RecursiveList/RecursiveListExpressive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RecursiveList/RecursiveListFlatArray.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RecursiveList/RecursiveListOrdered.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RecursiveList/RecursiveListOrderedNative.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/RecursiveList/RecursiveListStableKeys.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Search/SearchExpandableReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Search/SearchReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/CustomFilter.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/CustomFuzzyOptions.svelte	folding.json
+[]
+=== 31 docs/src/pages/framed/SearchMenu/CustomHighlight.svelte	folding.json
+[{"startLine":47,"endLine":49}]
+=== 2 docs/src/pages/framed/SearchMenu/DefaultSearchMenu.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/DisabledItems.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/GroupedResults.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/RecentSearches.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/SearchInputSkeleton.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/SizeDecoupled.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/SizeExtraLarge.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/SizeExtraSmall.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/SizeLarge.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/SizeSmall.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SearchMenu/SkeletonState.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Select/SelectReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SelectableTile/SelectableTileReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SelectableTile/SelectableTileReactiveOneWay.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/SessionStorage/SessionStorageObject.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Stack/StackHorizontalGap.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Stack/StackVerticalGap.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/StructuredList/StructuredListMultiSelect.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsConditional.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsDismissible.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsDismissibleContainer.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsDismissibleIcons.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsNavigation.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsOverflow.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsOverflowContainer.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsOverflowDismissible.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsOverflowIconOnly.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsOverflowTall.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tabs/TabsVerticalOverflow.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tag/SelectableTagIconReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tag/SelectableTagReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TagSet/TagSetCustomOverflowTooltip.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TagSet/TagSetDismissible.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TagSet/TagSetGap.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TagSet/TagSetMaxVisible.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TagSet/TagSetMultiline.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TagSet/TagSetOverflow.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/Theme.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemeDropdown.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemeDropdownCustom.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemePersist.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemeSelect.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemeSelectCustom.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemeToggle.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemeToggleCustom.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Theme/ThemeTokens.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/ToastNotification/ToastNotificationReusable.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Toggle/ToggleReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Toggletip/ToggletipModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Toggletip/ToggletipReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Toolbar/ToolbarSearchClear.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Toolbar/ToolbarSearchReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tooltip/TooltipModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/Tooltip/TooltipReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionEvents.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TooltipDefinition/TooltipDefinitionReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TooltipIcon/TooltipIconModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TooltipIcon/TooltipIconReactive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeView.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewActive.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewAutoCollapse.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewCheckbox.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewCheckboxCompact.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewCheckboxIndependent.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewCollapseAll.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewCollapseNodes.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewCompact.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewEvents.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewExpandAll.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewExpandNodes.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewExpanded.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewFilterById.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewFilterNodes.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewIcons.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewInlineEditing.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewLazyLoad.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewLinks.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewMultiselectDeep.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewMultiselectNode.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewMultiselectShallow.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewPerformance.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewShowNode.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewShowNodeOptions.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewSlot.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/TreeView/TreeViewVirtualizeLazy.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/Header.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderMultipleSwitcher.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderNav.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderNavClassic.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderNavCustomBreakpoint.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderNavExternalLinks.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderNavFixed.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderNavRail.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderSearchMenu.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderSideNavItems.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderSwitcher.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderUtilities.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderWithModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/HeaderWithToast.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/PersistedHamburgerMenu.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/ProfileMenu.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/ProfileMenuDefaultAvatar.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UIShell/ProfileMenuSimple.svelte	folding.json
+[]
+=== 2 docs/src/pages/framed/UserAvatar/UserAvatarModal.svelte	folding.json
+[]
+=== 2 docs/src/pages/index.svelte	folding.json
+[]
+=== 2 e2e/fixtures/AccordionFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/AccordionNestedFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/BreadcrumbFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/BreakpointFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ButtonFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/CheckboxFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/CheckboxGroupFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ClickableTileFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ComboBoxFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ComboButtonFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ComposedModalFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ContainedListFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ContentSwitcherFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ContextMenuFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/CopyButtonFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/DataTableFixture.svelte	folding.json
+[]
+=== 31 e2e/fixtures/DataTableOverflowMenuFixture.svelte	folding.json
+[{"startLine":69,"endLine":72}]
+=== 2 e2e/fixtures/DataTableVirtualFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/DatePickerFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/DatePickerTopLayerFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/DialogFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/DropdownFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ExpandableTileFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/FileUploaderAdvancedFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/FileUploaderFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/FloatingPortalDialogFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/FloatingPortalFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/FloatingPortalIntrinsicFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/FloatingPortalPopoverFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/InlineNotificationFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ItemsResyncFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/LinkFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/LocalStorageFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/MenuButtonFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ModalFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ModalWithDropdownsFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/MultiSelectFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/NotificationQueueFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/NumberInputFixture.svelte	folding.json
+[]
+=== 31 e2e/fixtures/OverflowMenuFixture.svelte	folding.json
+[{"startLine":28,"endLine":32}]
+=== 2 e2e/fixtures/PaginationFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/PaginationNavFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/PasswordInputFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/PinCodeInputFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/PopoverFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/PortalFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ProgressIndicatorFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/RadioButtonGroupFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/RadioTileFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/RangeSliderFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/SearchFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/SearchMenuFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/SelectFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/SelectableTileFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/SessionStorageFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/SliderFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/StructuredListFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TabsFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TabsOverflowFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TagFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TextAreaFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TextInputFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ThemeFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TimePickerFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ToastNotificationFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/ToggleFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TooltipDefinitionFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TooltipDefinitionModalFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TooltipFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TooltipIconFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TooltipIconModalFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TooltipIconReactiveFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TooltipNarrowContainerFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TreeViewFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TreeViewMultiselectFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/TreeViewVirtualizeFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/UIShellFixture.svelte	folding.json
+[]
+=== 2 e2e/fixtures/UserAvatarGroupFixture.svelte	folding.json
+[]
+=== 2 examples/rollup/src/App.svelte	folding.json
+[]
+=== 2 examples/sveltekit/src/routes/+layout.svelte	folding.json
+[]
+=== 2 examples/sveltekit/src/routes/+page.svelte	folding.json
+[]
+=== 2 examples/vite/src/App.svelte	folding.json
+[]
+=== 2 src/ContextMenu/ContextMenuDivider.svelte	folding.json
+[]
+=== 2 src/UIShell/HeaderPanelDivider.svelte	folding.json
+[]
+=== 2 src/UIShell/HeaderPanelLinks.svelte	folding.json
+[]
+=== 2 src/UIShell/HeaderUtilities.svelte	folding.json
+[]
+=== 2 src/UIShell/ProfileMenuDivider.svelte	folding.json
+[]
+=== 2 src/UIShell/SideNavItems.svelte	folding.json
+[]
+=== 2 tests/Accordion/Accordion.disabled.test.svelte	folding.json
+[]
+=== 2 tests/Accordion/Accordion.programmatic.test.svelte	folding.json
+[]
+=== 2 tests/Accordion/Accordion.single.test.svelte	folding.json
+[]
+=== 2 tests/AspectRatio/AspectRatio.test.svelte	folding.json
+[]
+=== 2 tests/BadgeIndicator/BadgeIndicator.test.svelte	folding.json
+[]
+=== 2 tests/Box/Box.test.svelte	folding.json
+[]
+=== 2 tests/Breadcrumb/Breadcrumb.ariaCurrent.test.svelte	folding.json
+[]
+=== 2 tests/Breadcrumb/Breadcrumb.labelText.test.svelte	folding.json
+[]
+=== 2 tests/Breadcrumb/Breadcrumb.noTrailingSlash.test.svelte	folding.json
+[]
+=== 2 tests/Breadcrumb/Breadcrumb.size.test.svelte	folding.json
+[]
+=== 2 tests/Breadcrumb/Breadcrumb.skeleton-sm.test.svelte	folding.json
+[]
+=== 2 tests/Breadcrumb/Breadcrumb.skeleton.test.svelte	folding.json
+[]
+=== 2 tests/Breadcrumb/Breadcrumb.test.svelte	folding.json
+[]
+=== 2 tests/Breakpoint/Breakpoints.test.svelte	folding.json
+[]
+=== 2 tests/Button/Button.test.svelte	folding.json
+[]
+=== 2 tests/Button/ButtonPortalAdjacent.test.svelte	folding.json
+[]
+=== 2 tests/Button/HeaderGlobalActionPortal.test.svelte	folding.json
+[]
+=== 2 tests/Checkbox/Checkbox.skeleton.test.svelte	folding.json
+[]
+=== 2 tests/Checkbox/Checkbox.slot.test.svelte	folding.json
+[]
+=== 2 tests/Checkbox/CheckboxGroupStaticSelected.test.svelte	folding.json
+[]
+=== 2 tests/Checkbox/CheckboxReadonlyChange.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetCopyButton.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetCustomEvents.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetExpandable.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetExpandedByDefault.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetInline.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetMultiline.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetRestPropsButton.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetRestPropsSingle.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetRestPropsSpan.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetWithCustomCopyText.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetWithHideShowMore.test.svelte	folding.json
+[]
+=== 2 tests/CodeSnippet/CodeSnippetWithWrapText.test.svelte	folding.json
+[]
+=== 2 tests/ComboBox/ComboBox.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/ComboBox/ComboBox.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/ComboBox/ComboBox.slot.test.svelte	folding.json
+[]
+=== 2 tests/ComboBox/ComboBoxDuplicateIds.test.svelte	folding.json
+[]
+=== 2 tests/ComboBox/ComboBoxGenerics.test.svelte	folding.json
+[]
+=== 2 tests/ComboBox/ComboBoxIconSlots.test.svelte	folding.json
+[]
+=== 2 tests/ComboBox/ComboBoxItemIcon.test.svelte	folding.json
+[]
+=== 2 tests/ComboButton/ComboButton.slot.test.svelte	folding.json
+[]
+=== 2 tests/ComposedModal/ComposedModalFocusReturn.test.svelte	folding.json
+[]
+=== 2 tests/ComposedModal/ComposedModalStacked.test.svelte	folding.json
+[]
+=== 2 tests/ContainedList/ContainedList.labelChildren.test.svelte	folding.json
+[]
+=== 2 tests/ContainedList/ContainedListItem.action.test.svelte	folding.json
+[]
+=== 2 tests/ContainedList/ContainedListItem.href.test.svelte	folding.json
+[]
+=== 2 tests/ContentSwitcher/ContentSwitcher.custom.test.svelte	folding.json
+[]
+=== 2 tests/ContentSwitcher/ContentSwitcher.disabled.test.svelte	folding.json
+[]
+=== 2 tests/ContentSwitcher/ContentSwitcher.iconOnlyMixed.test.svelte	folding.json
+[]
+=== 2 tests/ContentSwitcher/ContentSwitcher.lowContrast.test.svelte	folding.json
+[]
+=== 2 tests/ContentSwitcher/ContentSwitcher.lowContrastIconOnly.test.svelte	folding.json
+[]
+=== 2 tests/ContentSwitcher/ContentSwitcher.nested.test.svelte	folding.json
+[]
+=== 2 tests/ContentSwitcher/ContentSwitcher.size.test.svelte	folding.json
+[]
+=== 2 tests/ContextMenu/ContextMenu.target.test.svelte	folding.json
+[]
+=== 2 tests/ContextMenu/ContextMenuOption.slot.test.svelte	folding.json
+[]
+=== 2 tests/CopyInput/CopyInput.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/CopyInput/CopyInput.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableCustomBoth.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableCustomDescription.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableCustomSlots.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableDeepNesting.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableExpandIcon.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableExpandableDuplicateIds.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableExplicitGenerics.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableHiddenColumnSearch.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableRefilterOnRowsChange.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DataTableSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/DuplicateDataTables.test.svelte	folding.json
+[]
+=== 2 tests/DataTable/ToolbarSearchGenerics.test.svelte	folding.json
+[]
+=== 2 tests/DatePicker/DatePicker.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/DatePicker/DatePickerInput.slot.test.svelte	folding.json
+[]
+=== 2 tests/Disclosure/DisclosureSummaryProp.test.svelte	folding.json
+[]
+=== 2 tests/Dropdown/Dropdown.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/Dropdown/Dropdown.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/Dropdown/Dropdown.slot.test.svelte	folding.json
+[]
+=== 2 tests/Dropdown/DropdownDuplicateIds.test.svelte	folding.json
+[]
+=== 2 tests/Dropdown/DropdownGenerics.test.svelte	folding.json
+[]
+=== 2 tests/Dropdown/DropdownIconSlots.test.svelte	folding.json
+[]
+=== 2 tests/Dropdown/DropdownItemIcon.test.svelte	folding.json
+[]
+=== 2 tests/FileUploader/FileUploaderButton.slot.test.svelte	folding.json
+[]
+=== 2 tests/FileUploader/FileUploaderDropContainer.slot.test.svelte	folding.json
+[]
+=== 2 tests/Heading/Heading.test.svelte	folding.json
+[]
+=== 2 tests/IconIndicator/IconIndicator.test.svelte	folding.json
+[]
+=== 2 tests/InlineLoading/InlineLoading.test.svelte	folding.json
+[]
+=== 2 tests/InlineNotification/InlineNotificationActionHref.test.svelte	folding.json
+[]
+=== 2 tests/InlineNotification/InlineNotificationCustom.test.svelte	folding.json
+[]
+=== 2 tests/InlineNotification/InlineNotificationSubtitleSlot.test.svelte	folding.json
+[]
+=== 2 tests/InlineNotification/InlineNotificationTitleSlot.test.svelte	folding.json
+[]
+=== 2 tests/Link/Link.test.svelte	folding.json
+[]
+=== 2 tests/Link/OutboundLink.test.svelte	folding.json
+[]
+=== 2 tests/Loading/Loading.test.svelte	folding.json
+[]
+=== 2 tests/LocalStorage/LocalStorage.test.svelte	folding.json
+[]
+=== 2 tests/Menu/MenuItem.slot.test.svelte	folding.json
+[]
+=== 2 tests/Menu/MenuItem.test.svelte	folding.json
+[]
+=== 2 tests/MenuButton/MenuButton.slot.test.svelte	folding.json
+[]
+=== 2 tests/Modal/ModalFocusReturn.test.svelte	folding.json
+[]
+=== 2 tests/Modal/ModalStacked.test.svelte	folding.json
+[]
+=== 2 tests/MultiSelect/MultiSelect.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/MultiSelect/MultiSelect.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/MultiSelect/MultiSelect.slot.test.svelte	folding.json
+[]
+=== 2 tests/MultiSelect/MultiSelectDuplicateIds.test.svelte	folding.json
+[]
+=== 2 tests/MultiSelect/MultiSelectGenerics.test.svelte	folding.json
+[]
+=== 2 tests/MultiSelect/MultiSelectItemToStringId.test.svelte	folding.json
+[]
+=== 2 tests/NumberInput/NumberInput.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/NumberInput/NumberInputCustom.test.svelte	folding.json
+[]
+=== 2 tests/OverflowMenu/OverflowMenu.allDisabled.test.svelte	folding.json
+[]
+=== 2 tests/OverflowMenu/OverflowMenu.disabled.test.svelte	folding.json
+[]
+=== 2 tests/OverflowMenu/OverflowMenu.disabledLink.test.svelte	folding.json
+[]
+=== 2 tests/OverflowMenu/OverflowMenu.preventDefault.test.svelte	folding.json
+[]
+=== 2 tests/OverflowMenu/OverflowMenuItem.icons.test.svelte	folding.json
+[]
+=== 2 tests/OverflowMenu/OverflowMenuPrimaryFocus.test.svelte	folding.json
+[]
+=== 2 tests/PasswordInput/PasswordInput.slot.test.svelte	folding.json
+[]
+=== 2 tests/PinCodeInput/PinCodeInput.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/PinCodeInput/PinCodeInput.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/Portal/Portal.multiple.test.svelte	folding.json
+[]
+=== 2 tests/ProgressBar/ProgressBar.slot.test.svelte	folding.json
+[]
+=== 2 tests/ProgressBar/ProgressBar.test.svelte	folding.json
+[]
+=== 2 tests/ProgressIndicator/ProgressStepIconSlot.test.svelte	folding.json
+[]
+=== 2 tests/ProgressIndicator/ProgressStepStandalone.test.svelte	folding.json
+[]
+=== 2 tests/RadioButton/RadioButtonCustom.test.svelte	folding.json
+[]
+=== 2 tests/RadioButton/RadioButtonReadonlyChange.test.svelte	folding.json
+[]
+=== 2 tests/RadioTile/RadioTile.group.test.svelte	folding.json
+[]
+=== 2 tests/RadioTile/RadioTile.single.test.svelte	folding.json
+[]
+=== 2 tests/RadioTile/RadioTileCustom.test.svelte	folding.json
+[]
+=== 2 tests/RecursiveList/RecursiveList.hierarchy.test.svelte	folding.json
+[]
+=== 2 tests/RecursiveList/RecursiveList.test.svelte	folding.json
+[]
+=== 2 tests/Search/Search.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/Search/Search.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/Search/Search.slot.test.svelte	folding.json
+[]
+=== 2 tests/Search/SearchSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/SearchMenu/SearchMenuSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/Select/Select.falsy.test.svelte	folding.json
+[]
+=== 2 tests/Select/Select.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/Select/Select.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/Select/Select.skeleton.test.svelte	folding.json
+[]
+=== 2 tests/Select/Select.slot.test.svelte	folding.json
+[]
+=== 2 tests/SessionStorage/SessionStorage.test.svelte	folding.json
+[]
+=== 2 tests/ShapeIndicator/ShapeIndicator.test.svelte	folding.json
+[]
+=== 2 tests/Snippets/Snippets.test.svelte	folding.json
+[]
+=== 2 tests/Stack/Stack.test.svelte	folding.json
+[]
+=== 2 tests/StructuredList/StructuredListCustom.test.svelte	folding.json
+[]
+=== 2 tests/StructuredList/StructuredListCustomIcon.test.svelte	folding.json
+[]
+=== 2 tests/StructuredList/StructuredListInputStandalone.test.svelte	folding.json
+[]
+=== 2 tests/Tabs/TabIconSecondaryLabel.test.svelte	folding.json
+[]
+=== 2 tests/Tabs/TabSecondaryLabel.test.svelte	folding.json
+[]
+=== 2 tests/Tabs/TabsAllDisabled.test.svelte	folding.json
+[]
+=== 2 tests/Tag/SelectableTag.test.svelte	folding.json
+[]
+=== 2 tests/Tag/Tag.test.svelte	folding.json
+[]
+=== 2 tests/TagSet/TagSet.customTooltip.test.svelte	folding.json
+[]
+=== 2 tests/Text/Text.test.svelte	folding.json
+[]
+=== 2 tests/TextArea/TextArea.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/TextArea/TextArea.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/TextArea/TextAreaCustom.test.svelte	folding.json
+[]
+=== 2 tests/TextInput/TextInput.fluidSkeleton.test.svelte	folding.json
+[]
+=== 2 tests/TextInput/TextInputCustom.test.svelte	folding.json
+[]
+=== 2 tests/TextInput/TextInputInlineLabelChildren.test.svelte	folding.json
+[]
+=== 2 tests/Theme/ThemeDropdown.test.svelte	folding.json
+[]
+=== 2 tests/Theme/ThemeDropdownCustom.test.svelte	folding.json
+[]
+=== 2 tests/Theme/ThemeSelect.test.svelte	folding.json
+[]
+=== 2 tests/Theme/ThemeSelectCustom.test.svelte	folding.json
+[]
+=== 2 tests/Theme/ThemeSelectExported.svelte	folding.json
+[]
+=== 2 tests/Theme/ThemeToggle.test.svelte	folding.json
+[]
+=== 2 tests/Theme/ThemeToggleCustom.test.svelte	folding.json
+[]
+=== 2 tests/Tile/RadioTileStandalone.test.svelte	folding.json
+[]
+=== 2 tests/Tile/SelectableTileGroup.slot.test.svelte	folding.json
+[]
+=== 2 tests/Tile/SelectableTileStandalone.test.svelte	folding.json
+[]
+=== 2 tests/Tile/Tile.test.svelte	folding.json
+[]
+=== 2 tests/Tile/TileGroup.slot.test.svelte	folding.json
+[]
+=== 2 tests/TimePicker/TimePicker.fluidForm.test.svelte	folding.json
+[]
+=== 2 tests/TimePicker/TimePickerSelect.slot.test.svelte	folding.json
+[]
+=== 2 tests/ToastNotification/ToastNotificationCaptionSlot.test.svelte	folding.json
+[]
+=== 2 tests/ToastNotification/ToastNotificationCustom.test.svelte	folding.json
+[]
+=== 2 tests/ToastNotification/ToastNotificationSubtitleSlot.test.svelte	folding.json
+[]
+=== 2 tests/ToastNotification/ToastNotificationTitleSlot.test.svelte	folding.json
+[]
+=== 2 tests/Toggle/ToggleSkeleton.slot.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipAlignments.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipCustomContent.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipCustomIcon.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipDefault.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipDirections.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipEvents.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipFooterFocus.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipFooterStandalone.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipHideIcon.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipNoLabel.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipOpen.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipPortalDirections.test.svelte	folding.json
+[]
+=== 2 tests/Tooltip/TooltipTwoInstancesFocus.test.svelte	folding.json
+[]
+=== 2 tests/TooltipDefinition/TooltipDefinitionPortal.test.svelte	folding.json
+[]
+=== 2 tests/TooltipIcon/TooltipIconPortal.test.svelte	folding.json
+[]
+=== 2 tests/TreeView/TreeView.getNode.test.svelte	folding.json
+[]
+=== 2 tests/TreeView/TreeView.showNode.idEscape.test.svelte	folding.json
+[]
+=== 2 tests/TreeView/TreeView.slot.test.svelte	folding.json
+[]
+=== 2 tests/TreeView/TreeViewDuplicateIds.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/Header.slot.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/HeaderAction.slot.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/HeaderGlobalAction.badge.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/HeaderNavItemIcon.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/HeaderNavKeyboard.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/HeaderSearchIcon.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/HeaderSwitcher.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/HeaderUtilities.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/ProfileMenuHeader.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/ProfileMenuItem.test.svelte	folding.json
+[]
+=== 2 tests/UIShell/ProfileMenuList.test.svelte	folding.json
+[]
+=== 2 tests/UserAvatar/UserAvatar.test.svelte	folding.json
+[]
+=== 2 tests/UserAvatarGroup/UserAvatarGroup.test.svelte	folding.json
+[]

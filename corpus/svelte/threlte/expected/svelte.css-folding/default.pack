@@ -1,0 +1,1477 @@
+# rsvelte pack 1
+=== 61 apps/docs/scripts/example-template/App.svelte	folding.json
+[{"startLine":12,"endLine":13},{"startLine":16,"endLine":18}]
+=== 2 apps/docs/scripts/example-template/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Button/Button.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Code/CopyCodeButton.svelte	folding.json
+[]
+=== 129 apps/docs/src/components/ContactForm/ContactForm.svelte	folding.json
+[{"startLine":103,"endLine":111},{"startLine":114,"endLine":120},{"startLine":115,"endLine":116},{"startLine":118,"endLine":119}]
+=== 31 apps/docs/src/components/ContactForm/Form.svelte	folding.json
+[{"startLine":66,"endLine":72}]
+=== 2 apps/docs/src/components/ContactForm/fields/EmailField.svelte	folding.json
+[]
+=== 241 apps/docs/src/components/ContactForm/fields/Field.svelte	folding.json
+[{"startLine":29,"endLine":37},{"startLine":39,"endLine":40},{"startLine":43,"endLine":44},{"startLine":46,"endLine":50},{"startLine":52,"endLine":54},{"startLine":56,"endLine":58},{"startLine":61,"endLine":62},{"startLine":65,"endLine":66}]
+=== 271 apps/docs/src/components/ContactForm/fields/Fieldset.svelte	folding.json
+[{"startLine":24,"endLine":31},{"startLine":34,"endLine":35},{"startLine":38,"endLine":39},{"startLine":42,"endLine":43},{"startLine":46,"endLine":47},{"startLine":50,"endLine":53},{"startLine":56,"endLine":63},{"startLine":57,"endLine":58},{"startLine":61,"endLine":62}]
+=== 2 apps/docs/src/components/ContactForm/fields/NumberField.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/ContactForm/fields/TextAreaField.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/ContactForm/fields/TextField.svelte	folding.json
+[]
+=== 181 apps/docs/src/components/ContactForm/toast/Toast.svelte	folding.json
+[{"startLine":55,"endLine":56},{"startLine":59,"endLine":67},{"startLine":70,"endLine":75},{"startLine":78,"endLine":79},{"startLine":82,"endLine":83},{"startLine":86,"endLine":87}]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Close.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Error.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Example/CodeExplorer.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Example/CodeWrapper.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Example/Directory.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Example/File.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Example/OpenInStackblitz.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Example/SvelteWrapper.svelte	folding.json
+[]
+=== 60 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	folding.json
+[{"startLine":9,"endLine":10},{"startLine":13,"endLine":17}]
+=== 2 apps/docs/src/components/Hero/AnimatableCube.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/AnimatableStarField.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/FadeOut.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/HeroWrapper.svelte	folding.json
+[]
+=== 161 apps/docs/src/components/Hero/Intro/Intro.svelte	folding.json
+[{"startLine":126,"endLine":129},{"startLine":127,"endLine":128},{"startLine":131,"endLine":132},{"startLine":134,"endLine":135},{"startLine":137,"endLine":138}]
+=== 2 apps/docs/src/components/Hero/Intro/TheatreTextBox.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/KeyboardControls.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/PostProcessing.svelte	folding.json
+[]
+=== 31 apps/docs/src/components/Hero/Reveal.svelte	folding.json
+[{"startLine":24,"endLine":31}]
+=== 2 apps/docs/src/components/Hero/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/ScrollSheet.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/StarField/StarField.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/TextEffect.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/Trigger.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	folding.json
+[]
+=== 31 apps/docs/src/components/Icons/inline/Discord.svelte	folding.json
+[{"startLine":13,"endLine":14}]
+=== 31 apps/docs/src/components/Icons/inline/Github.svelte	folding.json
+[{"startLine":13,"endLine":14}]
+=== 2 apps/docs/src/components/Intro/IntroExample.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/ManualInstallGuide/InstallButton.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/ManualInstallGuide/ManualInstallGuide.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Menu/BurgerIcon.svelte	folding.json
+[]
+=== 61 apps/docs/src/components/Menu/Details.svelte	folding.json
+[{"startLine":68,"endLine":69},{"startLine":71,"endLine":72}]
+=== 2 apps/docs/src/components/Menu/LeftSidebar/LeftSidebar.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Menu/LeftSidebar/LeftSidebarCategory.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Menu/MobileDocsNav.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Menu/MobileMainNav.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Menu/MobileNav.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Menu/RightSidebar/RightSidebar.svelte	folding.json
+[]
+=== 2 apps/docs/src/components/Search/Search.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	folding.json
+[{"startLine":12,"endLine":13}]
+=== 2 apps/docs/src/examples/animating-with-theatre/step-1/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/animating-with-theatre/step-2/App.svelte	folding.json
+[{"startLine":15,"endLine":16}]
+=== 2 apps/docs/src/examples/animating-with-theatre/step-2/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/animating-with-theatre/step-3/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/animating-with-theatre/step-4/App.svelte	folding.json
+[{"startLine":16,"endLine":17}]
+=== 31 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	folding.json
+[{"startLine":21,"endLine":22}]
+=== 31 apps/docs/src/examples/animation/transitions/App.svelte	folding.json
+[{"startLine":40,"endLine":41}]
+=== 2 apps/docs/src/examples/animation/transitions/Character.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/animation/transitions/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/blog/gltf/App.svelte	folding.json
+[{"startLine":71,"endLine":72}]
+=== 2 apps/docs/src/examples/blog/gltf/Mesh.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/blog/gltf/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/Renderer.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/arcade/Lights.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/GUI.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/Renderer.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/Ball.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/objects/ThrelteLogo.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/scenes/Intro.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/core/three-arcade-game/game/scenes/Outro.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/align/App.svelte	folding.json
+[{"startLine":63,"endLine":64}]
+=== 2 apps/docs/src/examples/extras/align/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/animated-sprite-material/App.svelte	folding.json
+[{"startLine":12,"endLine":14}]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/Fire.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/Player.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/animated-sprite-material/ThrelteLogo.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/animated-sprite-mesh/App.svelte	folding.json
+[{"startLine":18,"endLine":19}]
+=== 2 apps/docs/src/examples/extras/animated-sprite-mesh/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/ascii-renderer/basic/App.svelte	folding.json
+[{"startLine":108,"endLine":109}]
+=== 2 apps/docs/src/examples/extras/ascii-renderer/basic/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/ascii-renderer/only-effect/App.svelte	folding.json
+[{"startLine":36,"endLine":37}]
+=== 2 apps/docs/src/examples/extras/ascii-renderer/only-effect/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/backdrop/App.svelte	folding.json
+[{"startLine":51,"endLine":52}]
+=== 2 apps/docs/src/examples/extras/backdrop/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/bake-shadows/basic/App.svelte	folding.json
+[{"startLine":25,"endLine":26}]
+=== 2 apps/docs/src/examples/extras/bake-shadows/basic/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/bake-shadows/spaceships/App.svelte	folding.json
+[{"startLine":12,"endLine":13}]
+=== 2 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/billboard/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/billboard/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/bounds/App.svelte	folding.json
+[{"startLine":72,"endLine":73}]
+=== 2 apps/docs/src/examples/extras/bounds/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/points/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/points/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/simple/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/bvh/simple/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/camera-controls/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/camera-controls/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/contact-shadows/App.svelte	folding.json
+[{"startLine":12,"endLine":14}]
+=== 2 apps/docs/src/examples/extras/contact-shadows/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/csm/App.svelte	folding.json
+[{"startLine":55,"endLine":56}]
+=== 2 apps/docs/src/examples/extras/csm/Scene.svelte	folding.json
+[]
+=== 32 apps/docs/src/examples/extras/cube-camera/App.svelte	folding.json
+[{"startLine":99,"endLine":100}]
+=== 2 apps/docs/src/examples/extras/cube-camera/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/cube-environment/basic/App.svelte	folding.json
+[{"startLine":87,"endLine":88}]
+=== 2 apps/docs/src/examples/extras/cube-environment/basic/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/decal/App.svelte	folding.json
+[{"startLine":39,"endLine":40}]
+=== 2 apps/docs/src/examples/extras/decal/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/detailed/App.svelte	folding.json
+[{"startLine":12,"endLine":13}]
+=== 2 apps/docs/src/examples/extras/detailed/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/edges/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/environment/basic/App.svelte	folding.json
+[{"startLine":122,"endLine":123}]
+=== 2 apps/docs/src/examples/extras/environment/basic/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/environment/bring-your-own-texture/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/environment/ground-projection/App.svelte	folding.json
+[{"startLine":25,"endLine":26}]
+=== 2 apps/docs/src/examples/extras/environment/ground-projection/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/environment/swapping-scenes/App.svelte	folding.json
+[{"startLine":48,"endLine":49}]
+=== 2 apps/docs/src/examples/extras/environment/swapping-scenes/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/fake-glow-material/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/float/Blob.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/float/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/gizmo/App.svelte	folding.json
+[{"startLine":128,"endLine":132}]
+=== 2 apps/docs/src/examples/extras/gizmo/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/gltf/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/gradient-texture/linear/App.svelte	folding.json
+[{"startLine":195,"endLine":196}]
+=== 2 apps/docs/src/examples/extras/gradient-texture/linear/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/gradient-texture/radial/App.svelte	folding.json
+[{"startLine":194,"endLine":195}]
+=== 2 apps/docs/src/examples/extras/gradient-texture/radial/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/grid/App.svelte	folding.json
+[{"startLine":273,"endLine":274}]
+=== 2 apps/docs/src/examples/extras/grid/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/html/basic/App.svelte	folding.json
+[{"startLine":22,"endLine":23}]
+=== 2 apps/docs/src/examples/extras/html/basic/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/html/phone/Geometries.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/html/phone/Scene.svelte	folding.json
+[{"startLine":79,"endLine":84}]
+=== 2 apps/docs/src/examples/extras/hud/simple/HudScene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/hud/simple/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/image-material/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/image-material/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/colors/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/colors/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/merged/Flower.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/merged/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-mesh/simple/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/instanced-sprite/App.svelte	folding.json
+[{"startLine":33,"endLine":34}]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/DudeSprites.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/Settings.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/interactivity/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/mask/App.svelte	folding.json
+[{"startLine":17,"endLine":18}]
+=== 2 apps/docs/src/examples/extras/mask/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/mesh-bounds/App.svelte	folding.json
+[{"startLine":25,"endLine":26}]
+=== 2 apps/docs/src/examples/extras/mesh-bounds/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/mesh-discard-material/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/mesh-refraction-material/Diamond.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/mesh-refraction-material/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/meshline-geometry/App.svelte	folding.json
+[{"startLine":47,"endLine":48}]
+=== 2 apps/docs/src/examples/extras/meshline-geometry/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/meshline-material/alpha-map/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/meshline-material/animated/App.svelte	folding.json
+[{"startLine":65,"endLine":66}]
+=== 2 apps/docs/src/examples/extras/meshline-material/animated/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/orbit-controls/App.svelte	folding.json
+[{"startLine":43,"endLine":47}]
+=== 2 apps/docs/src/examples/extras/orbit-controls/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/orbit-controls/Settings.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/outlines/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/perf-monitor/App.svelte	folding.json
+[{"startLine":14,"endLine":15}]
+=== 2 apps/docs/src/examples/extras/perf-monitor/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/points-material/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/portals/basic/App.svelte	folding.json
+[{"startLine":12,"endLine":14}]
+=== 2 apps/docs/src/examples/extras/portals/basic/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/portals/helper/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Button.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Disc.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/resize/multiple-objects/App.svelte	folding.json
+[{"startLine":25,"endLine":26}]
+=== 2 apps/docs/src/examples/extras/resize/multiple-objects/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/resize/plugin/App.svelte	folding.json
+[{"startLine":34,"endLine":35}]
+=== 2 apps/docs/src/examples/extras/resize/plugin/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/shadow-alpha/App.svelte	folding.json
+[{"startLine":45,"endLine":46}]
+=== 2 apps/docs/src/examples/extras/shadow-alpha/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/shadow-material/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/shadow-material/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/sky/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/sky/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/soft-shadows/App.svelte	folding.json
+[{"startLine":54,"endLine":55}]
+=== 2 apps/docs/src/examples/extras/soft-shadows/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/soft-shadows/Suzanne.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/sparkles/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/sparkles/Sphere.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/stars/App.svelte	folding.json
+[{"startLine":111,"endLine":112}]
+=== 2 apps/docs/src/examples/extras/stars/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/suspense/App.svelte	folding.json
+[{"startLine":12,"endLine":14}]
+=== 2 apps/docs/src/examples/extras/suspense/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/suspense/Spaceship.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/suspense/Star.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/suspense/StarsEmitter.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/svg/App.svelte	folding.json
+[{"startLine":31,"endLine":32}]
+=== 2 apps/docs/src/examples/extras/svg/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/text-3d-geometry/App.svelte	folding.json
+[{"startLine":91,"endLine":92}]
+=== 2 apps/docs/src/examples/extras/text-3d-geometry/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/text/App.svelte	folding.json
+[{"startLine":233,"endLine":235}]
+=== 2 apps/docs/src/examples/extras/text/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/trackball-controls/App.svelte	folding.json
+[{"startLine":40,"endLine":44}]
+=== 2 apps/docs/src/examples/extras/trackball-controls/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/trackball-controls/Settings.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/transform-controls/App.svelte	folding.json
+[{"startLine":27,"endLine":31}]
+=== 2 apps/docs/src/examples/extras/transform-controls/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/transform-controls/Settings.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/extras/transitions/App.svelte	folding.json
+[{"startLine":37,"endLine":38},{"startLine":41,"endLine":43}]
+=== 2 apps/docs/src/examples/extras/transitions/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/use-cursor/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/use-fbo/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/use-follow/App.svelte	folding.json
+[{"startLine":312,"endLine":313}]
+=== 2 apps/docs/src/examples/extras/use-follow/Character.svelte	folding.json
+[]
+=== 193 apps/docs/src/examples/extras/use-follow/Scene.svelte	folding.json
+[{"startLine":280,"endLine":287},{"startLine":290,"endLine":293},{"startLine":296,"endLine":302},{"startLine":305,"endLine":306},{"startLine":309,"endLine":316},{"startLine":319,"endLine":320}]
+=== 31 apps/docs/src/examples/extras/use-gamepad/App.svelte	folding.json
+[{"startLine":91,"endLine":92}]
+=== 129 apps/docs/src/examples/extras/use-gamepad/Scene.svelte	folding.json
+[{"startLine":335,"endLine":341},{"startLine":344,"endLine":352},{"startLine":355,"endLine":356},{"startLine":359,"endLine":360}]
+=== 31 apps/docs/src/examples/extras/use-gltf-animations/App.svelte	folding.json
+[{"startLine":56,"endLine":57}]
+=== 2 apps/docs/src/examples/extras/use-gltf-animations/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/use-gltf/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/use-input-map/App.svelte	folding.json
+[{"startLine":40,"endLine":41}]
+=== 2 apps/docs/src/examples/extras/use-input-map/Character.svelte	folding.json
+[]
+=== 257 apps/docs/src/examples/extras/use-input-map/Scene.svelte	folding.json
+[{"startLine":167,"endLine":173},{"startLine":176,"endLine":179},{"startLine":182,"endLine":187},{"startLine":190,"endLine":192},{"startLine":195,"endLine":196},{"startLine":199,"endLine":206},{"startLine":209,"endLine":210},{"startLine":213,"endLine":214}]
+=== 129 apps/docs/src/examples/extras/use-keyboard/Scene.svelte	folding.json
+[{"startLine":194,"endLine":200},{"startLine":203,"endLine":211},{"startLine":214,"endLine":215},{"startLine":218,"endLine":219}]
+=== 151 apps/docs/src/examples/extras/use-progress/App.svelte	folding.json
+[{"startLine":43,"endLine":44},{"startLine":46,"endLine":58},{"startLine":61,"endLine":63},{"startLine":66,"endLine":70},{"startLine":73,"endLine":75}]
+=== 2 apps/docs/src/examples/extras/use-progress/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/use-trail-texture/App.svelte	folding.json
+[{"startLine":114,"endLine":116}]
+=== 2 apps/docs/src/examples/extras/use-trail-texture/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/use-trail-texture/programmatic/App.svelte	folding.json
+[{"startLine":104,"endLine":106}]
+=== 2 apps/docs/src/examples/extras/use-trail-texture/programmatic/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/use-viewport/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/uv-material/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/uv-material/Scene.svelte	folding.json
+[]
+=== 151 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	folding.json
+[{"startLine":64,"endLine":66},{"startLine":68,"endLine":72},{"startLine":74,"endLine":82},{"startLine":84,"endLine":86},{"startLine":88,"endLine":90}]
+=== 2 apps/docs/src/examples/extras/view/multiple-scenes/Scene.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/extras/view/shared-scene/App.svelte	folding.json
+[{"startLine":29,"endLine":31},{"startLine":34,"endLine":41}]
+=== 2 apps/docs/src/examples/extras/view/shared-scene/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/virtual-environment/basic/App.svelte	folding.json
+[{"startLine":25,"endLine":28}]
+=== 2 apps/docs/src/examples/extras/virtual-environment/basic/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/virtual-environment/manual-updates/App.svelte	folding.json
+[{"startLine":12,"endLine":15}]
+=== 2 apps/docs/src/examples/extras/virtual-environment/manual-updates/RenderIndicator.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/virtual-environment/manual-updates/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/extras/virtual-environment/mix/App.svelte	folding.json
+[{"startLine":34,"endLine":37}]
+=== 2 apps/docs/src/examples/extras/virtual-environment/mix/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/wireframe/App.svelte	folding.json
+[{"startLine":114,"endLine":117}]
+=== 2 apps/docs/src/examples/extras/wireframe/Character.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/extras/wireframe/Scene.svelte	folding.json
+[]
+=== 33 apps/docs/src/examples/extras/wobble/App.svelte	folding.json
+[{"startLine":205,"endLine":206}]
+=== 2 apps/docs/src/examples/extras/wobble/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-1/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-2/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-3/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-4/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-5/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-6/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/first-scene/step-7/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/create-class-parser/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/create-class-parser/RoundedPlane.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/create-class-parser/Scene.svelte	folding.json
+[]
+=== 253 apps/docs/src/examples/flex/examples/App.svelte	folding.json
+[{"startLine":93,"endLine":94},{"startLine":97,"endLine":99},{"startLine":102,"endLine":105},{"startLine":108,"endLine":109},{"startLine":112,"endLine":113},{"startLine":116,"endLine":119},{"startLine":122,"endLine":123},{"startLine":126,"endLine":130}]
+=== 2 apps/docs/src/examples/flex/examples/Gizmo.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/Plane.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/01 - basic/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/01 - basic/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/02 - flex/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/02 - flex/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/03 - justifyContent/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/04 - alignItems/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/05 - gap/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/05 - gap/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/06 - height-auto/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/07 - auto/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/07 - auto/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/08 - tailwind/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/09 - nested/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/09 - nested/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Dom.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/10 - deeply-nested/Threlte.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/examples/examples/Common.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/flex/intro/App.svelte	folding.json
+[{"startLine":95,"endLine":96}]
+=== 2 apps/docs/src/examples/flex/intro/Button.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Circle.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Label.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Matcap.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Plane.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/flex/intro/Window.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/geometry/physics-terrain/App.svelte	folding.json
+[{"startLine":40,"endLine":41}]
+=== 2 apps/docs/src/examples/geometry/physics-terrain/FallingShapes.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/physics-terrain/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/points/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/points/SceneAlternative.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/geometry/random-placement/basic-random/App.svelte	folding.json
+[{"startLine":38,"endLine":39}]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/Random.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/birch.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/bush.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/rock.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/basic-random/assets/tree.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	folding.json
+[{"startLine":35,"endLine":36}]
+=== 2 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/poisson-random/assets/bush.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	folding.json
+[{"startLine":28,"endLine":29}]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/bush.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/rock.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/assets/tree.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/geometry/terrain/App.svelte	folding.json
+[{"startLine":36,"endLine":37}]
+=== 2 apps/docs/src/examples/geometry/terrain/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/gltf/skinned-meshes/Robot.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/gltf/skinned-meshes/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/instancing/instanced-sprite-mania/App.svelte	folding.json
+[{"startLine":39,"endLine":40}]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/DudeSprites.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSprites.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/FlyerSpritesTyped.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/GoblinSprites.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	folding.json
+[{"startLine":67,"endLine":68}]
+=== 2 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/meshline/cursor-lines/App.svelte	folding.json
+[{"startLine":12,"endLine":15}]
+=== 2 apps/docs/src/examples/meshline/cursor-lines/CursorLine.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/meshline/cursor-lines/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/RenderIndicator.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/plugins/lookAt/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/outline/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/outline/CustomRenderer.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/outline/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/screen-quad/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/postprocessing/screen-quad/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/attractor/AdvancedScene.svelte	folding.json
+[]
+=== 65 apps/docs/src/examples/rapier/attractor/App.svelte	folding.json
+[{"startLine":114,"endLine":115},{"startLine":118,"endLine":120}]
+=== 2 apps/docs/src/examples/rapier/attractor/BasicScene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/attractor/RandomMeshes.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/auto-colliders/App.svelte	folding.json
+[{"startLine":52,"endLine":53}]
+=== 2 apps/docs/src/examples/rapier/auto-colliders/Ground.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/auto-colliders/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/collider/App.svelte	folding.json
+[{"startLine":61,"endLine":62}]
+=== 2 apps/docs/src/examples/rapier/collider/AttachedCollider.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Emitter.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Particle.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/Sensor.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/StandaloneCollider.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/collider/TestBed.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/rapier/collision-groups/App.svelte	folding.json
+[{"startLine":40,"endLine":41},{"startLine":43,"endLine":45}]
+=== 2 apps/docs/src/examples/rapier/collision-groups/Ground.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/collision-groups/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/debug/App.svelte	folding.json
+[{"startLine":48,"endLine":49}]
+=== 2 apps/docs/src/examples/rapier/debug/Scene.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/rapier/framerate-debug/App.svelte	folding.json
+[{"startLine":40,"endLine":42},{"startLine":45,"endLine":50}]
+=== 2 apps/docs/src/examples/rapier/framerate-debug/Scene.svelte	folding.json
+[]
+=== 97 apps/docs/src/examples/rapier/framerate/App.svelte	folding.json
+[{"startLine":111,"endLine":113},{"startLine":116,"endLine":118},{"startLine":122,"endLine":128}]
+=== 2 apps/docs/src/examples/rapier/framerate/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/joints/fixed/basic/App.svelte	folding.json
+[{"startLine":47,"endLine":48}]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/FixedJoint.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/Hammer.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/fixed/basic/Tower.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/joints/prismatic/basic/App.svelte	folding.json
+[{"startLine":47,"endLine":48}]
+=== 2 apps/docs/src/examples/rapier/joints/prismatic/basic/Press.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/prismatic/basic/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/joints/revolute/basic/App.svelte	folding.json
+[{"startLine":47,"endLine":48}]
+=== 2 apps/docs/src/examples/rapier/joints/revolute/basic/Pendulum.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/revolute/basic/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/joints/rope/basic/App.svelte	folding.json
+[{"startLine":49,"endLine":50}]
+=== 2 apps/docs/src/examples/rapier/joints/rope/basic/Rope.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/rope/basic/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/rapier/joints/spherical/basic/App.svelte	folding.json
+[{"startLine":47,"endLine":48}]
+=== 2 apps/docs/src/examples/rapier/joints/spherical/basic/Chain.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/joints/spherical/basic/Scene.svelte	folding.json
+[]
+=== 78 apps/docs/src/examples/rapier/pachinko/App.svelte	folding.json
+[{"startLine":57,"endLine":69},{"startLine":65,"endLine":66,"kind":"comment"}]
+=== 2 apps/docs/src/examples/rapier/pachinko/Ball.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Balls.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Cabinet.svelte	folding.json
+[]
+=== 572 apps/docs/src/examples/rapier/pachinko/ControlPanelHUD.svelte	folding.json
+[{"startLine":79,"endLine":87},{"startLine":90,"endLine":94},{"startLine":97,"endLine":102},{"startLine":105,"endLine":109},{"startLine":112,"endLine":115},{"startLine":118,"endLine":125},{"startLine":128,"endLine":130},{"startLine":133,"endLine":138},{"startLine":141,"endLine":145},{"startLine":148,"endLine":151},{"startLine":154,"endLine":156},{"startLine":159,"endLine":165},{"startLine":168,"endLine":179},{"startLine":169,"endLine":171},{"startLine":173,"endLine":175},{"startLine":177,"endLine":178},{"startLine":182,"endLine":185},{"startLine":183,"endLine":184}]
+=== 2 apps/docs/src/examples/rapier/pachinko/Frame.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Launcher.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Pegs.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Pockets.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Windmill.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/pachinko/Windmills.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/rapier/rigid-body/App.svelte	folding.json
+[{"startLine":39,"endLine":40},{"startLine":42,"endLine":44}]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Emitter.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Ground.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Particle.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rigid-body/Scene.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/rapier/rocketry/App.svelte	folding.json
+[{"startLine":21,"endLine":23},{"startLine":26,"endLine":31}]
+=== 2 apps/docs/src/examples/rapier/rocketry/FollowCamera.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Goal.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Impulse.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/IsStatic.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Level.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Player.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Rocket.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Start.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/Thruster.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/ThrusterController.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/renderers/CSS2DRenderer/App.svelte	folding.json
+[{"startLine":21,"endLine":22},{"startLine":24,"endLine":28}]
+=== 31 apps/docs/src/examples/renderers/CSS2DRenderer/CounterLabel.svelte	folding.json
+[{"startLine":16,"endLine":22}]
+=== 2 apps/docs/src/examples/renderers/CSS2DRenderer/CssObject.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/renderers/CSS2DRenderer/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/renderers/WebGPU/App.svelte	folding.json
+[{"startLine":23,"endLine":24}]
+=== 2 apps/docs/src/examples/renderers/WebGPU/Scene.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/renderers/on-demand-rendering/App.svelte	folding.json
+[{"startLine":24,"endLine":25},{"startLine":28,"endLine":33}]
+=== 2 apps/docs/src/examples/renderers/on-demand-rendering/RenderIndicator.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/renderers/on-demand-rendering/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/shaders/interactiveShader/App.svelte	folding.json
+[{"startLine":13,"endLine":14}]
+=== 2 apps/docs/src/examples/shaders/interactiveShader/Scene.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/shaders/useFboScope/App.svelte	folding.json
+[{"startLine":16,"endLine":19},{"startLine":21,"endLine":22}]
+=== 2 apps/docs/src/examples/shaders/useFboScope/Controls.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/scope/LensView.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/scope/Scope.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/world/Ducks.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/useFboScope/world/Water.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/webgpu/slice/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/webgpu/slice/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shadows/shadow-mesh/App.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/shadows/shadow-mesh/Scene.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/studio/getting-started/App.svelte	folding.json
+[{"startLine":19,"endLine":20},{"startLine":23,"endLine":25}]
+=== 2 apps/docs/src/examples/studio/getting-started/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/getting-started/Tour/Tour.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/getting-started/Tour/Tour/TourStop/stops/SyncTourStop/SyncInstructions.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/getting-started/Tour/Tour/instructions/instructions-types/basic/InstructionsBasic.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/studio/static-state-gap/App.svelte	folding.json
+[{"startLine":16,"endLine":17},{"startLine":20,"endLine":22}]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Box.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Icosahedron.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state-gap/Sphere.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Box.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Icosahedron.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/studio/static-state/Sphere.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/template/App.svelte	folding.json
+[{"startLine":24,"endLine":25}]
+=== 2 apps/docs/src/examples/template/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/theatre/action-sheet-object/App.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/theatre/action-sheet-object/Scene.svelte	folding.json
+[{"startLine":28,"endLine":32},{"startLine":35,"endLine":39}]
+=== 2 apps/docs/src/examples/theatre/action-sheet-object/icons/PauseIcon.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/theatre/action-sheet-object/icons/PlayIcon.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/theatre/sequence/App.svelte	folding.json
+[{"startLine":45,"endLine":46}]
+=== 121 apps/docs/src/examples/theatre/sequence/Controller.svelte	folding.json
+[{"startLine":50,"endLine":60},{"startLine":63,"endLine":66},{"startLine":69,"endLine":71},{"startLine":74,"endLine":75}]
+=== 2 apps/docs/src/examples/theatre/sequence/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/theatre/sheet-object/App.svelte	folding.json
+[{"startLine":25,"endLine":27}]
+=== 2 apps/docs/src/examples/theatre/sheet-object/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/theatre/use-sequence/App.svelte	folding.json
+[{"startLine":19,"endLine":20}]
+=== 2 apps/docs/src/examples/theatre/use-sequence/Feather.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/theatre/use-sequence/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/tutorials/animating-a-spaceship/App.svelte	folding.json
+[{"startLine":12,"endLine":14}]
+=== 2 apps/docs/src/examples/tutorials/animating-a-spaceship/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/tutorials/animating-a-spaceship/Stars.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/tutorials/animating-a-spaceship/models/spaceship.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/xr/ar-button/App.svelte	folding.json
+[{"startLine":14,"endLine":15}]
+=== 2 apps/docs/src/examples/xr/ar-button/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/ar-button/Stars.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/xr/bonksaber/App.svelte	folding.json
+[{"startLine":17,"endLine":18}]
+=== 2 apps/docs/src/examples/xr/bonksaber/Blocks.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Menu.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Mountains.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Sabers.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/bonksaber/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/xr/controller/App.svelte	folding.json
+[{"startLine":14,"endLine":15}]
+=== 2 apps/docs/src/examples/xr/controller/Controller.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/controller/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/hands/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/headset/Microphone.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/headset/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/xr/pointer-controls/App.svelte	folding.json
+[{"startLine":32,"endLine":33}]
+=== 2 apps/docs/src/examples/xr/pointer-controls/Scene.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/xr/teleport-controls/App.svelte	folding.json
+[{"startLine":35,"endLine":36}]
+=== 2 apps/docs/src/examples/xr/teleport-controls/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/teleport-controls/Surfaces.svelte	folding.json
+[]
+=== 31 apps/docs/src/examples/xr/touch-controls/App.svelte	folding.json
+[{"startLine":32,"endLine":33}]
+=== 2 apps/docs/src/examples/xr/touch-controls/Button.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/touch-controls/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/touch-controls/TouchDebug.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hand-joint/Cube.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hand-joint/JointBody.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hand-joint/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/use-hit-test/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/vr-button/Random.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/vr-button/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/vr-button/assets/birch.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/xr-factory/Scene.svelte	folding.json
+[]
+=== 61 apps/docs/src/examples/xr/xr-origin/App.svelte	folding.json
+[{"startLine":20,"endLine":22},{"startLine":25,"endLine":38}]
+=== 2 apps/docs/src/examples/xr/xr-origin/Pad.svelte	folding.json
+[]
+=== 2 apps/docs/src/examples/xr/xr-origin/Scene.svelte	folding.json
+[]
+=== 2 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	folding.json
+[]
+=== 61 packages/core/src/lib/Canvas.svelte	folding.json
+[{"startLine":31,"endLine":35},{"startLine":38,"endLine":42}]
+=== 2 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/Context/Context.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/Camera.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/T.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachChild.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/AttachDotNotation.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Bindable.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/BoundRefFeedback.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Camera.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Dispose.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeMany.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeN.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/DisposeSubtree.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/ManualCameraState.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/NestedAttach.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/Scene.svelte	folding.json
+[]
+=== 2 packages/core/src/lib/components/T/__tests__/__fixtures__/TwoCameras.svelte	folding.json
+[]
+=== 61 packages/core/src/routes/+page.svelte	folding.json
+[{"startLine":12,"endLine":13},{"startLine":16,"endLine":18}]
+=== 2 packages/core/src/routes/scene.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/audio/Audio/Audio.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Align/Align.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/BakeShadows/BakeShadows.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Billboard/Billboard.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Bounds/Bounds.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/CSM/CSM.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Decal/Decal.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Detailed/Detailed.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Edges/Edges.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Float/Float.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/GLTF/GLTF.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Grid/Grid.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/HTML/HTML.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/HUD/HUD.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/InjectPlugin/InjectPlugin.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/Api.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/Instance.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/InstancedMeshes/InnerInstancedMeshes.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Mask/Mask.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Outlines/Outlines.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Resize/Resize.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Sky/Sky.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/SoftShadows/SoftShadows.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Stars/Stars.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Svg/Svg.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Text/Text.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/UvMaterial/UvMaterial.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/View/InnerView.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/View/View.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/Wobble/Wobble.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/environment/Environment/Environment.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/portals/Portal.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/components/portals/PortalTarget.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	folding.json
+[]
+=== 2 packages/extras/src/lib/suspense/Suspense.svelte	folding.json
+[]
+=== 61 packages/extras/src/routes/+page.svelte	folding.json
+[{"startLine":12,"endLine":13},{"startLine":16,"endLine":18}]
+=== 2 packages/extras/src/routes/Gamepad.svelte	folding.json
+[]
+=== 2 packages/extras/src/routes/MountedGamepad.svelte	folding.json
+[]
+=== 2 packages/extras/src/routes/Scene.svelte	folding.json
+[]
+=== 2 packages/flex/src/lib/Box/Box.svelte	folding.json
+[]
+=== 2 packages/flex/src/lib/Flex/Flex.svelte	folding.json
+[]
+=== 2 packages/flex/src/lib/Flex/InnerFlex.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/Gizmo.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/01 - basic/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/01 - basic/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/02 - flex/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/02 - flex/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/03 - justifyContent/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/03 - justifyContent/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/04 - alignItems/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/04 - alignItems/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/05 - gap/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/05 - gap/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/06 - height-auto/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/06 - height-auto/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/07 - auto/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/07 - auto/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/08 - tailwind/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/08 - tailwind/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/09 - nested/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/09 - nested/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/10 - deeply-nested/Dom.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/10 - deeply-nested/Threlte.svelte	folding.json
+[]
+=== 2 packages/flex/src/routes/examples/Common.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/Attractor/Attractor.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/Debug/Debug.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/World/InnerWorld.svelte	folding.json
+[]
+=== 2 packages/rapier/src/lib/components/World/World.svelte	folding.json
+[]
+=== 123 packages/rapier/src/routes/+page.svelte	folding.json
+[{"startLine":80,"endLine":82},{"startLine":85,"endLine":87},{"startLine":90,"endLine":96},{"startLine":100,"endLine":106}]
+=== 2 packages/rapier/src/routes/ReqAnim.svelte	folding.json
+[]
+=== 2 packages/rapier/src/routes/Scene.svelte	folding.json
+[]
+=== 65 packages/studio/src/lib/components/DropDownPane.svelte	folding.json
+[{"startLine":139,"endLine":151},{"startLine":153,"endLine":159}]
+=== 121 packages/studio/src/lib/components/HorizontalButtonGroup.svelte	folding.json
+[{"startLine":11,"endLine":14},{"startLine":17,"endLine":18},{"startLine":21,"endLine":23},{"startLine":26,"endLine":28}]
+=== 181 packages/studio/src/lib/components/Icon.svelte	folding.json
+[{"startLine":46,"endLine":47},{"startLine":50,"endLine":51},{"startLine":54,"endLine":60},{"startLine":55,"endLine":56},{"startLine":58,"endLine":59},{"startLine":63,"endLine":64}]
+=== 193 packages/studio/src/lib/components/IconButton.svelte	folding.json
+[{"startLine":116,"endLine":128},{"startLine":131,"endLine":133},{"startLine":136,"endLine":145},{"startLine":148,"endLine":149},{"startLine":152,"endLine":153},{"startLine":156,"endLine":157}]
+=== 2 packages/studio/src/lib/components/NestedComponents.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/components/Portal.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/components/Studio.svelte	folding.json
+[]
+=== 211 packages/studio/src/lib/components/Toolbar.svelte	folding.json
+[{"startLine":28,"endLine":36},{"startLine":40,"endLine":41},{"startLine":44,"endLine":48},{"startLine":51,"endLine":52},{"startLine":55,"endLine":56},{"startLine":59,"endLine":64},{"startLine":68,"endLine":69}]
+=== 2 packages/studio/src/lib/components/ToolbarButton.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/components/ToolbarItem.svelte	folding.json
+[]
+=== 61 packages/studio/src/lib/components/Tooltip.svelte	folding.json
+[{"startLine":79,"endLine":91},{"startLine":93,"endLine":98}]
+=== 2 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/grid/Grid.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/AxesHelper.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/GroupHelper.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/Helpers.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/helpers/Mounter.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/Bindings.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/Inspector.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/inspector/bindings/TransactionalTextureImage.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	folding.json
+[]
+=== 33 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	folding.json
+[{"startLine":146,"endLine":149}]
+=== 2 packages/studio/src/lib/extensions/object-selection/SelectTweak.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/snapping/Snapping.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/space/Space.svelte	folding.json
+[]
+=== 33 packages/studio/src/lib/extensions/static-state/StaticState.svelte	folding.json
+[{"startLine":166,"endLine":170}]
+=== 2 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	folding.json
+[]
+=== 61 packages/studio/src/lib/extensions/transactions/Changes.svelte	folding.json
+[{"startLine":31,"endLine":35},{"startLine":38,"endLine":40}]
+=== 2 packages/studio/src/lib/extensions/transactions/Transactions.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	folding.json
+[]
+=== 2 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	folding.json
+[]
+=== 61 packages/studio/src/routes/+page.svelte	folding.json
+[{"startLine":16,"endLine":18},{"startLine":21,"endLine":23}]
+=== 2 packages/studio/src/routes/Scene.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/project/Project.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/sheet/Sheet.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/SheetObject.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/studio/InnerStudio.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/studio/Studio.svelte	folding.json
+[]
+=== 2 packages/theatre/src/lib/theatre/Theatre.svelte	folding.json
+[]
+=== 31 packages/theatre/src/routes/+page.svelte	folding.json
+[{"startLine":15,"endLine":16}]
+=== 2 packages/theatre/src/routes/scene.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/ARButton.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/Controller.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/Hand.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/Headset.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/VRButton.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/XR.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/XRButton.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/XROrigin.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/internal/Cursor.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/internal/PointerCursor.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/internal/ShortRay.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/internal/TeleportCursor.svelte	folding.json
+[]
+=== 2 packages/xr/src/lib/components/internal/TeleportRay.svelte	folding.json
+[]
+=== 61 packages/xr/src/routes/+page.svelte	folding.json
+[{"startLine":20,"endLine":21},{"startLine":23,"endLine":24}]
+=== 2 packages/xr/src/routes/Gamepad.svelte	folding.json
+[]
+=== 2 packages/xr/src/routes/Teleport.svelte	folding.json
+[]
+=== 61 packages/xr/src/routes/pointer-controls/+page.svelte	folding.json
+[{"startLine":32,"endLine":33},{"startLine":35,"endLine":36}]
+=== 2 packages/xr/src/routes/pointer-controls/Scene.svelte	folding.json
+[]
+=== 2 packages/xr/src/routes/scene.svelte	folding.json
+[]

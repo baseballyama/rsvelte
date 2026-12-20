@@ -1,0 +1,24 @@
+# rsvelte pack 1
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/components/sections/additional-styling.svelte	colors.txt
+
+=== 0 src/routes/components/sections/animating-icons.svelte	colors.txt
+
+=== 0 src/routes/components/sections/basic-use.svelte	colors.txt
+
+=== 0 src/routes/components/sections/duotone-icons.svelte	colors.txt
+
+=== 0 src/routes/components/sections/installation.svelte	colors.txt
+
+=== 0 src/routes/components/sections/layering-and-text.svelte	colors.txt
+
+=== 0 src/routes/components/sections/power-transforms.svelte	colors.txt
+
+=== 0 src/routes/docs.svelte	colors.txt
+
+=== 261 src/routes/showcase.svelte	colors.txt
+181:11-181:18 0.13725490196078433 0.5411764705882353 0.9019607843137255 1	rgb(35, 138, 230)	#238ae6	hsl(208, 80%, 52%)	hwb(208 14% 10%)	lab(56.33% 4.53 -54.45)	lch(56.33% 54.64 274.75)	oklab(62.385000000000005% -0.05421 -0.15589)	oklch(62.385% 0.16505 250.823)
+

@@ -1,0 +1,303 @@
+# rsvelte pack 1
+=== 181 site/src/Component.svelte	folding.json
+[{"startLine":69,"endLine":72},{"startLine":75,"endLine":76},{"startLine":79,"endLine":80},{"startLine":82,"endLine":83},{"startLine":85,"endLine":86},{"startLine":93,"endLine":94}]
+=== 1056 site/src/Demo.svelte	folding.json
+[{"startLine":99,"endLine":100},{"startLine":102,"endLine":105},{"startLine":108,"endLine":109},{"startLine":112,"endLine":115},{"startLine":117,"endLine":121},{"startLine":124,"endLine":127},{"startLine":130,"endLine":131},{"startLine":134,"endLine":136},{"startLine":139,"endLine":168},{"startLine":140,"endLine":156},{"startLine":153,"endLine":155},{"startLine":159,"endLine":160},{"startLine":163,"endLine":167},{"startLine":171,"endLine":202},{"startLine":172,"endLine":175},{"startLine":178,"endLine":185},{"startLine":188,"endLine":193},{"startLine":196,"endLine":197},{"startLine":199,"endLine":201},{"startLine":205,"endLine":207},{"startLine":209,"endLine":210},{"startLine":213,"endLine":251},{"startLine":214,"endLine":232},{"startLine":215,"endLine":216},{"startLine":219,"endLine":220},{"startLine":222,"endLine":224},{"startLine":227,"endLine":228},{"startLine":230,"endLine":231},{"startLine":234,"endLine":238},{"startLine":240,"endLine":241},{"startLine":243,"endLine":244},{"startLine":246,"endLine":247},{"startLine":249,"endLine":250}]
+=== 249 site/src/Main.svelte	folding.json
+[{"startLine":84,"endLine":87},{"startLine":90,"endLine":91},{"startLine":94,"endLine":95},{"startLine":98,"endLine":99},{"startLine":102,"endLine":103},{"startLine":105,"endLine":106},{"startLine":108,"endLine":109},{"startLine":116,"endLine":117}]
+=== 121 site/src/components/AssignCell.svelte	folding.json
+[{"startLine":35,"endLine":41},{"startLine":43,"endLine":46},{"startLine":48,"endLine":51},{"startLine":53,"endLine":57}]
+=== 2 site/src/components/CheckboxCell.svelte	folding.json
+[]
+=== 2 site/src/components/StatusCell.svelte	folding.json
+[]
+=== 301 site/src/components/StatusStub.svelte	folding.json
+[{"startLine":12,"endLine":16},{"startLine":18,"endLine":25},{"startLine":27,"endLine":33},{"startLine":35,"endLine":38},{"startLine":42,"endLine":43},{"startLine":46,"endLine":47},{"startLine":50,"endLine":51},{"startLine":53,"endLine":54},{"startLine":56,"endLine":57},{"startLine":59,"endLine":60}]
+=== 91 site/src/components/TagsCell.svelte	folding.json
+[{"startLine":37,"endLine":41},{"startLine":43,"endLine":46},{"startLine":48,"endLine":52}]
+=== 2 svelte/demos/cases/AutoConfigColumns.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/BasicInit.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/CollapsibleColumns.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ColumnsToContent.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ContextMenu.svelte	folding.json
+[]
+=== 61 svelte/demos/cases/CustomCells.svelte	folding.json
+[{"startLine":67,"endLine":68},{"startLine":71,"endLine":72}]
+=== 2 svelte/demos/cases/CustomContextMenu.svelte	folding.json
+[]
+=== 65 svelte/demos/cases/CustomEmbedingActions.svelte	folding.json
+[{"startLine":137,"endLine":138},{"startLine":140,"endLine":141}]
+=== 2 svelte/demos/cases/CustomRowHeight.svelte	folding.json
+[]
+=== 349 svelte/demos/cases/DragFromGrid.svelte	folding.json
+[{"startLine":89,"endLine":94},{"startLine":96,"endLine":98},{"startLine":101,"endLine":102},{"startLine":104,"endLine":117},{"startLine":119,"endLine":121},{"startLine":123,"endLine":124},{"startLine":126,"endLine":129},{"startLine":131,"endLine":137},{"startLine":139,"endLine":140},{"startLine":142,"endLine":147},{"startLine":149,"endLine":152}]
+=== 353 svelte/demos/cases/DragToGrid.svelte	folding.json
+[{"startLine":146,"endLine":151},{"startLine":153,"endLine":159},{"startLine":161,"endLine":162},{"startLine":164,"endLine":167},{"startLine":169,"endLine":177},{"startLine":179,"endLine":180},{"startLine":182,"endLine":183},{"startLine":185,"endLine":190},{"startLine":192,"endLine":195},{"startLine":197,"endLine":199},{"startLine":203,"endLine":205}]
+=== 2 svelte/demos/cases/DynamicData.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/EventHandling.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ExportCSV.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ExternalEditor.svelte	folding.json
+[]
+=== 33 svelte/demos/cases/ExternalEditorComments.svelte	folding.json
+[{"startLine":142,"endLine":143}]
+=== 2 svelte/demos/cases/ExternalEditorTasklist.svelte	folding.json
+[]
+=== 33 svelte/demos/cases/ExternalFilters.svelte	folding.json
+[{"startLine":124,"endLine":126}]
+=== 2 svelte/demos/cases/ExternalToolbar.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/FillspaceColumns.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/FilterBar.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/FilterBuilder.svelte	folding.json
+[]
+=== 97 svelte/demos/cases/FilterQuery.svelte	folding.json
+[{"startLine":121,"endLine":123},{"startLine":125,"endLine":128},{"startLine":130,"endLine":131}]
+=== 2 svelte/demos/cases/FilterSimpleFilterBuilder.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/FilterSimpleQuery.svelte	folding.json
+[{"startLine":43,"endLine":44}]
+=== 65 svelte/demos/cases/Filters.svelte	folding.json
+[{"startLine":186,"endLine":187},{"startLine":190,"endLine":191}]
+=== 65 svelte/demos/cases/FiltersCustom.svelte	folding.json
+[{"startLine":115,"endLine":117},{"startLine":119,"endLine":122}]
+=== 2 svelte/demos/cases/FiltersCustomHandler.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/FixedColumns.svelte	folding.json
+[{"startLine":24,"endLine":25}]
+=== 2 svelte/demos/cases/HotkeysCustom.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/InlineEditors.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/InlineEditorsCells.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/InlineEditorsDisabled.svelte	folding.json
+[{"startLine":66,"endLine":68}]
+=== 2 svelte/demos/cases/InlineEditorsHandler.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/Localization.svelte	folding.json
+[{"startLine":79,"endLine":83}]
+=== 61 svelte/demos/cases/MultilineRows.svelte	folding.json
+[{"startLine":38,"endLine":40},{"startLine":42,"endLine":44}]
+=== 2 svelte/demos/cases/Overlay.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Paging.svelte	folding.json
+[]
+=== 33 svelte/demos/cases/Print.svelte	folding.json
+[{"startLine":119,"endLine":121}]
+=== 61 svelte/demos/cases/PrintWideGrid.svelte	folding.json
+[{"startLine":51,"endLine":52},{"startLine":54,"endLine":55}]
+=== 2 svelte/demos/cases/Reordering.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Resize.svelte	folding.json
+[]
+=== 129 svelte/demos/cases/ResponsiveMode.svelte	folding.json
+[{"startLine":125,"endLine":126},{"startLine":129,"endLine":130},{"startLine":133,"endLine":139},{"startLine":136,"endLine":138}]
+=== 2 svelte/demos/cases/RestBackend.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/RowMultiSelection.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/RowSelection.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ScrollTable.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/SelectionCheckboxes.svelte	folding.json
+[{"startLine":45,"endLine":46}]
+=== 61 svelte/demos/cases/SizeToContainer.svelte	folding.json
+[{"startLine":66,"endLine":70},{"startLine":72,"endLine":77}]
+=== 2 svelte/demos/cases/SizeToContent.svelte	folding.json
+[]
+=== 61 svelte/demos/cases/Sort.svelte	folding.json
+[{"startLine":46,"endLine":50},{"startLine":52,"endLine":53}]
+=== 61 svelte/demos/cases/SortCustom.svelte	folding.json
+[{"startLine":64,"endLine":68},{"startLine":70,"endLine":71}]
+=== 2 svelte/demos/cases/StaticData.svelte	folding.json
+[]
+=== 91 svelte/demos/cases/Styling.svelte	folding.json
+[{"startLine":37,"endLine":39},{"startLine":41,"endLine":42},{"startLine":44,"endLine":46}]
+=== 33 svelte/demos/cases/TableAPI.svelte	folding.json
+[{"startLine":112,"endLine":113}]
+=== 61 svelte/demos/cases/TableHeaderFooterSpans.svelte	folding.json
+[{"startLine":18,"endLine":19},{"startLine":22,"endLine":23}]
+=== 61 svelte/demos/cases/TableHeaderFooterVertical.svelte	folding.json
+[{"startLine":22,"endLine":23},{"startLine":26,"endLine":27}]
+=== 2 svelte/demos/cases/Toolbar.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/ToolbarCustom.svelte	folding.json
+[]
+=== 2 svelte/demos/cases/Tooltips.svelte	folding.json
+[]
+=== 31 svelte/demos/cases/TreeTable.svelte	folding.json
+[{"startLine":35,"endLine":36}]
+=== 31 svelte/demos/cases/UndoRedo.svelte	folding.json
+[{"startLine":73,"endLine":75}]
+=== 2 svelte/demos/cases/VisibilityColumns.svelte	folding.json
+[]
+=== 2081 svelte/demos/common/Index.svelte	folding.json
+[{"startLine":198,"endLine":199},{"startLine":203,"endLine":204},{"startLine":207,"endLine":218},{"startLine":221,"endLine":233},{"startLine":236,"endLine":243},{"startLine":246,"endLine":247},{"startLine":250,"endLine":254},{"startLine":256,"endLine":260},{"startLine":263,"endLine":278},{"startLine":272,"endLine":274},{"startLine":276,"endLine":277},{"startLine":281,"endLine":288},{"startLine":291,"endLine":293},{"startLine":296,"endLine":301},{"startLine":304,"endLine":307},{"startLine":310,"endLine":311},{"startLine":314,"endLine":315},{"startLine":318,"endLine":322},{"startLine":325,"endLine":326},{"startLine":329,"endLine":336},{"startLine":339,"endLine":342},{"startLine":345,"endLine":353},{"startLine":347,"endLine":348},{"startLine":351,"endLine":352},{"startLine":356,"endLine":359},{"startLine":363,"endLine":364},{"startLine":368,"endLine":369},{"startLine":372,"endLine":382},{"startLine":385,"endLine":407},{"startLine":395,"endLine":397},{"startLine":400,"endLine":401},{"startLine":404,"endLine":406},{"startLine":410,"endLine":413},{"startLine":415,"endLine":416},{"startLine":419,"endLine":424},{"startLine":427,"endLine":429},{"startLine":432,"endLine":436},{"startLine":439,"endLine":441},{"startLine":444,"endLine":446},{"startLine":449,"endLine":450},{"startLine":453,"endLine":509},{"startLine":462,"endLine":466},{"startLine":469,"endLine":472},{"startLine":474,"endLine":475},{"startLine":477,"endLine":478},{"startLine":480,"endLine":482},{"startLine":485,"endLine":489},{"startLine":492,"endLine":494},{"startLine":497,"endLine":500},{"startLine":503,"endLine":508},{"startLine":512,"endLine":515},{"startLine":518,"endLine":525},{"startLine":528,"endLine":530},{"startLine":533,"endLine":540},{"startLine":543,"endLine":549},{"startLine":552,"endLine":580},{"startLine":553,"endLine":556},{"startLine":559,"endLine":566},{"startLine":569,"endLine":574},{"startLine":577,"endLine":579},{"startLine":583,"endLine":593},{"startLine":584,"endLine":585},{"startLine":587,"endLine":588},{"startLine":590,"endLine":592},{"startLine":598,"endLine":599}]
+=== 31 svelte/demos/common/ListRoutes.svelte	folding.json
+[{"startLine":13,"endLine":14}]
+=== 31 svelte/demos/custom/AvatarCell.svelte	folding.json
+[{"startLine":40,"endLine":44}]
+=== 31 svelte/demos/custom/ButtonCell.svelte	folding.json
+[{"startLine":23,"endLine":29}]
+=== 2 svelte/demos/custom/CheckboxCell.svelte	folding.json
+[]
+=== 61 svelte/demos/custom/ColorCell.svelte	folding.json
+[{"startLine":14,"endLine":18},{"startLine":20,"endLine":21}]
+=== 31 svelte/demos/custom/ColorEditor.svelte	folding.json
+[{"startLine":35,"endLine":40}]
+=== 2 svelte/demos/custom/ComboCell.svelte	folding.json
+[]
+=== 151 svelte/demos/custom/CustomTooltip.svelte	folding.json
+[{"startLine":38,"endLine":40},{"startLine":43,"endLine":44},{"startLine":47,"endLine":49},{"startLine":52,"endLine":53},{"startLine":56,"endLine":57}]
+=== 31 svelte/demos/custom/DestinationCell.svelte	folding.json
+[{"startLine":26,"endLine":27}]
+=== 91 svelte/demos/custom/EditorDateCell.svelte	folding.json
+[{"startLine":14,"endLine":18},{"startLine":20,"endLine":22},{"startLine":24,"endLine":25}]
+=== 151 svelte/demos/custom/EditorDestinationsCell.svelte	folding.json
+[{"startLine":33,"endLine":36},{"startLine":38,"endLine":39},{"startLine":41,"endLine":45},{"startLine":47,"endLine":50},{"startLine":52,"endLine":55}]
+=== 121 svelte/demos/custom/EditorSelectCell.svelte	folding.json
+[{"startLine":16,"endLine":20},{"startLine":22,"endLine":29},{"startLine":31,"endLine":33},{"startLine":35,"endLine":36}]
+=== 2 svelte/demos/custom/FooterTextCell.svelte	folding.json
+[]
+=== 2 svelte/demos/custom/HeaderButtonCell.svelte	folding.json
+[]
+=== 2 svelte/demos/custom/HeaderCheckboxCell.svelte	folding.json
+[]
+=== 2 svelte/demos/custom/HeaderTextCell.svelte	folding.json
+[]
+=== 31 svelte/demos/custom/IconCell.svelte	folding.json
+[{"startLine":22,"endLine":26}]
+=== 2 svelte/demos/custom/Overlay.svelte	folding.json
+[]
+=== 2 svelte/demos/custom/SelectEditorCell.svelte	folding.json
+[]
+=== 2 svelte/demos/custom/SelectionCheckboxBind.svelte	folding.json
+[]
+=== 2 svelte/demos/custom/SelectionCheckboxCell.svelte	folding.json
+[]
+=== 271 svelte/demos/custom/StatusCell.svelte	folding.json
+[{"startLine":14,"endLine":15},{"startLine":18,"endLine":20},{"startLine":22,"endLine":27},{"startLine":29,"endLine":35},{"startLine":38,"endLine":39},{"startLine":41,"endLine":42},{"startLine":45,"endLine":46},{"startLine":48,"endLine":49},{"startLine":51,"endLine":54}]
+=== 181 svelte/demos/custom/UserCell.svelte	folding.json
+[{"startLine":19,"endLine":23},{"startLine":26,"endLine":27},{"startLine":30,"endLine":31},{"startLine":34,"endLine":35},{"startLine":38,"endLine":43},{"startLine":46,"endLine":51}]
+=== 353 svelte/src/components/Cell.svelte	folding.json
+[{"startLine":140,"endLine":146},{"startLine":149,"endLine":150},{"startLine":154,"endLine":155},{"startLine":160,"endLine":166},{"startLine":169,"endLine":170},{"startLine":173,"endLine":176},{"startLine":179,"endLine":181},{"startLine":183,"endLine":184},{"startLine":188,"endLine":192},{"startLine":195,"endLine":197},{"startLine":200,"endLine":201}]
+=== 431 svelte/src/components/FooterCell.svelte	folding.json
+[{"startLine":51,"endLine":57},{"startLine":60,"endLine":61},{"startLine":64,"endLine":65},{"startLine":68,"endLine":69},{"startLine":73,"endLine":76},{"startLine":80,"endLine":84},{"startLine":87,"endLine":88},{"startLine":91,"endLine":93},{"startLine":96,"endLine":98},{"startLine":101,"endLine":102},{"startLine":106,"endLine":107},{"startLine":110,"endLine":111},{"startLine":117,"endLine":118},{"startLine":121,"endLine":122}]
+=== 2 svelte/src/components/Grid.svelte	folding.json
+[]
+=== 1057 svelte/src/components/HeaderCell.svelte	folding.json
+[{"startLine":257,"endLine":264},{"startLine":267,"endLine":269},{"startLine":272,"endLine":274},{"startLine":277,"endLine":278},{"startLine":282,"endLine":283},{"startLine":287,"endLine":289},{"startLine":293,"endLine":296},{"startLine":300,"endLine":305},{"startLine":308,"endLine":309},{"startLine":311,"endLine":313},{"startLine":316,"endLine":318},{"startLine":321,"endLine":322},{"startLine":326,"endLine":327},{"startLine":333,"endLine":334},{"startLine":337,"endLine":347},{"startLine":349,"endLine":353},{"startLine":355,"endLine":357},{"startLine":359,"endLine":360},{"startLine":364,"endLine":371},{"startLine":374,"endLine":377},{"startLine":379,"endLine":380},{"startLine":383,"endLine":386},{"startLine":389,"endLine":390},{"startLine":393,"endLine":394},{"startLine":397,"endLine":401},{"startLine":404,"endLine":412},{"startLine":415,"endLine":416},{"startLine":419,"endLine":420},{"startLine":424,"endLine":425},{"startLine":429,"endLine":431},{"startLine":433,"endLine":434},{"startLine":436,"endLine":437},{"startLine":440,"endLine":441}]
+=== 97 svelte/src/components/HeaderFooter.svelte	folding.json
+[{"startLine":114,"endLine":115},{"startLine":118,"endLine":120},{"startLine":123,"endLine":127}]
+=== 481 svelte/src/components/Layout.svelte	folding.json
+[{"startLine":906,"endLine":907},{"startLine":910,"endLine":918},{"startLine":921,"endLine":924},{"startLine":927,"endLine":928},{"startLine":931,"endLine":932},{"startLine":935,"endLine":939},{"startLine":942,"endLine":945},{"startLine":948,"endLine":949},{"startLine":952,"endLine":956},{"startLine":959,"endLine":960},{"startLine":963,"endLine":965},{"startLine":968,"endLine":969},{"startLine":972,"endLine":975},{"startLine":978,"endLine":983},{"startLine":986,"endLine":988}]
+=== 321 svelte/src/components/MultiSelect.svelte	folding.json
+[{"startLine":118,"endLine":126},{"startLine":128,"endLine":129},{"startLine":132,"endLine":150},{"startLine":153,"endLine":156},{"startLine":159,"endLine":160},{"startLine":163,"endLine":177},{"startLine":179,"endLine":180},{"startLine":182,"endLine":183},{"startLine":185,"endLine":187},{"startLine":190,"endLine":194}]
+=== 31 svelte/src/components/Overlay.svelte	folding.json
+[{"startLine":20,"endLine":27}]
+=== 2 svelte/src/components/Toolbar.svelte	folding.json
+[]
+=== 2 svelte/src/components/Tooltip.svelte	folding.json
+[]
+=== 2 svelte/src/components/editor/Editor.svelte	folding.json
+[]
+=== 31 svelte/src/components/inlineEditors/Combo.svelte	folding.json
+[{"startLine":70,"endLine":79}]
+=== 61 svelte/src/components/inlineEditors/Datepicker.svelte	folding.json
+[{"startLine":51,"endLine":57},{"startLine":59,"endLine":64}]
+=== 64 svelte/src/components/inlineEditors/Editor.svelte	folding.json
+[{"startLine":95,"endLine":101},{"startLine":103,"endLine":105}]
+=== 91 svelte/src/components/inlineEditors/MultiSelect.svelte	folding.json
+[{"startLine":43,"endLine":46},{"startLine":48,"endLine":53},{"startLine":55,"endLine":56}]
+=== 91 svelte/src/components/inlineEditors/Richselect.svelte	folding.json
+[{"startLine":75,"endLine":81},{"startLine":83,"endLine":87},{"startLine":90,"endLine":92}]
+=== 31 svelte/src/components/inlineEditors/Text.svelte	folding.json
+[{"startLine":33,"endLine":42}]
+=== 31 svelte/src/components/inlineFilters/DatePicker.svelte	folding.json
+[{"startLine":22,"endLine":24}]
+=== 2 svelte/src/components/inlineFilters/Filter.svelte	folding.json
+[]
+=== 61 svelte/src/components/inlineFilters/MultiSelect.svelte	folding.json
+[{"startLine":47,"endLine":49},{"startLine":51,"endLine":52}]
+=== 61 svelte/src/components/inlineFilters/Richselect.svelte	folding.json
+[{"startLine":54,"endLine":57},{"startLine":59,"endLine":60}]
+=== 61 svelte/src/components/inlineFilters/Text.svelte	folding.json
+[{"startLine":14,"endLine":16},{"startLine":19,"endLine":27}]
+=== 65 svelte/src/components/menus/ContextMenu.svelte	folding.json
+[{"startLine":111,"endLine":112},{"startLine":115,"endLine":116}]
+=== 2 svelte/src/components/menus/HeaderMenu.svelte	folding.json
+[]
+=== 61 svelte/src/components/menus/HeaderMenuItem.svelte	folding.json
+[{"startLine":18,"endLine":21},{"startLine":24,"endLine":25}]
+=== 33 svelte/src/components/print/Grid.svelte	folding.json
+[{"startLine":107,"endLine":108}]
+=== 31 svelte/src/components/print/HeaderFooter.svelte	folding.json
+[{"startLine":50,"endLine":51}]
+=== 211 svelte/src/components/print/Print.svelte	folding.json
+[{"startLine":45,"endLine":46},{"startLine":49,"endLine":56},{"startLine":59,"endLine":60},{"startLine":63,"endLine":75},{"startLine":64,"endLine":65},{"startLine":68,"endLine":70},{"startLine":73,"endLine":74}]
+=== 61 svelte/src/themes/Material.svelte	folding.json
+[{"startLine":12,"endLine":29},{"startLine":32,"endLine":34}]
+=== 61 svelte/src/themes/Willow.svelte	folding.json
+[{"startLine":12,"endLine":30},{"startLine":33,"endLine":35}]
+=== 61 svelte/src/themes/WillowDark.svelte	folding.json
+[{"startLine":12,"endLine":31},{"startLine":34,"endLine":36}]
+=== 211 svelte/tests/Index.svelte	folding.json
+[{"startLine":61,"endLine":66},{"startLine":68,"endLine":72},{"startLine":75,"endLine":78},{"startLine":80,"endLine":81},{"startLine":83,"endLine":84},{"startLine":86,"endLine":88},{"startLine":91,"endLine":95}]
+=== 91 svelte/tests/cases/CollapsibleColumns.svelte	folding.json
+[{"startLine":29,"endLine":30},{"startLine":34,"endLine":35},{"startLine":38,"endLine":39}]
+=== 2 svelte/tests/cases/ContextMenu.svelte	folding.json
+[]
+=== 2 svelte/tests/cases/CustomContextMenu.svelte	folding.json
+[]
+=== 2 svelte/tests/cases/FilterBar.svelte	folding.json
+[]
+=== 2 svelte/tests/cases/FilterQuery.svelte	folding.json
+[]
+=== 31 svelte/tests/cases/FilterSimpleQuery.svelte	folding.json
+[{"startLine":71,"endLine":72}]
+=== 31 svelte/tests/cases/FixedColumns.svelte	folding.json
+[{"startLine":33,"endLine":34}]
+=== 65 svelte/tests/cases/FixedRightColumns.svelte	folding.json
+[{"startLine":101,"endLine":102},{"startLine":104,"endLine":105}]
+=== 2 svelte/tests/cases/HeaderMenu.svelte	folding.json
+[]
+=== 2 svelte/tests/cases/InlineEditors.svelte	folding.json
+[]
+=== 2 svelte/tests/cases/LocalData.svelte	folding.json
+[]
+=== 2 svelte/tests/cases/MenuOptions.svelte	folding.json
+[]
+=== 31 svelte/tests/cases/PivotTableConfig.svelte	folding.json
+[{"startLine":89,"endLine":91}]
+=== 2 svelte/tests/cases/ReorderingBasic.svelte	folding.json
+[]
+=== 2 svelte/tests/cases/ReorderingHandlers.svelte	folding.json
+[]
+=== 225 svelte/tests/cases/SearchRows.svelte	folding.json
+[{"startLine":137,"endLine":138},{"startLine":140,"endLine":141},{"startLine":143,"endLine":145},{"startLine":148,"endLine":150},{"startLine":152,"endLine":153},{"startLine":156,"endLine":157},{"startLine":159,"endLine":160}]
+=== 91 svelte/tests/cases/TableHeaderFooterSpans.svelte	folding.json
+[{"startLine":75,"endLine":77},{"startLine":80,"endLine":81},{"startLine":84,"endLine":85}]
+=== 31 svelte/tests/cases/TableHeaderFooterVertical.svelte	folding.json
+[{"startLine":24,"endLine":29}]
+=== 2 svelte/tests/cases/TreeMode.svelte	folding.json
+[]
+=== 91 svelte/tests/cases/headerFooterVerticalText/SpansVerticalText.svelte	folding.json
+[{"startLine":22,"endLine":24},{"startLine":27,"endLine":28},{"startLine":31,"endLine":32}]
+=== 61 svelte/tests/cases/headerFooterVerticalText/SpansVerticalTextLong.svelte	folding.json
+[{"startLine":88,"endLine":90},{"startLine":93,"endLine":94}]
+=== 61 svelte/tests/cases/headerFooterVerticalText/VerticalText.svelte	folding.json
+[{"startLine":22,"endLine":24},{"startLine":27,"endLine":28}]
+=== 212 svelte/tests/common/Index.svelte	folding.json
+[{"startLine":66,"endLine":71},{"startLine":73,"endLine":77},{"startLine":80,"endLine":83},{"startLine":85,"endLine":86},{"startLine":88,"endLine":89},{"startLine":91,"endLine":93},{"startLine":96,"endLine":100}]
+=== 31 svelte/tests/common/ListRoutes.svelte	folding.json
+[{"startLine":13,"endLine":14}]

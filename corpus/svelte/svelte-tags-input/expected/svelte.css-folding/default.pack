@@ -1,0 +1,5 @@
+# rsvelte pack 1
+=== 609 src/Tags.svelte	folding.json
+[{"startLine":439,"endLine":443},{"startLine":446,"endLine":449},{"startLine":452,"endLine":464},{"startLine":468,"endLine":469},{"startLine":472,"endLine":473},{"startLine":476,"endLine":483},{"startLine":486,"endLine":487},{"startLine":490,"endLine":504},{"startLine":507,"endLine":509},{"startLine":512,"endLine":513},{"startLine":516,"endLine":528},{"startLine":531,"endLine":535},{"startLine":539,"endLine":542},{"startLine":545,"endLine":546},{"startLine":550,"endLine":552},{"startLine":558,"endLine":559},{"startLine":562,"endLine":563},{"startLine":566,"endLine":567},{"startLine":570,"endLine":579}]
+=== 2 tests/TagsWrapper.svelte	folding.json
+[]

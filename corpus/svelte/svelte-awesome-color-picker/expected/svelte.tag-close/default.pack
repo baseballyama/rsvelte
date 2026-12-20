@@ -1,0 +1,107 @@
+# rsvelte pack 1
+=== 184 src/lib/components/ColorPicker.svelte	tag-close.txt
+0:18 $0</script>
+361:69 $0</span>
+367:56 $0</CPComponents.wrapper>
+380:17 $0</div>
+391:4 CPComponents.wrapper>
+393:79 $0</div>
+404:5 CPComponents.wrapper>
+439:3 span>
+481:7 $0</style>
+
+=== 101 src/lib/components/Picker.svelte	tag-close.txt
+0:18 $0</script>
+96:1 $0</div>
+98:38 $0</div>
+106:3 div>
+107:38 $0</div>
+116:3 div>
+137:7 $0</style>
+
+=== 47 src/lib/components/variant/accessibility/A11yHorizontalWrapper.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</div>
+44:7 $0</style>
+
+=== 100 src/lib/components/variant/accessibility/A11yNotice.svelte	tag-close.txt
+0:18 $0</script>
+44:65 $0</div>
+45:21 $0</span>
+47:3 div>
+59:27 $0</span>
+61:4 div>
+85:7 $0</style>
+
+=== 138 src/lib/components/variant/accessibility/A11ySingleNotice.svelte	tag-close.txt
+0:18 $0</script>
+31:105 $0</p>
+34:5 $0</div>
+35:4 $0</p>
+35:70 div>
+36:76 $0</span>
+36:80 div>
+38:78 $0</span>
+38:83 div>
+64:7 $0</style>
+
+=== 47 src/lib/components/variant/chrome-picker/Wrapper.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</div>
+44:7 $0</style>
+
+=== 99 src/lib/components/variant/default/Input.svelte	tag-close.txt
+0:18 $0</script>
+23:92 $0</label>
+24:24 $0</div>
+33:23 div>
+34:46 div>
+35:3 label>
+57:7 $0</style>
+
+=== 87 src/lib/components/variant/default/NullabilityCheckbox.svelte	tag-close.txt
+0:18 $0</script>
+13:36 $0</label>
+14:6 $0</div>
+16:10 div>
+17:3 label>
+21:7 $0</style>
+
+=== 33 src/lib/components/variant/default/PickerIndicator.svelte	tag-close.txt
+0:18 $0</script>
+11:7 $0</style>
+
+=== 58 src/lib/components/variant/default/Swatches.svelte	tag-close.txt
+0:18 $0</script>
+16:59 $0</div>
+24:6 div>
+29:7 $0</style>
+
+=== 172 src/lib/components/variant/default/TextInput.svelte	tag-close.txt
+0:18 $0</script>
+69:24 $0</div>
+70:30 $0</div>
+93:3 div>
+97:46 $0</span>
+97:67 button>
+98:24 $0</span>
+98:66 button>
+99:4 div>
+101:27 $0</div>
+101:48 div>
+124:7 $0</style>
+
+=== 47 src/lib/components/variant/default/Wrapper.svelte	tag-close.txt
+0:18 $0</script>
+21:1 $0</div>
+40:7 $0</style>
+
+=== 32 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+14:59 $0</div>
+
+=== 45 src/routes/standalone/+page.svelte	tag-close.txt
+0:18 $0</script>
+8:31 $0</h1>
+10:51 $0</div>
+

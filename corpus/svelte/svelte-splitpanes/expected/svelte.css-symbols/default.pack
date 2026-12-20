@@ -1,0 +1,77 @@
+# rsvelte pack 1
+=== 2 example/src/routes/+page.svelte	symbols.json
+[]
+=== 2231 src/lib/Splitpanes.svelte	symbols.json
+[{"name":"div.splitpanes--horizontal.splitpanes--dragging","containerName":"style","range":{"start":{"line":1151,"character":2},"end":{"line":1153,"character":3}}},{"name":"div.splitpanes--vertical.splitpanes--dragging","containerName":"style","range":{"start":{"line":1154,"character":2},"end":{"line":1156,"character":3}}},{"name":".splitpanes","containerName":"style","range":{"start":{"line":1158,"character":2},"end":{"line":1212,"character":3}}},{"name":"&--vertical","containerName":"style","range":{"start":{"line":1162,"character":4},"end":{"line":1164,"character":5}}},{"name":"&--horizontal","containerName":"style","range":{"start":{"line":1165,"character":4},"end":{"line":1167,"character":5}}},{"name":"&--dragging *","containerName":"style","range":{"start":{"line":1168,"character":4},"end":{"line":1170,"character":5}}},{"name":"&__pane","containerName":"style","range":{"start":{"line":1171,"character":4},"end":{"line":1201,"character":5}}},{"name":".splitpanes--vertical &","containerName":"style","range":{"start":{"line":1175,"character":6},"end":{"line":1177,"character":7}}},{"name":".splitpanes--horizontal &","containerName":"style","range":{"start":{"line":1178,"character":6},"end":{"line":1180,"character":7}}},{"name":".splitpanes--vertical > &","containerName":"style","range":{"start":{"line":1186,"character":6},"end":{"line":1188,"character":7}}},{"name":".splitpanes--horizontal > &","containerName":"style","range":{"start":{"line":1189,"character":6},"end":{"line":1191,"character":7}}},{"name":".splitpanes--dragging &","containerName":"style","range":{"start":{"line":1193,"character":6},"end":{"line":1196,"character":7}}},{"name":".splitpanes--freeze &","containerName":"style","range":{"start":{"line":1198,"character":6},"end":{"line":1200,"character":7}}},{"name":"&__splitter","containerName":"style","range":{"start":{"line":1203,"character":4},"end":{"line":1205,"character":5}}},{"name":"&--vertical > .splitpanes__splitter","containerName":"style","range":{"start":{"line":1206,"character":4},"end":{"line":1208,"character":5}}},{"name":"&--horizontal > .splitpanes__splitter","containerName":"style","range":{"start":{"line":1209,"character":4},"end":{"line":1211,"character":5}}}]
+=== 2 src/lib/internal/GatheringRound.svelte	symbols.json
+[]
+=== 2340 src/routes/+layout.svelte	symbols.json
+[{"name":":global(body)","containerName":"style","range":{"start":{"line":82,"character":2},"end":{"line":88,"character":3}}},{"name":":global(h1 h2)","containerName":"style","range":{"start":{"line":90,"character":2},"end":{"line":92,"character":3}}},{"name":":global(p)","containerName":"style","range":{"start":{"line":94,"character":2},"end":{"line":100,"character":3}}},{"name":":global(.splitpanes__pane)","containerName":"style","range":{"start":{"line":102,"character":2},"end":{"line":109,"character":3}}},{"name":":global(em.specs)","containerName":"style","range":{"start":{"line":111,"character":2},"end":{"line":121,"character":3}}},{"name":":global(code.hljs)","containerName":"style","range":{"start":{"line":124,"character":2},"end":{"line":126,"character":3}}},{"name":".page-container","containerName":"style","range":{"start":{"line":128,"character":2},"end":{"line":132,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":134,"character":2},"end":{"line":140,"character":3}}},{"name":".rtl-containers :global(.splitpanes)","containerName":"style","range":{"start":{"line":142,"character":2},"end":{"line":144,"character":3}}},{"name":".toc-container-space","containerName":"style","range":{"start":{"line":146,"character":2},"end":{"line":148,"character":3}}},{"name":".toc-container","containerName":"style","range":{"start":{"line":150,"character":2},"end":{"line":155,"character":3}}},{"name":".toc-head","containerName":"style","range":{"start":{"line":157,"character":2},"end":{"line":162,"character":3}}},{"name":"@media (min-width: 832px)","containerName":"style","range":{"start":{"line":164,"character":2},"end":{"line":198,"character":3}}},{"name":".page-container","containerName":"style","range":{"start":{"line":165,"character":4},"end":{"line":168,"character":5}}},{"name":".toc-container-space","containerName":"style","range":{"start":{"line":170,"character":4},"end":{"line":176,"character":5}}},{"name":"main","containerName":"style","range":{"start":{"line":178,"character":4},"end":{"line":180,"character":5}}},{"name":".toc-container","containerName":"style","range":{"start":{"line":182,"character":4},"end":{"line":189,"character":5}}},{"name":".toc-contents-wrap","containerName":"style","range":{"start":{"line":191,"character":4},"end":{"line":197,"character":5}}}]
+=== 2 src/routes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/add-remove-panes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/change-orientation/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/change-orientation/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/default-size/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/default-size/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/disable-dbl-click/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/disable-dbl-click/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/listen-to-events/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/listen-to-events/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/lock-layout/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/lock-layout/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/min-max/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/min-max/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/prog-resize/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/prog-resize/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/push-other-panes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/push-other-panes/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/reordering-panes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/reordering-panes/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/snap/middle/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/snap/middle/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/snap/min-max/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/snap/min-max/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/snap/simple/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/snap/simple/code.svelte	symbols.json
+[]
+=== 2 src/routes/examples/styling/app-layout/+page.svelte	symbols.json
+[]
+=== 2097 src/routes/examples/styling/app-layout/code.svelte	symbols.json
+[{"name":".splitpanes.modern-theme","containerName":"style","range":{"start":{"line":38,"character":2},"end":{"line":63,"character":3}}},{"name":".splitpanes__pane","containerName":"style","range":{"start":{"line":39,"character":4},"end":{"line":41,"character":5}}},{"name":".splitpanes__splitter","containerName":"style","range":{"start":{"line":42,"character":4},"end":{"line":62,"character":5}}},{"name":"&:before","containerName":"style","range":{"start":{"line":46,"character":6},"end":{"line":55,"character":7}}},{"name":"&:hover:before","containerName":"style","range":{"start":{"line":56,"character":6},"end":{"line":58,"character":7}}},{"name":"&.splitpanes__splitter__active","containerName":"style","range":{"start":{"line":59,"character":6},"end":{"line":61,"character":7}}},{"name":".modern-theme","containerName":"style","range":{"start":{"line":64,"character":2},"end":{"line":77,"character":3}}},{"name":"&.splitpanes--vertical > .splitpanes__splitter:before","containerName":"style","range":{"start":{"line":65,"character":4},"end":{"line":70,"character":5}}},{"name":"&.splitpanes--horizontal > .splitpanes__splitter:before","containerName":"style","range":{"start":{"line":71,"character":4},"end":{"line":76,"character":5}}},{"name":".splitpanes.no-splitter","containerName":"style","range":{"start":{"line":79,"character":2},"end":{"line":87,"character":3}}},{"name":".splitpanes__pane","containerName":"style","range":{"start":{"line":80,"character":4},"end":{"line":82,"character":5}}},{"name":".splitpanes__splitter","containerName":"style","range":{"start":{"line":83,"character":4},"end":{"line":86,"character":5}}},{"name":".no-splitter","containerName":"style","range":{"start":{"line":88,"character":2},"end":{"line":99,"character":3}}},{"name":"&.splitpanes--horizontal > .splitpanes__splitter:before","containerName":"style","range":{"start":{"line":89,"character":4},"end":{"line":93,"character":5}}},{"name":"&.splitpanes--vertical > .splitpanes__splitter:before","containerName":"style","range":{"start":{"line":94,"character":4},"end":{"line":98,"character":5}}}]
+=== 2 src/routes/examples/styling/splitters/+page.svelte	symbols.json
+[]
+=== 1236 src/routes/examples/styling/splitters/code.svelte	symbols.json
+[{"name":".splitpanes.my-theme","containerName":"style","range":{"start":{"line":29,"character":2},"end":{"line":53,"character":3}}},{"name":".splitpanes__pane","containerName":"style","range":{"start":{"line":30,"character":4},"end":{"line":32,"character":5}}},{"name":".splitpanes__splitter","containerName":"style","range":{"start":{"line":33,"character":4},"end":{"line":52,"character":5}}},{"name":"&:before","containerName":"style","range":{"start":{"line":36,"character":6},"end":{"line":45,"character":7}}},{"name":"&:hover:before","containerName":"style","range":{"start":{"line":46,"character":6},"end":{"line":48,"character":7}}},{"name":"&.splitpanes__splitter__active","containerName":"style","range":{"start":{"line":49,"character":6},"end":{"line":51,"character":7}}},{"name":".my-theme","containerName":"style","range":{"start":{"line":54,"character":2},"end":{"line":67,"character":3}}},{"name":"&.splitpanes--vertical > .splitpanes__splitter:before","containerName":"style","range":{"start":{"line":55,"character":4},"end":{"line":60,"character":5}}},{"name":"&.splitpanes--horizontal > .splitpanes__splitter:before","containerName":"style","range":{"start":{"line":61,"character":4},"end":{"line":66,"character":5}}}]
+=== 2 src/routes/examples/toggle-panes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/examples/toggle-panes/code.svelte	symbols.json
+[]
+=== 2 src/routes/minified-size/+page.svelte	symbols.json
+[]
+=== 2 src/routes/test/+page.svelte	symbols.json
+[]

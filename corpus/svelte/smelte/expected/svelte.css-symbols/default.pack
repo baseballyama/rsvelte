@@ -1,0 +1,51 @@
+# rsvelte pack 1
+=== 2 src/components/Util/Spacer.svelte	symbols.json
+[]
+=== 2 src/routes/breakpoints.svelte	symbols.json
+[]
+=== 2 src/routes/color.svelte	symbols.json
+[]
+=== 2 src/routes/components/buttons.svelte	symbols.json
+[]
+=== 2 src/routes/components/cards.svelte	symbols.json
+[]
+=== 2 src/routes/components/chips.svelte	symbols.json
+[]
+=== 2 src/routes/components/data-tables.svelte	symbols.json
+[]
+=== 2 src/routes/components/date-pickers.svelte	symbols.json
+[]
+=== 2 src/routes/components/dialogs.svelte	symbols.json
+[]
+=== 2 src/routes/components/images.svelte	symbols.json
+[]
+=== 2 src/routes/components/index.svelte	symbols.json
+[]
+=== 2 src/routes/components/lists.svelte	symbols.json
+[]
+=== 2 src/routes/components/menus.svelte	symbols.json
+[]
+=== 2 src/routes/components/navigation-drawers.svelte	symbols.json
+[]
+=== 2 src/routes/components/progress-indicators.svelte	symbols.json
+[]
+=== 2 src/routes/components/selection-controls.svelte	symbols.json
+[]
+=== 2 src/routes/components/sliders.svelte	symbols.json
+[]
+=== 2 src/routes/components/snackbars.svelte	symbols.json
+[]
+=== 2 src/routes/components/tabs.svelte	symbols.json
+[]
+=== 2 src/routes/components/text-fields.svelte	symbols.json
+[]
+=== 2 src/routes/components/tooltips.svelte	symbols.json
+[]
+=== 2 src/routes/components/treeviews.svelte	symbols.json
+[]
+=== 2 src/routes/dark-mode.svelte	symbols.json
+[]
+=== 2 src/routes/index.svelte	symbols.json
+[]
+=== 2 src/routes/typography.svelte	symbols.json
+[]

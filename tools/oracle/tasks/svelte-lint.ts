@@ -1,7 +1,14 @@
 import { Linter } from 'eslint';
 import sveltePlugin from 'eslint-plugin-svelte';
 import * as tsParser from '@typescript-eslint/parser';
-import { CORE_RECOMMENDED, declaredGlobals, enabledRules, lintArtifacts } from './eslint.ts';
+import {
+	CORE_RECOMMENDED,
+	declaredGlobals,
+	enabledRules,
+	lintCwdProblem,
+	LINT_CWD,
+	lintUnit,
+} from './eslint.ts';
 import type { Task } from '../types.ts';
 
 // Every plugin rule, so expected output does not depend on which rules rsvelte has ported: the
@@ -22,7 +29,7 @@ const CONFIG: Linter.Config[] = [
 ];
 
 const ENABLED = enabledRules(CONFIG);
-const linter = new Linter({ configType: 'flat' });
+const linter = new Linter({ configType: 'flat', cwd: LINT_CWD });
 
 const task: Task = {
 	id: 'svelte.lint',
@@ -31,6 +38,7 @@ const task: Task = {
 	appliesTo: (unit) => ['svelte', 'svelte-module-js', 'svelte-module-ts'].includes(unit.lang),
 	// rsvelte's corpus test declares these globals, so the two sides read one list.
 	lock: { rules: ENABLED, globals: declaredGlobals(CONFIG) },
-	run: (unit, src) => lintArtifacts(linter.verify(src, CONFIG, { filename: unit.path })),
+	unreproducible: () => lintCwdProblem(),
+	run: (unit, src) => lintUnit(linter, CONFIG, unit, src),
 };
 export default task;

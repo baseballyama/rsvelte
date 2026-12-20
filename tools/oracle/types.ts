@@ -51,7 +51,7 @@ export interface Language {
 	admit(src: string, path: string): Admission;
 }
 
-type Compare = 'js-ast' | 'text' | 'json' | 'lint';
+type Compare = 'js-ast' | 'js-ast-parens' | 'text' | 'json' | 'lint';
 
 export interface Artifact {
 	text: string;
@@ -80,11 +80,20 @@ export interface Task {
 	runSource?(units: Unit[], variant: Variant): Promise<Map<string, Record<string, Artifact>>>;
 	/** What else the comparison needs from the oracle, recorded in oracles.json (the lint rules). */
 	lock?: Record<string, unknown>;
+	/** Why the output on this machine would depend on more than the oracle's package, if it would;
+	 * regen then refuses to run. */
+	unreproducible?(): string | undefined;
 	/**
 	 * For a task whose actual output is not the artifact itself: derives the artifact `ext` from the
 	 * implementation's `actual/<task>/<variant>.js`, given as a path (a behaviour trace of emitted code).
 	 */
 	observe?: { ext: string; derive(unit: Unit, variant: Variant, file: string): Promise<Observed> };
+	/**
+	 * For a task whose oracle may write JavaScript that does not parse: regen then skips the unit in
+	 * unparseable.txt, with `reason`, the parser's message and `tag`, and writes no entry for it.
+	 * Without it, such output fails the regen.
+	 */
+	unparseable?: { reason: string; tag: string };
 }
 
 /** An observed artifact, or why the emitted code could not be observed. */

@@ -1,0 +1,107 @@
+# rsvelte pack 1
+=== 0 src/examples/docs/SvelteTweakpaneEventExample.svelte	colors.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneRange.svelte	colors.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeBasic.svelte	colors.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeCustom.svelte	colors.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeExtend.svelte	colors.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemeOverride.svelte	colors.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneThemePicker.svelte	colors.txt
+
+=== 0 src/examples/docs/SvelteTweakpaneWideSlideExample.svelte	colors.txt
+
+=== 0 src/examples/docs/VanillaTweakpaneRange.svelte	colors.txt
+
+=== 0 src/examples/tests/TestAutoObject.svelte	colors.txt
+
+=== 0 src/examples/tests/TestAutoObjectNesting.svelte	colors.txt
+
+=== 0 src/examples/tests/TestAutoValue.svelte	colors.txt
+
+=== 0 src/examples/tests/TestBinding.svelte	colors.txt
+
+=== 0 src/examples/tests/TestCheckbox.svelte	colors.txt
+
+=== 0 src/examples/tests/TestCls.svelte	colors.txt
+
+=== 0 src/examples/tests/TestCollapseExpand.svelte	colors.txt
+
+=== 0 src/examples/tests/TestColor.svelte	colors.txt
+
+=== 0 src/examples/tests/TestCubicBezier.svelte	colors.txt
+
+=== 0 src/examples/tests/TestElementIfStatement.svelte	colors.txt
+
+=== 0 src/examples/tests/TestFile.svelte	colors.txt
+
+=== 0 src/examples/tests/TestFormat.svelte	colors.txt
+
+=== 0 src/examples/tests/TestFpsEvent.svelte	colors.txt
+
+=== 0 src/examples/tests/TestGridLayoutPane.svelte	colors.txt
+
+=== 0 src/examples/tests/TestGridLayoutWrapper.svelte	colors.txt
+
+=== 0 src/examples/tests/TestImage.svelte	colors.txt
+
+=== 0 src/examples/tests/TestIntervalSlider.svelte	colors.txt
+
+=== 0 src/examples/tests/TestIntervalSliderWide.svelte	colors.txt
+
+=== 0 src/examples/tests/TestInvisibleFolder.svelte	colors.txt
+
+=== 0 src/examples/tests/TestList.svelte	colors.txt
+
+=== 0 src/examples/tests/TestOrder.svelte	colors.txt
+
+=== 0 src/examples/tests/TestPane.svelte	colors.txt
+
+=== 0 src/examples/tests/TestPaneAdvanced.svelte	colors.txt
+
+=== 0 src/examples/tests/TestPoint.svelte	colors.txt
+
+=== 0 src/examples/tests/TestRadioGrid.svelte	colors.txt
+
+=== 0 src/examples/tests/TestRing.svelte	colors.txt
+
+=== 0 src/examples/tests/TestRingWide.svelte	colors.txt
+
+=== 0 src/examples/tests/TestRotationEuler.svelte	colors.txt
+
+=== 0 src/examples/tests/TestRotationQuaternion.svelte	colors.txt
+
+=== 0 src/examples/tests/TestSlider.svelte	colors.txt
+
+=== 0 src/examples/tests/TestSliderWide.svelte	colors.txt
+
+=== 0 src/examples/tests/TestStepper.svelte	colors.txt
+
+=== 0 src/examples/tests/TestStepperValue.svelte	colors.txt
+
+=== 0 src/examples/tests/TestStoreInitialization.svelte	colors.txt
+
+=== 0 src/examples/tests/TestTabIndexBinding.svelte	colors.txt
+
+=== 0 src/examples/tests/TestTabIndexBindingAlt.svelte	colors.txt
+
+=== 0 src/examples/tests/TestTabsNested.svelte	colors.txt
+
+=== 0 src/examples/tests/TestTabsSort.svelte	colors.txt
+
+=== 0 src/examples/tests/TestText.svelte	colors.txt
+
+=== 0 src/examples/tests/TestTextStringDetection.svelte	colors.txt
+
+=== 0 src/examples/tests/TestTextarea.svelte	colors.txt
+
+=== 0 src/examples/tests/TestTitlelessDraggable.svelte	colors.txt
+
+=== 0 src/examples/tests/TestWheel.svelte	colors.txt
+
+=== 0 src/examples/tests/TestWheelWide.svelte	colors.txt
+

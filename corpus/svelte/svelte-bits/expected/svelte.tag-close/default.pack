@@ -1,0 +1,4272 @@
+# rsvelte pack 1
+=== 685 src/lib/components/common/SearchDialog.svelte	tag-close.txt
+0:18 $0</script>
+200:78 $0</div>
+201:118 $0</div>
+202:33 $0</div>
+203:195 $0</svg>
+206:6 div>
+220:61 $0</button>
+220:66 div>
+221:5 div>
+224:39 $0</div>
+225:41 $0</div>
+233:7 $0</div>
+247:82 $0</div>
+248:43 $0</div>
+250:159 $0</svg>
+250:226 div>
+252:159 $0</svg>
+252:255 div>
+254:159 $0</svg>
+254:289 div>
+256:159 $0</svg>
+256:240 div>
+258:159 $0</svg>
+258:254 div>
+260:13 div>
+261:43 $0</div>
+262:45 $0</span>
+262:64 div>
+263:49 $0</span>
+263:70 div>
+264:13 div>
+265:44 $0</div>
+266:177 $0</svg>
+266:241 div>
+267:13 div>
+268:12 div>
+269:11 div>
+272:37 $0</p>
+272:66 $0</strong>
+272:81 p>
+272:90 div>
+274:8 div>
+276:92 div>
+277:98 div>
+278:7 div>
+279:6 div>
+281:4 div>
+285:7 $0</style>
+
+=== 816 src/lib/components/docs/ComponentList.svelte	tag-close.txt
+0:18 $0</script>
+104:33 $0</div>
+105:57 $0</div>
+106:27 $0</h1>
+106:36 div>
+108:75 $0</div>
+109:40 $0</label>
+110:169 $0</svg>
+113:6 label>
+115:5 div>
+117:40 $0</label>
+118:111 $0</select>
+120:31 $0</option>
+120:43 select>
+122:6 label>
+123:169 $0</svg>
+125:6 label>
+126:5 div>
+128:50 $0</div>
+129:127 $0</button>
+130:170 $0</svg>
+133:7 button>
+134:6 div>
+135:5 div>
+136:4 div>
+137:3 div>
+140:50 $0</div>
+141:7 $0</h2>
+141:85 div>
+142:6 $0</p>
+142:125 div>
+144:69 $0</button>
+144:84 div>
+146:53 $0</a>
+146:72 div>
+148:4 div>
+150:76 $0</div>
+152:42 $0</div>
+162:45 $0</div>
+163:157 $0</video>
+166:9 div>
+167:8 a>
+169:44 $0</div>
+170:11 $0</h2>
+170:25 div>
+171:10 $0</p>
+171:32 div>
+172:8 a>
+173:7 div>
+187:172 $0</svg>
+187:289 button>
+189:216 $0</svg>
+189:347 button>
+191:7 div>
+192:6 div>
+194:4 div>
+198:7 $0</style>
+
+=== 107 src/lib/components/docs/DocsLayout.svelte	tag-close.txt
+0:18 $0</script>
+55:22 $0</div>
+63:4 div>
+75:2 $0</div>
+77:3 div>
+79:27 $0</div>
+82:3 div>
+87:7 $0</style>
+
+=== 293 src/lib/components/docs/Sidebar.svelte	tag-close.txt
+0:18 $0</script>
+43:1 $0</aside>
+44:28 $0</div>
+45:32 $0</div>
+47:9 $0</div>
+48:60 $0</p>
+48:72 div>
+49:87 $0</div>
+61:14 $0</span>
+61:21 a>
+63:212 $0</svg>
+65:11 a>
+68:32 $0</span>
+68:38 a>
+70:31 $0</span>
+70:36 a>
+72:35 $0</span>
+72:44 a>
+74:9 div>
+76:7 div>
+77:6 div>
+79:4 div>
+80:3 aside>
+
+=== 189 src/lib/components/docs/pages/ASCIITextDemo.svelte	tag-close.txt
+0:18 $0</script>
+101:13 $0</svelte:head>
+101:20 $0</title>
+101:46 svelte:head>
+103:25 $0</h1>
+112:1 $0</TabsLayout>
+116:5 $0</div>
+121:6 TabsLayout>
+127:15 $0</Customize>
+147:6 TabsLayout>
+
+=== 266 src/lib/components/docs/pages/AnimatedContentDemo.svelte	tag-close.txt
+0:18 $0</script>
+97:13 $0</svelte:head>
+97:20 $0</title>
+97:52 svelte:head>
+99:25 $0</h1>
+101:98 $0</TabsLayout>
+103:117 $0</div>
+116:5 $0</AnimatedContent>
+117:184 $0</div>
+119:7 AnimatedContent>
+120:6 div>
+122:4 TabsLayout>
+128:13 $0</Customize>
+150:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/AnimatedListDemo.svelte	tag-close.txt
+0:18 $0</script>
+49:13 $0</svelte:head>
+49:20 $0</title>
+49:49 svelte:head>
+50:25 $0</h1>
+52:95 $0</TabsLayout>
+54:86 $0</div>
+58:4 TabsLayout>
+62:13 $0</Customize>
+66:4 TabsLayout>
+
+=== 207 src/lib/components/docs/pages/AntigravityDemo.svelte	tag-close.txt
+0:18 $0</script>
+46:13 $0</svelte:head>
+46:20 $0</title>
+46:47 svelte:head>
+47:25 $0</h1>
+49:94 $0</TabsLayout>
+51:86 $0</div>
+52:43 $0</div>
+54:5 div>
+55:4 TabsLayout>
+59:13 $0</Customize>
+71:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/AuroraDemo.svelte	tag-close.txt
+0:18 $0</script>
+62:13 $0</svelte:head>
+62:20 $0</title>
+62:42 svelte:head>
+64:25 $0</h1>
+66:89 $0</TabsLayout>
+68:93 $0</div>
+71:4 TabsLayout>
+77:13 $0</Customize>
+87:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/BalatroDemo.svelte	tag-close.txt
+0:18 $0</script>
+106:13 $0</svelte:head>
+106:20 $0</title>
+106:43 svelte:head>
+108:25 $0</h1>
+110:90 $0</TabsLayout>
+112:72 $0</div>
+128:4 TabsLayout>
+134:13 $0</Customize>
+147:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/BallpitDemo.svelte	tag-close.txt
+0:18 $0</script>
+58:13 $0</svelte:head>
+58:20 $0</title>
+58:43 svelte:head>
+60:25 $0</h1>
+62:90 $0</TabsLayout>
+64:72 $0</div>
+69:4 TabsLayout>
+73:13 $0</Customize>
+79:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/BeamsDemo.svelte	tag-close.txt
+0:18 $0</script>
+58:13 $0</svelte:head>
+58:20 $0</title>
+58:41 svelte:head>
+60:25 $0</h1>
+62:88 $0</TabsLayout>
+64:72 $0</div>
+67:4 TabsLayout>
+71:13 $0</Customize>
+80:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/BlobCursorDemo.svelte	tag-close.txt
+0:18 $0</script>
+75:13 $0</svelte:head>
+75:20 $0</title>
+75:47 svelte:head>
+76:25 $0</h1>
+78:93 $0</TabsLayout>
+80:86 $0</div>
+82:4 TabsLayout>
+86:13 $0</Customize>
+98:4 TabsLayout>
+
+=== 185 src/lib/components/docs/pages/BlurTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+78:13 $0</svelte:head>
+79:8 $0</title>
+79:33 svelte:head>
+82:25 $0</h1>
+84:106 $0</TabsLayout>
+86:148 $0</div>
+98:4 TabsLayout>
+104:13 $0</Customize>
+135:4 TabsLayout>
+
+=== 328 src/lib/components/docs/pages/BorderGlowDemo.svelte	tag-close.txt
+0:18 $0</script>
+75:13 $0</svelte:head>
+75:20 $0</title>
+75:47 svelte:head>
+76:25 $0</h1>
+78:93 $0</TabsLayout>
+80:125 $0</div>
+82:129 $0</BorderGlow>
+83:145 $0</div>
+84:97 $0</svg>
+86:8 div>
+87:75 $0</div>
+87:97 div>
+88:82 $0</div>
+88:187 div>
+89:7 BorderGlow>
+90:6 div>
+92:4 TabsLayout>
+96:13 $0</Customize>
+107:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/BounceCardsDemo.svelte	tag-close.txt
+0:18 $0</script>
+60:13 $0</svelte:head>
+60:20 $0</title>
+60:48 svelte:head>
+61:25 $0</h1>
+63:94 $0</TabsLayout>
+65:141 $0</div>
+69:4 TabsLayout>
+73:13 $0</Customize>
+77:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/BubbleMenuDemo.svelte	tag-close.txt
+0:18 $0</script>
+60:13 $0</svelte:head>
+60:20 $0</title>
+60:47 svelte:head>
+61:25 $0</h1>
+63:93 $0</TabsLayout>
+65:106 $0</div>
+67:4 TabsLayout>
+71:13 $0</Customize>
+83:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/CardNavDemo.svelte	tag-close.txt
+0:18 $0</script>
+57:13 $0</svelte:head>
+57:20 $0</title>
+57:44 svelte:head>
+58:25 $0</h1>
+60:90 $0</TabsLayout>
+62:148 $0</div>
+74:4 TabsLayout>
+78:13 $0</Customize>
+90:4 TabsLayout>
+
+=== 369 src/lib/components/docs/pages/CardSwapDemo.svelte	tag-close.txt
+0:18 $0</script>
+70:175 $0</div>
+71:96 div>
+72:8 $0</span>
+72:17 div>
+73:8 $0</span>
+73:17 div>
+89:13 $0</svelte:head>
+89:20 $0</title>
+89:45 svelte:head>
+90:25 $0</h1>
+92:91 $0</TabsLayout>
+94:99 $0</div>
+95:104 $0</div>
+96:84 $0</div>
+98:6 div>
+99:78 $0</div>
+99:99 div>
+100:5 div>
+101:57 $0</div>
+105:5 div>
+106:4 TabsLayout>
+110:13 $0</Customize>
+120:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/CarouselDemo.svelte	tag-close.txt
+0:18 $0</script>
+44:13 $0</svelte:head>
+44:20 $0</title>
+44:44 svelte:head>
+45:25 $0</h1>
+47:91 $0</TabsLayout>
+49:129 $0</div>
+53:4 TabsLayout>
+57:13 $0</Customize>
+64:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/ChromaGridDemo.svelte	tag-close.txt
+0:18 $0</script>
+28:13 $0</svelte:head>
+28:20 $0</title>
+28:47 svelte:head>
+29:25 $0</h1>
+31:93 $0</TabsLayout>
+33:89 $0</div>
+37:4 TabsLayout>
+41:13 $0</Customize>
+45:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/CircularGalleryDemo.svelte	tag-close.txt
+0:18 $0</script>
+38:13 $0</svelte:head>
+38:20 $0</title>
+38:52 svelte:head>
+39:25 $0</h1>
+41:98 $0</TabsLayout>
+43:96 $0</div>
+47:4 TabsLayout>
+51:13 $0</Customize>
+56:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/CircularTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+80:13 $0</svelte:head>
+81:9 $0</title>
+81:38 svelte:head>
+84:25 $0</h1>
+93:1 $0</TabsLayout>
+95:67 $0</div>
+99:6 TabsLayout>
+105:15 $0</Customize>
+133:6 TabsLayout>
+
+=== 249 src/lib/components/docs/pages/ClickSparkDemo.svelte	tag-close.txt
+0:18 $0</script>
+40:13 $0</svelte:head>
+40:20 $0</title>
+40:47 svelte:head>
+42:25 $0</h1>
+44:93 $0</TabsLayout>
+46:62 $0</div>
+47:78 $0</ClickSpark>
+48:134 $0</div>
+48:150 ClickSpark>
+49:5 div>
+50:4 TabsLayout>
+54:13 $0</Customize>
+60:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/ColorBendsDemo.svelte	tag-close.txt
+0:18 $0</script>
+117:13 $0</svelte:head>
+118:8 $0</title>
+118:35 svelte:head>
+121:25 $0</h1>
+123:110 $0</TabsLayout>
+125:82 $0</div>
+142:4 TabsLayout>
+148:13 $0</Customize>
+162:4 TabsLayout>
+
+=== 121 src/lib/components/docs/pages/ComingSoon.svelte	tag-close.txt
+0:18 $0</script>
+5:30 $0</div>
+6:31 $0</span>
+6:44 div>
+7:82 $0</h3>
+9:3 div>
+10:54 $0</p>
+18:3 $0</a>
+20:4 p>
+21:3 div>
+
+=== 184 src/lib/components/docs/pages/CountUpDemo.svelte	tag-close.txt
+0:18 $0</script>
+76:13 $0</svelte:head>
+77:8 $0</title>
+77:32 svelte:head>
+80:25 $0</h1>
+82:104 $0</TabsLayout>
+84:105 $0</div>
+89:4 TabsLayout>
+95:13 $0</Customize>
+126:4 TabsLayout>
+
+=== 308 src/lib/components/docs/pages/CounterDemo.svelte	tag-close.txt
+0:18 $0</script>
+51:13 $0</svelte:head>
+51:20 $0</title>
+51:43 svelte:head>
+52:25 $0</h1>
+54:90 $0</TabsLayout>
+56:86 $0</div>
+84:33 $0</div>
+85:110 div>
+86:85 div>
+87:97 $0</button>
+87:100 div>
+88:118 $0</button>
+88:125 div>
+89:5 div>
+90:4 TabsLayout>
+94:13 $0</Customize>
+99:4 TabsLayout>
+104:7 $0</style>
+
+=== 208 src/lib/components/docs/pages/CrosshairDemo.svelte	tag-close.txt
+0:18 $0</script>
+26:13 $0</svelte:head>
+26:20 $0</title>
+26:45 svelte:head>
+27:25 $0</h1>
+29:92 $0</TabsLayout>
+31:162 $0</div>
+32:92 $0</p>
+32:116 div>
+36:4 TabsLayout>
+40:13 $0</Customize>
+43:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/CubesDemo.svelte	tag-close.txt
+0:18 $0</script>
+38:13 $0</svelte:head>
+38:20 $0</title>
+38:41 svelte:head>
+39:25 $0</h1>
+41:88 $0</TabsLayout>
+43:125 $0</div>
+45:4 TabsLayout>
+49:13 $0</Customize>
+56:4 TabsLayout>
+
+=== 205 src/lib/components/docs/pages/CursorGridDemo.svelte	tag-close.txt
+0:18 $0</script>
+78:13 $0</svelte:head>
+78:20 $0</title>
+78:47 svelte:head>
+80:25 $0</h1>
+82:93 $0</TabsLayout>
+84:72 $0</div>
+92:4 $0</p>
+94:5 div>
+95:4 TabsLayout>
+99:13 $0</Customize>
+113:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/CurvedLoopDemo.svelte	tag-close.txt
+0:18 $0</script>
+57:13 $0</svelte:head>
+57:20 $0</title>
+57:47 svelte:head>
+59:25 $0</h1>
+61:93 $0</TabsLayout>
+66:3 $0</div>
+71:4 TabsLayout>
+77:13 $0</Customize>
+118:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/DarkVeilDemo.svelte	tag-close.txt
+0:18 $0</script>
+67:13 $0</svelte:head>
+67:20 $0</title>
+67:45 svelte:head>
+69:25 $0</h1>
+71:91 $0</TabsLayout>
+73:72 $0</div>
+76:4 TabsLayout>
+82:13 $0</Customize>
+89:4 TabsLayout>
+
+=== 247 src/lib/components/docs/pages/DecayCardDemo.svelte	tag-close.txt
+0:18 $0</script>
+39:13 $0</svelte:head>
+39:20 $0</title>
+39:46 svelte:head>
+40:25 $0</h1>
+42:92 $0</TabsLayout>
+44:129 $0</div>
+46:85 $0</DecayCard>
+47:52 $0</span>
+47:78 DecayCard>
+48:6 div>
+50:4 TabsLayout>
+54:13 $0</Customize>
+60:4 TabsLayout>
+
+=== 185 src/lib/components/docs/pages/DecryptedTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+94:13 $0</svelte:head>
+94:20 $0</title>
+94:50 svelte:head>
+96:25 $0</h1>
+98:96 $0</TabsLayout>
+103:3 $0</div>
+117:4 TabsLayout>
+123:13 $0</Customize>
+191:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/DitherDemo.svelte	tag-close.txt
+0:18 $0</script>
+60:13 $0</svelte:head>
+60:20 $0</title>
+60:42 svelte:head>
+62:25 $0</h1>
+64:89 $0</TabsLayout>
+66:72 $0</div>
+69:4 TabsLayout>
+73:13 $0</Customize>
+82:4 TabsLayout>
+
+=== 253 src/lib/components/docs/pages/DockDemo.svelte	tag-close.txt
+0:18 $0</script>
+84:49 $0</svg>
+91:49 $0</svg>
+99:49 $0</svg>
+106:49 $0</svg>
+112:13 $0</svelte:head>
+112:20 $0</title>
+112:40 svelte:head>
+114:25 $0</h1>
+116:87 $0</TabsLayout>
+118:137 $0</div>
+120:4 TabsLayout>
+126:13 $0</Customize>
+135:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/DomeGalleryDemo.svelte	tag-close.txt
+0:18 $0</script>
+54:13 $0</svelte:head>
+54:20 $0</title>
+54:48 svelte:head>
+55:25 $0</h1>
+57:94 $0</TabsLayout>
+59:115 $0</div>
+63:4 TabsLayout>
+67:13 $0</Customize>
+74:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/DotFieldDemo.svelte	tag-close.txt
+0:18 $0</script>
+111:13 $0</svelte:head>
+112:8 $0</title>
+112:33 svelte:head>
+115:25 $0</h1>
+117:106 $0</TabsLayout>
+119:82 $0</div>
+135:4 TabsLayout>
+141:13 $0</Customize>
+154:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/DotGridDemo.svelte	tag-close.txt
+0:18 $0</script>
+84:13 $0</svelte:head>
+84:20 $0</title>
+84:44 svelte:head>
+86:25 $0</h1>
+88:90 $0</TabsLayout>
+91:73 $0</div>
+94:5 TabsLayout>
+99:13 $0</Customize>
+109:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/ElasticSliderDemo.svelte	tag-close.txt
+0:18 $0</script>
+39:13 $0</svelte:head>
+39:20 $0</title>
+39:50 svelte:head>
+40:25 $0</h1>
+42:96 $0</TabsLayout>
+44:129 $0</div>
+48:4 TabsLayout>
+52:13 $0</Customize>
+58:4 TabsLayout>
+
+=== 306 src/lib/components/docs/pages/ElectricBorderDemo.svelte	tag-close.txt
+0:18 $0</script>
+34:13 $0</svelte:head>
+34:20 $0</title>
+34:51 svelte:head>
+35:25 $0</h1>
+37:97 $0</TabsLayout>
+39:125 $0</div>
+40:79 $0</ElectricBorder>
+41:105 $0</div>
+42:69 $0</h3>
+42:79 div>
+43:53 $0</p>
+43:129 div>
+44:6 ElectricBorder>
+45:5 div>
+46:4 TabsLayout>
+50:13 $0</Customize>
+55:4 TabsLayout>
+
+=== 184 src/lib/components/docs/pages/EvilEyeDemo.svelte	tag-close.txt
+0:18 $0</script>
+87:13 $0</svelte:head>
+87:20 $0</title>
+87:44 svelte:head>
+89:25 $0</h1>
+91:90 $0</TabsLayout>
+93:72 $0</div>
+96:4 TabsLayout>
+100:13 $0</Customize>
+111:4 TabsLayout>
+
+=== 251 src/lib/components/docs/pages/FadeContentDemo.svelte	tag-close.txt
+0:18 $0</script>
+76:13 $0</svelte:head>
+77:8 $0</title>
+77:36 svelte:head>
+80:25 $0</h1>
+82:112 $0</TabsLayout>
+84:117 $0</div>
+93:5 $0</FadeContent>
+94:184 $0</div>
+96:7 FadeContent>
+97:6 div>
+99:4 TabsLayout>
+105:13 $0</Customize>
+115:4 TabsLayout>
+
+=== 216 src/lib/components/docs/pages/FallingTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+117:13 $0</svelte:head>
+118:9 $0</title>
+118:37 svelte:head>
+121:25 $0</h1>
+130:1 $0</TabsLayout>
+132:67 $0</div>
+151:79 $0</div>
+157:8 div>
+158:6 TabsLayout>
+166:15 $0</Customize>
+199:6 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/FaultyTerminalDemo.svelte	tag-close.txt
+0:18 $0</script>
+119:13 $0</svelte:head>
+120:8 $0</title>
+120:39 svelte:head>
+123:25 $0</h1>
+125:118 $0</TabsLayout>
+127:69 $0</div>
+148:4 TabsLayout>
+154:13 $0</Customize>
+166:4 TabsLayout>
+
+=== 75 src/lib/components/docs/pages/FavoritesPage.svelte	tag-close.txt
+0:18 $0</script>
+32:13 $0</svelte:head>
+33:8 $0</title>
+33:33 svelte:head>
+
+=== 183 src/lib/components/docs/pages/FloatingLinesDemo.svelte	tag-close.txt
+0:18 $0</script>
+83:13 $0</svelte:head>
+83:20 $0</title>
+83:50 svelte:head>
+85:25 $0</h1>
+87:96 $0</TabsLayout>
+89:72 $0</div>
+92:4 TabsLayout>
+96:13 $0</Customize>
+109:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/FlowingMenuDemo.svelte	tag-close.txt
+0:18 $0</script>
+50:13 $0</svelte:head>
+50:20 $0</title>
+50:48 svelte:head>
+51:25 $0</h1>
+53:94 $0</TabsLayout>
+55:86 $0</div>
+59:4 TabsLayout>
+63:13 $0</Customize>
+70:4 TabsLayout>
+
+=== 208 src/lib/components/docs/pages/FlyingPostersDemo.svelte	tag-close.txt
+0:18 $0</script>
+76:13 $0</svelte:head>
+76:20 $0</title>
+76:50 svelte:head>
+78:25 $0</h1>
+80:96 $0</TabsLayout>
+82:69 $0</div>
+94:149 $0</p>
+96:5 div>
+97:4 TabsLayout>
+103:13 $0</Customize>
+116:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/FolderDemo.svelte	tag-close.txt
+0:18 $0</script>
+25:13 $0</svelte:head>
+25:20 $0</title>
+25:42 svelte:head>
+26:25 $0</h1>
+28:89 $0</TabsLayout>
+30:129 $0</div>
+32:4 TabsLayout>
+36:13 $0</Customize>
+39:4 TabsLayout>
+
+=== 229 src/lib/components/docs/pages/FuzzyTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+112:13 $0</svelte:head>
+112:20 $0</title>
+112:46 svelte:head>
+114:25 $0</h1>
+116:92 $0</TabsLayout>
+121:3 $0</div>
+124:72 $0</div>
+141:32 div>
+159:6 div>
+161:4 TabsLayout>
+167:13 $0</Customize>
+295:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/GalaxyDemo.svelte	tag-close.txt
+0:18 $0</script>
+73:13 $0</svelte:head>
+73:20 $0</title>
+73:42 svelte:head>
+75:25 $0</h1>
+77:89 $0</TabsLayout>
+79:72 $0</div>
+82:4 TabsLayout>
+86:13 $0</Customize>
+98:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/GhostCursorDemo.svelte	tag-close.txt
+0:18 $0</script>
+42:13 $0</svelte:head>
+42:20 $0</title>
+42:48 svelte:head>
+43:25 $0</h1>
+45:94 $0</TabsLayout>
+47:86 $0</div>
+49:4 TabsLayout>
+53:13 $0</Customize>
+64:4 TabsLayout>
+
+=== 248 src/lib/components/docs/pages/GlareHoverDemo.svelte	tag-close.txt
+0:18 $0</script>
+40:13 $0</svelte:head>
+40:20 $0</title>
+40:47 svelte:head>
+41:25 $0</h1>
+43:93 $0</TabsLayout>
+45:125 $0</div>
+46:176 $0</GlareHover>
+47:68 $0</h2>
+47:79 GlareHover>
+48:5 div>
+49:4 TabsLayout>
+53:13 $0</Customize>
+59:4 TabsLayout>
+
+=== 279 src/lib/components/docs/pages/GlassIconsDemo.svelte	tag-close.txt
+0:18 $0</script>
+22:140 $0</svg>
+25:140 $0</svg>
+28:140 $0</svg>
+31:140 $0</svg>
+34:140 $0</svg>
+37:140 $0</svg>
+40:13 $0</svelte:head>
+40:20 $0</title>
+40:47 svelte:head>
+41:25 $0</h1>
+43:93 $0</TabsLayout>
+53:145 $0</div>
+55:4 TabsLayout>
+59:13 $0</Customize>
+61:4 TabsLayout>
+
+=== 292 src/lib/components/docs/pages/GlassSurfaceDemo.svelte	tag-close.txt
+0:18 $0</script>
+113:13 $0</svelte:head>
+113:20 $0</title>
+113:49 svelte:head>
+114:25 $0</h1>
+116:95 $0</TabsLayout>
+125:3 $0</div>
+126:91 $0</div>
+142:4 $0</GlassSurface>
+144:101 $0</span>
+144:116 GlassSurface>
+146:5 div>
+147:5 div>
+148:4 TabsLayout>
+152:13 $0</Customize>
+165:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/GlitchTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+53:13 $0</svelte:head>
+54:8 $0</title>
+54:35 svelte:head>
+57:25 $0</h1>
+59:110 $0</TabsLayout>
+61:30 $0</div>
+63:4 TabsLayout>
+69:13 $0</Customize>
+76:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/GooeyNavDemo.svelte	tag-close.txt
+0:18 $0</script>
+45:13 $0</svelte:head>
+45:20 $0</title>
+45:45 svelte:head>
+46:25 $0</h1>
+48:91 $0</TabsLayout>
+50:141 $0</div>
+62:4 TabsLayout>
+66:13 $0</Customize>
+70:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/GradientBlindsDemo.svelte	tag-close.txt
+0:18 $0</script>
+72:13 $0</svelte:head>
+72:20 $0</title>
+72:51 svelte:head>
+74:25 $0</h1>
+76:97 $0</TabsLayout>
+78:72 $0</div>
+87:4 TabsLayout>
+91:13 $0</Customize>
+103:4 TabsLayout>
+
+=== 217 src/lib/components/docs/pages/GradientTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+69:13 $0</svelte:head>
+70:8 $0</title>
+70:37 svelte:head>
+73:25 $0</h1>
+75:114 $0</TabsLayout>
+77:148 $0</div>
+85:4 $0</GradientText>
+87:5 div>
+88:4 TabsLayout>
+94:13 $0</Customize>
+110:4 TabsLayout>
+
+=== 308 src/lib/components/docs/pages/GradualBlurDemo.svelte	tag-close.txt
+0:18 $0</script>
+43:13 $0</svelte:head>
+43:20 $0</title>
+43:48 svelte:head>
+44:25 $0</h1>
+46:94 $0</TabsLayout>
+48:96 $0</div>
+49:59 $0</div>
+50:88 $0</div>
+52:160 $0</div>
+53:70 $0</h3>
+53:85 div>
+54:71 $0</p>
+54:209 div>
+55:8 div>
+57:6 div>
+58:5 div>
+60:4 TabsLayout>
+64:13 $0</Customize>
+70:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/GrainientDemo.svelte	tag-close.txt
+0:18 $0</script>
+108:13 $0</svelte:head>
+108:20 $0</title>
+108:45 svelte:head>
+110:25 $0</h1>
+112:92 $0</TabsLayout>
+114:72 $0</div>
+117:4 TabsLayout>
+121:13 $0</Customize>
+134:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/GridDistortionDemo.svelte	tag-close.txt
+0:18 $0</script>
+47:13 $0</svelte:head>
+47:20 $0</title>
+47:51 svelte:head>
+49:25 $0</h1>
+51:97 $0</TabsLayout>
+54:73 $0</div>
+57:5 TabsLayout>
+62:13 $0</Customize>
+67:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/GridMotionDemo.svelte	tag-close.txt
+0:18 $0</script>
+67:13 $0</svelte:head>
+67:20 $0</title>
+67:47 svelte:head>
+69:25 $0</h1>
+71:93 $0</TabsLayout>
+73:72 $0</div>
+76:4 TabsLayout>
+80:13 $0</Customize>
+82:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/GridScanDemo.svelte	tag-close.txt
+0:18 $0</script>
+119:13 $0</svelte:head>
+119:20 $0</title>
+119:45 svelte:head>
+121:25 $0</h1>
+123:91 $0</TabsLayout>
+125:72 $0</div>
+135:4 TabsLayout>
+139:13 $0</Customize>
+159:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/HyperspeedDemo.svelte	tag-close.txt
+0:18 $0</script>
+70:13 $0</svelte:head>
+71:8 $0</title>
+71:34 svelte:head>
+74:25 $0</h1>
+76:110 $0</TabsLayout>
+78:72 $0</div>
+89:4 TabsLayout>
+95:13 $0</Customize>
+105:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/ImageTrailDemo.svelte	tag-close.txt
+0:18 $0</script>
+25:13 $0</svelte:head>
+25:20 $0</title>
+25:47 svelte:head>
+26:25 $0</h1>
+28:93 $0</TabsLayout>
+30:86 $0</div>
+34:4 TabsLayout>
+38:13 $0</Customize>
+40:4 TabsLayout>
+
+=== 72 src/lib/components/docs/pages/IndexPage.svelte	tag-close.txt
+0:18 $0</script>
+5:13 $0</svelte:head>
+6:8 $0</title>
+6:39 svelte:head>
+
+=== 207 src/lib/components/docs/pages/InfiniteMenuDemo.svelte	tag-close.txt
+0:18 $0</script>
+29:13 $0</svelte:head>
+29:20 $0</title>
+29:49 svelte:head>
+30:25 $0</h1>
+32:95 $0</TabsLayout>
+34:96 $0</div>
+36:58 $0</div>
+38:6 div>
+40:4 TabsLayout>
+44:13 $0</Customize>
+46:4 TabsLayout>
+
+=== 2251 src/lib/components/docs/pages/Installation.svelte	tag-close.txt
+0:18 $0</script>
+51:13 $0</svelte:head>
+52:8 $0</title>
+52:36 svelte:head>
+55:30 $0</section>
+56:33 $0</h3>
+56:47 section>
+58:31 $0</p>
+60:3 section>
+64:33 $0</h3>
+64:50 section>
+66:27 $0</p>
+68:95 $0</a>
+68:103 p>
+68:211 $0</a>
+68:223 p>
+69:3 section>
+71:31 $0</p>
+71:87 section>
+73:35 $0</div>
+89:4 $0</svg>
+92:5 button>
+93:43 $0</span>
+93:51 button>
+94:4 div>
+111:43 $0</span>
+111:51 button>
+112:4 div>
+130:43 $0</span>
+130:51 button>
+131:4 div>
+132:3 section>
+134:33 $0</h3>
+134:40 section>
+137:32 $0</p>
+137:84 section>
+139:37 $0</h4>
+139:58 section>
+140:28 $0</p>
+142:32 $0</span>
+142:38 p>
+143:4 section>
+145:37 $0</h4>
+145:62 section>
+146:34 $0</p>
+147:72 $0</code>
+147:78 p>
+148:27 $0</code>
+148:32 p>
+148:63 $0</code>
+148:71 p>
+149:27 $0</code>
+149:34 p>
+151:4 section>
+154:37 $0</h4>
+154:55 section>
+155:34 $0</p>
+156:36 $0</span>
+156:42 p>
+157:67 $0</code>
+157:76 p>
+159:27 $0</code>
+159:48 p>
+160:4 section>
+162:37 $0</h4>
+162:59 section>
+163:34 $0</p>
+165:32 $0</span>
+165:41 p>
+167:4 section>
+170:34 $0</div>
+171:38 $0</span>
+171:46 div>
+172:63 $0</div>
+193:6 $0</svg>
+195:7 button>
+196:6 div>
+197:59 $0</div>
+206:8 div>
+208:6 div>
+209:5 div>
+210:4 section>
+213:38 $0</h4>
+213:52 section>
+214:35 $0</p>
+216:52 $0</a>
+216:60 p>
+217:5 section>
+221:38 $0</h4>
+221:52 section>
+222:35 $0</p>
+223:36 $0</code>
+223:55 p>
+224:28 $0</code>
+224:36 p>
+224:67 $0</code>
+224:79 p>
+225:28 $0</code>
+225:34 p>
+226:5 section>
+229:38 $0</h4>
+229:54 section>
+230:35 $0</p>
+232:28 $0</code>
+232:70 p>
+234:28 $0</code>
+234:34 p>
+234:65 $0</code>
+234:70 p>
+236:5 section>
+238:29 $0</p>
+239:79 $0</code>
+239:96 p>
+240:5 section>
+242:38 $0</h4>
+242:52 section>
+243:35 $0</p>
+245:52 $0</a>
+245:60 p>
+247:5 section>
+251:38 $0</h4>
+251:52 section>
+252:35 $0</p>
+253:53 $0</code>
+253:72 p>
+254:41 $0</code>
+254:49 p>
+254:80 $0</code>
+254:92 p>
+255:28 $0</code>
+255:34 p>
+256:5 section>
+259:38 $0</h4>
+259:54 section>
+260:35 $0</p>
+262:28 $0</code>
+262:58 p>
+263:68 $0</code>
+263:73 p>
+264:5 section>
+267:44 $0</p>
+268:94 $0</span>
+268:100 p>
+270:4 section>
+275:36 $0</h4>
+275:49 section>
+277:27 $0</p>
+280:3 section>
+282:30 $0</div>
+283:58 $0</a>
+293:4 $0</svg>
+296:5 a>
+298:4 div>
+299:56 $0</a>
+310:4 $0</svg>
+313:5 a>
+314:4 div>
+315:3 section>
+318:7 $0</style>
+
+=== 1071 src/lib/components/docs/pages/Introduction.svelte	tag-close.txt
+0:18 $0</script>
+5:13 $0</svelte:head>
+6:8 $0</title>
+6:36 svelte:head>
+9:30 $0</section>
+10:33 $0</h3>
+10:47 section>
+12:31 $0</p>
+15:3 section>
+16:27 $0</p>
+19:3 section>
+20:27 $0</p>
+23:3 section>
+27:33 $0</h3>
+27:42 section>
+29:31 $0</p>
+32:3 section>
+33:27 $0</p>
+33:103 section>
+35:23 $0</ul>
+36:29 $0</li>
+37:32 $0</span>
+37:47 li>
+39:4 ul>
+40:29 $0</li>
+41:32 $0</span>
+41:54 li>
+43:4 ul>
+44:29 $0</li>
+45:32 $0</span>
+45:48 li>
+47:4 ul>
+48:29 $0</li>
+49:32 $0</span>
+49:56 li>
+50:4 ul>
+51:3 section>
+53:36 $0</h4>
+53:50 section>
+55:27 $0</p>
+58:3 section>
+60:36 $0</h4>
+60:57 section>
+62:27 $0</p>
+65:3 section>
+67:36 $0</h4>
+67:51 section>
+69:27 $0</p>
+71:56 $0</a>
+71:82 p>
+72:3 section>
+74:36 $0</h4>
+74:59 section>
+76:27 $0</p>
+79:3 section>
+83:33 $0</h3>
+83:46 section>
+85:31 $0</p>
+88:3 section>
+90:23 $0</ul>
+91:29 $0</li>
+92:32 $0</span>
+92:47 li>
+94:4 ul>
+95:29 $0</li>
+96:32 $0</span>
+96:54 li>
+98:4 ul>
+99:29 $0</li>
+100:32 $0</span>
+100:50 li>
+102:4 ul>
+103:3 section>
+105:30 $0</div>
+106:58 $0</a>
+109:68 $0</svg>
+112:5 a>
+113:4 div>
+114:3 section>
+
+=== 182 src/lib/components/docs/pages/IridescenceDemo.svelte	tag-close.txt
+0:18 $0</script>
+64:13 $0</svelte:head>
+64:20 $0</title>
+64:47 svelte:head>
+66:25 $0</h1>
+68:94 $0</TabsLayout>
+70:72 $0</div>
+73:4 TabsLayout>
+79:13 $0</Customize>
+86:4 TabsLayout>
+
+=== 205 src/lib/components/docs/pages/LaserFlowDemo.svelte	tag-close.txt
+0:18 $0</script>
+102:13 $0</svelte:head>
+102:20 $0</title>
+102:46 svelte:head>
+103:25 $0</h1>
+105:92 $0</TabsLayout>
+107:185 $0</div>
+113:193 div>
+116:4 TabsLayout>
+120:13 $0</Customize>
+135:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/LetterGlitchDemo.svelte	tag-close.txt
+0:18 $0</script>
+53:13 $0</svelte:head>
+53:20 $0</title>
+53:49 svelte:head>
+55:25 $0</h1>
+57:95 $0</TabsLayout>
+59:72 $0</div>
+62:4 TabsLayout>
+66:13 $0</Customize>
+71:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/LightPillarDemo.svelte	tag-close.txt
+0:18 $0</script>
+71:13 $0</svelte:head>
+71:20 $0</title>
+71:48 svelte:head>
+73:25 $0</h1>
+75:94 $0</TabsLayout>
+77:72 $0</div>
+80:4 TabsLayout>
+84:13 $0</Customize>
+95:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/LightRaysDemo.svelte	tag-close.txt
+0:18 $0</script>
+110:13 $0</svelte:head>
+110:20 $0</title>
+110:46 svelte:head>
+112:25 $0</h1>
+114:92 $0</TabsLayout>
+116:72 $0</div>
+132:4 TabsLayout>
+138:13 $0</Customize>
+151:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/LightningDemo.svelte	tag-close.txt
+0:18 $0</script>
+55:13 $0</svelte:head>
+55:20 $0</title>
+55:45 svelte:head>
+57:25 $0</h1>
+59:92 $0</TabsLayout>
+61:72 $0</div>
+64:4 TabsLayout>
+70:13 $0</Customize>
+76:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/LineWavesDemo.svelte	tag-close.txt
+0:18 $0</script>
+103:13 $0</svelte:head>
+103:20 $0</title>
+103:46 svelte:head>
+105:25 $0</h1>
+107:92 $0</TabsLayout>
+109:72 $0</div>
+112:4 TabsLayout>
+116:13 $0</Customize>
+130:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/LiquidChromeDemo.svelte	tag-close.txt
+0:18 $0</script>
+62:13 $0</svelte:head>
+62:20 $0</title>
+62:49 svelte:head>
+64:25 $0</h1>
+66:95 $0</TabsLayout>
+68:72 $0</div>
+71:4 TabsLayout>
+77:13 $0</Customize>
+83:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/LiquidEtherDemo.svelte	tag-close.txt
+0:18 $0</script>
+126:13 $0</svelte:head>
+126:20 $0</title>
+126:48 svelte:head>
+128:25 $0</h1>
+130:94 $0</TabsLayout>
+132:69 $0</div>
+149:4 TabsLayout>
+155:13 $0</Customize>
+180:4 TabsLayout>
+
+=== 208 src/lib/components/docs/pages/LogoLoopDemo.svelte	tag-close.txt
+0:18 $0</script>
+50:13 $0</svelte:head>
+50:20 $0</title>
+50:45 svelte:head>
+51:25 $0</h1>
+53:91 $0</TabsLayout>
+55:125 $0</div>
+56:28 $0</div>
+58:5 div>
+59:4 TabsLayout>
+63:13 $0</Customize>
+71:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/MagicBentoDemo.svelte	tag-close.txt
+0:18 $0</script>
+65:13 $0</svelte:head>
+65:20 $0</title>
+65:47 svelte:head>
+66:25 $0</h1>
+68:93 $0</TabsLayout>
+70:143 $0</div>
+82:4 TabsLayout>
+86:13 $0</Customize>
+94:4 TabsLayout>
+
+=== 192 src/lib/components/docs/pages/MagicRingsDemo.svelte	tag-close.txt
+0:18 $0</script>
+160:13 $0</svelte:head>
+160:20 $0</title>
+160:47 svelte:head>
+162:25 $0</h1>
+164:93 $0</TabsLayout>
+166:119 $0</div>
+190:4 TabsLayout>
+196:13 $0</Customize>
+237:4 TabsLayout>
+
+=== 240 src/lib/components/docs/pages/MagnetDemo.svelte	tag-close.txt
+0:18 $0</script>
+33:13 $0</svelte:head>
+33:20 $0</title>
+33:42 svelte:head>
+34:25 $0</h1>
+36:89 $0</TabsLayout>
+38:125 $0</div>
+39:49 $0</Magnet>
+40:111 $0</p>
+40:140 Magnet>
+41:5 div>
+42:4 TabsLayout>
+46:13 $0</Customize>
+50:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/MagnetLinesDemo.svelte	tag-close.txt
+0:18 $0</script>
+40:13 $0</svelte:head>
+40:20 $0</title>
+40:48 svelte:head>
+41:25 $0</h1>
+43:94 $0</TabsLayout>
+45:125 $0</div>
+47:4 TabsLayout>
+51:13 $0</Customize>
+57:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/MasonryDemo.svelte	tag-close.txt
+0:18 $0</script>
+71:13 $0</svelte:head>
+71:20 $0</title>
+71:43 svelte:head>
+72:25 $0</h1>
+74:90 $0</TabsLayout>
+76:101 $0</div>
+80:4 TabsLayout>
+84:13 $0</Customize>
+92:4 TabsLayout>
+
+=== 1085 src/lib/components/docs/pages/McpServer.svelte	tag-close.txt
+0:18 $0</script>
+25:13 $0</svelte:head>
+26:8 $0</title>
+26:34 svelte:head>
+29:30 $0</section>
+30:33 $0</h3>
+30:45 section>
+32:27 $0</p>
+37:20 $0</a>
+37:50 p>
+40:3 section>
+42:31 $0</p>
+45:4 $0</a>
+45:23 p>
+48:3 section>
+52:33 $0</h3>
+52:46 section>
+54:27 $0</p>
+55:70 $0</code>
+55:87 p>
+56:85 $0</span>
+56:98 p>
+58:3 section>
+61:31 $0</p>
+63:3 section>
+65:35 $0</div>
+74:43 $0</span>
+74:56 button>
+75:4 div>
+85:43 $0</span>
+85:51 button>
+86:4 div>
+96:43 $0</span>
+96:52 button>
+97:4 div>
+98:3 section>
+100:33 $0</p>
+100:60 section>
+104:28 $0</p>
+104:73 section>
+105:24 $0</ul>
+107:35 $0</li>
+107:45 ul>
+109:4 section>
+110:32 $0</p>
+110:65 $0</code>
+110:71 p>
+110:118 section>
+112:28 $0</p>
+114:4 section>
+115:24 $0</ul>
+117:35 $0</li>
+117:45 ul>
+119:4 section>
+121:28 $0</p>
+122:37 $0</code>
+122:55 p>
+123:32 $0</span>
+123:39 p>
+124:4 section>
+125:24 $0</ul>
+127:35 $0</li>
+127:45 ul>
+129:4 section>
+134:33 $0</h3>
+134:45 section>
+136:46 $0</p>
+139:3 section>
+146:2 $0</a>
+148:3 section>
+150:30 $0</div>
+151:58 $0</a>
+161:4 $0</svg>
+164:5 a>
+166:4 div>
+167:3 section>
+170:7 $0</style>
+
+=== 182 src/lib/components/docs/pages/MetaBallsDemo.svelte	tag-close.txt
+0:18 $0</script>
+41:13 $0</svelte:head>
+41:20 $0</title>
+41:46 svelte:head>
+42:25 $0</h1>
+44:92 $0</TabsLayout>
+46:86 $0</div>
+48:4 TabsLayout>
+52:13 $0</Customize>
+62:4 TabsLayout>
+
+=== 208 src/lib/components/docs/pages/MetallicPaintDemo.svelte	tag-close.txt
+0:18 $0</script>
+60:13 $0</svelte:head>
+60:20 $0</title>
+60:50 svelte:head>
+61:25 $0</h1>
+63:96 $0</TabsLayout>
+65:125 $0</div>
+66:54 $0</div>
+68:5 div>
+69:4 TabsLayout>
+73:13 $0</Customize>
+90:4 TabsLayout>
+
+=== 186 src/lib/components/docs/pages/ModelViewerDemo.svelte	tag-close.txt
+0:18 $0</script>
+93:13 $0</svelte:head>
+93:20 $0</title>
+93:48 svelte:head>
+94:25 $0</h1>
+96:94 $0</TabsLayout>
+98:141 $0</div>
+115:4 TabsLayout>
+119:13 $0</Customize>
+140:4 TabsLayout>
+
+=== 206 src/lib/components/docs/pages/NoiseDemo.svelte	tag-close.txt
+0:18 $0</script>
+63:13 $0</svelte:head>
+64:8 $0</title>
+64:29 svelte:head>
+67:25 $0</h1>
+69:100 $0</TabsLayout>
+71:86 $0</div>
+72:171 $0</p>
+74:5 div>
+78:4 TabsLayout>
+84:13 $0</Customize>
+93:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/OrbDemo.svelte	tag-close.txt
+0:18 $0</script>
+48:13 $0</svelte:head>
+48:20 $0</title>
+48:39 svelte:head>
+50:25 $0</h1>
+52:86 $0</TabsLayout>
+54:113 $0</div>
+57:4 TabsLayout>
+61:13 $0</Customize>
+67:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/OrbitImagesDemo.svelte	tag-close.txt
+0:18 $0</script>
+52:13 $0</svelte:head>
+52:20 $0</title>
+52:48 svelte:head>
+53:25 $0</h1>
+55:94 $0</TabsLayout>
+57:141 $0</div>
+59:4 TabsLayout>
+63:13 $0</Customize>
+79:4 TabsLayout>
+
+=== 185 src/lib/components/docs/pages/ParticlesDemo.svelte	tag-close.txt
+0:18 $0</script>
+91:13 $0</svelte:head>
+91:20 $0</title>
+91:45 svelte:head>
+93:25 $0</h1>
+95:92 $0</TabsLayout>
+97:72 $0</div>
+113:4 TabsLayout>
+117:13 $0</Customize>
+128:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/PillNavDemo.svelte	tag-close.txt
+0:18 $0</script>
+49:13 $0</svelte:head>
+49:20 $0</title>
+49:44 svelte:head>
+50:25 $0</h1>
+52:90 $0</TabsLayout>
+54:143 $0</div>
+71:4 TabsLayout>
+75:13 $0</Customize>
+78:4 TabsLayout>
+
+=== 168 src/lib/components/docs/pages/PixelBlastDemo.svelte	tag-close.txt
+0:18 $0</script>
+103:13 $0</svelte:head>
+103:20 $0</title>
+103:47 svelte:head>
+105:25 $0</h1>
+109:72 $0</div>
+114:4 TabsLayout>
+118:13 $0</Customize>
+136:4 TabsLayout>
+
+=== 274 src/lib/components/docs/pages/PixelCardDemo.svelte	tag-close.txt
+0:18 $0</script>
+25:13 $0</svelte:head>
+25:20 $0</title>
+25:46 svelte:head>
+26:25 $0</h1>
+28:92 $0</TabsLayout>
+30:141 $0</div>
+31:24 $0</PixelCard>
+32:99 $0</div>
+33:104 $0</span>
+33:115 div>
+34:6 PixelCard>
+35:5 div>
+36:4 TabsLayout>
+40:13 $0</Customize>
+42:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/PixelSnowDemo.svelte	tag-close.txt
+0:18 $0</script>
+65:13 $0</svelte:head>
+65:20 $0</title>
+65:46 svelte:head>
+67:25 $0</h1>
+69:92 $0</TabsLayout>
+71:72 $0</div>
+74:4 TabsLayout>
+78:13 $0</Customize>
+88:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/PixelTrailDemo.svelte	tag-close.txt
+0:18 $0</script>
+38:13 $0</svelte:head>
+38:20 $0</title>
+38:47 svelte:head>
+39:25 $0</h1>
+41:93 $0</TabsLayout>
+43:86 $0</div>
+47:4 TabsLayout>
+51:13 $0</Customize>
+59:4 TabsLayout>
+
+=== 285 src/lib/components/docs/pages/PixelTransitionDemo.svelte	tag-close.txt
+0:18 $0</script>
+37:13 $0</svelte:head>
+37:20 $0</title>
+37:52 svelte:head>
+38:25 $0</h1>
+40:98 $0</TabsLayout>
+42:125 $0</div>
+43:29 $0</div>
+44:88 $0</PixelTransition>
+49:135 $0</div>
+49:143 PixelTransition>
+51:6 div>
+52:5 div>
+53:4 TabsLayout>
+57:13 $0</Customize>
+62:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/PlasmaDemo.svelte	tag-close.txt
+0:18 $0</script>
+78:13 $0</svelte:head>
+78:20 $0</title>
+78:42 svelte:head>
+80:25 $0</h1>
+82:89 $0</TabsLayout>
+84:72 $0</div>
+87:4 TabsLayout>
+93:13 $0</Customize>
+109:4 TabsLayout>
+
+=== 185 src/lib/components/docs/pages/PlasmaWaveDemo.svelte	tag-close.txt
+0:18 $0</script>
+93:13 $0</svelte:head>
+93:20 $0</title>
+93:47 svelte:head>
+95:25 $0</h1>
+97:93 $0</TabsLayout>
+99:72 $0</div>
+102:4 TabsLayout>
+106:13 $0</Customize>
+117:4 TabsLayout>
+
+=== 161 src/lib/components/docs/pages/PrismDemo.svelte	tag-close.txt
+0:18 $0</script>
+76:13 $0</svelte:head>
+76:20 $0</title>
+76:41 svelte:head>
+78:25 $0</h1>
+82:72 $0</div>
+87:4 TabsLayout>
+91:13 $0</Customize>
+104:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/PrismaticBurstDemo.svelte	tag-close.txt
+0:18 $0</script>
+57:13 $0</svelte:head>
+57:20 $0</title>
+57:51 svelte:head>
+59:25 $0</h1>
+61:97 $0</TabsLayout>
+63:72 $0</div>
+66:4 TabsLayout>
+70:13 $0</Customize>
+77:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/ProfileCardDemo.svelte	tag-close.txt
+0:18 $0</script>
+55:13 $0</svelte:head>
+55:20 $0</title>
+55:48 svelte:head>
+56:25 $0</h1>
+58:94 $0</TabsLayout>
+60:141 $0</div>
+76:4 TabsLayout>
+80:13 $0</Customize>
+85:4 TabsLayout>
+
+=== 191 src/lib/components/docs/pages/RadarDemo.svelte	tag-close.txt
+0:18 $0</script>
+101:13 $0</svelte:head>
+101:20 $0</title>
+101:41 svelte:head>
+103:25 $0</h1>
+105:88 $0</TabsLayout>
+107:72 $0</div>
+123:4 TabsLayout>
+127:13 $0</Customize>
+140:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/ReflectiveCardDemo.svelte	tag-close.txt
+0:18 $0</script>
+50:13 $0</svelte:head>
+50:20 $0</title>
+50:51 svelte:head>
+51:25 $0</h1>
+53:97 $0</TabsLayout>
+55:141 $0</div>
+57:4 TabsLayout>
+61:13 $0</Customize>
+70:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/RibbonsDemo.svelte	tag-close.txt
+0:18 $0</script>
+41:13 $0</svelte:head>
+41:20 $0</title>
+41:43 svelte:head>
+42:25 $0</h1>
+44:90 $0</TabsLayout>
+46:86 $0</div>
+48:4 TabsLayout>
+52:13 $0</Customize>
+59:4 TabsLayout>
+
+=== 185 src/lib/components/docs/pages/RippleGridDemo.svelte	tag-close.txt
+0:18 $0</script>
+82:13 $0</svelte:head>
+82:20 $0</title>
+82:47 svelte:head>
+84:25 $0</h1>
+86:93 $0</TabsLayout>
+88:72 $0</div>
+100:4 TabsLayout>
+106:13 $0</Customize>
+115:4 TabsLayout>
+
+=== 257 src/lib/components/docs/pages/RotatingTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+80:13 $0</svelte:head>
+80:20 $0</title>
+80:49 svelte:head>
+82:25 $0</h1>
+84:95 $0</TabsLayout>
+89:3 $0</div>
+92:67 $0</p>
+93:11 $0</span>
+93:21 p>
+96:6 $0</span>
+109:7 p>
+110:6 div>
+112:4 TabsLayout>
+118:13 $0</Customize>
+184:4 TabsLayout>
+
+=== 223 src/lib/components/docs/pages/ScrambledTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+98:13 $0</svelte:head>
+99:9 $0</title>
+99:39 svelte:head>
+102:25 $0</h1>
+111:1 $0</TabsLayout>
+113:67 $0</div>
+121:9 $0</ScrambledText>
+124:10 div>
+126:6 TabsLayout>
+132:15 $0</Customize>
+164:6 TabsLayout>
+
+=== 210 src/lib/components/docs/pages/ScrollFloatDemo.svelte	tag-close.txt
+0:18 $0</script>
+67:13 $0</svelte:head>
+67:20 $0</title>
+67:48 svelte:head>
+69:25 $0</h1>
+71:94 $0</TabsLayout>
+77:3 $0</div>
+89:44 div>
+90:4 TabsLayout>
+98:13 $0</Customize>
+103:4 TabsLayout>
+111:7 $0</style>
+
+=== 233 src/lib/components/docs/pages/ScrollRevealDemo.svelte	tag-close.txt
+0:18 $0</script>
+69:13 $0</svelte:head>
+69:20 $0</title>
+69:49 svelte:head>
+71:25 $0</h1>
+73:95 $0</TabsLayout>
+79:3 $0</div>
+83:4 $0</div>
+85:5 div>
+86:112 $0</div>
+97:5 div>
+98:4 TabsLayout>
+104:13 $0</Customize>
+147:4 TabsLayout>
+
+=== 350 src/lib/components/docs/pages/ScrollStackDemo.svelte	tag-close.txt
+0:18 $0</script>
+56:5 $0</h3>
+59:5 $0</h3>
+62:5 $0</h3>
+65:5 $0</h3>
+68:5 $0</h3>
+71:13 $0</svelte:head>
+71:20 $0</title>
+71:48 svelte:head>
+72:25 $0</h1>
+74:94 $0</TabsLayout>
+76:96 $0</div>
+77:84 $0</button>
+78:150 $0</svg>
+78:304 button>
+79:5 div>
+82:4 $0</div>
+82:56 div>
+96:4 TabsLayout>
+100:13 $0</Customize>
+107:4 TabsLayout>
+112:7 $0</style>
+
+=== 217 src/lib/components/docs/pages/ScrollVelocityDemo.svelte	tag-close.txt
+0:18 $0</script>
+122:13 $0</svelte:head>
+122:20 $0</title>
+122:51 svelte:head>
+124:25 $0</h1>
+126:97 $0</TabsLayout>
+131:3 $0</div>
+134:24 $0</div>
+142:6 div>
+144:4 TabsLayout>
+150:13 $0</Customize>
+195:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/ShapeBlurDemo.svelte	tag-close.txt
+0:18 $0</script>
+32:13 $0</svelte:head>
+32:20 $0</title>
+32:46 svelte:head>
+33:25 $0</h1>
+35:92 $0</TabsLayout>
+37:86 $0</div>
+39:4 TabsLayout>
+43:13 $0</Customize>
+49:4 TabsLayout>
+
+=== 185 src/lib/components/docs/pages/ShapeGridDemo.svelte	tag-close.txt
+0:18 $0</script>
+79:13 $0</svelte:head>
+79:20 $0</title>
+79:46 svelte:head>
+81:25 $0</h1>
+83:92 $0</TabsLayout>
+85:119 $0</div>
+96:4 TabsLayout>
+102:13 $0</Customize>
+123:4 TabsLayout>
+
+=== 187 src/lib/components/docs/pages/ShinyTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+93:13 $0</svelte:head>
+94:8 $0</title>
+94:34 svelte:head>
+97:25 $0</h1>
+99:108 $0</TabsLayout>
+101:148 $0</div>
+114:4 TabsLayout>
+120:13 $0</Customize>
+138:4 TabsLayout>
+
+=== 190 src/lib/components/docs/pages/ShuffleDemo.svelte	tag-close.txt
+0:18 $0</script>
+187:13 $0</svelte:head>
+187:20 $0</title>
+187:43 svelte:head>
+189:25 $0</h1>
+191:90 $0</TabsLayout>
+195:3 $0</div>
+210:4 TabsLayout>
+216:13 $0</Customize>
+299:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/SilkDemo.svelte	tag-close.txt
+0:18 $0</script>
+60:13 $0</svelte:head>
+60:20 $0</title>
+60:40 svelte:head>
+62:25 $0</h1>
+64:87 $0</TabsLayout>
+66:72 $0</div>
+69:4 TabsLayout>
+75:13 $0</Customize>
+81:4 TabsLayout>
+
+=== 184 src/lib/components/docs/pages/SoftAuroraDemo.svelte	tag-close.txt
+0:18 $0</script>
+88:13 $0</svelte:head>
+88:20 $0</title>
+88:47 svelte:head>
+90:25 $0</h1>
+92:93 $0</TabsLayout>
+94:72 $0</div>
+97:4 TabsLayout>
+101:13 $0</Customize>
+111:4 TabsLayout>
+
+=== 213 src/lib/components/docs/pages/SplashCursorDemo.svelte	tag-close.txt
+0:18 $0</script>
+95:13 $0</svelte:head>
+95:20 $0</title>
+95:49 svelte:head>
+97:25 $0</h1>
+99:95 $0</TabsLayout>
+101:120 $0</div>
+102:70 $0</p>
+102:88 div>
+103:4 TabsLayout>
+123:13 $0</Customize>
+143:4 TabsLayout>
+
+=== 188 src/lib/components/docs/pages/SplitTextDemo.svelte	tag-close.txt
+0:18 $0</script>
+96:13 $0</svelte:head>
+96:20 $0</title>
+96:46 svelte:head>
+98:25 $0</h1>
+100:92 $0</TabsLayout>
+102:131 $0</div>
+115:4 TabsLayout>
+121:13 $0</Customize>
+140:4 TabsLayout>
+
+=== 337 src/lib/components/docs/pages/SpotlightCardDemo.svelte	tag-close.txt
+0:18 $0</script>
+23:13 $0</svelte:head>
+23:20 $0</title>
+23:50 svelte:head>
+24:25 $0</h1>
+26:96 $0</TabsLayout>
+28:143 $0</div>
+29:74 $0</SpotlightCard>
+30:93 $0</div>
+31:114 $0</svg>
+31:304 div>
+32:119 $0</p>
+32:142 div>
+33:115 $0</p>
+33:192 div>
+34:34 SpotlightCard>
+35:26 div>
+36:18 TabsLayout>
+40:27 $0</Customize>
+42:18 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/StackDemo.svelte	tag-close.txt
+0:18 $0</script>
+42:13 $0</svelte:head>
+42:20 $0</title>
+42:41 svelte:head>
+43:25 $0</h1>
+45:88 $0</TabsLayout>
+47:145 $0</div>
+51:4 TabsLayout>
+55:13 $0</Customize>
+61:4 TabsLayout>
+
+=== 183 src/lib/components/docs/pages/StaggeredMenuDemo.svelte	tag-close.txt
+0:18 $0</script>
+59:13 $0</svelte:head>
+59:20 $0</title>
+59:50 svelte:head>
+60:25 $0</h1>
+62:96 $0</TabsLayout>
+64:135 $0</div>
+77:4 TabsLayout>
+81:13 $0</Customize>
+86:4 TabsLayout>
+
+=== 214 src/lib/components/docs/pages/StarBorderDemo.svelte	tag-close.txt
+0:18 $0</script>
+53:13 $0</svelte:head>
+54:8 $0</title>
+54:35 svelte:head>
+57:25 $0</h1>
+59:110 $0</TabsLayout>
+61:99 $0</div>
+62:67 $0</StarBorder>
+64:5 div>
+65:4 TabsLayout>
+71:13 $0</Customize>
+77:4 TabsLayout>
+
+=== 276 src/lib/components/docs/pages/StepperDemo.svelte	tag-close.txt
+0:18 $0</script>
+41:60 $0</p>
+42:24 $0</p>
+45:25 $0</h2>
+46:39 $0</p>
+49:25 $0</h2>
+57:60 $0</p>
+58:24 $0</p>
+61:13 $0</svelte:head>
+61:20 $0</title>
+61:43 svelte:head>
+62:25 $0</h1>
+64:90 $0</TabsLayout>
+66:141 $0</div>
+74:4 TabsLayout>
+78:13 $0</Customize>
+82:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/StickerPeelDemo.svelte	tag-close.txt
+0:18 $0</script>
+39:13 $0</svelte:head>
+39:20 $0</title>
+39:48 svelte:head>
+40:25 $0</h1>
+42:94 $0</TabsLayout>
+44:86 $0</div>
+46:4 TabsLayout>
+50:13 $0</Customize>
+58:4 TabsLayout>
+
+=== 276 src/lib/components/docs/pages/TargetCursorDemo.svelte	tag-close.txt
+0:18 $0</script>
+30:13 $0</svelte:head>
+30:20 $0</title>
+30:49 svelte:head>
+31:25 $0</h1>
+33:95 $0</TabsLayout>
+35:151 $0</div>
+37:157 $0</button>
+37:167 div>
+38:157 $0</button>
+38:167 div>
+39:157 $0</button>
+39:167 div>
+40:4 TabsLayout>
+44:13 $0</Customize>
+49:4 TabsLayout>
+
+=== 209 src/lib/components/docs/pages/TextCursorDemo.svelte	tag-close.txt
+0:18 $0</script>
+82:13 $0</svelte:head>
+82:20 $0</title>
+82:47 svelte:head>
+84:25 $0</h1>
+86:93 $0</TabsLayout>
+91:3 $0</div>
+98:4 $0</div>
+100:5 div>
+101:4 TabsLayout>
+107:13 $0</Customize>
+131:4 TabsLayout>
+
+=== 212 src/lib/components/docs/pages/TextPressureDemo.svelte	tag-close.txt
+0:18 $0</script>
+91:13 $0</svelte:head>
+91:20 $0</title>
+91:49 svelte:head>
+93:25 $0</h1>
+95:95 $0</TabsLayout>
+100:3 $0</div>
+102:40 $0</div>
+117:5 div>
+118:4 TabsLayout>
+124:13 $0</Customize>
+198:4 TabsLayout>
+
+=== 190 src/lib/components/docs/pages/TextTypeDemo.svelte	tag-close.txt
+0:18 $0</script>
+108:13 $0</svelte:head>
+108:20 $0</title>
+108:45 svelte:head>
+110:25 $0</h1>
+112:91 $0</TabsLayout>
+117:3 $0</div>
+131:4 TabsLayout>
+137:13 $0</Customize>
+237:4 TabsLayout>
+
+=== 182 src/lib/components/docs/pages/ThreadsDemo.svelte	tag-close.txt
+0:18 $0</script>
+53:13 $0</svelte:head>
+53:20 $0</title>
+53:43 svelte:head>
+55:25 $0</h1>
+57:90 $0</TabsLayout>
+59:72 $0</div>
+62:4 TabsLayout>
+68:13 $0</Customize>
+72:4 TabsLayout>
+
+=== 212 src/lib/components/docs/pages/TiltedCardDemo.svelte	tag-close.txt
+0:18 $0</script>
+48:13 $0</svelte:head>
+48:20 $0</title>
+48:47 svelte:head>
+49:25 $0</h1>
+51:53 $0</p>
+53:93 $0</TabsLayout>
+55:141 $0</div>
+71:4 TabsLayout>
+75:13 $0</Customize>
+80:4 TabsLayout>
+85:7 $0</style>
+
+=== 188 src/lib/components/docs/pages/TrueFocusDemo.svelte	tag-close.txt
+0:18 $0</script>
+113:13 $0</svelte:head>
+114:9 $0</title>
+114:35 svelte:head>
+117:25 $0</h1>
+126:1 $0</TabsLayout>
+130:5 $0</div>
+141:6 TabsLayout>
+147:15 $0</Customize>
+188:6 TabsLayout>
+
+=== 202 src/lib/components/docs/pages/VariableProximityDemo.svelte	tag-close.txt
+0:18 $0</script>
+87:13 $0</svelte:head>
+87:20 $0</title>
+87:54 svelte:head>
+89:25 $0</h1>
+91:100 $0</TabsLayout>
+97:3 $0</div>
+109:4 TabsLayout>
+115:13 $0</Customize>
+139:4 TabsLayout>
+146:7 $0</style>
+
+=== 182 src/lib/components/docs/pages/WavesDemo.svelte	tag-close.txt
+0:18 $0</script>
+69:13 $0</svelte:head>
+69:20 $0</title>
+69:41 svelte:head>
+71:25 $0</h1>
+73:88 $0</TabsLayout>
+75:72 $0</div>
+78:4 TabsLayout>
+82:13 $0</Customize>
+93:4 TabsLayout>
+
+=== 580 src/lib/components/docs/preview/BackgroundContentToggle.svelte	tag-close.txt
+0:18 $0</script>
+12:48 $0</div>
+13:37 $0</div>
+14:39 $0</label>
+15:9 $0</span>
+15:23 label>
+21:56 label>
+22:4 div>
+23:3 div>
+26:35 $0</div>
+27:48 $0</div>
+28:38 $0</div>
+30:6 div>
+31:38 $0</div>
+32:127 $0</svg>
+36:7 div>
+37:6 div>
+38:38 $0</div>
+39:11 $0</span>
+39:21 div>
+40:11 $0</span>
+40:18 div>
+41:37 $0</span>
+41:46 div>
+42:6 div>
+43:5 div>
+44:4 div>
+46:31 $0</div>
+47:48 $0</div>
+48:37 $0</span>
+48:42 div>
+49:10 $0</span>
+49:29 div>
+50:5 div>
+52:7 $0</h2>
+52:19 div>
+54:35 $0</div>
+55:37 $0</span>
+55:50 div>
+56:56 $0</span>
+56:68 div>
+57:5 div>
+58:4 div>
+62:7 $0</style>
+
+=== 409 src/lib/components/docs/preview/CliInstall.svelte	tag-close.txt
+0:18 $0</script>
+40:25 $0</div>
+41:31 $0</h3>
+41:40 div>
+44:31 $0</p>
+46:4 div>
+48:35 $0</div>
+49:28 $0</div>
+52:6 div>
+55:6 div>
+69:6 div>
+70:5 div>
+72:24 $0</div>
+73:29 $0</div>
+82:8 div>
+84:6 div>
+85:5 div>
+87:29 $0</div>
+88:27 $0</code>
+88:38 div>
+106:7 $0</svg>
+108:8 button>
+119:7 $0</svg>
+124:8 button>
+126:6 div>
+127:5 div>
+129:23 $0</p>
+134:66 $0</a>
+134:87 p>
+137:5 div>
+138:4 div>
+142:7 $0</style>
+
+=== 124 src/lib/components/docs/preview/CodeBlock.svelte	tag-close.txt
+0:18 $0</script>
+32:55 $0</div>
+36:68 $0</svg>
+38:5 button>
+41:68 $0</svg>
+44:5 button>
+46:3 div>
+52:29 $0</pre>
+52:37 div>
+
+=== 44 src/lib/components/docs/preview/Customize.svelte	tag-close.txt
+0:18 $0</script>
+6:29 $0</h2>
+7:29 $0</div>
+
+=== 45 src/lib/components/docs/preview/DemoCodeTab.svelte	tag-close.txt
+0:18 $0</script>
+18:29 $0</h3>
+20:29 $0</h3>
+
+=== 124 src/lib/components/docs/preview/Dependencies.svelte	tag-close.txt
+0:18 $0</script>
+9:35 $0</div>
+10:31 $0</h2>
+10:45 div>
+11:28 $0</div>
+13:10 $0</span>
+13:24 div>
+15:4 div>
+19:7 $0</style>
+
+=== 134 src/lib/components/docs/preview/PreviewColorPicker.svelte	tag-close.txt
+0:18 $0</script>
+19:22 $0</div>
+24:2 $0</div>
+25:30 $0</div>
+25:39 div>
+26:39 $0</div>
+37:73 $0</label>
+44:5 div>
+45:4 div>
+46:3 div>
+
+=== 84 src/lib/components/docs/preview/PreviewInput.svelte	tag-close.txt
+0:18 $0</script>
+20:22 $0</div>
+21:78 $0</div>
+22:31 $0</span>
+22:40 div>
+33:3 div>
+
+=== 196 src/lib/components/docs/preview/PreviewSelect.svelte	tag-close.txt
+0:18 $0</script>
+43:41 $0</div>
+55:30 $0</div>
+55:39 button>
+56:37 $0</div>
+57:32 $0</span>
+57:59 div>
+68:4 $0</svg>
+69:40 svg>
+70:5 div>
+71:4 button>
+72:3 div>
+74:48 $0</div>
+84:6 div>
+86:4 div>
+
+=== 190 src/lib/components/docs/preview/PreviewSlider.svelte	tag-close.txt
+0:18 $0</script>
+106:22 $0</div>
+127:59 div>
+128:30 $0</div>
+130:53 div>
+132:4 div>
+133:65 $0</div>
+134:33 div>
+135:4 div>
+136:30 $0</div>
+136:39 div>
+137:30 $0</div>
+137:43 div>
+138:3 div>
+
+=== 127 src/lib/components/docs/preview/PreviewSwitch.svelte	tag-close.txt
+0:18 $0</script>
+21:22 $0</div>
+33:2 $0</button>
+34:30 $0</div>
+34:39 button>
+35:38 $0</div>
+36:39 div>
+37:4 button>
+38:3 div>
+
+=== 731 src/lib/components/docs/preview/PropTable.svelte	tag-close.txt
+0:18 $0</script>
+12:36 $0</section>
+13:30 $0</h2>
+13:37 section>
+15:30 $0</div>
+16:28 $0</table>
+17:10 $0</thead>
+18:8 $0</tr>
+19:9 $0</th>
+19:15 tr>
+20:9 $0</th>
+20:15 tr>
+21:9 $0</th>
+21:18 tr>
+22:9 $0</th>
+22:22 tr>
+23:6 thead>
+24:5 table>
+25:10 $0</tbody>
+27:9 $0</tr>
+28:10 $0</td>
+28:34 $0</code>
+28:46 td>
+28:53 tr>
+29:10 $0</td>
+29:34 $0</span>
+29:46 td>
+29:53 tr>
+30:10 $0</td>
+30:34 $0</code>
+30:49 td>
+30:56 tr>
+31:10 $0</td>
+31:29 tr>
+32:7 tbody>
+34:5 table>
+35:4 div>
+36:3 section>
+38:25 $0</div>
+40:26 $0</div>
+41:34 $0</div>
+42:29 $0</code>
+42:41 div>
+43:34 $0</span>
+43:46 div>
+44:6 div>
+45:30 $0</p>
+45:49 div>
+46:35 $0</div>
+47:35 $0</span>
+47:45 div>
+48:29 $0</code>
+48:44 div>
+49:6 div>
+50:5 div>
+52:3 section>
+
+=== 79 src/lib/components/docs/preview/ReplayButton.svelte	tag-close.txt
+0:18 $0</script>
+9:95 $0</button>
+10:168 $0</svg>
+13:3 button>
+16:7 $0</style>
+
+=== 369 src/lib/components/docs/preview/TabsLayout.svelte	tag-close.txt
+0:18 $0</script>
+117:23 $0</div>
+124:2 $0</div>
+146:4 $0</svg>
+149:5 button>
+151:4 div>
+173:4 $0</svg>
+176:5 button>
+178:4 div>
+180:27 $0</div>
+188:5 $0</button>
+190:171 $0</svg>
+192:8 button>
+195:171 $0</svg>
+198:8 button>
+201:6 div>
+210:5 $0</button>
+212:6 div>
+214:4 div>
+215:3 div>
+218:111 $0</div>
+219:31 $0</div>
+221:5 div>
+229:4 div>
+231:105 $0</div>
+233:4 div>
+
+=== 306 src/lib/components/landing/CTA/CTA.svelte	tag-close.txt
+0:18 $0</script>
+26:32 $0</section>
+27:28 section>
+29:74 $0</div>
+30:35 $0</div>
+31:37 div>
+32:28 $0</div>
+33:32 $0</h2>
+33:61 div>
+35:26 $0</p>
+38:6 div>
+40:32 $0</div>
+41:73 $0</a>
+43:171 $0</svg>
+46:8 a>
+47:7 div>
+53:6 $0</a>
+54:93 $0</svg>
+56:8 a>
+58:7 div>
+59:6 div>
+60:5 div>
+61:4 div>
+62:3 section>
+
+=== 592 src/lib/components/landing/Features/AITerminal.svelte	tag-close.txt
+0:18 $0</script>
+134:28 $0</div>
+136:36 $0</div>
+137:36 $0</div>
+138:37 $0</div>
+139:13 div>
+139:26 div>
+139:39 div>
+140:6 div>
+141:39 $0</span>
+141:47 div>
+142:5 div>
+144:42 $0</div>
+145:41 $0</span>
+145:44 div>
+146:40 $0</span>
+146:49 div>
+148:43 div>
+150:5 div>
+153:41 $0</div>
+154:13 div>
+154:26 div>
+154:39 div>
+155:6 div>
+159:43 $0</div>
+161:44 $0</div>
+162:39 $0</span>
+162:42 div>
+164:33 $0</span>
+164:43 div>
+166:8 div>
+169:44 $0</div>
+170:39 $0</span>
+170:42 div>
+171:8 div>
+174:44 $0</div>
+175:39 $0</span>
+175:42 div>
+177:33 $0</span>
+177:43 div>
+179:8 div>
+181:6 div>
+183:4 div>
+
+=== 415 src/lib/components/landing/Features/CategorySelector.svelte	tag-close.txt
+0:18 $0</script>
+5:27 $0</div>
+6:35 $0</div>
+8:3 div>
+9:55 $0</div>
+10:58 $0</div>
+10:87 div>
+11:60 $0</div>
+11:89 div>
+12:61 $0</div>
+12:92 div>
+13:59 $0</div>
+13:88 div>
+14:3 div>
+15:55 $0</div>
+16:58 $0</div>
+16:86 div>
+17:57 $0</div>
+17:86 div>
+18:60 $0</div>
+18:91 div>
+19:57 $0</div>
+19:85 div>
+20:61 $0</div>
+20:89 div>
+21:57 $0</div>
+21:87 div>
+22:59 $0</div>
+22:89 div>
+23:57 $0</div>
+23:89 div>
+24:3 div>
+
+=== 180 src/lib/components/landing/Features/ComponentMarquee.svelte	tag-close.txt
+0:18 $0</script>
+36:29 $0</div>
+37:36 $0</div>
+38:38 $0</div>
+40:84 $0</a>
+40:94 div>
+42:4 div>
+43:3 div>
+44:36 $0</div>
+45:66 $0</div>
+47:84 $0</a>
+47:94 div>
+49:4 div>
+50:3 div>
+
+=== 241 src/lib/components/landing/Features/FeatureIcon.svelte	tag-close.txt
+0:18 $0</script>
+27:180 $0</svg>
+35:180 $0</svg>
+41:180 $0</svg>
+47:180 $0</svg>
+53:180 $0</svg>
+57:180 $0</svg>
+63:180 $0</svg>
+68:180 $0</svg>
+75:180 $0</svg>
+79:180 $0</svg>
+85:180 $0</svg>
+89:180 $0</svg>
+93:180 $0</svg>
+98:180 $0</svg>
+
+=== 246 src/lib/components/landing/Features/Features.svelte	tag-close.txt
+0:18 $0</script>
+75:37 $0</section>
+76:32 $0</div>
+77:32 $0</h2>
+77:47 div>
+79:32 $0</div>
+86:5 $0</div>
+87:42 $0</div>
+99:7 div>
+100:40 $0</div>
+101:10 $0</h3>
+101:24 div>
+102:9 $0</p>
+102:22 div>
+103:7 div>
+104:6 div>
+106:4 div>
+107:3 section>
+
+=== 192 src/lib/components/landing/Features/StarCard.svelte	tag-close.txt
+0:18 $0</script>
+6:27 $0</div>
+7:35 $0</span>
+7:49 div>
+8:35 $0</span>
+8:50 div>
+9:34 $0</div>
+10:67 $0</svg>
+11:9 $0</defs>
+12:62 $0</linearGradient>
+15:6 defs>
+16:5 svg>
+29:4 div>
+30:3 div>
+
+=== 331 src/lib/components/landing/Features/VariantTabs.svelte	tag-close.txt
+0:18 $0</script>
+7:27 $0</div>
+8:60 $0</div>
+9:81 $0</span>
+11:4 div>
+12:35 $0</span>
+12:50 div>
+13:3 div>
+15:56 $0</div>
+16:54 $0</span>
+17:63 $0</svg>
+23:5 span>
+24:4 div>
+25:35 $0</span>
+25:47 div>
+26:3 div>
+28:56 $0</div>
+29:54 $0</span>
+30:63 $0</svg>
+35:5 span>
+36:4 div>
+37:35 $0</span>
+37:45 div>
+38:3 div>
+41:7 $0</style>
+
+=== 497 src/lib/components/landing/Footer/Footer.svelte	tag-close.txt
+0:18 $0</script>
+29:26 $0</footer>
+30:31 footer>
+32:36 footer>
+34:77 $0</div>
+35:29 $0</div>
+36:32 $0</div>
+38:33 $0</p>
+38:69 div>
+39:5 div>
+41:30 $0</nav>
+42:31 $0</div>
+43:39 $0</span>
+43:48 div>
+44:64 $0</a>
+44:70 div>
+45:6 nav>
+47:31 $0</div>
+48:39 $0</span>
+48:50 div>
+54:6 $0</a>
+56:7 div>
+62:6 $0</a>
+64:7 div>
+70:6 $0</a>
+72:7 div>
+73:6 nav>
+74:5 div>
+75:4 div>
+77:32 $0</div>
+78:36 $0</p>
+85:5 $0</a>
+87:6 p>
+94:5 $0</a>
+96:6 p>
+97:5 div>
+98:29 $0</p>
+98:51 div>
+99:4 div>
+100:3 footer>
+
+=== 196 src/lib/components/landing/Hero/ColorValue.svelte	tag-close.txt
+0:18 $0</script>
+95:1 $0</span>
+109:4 span>
+123:3 span>
+126:36 $0</div>
+136:4 $0</div>
+140:7 div>
+141:5 div>
+150:4 $0</div>
+154:7 div>
+155:5 div>
+156:45 $0</div>
+169:8 div>
+171:5 div>
+172:4 span>
+
+=== 33 src/lib/components/landing/Hero/EditableValue.svelte	tag-close.txt
+0:18 $0</script>
+101:2 $0</span>
+
+=== 846 src/lib/components/landing/Hero/Hero.svelte	tag-close.txt
+0:18 $0</script>
+118:25 $0</section>
+119:46 $0</div>
+134:3 section>
+151:79 $0</svg>
+152:8 $0</defs>
+153:69 $0</linearGradient>
+165:5 defs>
+166:4 svg>
+168:3 section>
+170:30 $0</div>
+171:28 $0</div>
+172:56 $0</a>
+176:5 $0</span>
+178:6 a>
+180:93 $0</svg>
+184:6 a>
+185:5 div>
+186:32 $0</h1>
+187:40 $0</span>
+187:63 h1>
+188:35 $0</span>
+188:56 h1>
+190:5 div>
+191:34 $0</p>
+194:5 div>
+195:32 $0</div>
+200:5 $0</a>
+202:6 div>
+203:5 div>
+204:4 div>
+205:29 $0</div>
+206:67 $0</div>
+207:39 $0</div>
+208:36 $0</div>
+209:14 div>
+209:27 div>
+209:40 div>
+210:7 div>
+211:48 $0</div>
+217:8 $0</button>
+227:9 $0</svg>
+230:10 button>
+231:9 div>
+233:64 $0</div>
+245:9 $0</svg>
+253:10 button>
+254:9 div>
+255:76 $0</div>
+265:11 div>
+267:9 div>
+268:8 div>
+269:7 div>
+270:6 div>
+271:35 $0</div>
+277:6 div>
+278:33 $0</p>
+278:63 div>
+279:5 div>
+280:4 div>
+281:3 section>
+
+=== 35 src/lib/components/landing/Hero/HeroBand.svelte	tag-close.txt
+0:25 $0</script>
+76:18 $0</script>
+
+=== 712 src/lib/components/landing/Hero/InteractiveCode.svelte	tag-close.txt
+0:18 $0</script>
+38:30 $0</pre>
+38:36 $0</code>
+38:55 $0</span>
+38:63 code>
+38:89 $0</span>
+38:103 code>
+38:129 $0</span>
+38:146 code>
+38:172 $0</span>
+38:187 code>
+38:211 $0</span>
+38:217 code>
+38:242 $0</span>
+38:258 code>
+38:283 $0</span>
+38:300 code>
+38:325 $0</span>
+38:329 code>
+38:363 $0</span>
+38:373 code>
+38:397 $0</span>
+38:403 code>
+38:429 $0</span>
+38:445 code>
+38:484 $0</span>
+38:492 code>
+38:518 $0</span>
+38:522 code>
+38:566 $0</span>
+38:577 code>
+38:603 $0</span>
+38:620 code>
+38:696 $0</span>
+38:709 code>
+38:735 $0</span>
+38:738 code>
+42:33 $0</span>
+42:46 code>
+49:26 $0</span>
+49:40 code>
+49:96 $0</span>
+49:103 code>
+49:144 $0</span>
+49:147 code>
+49:182 $0</span>
+49:196 code>
+49:203 pre>
+
+=== 59 src/lib/components/landing/LandingLoader/LandingLoader.svelte	tag-close.txt
+0:18 $0</script>
+11:57 $0</div>
+12:49 $0</span>
+12:76 div>
+
+=== 203 src/lib/components/landing/LiveDemo/DemoPlaceholder.svelte	tag-close.txt
+0:18 $0</script>
+85:49 $0</svg>
+92:49 $0</svg>
+100:49 $0</svg>
+107:49 $0</svg>
+114:49 $0</svg>
+123:43 $0</div>
+135:43 $0</div>
+150:40 $0</div>
+160:39 $0</div>
+161:31 $0</div>
+169:4 div>
+173:7 $0</style>
+
+=== 266 src/lib/components/landing/LiveDemo/LiveDemo.svelte	tag-close.txt
+0:18 $0</script>
+79:33 $0</section>
+80:28 $0</div>
+81:28 $0</h2>
+81:48 div>
+83:28 $0</div>
+91:5 $0</div>
+92:51 $0</a>
+93:39 $0</div>
+95:8 a>
+96:40 $0</div>
+97:43 $0</span>
+97:60 div>
+98:39 $0</span>
+98:57 div>
+99:8 a>
+100:7 div>
+101:6 div>
+103:4 div>
+104:3 section>
+
+=== 773 src/lib/components/landing/Navbar/Navbar.svelte	tag-close.txt
+0:18 $0</script>
+141:1 $0</header>
+142:56 $0</div>
+143:30 $0</div>
+144:68 $0</a>
+147:5 div>
+149:35 $0</span>
+149:38 div>
+155:4 $0</nav>
+156:68 nav>
+162:6 $0</a>
+164:7 nav>
+166:5 div>
+167:4 div>
+169:31 $0</div>
+170:93 $0</button>
+171:169 $0</svg>
+174:6 button>
+175:10 $0</span>
+175:18 button>
+176:9 $0</kbd>
+176:12 button>
+177:5 div>
+180:125 $0</div>
+181:103 $0</button>
+182:171 $0</svg>
+185:8 button>
+186:7 div>
+189:40 $0</div>
+191:173 $0</svg>
+193:10 a>
+195:9 div>
+196:8 div>
+198:6 div>
+207:4 $0</a>
+215:5 $0</svg>
+219:6 a>
+220:10 $0</span>
+220:28 a>
+221:5 div>
+236:12 button>
+236:25 button>
+236:38 button>
+237:5 div>
+238:4 div>
+241:38 $0</div>
+249:7 div>
+258:72 $0</span>
+266:7 $0</svg>
+270:8 span>
+272:7 a>
+273:33 $0</span>
+273:51 a>
+274:6 div>
+275:5 div>
+277:3 header>
+
+=== 716 src/lib/components/landing/QuickStart/QuickStart.svelte	tag-close.txt
+0:18 $0</script>
+78:31 $0</section>
+79:26 $0</div>
+80:82 $0</div>
+81:27 $0</h2>
+81:51 div>
+82:4 div>
+84:93 $0</div>
+85:29 div>
+86:31 $0</div>
+87:31 $0</div>
+88:29 $0</div>
+104:13 $0</span>
+104:21 button>
+105:8 div>
+121:13 $0</span>
+121:21 button>
+122:8 div>
+123:7 div>
+125:38 $0</div>
+126:64 $0</div>
+147:9 $0</svg>
+149:10 button>
+150:9 div>
+151:60 $0</div>
+160:11 div>
+162:9 div>
+163:8 div>
+164:7 div>
+165:6 div>
+167:32 $0</div>
+168:33 $0</div>
+169:33 $0</span>
+169:36 div>
+170:35 $0</code>
+170:46 div>
+171:7 div>
+189:8 $0</svg>
+191:9 button>
+202:8 $0</svg>
+205:9 button>
+207:7 div>
+208:6 div>
+209:5 div>
+211:25 $0</p>
+212:42 $0</strong>
+212:50 p>
+212:95 $0</strong>
+212:103 p>
+214:5 div>
+215:4 div>
+216:3 section>
+
+=== 33 src/lib/components/library/Animations/AnimatedContent/AnimatedContent.svelte	tag-close.txt
+7:18 $0</script>
+119:50 $0</div>
+
+=== 17 src/lib/components/library/Animations/Antigravity/Antigravity.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 146 src/lib/components/library/Animations/BlobCursor/BlobCursor.svelte	tag-close.txt
+7:18 $0</script>
+84:1 $0</div>
+86:51 $0</svg>
+87:25 $0</filter>
+90:5 svg>
+91:4 div>
+97:2 $0</div>
+106:4 $0</div>
+112:7 div>
+113:5 div>
+115:3 div>
+
+=== 44 src/lib/components/library/Animations/ClickSpark/ClickSpark.svelte	tag-close.txt
+7:18 $0</script>
+127:1 $0</div>
+128:75 div>
+
+=== 170 src/lib/components/library/Animations/Crosshair/Crosshair.svelte	tag-close.txt
+7:18 $0</script>
+125:1 $0</div>
+126:69 $0</svg>
+127:8 $0</defs>
+128:31 $0</filter>
+131:5 defs>
+132:31 $0</filter>
+135:5 defs>
+136:4 svg>
+137:3 div>
+142:4 div>
+147:4 div>
+
+=== 164 src/lib/components/library/Animations/Cubes/Cubes.svelte	tag-close.txt
+7:18 $0</script>
+254:92 $0</div>
+255:70 $0</div>
+263:5 $0</div>
+264:59 div>
+268:8 div>
+272:8 div>
+276:8 div>
+280:8 div>
+284:8 div>
+288:8 div>
+289:6 div>
+292:3 div>
+
+=== 45 src/lib/components/library/Animations/CursorGrid/CursorGrid.svelte	tag-close.txt
+7:18 $0</script>
+274:86 $0</div>
+275:58 div>
+
+=== 176 src/lib/components/library/Animations/ElectricBorder/ElectricBorder.svelte	tag-close.txt
+7:25 $0</script>
+24:18 $0</script>
+198:1 $0</div>
+201:2 $0</div>
+202:45 div>
+203:3 div>
+204:73 $0</div>
+208:5 div>
+212:5 div>
+216:5 div>
+217:3 div>
+218:47 $0</div>
+218:71 div>
+
+=== 33 src/lib/components/library/Animations/FadeContent/FadeContent.svelte	tag-close.txt
+7:18 $0</script>
+108:38 $0</div>
+
+=== 17 src/lib/components/library/Animations/GhostCursor/GhostCursor.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 41 src/lib/components/library/Animations/GlareHover/GlareHover.svelte	tag-close.txt
+7:18 $0</script>
+91:1 $0</div>
+95:4 div>
+
+=== 102 src/lib/components/library/Animations/GradualBlur/GradualBlur.svelte	tag-close.txt
+7:25 $0</script>
+54:18 $0</script>
+181:37 $0</div>
+183:51 div>
+185:3 div>
+186:43 $0</div>
+186:71 div>
+
+=== 88 src/lib/components/library/Animations/ImageTrail/ImageTrail.svelte	tag-close.txt
+7:25 $0</script>
+592:18 $0</script>
+615:1 $0</div>
+619:3 $0</div>
+623:6 div>
+624:4 div>
+
+=== 36 src/lib/components/library/Animations/LaserFlow/LaserFlow.svelte	tag-close.txt
+7:25 $0</script>
+212:18 $0</script>
+
+=== 163 src/lib/components/library/Animations/LogoLoop/LogoLoop.svelte	tag-close.txt
+7:25 $0</script>
+26:18 $0</script>
+189:1 $0</div>
+196:6 div>
+201:6 div>
+207:6 div>
+212:6 div>
+240:6 $0</li>
+248:8 $0</a>
+264:9 li>
+282:7 ul>
+284:5 div>
+286:3 div>
+
+=== 17 src/lib/components/library/Animations/MagicRings/MagicRings.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 55 src/lib/components/library/Animations/Magnet/Magnet.svelte	tag-close.txt
+7:18 $0</script>
+66:1 $0</div>
+70:2 $0</div>
+72:3 div>
+
+=== 41 src/lib/components/library/Animations/MagnetLines/MagnetLines.svelte	tag-close.txt
+7:18 $0</script>
+69:1 $0</div>
+74:5 div>
+
+=== 35 src/lib/components/library/Animations/MetaBalls/MetaBalls.svelte	tag-close.txt
+7:25 $0</script>
+38:18 $0</script>
+
+=== 36 src/lib/components/library/Animations/MetallicPaint/MetallicPaint.svelte	tag-close.txt
+7:25 $0</script>
+229:18 $0</script>
+
+=== 17 src/lib/components/library/Animations/Noise/Noise.svelte	tag-close.txt
+6:18 $0</script>
+
+=== 181 src/lib/components/library/Animations/OrbitImages/OrbitImages.svelte	tag-close.txt
+7:25 $0</script>
+79:18 $0</script>
+226:1 $0</div>
+232:2 $0</div>
+236:3 $0</div>
+243:5 $0</svg>
+245:6 div>
+254:5 $0</div>
+255:52 $0</div>
+262:7 div>
+263:6 div>
+265:4 div>
+266:3 div>
+
+=== 91 src/lib/components/library/Animations/PixelTrail/PixelTrail.svelte	tag-close.txt
+7:18 $0</script>
+195:45 $0</svg>
+196:8 $0</defs>
+197:31 $0</filter>
+206:5 defs>
+207:4 svg>
+
+=== 109 src/lib/components/library/Animations/PixelTransition/PixelTransition.svelte	tag-close.txt
+7:18 $0</script>
+112:1 $0</div>
+113:43 div>
+114:68 $0</div>
+116:3 div>
+122:2 $0</div>
+124:3 div>
+125:95 div>
+
+=== 17 src/lib/components/library/Animations/Ribbons/Ribbons.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 35 src/lib/components/library/Animations/ShapeBlur/ShapeBlur.svelte	tag-close.txt
+7:25 $0</script>
+59:18 $0</script>
+
+=== 65 src/lib/components/library/Animations/SplashCursor/SplashCursor.svelte	tag-close.txt
+6:25 $0</script>
+38:18 $0</script>
+1076:71 $0</div>
+1077:76 div>
+
+=== 137 src/lib/components/library/Animations/StarBorder/StarBorder.svelte	tag-close.txt
+6:18 $0</script>
+37:1 $0</svelte:element>
+42:4 svelte:element>
+47:4 svelte:element>
+48:160 $0</div>
+50:3 svelte:element>
+53:7 $0</style>
+
+=== 506 src/lib/components/library/Animations/StickerPeel/StickerPeel.svelte	tag-close.txt
+7:18 $0</script>
+134:122 $0</div>
+135:27 $0</svg>
+136:8 $0</defs>
+137:27 $0</filter>
+145:5 $0</feSpecularLighting>
+147:6 filter>
+150:5 defs>
+151:34 $0</filter>
+159:5 $0</feSpecularLighting>
+161:6 filter>
+164:5 defs>
+165:27 $0</filter>
+173:5 defs>
+174:30 $0</filter>
+178:5 defs>
+179:4 svg>
+180:3 div>
+186:2 $0</div>
+187:53 $0</div>
+188:41 $0</div>
+190:5 div>
+191:4 div>
+193:102 $0</div>
+194:47 $0</div>
+196:5 div>
+197:4 div>
+199:76 $0</div>
+200:48 $0</div>
+202:5 div>
+203:4 div>
+204:3 div>
+207:7 $0</style>
+
+=== 87 src/lib/components/library/Animations/TargetCursor/TargetCursor.svelte	tag-close.txt
+7:18 $0</script>
+239:2 $0</div>
+244:5 div>
+248:5 div>
+252:5 div>
+256:5 div>
+260:5 div>
+
+=== 17 src/lib/components/library/Backgrounds/Aurora/Aurora.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Balatro/Balatro.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 36 src/lib/components/library/Backgrounds/Ballpit/Ballpit.svelte	tag-close.txt
+1:25 $0</script>
+506:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Beams/Beams.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 36 src/lib/components/library/Backgrounds/ColorBends/ColorBends.svelte	tag-close.txt
+7:25 $0</script>
+125:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/DarkVeil/DarkVeil.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Dither/Dither.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 156 src/lib/components/library/Backgrounds/DotField/DotField.svelte	tag-close.txt
+6:25 $0</script>
+21:18 $0</script>
+258:65 $0</div>
+259:69 div>
+260:84 $0</svg>
+261:8 $0</defs>
+262:31 $0</radialGradient>
+265:5 defs>
+266:4 svg>
+276:3 div>
+
+=== 80 src/lib/components/library/Backgrounds/DotGrid/DotGrid.svelte	tag-close.txt
+1:18 $0</script>
+206:89 $0</section>
+207:60 $0</div>
+208:93 div>
+209:3 section>
+
+=== 17 src/lib/components/library/Backgrounds/EvilEye/EvilEye.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 36 src/lib/components/library/Backgrounds/FaultyTerminal/FaultyTerminal.svelte	tag-close.txt
+7:25 $0</script>
+226:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/FloatingLines/FloatingLines.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Galaxy/Galaxy.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/GradientBlinds/GradientBlinds.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Grainient/Grainient.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/GridDistortion/GridDistortion.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 233 src/lib/components/library/Backgrounds/GridMotion/GridMotion.svelte	tag-close.txt
+1:25 $0</script>
+5:18 $0</script>
+57:43 $0</div>
+61:2 $0</section>
+62:91 section>
+65:3 $0</div>
+67:108 $0</div>
+70:28 $0</div>
+73:8 $0</div>
+75:120 div>
+77:44 $0</div>
+77:55 div>
+79:9 div>
+80:8 div>
+82:6 div>
+84:4 section>
+85:3 div>
+
+=== 102 src/lib/components/library/Backgrounds/GridScan/GridScan.svelte	tag-close.txt
+1:18 $0</script>
+604:89 $0</div>
+606:223 $0</div>
+608:108 div>
+609:102 $0</div>
+611:5 div>
+612:4 div>
+
+=== 37 src/lib/components/library/Backgrounds/Hyperspeed/Hyperspeed.svelte	tag-close.txt
+7:25 $0</script>
+1077:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Iridescence/Iridescence.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 67 src/lib/components/library/Backgrounds/LetterGlitch/LetterGlitch.svelte	tag-close.txt
+1:18 $0</script>
+164:52 $0</div>
+165:61 div>
+170:5 div>
+176:5 div>
+
+=== 34 src/lib/components/library/Backgrounds/LightPillar/LightPillar.svelte	tag-close.txt
+1:18 $0</script>
+292:165 $0</div>
+
+=== 17 src/lib/components/library/Backgrounds/LightRays/LightRays.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Lightning/Lightning.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/LineWaves/LineWaves.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/LiquidChrome/LiquidChrome.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/LiquidEther/LiquidEther.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Orb/Orb.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Particles/Particles.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/PixelBlast/PixelBlast.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/PixelSnow/PixelSnow.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Plasma/Plasma.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/PlasmaWave/PlasmaWave.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Prism/Prism.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/PrismaticBurst/PrismaticBurst.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Radar/Radar.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/RippleGrid/RippleGrid.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/ShapeGrid/ShapeGrid.svelte	tag-close.txt
+6:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Silk/Silk.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/SoftAurora/SoftAurora.svelte	tag-close.txt
+1:18 $0</script>
+
+=== 17 src/lib/components/library/Backgrounds/Threads/Threads.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 73 src/lib/components/library/Backgrounds/Waves/Waves.svelte	tag-close.txt
+1:25 $0</script>
+47:18 $0</script>
+214:1 $0</div>
+218:4 div>
+219:61 div>
+
+=== 161 src/lib/components/library/Components/AnimatedList/AnimatedList.svelte	tag-close.txt
+7:18 $0</script>
+114:44 $0</div>
+119:2 $0</div>
+139:5 $0</div>
+140:31 $0</p>
+140:39 div>
+141:6 div>
+142:5 div>
+144:3 div>
+149:5 div>
+153:5 div>
+157:7 $0</style>
+
+=== 123 src/lib/components/library/Components/BorderGlow/BorderGlow.svelte	tag-close.txt
+7:25 $0</script>
+46:18 $0</script>
+208:4 div>
+212:4 div>
+217:2 $0</span>
+221:5 span>
+222:3 div>
+224:57 $0</div>
+226:3 div>
+
+=== 43 src/lib/components/library/Components/BounceCards/BounceCards.svelte	tag-close.txt
+7:18 $0</script>
+105:1 $0</div>
+115:4 div>
+
+=== 297 src/lib/components/library/Components/BubbleMenu/BubbleMenu.svelte	tag-close.txt
+7:25 $0</script>
+24:18 $0</script>
+141:1 $0</nav>
+142:80 $0</div>
+143:29 $0</span>
+149:4 div>
+150:3 nav>
+159:2 $0</button>
+160:67 button>
+161:73 button>
+162:3 nav>
+170:2 $0</div>
+171:60 $0</ul>
+173:37 $0</li>
+180:6 $0</a>
+181:31 $0</span>
+181:45 a>
+182:7 li>
+183:6 ul>
+185:4 div>
+189:7 $0</style>
+
+=== 359 src/lib/components/library/Components/CardNav/CardNav.svelte	tag-close.txt
+7:25 $0</script>
+17:18 $0</script>
+126:133 $0</div>
+131:2 $0</nav>
+132:118 $0</div>
+142:230 div>
+143:232 div>
+144:5 div>
+145:146 $0</div>
+147:5 div>
+152:4 $0</button>
+154:5 div>
+155:4 nav>
+159:3 $0</div>
+165:5 $0</div>
+166:90 $0</div>
+166:104 div>
+167:65 $0</div>
+173:8 $0</a>
+174:162 $0</svg>
+177:10 a>
+179:9 div>
+181:7 div>
+182:6 div>
+184:4 nav>
+185:3 div>
+
+=== 61 src/lib/components/library/Components/CardSwap/CardSwap.svelte	tag-close.txt
+7:25 $0</script>
+12:18 $0</script>
+124:1 $0</div>
+136:4 div>
+
+=== 318 src/lib/components/library/Components/Carousel/Carousel.svelte	tag-close.txt
+7:25 $0</script>
+17:18 $0</script>
+198:1 $0</div>
+207:2 $0</div>
+212:4 $0</div>
+213:48 $0</div>
+214:96 $0</span>
+215:101 span>
+216:7 div>
+217:6 div>
+218:21 $0</div>
+219:53 $0</div>
+219:67 div>
+220:35 $0</p>
+220:55 div>
+221:6 div>
+222:5 div>
+224:3 div>
+225:108 $0</div>
+226:56 $0</div>
+234:7 div>
+236:4 div>
+237:3 div>
+
+=== 289 src/lib/components/library/Components/ChromaGrid/ChromaGrid.svelte	tag-close.txt
+7:25 $0</script>
+20:18 $0</script>
+93:1 $0</div>
+104:35 $0</div>
+106:5 article>
+107:31 $0</footer>
+108:21 $0</h3>
+108:32 footer>
+109:39 $0</span>
+109:51 footer>
+110:20 $0</p>
+110:34 footer>
+111:43 $0</span>
+111:57 footer>
+112:5 article>
+113:4 div>
+115:31 div>
+116:48 div>
+119:7 $0</style>
+
+=== 36 src/lib/components/library/Components/CircularGallery/CircularGallery.svelte	tag-close.txt
+7:25 $0</script>
+343:18 $0</script>
+
+=== 234 src/lib/components/library/Components/Counter/Counter.svelte	tag-close.txt
+7:25 $0</script>
+11:18 $0</script>
+113:70 $0</span>
+114:267 $0</span>
+117:124 $0</span>
+117:127 span>
+119:138 $0</span>
+121:225 $0</span>
+121:230 span>
+123:6 span>
+126:3 span>
+127:127 $0</span>
+128:140 span>
+129:140 span>
+130:3 span>
+
+=== 134 src/lib/components/library/Components/DecayCard/DecayCard.svelte	tag-close.txt
+7:18 $0</script>
+87:84 $0</div>
+88:130 $0</svg>
+89:25 $0</filter>
+92:4 svg>
+93:5 $0</g>
+95:4 svg>
+96:3 div>
+97:131 $0</div>
+99:3 div>
+
+=== 125 src/lib/components/library/Components/Dock/Dock.svelte	tag-close.txt
+7:25 $0</script>
+73:18 $0</script>
+149:1 $0</div>
+194:50 $0</div>
+196:6 div>
+205:6 $0</div>
+207:7 div>
+209:5 div>
+211:3 div>
+
+=== 291 src/lib/components/library/Components/DomeGallery/DomeGallery.svelte	tag-close.txt
+7:25 $0</script>
+61:18 $0</script>
+445:1 $0</div>
+455:2 $0</div>
+456:21 $0</div>
+457:45 $0</div>
+468:6 $0</div>
+476:7 $0</div>
+484:8 div>
+485:7 div>
+487:5 div>
+488:4 div>
+492:5 div>
+496:5 div>
+500:5 div>
+504:5 div>
+509:3 $0</div>
+514:6 div>
+519:6 div>
+520:4 div>
+521:3 div>
+524:7 $0</style>
+
+=== 362 src/lib/components/library/Components/ElasticSlider/ElasticSlider.svelte	tag-close.txt
+7:18 $0</script>
+143:42 $0</div>
+152:2 $0</div>
+153:50 $0</div>
+154:60 $0</div>
+155:113 $0</svg>
+155:206 div>
+156:5 div>
+157:4 div>
+171:3 $0</div>
+172:64 $0</div>
+173:30 $0</div>
+174:67 div>
+175:6 div>
+176:5 div>
+177:4 div>
+178:51 $0</div>
+179:61 $0</div>
+180:115 $0</svg>
+180:263 div>
+181:5 div>
+182:4 div>
+183:3 div>
+184:28 $0</p>
+184:49 div>
+187:7 $0</style>
+
+=== 238 src/lib/components/library/Components/FlowingMenu/FlowingMenu.svelte	tag-close.txt
+7:25 $0</script>
+11:18 $0</script>
+106:79 $0</div>
+107:43 $0</nav>
+113:4 $0</div>
+122:6 div>
+127:5 $0</div>
+128:68 $0</div>
+130:99 $0</div>
+131:94 $0</span>
+131:107 div>
+132:146 div>
+133:9 div>
+135:7 div>
+136:6 div>
+137:5 nav>
+139:3 div>
+
+=== 64 src/lib/components/library/Components/FlyingPosters/FlyingPosters.svelte	tag-close.txt
+7:25 $0</script>
+531:18 $0</script>
+604:95 $0</div>
+605:61 div>
+
+=== 132 src/lib/components/library/Components/Folder/Folder.svelte	tag-close.txt
+7:25 $0</script>
+12:18 $0</script>
+76:56 $0</div>
+85:141 $0</div>
+86:148 div>
+96:6 div>
+101:6 div>
+105:6 div>
+106:4 div>
+107:3 div>
+
+=== 176 src/lib/components/library/Components/GlassIcons/GlassIcons.svelte	tag-close.txt
+7:25 $0</script>
+17:18 $0</script>
+34:101 $0</div>
+40:3 $0</button>
+44:6 button>
+48:4 $0</span>
+49:97 $0</span>
+51:6 span>
+52:5 button>
+53:269 $0</span>
+55:5 button>
+56:4 div>
+
+=== 147 src/lib/components/library/Components/GlassSurface/GlassSurface.svelte	tag-close.txt
+7:18 $0</script>
+186:1 $0</div>
+187:116 $0</svg>
+188:8 $0</defs>
+189:101 $0</filter>
+200:5 defs>
+201:4 svg>
+202:3 div>
+203:110 $0</div>
+205:3 div>
+
+=== 181 src/lib/components/library/Components/GooeyNav/GooeyNav.svelte	tag-close.txt
+7:25 $0</script>
+11:18 $0</script>
+143:47 $0</div>
+144:71 $0</nav>
+149:3 $0</ul>
+151:206 $0</li>
+157:20 li>
+158:6 ul>
+160:4 nav>
+161:3 div>
+162:53 div>
+163:49 div>
+166:7 $0</style>
+
+=== 174 src/lib/components/library/Components/InfiniteMenu/InfiniteMenu.svelte	tag-close.txt
+7:25 $0</script>
+16:18 $0</script>
+648:36 $0</div>
+653:4 div>
+660:3 $0</h2>
+660:23 div>
+666:3 $0</p>
+666:29 div>
+675:3 $0</button>
+676:75 $0</span>
+676:85 button>
+677:4 div>
+
+=== 257 src/lib/components/library/Components/MagicBento/MagicBento.svelte	tag-close.txt
+7:25 $0</script>
+29:18 $0</script>
+272:1 $0</div>
+273:24 $0</div>
+275:79 $0</div>
+276:42 $0</div>
+277:43 $0</span>
+277:57 div>
+278:6 div>
+279:43 $0</div>
+280:41 $0</h3>
+280:55 div>
+281:46 $0</p>
+281:66 div>
+282:6 div>
+283:5 div>
+285:3 div>
+288:7 $0</style>
+
+=== 101 src/lib/components/library/Components/Masonry/Masonry.svelte	tag-close.txt
+7:25 $0</script>
+11:18 $0</script>
+173:61 $0</div>
+187:4 $0</div>
+189:145 div>
+191:5 div>
+192:4 div>
+
+=== 131 src/lib/components/library/Components/ModelViewer/ModelViewer.svelte	tag-close.txt
+7:18 $0</script>
+432:1 $0</div>
+438:3 $0</button>
+438:20 div>
+440:108 div>
+442:85 $0</div>
+446:37 $0</span>
+446:63 div>
+448:4 div>
+
+=== 450 src/lib/components/library/Components/PillNav/PillNav.svelte	tag-close.txt
+7:25 $0</script>
+14:18 $0</script>
+170:32 $0</div>
+171:72 $0</nav>
+178:3 $0</a>
+180:4 nav>
+182:67 $0</div>
+183:40 $0</ul>
+185:21 $0</li>
+194:81 a>
+195:33 $0</span>
+196:33 $0</span>
+196:47 span>
+197:58 $0</span>
+197:72 span>
+198:9 a>
+199:8 li>
+200:7 ul>
+202:5 div>
+203:4 nav>
+211:3 $0</button>
+212:34 button>
+213:34 button>
+214:4 nav>
+215:3 div>
+217:88 $0</div>
+218:31 $0</ul>
+220:8 $0</li>
+225:20 li>
+226:6 ul>
+228:4 div>
+229:3 div>
+232:7 $0</style>
+
+=== 62 src/lib/components/library/Components/PixelCard/PixelCard.svelte	tag-close.txt
+7:25 $0</script>
+69:18 $0</script>
+184:1 $0</div>
+185:61 div>
+
+=== 486 src/lib/components/library/Components/ProfileCard/ProfileCard.svelte	tag-close.txt
+7:18 $0</script>
+267:78 $0</div>
+268:49 div>
+269:48 $0</div>
+270:27 $0</section>
+271:26 $0</div>
+272:28 div>
+273:28 div>
+274:46 $0</div>
+283:32 $0</div>
+284:36 $0</div>
+285:36 $0</div>
+292:10 div>
+293:34 $0</div>
+294:32 $0</div>
+294:43 div>
+295:32 $0</div>
+295:42 div>
+296:10 div>
+297:9 div>
+303:64 div>
+305:8 div>
+307:6 div>
+308:28 $0</div>
+309:29 $0</div>
+310:10 $0</h3>
+310:18 div>
+311:9 $0</p>
+311:18 div>
+312:7 div>
+313:6 div>
+314:5 section>
+315:4 div>
+316:3 div>
+319:7 $0</style>
+
+=== 693 src/lib/components/library/Components/ReflectiveCard/ReflectiveCard.svelte	tag-close.txt
+7:18 $0</script>
+64:1 $0</div>
+65:80 $0</svg>
+66:8 $0</defs>
+67:83 $0</filter>
+71:174 $0</feSpecularLighting>
+73:6 filter>
+79:59 $0</feComponentTransfer>
+81:6 filter>
+83:5 defs>
+84:4 svg>
+85:3 div>
+95:4 div>
+97:527 div>
+99:262 div>
+101:284 div>
+103:149 $0</div>
+104:79 $0</div>
+105:134 $0</div>
+106:169 $0</svg>
+106:264 div>
+107:10 $0</span>
+107:25 div>
+108:5 div>
+109:168 $0</svg>
+109:297 div>
+110:4 div>
+111:84 $0</div>
+112:28 $0</div>
+113:77 $0</h2>
+113:92 div>
+114:65 $0</p>
+114:83 div>
+115:5 div>
+116:4 div>
+117:76 $0</div>
+118:36 $0</div>
+119:57 $0</span>
+119:68 div>
+120:54 $0</span>
+120:70 div>
+121:5 div>
+122:27 $0</div>
+123:150 $0</svg>
+123:516 div>
+124:5 div>
+125:4 div>
+126:3 div>
+
+=== 97 src/lib/components/library/Components/ScrollStack/ScrollStack.svelte	tag-close.txt
+7:18 $0</script>
+186:1 $0</div>
+187:73 $0</div>
+192:4 $0</div>
+194:5 div>
+196:46 div>
+197:3 div>
+
+=== 41 src/lib/components/library/Components/SpotlightCard/SpotlightCard.svelte	tag-close.txt
+7:18 $0</script>
+45:1 $0</div>
+49:4 div>
+
+=== 57 src/lib/components/library/Components/Stack/Stack.svelte	tag-close.txt
+7:25 $0</script>
+11:18 $0</script>
+208:5 div>
+209:4 div>
+
+=== 719 src/lib/components/library/Components/StaggeredMenu/StaggeredMenu.svelte	tag-close.txt
+7:25 $0</script>
+11:18 $0</script>
+261:1 $0</div>
+262:71 $0</div>
+264:54 div>
+266:3 div>
+268:75 $0</header>
+269:41 $0</div>
+273:4 header>
+282:3 $0</button>
+283:79 $0</span>
+284:63 $0</span>
+286:35 $0</span>
+286:40 span>
+288:6 span>
+289:5 button>
+290:64 $0</span>
+291:54 span>
+292:69 span>
+293:5 button>
+294:4 header>
+295:3 div>
+297:104 $0</aside>
+298:30 $0</div>
+299:92 $0</ul>
+302:36 $0</li>
+303:94 $0</a>
+304:41 $0</span>
+304:53 a>
+305:9 li>
+306:8 ul>
+309:54 $0</li>
+310:34 $0</span>
+311:40 $0</span>
+311:50 span>
+312:8 li>
+313:7 ul>
+315:5 div>
+317:54 $0</div>
+318:34 $0</h3>
+318:43 div>
+319:45 $0</ul>
+321:35 $0</li>
+322:91 $0</a>
+322:102 li>
+323:9 ul>
+325:7 div>
+326:6 div>
+328:4 aside>
+329:3 div>
+332:7 $0</style>
+
+=== 439 src/lib/components/library/Components/Stepper/Stepper.svelte	tag-close.txt
+7:18 $0</script>
+81:109 $0</div>
+82:121 $0</div>
+83:68 $0</div>
+99:6 $0</div>
+101:110 $0</svg>
+103:9 div>
+105:56 div>
+107:29 $0</span>
+107:43 div>
+109:7 div>
+110:6 div>
+112:84 $0</div>
+118:9 div>
+119:7 div>
+122:4 div>
+127:3 $0</div>
+133:6 $0</div>
+134:24 $0</div>
+136:8 div>
+137:7 div>
+140:4 div>
+143:43 $0</div>
+144:87 $0</div>
+149:7 $0</button>
+149:25 div>
+154:6 $0</button>
+154:50 div>
+155:6 div>
+156:5 div>
+158:3 div>
+161:7 $0</style>
+
+=== 160 src/lib/components/library/Components/TiltedCard/TiltedCard.svelte	tag-close.txt
+7:18 $0</script>
+104:1 $0</figure>
+106:66 $0</div>
+106:126 figure>
+111:2 $0</div>
+119:95 $0</div>
+121:5 div>
+123:3 figure>
+128:3 $0</figcaption>
+128:18 figure>
+
+=== 73 src/lib/components/library/TextAnimations/ASCIIText/ASCIIText.svelte	tag-close.txt
+7:18 $0</script>
+514:13 $0</svelte:head>
+523:1 $0</div>
+526:7 $0</style>
+
+=== 47 src/lib/components/library/TextAnimations/BlurText/BlurText.svelte	tag-close.txt
+7:18 $0</script>
+173:72 $0</p>
+179:3 $0</span>
+
+=== 59 src/lib/components/library/TextAnimations/CircularText/CircularText.svelte	tag-close.txt
+7:18 $0</script>
+103:1 $0</div>
+114:5 $0</span>
+116:6 div>
+
+=== 17 src/lib/components/library/TextAnimations/CountUp/CountUp.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 193 src/lib/components/library/TextAnimations/CurvedLoop/CurvedLoop.svelte	tag-close.txt
+7:18 $0</script>
+147:1 $0</div>
+148:53 $0</svg>
+153:3 $0</text>
+153:11 svg>
+154:8 $0</defs>
+156:4 svg>
+158:67 $0</text>
+163:26 $0</textPath>
+163:39 text>
+164:5 svg>
+166:3 div>
+169:7 $0</style>
+
+=== 120 src/lib/components/library/TextAnimations/DecryptedText/DecryptedText.svelte	tag-close.txt
+7:18 $0</script>
+320:1 $0</span>
+323:2 $0</span>
+325:3 span>
+326:26 $0</span>
+329:67 $0</span>
+329:75 span>
+331:3 span>
+
+=== 85 src/lib/components/library/TextAnimations/FallingText/FallingText.svelte	tag-close.txt
+7:18 $0</script>
+210:79 $0</div>
+216:17 $0</span>
+216:25 div>
+219:4 div>
+221:67 div>
+
+=== 17 src/lib/components/library/TextAnimations/FuzzyText/FuzzyText.svelte	tag-close.txt
+7:18 $0</script>
+
+=== 47 src/lib/components/library/TextAnimations/GlitchText/GlitchText.svelte	tag-close.txt
+6:18 $0</script>
+39:1 $0</div>
+43:7 $0</style>
+
+=== 80 src/lib/components/library/TextAnimations/GradientText/GradientText.svelte	tag-close.txt
+7:18 $0</script>
+111:3 $0</div>
+115:6 div>
+116:4 div>
+125:2 $0</div>
+127:3 div>
+
+=== 180 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	tag-close.txt
+7:18 $0</script>
+240:118 $0</span>
+241:140 $0</span>
+243:3 span>
+250:2 $0</span>
+255:85 $0</span>
+261:6 $0</span>
+263:7 span>
+265:85 $0</span>
+265:88 span>
+266:5 span>
+268:3 span>
+
+=== 54 src/lib/components/library/TextAnimations/ScrambledText/ScrambledText.svelte	tag-close.txt
+7:18 $0</script>
+94:1 $0</div>
+95:5 $0</p>
+95:27 div>
+
+=== 100 src/lib/components/library/TextAnimations/ScrollFloat/ScrollFloat.svelte	tag-close.txt
+7:18 $0</script>
+83:67 $0</h2>
+84:48 $0</span>
+86:31 $0</span>
+88:14 span>
+90:6 h2>
+93:7 $0</style>
+
+=== 118 src/lib/components/library/TextAnimations/ScrollReveal/ScrollReveal.svelte	tag-close.txt
+7:25 $0</script>
+14:18 $0</script>
+124:71 $0</h2>
+125:47 $0</p>
+127:73 $0</span>
+127:81 p>
+129:3 h2>
+132:7 $0</style>
+
+=== 169 src/lib/components/library/TextAnimations/ScrollVelocity/ScrollVelocity.svelte	tag-close.txt
+7:18 $0</script>
+116:9 $0</section>
+118:51 $0</div>
+119:79 $0</div>
+122:53 $0</span>
+122:67 div>
+124:30 $0</span>
+124:44 div>
+127:5 div>
+128:4 section>
+132:7 $0</style>
+
+=== 17 src/lib/components/library/TextAnimations/ShinyText/ShinyText.svelte	tag-close.txt
+6:18 $0</script>
+
+=== 78 src/lib/components/library/TextAnimations/Shuffle/Shuffle.svelte	tag-close.txt
+7:25 $0</script>
+19:18 $0</script>
+445:1 $0</svelte:element>
+449:7 $0</style>
+
+=== 61 src/lib/components/library/TextAnimations/SplitText/SplitText.svelte	tag-close.txt
+7:25 $0</script>
+19:18 $0</script>
+153:1 $0</svelte:element>
+
+=== 86 src/lib/components/library/TextAnimations/TextCursor/TextCursor.svelte	tag-close.txt
+7:18 $0</script>
+186:60 $0</div>
+187:51 $0</div>
+196:4 $0</div>
+198:5 div>
+200:3 div>
+
+=== 101 src/lib/components/library/TextAnimations/TextPressure/TextPressure.svelte	tag-close.txt
+7:18 $0</script>
+184:61 $0</div>
+189:2 $0</h1>
+195:4 $0</span>
+197:5 h1>
+199:3 div>
+202:7 $0</style>
+
+=== 138 src/lib/components/library/TextAnimations/TextType/TextType.svelte	tag-close.txt
+7:25 $0</script>
+14:18 $0</script>
+185:1 $0</svelte:element>
+186:83 $0</span>
+188:3 svelte:element>
+193:3 $0</span>
+195:4 svelte:element>
+
+=== 113 src/lib/components/library/TextAnimations/TrueFocus/TrueFocus.svelte	tag-close.txt
+7:18 $0</script>
+112:1 $0</div>
+127:4 div>
+135:2 $0</div>
+140:5 div>
+145:5 div>
+150:5 div>
+155:5 div>
+156:3 div>
+
+=== 169 src/lib/components/library/TextAnimations/VariableProximity/VariableProximity.svelte	tag-close.txt
+7:18 $0</script>
+146:63 $0</span>
+149:24 $0</span>
+157:5 $0</span>
+157:15 span>
+160:27 $0</span>
+160:35 span>
+162:4 span>
+164:23 $0</span>
+164:32 span>
+167:7 $0</style>
+
+=== 17 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 94 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+50:13 $0</svelte:head>
+51:8 $0</title>
+51:57 svelte:head>
+58:85 $0</section>
+
+=== 38 src/routes/[category]/+layout.svelte	tag-close.txt
+0:18 $0</script>
+6:12 $0</DocsLayout>
+
+=== 140 src/routes/[category]/[subcategory]/+page.svelte	tag-close.txt
+0:18 $0</script>
+33:13 $0</svelte:head>
+34:8 $0</title>
+34:34 svelte:head>
+37:27 $0</div>
+41:27 $0</h1>
+41:39 div>
+43:27 $0</h1>
+43:39 div>
+
+=== 31 src/routes/favorites/+page.svelte	tag-close.txt
+0:18 $0</script>
+4:27 $0</div>
+

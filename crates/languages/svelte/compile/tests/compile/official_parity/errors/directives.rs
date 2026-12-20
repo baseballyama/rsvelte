@@ -226,6 +226,48 @@ fn an_event_attribute_is_an_expression() {
 }
 
 #[test]
+fn an_element_attribute_has_a_valid_name() {
+    assert_outcomes(&[
+        ("<svelte:element this=\"div\" a.b></svelte:element>", None),
+        ("<C 1a />", None),
+        (
+            "<p 3aa=\"abc\">Test</p>",
+            Some(("attribute_invalid_name", (3, 12))),
+        ),
+        ("<p -a>Test</p>", Some(("attribute_invalid_name", (3, 5)))),
+        (
+            "<p a;=\"abc\">Test</p>",
+            Some(("attribute_invalid_name", (3, 11))),
+        ),
+        ("<p }>Test</p>", Some(("attribute_invalid_name", (3, 4)))),
+        (
+            "<input bind:value + 1 />",
+            Some(("attribute_invalid_name", (18, 19))),
+        ),
+        (
+            "<button onclick 1a>x</button>",
+            Some(("attribute_invalid_event_handler", (8, 15))),
+        ),
+    ]);
+}
+
+#[test]
+fn an_attribute_value_of_several_parts_is_quoted() {
+    assert_outcomes(&[
+        ("<p title=\"a{b}\" data-x={c}>ok</p>", None),
+        ("<textarea>a {b} c</textarea>", None),
+        (
+            "<p title=a{b}>ok</p>",
+            Some(("attribute_unquoted_sequence", (3, 13))),
+        ),
+        (
+            "<C a={1}} />",
+            Some(("attribute_unquoted_sequence", (3, 9))),
+        ),
+    ]);
+}
+
+#[test]
 fn arguments_stands_in_a_function() {
     assert_outcomes(&[
         (
@@ -333,6 +375,35 @@ fn a_slot_takes_attributes_spreads_and_lets() {
         (
             "<slot name=\"default\" />",
             Some(("slot_element_invalid_name_default", (6, 20))),
+        ),
+    ]);
+}
+
+#[test]
+fn a_special_element_or_directive_raises_svelte_s_error() {
+    assert_outcomes(&[
+        (
+            "<div>\n\t<svelte:element>foo</svelte:element>\n</div>\n",
+            Some(("svelte_element_missing_this", (7, 7))),
+        ),
+        (
+            "<div>\n\t<svelte:element this>foo</svelte:element>\n</div>\n",
+            Some(("svelte_element_missing_this", (23, 27))),
+        ),
+        (
+            concat!(
+                "{#if foo}\n\t<svelte:self let:x></svelte:self>\n{/if}\n",
+                "<Component let:x></Component>\n<div let:x></div>\n",
+                "<svelte:window let:x></svelte:window>\n",
+            ),
+            Some(("let_directive_invalid_placement", (114, 119))),
+        ),
+        (
+            concat!(
+                "{#snippet test(group)}\n",
+                "\t<input type=\"radio\" bind:group={group.name} />\n{/snippet}\n",
+            ),
+            Some(("bind_group_invalid_snippet_parameter", (44, 67))),
         ),
     ]);
 }

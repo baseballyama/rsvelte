@@ -82,3 +82,23 @@ fn a_fragment_takes_attributes_and_let_directives_only() {
     let cases: Vec<_> = cases.iter().map(|(s, e)| (s.as_str(), *e)).collect();
     assert_outcomes(&cases);
 }
+
+#[test]
+fn a_name_two_let_directives_of_one_element_declare_is_a_duplicate() {
+    // What svelte 5.59.1 gives: a shorthand is named by the whole directive.
+    assert_outcomes(&[
+        ("<C let:a={x} let:b={y}></C>", None),
+        (
+            "<C let:a={x} let:b={x}></C>",
+            Some(("declaration_duplicate", (20, 21))),
+        ),
+        (
+            "<C let:a={{ x }} let:b={[x]}></C>",
+            Some(("declaration_duplicate", (25, 26))),
+        ),
+        (
+            "<C let:a let:a></C>",
+            Some(("declaration_duplicate", (9, 14))),
+        ),
+    ]);
+}

@@ -1,0 +1,239 @@
+# rsvelte pack 1
+=== 148 packages/avatar/src/Avatar.svelte	symbols.json
+[{"name":":global(:where(.svelte-put-avatar))","containerName":"style","range":{"start":{"line":57,"character":1},"end":{"line":59,"character":2}}}]
+=== 395 packages/preprocess-markdown/src/enhance-code-block/ButtonCollapse.svelte	symbols.json
+[{"name":"label","containerName":"style","range":{"start":{"line":40,"character":1},"end":{"line":52,"character":2}}},{"name":":--c-collapsible-not-fullscreen &","containerName":"style","range":{"start":{"line":45,"character":2},"end":{"line":47,"character":3}}},{"name":":--c-not-collapsed &","containerName":"style","range":{"start":{"line":49,"character":2},"end":{"line":51,"character":3}}}]
+=== 241 packages/preprocess-markdown/src/enhance-code-block/ButtonCopy.svelte	symbols.json
+[{"name":"button","containerName":"style","range":{"start":{"line":88,"character":1},"end":{"line":93,"character":2}}},{"name":"&:disabled","containerName":"style","range":{"start":{"line":89,"character":2},"end":{"line":92,"character":3}}}]
+=== 800 packages/preprocess-markdown/src/enhance-code-block/ButtonFullScreen.svelte	symbols.json
+[{"name":".minimize","containerName":"style","range":{"start":{"line":87,"character":1},"end":{"line":89,"character":2}}},{"name":":--g-fullscreen-focus label","containerName":"style","range":{"start":{"line":91,"character":1},"end":{"line":94,"character":2}}},{"name":":--g-fullscreen","containerName":"style","range":{"start":{"line":96,"character":1},"end":{"line":105,"character":2}}},{"name":"label:has(:global(.codeblock-fullscreen:checked))","containerName":"style","range":{"start":{"line":97,"character":1},"end":{"line":105,"character":2}}},{"name":"& .maximize","containerName":"style","range":{"start":{"line":98,"character":2},"end":{"line":100,"character":3}}},{"name":"& .minimize","containerName":"style","range":{"start":{"line":102,"character":2},"end":{"line":104,"character":3}}}]
+=== 5150 packages/preprocess-markdown/src/enhance-code-block/CodeBlock.svelte	symbols.json
+[{"name":".codeblock","containerName":"style","range":{"start":{"line":165,"character":1},"end":{"line":187,"character":2}}},{"name":"&.grouped","containerName":"style","range":{"start":{"line":180,"character":2},"end":{"line":182,"character":3}}},{"name":":global(:--fullscreen)","containerName":"style","range":{"start":{"line":184,"character":2},"end":{"line":186,"character":3}}},{"name":".codeblock:global(:--fullscreen)","containerName":"style","range":{"start":{"line":189,"character":1},"end":{"line":197,"character":2}}},{"name":":--g-fullscreen","containerName":"style","range":{"start":{"line":190,"character":1},"end":{"line":197,"character":2}}},{"name":".codeblock-header","containerName":"style","range":{"start":{"line":199,"character":1},"end":{"line":211,"character":2}}},{"name":":--c-collapsible-not-fullscreen &","containerName":"style","range":{"start":{"line":204,"character":2},"end":{"line":206,"character":3}}},{"name":":--c-oneliner-not-grouped-or-titled &","containerName":"style","range":{"start":{"line":208,"character":2},"end":{"line":210,"character":3}}},{"name":".codeblock-title","containerName":"style","range":{"start":{"line":213,"character":1},"end":{"line":220,"character":2}}},{"name":".codeblock-group-label","containerName":"style","range":{"start":{"line":222,"character":1},"end":{"line":267,"character":2}}},{"name":"&:has(:global(input:focus-visible))","containerName":"style","range":{"start":{"line":241,"character":2},"end":{"line":243,"character":3}}},{"name":"&:hover","containerName":"style","range":{"start":{"line":245,"character":2},"end":{"line":247,"character":3}}},{"name":":--g-not-fullscreen :--c-first-of-group &","containerName":"style","range":{"start":{"line":249,"character":2},"end":{"line":251,"character":3}}},{"name":":--c-last-of-non-files-group &","containerName":"style","range":{"start":{"line":253,"character":2},"end":{"line":259,"character":3}}},{"name":":--g-not-fullscreen &","containerName":"style","range":{"start":{"line":256,"character":3},"end":{"line":258,"character":4}}},{"name":":--c-first-of-unselected-group &","containerName":"style","range":{"start":{"line":261,"character":2},"end":{"line":266,"character":3}}},{"name":":--c-grouped-and-selected &","containerName":"style","range":{"start":{"line":262,"character":2},"end":{"line":266,"character":3}}},{"name":".codeblock-content","containerName":"style","range":{"start":{"line":269,"character":1},"end":{"line":293,"character":2}}},{"name":".codeblock.grouped &","containerName":"style","range":{"start":{"line":274,"character":2},"end":{"line":278,"character":3}}},{"name":":--c-grouped-and-selected &","containerName":"style","range":{"start":{"line":280,"character":2},"end":{"line":283,"character":3}}},{"name":":--c-first-of-unselected-group &","containerName":"style","range":{"start":{"line":281,"character":2},"end":{"line":283,"character":3}}},{"name":":--c-collapsible-not-fullscreen &","containerName":"style","range":{"start":{"line":285,"character":2},"end":{"line":288,"character":3}}},{"name":":--c-not-collapsed &","containerName":"style","range":{"start":{"line":290,"character":2},"end":{"line":292,"character":3}}},{"name":".codeblock-content-accordion","containerName":"style","range":{"start":{"line":295,"character":1},"end":{"line":297,"character":2}}},{"name":".codeblock-btns","containerName":"style","range":{"start":{"line":299,"character":1},"end":{"line":322,"character":2}}},{"name":":--c-tabs-grouped &","containerName":"style","range":{"start":{"line":311,"character":2},"end":{"line":313,"character":3}}},{"name":":--c-oneliner-not-grouped-or-titled &","containerName":"style","range":{"start":{"line":315,"character":2},"end":{"line":317,"character":3}}},{"name":":--g-fullscreen &","containerName":"style","range":{"start":{"line":319,"character":2},"end":{"line":321,"character":3}}},{"name":":global(.codeblock-btn)","containerName":"style","range":{"start":{"line":324,"character":1},"end":{"line":333,"character":2}}},{"name":"&:hover","containerName":"style","range":{"start":{"line":330,"character":2},"end":{"line":332,"character":3}}},{"name":".codeblock-pre-container","containerName":"style","range":{"start":{"line":335,"character":1},"end":{"line":337,"character":2}}},{"name":".codeblock :global(pre)","containerName":"style","range":{"start":{"line":339,"character":1},"end":{"line":346,"character":2}}},{"name":".codeblock.grouped :global(pre)","containerName":"style","range":{"start":{"line":348,"character":1},"end":{"line":350,"character":2}}},{"name":":--c-tabs-grouped :global(pre)","containerName":"style","range":{"start":{"line":352,"character":1},"end":{"line":354,"character":2}}},{"name":":--c-oneliner-not-grouped-or-titled :global(pre)","containerName":"style","range":{"start":{"line":356,"character":1},"end":{"line":360,"character":2}}},{"name":".codeblock:global(:--fullscreen) :global(pre)","containerName":"style","range":{"start":{"line":362,"character":1},"end":{"line":365,"character":2}}},{"name":":--g-fullscreen :global(pre)","containerName":"style","range":{"start":{"line":367,"character":1},"end":{"line":370,"character":2}}}]
+=== 449 packages/preprocess-markdown/src/enhance-code-block/CodeBlockGroup.svelte	symbols.json
+[{"name":".first-row-last-col-fill","containerName":"style","range":{"start":{"line":141,"character":1},"end":{"line":150,"character":2}}},{"name":".codeblock-group","containerName":"style","range":{"start":{"line":152,"character":1},"end":{"line":166,"character":2}}},{"name":"&:where(:global(.codeblock-group--files)) .first-row-last-col-fill","containerName":"style","range":{"start":{"line":163,"character":2},"end":{"line":165,"character":3}}}]
+=== 117 packages/preprocess-markdown/src/enhance-code-block/FileIcon.svelte	symbols.json
+[{"name":"svg","containerName":"style","range":{"start":{"line":97,"character":1},"end":{"line":105,"character":2}}}]
+=== 2 packages/qr/src/img/QR.svelte	symbols.json
+[]
+=== 2 packages/qr/src/svg/QR.svelte	symbols.json
+[]
+=== 551 sites/docs/src/lib/components/color-scheme-menu/ColorSchemeMenu.svelte	symbols.json
+[{"name":".csm-dropdown","containerName":"style","range":{"start":{"line":81,"character":1},"end":{"line":97,"character":2}}},{"name":".csm:has(#csm-toggler input:checked) &","containerName":"style","range":{"start":{"line":94,"character":2},"end":{"line":96,"character":3}}},{"name":".csm-caret","containerName":"style","range":{"start":{"line":99,"character":1},"end":{"line":105,"character":2}}},{"name":".csm:has(#csm-toggler input:checked) &","containerName":"style","range":{"start":{"line":102,"character":2},"end":{"line":104,"character":3}}}]
+=== 115 sites/docs/src/lib/components/connected-list/ConnectedList.svelte	symbols.json
+[{"name":"ul","containerName":"style","range":{"start":{"line":13,"character":1},"end":{"line":15,"character":2}}}]
+=== 135 sites/docs/src/lib/components/connected-list/ConnectedListItem.svelte	symbols.json
+[{"name":".connected-step::after","containerName":"style","range":{"start":{"line":28,"character":1},"end":{"line":31,"character":2}}}]
+=== 2 sites/docs/src/lib/components/menu-label/MenuLabel.svelte	symbols.json
+[]
+=== 2 sites/docs/src/lib/components/page-load-indicator/PageLoadIndicator.svelte	symbols.json
+[]
+=== 2 sites/docs/src/lib/components/runes/Runes.svelte	symbols.json
+[]
+=== 2 sites/docs/src/lib/components/status-badge/StatusBadge.svelte	symbols.json
+[]
+=== 1033 sites/docs/src/lib/notifications/components/BaseNotification.svelte	symbols.json
+[{"name":"article","containerName":"style","range":{"start":{"line":68,"character":1},"end":{"line":104,"character":2}}},{"name":"&[data-status='info']","containerName":"style","range":{"start":{"line":77,"character":2},"end":{"line":82,"character":3}}},{"name":"&[data-status='success']","containerName":"style","range":{"start":{"line":84,"character":2},"end":{"line":89,"character":3}}},{"name":"&[data-status='warning']","containerName":"style","range":{"start":{"line":91,"character":2},"end":{"line":96,"character":3}}},{"name":"&[data-status='error']","containerName":"style","range":{"start":{"line":98,"character":2},"end":{"line":103,"character":3}}},{"name":".progress","containerName":"style","range":{"start":{"line":106,"character":1},"end":{"line":110,"character":2}}},{"name":".i","containerName":"style","range":{"start":{"line":112,"character":1},"end":{"line":114,"character":2}}},{"name":"@keyframes progress","containerName":"style","range":{"start":{"line":116,"character":1},"end":{"line":124,"character":2}}}]
+=== 354 sites/docs/src/lib/notifications/components/NotificationPortal.svelte	symbols.json
+[{"name":"ol","containerName":"style","range":{"start":{"line":127,"character":1},"end":{"line":134,"character":2}}},{"name":"&:hover","containerName":"style","range":{"start":{"line":131,"character":2},"end":{"line":133,"character":3}}},{"name":"li","containerName":"style","range":{"start":{"line":136,"character":1},"end":{"line":143,"character":2}}}]
+=== 2 sites/docs/src/lib/notifications/components/Svelte5.svelte	symbols.json
+[]
+=== 2 sites/docs/src/lib/notifications/components/Toast.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/await.svelte	symbols.json
+[]
+=== 381 sites/docs/src/packages/async-stack/_page/examples/comprehensive/Notification.svelte	symbols.json
+[{"name":".progress","containerName":"style","range":{"start":{"line":49,"character":1},"end":{"line":51,"character":2}}},{"name":".progress.paused","containerName":"style","range":{"start":{"line":53,"character":1},"end":{"line":55,"character":2}}},{"name":"@keyframes progress","containerName":"style","range":{"start":{"line":57,"character":1},"end":{"line":65,"character":2}}}]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/comprehensive/NotificationPortal.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/interactive/InteractiveNotification.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	symbols.json
+[]
+=== 510 sites/docs/src/packages/async-stack/_page/examples/modal/ConfirmationModal.svelte	symbols.json
+[{"name":"dialog","containerName":"style","range":{"start":{"line":44,"character":1},"end":{"line":55,"character":2}}},{"name":"dialog[open]","containerName":"style","range":{"start":{"line":57,"character":1},"end":{"line":59,"character":2}}},{"name":"@keyframes fly-in-up","containerName":"style","range":{"start":{"line":61,"character":1},"end":{"line":71,"character":2}}},{"name":"@keyframes fly-out-down","containerName":"style","range":{"start":{"line":73,"character":1},"end":{"line":83,"character":2}}}]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/modal/ModalPortal.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	symbols.json
+[]
+=== 1030 sites/docs/src/packages/async-stack/_page/examples/toast/Toast.svelte	symbols.json
+[{"name":"article","containerName":"style","range":{"start":{"line":65,"character":1},"end":{"line":96,"character":2}}},{"name":"&[data-status='info']","containerName":"style","range":{"start":{"line":69,"character":2},"end":{"line":74,"character":3}}},{"name":"&[data-status='success']","containerName":"style","range":{"start":{"line":76,"character":2},"end":{"line":81,"character":3}}},{"name":"&[data-status='warning']","containerName":"style","range":{"start":{"line":83,"character":2},"end":{"line":88,"character":3}}},{"name":"&[data-status='error']","containerName":"style","range":{"start":{"line":90,"character":2},"end":{"line":95,"character":3}}},{"name":".progress","containerName":"style","range":{"start":{"line":98,"character":1},"end":{"line":102,"character":2}}},{"name":".i","containerName":"style","range":{"start":{"line":104,"character":1},"end":{"line":106,"character":2}}},{"name":"@keyframes progress","containerName":"style","range":{"start":{"line":108,"character":1},"end":{"line":116,"character":2}}}]
+=== 354 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	symbols.json
+[{"name":"ol","containerName":"style","range":{"start":{"line":126,"character":1},"end":{"line":133,"character":2}}},{"name":"&:hover","containerName":"style","range":{"start":{"line":130,"character":2},"end":{"line":132,"character":3}}},{"name":"li","containerName":"style","range":{"start":{"line":135,"character":1},"end":{"line":142,"character":2}}}]
+=== 2 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/async-stack/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/custom.markup.svelte	symbols.json
+[]
+=== 136 sites/docs/src/packages/avatar/_page/examples/custom.styling.svelte	symbols.json
+[{"name":":global(.custom-avatar)","containerName":"style","range":{"start":{"line":15,"character":1},"end":{"line":23,"character":2}}}]
+=== 2 sites/docs/src/packages/avatar/_page/examples/direct-url.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/gravatar.helper.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/gravatar.minimal.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/gravatar.verbose.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/multiple.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/uiAvatar.helper.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/uiAvatar.minimal.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/_page/examples/uiAvatar.verbose.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/avatar/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/clickoutside/_page/examples/demo.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/clickoutside/_page/examples/exclude.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/clickoutside/_page/examples/quick-start.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/clickoutside/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/cloudflare-turnstile/_page/examples/quick-start.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/cloudflare-turnstile/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/copy/_page/examples/custom-event.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/copy/_page/examples/custom-text.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/copy/_page/examples/custom-trigger.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/copy/_page/examples/no-parameters.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/copy/_page/examples/synthetic-copy.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/copy/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/dragscroll/_page/examples/limitation-scroll-snap.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/dragscroll/_page/examples/no-parameters.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/dragscroll/_page/examples/option-axis.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/dragscroll/docs.md.svelte	symbols.json
+[]
+=== 123 sites/docs/src/packages/inline-svg/_page/examples/action.svelte	symbols.json
+[{"name":"svg.svelte","containerName":"style","range":{"start":{"line":11,"character":1},"end":{"line":13,"character":2}}}]
+=== 2 sites/docs/src/packages/inline-svg/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/intersect/_page/examples/event-intersect.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/intersect/_page/examples/event-intersectonce.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/intersect/_page/examples/initialization-options.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/intersect/_page/examples/quick-start.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/intersect/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/lockscroll/_page/examples/quick-start.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/lockscroll/_page/examples/scroll-container.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/lockscroll/_page/examples/svelte-rune.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/lockscroll/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/modal/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/_page/examples/handle.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/_page/examples/ignore.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/_page/examples/limit-ancestor.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/_page/examples/limit-delta.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/_page/examples/limit-screen.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/_page/examples/limit-single-axis.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/_page/examples/quick-start.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/movable/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/noti/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/popover/_page/examples/quick-start.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/popover/_page/examples/tooltip/HintedText.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/popover/_page/examples/tooltip/usage.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/popover/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/preaction/_page/examples/demo.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/preaction/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/preprocess-auto-slug/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/preprocess-external-link/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/preprocess-inline-svg/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/img-action.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/img-background-fill.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/img-component-with-snippet.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/img-component.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/svg-action.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/svg-component-with-snippet.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/svg-component.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/_page/examples/svg-headless.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/qr/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/resize/_page/examples/example.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/resize/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/shortcut/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/swipeable/_page/examples/demo.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/swipeable/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/toc/docs.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/packages/tooltip/docs.md.svelte	symbols.json
+[]
+=== 2649 sites/docs/src/routes/(site)/+layout.svelte	symbols.json
+[{"name":"#docs","containerName":"style","range":{"start":{"line":211,"character":1},"end":{"line":213,"character":2}}},{"name":"header","containerName":"style","range":{"start":{"line":215,"character":1},"end":{"line":217,"character":2}}},{"name":".sidebar","containerName":"style","range":{"start":{"line":219,"character":1},"end":{"line":295,"character":2}}},{"name":"& .sidebar-content","containerName":"style","range":{"start":{"line":230,"character":2},"end":{"line":235,"character":3}}},{"name":"&.sidebar-left","containerName":"style","range":{"start":{"line":237,"character":2},"end":{"line":262,"character":3}}},{"name":"& .sidebar-content","containerName":"style","range":{"start":{"line":238,"character":3},"end":{"line":241,"character":4}}},{"name":"@media (--upto-desktop)","containerName":"style","range":{"start":{"line":243,"character":3},"end":{"line":261,"character":4}}},{"name":"& .sidebar-content","containerName":"style","range":{"start":{"line":258,"character":4},"end":{"line":260,"character":5}}},{"name":"&.sidebar-right","containerName":"style","range":{"start":{"line":264,"character":2},"end":{"line":294,"character":3}}},{"name":"& .sidebar-content","containerName":"style","range":{"start":{"line":265,"character":3},"end":{"line":268,"character":4}}},{"name":"@media (--upto-widescreen)","containerName":"style","range":{"start":{"line":270,"character":3},"end":{"line":293,"character":4}}},{"name":"& .sidebar-content","containerName":"style","range":{"start":{"line":289,"character":4},"end":{"line":292,"character":5}}},{"name":".sidebar-backdrop","containerName":"style","range":{"start":{"line":297,"character":1},"end":{"line":313,"character":2}}},{"name":"&::-webkit-scrollbar","containerName":"style","range":{"start":{"line":310,"character":2},"end":{"line":312,"character":3}}},{"name":".sidebar:has(input:checked)","containerName":"style","range":{"start":{"line":315,"character":1},"end":{"line":323,"character":2}}},{"name":"& + .sidebar-backdrop","containerName":"style","range":{"start":{"line":319,"character":2},"end":{"line":322,"character":3}}},{"name":"main","containerName":"style","range":{"start":{"line":325,"character":1},"end":{"line":340,"character":2}}},{"name":"@media (--desktop)","containerName":"style","range":{"start":{"line":331,"character":2},"end":{"line":334,"character":3}}},{"name":"@media (--widescreen)","containerName":"style","range":{"start":{"line":336,"character":2},"end":{"line":339,"character":3}}},{"name":":where(#docs) :global(:where(h1, h2, h3, h4, h5, h6))","containerName":"style","range":{"start":{"line":342,"character":1},"end":{"line":345,"character":2}}}]
+=== 2 sites/docs/src/routes/(site)/docs/+page.md.svelte	symbols.json
+[]
+=== 116 sites/docs/src/routes/(site)/docs/[id=pkg]/+page.svelte	symbols.json
+[{"name":"h1","containerName":"style","range":{"start":{"line":99,"character":1},"end":{"line":102,"character":2}}}]
+=== 2 sites/docs/src/routes/(site)/docs/architecture/+page.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/(site)/docs/contributing/+page.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/(site)/docs/guidelines/+page.md.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/(site)/search/+page.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/+layout.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/+page.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/design/+page.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/design/button/+page.svelte	symbols.json
+[]
+=== 2 sites/docs/src/routes/design/callout/+page.svelte	symbols.json
+[]

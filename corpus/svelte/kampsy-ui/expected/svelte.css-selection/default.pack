@@ -1,0 +1,377 @@
+# rsvelte pack 1
+=== 0 src/docs/ui/analytics/analytics.svelte	selection.txt
+
+=== 0 src/docs/ui/aside.svelte	selection.txt
+
+=== 0 src/docs/ui/hr.svelte	selection.txt
+
+=== 0 src/docs/ui/linkH2.svelte	selection.txt
+
+=== 0 src/docs/ui/mobileNavmenu.svelte	selection.txt
+
+=== 0 src/docs/ui/roundedCode.svelte	selection.txt
+
+=== 0 src/docs/ui/row.svelte	selection.txt
+
+=== 0 src/docs/ui/shell.svelte	selection.txt
+
+=== 0 src/lib/avatar/avatar-group.svelte	selection.txt
+
+=== 0 src/lib/avatar/avatar-with-icon.svelte	selection.txt
+
+=== 0 src/lib/avatar/avatar.svelte	selection.txt
+
+=== 0 src/lib/badge/badge.svelte	selection.txt
+
+=== 0 src/lib/button/button.svelte	selection.txt
+
+=== 0 src/lib/calendar/calendar.svelte	selection.txt
+
+=== 0 src/lib/calendar/weekday.svelte	selection.txt
+
+=== 0 src/lib/checkbox/checkbox.svelte	selection.txt
+
+=== 0 src/lib/choicebox/group.svelte	selection.txt
+
+=== 0 src/lib/choicebox/item.svelte	selection.txt
+
+=== 0 src/lib/code/codeSnip.svelte	selection.txt
+
+=== 0 src/lib/collapse/collapseCode.svelte	selection.txt
+
+=== 0 src/lib/collapse/content.svelte	selection.txt
+
+=== 0 src/lib/collapse/item.svelte	selection.txt
+
+=== 0 src/lib/collapse/root.svelte	selection.txt
+
+=== 0 src/lib/collapse/trigger.svelte	selection.txt
+
+=== 0 src/lib/copyButton/copy-button.svelte	selection.txt
+
+=== 0 src/lib/description/description.svelte	selection.txt
+
+=== 0 src/lib/emptyState/root.svelte	selection.txt
+
+=== 0 src/lib/error/error.svelte	selection.txt
+
+=== 0 src/lib/icons/accessibility.svelte	selection.txt
+
+=== 0 src/lib/icons/arrow-circle-up.svelte	selection.txt
+
+=== 0 src/lib/icons/arrow-left.svelte	selection.txt
+
+=== 0 src/lib/icons/arrow-right.svelte	selection.txt
+
+=== 0 src/lib/icons/arrow-up-right.svelte	selection.txt
+
+=== 0 src/lib/icons/arrow-up.svelte	selection.txt
+
+=== 0 src/lib/icons/asterisk.svelte	selection.txt
+
+=== 0 src/lib/icons/calendar.svelte	selection.txt
+
+=== 0 src/lib/icons/chart-bar-peak.svelte	selection.txt
+
+=== 0 src/lib/icons/check-circle.svelte	selection.txt
+
+=== 0 src/lib/icons/check-square-fill.svelte	selection.txt
+
+=== 0 src/lib/icons/check-square.svelte	selection.txt
+
+=== 0 src/lib/icons/check.svelte	selection.txt
+
+=== 0 src/lib/icons/chevron-down-small.svelte	selection.txt
+
+=== 0 src/lib/icons/chevron-down.svelte	selection.txt
+
+=== 0 src/lib/icons/chevron-left-small.svelte	selection.txt
+
+=== 0 src/lib/icons/chevron-left.svelte	selection.txt
+
+=== 0 src/lib/icons/chevron-right-small.svelte	selection.txt
+
+=== 0 src/lib/icons/chevron-right.svelte	selection.txt
+
+=== 0 src/lib/icons/chevron-up-small.svelte	selection.txt
+
+=== 0 src/lib/icons/copy.svelte	selection.txt
+
+=== 0 src/lib/icons/cpu.svelte	selection.txt
+
+=== 0 src/lib/icons/cross.svelte	selection.txt
+
+=== 0 src/lib/icons/device-alternate.svelte	selection.txt
+
+=== 0 src/lib/icons/error.svelte	selection.txt
+
+=== 0 src/lib/icons/grid-square.svelte	selection.txt
+
+=== 0 src/lib/icons/hook.svelte	selection.txt
+
+=== 0 src/lib/icons/information-fill-small.svelte	selection.txt
+
+=== 0 src/lib/icons/information.svelte	selection.txt
+
+=== 0 src/lib/icons/link-external.svelte	selection.txt
+
+=== 0 src/lib/icons/link.svelte	selection.txt
+
+=== 0 src/lib/icons/list-unordered.svelte	selection.txt
+
+=== 0 src/lib/icons/loader-circle.svelte	selection.txt
+
+=== 0 src/lib/icons/lock-closed-small.svelte	selection.txt
+
+=== 0 src/lib/icons/lock-closed.svelte	selection.txt
+
+=== 0 src/lib/icons/lock-open-small.svelte	selection.txt
+
+=== 0 src/lib/icons/lock-open.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-bitbucket-color.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-facebook.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-geist.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-github.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-gitlab.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-slack-color.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-twitter-x-small.svelte	selection.txt
+
+=== 0 src/lib/icons/logo-twitter-x.svelte	selection.txt
+
+=== 0 src/lib/icons/magnifying-glass.svelte	selection.txt
+
+=== 0 src/lib/icons/menu-alt.svelte	selection.txt
+
+=== 0 src/lib/icons/minus.svelte	selection.txt
+
+=== 0 src/lib/icons/moon.svelte	selection.txt
+
+=== 0 src/lib/icons/more-horizontal.svelte	selection.txt
+
+=== 0 src/lib/icons/rotate-counter-clockwise.svelte	selection.txt
+
+=== 0 src/lib/icons/shield-check.svelte	selection.txt
+
+=== 0 src/lib/icons/shield-globe.svelte	selection.txt
+
+=== 0 src/lib/icons/shield.svelte	selection.txt
+
+=== 0 src/lib/icons/star-fill.svelte	selection.txt
+
+=== 0 src/lib/icons/star.svelte	selection.txt
+
+=== 0 src/lib/icons/sun.svelte	selection.txt
+
+=== 0 src/lib/icons/user-plus.svelte	selection.txt
+
+=== 0 src/lib/icons/warning.svelte	selection.txt
+
+=== 0 src/lib/icons/webhook.svelte	selection.txt
+
+=== 0 src/lib/input/input.svelte	selection.txt
+
+=== 0 src/lib/input/searchInput.svelte	selection.txt
+
+=== 0 src/lib/keyboardInput/group.svelte	selection.txt
+
+=== 0 src/lib/keyboardInput/root.svelte	selection.txt
+
+=== 0 src/lib/menu/button.svelte	selection.txt
+
+=== 0 src/lib/menu/content.svelte	selection.txt
+
+=== 0 src/lib/menu/item.svelte	selection.txt
+
+=== 0 src/lib/menu/link.svelte	selection.txt
+
+=== 0 src/lib/menu/root.svelte	selection.txt
+
+=== 0 src/lib/modal/action.svelte	selection.txt
+
+=== 1188 src/lib/modal/body.svelte	selection.txt
+36:2 36:1-40:2 36:1-46:2
+37:2 37:2-37:13 37:2-39:3 36:28-40:1 36:27-40:2 36:1-40:2 36:1-46:2
+37:13 37:3-37:13 37:2-37:13 37:2-39:3 36:28-40:1 36:27-40:2 36:1-40:2 36:1-46:2
+38:3 38:3-38:13 38:3-38:44 37:15-39:2 37:14-39:3 37:2-39:3 36:28-40:1 36:27-40:2 36:1-40:2 36:1-46:2
+38:13 38:3-38:13 38:3-38:44 37:15-39:2 37:14-39:3 37:2-39:3 36:28-40:1 36:27-40:2 36:1-40:2 36:1-46:2
+38:15 38:15-38:19 38:15-38:33 38:3-38:44 37:15-39:2 37:14-39:3 37:2-39:3 36:28-40:1 36:27-40:2 36:1-40:2 36:1-46:2
+38:44 38:34-38:44 38:3-38:44 37:15-39:2 37:14-39:3 37:2-39:3 36:28-40:1 36:27-40:2 36:1-40:2 36:1-46:2
+42:2 42:1-46:2 36:1-46:2
+43:2 43:2-43:13 43:2-45:3 42:29-46:1 42:28-46:2 42:1-46:2 36:1-46:2
+43:13 43:3-43:13 43:2-43:13 43:2-45:3 42:29-46:1 42:28-46:2 42:1-46:2 36:1-46:2
+44:3 44:3-44:13 44:3-44:45 43:15-45:2 43:14-45:3 43:2-45:3 42:29-46:1 42:28-46:2 42:1-46:2 36:1-46:2
+44:13 44:3-44:13 44:3-44:45 43:15-45:2 43:14-45:3 43:2-45:3 42:29-46:1 42:28-46:2 42:1-46:2 36:1-46:2
+44:15 44:15-44:19 44:15-44:34 44:3-44:45 43:15-45:2 43:14-45:3 43:2-45:3 42:29-46:1 42:28-46:2 42:1-46:2 36:1-46:2
+44:45 44:35-44:45 44:3-44:45 43:15-45:2 43:14-45:3 43:2-45:3 42:29-46:1 42:28-46:2 42:1-46:2 36:1-46:2
+
+=== 0 src/lib/modal/content.svelte	selection.txt
+
+=== 0 src/lib/modal/footer.svelte	selection.txt
+
+=== 0 src/lib/modal/header.svelte	selection.txt
+
+=== 0 src/lib/modal/root.svelte	selection.txt
+
+=== 0 src/lib/modal/subtitle.svelte	selection.txt
+
+=== 0 src/lib/modal/title.svelte	selection.txt
+
+=== 0 src/lib/note/note.svelte	selection.txt
+
+=== 0 src/lib/pagination/pagination.svelte	selection.txt
+
+=== 0 src/lib/progress/progress.svelte	selection.txt
+
+=== 0 src/lib/projectBanner/banner.svelte	selection.txt
+
+=== 0 src/lib/select/content.svelte	selection.txt
+
+=== 0 src/lib/select/item.svelte	selection.txt
+
+=== 0 src/lib/select/root.svelte	selection.txt
+
+=== 0 src/lib/select/trigger.svelte	selection.txt
+
+=== 0 src/lib/select/value.svelte	selection.txt
+
+=== 0 src/lib/showMore/showMore.svelte	selection.txt
+
+=== 0 src/lib/snippet/snippet.svelte	selection.txt
+
+=== 0 src/lib/spinner/spinner.svelte	selection.txt
+
+=== 0 src/lib/splitButton/button.svelte	selection.txt
+
+=== 0 src/lib/splitButton/content.svelte	selection.txt
+
+=== 0 src/lib/splitButton/item.svelte	selection.txt
+
+=== 0 src/lib/splitButton/root.svelte	selection.txt
+
+=== 0 src/lib/statusDot/statusDot.svelte	selection.txt
+
+=== 0 src/lib/switch/control.svelte	selection.txt
+
+=== 0 src/lib/switch/root.svelte	selection.txt
+
+=== 0 src/lib/table/body.svelte	selection.txt
+
+=== 0 src/lib/table/caption.svelte	selection.txt
+
+=== 0 src/lib/table/cell.svelte	selection.txt
+
+=== 0 src/lib/table/col.svelte	selection.txt
+
+=== 0 src/lib/table/colgroup.svelte	selection.txt
+
+=== 0 src/lib/table/footer.svelte	selection.txt
+
+=== 0 src/lib/table/head.svelte	selection.txt
+
+=== 0 src/lib/table/header.svelte	selection.txt
+
+=== 0 src/lib/table/row.svelte	selection.txt
+
+=== 0 src/lib/table/table.svelte	selection.txt
+
+=== 0 src/lib/tabs/tabs.svelte	selection.txt
+
+=== 0 src/lib/text/text.svelte	selection.txt
+
+=== 0 src/lib/text/textGradient.svelte	selection.txt
+
+=== 0 src/lib/textarea/textarea.svelte	selection.txt
+
+=== 0 src/lib/themeSwitcher/themeSwitcher.svelte	selection.txt
+
+=== 0 src/lib/toggle/toggle.svelte	selection.txt
+
+=== 0 src/lib/tooltip/tooltip.svelte	selection.txt
+
+=== 0 src/routes/+layout.svelte	selection.txt
+
+=== 0 src/routes/+page.svelte	selection.txt
+
+=== 0 src/routes/avatar/+page.svelte	selection.txt
+
+=== 0 src/routes/badge/+page.svelte	selection.txt
+
+=== 0 src/routes/button/+page.svelte	selection.txt
+
+=== 0 src/routes/calendar/+page.svelte	selection.txt
+
+=== 0 src/routes/changelog/+page.svelte	selection.txt
+
+=== 0 src/routes/checkbox/+page.svelte	selection.txt
+
+=== 0 src/routes/choicebox/+page.svelte	selection.txt
+
+=== 0 src/routes/collapse/+page.svelte	selection.txt
+
+=== 0 src/routes/colors/+page.svelte	selection.txt
+
+=== 0 src/routes/copy-button/+page.svelte	selection.txt
+
+=== 0 src/routes/description/+page.svelte	selection.txt
+
+=== 0 src/routes/empty-state/+page.svelte	selection.txt
+
+=== 0 src/routes/error/+page.svelte	selection.txt
+
+=== 0 src/routes/feedback/+page.svelte	selection.txt
+
+=== 0 src/routes/input/+page.svelte	selection.txt
+
+=== 0 src/routes/installation/+page.svelte	selection.txt
+
+=== 0 src/routes/keyboard-input/+page.svelte	selection.txt
+
+=== 0 src/routes/menu/+page.svelte	selection.txt
+
+=== 0 src/routes/modal/+page.svelte	selection.txt
+
+=== 0 src/routes/note/+page.svelte	selection.txt
+
+=== 0 src/routes/pagination/+page.svelte	selection.txt
+
+=== 0 src/routes/progress/+page.svelte	selection.txt
+
+=== 0 src/routes/project-banner/+page.svelte	selection.txt
+
+=== 0 src/routes/radio/+page.svelte	selection.txt
+
+=== 0 src/routes/select/+page.svelte	selection.txt
+
+=== 0 src/routes/show-more/+page.svelte	selection.txt
+
+=== 0 src/routes/snippet/+page.svelte	selection.txt
+
+=== 0 src/routes/spinner/+page.svelte	selection.txt
+
+=== 0 src/routes/split-button/+page.svelte	selection.txt
+
+=== 0 src/routes/status-dot/+page.svelte	selection.txt
+
+=== 0 src/routes/switch/+page.svelte	selection.txt
+
+=== 0 src/routes/table/+page.svelte	selection.txt
+
+=== 0 src/routes/tabs/+page.svelte	selection.txt
+
+=== 0 src/routes/text/+page.svelte	selection.txt
+
+=== 0 src/routes/textarea/+page.svelte	selection.txt
+
+=== 0 src/routes/theme-switcher/+page.svelte	selection.txt
+
+=== 0 src/routes/toggle/+page.svelte	selection.txt
+
+=== 0 src/routes/tooltip/+page.svelte	selection.txt
+

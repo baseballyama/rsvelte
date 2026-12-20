@@ -1,0 +1,2104 @@
+# rsvelte pack 1
+=== 17 packages/language-server/test/plugins/svelte/testfiles/diagnostics-module.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 12 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action-rel.svelte	tag-close.txt
+0:60 $0</a>
+
+=== 12 packages/language-server/test/plugins/svelte/testfiles/svelte-anchor-missing-attribute-code-action.svelte	tag-close.txt
+0:45 $0</a>
+
+=== 29 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action-ts.svelte	tag-close.txt
+0:18 $0</script>
+14:5 $0</a>
+
+=== 28 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-code-action.svelte	tag-close.txt
+7:5 $0</a>
+10:8 $0</script>
+
+=== 33 packages/language-server/test/plugins/svelte/testfiles/svelte-ignore-correct-script-placement.svelte	tag-close.txt
+0:25 $0</script>
+5:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events-usage/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$events/input.svelte	tag-close.txt
+0:18 $0</script>
+16:17 $0</button>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$generic-filter-out-unused/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props-usage/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$props/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 59 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots-usage/input.svelte	tag-close.txt
+0:18 $0</script>
+4:59 $0</Slots>
+8:72 $0</div>
+12:6 Slots>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$$slots/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$bindable-reassign.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+11:26 $0</button>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-bind/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-control-flow/input.svelte	tag-close.txt
+0:35 $0</script>
+4:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-undefined/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-uninitialized/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte	tag-close.txt
+0:35 $0</script>
+4:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-animations-transitions-typechecks/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/actions-enhance-types/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bind-union/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/Runes.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/RunesGeneric.svelte	tag-close.txt
+0:31 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/bindings/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/boolean-literal-props/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-js/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/component-props-ts/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 13 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs/no-script-tag/input.svelte	tag-close.txt
+0:5 $0</div>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/coffeescript-ignore/input.svelte	tag-close.txt
+0:22 $0</script>
+
+=== 11 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/imported.svelte	tag-close.txt
+0:3 $0</p>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-invalid/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 45 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/component-slot-prop-in-snippet.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+5:8 $0</Button>
+7:36 Button>
+
+=== 45 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag-if/input.svelte	tag-close.txt
+0:18 $0</script>
+13:9 $0</div>
+25:9 $0</div>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/custom-types/input.svelte	tag-close.txt
+
+=== 43 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/declaration-tag.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+14:7 $0</p>
+15:9 $0</div>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/deprecated-unused-hints/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 101 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte	tag-close.txt
+0:18 $0</script>
+17:7 $0</div>
+20:7 $0</div>
+25:7 $0</div>
+30:7 $0</div>
+34:7 $0</div>
+39:7 $0</div>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-attributes/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/element-events/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/exports-map-svelte/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/ValueComponent.svelte	tag-close.txt
+0:31 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics-runes.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 37 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/generics/input.svelte	tag-close.txt
+0:18 $0</script>
+14:54 $0</Generics>
+
+=== 16 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/component-with-getters.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/getters/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/diagnostics-if-control-flow-imported.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	tag-close.txt
+0:18 $0</script>
+28:20 $0</Comp>
+
+=== 33 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	tag-close.txt
+0:18 $0</script>
+33:22 $0</Comp>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ignore-generated-code/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/SnippetParent.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 41 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/implicit-snippet.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+4:15 $0</SnippetParent>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/import-precedence/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/invalid-import/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 35 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/js-untyped/input.svelte	tag-close.txt
+0:18 $0</script>
+4:36 $0</Untyped>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/modulescript-boolean-not-assignable-to-string/input.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/no-typechecks-for-js/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/node16/other.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/parser-error/input.svelte	tag-close.txt
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/nested/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/project-reference/paths/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/props-untyped/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 36 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/pug/input.svelte	tag-close.txt
+0:18 $0</script>
+7:21 $0</template>
+
+=== 29 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	tag-close.txt
+0:18 $0</script>
+14:3 $0</p>
+
+=== 16 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/script-boolean-not-assignable-to-string/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 82 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/slot-typechecks/input.svelte	tag-close.txt
+0:18 $0</script>
+4:50 $0</Slots>
+7:56 $0</p>
+11:4 Slots>
+13:41 $0</p>
+18:4 Slots>
+
+=== 16 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-js.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 30 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/snippet-scope.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</div>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/strictEvents/strictEvents.svelte	tag-close.txt
+0:21 $0</script>
+7:17 $0</button>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/style-directive/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element-error/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 43 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-element/input.svelte	tag-close.txt
+0:18 $0</script>
+17:27 $0</svelte:element>
+
+=== 96 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-native/input.svelte	tag-close.txt
+0:6 $0</page>
+1:96 $0</label>
+2:25 $0</formattedString>
+5:10 label>
+6:6 page>
+10:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/svelte-ts-file/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings-arrow/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/sveltekit-autotypings/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/tags-without-attrs/input.svelte	tag-close.txt
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/transition-options/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/ts-ignore-attribute.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/typechecks-js-with-ts-check/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/undeclared-component/input.svelte	tag-close.txt
+
+=== 24 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	tag-close.txt
+1:8 $0</h1>
+7:8 $0</h1>
+
+=== 49 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h1>
+7:8 $0</h1>
+10:8 $0</h1>
+
+=== 12 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	tag-close.txt
+1:8 $0</h1>
+
+=== 74 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h1>
+5:8 $0</h1>
+9:8 $0</h1>
+12:8 $0</h1>
+15:8 $0</h1>
+
+=== 24 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h1>
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	tag-close.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	tag-close.txt
+
+=== 24 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	tag-close.txt
+1:8 $0</h1>
+7:8 $0</h1>
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-block/input.svelte	tag-close.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-else/input.svelte	tag-close.txt
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/each-keyed/input.svelte	tag-close.txt
+
+=== 74 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/if-block/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h2>
+5:8 $0</h3>
+9:8 $0</h2>
+13:8 $0</h2>
+15:8 $0</h3>
+
+=== 0 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/key-block/input.svelte	tag-close.txt
+
+=== 17 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/parser-error/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/script/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 23 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$$slots/input.svelte	tag-close.txt
+3:9 $0</div>
+3:17 div>
+
+=== 16 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/$store/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/action/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/animation/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/component-handler/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-argument-name-match/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/disable-type-name-match/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/each/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/element-handler/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/function-call-in-props/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/property-declaration/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/snippet.v5/input.svelte	tag-close.txt
+
+=== 16 packages/language-server/test/plugins/typescript/features/inlayHints/fixtures/transition/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/another-ref-format-date.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/call-hierarchy-import.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/call-hierarchy/outgoing-component.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/check-js/codeaction-custom-fix-all-component3.svelte	tag-close.txt
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	tag-close.txt
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-component-import.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-const-reassign.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component2.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component3.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component4.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component5.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-component6.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-custom-fix-all-store.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeactions.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-missing-function-element.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-import-all-remove.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-error.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-group.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-leading-comment.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 69 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-module-store.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+10:3 $0</p>
+11:3 $0</p>
+12:3 $0</p>
+
+=== 34 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-snippet.svelte	tag-close.txt
+0:25 $0</script>
+3:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged1.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-unchanged2.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 46 packages/language-server/test/plugins/typescript/testfiles/code-actions/organize-imports-with-module.svelte	tag-close.txt
+0:25 $0</script>
+5:18 $0</script>
+10:3 $0</A>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/code-actions/remove-imports-inline.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/codelens/importing.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/codelens/references.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/ScndImport.svelte	tag-close.txt
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/UpperCase/dirCasing.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/completions-auto-optional-chain.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/completions-in-reactive-statement.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/completions.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 31 packages/language-server/test/plugins/typescript/testfiles/completions/completionsstyle.svelte	tag-close.txt
+0:8 $0</script>
+1:7 $0</style>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion-ts-def.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-completion.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-event-dispatcher.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/component-events-interface.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-completion-rune.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/component-props-rune.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/custom-element-tag.svelte	tag-close.txt
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/element-events-completion.svelte	tag-close.txt
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/emptytext-importer.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-2nd-import.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-new-line.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-store.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 44 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions-text.svelte	tag-close.txt
+0:18 $0</script>
+5:5 $0</div>
+8:6 $0</Comp>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions1.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions2.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions3.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions4.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions5.svelte	tag-close.txt
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions6.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions7.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+
+=== 33 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions8.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+
+=== 33 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions9.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+
+=== 0 packages/language-server/test/plugins/typescript/testfiles/completions/importcompletions_unclose-tag.svelte	tag-close.txt
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/importstatementcompletions2.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/jsdoc-completions.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/completions/mustache.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced-v5.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/object-member.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/completions/string-completion.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 33 packages/language-server/test/plugins/typescript/testfiles/completions/ts-directive-comment.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/declaration-map/import-from-base64-sourcemap.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/declaration-map/importing.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/definition/definition-rune.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/definition/imported-rune.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/definitions.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics-imported-js-update.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/diagnostics/diagnostics.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport2.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/document-highlight/document-highlight.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/documentation.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-no-final-newline.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 59 packages/language-server/test/plugins/typescript/testfiles/documentsymbols-snippets.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+12:11 $0</Component>
+18:11 $0</Component>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/find-component-references-child.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 99 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	tag-close.txt
+0:25 $0</script>
+20:12 $0</Component1>
+21:5 $0</p>
+21:11 Component1>
+22:5 $0</p>
+22:11 Component1>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent2.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/find-file-references-parent.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/find-references-$store-other.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 packages/language-server/test/plugins/typescript/testfiles/find-references-$store.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/hover/hover-$store.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/hover/hover-events-interface.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/hover/hoverinfo.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 95 packages/language-server/test/plugins/typescript/testfiles/performance.svelte	tag-close.txt
+0:18 $0</script>
+16:28 $0</div>
+17:7 $0</p>
+17:20 div>
+28:7 $0</p>
+28:22 NonExistentComponent>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action-outside-root.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/preferences/code-action.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/preferences/imports.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/preferences/module-specifier-js.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/preferences/with-context-module.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes-importer.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/rename/rename-runes.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-events-importer.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 28 packages/language-server/test/plugins/typescript/testfiles/rename/rename-slot-let.svelte	tag-close.txt
+0:8 $0</script>
+4:20 $0</A>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/rename/rename2.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 30 packages/language-server/test/plugins/typescript/testfiles/rename/rename4.svelte	tag-close.txt
+0:8 $0</script>
+6:6 $0</main>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/rename/rename5.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/rename/rename6.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range-import.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 31 packages/language-server/test/plugins/typescript/testfiles/selection-range/selection-range.svelte	tag-close.txt
+0:8 $0</script>
+4:7 $0</style>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/semantic-tokens/jsToken.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/signature-help/signature-help.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/typedefinition/typedefinition.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/update-imports/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/language-server/test/plugins/typescript/testfiles/update-imports/updateimports.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/language-server/test/plugins/typescript/testfiles/workspace-symbols/workspace-symbols.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 29 packages/svelte-check/test-error/Index.svelte	tag-close.txt
+0:18 $0</script>
+14:3 $0</p>
+
+=== 16 packages/svelte-check/test-success/Index.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/action/input.svelte	tag-close.txt
+
+=== 26 packages/svelte-vscode/test/grammar/samples/animation/input.svelte	tag-close.txt
+1:18 $0</li>
+5:35 $0</li>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	tag-close.txt
+
+=== 16 packages/svelte-vscode/test/grammar/samples/bind/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/class-directive/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/component-docs/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/const/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/debug/input.svelte	tag-close.txt
+
+=== 13 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/element-namespace/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/elements/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/handler/input.svelte	tag-close.txt
+
+=== 13 packages/svelte-vscode/test/grammar/samples/if-block/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/interpolation-comments/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/key-block/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/namespaced-component/input.svelte	tag-close.txt
+
+=== 0 packages/svelte-vscode/test/grammar/samples/props/input.svelte	tag-close.txt
+
+=== 17 packages/svelte-vscode/test/grammar/samples/script-coffee/input.svelte	tag-close.txt
+0:22 $0</script>
+
+=== 17 packages/svelte-vscode/test/grammar/samples/script-context-lang/input.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 17 packages/svelte-vscode/test/grammar/samples/script-type-no-semicolon/input.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 17 packages/svelte-vscode/test/grammar/samples/script-type-single-line/input.svelte	tag-close.txt
+0:35 $0</script>
+
+=== 16 packages/svelte-vscode/test/grammar/samples/store/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-directive/input.svelte	tag-close.txt
+
+=== 16 packages/svelte-vscode/test/grammar/samples/style-less/input.svelte	tag-close.txt
+0:19 $0</style>
+
+=== 16 packages/svelte-vscode/test/grammar/samples/style-postcss/input.svelte	tag-close.txt
+0:22 $0</style>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-props/input.svelte	tag-close.txt
+
+=== 16 packages/svelte-vscode/test/grammar/samples/style-sass/input.svelte	tag-close.txt
+0:19 $0</style>
+
+=== 16 packages/svelte-vscode/test/grammar/samples/style-scss/input.svelte	tag-close.txt
+0:19 $0</style>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/style-src/input.svelte	tag-close.txt
+
+=== 16 packages/svelte-vscode/test/grammar/samples/style-stylus/input.svelte	tag-close.txt
+0:21 $0</style>
+
+=== 15 packages/svelte-vscode/test/grammar/samples/style/input.svelte	tag-close.txt
+0:7 $0</style>
+
+=== 19 packages/svelte-vscode/test/grammar/samples/template-pug/input.svelte	tag-close.txt
+0:21 $0</template>
+
+=== 0 packages/svelte-vscode/test/grammar/samples/transition/input.svelte	tag-close.txt
+
+=== 43 packages/svelte2tsx/repl/index.svelte	tag-close.txt
+0:25 $0</script>
+5:9 $0</div>
+9:9 $0</div>
+
+=== 16 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 14 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	tag-close.txt
+0:14 $0</div>
+
+=== 17 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 28 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	tag-close.txt
+0:18 $0</script>
+6:3 $0</p>
+
+=== 17 packages/svelte2tsx/test/emitDts/samples/typescript-runes-generics.v5/src/TestRunes.svelte	tag-close.txt
+0:78 $0</script>
+
+=== 17 packages/svelte2tsx/test/emitDts/samples/typescript-runes.v5/src/TestRunes2.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/emitDts/samples/typescript/src/Interfaces.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/action-bare/input.svelte	tag-close.txt
+0:14 $0</h1>
+
+=== 34 packages/svelte2tsx/test/htmlx2jsx/samples/action-nested/input.svelte	tag-close.txt
+1:19 $0</div>
+3:19 div>
+4:34 div>
+
+=== 39 packages/svelte2tsx/test/htmlx2jsx/samples/action-params/input.svelte	tag-close.txt
+0:22 $0</h1>
+1:24 $0</h1>
+2:24 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/action-svelte-body/input.svelte	tag-close.txt
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/animation-bare/input.svelte	tag-close.txt
+0:18 $0</h1>
+
+=== 39 packages/svelte2tsx/test/htmlx2jsx/samples/animation-params/input.svelte	tag-close.txt
+0:43 $0</h1>
+1:45 $0</h1>
+2:45 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attachments.v5/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-bare/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-data/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-element/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-foreign-ns/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-invalid-jsx-name/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-multiline/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-nullish-coalescing/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-number/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-optional-chaining/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-quoted/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-shorthand/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-text/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/attribute-value-escape/input.svelte	tag-close.txt
+
+=== 46 packages/svelte2tsx/test/htmlx2jsx/samples/auto-closing-tag/input.svelte	tag-close.txt
+0:9 $0</article>
+1:7 $0</p>
+2:7 $0</p>
+3:2 p>
+
+=== 24 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h2>
+
+=== 36 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	tag-close.txt
+1:8 $0</h1>
+5:8 $0</h1>
+7:8 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	tag-close.txt
+
+=== 39 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	tag-close.txt
+1:9 $0</div>
+5:7 $0</div>
+7:7 $0</div>
+
+=== 36 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	tag-close.txt
+1:8 $0</h1>
+5:8 $0</h1>
+7:8 $0</h1>
+
+=== 36 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h1>
+5:8 $0</h1>
+
+=== 24 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	tag-close.txt
+
+=== 12 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	tag-close.txt
+1:8 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-bare/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-get-set.v5/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group-bare/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-group/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-oneway/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-component/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-get-set.v5/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-body/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-component/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this-svelte-self/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding-this/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/binding/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	tag-close.txt
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/class-bare/input.svelte	tag-close.txt
+0:17 $0</h1>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/class-parentheses/input.svelte	tag-close.txt
+0:36 $0</h1>
+
+=== 26 packages/svelte2tsx/test/htmlx2jsx/samples/class/input.svelte	tag-close.txt
+0:34 $0</h1>
+1:36 $0</h1>
+
+=== 12 packages/svelte2tsx/test/htmlx2jsx/samples/comment/input.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 63 packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte	tag-close.txt
+0:5 $0</div>
+2:12 $0</span>
+2:18 div>
+4:12 $0</span>
+4:22 div>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-empty/input.svelte	tag-close.txt
+
+=== 48 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let-destructure/input.svelte	tag-close.txt
+0:29 $0</Component>
+1:8 $0</h1>
+1:21 Component>
+
+=== 48 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot-let/input.svelte	tag-close.txt
+0:34 $0</Component>
+1:8 $0</h1>
+1:27 Component>
+
+=== 48 packages/svelte2tsx/test/htmlx2jsx/samples/component-default-slot/input.svelte	tag-close.txt
+0:11 $0</Component>
+1:8 $0</h1>
+1:15 Component>
+
+=== 159 packages/svelte2tsx/test/htmlx2jsx/samples/component-multi-slot/input.svelte	tag-close.txt
+0:29 $0</Component>
+1:8 $0</h1>
+1:25 Component>
+2:59 $0</div>
+3:12 $0</h2>
+3:30 div>
+4:6 Component>
+5:64 Component>
+6:74 Component>
+7:17 $0</p>
+9:6 Component>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-name-dot/input.svelte	tag-close.txt
+
+=== 81 packages/svelte2tsx/test/htmlx2jsx/samples/component-named-slot/input.svelte	tag-close.txt
+0:30 $0</Parent>
+1:36 $0</Component>
+3:6 Parent>
+4:25 $0</Component>
+6:6 Parent>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/component-no-slots/input.svelte	tag-close.txt
+
+=== 49 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-attribute-as-prop.v5/input.svelte	tag-close.txt
+0:8 $0</Parent>
+3:19 $0</Component>
+5:10 Parent>
+
+=== 75 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-infer-props/input.svelte	tag-close.txt
+0:181 $0</Parent>
+1:36 $0</Component>
+3:6 Parent>
+4:9 $0</div>
+6:6 Parent>
+
+=== 114 packages/svelte2tsx/test/htmlx2jsx/samples/component-slot-shadowed-prop/input.svelte	tag-close.txt
+12:1 $0</Component>
+13:32 $0</p>
+13:51 Component>
+15:63 $0</Sub>
+15:82 Component>
+17:51 $0</Sub>
+17:70 Component>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-attribute/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/custom-element-builtin-attribute/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/debug-block/input.svelte	tag-close.txt
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/directive-quoted/input.svelte	tag-close.txt
+0:42 $0</h1>
+
+=== 62 packages/svelte2tsx/test/htmlx2jsx/samples/doctype/input.svelte	tag-close.txt
+1:16 $0</html>
+2:6 $0</body>
+3:8 $0</h1>
+3:16 body>
+4:2 html>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic-sequence/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-basic/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-index/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 26 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key-else/input.svelte	tag-close.txt
+1:9 $0</div>
+3:9 $0</div>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-key/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-nullish-coalescing/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-optional-chaining/input.svelte	tag-close.txt
+1:9 $0</div>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/each-block-without-as.v5/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-action/input.svelte	tag-close.txt
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/editing-animation/input.svelte	tag-close.txt
+1:26 $0</li>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-binding/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-bracket/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-class-directive/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-const/input.svelte	tag-close.txt
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/editing-empty-expression.v5/input.svelte	tag-close.txt
+0:5 $0</div>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-event-handler/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-html-block/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-if/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-key/input.svelte	tag-close.txt
+
+=== 14 packages/svelte2tsx/test/htmlx2jsx/samples/editing-mustache/input.svelte	tag-close.txt
+5:6 $0</span>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-props/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-style-directive/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/editing-transition/input.svelte	tag-close.txt
+
+=== 46 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-block.v5/input.svelte	tag-close.txt
+0:5 $0</div>
+4:5 $0</div>
+9:11 $0</Component>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-component-no-attr.v5/input.svelte	tag-close.txt
+4:5 $0</div>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-element-no-attr.v5/input.svelte	tag-close.txt
+4:5 $0</div>
+
+=== 26 packages/svelte2tsx/test/htmlx2jsx/samples/editing-unclosed-tag.v5/input.svelte	tag-close.txt
+0:5 $0</div>
+4:5 $0</div>
+
+=== 12 packages/svelte2tsx/test/htmlx2jsx/samples/element-only/input.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-bare/input.svelte	tag-close.txt
+0:13 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-bare/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component-infer-props/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-component/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-customname/input.svelte	tag-close.txt
+
+=== 13 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-modifiers/input.svelte	tag-close.txt
+0:52 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-quoted/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler-svelte-component/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/event-handler/input.svelte	tag-close.txt
+
+=== 12 packages/svelte2tsx/test/htmlx2jsx/samples/expression-nullish-coalescing-optional-chaining/input.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/html-block/input.svelte	tag-close.txt
+
+=== 36 packages/svelte2tsx/test/htmlx2jsx/samples/if-block-const/input.svelte	tag-close.txt
+2:8 $0</h1>
+5:8 $0</h1>
+8:8 $0</h1>
+
+=== 12 packages/svelte2tsx/test/htmlx2jsx/samples/if-block/input.svelte	tag-close.txt
+1:4 $0</h1>
+
+=== 12 packages/svelte2tsx/test/htmlx2jsx/samples/if-comma-block/input.svelte	tag-close.txt
+1:4 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block-nested/input.svelte	tag-close.txt
+
+=== 24 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-block/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h2>
+
+=== 24 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-block/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h2>
+
+=== 24 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-nullish-coalescing/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h2>
+
+=== 24 packages/svelte2tsx/test/htmlx2jsx/samples/if-else-if-optional-chaining/input.svelte	tag-close.txt
+1:8 $0</h1>
+3:8 $0</h2>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	tag-close.txt
+
+=== 59 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block-shadowed/input.svelte	tag-close.txt
+2:13 $0</div>
+23:17 $0</div>
+31:17 $0</div>
+35:17 $0</div>
+
+=== 70 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-each-block/input.svelte	tag-close.txt
+2:13 $0</div>
+6:17 $0</div>
+8:15 $0</p>
+12:17 $0</div>
+16:17 $0</div>
+
+=== 420 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let-shadowed/input.svelte	tag-close.txt
+1:20 $0</Comp>
+3:24 $0</Comp>
+7:10 Comp>
+8:32 $0</Comp>
+12:10 Comp>
+13:49 $0</svelte:fragment>
+17:10 Comp>
+18:35 $0</p>
+22:10 Comp>
+23:38 $0</Comp>
+27:10 Comp>
+29:28 $0</Comp>
+33:14 Comp>
+34:26 $0</Comp>
+39:14 Comp>
+43:28 $0</Comp>
+47:14 $0</Comp>
+48:49 $0</div>
+50:14 Comp>
+53:14 $0</Comp>
+54:65 $0</div>
+56:14 Comp>
+61:16 $0</Comp>
+69:45 $0</svelte:fragment>
+77:6 Comp>
+78:31 $0</p>
+86:6 Comp>
+87:29 $0</p>
+96:6 Comp>
+
+=== 115 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-slot-let/input.svelte	tag-close.txt
+1:18 $0</Comp>
+5:28 $0</Comp>
+9:14 $0</Comp>
+10:47 $0</div>
+12:14 Comp>
+15:14 $0</Comp>
+16:44 $0</div>
+18:14 Comp>
+
+=== 33 packages/svelte2tsx/test/htmlx2jsx/samples/key-block/input.svelte	tag-close.txt
+1:7 $0</p>
+4:7 $0</p>
+7:7 $0</p>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/mustache-tag-object-literal/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/namespaced-attributes/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/nested-if-else-if-and-each-block/input.svelte	tag-close.txt
+
+=== 35 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	tag-close.txt
+27:5 $0</div>
+32:11 $0</Component>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-prefetch/input.svelte	tag-close.txt
+
+=== 12 packages/svelte2tsx/test/htmlx2jsx/samples/simple-expression/input.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 194 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	tag-close.txt
+1:6 $0</div>
+5:6 $0</div>
+13:6 $0</div>
+20:11 $0</Component>
+21:6 $0</div>
+21:13 Component>
+23:7 $0</div>
+23:15 Component>
+27:23 $0</List>
+36:6 $0</List>
+40:23 $0</List>
+44:4 $0</p>
+44:27 List>
+
+=== 155 packages/svelte2tsx/test/htmlx2jsx/samples/style-directive/input.svelte	tag-close.txt
+0:21 $0</div>
+1:24 $0</div>
+2:25 $0</div>
+3:26 $0</div>
+4:25 $0</div>
+5:23 $0</div>
+6:32 $0</div>
+7:30 $0</div>
+8:32 $0</div>
+9:38 $0</div>
+10:39 $0</div>
+
+=== 34 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-boundary.v5/input.svelte	tag-close.txt
+3:11 $0</p>
+3:23 svelte:boundary>
+
+=== 349 packages/svelte2tsx/test/htmlx2jsx/samples/svelte-fragment/input.svelte	tag-close.txt
+0:11 $0</Component>
+1:21 $0</svelte:fragment>
+2:11 $0</p>
+2:15 svelte:fragment>
+3:6 Component>
+5:34 $0</svelte:fragment>
+6:11 $0</p>
+6:15 svelte:fragment>
+7:6 Component>
+10:11 $0</Component>
+11:43 $0</svelte:fragment>
+12:11 $0</p>
+12:24 svelte:fragment>
+13:6 Component>
+15:56 $0</svelte:fragment>
+16:11 $0</p>
+16:24 svelte:fragment>
+17:6 Component>
+
+=== 55 packages/svelte2tsx/test/htmlx2jsx/samples/sveltehead-title/input.svelte	tag-close.txt
+0:13 $0</svelte:head>
+1:8 $0</title>
+1:14 svelte:head>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/sveltekit-anchor-attrs/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/svg-attributes/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/tokens-not-allowed-in-jsx/input.svelte	tag-close.txt
+
+=== 174 packages/svelte2tsx/test/htmlx2jsx/samples/transition-animate-fallbacks/input.svelte	tag-close.txt
+1:20 $0</h1>
+2:20 $0</h1>
+3:19 $0</h1>
+4:21 $0</h1>
+5:21 $0</h1>
+6:20 $0</h1>
+8:12 $0</h1>
+9:13 $0</h1>
+11:17 $0</h1>
+13:19 $0</h1>
+14:11 $0</h1>
+15:12 $0</h1>
+16:16 $0</h1>
+
+=== 39 packages/svelte2tsx/test/htmlx2jsx/samples/transition-bare/input.svelte	tag-close.txt
+0:21 $0</h1>
+1:13 $0</h1>
+2:14 $0</h1>
+
+=== 14 packages/svelte2tsx/test/htmlx2jsx/samples/transition-modifiers/input.svelte	tag-close.txt
+0:28 $0</div>
+
+=== 65 packages/svelte2tsx/test/htmlx2jsx/samples/transition-params/input.svelte	tag-close.txt
+0:46 $0</h1>
+1:38 $0</h1>
+2:39 $0</h1>
+3:41 $0</h1>
+4:41 $0</h1>
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/htmlx2jsx/samples/void-elements/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/action-directive/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/component-props/input.svelte	tag-close.txt
+
+=== 138 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	tag-close.txt
+1:5 $0</li>
+5:5 $0</li>
+9:5 $0</li>
+13:5 $0</li>
+13:11 $0</span>
+13:17 li>
+17:5 $0</li>
+17:11 $0</span>
+17:17 li>
+21:4 $0</p>
+23:4 $0</p>
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/element-attributes/input.svelte	tag-close.txt
+
+=== 17 packages/svelte2tsx/test/sourcemaps/samples/event-binding/input.svelte	tag-close.txt
+1:47 $0</button>
+
+=== 0 packages/svelte2tsx/test/sourcemaps/samples/if-block/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/sourcemaps/samples/import-equal/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/sourcemaps/samples/property-shorthand/input.svelte	tag-close.txt
+0:16 $0</button>
+
+=== 12 packages/svelte2tsx/test/sourcemaps/samples/simple-element/input.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 20 packages/svelte2tsx/test/sourcemaps/samples/slot-let/input.svelte	tag-close.txt
+0:41 $0</Component>
+
+=== 44 packages/svelte2tsx/test/sourcemaps/samples/slots/input.svelte	tag-close.txt
+2:17 $0</slot>
+4:38 $0</slot>
+9:6 $0</slot>
+
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/$store-as-directive/input.svelte	tag-close.txt
+0:8 $0</script>
+14:1 $0</div>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/$store-assign/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/$store-inside-block-without-braces/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/$store-nested-declaration/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/$store-no-instance-only-module-script/input.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/$store-prop-init/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-none/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ast-offset-some/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 18 packages/svelte2tsx/test/svelte2tsx/samples/attributes-foreign-ns/input.svelte	tag-close.txt
+0:50 $0</element>
+
+=== 27 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	tag-close.txt
+0:8 $0</script>
+6:4 $0</p>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-assignment-$store/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/binding-group-store/input.svelte	tag-close.txt
+
+=== 167 packages/svelte2tsx/test/svelte2tsx/samples/circle-drawer-example/input.svelte	tag-close.txt
+8:8 $0</script>
+67:7 $0</style>
+101:22 $0</div>
+102:60 $0</button>
+102:66 div>
+103:78 $0</button>
+103:84 div>
+106:29 $0</svg>
+120:23 $0</div>
+121:5 $0</p>
+121:64 div>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/commented-out-script/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/comments-in-attributes.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-default-slot/input.svelte	tag-close.txt
+0:8 $0</script>
+3:5 $0</div>
+4:16 $0</slot>
+4:23 div>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-constant/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-dispatcher/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface-string-literals/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/component-events-interface/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/component-events-strictEvents/input.svelte	tag-close.txt
+0:21 $0</script>
+7:17 $0</button>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/component-events-type/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 74 packages/svelte2tsx/test/svelte2tsx/samples/component-multiple-slots/input.svelte	tag-close.txt
+0:8 $0</script>
+5:5 $0</div>
+6:16 $0</slot>
+6:23 div>
+7:34 div>
+8:31 div>
+
+=== 31 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-interface/input.svelte	tag-close.txt
+0:18 $0</script>
+12:5 $0</div>
+
+=== 31 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-$$slot-type/input.svelte	tag-close.txt
+0:18 $0</script>
+12:5 $0</div>
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-crazy-attributes/input.svelte	tag-close.txt
+0:8 $0</script>
+3:5 $0</div>
+4:42 $0</slot>
+4:49 div>
+
+=== 76 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-fallback/input.svelte	tag-close.txt
+0:6 $0</slot>
+0:11 $0</div>
+0:29 slot>
+1:33 $0</slot>
+2:7 $0</p>
+2:17 slot>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-forward-with-props/input.svelte	tag-close.txt
+0:71 $0</Parent>
+
+=== 45 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	tag-close.txt
+1:20 $0</slot>
+3:31 $0</slot>
+6:30 $0</slot>
+
+=== 30 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-each/input.svelte	tag-close.txt
+1:19 $0</slot>
+4:28 $0</slot>
+
+=== 59 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward-named-slot/input.svelte	tag-close.txt
+0:11 $0</Component>
+1:24 $0</div>
+2:20 div>
+3:6 Component>
+
+=== 20 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-let-forward/input.svelte	tag-close.txt
+0:57 $0</Component>
+
+=== 35 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	tag-close.txt
+2:18 $0</slot>
+6:17 $0</Component>
+
+=== 54 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-no-space/input.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</div>
+4:17 $0</Test>
+4:21 div>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-object-key/input.svelte	tag-close.txt
+1:115 $0</slot>
+
+=== 15 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-var-shadowing/input.svelte	tag-close.txt
+1:20 $0</slot>
+
+=== 14 packages/svelte2tsx/test/svelte2tsx/samples/component-with-documentation/input.svelte	tag-close.txt
+2:6 $0</main>
+
+=== 15 packages/svelte2tsx/test/svelte2tsx/samples/component-with-indented-multiline-documentation/input.svelte	tag-close.txt
+15:6 $0</main>
+
+=== 14 packages/svelte2tsx/test/svelte2tsx/samples/component-with-multiline-documentation/input.svelte	tag-close.txt
+9:6 $0</main>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	tag-close.txt
+0:17 $0</button>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/custom-css-properties-with-$store/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/debug-block/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/doctype-script/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/editing-mustache/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/event-and-forwarded-event/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-multi/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component-with-props/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-component/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-element/input.svelte	tag-close.txt
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/event-bubble-svelte-element/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events-alias/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatcher-events/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/event-dispatchers/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/export-class/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/export-const-array-destructuring/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/export-const-object-destructuring/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/export-list-runes.v5/input.svelte	tag-close.txt
+2:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/export-list/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/generics-attribute.v5/input.svelte	tag-close.txt
+0:59 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/import-leading-comment/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/import-single-quote/input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 33 packages/svelte2tsx/test/svelte2tsx/samples/imports-module-instance/input.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/js-jsdoc-before-first-import/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-runes.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-sveltekit-autotypes-runes.v5/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/jsdoc-various.v5/input.svelte	tag-close.txt
+0:21 $0</script>
+
+=== 33 packages/svelte2tsx/test/svelte2tsx/samples/module-snippet-component-instance-reference.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+4:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-script/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/nested-$-variables-template/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-destructured.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-not-$props-init.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id-spread.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/props-variable-and-$props.id.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/reactive-$store-destructuring/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/reactive-store-set/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports-runes.v5/input.svelte	tag-close.txt
+2:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/renamed-exports/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 33 packages/svelte2tsx/test/svelte2tsx/samples/rewrite-imports/input.svelte	tag-close.txt
+0:25 $0</script>
+9:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/runes-best-effort-types.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable-reserved-name.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/runes-bindable.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/runes-looking-like-stores.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/runes-only-export.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/runes-with-slots.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/runes.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/script-in-rawhtml/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 114 packages/svelte2tsx/test/svelte2tsx/samples/script-inside-head-after-toplevel-script/input.svelte	tag-close.txt
+0:5 $0</div>
+1:10 $0</script>
+1:36 div>
+4:8 $0</script>
+8:13 $0</svelte:head>
+10:41 $0</script>
+12:4 svelte:head>
+
+=== 32 packages/svelte2tsx/test/svelte2tsx/samples/script-style-like-component/input.svelte	tag-close.txt
+0:8 $0</script>
+4:8 $0</Script>
+
+=== 32 packages/svelte2tsx/test/svelte2tsx/samples/script-tag-in-style-comment-with-real-script/input.svelte	tag-close.txt
+0:7 $0</style>
+4:18 $0</script>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/script-with-src/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/self-closing-component/input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 12 packages/svelte2tsx/test/svelte2tsx/samples/single-element/input.svelte	tag-close.txt
+0:4 $0</h1>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/slot-bind-this/input.svelte	tag-close.txt
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/snippet-instance-script.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 146 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+4:18 $0</script>
+10:9 $0</div>
+14:9 $0</div>
+18:9 $0</div>
+22:9 $0</div>
+30:9 $0</div>
+34:9 $0</div>
+38:9 $0</div>
+51:9 $0</div>
+
+=== 44 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-2.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+6:9 $0</div>
+10:9 $0</div>
+
+=== 59 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-4.v5/input.svelte	tag-close.txt
+0:25 $0</script>
+4:8 $0</script>
+9:9 $0</div>
+21:5 $0</h1>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-5.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-6.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+
+=== 33 packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-7.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+4:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/store-derived-import/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 71 packages/svelte2tsx/test/svelte2tsx/samples/store-destructuring/input.svelte	tag-close.txt
+0:8 $0</script>
+5:3 $0</p>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+9:3 $0</p>
+
+=== 57 packages/svelte2tsx/test/svelte2tsx/samples/store-from-module/input.svelte	tag-close.txt
+0:25 $0</script>
+6:8 $0</script>
+11:3 $0</p>
+12:3 $0</p>
+
+=== 49 packages/svelte2tsx/test/svelte2tsx/samples/store-import/input.svelte	tag-close.txt
+0:8 $0</script>
+6:3 $0</p>
+7:3 $0</p>
+8:3 $0</p>
+
+=== 124 packages/svelte2tsx/test/svelte2tsx/samples/store-property-access/input.svelte	tag-close.txt
+0:8 $0</script>
+12:3 $0</p>
+13:3 $0</p>
+14:3 $0</p>
+15:3 $0</p>
+16:3 $0</p>
+17:3 $0</p>
+18:3 $0</p>
+19:3 $0</p>
+20:3 $0</p>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/stores-looking-like-runes/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 0 packages/svelte2tsx/test/svelte2tsx/samples/stores-mustache/input.svelte	tag-close.txt
+
+=== 15 packages/svelte2tsx/test/svelte2tsx/samples/style-after-selfclosing-iframe/input.svelte	tag-close.txt
+1:7 $0</style>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute-bare/input.svelte	tag-close.txt
+0:14 $0</style>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/style-attribute/input.svelte	tag-close.txt
+0:24 $0</style>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/style-in-script/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 32 packages/svelte2tsx/test/svelte2tsx/samples/style-tag-in-script-comment-with-real-style/input.svelte	tag-close.txt
+0:18 $0</script>
+4:7 $0</style>
+
+=== 15 packages/svelte2tsx/test/svelte2tsx/samples/style/input.svelte	tag-close.txt
+0:7 $0</style>
+
+=== 41 packages/svelte2tsx/test/svelte2tsx/samples/svelte-element/input.svelte	tag-close.txt
+0:8 $0</script>
+7:27 $0</svelte:element>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/svelte-self-forward-event/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune-no-changes.v5/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes-$props-rune.v5/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/sveltekit-autotypes/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-$$Props-interface-only-props/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 43 packages/svelte2tsx/test/svelte2tsx/samples/ts-declaration-tag.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+14:7 $0</p>
+15:9 $0</div>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed-non-literal/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	tag-close.txt
+0:25 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	tag-close.txt
+1:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 28 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h1>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-generics.v5/input.svelte	tag-close.txt
+0:31 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-1.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+4:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-2.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+4:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-4.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-5.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+4:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-6.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-7.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+3:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-8.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+3:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-1.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-10.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-12.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-13.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+6:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-14.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+5:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-15.v5/input.svelte	tag-close.txt
+0:15 $0</script>
+3:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-2.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-3.v5/input.svelte	tag-close.txt
+0:25 $0</script>
+5:47 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-4.v5/input.svelte	tag-close.txt
+0:25 $0</script>
+4:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-5.v5/input.svelte	tag-close.txt
+0:25 $0</script>
+4:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-6.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-7.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-8.v5/input.svelte	tag-close.txt
+0:53 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-9.v5/input.svelte	tag-close.txt
+0:53 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-with-slot.v5/input.svelte	tag-close.txt
+0:31 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/ts-type-assertion/input.svelte	tag-close.txt
+0:35 $0</script>
+4:19 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 31 packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-containing-tag.v5/input.svelte	tag-close.txt
+0:5 $0</div>
+1:6 div>
+3:8 div>
+
+=== 28 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots-script/input.svelte	tag-close.txt
+0:8 $0</script>
+5:4 $0</h1>
+
+=== 24 packages/svelte2tsx/test/svelte2tsx/samples/uses-$$slots/input.svelte	tag-close.txt
+0:4 $0</h1>
+1:4 $0</h1>
+
+=== 17 packages/svelte2tsx/test/svelte2tsx/samples/uses-$property/input.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 34 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-assignment-operators/input.svelte	tag-close.txt
+0:8 $0</script>
+24:42 $0</button>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-increments/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store-with-unary-operators/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 49 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components-let-forward/input.svelte	tag-close.txt
+1:22 $0</svelte:self>
+5:48 $0</svelte:component>
+
+=== 114 packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	tag-close.txt
+3:49 $0</svelte:component>
+4:8 $0</h1>
+4:17 svelte:component>
+8:13 $0</svelte:head>
+9:8 $0</h1>
+9:12 svelte:head>
+

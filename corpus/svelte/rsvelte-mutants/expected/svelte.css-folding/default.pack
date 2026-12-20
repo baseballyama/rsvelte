@@ -1,0 +1,227 @@
+# rsvelte pack 1
+=== 2 animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	folding.json
+[]
+=== 2 animotion/bind-sum/bind_invalid_expression/1aebddc9b32ae8b0.svelte	folding.json
+[]
+=== 2 animotion/const-at-root/const_tag_invalid_placement/b399d6e564b0e75d.svelte	folding.json
+[]
+=== 2 animotion/const-at-root/const_tag_invalid_placement/fbdc205b3b1919c1.svelte	folding.json
+[]
+=== 2 animotion/drop-close/block_unclosed/257243e1793b9e85.svelte	folding.json
+[]
+=== 2 animotion/drop-close/block_unclosed/3b318146e67b6801.svelte	folding.json
+[]
+=== 2 animotion/drop-close/block_unclosed/66eeea51011c5566.svelte	folding.json
+[]
+=== 2 animotion/drop-close/block_unclosed/bb8e0555be00a0a9.svelte	folding.json
+[]
+=== 2 animotion/drop-close/block_unclosed/bc3529d510fb02f9.svelte	folding.json
+[]
+=== 2 animotion/drop-close/element_unclosed/298b13dadbbb1994.svelte	folding.json
+[]
+=== 2 animotion/drop-close/element_unclosed/4b1c8b9edfc6e77f.svelte	folding.json
+[]
+=== 33 animotion/duplicate-attribute/attribute_duplicate/0a8d05b68f7173bc.svelte	folding.json
+[{"startLine":164,"endLine":165}]
+=== 2 animotion/duplicate-attribute/attribute_duplicate/179533f38d9f3bee.svelte	folding.json
+[]
+=== 2 animotion/duplicate-attribute/attribute_duplicate/37a8468299cb0fbf.svelte	folding.json
+[]
+=== 2 animotion/duplicate-attribute/attribute_duplicate/4881734dd963ad28.svelte	folding.json
+[]
+=== 2 animotion/duplicate-attribute/attribute_duplicate/a97fd4980c668486.svelte	folding.json
+[]
+=== 289 animotion/duplicate-attribute/attribute_duplicate/c59c7906f2eac7f3.svelte	folding.json
+[{"startLine":144,"endLine":201},{"startLine":158,"endLine":162},{"startLine":159,"endLine":161},{"startLine":165,"endLine":187},{"startLine":172,"endLine":173},{"startLine":176,"endLine":186},{"startLine":190,"endLine":200},{"startLine":193,"endLine":194},{"startLine":197,"endLine":199}]
+=== 2 animotion/open-expression/expected_token/04a37a070739638b.svelte	folding.json
+[]
+=== 2 animotion/open-expression/expected_token/4e279d268823aae0.svelte	folding.json
+[]
+=== 2 animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	folding.json
+[]
+=== 2 animotion/open-expression/js_parse_error/bf2dfbcca3b401fb.svelte	folding.json
+[]
+=== 2 animotion/rune-in-template/state_invalid_placement/42391e3708aa7376.svelte	folding.json
+[]
+=== 2 animotion/rune-in-template/state_invalid_placement/db5c203aaf8c5ef6.svelte	folding.json
+[]
+=== 2 animotion/script-twice/script_duplicate/10566a228261770d.svelte	folding.json
+[]
+=== 2 animotion/script-twice/script_duplicate/6b7b9879b366a353.svelte	folding.json
+[]
+=== 2 animotion/swap-close/expected_token/41b1591f38d47f2f.svelte	folding.json
+[]
+=== 2 animotion/swap-close/expected_token/6aca7567d443f784.svelte	folding.json
+[]
+=== 2 animotion/swap-close/expected_token/72d2e2ad3b4a8060.svelte	folding.json
+[]
+=== 2 animotion/swap-close/expected_token/f82b6982cba413c7.svelte	folding.json
+[]
+=== 2 attractions/duplicate-attribute/attribute_duplicate/5ff1e1e04aad50be.svelte	folding.json
+[]
+=== 2 attractions/duplicate-attribute/attribute_duplicate/aa679f9a03e81487.svelte	folding.json
+[]
+=== 2 attractions/duplicate-attribute/attribute_duplicate/d3a4439dd06d6ad5.svelte	folding.json
+[]
+=== 2 attractions/swap-close/expected_token/bc5f2234497403b0.svelte	folding.json
+[]
+=== 2 bits-ui/bind-sum/attribute_invalid_name/06880dae52249363.svelte	folding.json
+[]
+=== 2 bits-ui/bind-sum/attribute_invalid_name/5591bc9ac0badcba.svelte	folding.json
+[]
+=== 2 bits-ui/bind-sum/expected_token/f1c641d58729022f.svelte	folding.json
+[]
+=== 2 bits-ui/drop-close/block_unclosed/04a0cecbbef640d1.svelte	folding.json
+[]
+=== 2 bits-ui/drop-close/block_unclosed/0c0c1f0cf4f5aab0.svelte	folding.json
+[]
+=== 2 bits-ui/drop-close/block_unclosed/52d8f12f9f89e4b2.svelte	folding.json
+[]
+=== 2 bits-ui/drop-close/block_unclosed/53b47a9ebb0d59b8.svelte	folding.json
+[]
+=== 2 bits-ui/drop-close/block_unclosed/edb20c83971d75fc.svelte	folding.json
+[]
+=== 2 bits-ui/drop-close/expected_token/7152e920ef7ae04b.svelte	folding.json
+[]
+=== 2 bits-ui/drop-close/expected_token/9f40e77af21cc25d.svelte	folding.json
+[]
+=== 2 bits-ui/duplicate-attribute/attribute_duplicate/00775f1dd4da52f1.svelte	folding.json
+[]
+=== 2 bits-ui/duplicate-attribute/attribute_duplicate/741147987ead288f.svelte	folding.json
+[]
+=== 2 bits-ui/duplicate-attribute/attribute_duplicate/b47955a9b98ec15a.svelte	folding.json
+[]
+=== 2 bits-ui/duplicate-attribute/attribute_duplicate/c1c2a259a99bfce6.svelte	folding.json
+[]
+=== 321 bits-ui/duplicate-attribute/attribute_duplicate/f4f6da9a10d043e2.svelte	folding.json
+[{"startLine":301,"endLine":305},{"startLine":308,"endLine":331},{"startLine":318,"endLine":330},{"startLine":334,"endLine":357},{"startLine":344,"endLine":356},{"startLine":360,"endLine":383},{"startLine":370,"endLine":382},{"startLine":386,"endLine":409},{"startLine":396,"endLine":408},{"startLine":411,"endLine":413}]
+=== 2 bits-ui/rune-in-template/expected_token/dc16ebc7943acc57.svelte	folding.json
+[]
+=== 2 bits-ui/rune-in-template/expected_token/ece97342cd6fa900.svelte	folding.json
+[]
+=== 2 bits-ui/swap-close/expected_token/1b7b7ce7f43051af.svelte	folding.json
+[]
+=== 2 bits-ui/swap-close/expected_token/2bd46aed566d11bc.svelte	folding.json
+[]
+=== 2 bits-ui/swap-close/expected_token/32c51c45000f5b2a.svelte	folding.json
+[]
+=== 2 bits-ui/swap-close/expected_token/c4fb13497ae43160.svelte	folding.json
+[]
+=== 2 cnblocks/drop-close/element_invalid_closing_tag/7bafc6617a5157e6.svelte	folding.json
+[]
+=== 2 cnblocks/drop-close/element_invalid_closing_tag/fce097ac761af9df.svelte	folding.json
+[]
+=== 2 cnblocks/drop-close/unexpected_eof/0c3e1a6ec645c96d.svelte	folding.json
+[]
+=== 2 cnblocks/drop-close/unexpected_eof/23b79150accab06b.svelte	folding.json
+[]
+=== 2 cnblocks/duplicate-attribute/expected_token/13ac5e85dcdb0ab7.svelte	folding.json
+[]
+=== 2 cnblocks/duplicate-attribute/expected_token/1ffa51762f62b706.svelte	folding.json
+[]
+=== 2 cnblocks/duplicate-attribute/expected_token/7a556e431c90630e.svelte	folding.json
+[]
+=== 2 cnblocks/duplicate-attribute/expected_token/974dfe20e053c714.svelte	folding.json
+[]
+=== 2 cnblocks/duplicate-attribute/expected_token/a22d6c3178e84aac.svelte	folding.json
+[]
+=== 2 cnblocks/script-twice/js_parse_error/5556caa365c1a1d9.svelte	folding.json
+[]
+=== 2 cnblocks/script-twice/js_parse_error/d18921f6ddf6dbf3.svelte	folding.json
+[]
+=== 2 edra/duplicate-attribute/attribute_duplicate/9c4d455d8348b5f1.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/5b0c8da3d20fe1a9.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/drop-close/svelte_meta_invalid_placement/f07052f296a83c32.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/2cc474032a381180.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/95f644cb0ac55354.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/b214083851676a5c.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/ba965b44a8b21b2d.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/attribute_duplicate/beaec40f4153cde7.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/declaration_duplicate/c83689e9c0d7cc37.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/13ea2106dfb5027e.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/duplicate-attribute/transition_duplicate/5b60fbfa5f089339.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/rune-in-template/svelte_options_invalid_customelement/9885ce99e4c41e74.svelte	folding.json
+[]
+=== 2 eslint-plugin-svelte/swap-close/expected_token/a9278f39f5409db0.svelte	folding.json
+[]
+=== 2 flowbite-svelte/bind-sum/illegal_element_attribute/d373cfe71c3a6c7c.svelte	folding.json
+[]
+=== 2 flowbite-svelte/duplicate-attribute/transition_duplicate/69f152299ced34d9.svelte	folding.json
+[]
+=== 211 joy-of-code/bind-sum/illegal_element_attribute/347b4013f7479821.svelte	folding.json
+[{"startLine":32,"endLine":54},{"startLine":49,"endLine":53},{"startLine":57,"endLine":79},{"startLine":62,"endLine":73},{"startLine":67,"endLine":68},{"startLine":71,"endLine":72},{"startLine":76,"endLine":78}]
+=== 2 language-tools/drop-close/block_unclosed/43bd7f768610379b.svelte	folding.json
+[]
+=== 2 language-tools/drop-close/block_unclosed/ebc798d0bcf81db0.svelte	folding.json
+[]
+=== 2 language-tools/drop-close/element_invalid_closing_tag/a5ca1f1b91573063.svelte	folding.json
+[]
+=== 2 language-tools/duplicate-attribute/animation_duplicate/1ba73d2c465732ff.svelte	folding.json
+[]
+=== 2 language-tools/duplicate-attribute/animation_duplicate/b0d71e2b6a1ed6ee.svelte	folding.json
+[]
+=== 2 language-tools/duplicate-attribute/attribute_duplicate/492063be357dc570.svelte	folding.json
+[]
+=== 2 language-tools/duplicate-attribute/attribute_duplicate/a0983945ad9573b4.svelte	folding.json
+[]
+=== 2 language-tools/duplicate-attribute/declaration_duplicate/14a274839779d4b7.svelte	folding.json
+[]
+=== 2 language-tools/duplicate-attribute/declaration_duplicate/f2387ee60051463c.svelte	folding.json
+[]
+=== 2 layerchart/drop-close/svelte_meta_invalid_placement/541d4997192da810.svelte	folding.json
+[]
+=== 2 originui-svelte/drop-close/svelte_meta_invalid_placement/d2e0fd2ece014682.svelte	folding.json
+[]
+=== 2 shadcn-svelte/bind-sum/expected_token/ea39f15a51c4a775.svelte	folding.json
+[]
+=== 96 svar-core/drop-close/svelte_meta_invalid_placement/5b881f08a9559cbd.svelte	folding.json
+[{"startLine":26,"endLine":328},{"startLine":331,"endLine":340},{"startLine":346,"endLine":347}]
+=== 96 svar-core/drop-close/svelte_meta_invalid_placement/5e682366181f7c35.svelte	folding.json
+[{"startLine":26,"endLine":313},{"startLine":316,"endLine":325},{"startLine":331,"endLine":332}]
+=== 2 svelte-bits/drop-close/svelte_meta_invalid_placement/d491bbb413e9d28f.svelte	folding.json
+[]
+=== 2 svelte-eslint-parser/drop-close/tag_invalid_placement/aed3d470dae0873b.svelte	folding.json
+[]
+=== 2 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/d3c6daadd11cfea8.svelte	folding.json
+[]
+=== 2 svelte-eslint-parser/duplicate-attribute/declaration_duplicate/da8d54d13a6ba686.svelte	folding.json
+[]
+=== 2 svelte/drop-close/element_invalid_closing_tag/4f9ef3d5db8771f5.svelte	folding.json
+[]
+=== 2 svelte/drop-close/element_invalid_closing_tag/87cd4e17776319cc.svelte	folding.json
+[]
+=== 2 svelte/drop-close/element_invalid_closing_tag/ac13a599d66140ab.svelte	folding.json
+[]
+=== 2 svelte/drop-close/element_invalid_closing_tag/c638d1ba9ae7923f.svelte	folding.json
+[]
+=== 2 svelte/drop-close/js_parse_error/8ba02cb57beef12d.svelte	folding.json
+[]
+=== 2 svelte/drop-close/node_invalid_placement/57677e348b5302b3.svelte	folding.json
+[]
+=== 2 svelte/drop-close/svelte_meta_invalid_placement/da76a605eaf94d39.svelte	folding.json
+[]
+=== 2 svelte/duplicate-attribute/attribute_duplicate/102b73aa6481d468.svelte	folding.json
+[]
+=== 2 svelte/duplicate-attribute/attribute_duplicate/4bbd3e078729b0e5.svelte	folding.json
+[]
+=== 2 svelte/duplicate-attribute/attribute_duplicate/783f314da31e52c7.svelte	folding.json
+[]
+=== 2 svelte/duplicate-attribute/attribute_duplicate/f90ee7029ad30d7f.svelte	folding.json
+[]
+=== 2 svelte/rune-in-template/svelte_options_invalid_attribute_value/3192d662d0ff7a0c.svelte	folding.json
+[]
+=== 2 svelte/rune-in-template/svelte_options_invalid_attribute_value/e9c2fb78b09368dc.svelte	folding.json
+[]
+=== 2 svelte/rune-in-template/svelte_options_invalid_customelement/d283efd45d300c0f.svelte	folding.json
+[]

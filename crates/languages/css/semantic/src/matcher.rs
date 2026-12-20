@@ -1,7 +1,8 @@
 //! Selector matching against an element model owned by the embedding language.
 
 use rsvelte_stylesheet_syntax::syntax_tree::{
-    AttributeOperator, Combinator, ComplexSelector, RelativeSelector, RuleIdentifier, Simple,
+    AttributeOperator, Combinator, ComplexSelector, Matcher, RelativeSelector, RuleIdentifier,
+    Simple,
 };
 
 mod global;
@@ -391,7 +392,9 @@ fn compound<E: Element>(source_text: &str, rel: &RelativeSelector, el: E) -> Mat
                 insensitive,
                 ..
             } => match matcher {
-                Some((operator, value)) => el.attribute_matches(
+                Some(Matcher {
+                    operator, value, ..
+                }) => el.attribute_matches(
                     el.text(source_text, *name),
                     *operator,
                     el.text(source_text, *value),

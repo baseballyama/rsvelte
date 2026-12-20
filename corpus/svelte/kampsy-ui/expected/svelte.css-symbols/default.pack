@@ -1,0 +1,363 @@
+# rsvelte pack 1
+=== 2 src/docs/ui/analytics/analytics.svelte	symbols.json
+[]
+=== 2 src/docs/ui/aside.svelte	symbols.json
+[]
+=== 2 src/docs/ui/hr.svelte	symbols.json
+[]
+=== 2 src/docs/ui/linkH2.svelte	symbols.json
+[]
+=== 2 src/docs/ui/mobileNavmenu.svelte	symbols.json
+[]
+=== 2 src/docs/ui/roundedCode.svelte	symbols.json
+[]
+=== 2 src/docs/ui/row.svelte	symbols.json
+[]
+=== 2 src/docs/ui/shell.svelte	symbols.json
+[]
+=== 2 src/lib/avatar/avatar-group.svelte	symbols.json
+[]
+=== 2 src/lib/avatar/avatar-with-icon.svelte	symbols.json
+[]
+=== 2 src/lib/avatar/avatar.svelte	symbols.json
+[]
+=== 2 src/lib/badge/badge.svelte	symbols.json
+[]
+=== 2 src/lib/button/button.svelte	symbols.json
+[]
+=== 2 src/lib/calendar/calendar.svelte	symbols.json
+[]
+=== 2 src/lib/calendar/weekday.svelte	symbols.json
+[]
+=== 2 src/lib/checkbox/checkbox.svelte	symbols.json
+[]
+=== 2 src/lib/choicebox/group.svelte	symbols.json
+[]
+=== 2 src/lib/choicebox/item.svelte	symbols.json
+[]
+=== 2 src/lib/code/codeSnip.svelte	symbols.json
+[]
+=== 2 src/lib/collapse/collapseCode.svelte	symbols.json
+[]
+=== 2 src/lib/collapse/content.svelte	symbols.json
+[]
+=== 2 src/lib/collapse/item.svelte	symbols.json
+[]
+=== 2 src/lib/collapse/root.svelte	symbols.json
+[]
+=== 2 src/lib/collapse/trigger.svelte	symbols.json
+[]
+=== 2 src/lib/copyButton/copy-button.svelte	symbols.json
+[]
+=== 2 src/lib/description/description.svelte	symbols.json
+[]
+=== 2 src/lib/emptyState/root.svelte	symbols.json
+[]
+=== 2 src/lib/error/error.svelte	symbols.json
+[]
+=== 2 src/lib/icons/accessibility.svelte	symbols.json
+[]
+=== 2 src/lib/icons/arrow-circle-up.svelte	symbols.json
+[]
+=== 2 src/lib/icons/arrow-left.svelte	symbols.json
+[]
+=== 2 src/lib/icons/arrow-right.svelte	symbols.json
+[]
+=== 2 src/lib/icons/arrow-up-right.svelte	symbols.json
+[]
+=== 2 src/lib/icons/arrow-up.svelte	symbols.json
+[]
+=== 2 src/lib/icons/asterisk.svelte	symbols.json
+[]
+=== 2 src/lib/icons/calendar.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chart-bar-peak.svelte	symbols.json
+[]
+=== 2 src/lib/icons/check-circle.svelte	symbols.json
+[]
+=== 2 src/lib/icons/check-square-fill.svelte	symbols.json
+[]
+=== 2 src/lib/icons/check-square.svelte	symbols.json
+[]
+=== 2 src/lib/icons/check.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chevron-down-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chevron-down.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chevron-left-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chevron-left.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chevron-right-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chevron-right.svelte	symbols.json
+[]
+=== 2 src/lib/icons/chevron-up-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/copy.svelte	symbols.json
+[]
+=== 2 src/lib/icons/cpu.svelte	symbols.json
+[]
+=== 2 src/lib/icons/cross.svelte	symbols.json
+[]
+=== 2 src/lib/icons/device-alternate.svelte	symbols.json
+[]
+=== 2 src/lib/icons/error.svelte	symbols.json
+[]
+=== 2 src/lib/icons/grid-square.svelte	symbols.json
+[]
+=== 2 src/lib/icons/hook.svelte	symbols.json
+[]
+=== 2 src/lib/icons/information-fill-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/information.svelte	symbols.json
+[]
+=== 2 src/lib/icons/link-external.svelte	symbols.json
+[]
+=== 2 src/lib/icons/link.svelte	symbols.json
+[]
+=== 2 src/lib/icons/list-unordered.svelte	symbols.json
+[]
+=== 2 src/lib/icons/loader-circle.svelte	symbols.json
+[]
+=== 2 src/lib/icons/lock-closed-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/lock-closed.svelte	symbols.json
+[]
+=== 2 src/lib/icons/lock-open-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/lock-open.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-bitbucket-color.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-facebook.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-geist.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-github.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-gitlab.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-slack-color.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-twitter-x-small.svelte	symbols.json
+[]
+=== 2 src/lib/icons/logo-twitter-x.svelte	symbols.json
+[]
+=== 2 src/lib/icons/magnifying-glass.svelte	symbols.json
+[]
+=== 2 src/lib/icons/menu-alt.svelte	symbols.json
+[]
+=== 2 src/lib/icons/minus.svelte	symbols.json
+[]
+=== 2 src/lib/icons/moon.svelte	symbols.json
+[]
+=== 2 src/lib/icons/more-horizontal.svelte	symbols.json
+[]
+=== 2 src/lib/icons/rotate-counter-clockwise.svelte	symbols.json
+[]
+=== 2 src/lib/icons/shield-check.svelte	symbols.json
+[]
+=== 2 src/lib/icons/shield-globe.svelte	symbols.json
+[]
+=== 2 src/lib/icons/shield.svelte	symbols.json
+[]
+=== 2 src/lib/icons/star-fill.svelte	symbols.json
+[]
+=== 2 src/lib/icons/star.svelte	symbols.json
+[]
+=== 2 src/lib/icons/sun.svelte	symbols.json
+[]
+=== 2 src/lib/icons/user-plus.svelte	symbols.json
+[]
+=== 2 src/lib/icons/warning.svelte	symbols.json
+[]
+=== 2 src/lib/icons/webhook.svelte	symbols.json
+[]
+=== 2 src/lib/input/input.svelte	symbols.json
+[]
+=== 2 src/lib/input/searchInput.svelte	symbols.json
+[]
+=== 2 src/lib/keyboardInput/group.svelte	symbols.json
+[]
+=== 2 src/lib/keyboardInput/root.svelte	symbols.json
+[]
+=== 2 src/lib/menu/button.svelte	symbols.json
+[]
+=== 2 src/lib/menu/content.svelte	symbols.json
+[]
+=== 2 src/lib/menu/item.svelte	symbols.json
+[]
+=== 2 src/lib/menu/link.svelte	symbols.json
+[]
+=== 2 src/lib/menu/root.svelte	symbols.json
+[]
+=== 2 src/lib/modal/action.svelte	symbols.json
+[]
+=== 522 src/lib/modal/body.svelte	symbols.json
+[{"name":"@media (max-width: 768px)","containerName":"style","range":{"start":{"line":36,"character":1},"end":{"line":40,"character":2}}},{"name":".modal-body","containerName":"style","range":{"start":{"line":37,"character":2},"end":{"line":39,"character":3}}},{"name":"@media (min-width: 1024px)","containerName":"style","range":{"start":{"line":42,"character":1},"end":{"line":46,"character":2}}},{"name":".modal-body","containerName":"style","range":{"start":{"line":43,"character":2},"end":{"line":45,"character":3}}}]
+=== 2 src/lib/modal/content.svelte	symbols.json
+[]
+=== 2 src/lib/modal/footer.svelte	symbols.json
+[]
+=== 2 src/lib/modal/header.svelte	symbols.json
+[]
+=== 2 src/lib/modal/root.svelte	symbols.json
+[]
+=== 2 src/lib/modal/subtitle.svelte	symbols.json
+[]
+=== 2 src/lib/modal/title.svelte	symbols.json
+[]
+=== 2 src/lib/note/note.svelte	symbols.json
+[]
+=== 2 src/lib/pagination/pagination.svelte	symbols.json
+[]
+=== 2 src/lib/progress/progress.svelte	symbols.json
+[]
+=== 2 src/lib/projectBanner/banner.svelte	symbols.json
+[]
+=== 2 src/lib/select/content.svelte	symbols.json
+[]
+=== 2 src/lib/select/item.svelte	symbols.json
+[]
+=== 2 src/lib/select/root.svelte	symbols.json
+[]
+=== 2 src/lib/select/trigger.svelte	symbols.json
+[]
+=== 2 src/lib/select/value.svelte	symbols.json
+[]
+=== 2 src/lib/showMore/showMore.svelte	symbols.json
+[]
+=== 2 src/lib/snippet/snippet.svelte	symbols.json
+[]
+=== 2 src/lib/spinner/spinner.svelte	symbols.json
+[]
+=== 2 src/lib/splitButton/button.svelte	symbols.json
+[]
+=== 2 src/lib/splitButton/content.svelte	symbols.json
+[]
+=== 2 src/lib/splitButton/item.svelte	symbols.json
+[]
+=== 2 src/lib/splitButton/root.svelte	symbols.json
+[]
+=== 2 src/lib/statusDot/statusDot.svelte	symbols.json
+[]
+=== 2 src/lib/switch/control.svelte	symbols.json
+[]
+=== 2 src/lib/switch/root.svelte	symbols.json
+[]
+=== 2 src/lib/table/body.svelte	symbols.json
+[]
+=== 2 src/lib/table/caption.svelte	symbols.json
+[]
+=== 2 src/lib/table/cell.svelte	symbols.json
+[]
+=== 2 src/lib/table/col.svelte	symbols.json
+[]
+=== 2 src/lib/table/colgroup.svelte	symbols.json
+[]
+=== 2 src/lib/table/footer.svelte	symbols.json
+[]
+=== 2 src/lib/table/head.svelte	symbols.json
+[]
+=== 2 src/lib/table/header.svelte	symbols.json
+[]
+=== 2 src/lib/table/row.svelte	symbols.json
+[]
+=== 2 src/lib/table/table.svelte	symbols.json
+[]
+=== 2 src/lib/tabs/tabs.svelte	symbols.json
+[]
+=== 2 src/lib/text/text.svelte	symbols.json
+[]
+=== 2 src/lib/text/textGradient.svelte	symbols.json
+[]
+=== 2 src/lib/textarea/textarea.svelte	symbols.json
+[]
+=== 2 src/lib/themeSwitcher/themeSwitcher.svelte	symbols.json
+[]
+=== 2 src/lib/toggle/toggle.svelte	symbols.json
+[]
+=== 2 src/lib/tooltip/tooltip.svelte	symbols.json
+[]
+=== 2 src/routes/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/+page.svelte	symbols.json
+[]
+=== 2 src/routes/avatar/+page.svelte	symbols.json
+[]
+=== 2 src/routes/badge/+page.svelte	symbols.json
+[]
+=== 2 src/routes/button/+page.svelte	symbols.json
+[]
+=== 2 src/routes/calendar/+page.svelte	symbols.json
+[]
+=== 2 src/routes/changelog/+page.svelte	symbols.json
+[]
+=== 2 src/routes/checkbox/+page.svelte	symbols.json
+[]
+=== 2 src/routes/choicebox/+page.svelte	symbols.json
+[]
+=== 2 src/routes/collapse/+page.svelte	symbols.json
+[]
+=== 2 src/routes/colors/+page.svelte	symbols.json
+[]
+=== 2 src/routes/copy-button/+page.svelte	symbols.json
+[]
+=== 2 src/routes/description/+page.svelte	symbols.json
+[]
+=== 2 src/routes/empty-state/+page.svelte	symbols.json
+[]
+=== 2 src/routes/error/+page.svelte	symbols.json
+[]
+=== 2 src/routes/feedback/+page.svelte	symbols.json
+[]
+=== 2 src/routes/input/+page.svelte	symbols.json
+[]
+=== 2 src/routes/installation/+page.svelte	symbols.json
+[]
+=== 2 src/routes/keyboard-input/+page.svelte	symbols.json
+[]
+=== 2 src/routes/menu/+page.svelte	symbols.json
+[]
+=== 2 src/routes/modal/+page.svelte	symbols.json
+[]
+=== 2 src/routes/note/+page.svelte	symbols.json
+[]
+=== 2 src/routes/pagination/+page.svelte	symbols.json
+[]
+=== 2 src/routes/progress/+page.svelte	symbols.json
+[]
+=== 2 src/routes/project-banner/+page.svelte	symbols.json
+[]
+=== 2 src/routes/radio/+page.svelte	symbols.json
+[]
+=== 2 src/routes/select/+page.svelte	symbols.json
+[]
+=== 2 src/routes/show-more/+page.svelte	symbols.json
+[]
+=== 2 src/routes/snippet/+page.svelte	symbols.json
+[]
+=== 2 src/routes/spinner/+page.svelte	symbols.json
+[]
+=== 2 src/routes/split-button/+page.svelte	symbols.json
+[]
+=== 2 src/routes/status-dot/+page.svelte	symbols.json
+[]
+=== 2 src/routes/switch/+page.svelte	symbols.json
+[]
+=== 2 src/routes/table/+page.svelte	symbols.json
+[]
+=== 2 src/routes/tabs/+page.svelte	symbols.json
+[]
+=== 2 src/routes/text/+page.svelte	symbols.json
+[]
+=== 2 src/routes/textarea/+page.svelte	symbols.json
+[]
+=== 2 src/routes/theme-switcher/+page.svelte	symbols.json
+[]
+=== 2 src/routes/toggle/+page.svelte	symbols.json
+[]
+=== 2 src/routes/tooltip/+page.svelte	symbols.json
+[]
