@@ -23,7 +23,8 @@ function $$render() {
   async () => {
     {
       const __rsvelte_component_0 = __rsvelte_component(Input);
-      const __rsvelte_element0 = new (__rsvelte_component_0)(__rsvelte_internals(), {
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
+        target: __sveltets_2_any(),
         props: {
           value,
         },

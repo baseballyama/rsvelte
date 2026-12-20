@@ -28,7 +28,8 @@ function $$render() {
       __rsvelte_ensure_snippet(link());
     }
     {
-      new (__rsvelte_component(Chart))(__rsvelte_internals(), {
+      new (__rsvelte_component(Chart))({
+        target: __sveltets_2_any(),
         props: {
           children: __rsvelte_children,
         },

@@ -144,3 +144,30 @@ fn typecheck_reads_a_generics_list_that_closes_the_render_function() {
         ""
     );
 }
+
+/// A class component whose constructor is generic infers its generics from the props, as in
+/// svelte2tsx's `new $$_C({ target, props })`, alone or beside a call signature as
+/// `@tanstack/svelte-form`'s `form.Field` declares one. svelte-check 4.7.8 reports nothing here.
+#[test]
+fn typecheck_infers_a_generic_class_component_from_its_props() {
+    let types = "import type { ComponentConstructorOptions, Snippet, SvelteComponent } from 'svelte';\n\
+        type Props<T> = { items: T[]; children: Snippet<[T]> };\n\
+        type Class = new <T>(options: ComponentConstructorOptions<Props<T>>) => SvelteComponent;\n\
+        export declare const ui: {\n\
+        \tClass: Class;\n\
+        \tFnAndClass: (<T>(internals: any, props: Props<T>) => {}) & Class;\n\
+        };\n";
+    let component = |name: &str| {
+        format!(
+            "<script lang=\"ts\">\n\timport {{ ui }} from './types';\n</script>\n\n\
+             <ui.{name} items={{[1, 2]}}>\n\t{{#snippet children(item)}}\n\
+             \t\t{{item.toFixed(1)}}\n\t{{/snippet}}\n</ui.{name}>\n"
+        )
+    };
+    let output = crate::typecheck_events::check(&[
+        ("src/types.ts", types),
+        ("src/Class.svelte", &component("Class")),
+        ("src/FnAndClass.svelte", &component("FnAndClass")),
+    ]);
+    assert_eq!(output, "");
+}

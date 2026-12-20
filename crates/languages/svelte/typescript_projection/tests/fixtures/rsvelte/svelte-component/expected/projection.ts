@@ -13,7 +13,8 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(current))(__rsvelte_internals(), {
+      new (__rsvelte_component(current))({
+        target: __sveltets_2_any(),
         props: {
           "label": "x",
           depth,
@@ -21,7 +22,8 @@ function $$render() {
       });
     }
     {
-      new (__rsvelte_component(other ?? A))(__rsvelte_internals(), {
+      new (__rsvelte_component(other ?? A))({
+        target: __sveltets_2_any(),
         props: {
           children: __rsvelte_children,
         },
@@ -30,7 +32,8 @@ function $$render() {
     }
     if (depth < 3) {
       {
-        new (__rsvelte_component(__rsvelte_any_component))(__rsvelte_internals(), {
+        new (__rsvelte_component(__rsvelte_any_component))({
+          target: __sveltets_2_any(),
           props: {
             "depth": depth + 1,
           },

@@ -13,7 +13,8 @@ function $$render() {
   async () => {
     {
       const __rsvelte_action0 = __sveltets_2_ensureAction(a(__rsvelte_any_node, ('s')));
-      new (__rsvelte_component(Comp))(__rsvelte_internals(), {
+      new (__rsvelte_component(Comp))({
+        target: __sveltets_2_any(),
         props: {
           children: __rsvelte_children,
         },

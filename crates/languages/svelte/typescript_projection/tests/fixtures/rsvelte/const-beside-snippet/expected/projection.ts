@@ -8,7 +8,8 @@ function $$render() {
   async () => {
     {
       const __rsvelte_component_0 = __rsvelte_component(Component);
-      const __rsvelte_element0 = new (__rsvelte_component_0)(__rsvelte_internals(), {
+      const __rsvelte_element0 = new (__rsvelte_component_0)({
+        target: __sveltets_2_any(),
         props: {
           children: __rsvelte_children,
           prop: () => {
@@ -25,7 +26,8 @@ function $$render() {
       foo;
       {
         const __rsvelte_component_0 = __rsvelte_component(Component);
-        const __rsvelte_element0 = new (__rsvelte_component_0)(__rsvelte_internals(), {
+        const __rsvelte_element0 = new (__rsvelte_component_0)({
+          target: __sveltets_2_any(),
           props: {
             prop: () => {
               async () => {

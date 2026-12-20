@@ -13,7 +13,8 @@ function $$render() {
       {
         svelteHTML.createElement("select", {});
         {
-          new (__rsvelte_component(Option))(__rsvelte_internals(), {
+          new (__rsvelte_component(Option))({
+            target: __sveltets_2_any(),
             props: {},
           });
         }
@@ -26,7 +27,8 @@ function $$render() {
           "label": "G",
         });
         {
-          new (__rsvelte_component(Option))(__rsvelte_internals(), {
+          new (__rsvelte_component(Option))({
+            target: __sveltets_2_any(),
             props: {},
           });
         }
@@ -38,7 +40,8 @@ function $$render() {
         "value": x,
       });
       {
-        new (__rsvelte_component(Option))(__rsvelte_internals(), {
+        new (__rsvelte_component(Option))({
+          target: __sveltets_2_any(),
           props: {},
         });
       }

@@ -13,7 +13,8 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __sveltets_2_any(),
         props: {
           ...(__sveltets_2_cssProp({
             "--color": color,
@@ -28,7 +29,8 @@ function $$render() {
     {
       svelteHTML.createElement("svg", {});
       {
-        new (__rsvelte_component(C))(__rsvelte_internals(), {
+        new (__rsvelte_component(C))({
+          target: __sveltets_2_any(),
           props: {
             ...(__sveltets_2_cssProp({
               "--fill": "blue",
@@ -41,7 +43,8 @@ function $$render() {
       }
     }
     {
-      new (__rsvelte_component(Dyn))(__rsvelte_internals(), {
+      new (__rsvelte_component(Dyn))({
+        target: __sveltets_2_any(),
         props: {
           children: __rsvelte_children,
           ...(__sveltets_2_cssProp({
@@ -55,7 +58,8 @@ function $$render() {
       Dyn;
     }
     {
-      new (__rsvelte_component(Dyn))(__rsvelte_internals(), {
+      new (__rsvelte_component(Dyn))({
+        target: __sveltets_2_any(),
         props: {
           ...(__sveltets_2_cssProp({
             "--y": n,

@@ -26,7 +26,8 @@ function $$render() {
         "class": c,
       });
       {
-        new (__rsvelte_component(Option))(__rsvelte_internals(), {
+        new (__rsvelte_component(Option))({
+          target: __sveltets_2_any(),
           props: {},
         });
       }
