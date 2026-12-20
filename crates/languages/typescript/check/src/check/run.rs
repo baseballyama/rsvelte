@@ -473,7 +473,31 @@ fn base_project(
         None => UntypedJavaScript::None,
     };
     let ask = (untyped == UntypedJavaScript::Packages).then_some(javascript);
-    let selected = selection::selected(session, selection.as_ref().unwrap_or(&project), ask)?;
+    let selection_project = selection.as_ref().unwrap_or(&project);
+    let mut selected = selection::selected(session, selection_project, ask)?;
+    let packaged = untyped::packaged(req, &selected.reached, javascript);
+    // The probe is opened only where a JavaScript file may be imported.
+    let untyped = if probe.is_none() && !packaged.is_empty() {
+        let probe = untyped::probe(root, overlay, base);
+        let config = probe[5].0.clone();
+        layer.files.extend(probe);
+        let opened = session.open(&[config.as_path()], layer)?;
+        let probe = opened.first().ok_or("the checker opened no probe")?;
+        let untyped = untyped::reported(session, probe, overlay)?;
+        session.release(probe.snapshot)?;
+        untyped
+    } else {
+        untyped
+    };
+    // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
+    // it, as the probe says.
+    if untyped != UntypedJavaScript::None {
+        for path in packaged {
+            if session.from_external_library(selection_project, &path)? == Some(true) {
+                selected.external.insert(path);
+            }
+        }
+    }
     session.release(project.snapshot)?;
     Ok(BaseProject {
         roots: selection.map_or(project.root_files, |selection| selection.root_files),

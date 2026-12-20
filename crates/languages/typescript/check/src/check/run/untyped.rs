@@ -255,6 +255,26 @@ pub(super) fn javascript_documents(
     checked.chain(unchecked).collect()
 }
 
+/// The files among `reached`, beside the `javascript` documents, that a language reads as
+/// JavaScript by their text: components of a package, which are no documents.
+pub(super) fn packaged(
+    req: &CheckRequest<'_>,
+    reached: &HashSet<PathBuf>,
+    javascript: &HashSet<PathBuf>,
+) -> Vec<PathBuf> {
+    let reads = |path: &Path| {
+        let name = path.to_string_lossy();
+        let mut languages = req.env.javascript.iter();
+        languages.any(|&(extension, reads)| {
+            name.ends_with(extension) && std::fs::read_to_string(path).is_ok_and(|t| reads(&t))
+        })
+    };
+    (reached.iter())
+        .filter(|path| !javascript.contains(*path) && reads(path))
+        .cloned()
+        .collect()
+}
+
 /// The probes, the JavaScript files they import and the tsconfig of their own project, which
 /// extends the project's `base`, in its directory `root`: one imports a file by its path, the
 /// other a package's.

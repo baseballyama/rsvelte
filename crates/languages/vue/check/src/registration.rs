@@ -66,6 +66,7 @@ fn typescript_env(vue: &std::path::Path) -> TypeScriptEnv {
         replaced: Vec::new(),
         script_modules: Vec::new(),
         notes: Vec::new(),
+        javascript: Vec::new(),
         paths: vec![
             ("vue".to_owned(), vue.join("dist/vue.d.mts")),
             (

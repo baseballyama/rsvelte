@@ -36,6 +36,10 @@ pub(super) fn typescript_env(
             .collect(),
         replaced: vec![(types, without_any_component_module(text))],
         script_modules: vec![".svelte"],
+        // svelte-check reads a component as JavaScript unless a script is TypeScript.
+        javascript: vec![(".svelte", |text| {
+            !rsvelte_svelte_syntax::parse::checked_scripts(text).typescript
+        })],
         // svelte-check's `adjustIfNecessary` for Svelte 5, in language-tools'
         // `packages/language-server/src/plugins/typescript/features/DiagnosticsProvider.ts`.
         notes: vec![

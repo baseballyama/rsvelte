@@ -152,7 +152,14 @@ pub struct TypeScriptEnv {
     /// What the language's own checker appends to TypeScript's message of a code that contains a
     /// text (`""` for any message), by the code and the text.
     pub notes: Vec<((u32, &'static str), &'static str)>,
+    /// Whether the language's own checker reads a file of a mapped extension with a text as
+    /// JavaScript, by the extension: the run asks of a file that is no document, such as a
+    /// package's.
+    pub javascript: Vec<(&'static str, ReadsAsJavaScript)>,
 }
+
+/// Whether a language reads a file with this text as JavaScript.
+pub type ReadsAsJavaScript = fn(&str) -> bool;
 
 impl TypeScriptEnv {
     /// Adds `other`'s entries.
@@ -185,6 +192,11 @@ impl TypeScriptEnv {
         })?;
         merge_set(&mut self.include, &other.include);
         merge_set(&mut self.script_modules, &other.script_modules);
+        for &(extension, reads) in &other.javascript {
+            if !self.javascript.iter().any(|&(held, _)| held == extension) {
+                self.javascript.push((extension, reads));
+            }
+        }
         Ok(())
     }
 }
