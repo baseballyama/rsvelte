@@ -179,8 +179,8 @@ fn typecheck_reports_no_missing_export_of_a_rejected_component() {
     assert_eq!(path("src/Broken.svelte"), 2, "{report}");
 }
 
-/// An import of a JavaScript component svelte2tsx rejects that exports from its script is of an
-/// untyped module: TS7016 alone. A TypeScript one is a module only when its script exports:
+/// An import of a JavaScript component svelte2tsx rejects is of an untyped module, whether or not
+/// its script exports: TS7016 alone. A TypeScript one is a module only when its script exports:
 /// TS2306 without, and TS1192 for its missing default with. svelte-check 4.7.8 reports these
 /// TypeScript lines, beside the parse error of each component.
 #[test]
@@ -188,18 +188,21 @@ fn typecheck_reads_an_import_of_a_rejected_javascript_component_as_untyped() {
     let component =
         |lang: &str, script: &str| format!("<script{lang}>\n\t{script}\n</script>\n\n<div {{\n");
     let typescript = component(" lang=\"ts\"", "let { v }: { v: number } = $props();");
+    let javascript = component("", "let v = 1;");
     let exporting = component("", "export const y = 1;");
     let typescript_exporting = component(" lang=\"ts\"", "export const y = 1;");
     let report = check(&[
         ("src/Ts.svelte", &typescript),
+        ("src/Js.svelte", &javascript),
         ("src/JsExport.svelte", &exporting),
         ("src/TsExport.svelte", &typescript_exporting),
         (
             "src/Page.svelte",
             "<script lang=\"ts\">\n\timport Ts from \"./Ts.svelte\";\n\
+             \timport Js from \"./Js.svelte\";\n\
              \timport JsExport from \"./JsExport.svelte\";\n\
              \timport TsExport from \"./TsExport.svelte\";\n</script>\n\n\
-             <Ts /><JsExport /><TsExport />\n",
+             <Ts /><Js /><JsExport /><TsExport />\n",
         ),
     ]);
     // Each line's place and code, such as `src/Page.svelte(2,17): error TS2306`.
@@ -212,8 +215,9 @@ fn typecheck_reads_an_import_of_a_rejected_javascript_component_as_untyped() {
         page,
         [
             "src/Page.svelte(2,17): error TS2306",
-            "src/Page.svelte(3,23): error TS7016",
-            "src/Page.svelte(4,9): error TS1192",
+            "src/Page.svelte(3,17): error TS7016",
+            "src/Page.svelte(4,23): error TS7016",
+            "src/Page.svelte(5,9): error TS1192",
         ],
         "{report}"
     );
