@@ -7,7 +7,7 @@ use rsvelte_kernel::computation::database::{Artifact, DocumentContext};
 use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
 use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_svelte_compile::svelte_config::{self, SvelteConfig};
+use rsvelte_svelte_compile::svelte_config::{self, SvelteConfig, Warning};
 use rsvelte_svelte_semantic::warnings::{self, Options};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
@@ -74,8 +74,18 @@ impl Artifact for Compiled {
             return thrown(source, &error);
         }
         let languages = checked_scripts(source).languages;
+        // `compile` drops what the config's `warningFilter` rejects.
+        let kept = |warning: &Diagnostic| {
+            config.on_warning.as_ref().is_none_or(|filter| {
+                (filter.0)(Warning {
+                    code: warning.code.to_string(),
+                    message: warning.message.clone(),
+                })
+                .is_some()
+            })
+        };
         (found.compiled())
-            .filter(|warning| shows(&languages, &warning.code))
+            .filter(|warning| kept(warning) && shows(&languages, &warning.code))
             .map(|warning| Diagnostic {
                 severity: Severity::Warning,
                 ..warning.clone()
