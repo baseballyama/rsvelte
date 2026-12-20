@@ -4,8 +4,8 @@ use rsvelte_lint_runner::rule::{Report, Reporter};
 use serde::Deserialize;
 
 use super::shared::compile_warnings::{Postcss, compile, ignores};
+use crate::Warning;
 use crate::rule::{File, Files, RuleDefinition, RuleOptions, SvelteRule};
-use crate::settings::Warning;
 
 #[cfg(test)]
 mod tests;

@@ -1,14 +1,18 @@
-//! What `svelte-eslint-parser` reads from a `svelte.config.js` without running it (`parseConfig`):
-//! the default export, evaluated through object literals, literals and `const` variables only.
+//! What a project's `svelte.config.js` gives the tools that read it without running it.
 //!
-//! Of the result, rules read `compilerOptions.runes` and `kit.files`, which is kept only when every
-//! property of it is static.
+//! They read the default export, evaluated through object literals, literals and `const`
+//! variables only, as `svelte-eslint-parser` reads it (`parseConfig`).
+//!
+//! Of the result, the tools read `compilerOptions.runes`, `compilerOptions.experimental.async` and
+//! `kit.files`, which is kept only when every property of it is static.
 //!
 //! `parseConfig` drops `compilerOptions.experimental.async`; a project passes it to `ESLint` by
-//! importing the file into `parserOptions.svelteConfig`, which hands it to Svelte's `compile`
-//! unchanged. rsvelte cannot run the import, so it reads that option from the file the same static
-//! way, and a static value that is not a boolean is the invalid option `compile` rejects. A value
-//! with code in it is unknown here, so the option stays off.
+//! importing the file into `parserOptions.svelteConfig`, and svelte-check imports the file itself.
+//! rsvelte cannot run the import, so it reads that option the same static way, and a static value
+//! that is not a boolean is the invalid option `compile` rejects. A value with code in it is
+//! unknown here, so the option stays off.
+
+use std::sync::Arc;
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
@@ -16,16 +20,90 @@ use oxc_ast::ast::{
 };
 use oxc_semantic::{SymbolFlags, SymbolId};
 use oxc_span::SourceType;
+use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::Tree;
-
-use crate::{ExperimentalAsync, Kit, KitFiles, SvelteConfig};
+use serde::Deserialize;
 
 #[cfg(test)]
 mod tests;
 
-/// The parts of the configuration in `source` that rules read.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Kit {
+    #[serde(default)]
+    pub files: KitFiles,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct KitFiles {
+    pub routes: Option<String>,
+}
+
+/// The parts of a `svelte.config.js` the tools read. A project can have several, so each tool
+/// finds the one of a document as its upstream does.
+#[derive(Clone, Debug, Default)]
+pub struct SvelteConfig {
+    /// `compilerOptions.runes` when it is static; `<svelte:options runes>` wins over it.
+    pub runes: Option<bool>,
+    pub kit: Option<Kit>,
+    /// `compilerOptions.experimental.async`.
+    pub experimental_async: ExperimentalAsync,
+    /// `warningFilter`, or else `onwarn`, as one function: the warning to report, or `None`.
+    pub on_warning: Option<WarningHandler>,
+}
+
+/// `compilerOptions.experimental.async`, which Svelte's `compile` takes only as a boolean.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ExperimentalAsync {
+    /// Unset, `false`, or a value with code in it.
+    #[default]
+    Off,
+    On,
+    /// A static value that is not a boolean, which fails every compile.
+    Invalid,
+}
+
+impl ExperimentalAsync {
+    /// The option as `compile` takes it, or the error it reports at the start for an invalid one.
+    ///
+    /// # Errors
+    ///
+    /// The value is static but no boolean.
+    pub fn enabled(self) -> Result<bool, Diagnostic> {
+        match self {
+            Self::Off => Ok(false),
+            Self::On => Ok(true),
+            Self::Invalid => Err(rsvelte_svelte_syntax::svelte_diagnostics::error(
+                "options_invalid_value",
+                "Invalid compiler option: experimental.async should be true or false, if \
+                 specified",
+                Span::new(0, 0),
+            )),
+        }
+    }
+}
+
+/// A compiler warning as `svelte.config.js`'s `onwarn` and `warningFilter` see it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Warning {
+    pub code: String,
+    pub message: String,
+}
+
+/// The function a host builds from `svelte.config.js`.
+#[derive(Clone)]
+pub struct WarningHandler(pub Arc<dyn Fn(Warning) -> Option<Warning> + Send + Sync>);
+
+impl std::fmt::Debug for WarningHandler {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("WarningHandler")
+    }
+}
+
+/// The parts of the configuration in `source` that the tools read.
 ///
 /// # Errors
 ///

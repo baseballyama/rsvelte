@@ -5,6 +5,7 @@ pub(crate) mod input;
 pub mod lower;
 pub mod render_plan;
 pub mod stylesheet;
+pub mod svelte_config;
 
 mod compiler;
 mod configuration;

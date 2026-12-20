@@ -94,6 +94,10 @@ type errors that svelte-check reports. It runs a TypeScript 7 type checker from 
 - [tsrs](https://www.npmjs.com/package/tsrs) (recommended): `npm install --save-dev tsrs`
 - TypeScript 7.1 or newer (`typescript`, or `@typescript/native-preview`)
 
+For the Svelte compiler's own errors and warnings, `typecheck` reads `compilerOptions.runes` and
+`compilerOptions.experimental.async` from the nearest `svelte.config.js`, `.cjs` or `.mjs` above
+each component. It reads the file without running it, so a value computed by code counts as unset.
+
 `lint` exits with the codes of oxlint. It exits with 1 when it finds an error, or a warning
 with `--deny-warnings`, or when the configuration is invalid.
 `typecheck` exits with 1 when it finds an error, and with 2 when it cannot run.
