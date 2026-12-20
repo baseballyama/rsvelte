@@ -30,7 +30,7 @@
 	}
 ]
 
-=== 1489 src/lib/components/dashboard/Banner.svelte	json
+=== 1279 src/lib/components/dashboard/Banner.svelte	json
 [
 	{
 		"code": 2307,
@@ -90,18 +90,6 @@
 		"end": {
 			"line": 7,
 			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../landing' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 32
-		},
-		"end": {
-			"line": 8,
-			"character": 44
 		}
 	},
 	{

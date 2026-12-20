@@ -297,58 +297,34 @@
 	}
 ]
 
-=== 429 check/svelte-import-diagnostic-line/project/src/Commented.svelte	json
+=== 206 check/svelte-import-diagnostic-line/project/src/Commented.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './lib/exports' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 29
-		},
-		"end": {
-			"line": 1,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './lib/exports' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"./lib/exports\"' has no exported member 'alsoMissing'.",
 		"start": {
 			"line": 4,
-			"character": 29
+			"character": 10
 		},
 		"end": {
 			"line": 4,
-			"character": 44
+			"character": 21
 		}
 	}
 ]
 
-=== 429 check/svelte-import-diagnostic-line/project/src/Plain.svelte	json
+=== 202 check/svelte-import-diagnostic-line/project/src/Plain.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './lib/exports' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 25
-		},
-		"end": {
-			"line": 1,
-			"character": 40
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './lib/exports' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"./lib/exports\"' has no exported member 'missing'.",
 		"start": {
 			"line": 2,
-			"character": 25
+			"character": 10
 		},
 		"end": {
 			"line": 2,
-			"character": 40
+			"character": 17
 		}
 	}
 ]
@@ -372,33 +348,8 @@
 	}
 ]
 
-=== 417 check/ts-aliased-import/project/pkg-a/src/consumer.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './store' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 23
-		},
-		"end": {
-			"line": 1,
-			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './named' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
-	}
-]
+=== 3 check/ts-aliased-import/project/pkg-a/src/consumer.svelte	json
+[]
 
 === 3 check/ts-aliased-import/project/pkg-libs/components/data-table.svelte	json
 []
@@ -513,18 +464,18 @@
 	}
 ]
 
-=== 218 check/ts-instance-reexport/project/src/reexport.svelte	json
+=== 190 check/ts-instance-reexport/project/src/reexport.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './lib/helper.js' or its corresponding type declarations.",
+		"code": 2322,
+		"message": "Type 'number' is not assignable to type 'string'.",
 		"start": {
-			"line": 1,
-			"character": 24
+			"line": 5,
+			"character": 7
 		},
 		"end": {
-			"line": 1,
-			"character": 41
+			"line": 5,
+			"character": 12
 		}
 	}
 ]
@@ -9383,22 +9334,6 @@
 		},
 		"end": {
 			"line": 4,
-			"character": 1
-		}
-	}
-]
-
-=== 194 pattern/issues/3220-assign-rvalue-target.svelte	json
-[
-	{
-		"code": -1,
-		"message": "Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error",
-		"start": {
-			"line": 0,
-			"character": 1
-		},
-		"end": {
-			"line": 0,
 			"character": 1
 		}
 	}

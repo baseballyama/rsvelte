@@ -1,7 +1,9 @@
 use std::sync::Arc;
 
+use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
 use rsvelte_kernel::computation::registry::{Registry, ReplacedFile, ReplacedFiles};
+use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_typescript_projection::{Unprojected, unprojected};
 use rsvelte_typescript_check::{
     Check, Documents, LanguageDiagnostics, MappedLanguage, MappedLanguages, TypeCheckers,
@@ -43,17 +45,18 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
         // The TypeScript findings alone, as svelte-check's `--diagnostic-sources js` reports.
         languages: false,
     });
-    if let Some(check) = &config.check {
-        reg.contribute::<MappedLanguages>(MappedLanguage {
-            extension: ".svelte",
-            content_mapper: check.content_mapper.clone(),
-        });
-        reg.contribute::<TypeCheckers>(check.tsc.checker.clone());
-    }
     let env = config
         .check
         .as_ref()
         .map(|c| typescript_env(&c.svelte, &c.content_mapper).map(Arc::new));
+    if let Some(check) = &config.check {
+        reg.contribute::<MappedLanguages>(MappedLanguage {
+            extension: ".svelte",
+            content_mapper: check.content_mapper.clone(),
+            env: env.as_ref().and_then(|env| env.as_ref().ok()).cloned(),
+        });
+        reg.contribute::<TypeCheckers>(check.tsc.checker.clone());
+    }
     for (path, text) in (env.iter().flatten()).flat_map(|env| &env.replaced) {
         reg.contribute::<ReplacedFiles>(ReplacedFile {
             tasks: &[TASK, rsvelte_typescript_check::TASK],
@@ -65,7 +68,9 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
         typescript_view(context, env.as_ref())
     });
     reg.provide::<LanguageDiagnostics>("svelte", rsvelte_svelte_syntax::matches, |context| {
-        context.get::<crate::compiler::Compiled>().clone()
+        let mut found = context.get::<crate::compiler::Compiled>().clone();
+        found.extend(stylesheet_lint(context));
+        found
     });
     reg.provide::<TypeScriptStandIn>("svelte", rsvelte_svelte_syntax::matches, |context| {
         let rejected = matches!(
@@ -87,3 +92,15 @@ use view::typescript_view;
 
 #[cfg(test)]
 mod tests;
+
+/// What svelte-check's CSS part reports in a style sheet it reads as CSS.
+fn stylesheet_lint(context: &DocumentContext<'_>) -> Vec<Diagnostic> {
+    let text = context.source_text();
+    let Ok(component) = context.get::<rsvelte_svelte_syntax::Parsed>() else {
+        return Vec::new();
+    };
+    match rsvelte_svelte_editor::stylesheet::of(component, text) {
+        Ok(Some(sheet)) => rsvelte_svelte_editor::stylesheet::lint::lint(sheet, text),
+        _ => Vec::new(),
+    }
+}

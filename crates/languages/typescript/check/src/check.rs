@@ -27,6 +27,8 @@ pub struct Tsc {
     pub processes: Option<std::num::NonZeroUsize>,
     /// What listing the project's files leaves for its check, which every clone shares.
     listed: Arc<std::sync::Mutex<Option<run::Listed>>>,
+    /// The envs of the languages the listing names, which the check adds without their documents.
+    languages: Arc<std::sync::Mutex<Vec<Arc<TypeScriptEnv>>>>,
 }
 
 impl Tsc {
@@ -41,6 +43,7 @@ impl Tsc {
             tsconfig,
             processes,
             listed: Arc::default(),
+            languages: Arc::default(),
         }
     }
 }
@@ -269,6 +272,8 @@ pub struct MappedLanguage {
     pub extension: &'static str,
     /// The executable that serves the language's projections.
     pub content_mapper: PathBuf,
+    /// What the language adds to the project, with or without a document of it.
+    pub env: Option<Arc<TypeScriptEnv>>,
 }
 
 /// The checker each configured check runs, so a host can serve its projects in an editor with
@@ -445,7 +450,12 @@ impl FinishTask for Check {
         }
         let mut env = TypeScriptEnv::default();
         let mut merged: Vec<&Arc<TypeScriptEnv>> = Vec::new();
-        for own in docs.iter().map(|d| &d.document.env).chain(&envs) {
+        // svelte-check adds its shims to a project without components too.
+        let languages = tsc.languages();
+        for own in (docs.iter().map(|d| &d.document.env))
+            .chain(&envs)
+            .chain(&languages)
+        {
             if merged.iter().any(|e| Arc::ptr_eq(e, own)) {
                 continue;
             }

@@ -2540,7 +2540,7 @@
 	}
 ]
 
-=== 1518 docs/src/lib/components/demos/command-grid-demo.svelte	json
+=== 1297 docs/src/lib/components/demos/command-grid-demo.svelte	json
 [
 	{
 		"code": 2307,
@@ -2588,18 +2588,6 @@
 		"end": {
 			"line": 4,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ui/button/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 24
-		},
-		"end": {
-			"line": 5,
-			"character": 47
 		}
 	},
 	{
@@ -7441,7 +7429,7 @@
 === 3 docs/src/lib/components/examples/command/command-wrapper.svelte	json
 []
 
-=== 648 docs/src/lib/components/examples/command/framer/framer-command.svelte	json
+=== 431 docs/src/lib/components/examples/command/framer/framer-command.svelte	json
 [
 	{
 		"code": 2307,
@@ -7453,18 +7441,6 @@
 		"end": {
 			"line": 2,
 			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 8
-		},
-		"end": {
-			"line": 12,
-			"character": 26
 		}
 	},
 	{
@@ -7553,7 +7529,7 @@
 === 3 docs/src/lib/components/examples/command/linear/icons/set-due-date.svelte	json
 []
 
-=== 648 docs/src/lib/components/examples/command/linear/linear-command.svelte	json
+=== 431 docs/src/lib/components/examples/command/linear/linear-command.svelte	json
 [
 	{
 		"code": 2307,
@@ -7565,18 +7541,6 @@
 		"end": {
 			"line": 2,
 			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 8
-		},
-		"end": {
-			"line": 11,
-			"character": 26
 		}
 	},
 	{
@@ -7633,7 +7597,7 @@
 	}
 ]
 
-=== 1075 docs/src/lib/components/examples/command/raycast/raycast-command.svelte	json
+=== 642 docs/src/lib/components/examples/command/raycast/raycast-command.svelte	json
 [
 	{
 		"code": 2307,
@@ -7670,34 +7634,10 @@
 			"line": 3,
 			"character": 34
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 76
-		},
-		"end": {
-			"line": 4,
-			"character": 95
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 78
-		},
-		"end": {
-			"line": 7,
-			"character": 96
-		}
 	}
 ]
 
-=== 804 docs/src/lib/components/examples/command/raycast/sub-command.svelte	json
+=== 588 docs/src/lib/components/examples/command/raycast/sub-command.svelte	json
 [
 	{
 		"code": 2307,
@@ -7709,18 +7649,6 @@
 		"end": {
 			"line": 1,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 50
-		},
-		"end": {
-			"line": 3,
-			"character": 68
 		}
 	},
 	{
@@ -7765,23 +7693,10 @@
 	}
 ]
 
-=== 219 docs/src/lib/components/examples/command/theme-switcher.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 65
-		},
-		"end": {
-			"line": 4,
-			"character": 83
-		}
-	}
-]
+=== 3 docs/src/lib/components/examples/command/theme-switcher.svelte	json
+[]
 
-=== 425 docs/src/lib/components/examples/command/vercel/home.svelte	json
+=== 210 docs/src/lib/components/examples/command/vercel/home.svelte	json
 [
 	{
 		"code": 2307,
@@ -7793,18 +7708,6 @@
 		"end": {
 			"line": 1,
 			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 8
-		},
-		"end": {
-			"line": 9,
-			"character": 26
 		}
 	}
 ]
@@ -9371,7 +9274,7 @@
 	}
 ]
 
-=== 640 docs/src/lib/components/ui/alert/alert.svelte	json
+=== 430 docs/src/lib/components/ui/alert/alert.svelte	json
 [
 	{
 		"code": 2307,
@@ -9383,18 +9286,6 @@
 		"end": {
 			"line": 1,
 			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -9439,20 +9330,8 @@
 	}
 ]
 
-=== 433 docs/src/lib/components/ui/button/button.svelte	json
+=== 223 docs/src/lib/components/ui/button/button.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 57
-		},
-		"end": {
-			"line": 2,
-			"character": 69
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils/styles.js' or its corresponding type declarations.",
@@ -10515,7 +10394,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/accordion/components/accordion-content.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/accordion/components/accordion-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -10527,18 +10406,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 57
 		}
 	},
 	{
@@ -10567,7 +10434,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/accordion/components/accordion-header.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/accordion/components/accordion-header.svelte	json
 [
 	{
 		"code": 2307,
@@ -10579,18 +10446,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -10619,7 +10474,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/accordion/components/accordion-item.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/accordion/components/accordion-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -10630,18 +10485,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
 			"character": 54
 		}
 	},
@@ -10671,7 +10514,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/accordion/components/accordion-trigger.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/accordion/components/accordion-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -10683,18 +10526,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -10723,7 +10554,7 @@
 	}
 ]
 
-=== 1691 packages/bits-ui/src/lib/bits/accordion/components/accordion.svelte	json
+=== 1480 packages/bits-ui/src/lib/bits/accordion/components/accordion.svelte	json
 [
 	{
 		"code": 2307,
@@ -10735,18 +10566,6 @@
 		"end": {
 			"line": 1,
 			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
-			"character": 54
 		}
 	},
 	{
@@ -10823,7 +10642,7 @@
 	}
 ]
 
-=== 1070 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-action.svelte	json
+=== 859 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-action.svelte	json
 [
 	{
 		"code": 2307,
@@ -10835,18 +10654,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -10887,7 +10694,7 @@
 	}
 ]
 
-=== 1070 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-cancel.svelte	json
+=== 859 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-cancel.svelte	json
 [
 	{
 		"code": 2307,
@@ -10899,18 +10706,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -10951,7 +10746,7 @@
 	}
 ]
 
-=== 3332 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-content.svelte	json
+=== 3121 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -10963,18 +10758,6 @@
 		"end": {
 			"line": 1,
 			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -11135,7 +10918,7 @@
 	}
 ]
 
-=== 1065 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog.svelte	json
+=== 854 packages/bits-ui/src/lib/bits/alert-dialog/components/alert-dialog.svelte	json
 [
 	{
 		"code": 2307,
@@ -11147,18 +10930,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -11199,7 +10970,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/aspect-ratio/components/aspect-ratio.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/aspect-ratio/components/aspect-ratio.svelte	json
 [
 	{
 		"code": 2307,
@@ -11211,18 +10982,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -11251,7 +11010,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/avatar/components/avatar-fallback.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/avatar/components/avatar-fallback.svelte	json
 [
 	{
 		"code": 2307,
@@ -11263,18 +11022,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -11303,7 +11050,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/avatar/components/avatar-image.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/avatar/components/avatar-image.svelte	json
 [
 	{
 		"code": 2307,
@@ -11315,18 +11062,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -11355,7 +11090,7 @@
 	}
 ]
 
-=== 1262 packages/bits-ui/src/lib/bits/avatar/components/avatar.svelte	json
+=== 1051 packages/bits-ui/src/lib/bits/avatar/components/avatar.svelte	json
 [
 	{
 		"code": 2307,
@@ -11367,18 +11102,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{
@@ -11431,23 +11154,10 @@
 	}
 ]
 
-=== 214 packages/bits-ui/src/lib/bits/button/components/button.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 38
-		},
-		"end": {
-			"line": 1,
-			"character": 51
-		}
-	}
-]
+=== 3 packages/bits-ui/src/lib/bits/button/components/button.svelte	json
+[]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-cell.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-cell.svelte	json
 [
 	{
 		"code": 2307,
@@ -11459,18 +11169,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 53
 		}
 	},
 	{
@@ -11499,7 +11197,7 @@
 	}
 ]
 
-=== 1041 packages/bits-ui/src/lib/bits/calendar/components/calendar-day.svelte	json
+=== 830 packages/bits-ui/src/lib/bits/calendar/components/calendar-day.svelte	json
 [
 	{
 		"code": 2307,
@@ -11511,18 +11209,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	},
 	{
@@ -11563,7 +11249,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-body.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-body.svelte	json
 [
 	{
 		"code": 2307,
@@ -11575,18 +11261,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -11615,7 +11289,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-head.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-head.svelte	json
 [
 	{
 		"code": 2307,
@@ -11627,18 +11301,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 57
 		}
 	},
 	{
@@ -11667,7 +11329,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-row.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid-row.svelte	json
 [
 	{
 		"code": 2307,
@@ -11679,18 +11341,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 43
-		},
-		"end": {
-			"line": 3,
-			"character": 56
 		}
 	},
 	{
@@ -11719,7 +11369,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-grid.svelte	json
 [
 	{
 		"code": 2307,
@@ -11731,18 +11381,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 53
 		}
 	},
 	{
@@ -11771,7 +11409,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-head-cell.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-head-cell.svelte	json
 [
 	{
 		"code": 2307,
@@ -11783,18 +11421,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 57
 		}
 	},
 	{
@@ -11823,7 +11449,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-header.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-header.svelte	json
 [
 	{
 		"code": 2307,
@@ -11835,18 +11461,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -11875,7 +11489,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-heading.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-heading.svelte	json
 [
 	{
 		"code": 2307,
@@ -11887,18 +11501,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -11927,7 +11529,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-month-select.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-month-select.svelte	json
 [
 	{
 		"code": 2307,
@@ -11939,18 +11541,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 60
 		}
 	},
 	{
@@ -11979,7 +11569,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-next-button.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-next-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -11991,18 +11581,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 46
-		},
-		"end": {
-			"line": 3,
-			"character": 59
 		}
 	},
 	{
@@ -12031,7 +11609,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-prev-button.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-prev-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -12043,18 +11621,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -12083,7 +11649,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/calendar/components/calendar-year-select.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/calendar/components/calendar-year-select.svelte	json
 [
 	{
 		"code": 2307,
@@ -12095,18 +11661,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -12135,7 +11689,7 @@
 	}
 ]
 
-=== 2572 packages/bits-ui/src/lib/bits/calendar/components/calendar.svelte	json
+=== 2361 packages/bits-ui/src/lib/bits/calendar/components/calendar.svelte	json
 [
 	{
 		"code": 2307,
@@ -12171,18 +11725,6 @@
 		"end": {
 			"line": 3,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 40
-		},
-		"end": {
-			"line": 5,
-			"character": 53
 		}
 	},
 	{
@@ -12283,7 +11825,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/checkbox/components/checkbox-group-label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/checkbox/components/checkbox-group-label.svelte	json
 [
 	{
 		"code": 2307,
@@ -12295,18 +11837,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -12335,7 +11865,7 @@
 	}
 ]
 
-=== 1463 packages/bits-ui/src/lib/bits/checkbox/components/checkbox-group.svelte	json
+=== 1252 packages/bits-ui/src/lib/bits/checkbox/components/checkbox-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -12346,18 +11876,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
 			"character": 54
 		}
 	},
@@ -12439,7 +11957,7 @@
 	}
 ]
 
-=== 1406 packages/bits-ui/src/lib/bits/checkbox/components/checkbox.svelte	json
+=== 1195 packages/bits-ui/src/lib/bits/checkbox/components/checkbox.svelte	json
 [
 	{
 		"code": 2307,
@@ -12451,18 +11969,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -12527,7 +12033,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/collapsible/components/collapsible-content.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/collapsible/components/collapsible-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -12539,18 +12045,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 46
-		},
-		"end": {
-			"line": 3,
-			"character": 59
 		}
 	},
 	{
@@ -12579,7 +12073,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/collapsible/components/collapsible-trigger.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/collapsible/components/collapsible-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -12591,18 +12085,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -12631,7 +12113,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/collapsible/components/collapsible.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/collapsible/components/collapsible.svelte	json
 [
 	{
 		"code": 2307,
@@ -12643,18 +12125,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -12707,7 +12177,7 @@
 	}
 ]
 
-=== 1310 packages/bits-ui/src/lib/bits/combobox/components/combobox-input.svelte	json
+=== 1099 packages/bits-ui/src/lib/bits/combobox/components/combobox-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -12718,18 +12188,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
 			"character": 54
 		}
 	},
@@ -12783,7 +12241,7 @@
 	}
 ]
 
-=== 1067 packages/bits-ui/src/lib/bits/combobox/components/combobox-trigger.svelte	json
+=== 856 packages/bits-ui/src/lib/bits/combobox/components/combobox-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -12795,18 +12253,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -12847,7 +12293,7 @@
 	}
 ]
 
-=== 2331 packages/bits-ui/src/lib/bits/combobox/components/combobox.svelte	json
+=== 2120 packages/bits-ui/src/lib/bits/combobox/components/combobox.svelte	json
 [
 	{
 		"code": 2307,
@@ -12859,18 +12305,6 @@
 		"end": {
 			"line": 1,
 			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -13059,7 +12493,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-empty.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-empty.svelte	json
 [
 	{
 		"code": 2307,
@@ -13071,18 +12505,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -13111,7 +12533,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-group-heading.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-group-heading.svelte	json
 [
 	{
 		"code": 2307,
@@ -13123,18 +12545,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 47
-		},
-		"end": {
-			"line": 3,
-			"character": 60
 		}
 	},
 	{
@@ -13163,7 +12573,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-group-items.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-group-items.svelte	json
 [
 	{
 		"code": 2307,
@@ -13175,18 +12585,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -13215,7 +12613,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-group.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -13227,18 +12625,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -13267,7 +12653,7 @@
 	}
 ]
 
-=== 1019 packages/bits-ui/src/lib/bits/command/components/command-input.svelte	json
+=== 808 packages/bits-ui/src/lib/bits/command/components/command-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -13279,18 +12665,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -13331,7 +12705,7 @@
 	}
 ]
 
-=== 1058 packages/bits-ui/src/lib/bits/command/components/command-item.svelte	json
+=== 847 packages/bits-ui/src/lib/bits/command/components/command-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -13343,18 +12717,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -13395,7 +12757,7 @@
 	}
 ]
 
-=== 1058 packages/bits-ui/src/lib/bits/command/components/command-link-item.svelte	json
+=== 847 packages/bits-ui/src/lib/bits/command/components/command-link-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -13407,18 +12769,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -13459,7 +12809,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-list.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-list.svelte	json
 [
 	{
 		"code": 2307,
@@ -13471,18 +12821,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -13511,7 +12849,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-loading.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-loading.svelte	json
 [
 	{
 		"code": 2307,
@@ -13523,18 +12861,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -13563,7 +12889,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-separator.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-separator.svelte	json
 [
 	{
 		"code": 2307,
@@ -13575,18 +12901,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -13615,7 +12929,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/command/components/command-viewport.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/command/components/command-viewport.svelte	json
 [
 	{
 		"code": 2307,
@@ -13627,18 +12941,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 43
-		},
-		"end": {
-			"line": 3,
-			"character": 56
 		}
 	},
 	{
@@ -13667,7 +12969,7 @@
 	}
 ]
 
-=== 2005 packages/bits-ui/src/lib/bits/command/components/command.svelte	json
+=== 1583 packages/bits-ui/src/lib/bits/command/components/command.svelte	json
 [
 	{
 		"code": 2307,
@@ -13679,18 +12981,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	},
 	{
@@ -13715,18 +13005,6 @@
 		"end": {
 			"line": 6,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 37
-		},
-		"end": {
-			"line": 7,
-			"character": 50
 		}
 	},
 	{
@@ -13791,7 +13069,7 @@
 	}
 ]
 
-=== 2445 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-content-static.svelte	json
+=== 2234 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -13803,18 +13081,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 52
-		},
-		"end": {
-			"line": 2,
-			"character": 65
 		}
 	},
 	{
@@ -13927,7 +13193,7 @@
 	}
 ]
 
-=== 2849 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-content.svelte	json
+=== 2638 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -13939,18 +13205,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -14087,7 +13341,7 @@
 	}
 ]
 
-=== 1306 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-trigger.svelte	json
+=== 1095 packages/bits-ui/src/lib/bits/context-menu/components/context-menu-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -14099,18 +13353,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -14163,7 +13405,7 @@
 	}
 ]
 
-=== 1328 packages/bits-ui/src/lib/bits/context-menu/components/context-menu.svelte	json
+=== 1117 packages/bits-ui/src/lib/bits/context-menu/components/context-menu.svelte	json
 [
 	{
 		"code": 2307,
@@ -14175,18 +13417,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -14255,7 +13485,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/date-field/components/date-field-input.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/date-field/components/date-field-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -14267,18 +13497,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -14307,7 +13525,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/date-field/components/date-field-label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/date-field/components/date-field-label.svelte	json
 [
 	{
 		"code": 2307,
@@ -14319,18 +13537,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -14359,7 +13565,7 @@
 	}
 ]
 
-=== 1018 packages/bits-ui/src/lib/bits/date-field/components/date-field-segment.svelte	json
+=== 807 packages/bits-ui/src/lib/bits/date-field/components/date-field-segment.svelte	json
 [
 	{
 		"code": 2307,
@@ -14371,18 +13577,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 57
 		}
 	},
 	{
@@ -14423,7 +13617,7 @@
 	}
 ]
 
-=== 1695 packages/bits-ui/src/lib/bits/date-field/components/date-field.svelte	json
+=== 1484 packages/bits-ui/src/lib/bits/date-field/components/date-field.svelte	json
 [
 	{
 		"code": 2307,
@@ -14447,18 +13641,6 @@
 		"end": {
 			"line": 2,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 41
-		},
-		"end": {
-			"line": 4,
-			"character": 54
 		}
 	},
 	{
@@ -14523,7 +13705,7 @@
 	}
 ]
 
-=== 1074 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-calendar.svelte	json
+=== 863 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-calendar.svelte	json
 [
 	{
 		"code": 2307,
@@ -14535,18 +13717,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -14587,7 +13757,7 @@
 	}
 ]
 
-=== 937 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-content-static.svelte	json
+=== 726 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -14599,18 +13769,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 64
 		}
 	},
 	{
@@ -14639,7 +13797,7 @@
 	}
 ]
 
-=== 930 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-content.svelte	json
+=== 719 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -14651,18 +13809,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -14691,7 +13837,7 @@
 	}
 ]
 
-=== 1161 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-trigger.svelte	json
+=== 950 packages/bits-ui/src/lib/bits/date-picker/components/date-picker-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -14703,18 +13849,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -14755,7 +13889,7 @@
 	}
 ]
 
-=== 3076 packages/bits-ui/src/lib/bits/date-picker/components/date-picker.svelte	json
+=== 2865 packages/bits-ui/src/lib/bits/date-picker/components/date-picker.svelte	json
 [
 	{
 		"code": 2307,
@@ -14791,18 +13925,6 @@
 		"end": {
 			"line": 4,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 42
-		},
-		"end": {
-			"line": 6,
-			"character": 55
 		}
 	},
 	{
@@ -14927,7 +14049,7 @@
 	}
 ]
 
-=== 1099 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field-input.svelte	json
+=== 888 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -14939,18 +14061,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 60
 		}
 	},
 	{
@@ -14991,7 +14101,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field-label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field-label.svelte	json
 [
 	{
 		"code": 2307,
@@ -15003,18 +14113,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 47
-		},
-		"end": {
-			"line": 3,
-			"character": 60
 		}
 	},
 	{
@@ -15043,7 +14141,7 @@
 	}
 ]
 
-=== 2920 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field.svelte	json
+=== 2709 packages/bits-ui/src/lib/bits/date-range-field/components/date-range-field.svelte	json
 [
 	{
 		"code": 2307,
@@ -15079,18 +14177,6 @@
 		"end": {
 			"line": 3,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 46
-		},
-		"end": {
-			"line": 5,
-			"character": 59
 		}
 	},
 	{
@@ -15215,7 +14301,7 @@
 	}
 ]
 
-=== 1086 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker-calendar.svelte	json
+=== 875 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker-calendar.svelte	json
 [
 	{
 		"code": 2307,
@@ -15227,18 +14313,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 64
 		}
 	},
 	{
@@ -15279,7 +14353,7 @@
 	}
 ]
 
-=== 1173 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker-trigger.svelte	json
+=== 962 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -15291,18 +14365,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 50
-		},
-		"end": {
-			"line": 2,
-			"character": 63
 		}
 	},
 	{
@@ -15343,7 +14405,7 @@
 	}
 ]
 
-=== 4120 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker.svelte	json
+=== 3909 packages/bits-ui/src/lib/bits/date-range-picker/components/date-range-picker.svelte	json
 [
 	{
 		"code": 2307,
@@ -15379,18 +14441,6 @@
 		"end": {
 			"line": 3,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 47
-		},
-		"end": {
-			"line": 5,
-			"character": 60
 		}
 	},
 	{
@@ -15575,7 +14625,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/dialog/components/dialog-close.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/dialog/components/dialog-close.svelte	json
 [
 	{
 		"code": 2307,
@@ -15587,18 +14637,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	},
 	{
@@ -15627,7 +14665,7 @@
 	}
 ]
 
-=== 4741 packages/bits-ui/src/lib/bits/dialog/components/dialog-content.svelte	json
+=== 4530 packages/bits-ui/src/lib/bits/dialog/components/dialog-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -15638,18 +14676,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
 			"character": 54
 		}
 	},
@@ -15895,7 +14921,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/dialog/components/dialog-description.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/dialog/components/dialog-description.svelte	json
 [
 	{
 		"code": 2307,
@@ -15907,18 +14933,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 45
-		},
-		"end": {
-			"line": 3,
-			"character": 58
 		}
 	},
 	{
@@ -15947,7 +14961,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/dialog/components/dialog-overlay.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/dialog/components/dialog-overlay.svelte	json
 [
 	{
 		"code": 2307,
@@ -15958,18 +14972,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
 			"character": 54
 		}
 	},
@@ -15999,7 +15001,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/dialog/components/dialog-title.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/dialog/components/dialog-title.svelte	json
 [
 	{
 		"code": 2307,
@@ -16011,18 +15013,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	},
 	{
@@ -16051,7 +15041,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/dialog/components/dialog-trigger.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/dialog/components/dialog-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -16062,18 +15052,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
 			"character": 54
 		}
 	},
@@ -16103,7 +15081,7 @@
 	}
 ]
 
-=== 832 packages/bits-ui/src/lib/bits/dialog/components/dialog.svelte	json
+=== 621 packages/bits-ui/src/lib/bits/dialog/components/dialog.svelte	json
 [
 	{
 		"code": 2307,
@@ -16119,18 +15097,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/internal/noop.js' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -16155,7 +15121,7 @@
 	}
 ]
 
-=== 2446 packages/bits-ui/src/lib/bits/dropdown-menu/components/dropdown-menu-content-static.svelte	json
+=== 2235 packages/bits-ui/src/lib/bits/dropdown-menu/components/dropdown-menu-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -16167,18 +15133,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 53
-		},
-		"end": {
-			"line": 2,
-			"character": 66
 		}
 	},
 	{
@@ -16291,7 +15245,7 @@
 	}
 ]
 
-=== 2852 packages/bits-ui/src/lib/bits/dropdown-menu/components/dropdown-menu-content.svelte	json
+=== 2641 packages/bits-ui/src/lib/bits/dropdown-menu/components/dropdown-menu-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -16303,18 +15257,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 60
 		}
 	},
 	{
@@ -16451,7 +15393,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/label/components/label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/label/components/label.svelte	json
 [
 	{
 		"code": 2307,
@@ -16463,18 +15405,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
 		}
 	},
 	{
@@ -16503,7 +15433,7 @@
 	}
 ]
 
-=== 3283 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-content-static.svelte	json
+=== 3072 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -16515,18 +15445,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 52
-		},
-		"end": {
-			"line": 2,
-			"character": 65
 		}
 	},
 	{
@@ -16687,7 +15605,7 @@
 	}
 ]
 
-=== 3689 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-content.svelte	json
+=== 3478 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -16699,18 +15617,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -16895,7 +15801,7 @@
 	}
 ]
 
-=== 1289 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-trigger.svelte	json
+=== 1078 packages/bits-ui/src/lib/bits/link-preview/components/link-preview-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -16907,18 +15813,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -16971,7 +15865,7 @@
 	}
 ]
 
-=== 1075 packages/bits-ui/src/lib/bits/link-preview/components/link-preview.svelte	json
+=== 864 packages/bits-ui/src/lib/bits/link-preview/components/link-preview.svelte	json
 [
 	{
 		"code": 2307,
@@ -16983,18 +15877,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -17035,7 +15917,7 @@
 	}
 ]
 
-=== 703 packages/bits-ui/src/lib/bits/menu/components/menu-arrow.svelte	json
+=== 492 packages/bits-ui/src/lib/bits/menu/components/menu-arrow.svelte	json
 [
 	{
 		"code": 2307,
@@ -17047,18 +15929,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
 		}
 	},
 	{
@@ -17075,7 +15945,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/menu/components/menu-checkbox-group.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/menu/components/menu-checkbox-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -17087,18 +15957,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -17151,7 +16009,7 @@
 	}
 ]
 
-=== 1627 packages/bits-ui/src/lib/bits/menu/components/menu-checkbox-item.svelte	json
+=== 1416 packages/bits-ui/src/lib/bits/menu/components/menu-checkbox-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -17163,18 +16021,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -17251,7 +16097,7 @@
 	}
 ]
 
-=== 2463 packages/bits-ui/src/lib/bits/menu/components/menu-content-static.svelte	json
+=== 2252 packages/bits-ui/src/lib/bits/menu/components/menu-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -17263,18 +16109,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -17387,7 +16221,7 @@
 	}
 ]
 
-=== 2867 packages/bits-ui/src/lib/bits/menu/components/menu-content.svelte	json
+=== 2656 packages/bits-ui/src/lib/bits/menu/components/menu-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -17399,18 +16233,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -17547,7 +16369,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/menu/components/menu-group-heading.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/menu/components/menu-group-heading.svelte	json
 [
 	{
 		"code": 2307,
@@ -17559,18 +16381,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -17599,7 +16409,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/menu/components/menu-group.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/menu/components/menu-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -17611,18 +16421,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
 		}
 	},
 	{
@@ -17651,7 +16449,7 @@
 	}
 ]
 
-=== 1058 packages/bits-ui/src/lib/bits/menu/components/menu-item.svelte	json
+=== 847 packages/bits-ui/src/lib/bits/menu/components/menu-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -17663,18 +16461,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
 		}
 	},
 	{
@@ -17715,7 +16501,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/menu/components/menu-radio-group.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/menu/components/menu-radio-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -17727,18 +16513,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -17791,7 +16565,7 @@
 	}
 ]
 
-=== 1058 packages/bits-ui/src/lib/bits/menu/components/menu-radio-item.svelte	json
+=== 847 packages/bits-ui/src/lib/bits/menu/components/menu-radio-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -17802,18 +16576,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
 			"character": 54
 		}
 	},
@@ -17855,7 +16617,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/menu/components/menu-separator.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/menu/components/menu-separator.svelte	json
 [
 	{
 		"code": 2307,
@@ -17866,18 +16628,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
 			"character": 54
 		}
 	},
@@ -17907,7 +16657,7 @@
 	}
 ]
 
-=== 3636 packages/bits-ui/src/lib/bits/menu/components/menu-sub-content-static.svelte	json
+=== 3214 packages/bits-ui/src/lib/bits/menu/components/menu-sub-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -17923,30 +16673,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 32
-		},
-		"end": {
-			"line": 4,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
 		"start": {
 			"line": 5,
@@ -18115,7 +16841,7 @@
 	}
 ]
 
-=== 4042 packages/bits-ui/src/lib/bits/menu/components/menu-sub-content.svelte	json
+=== 3620 packages/bits-ui/src/lib/bits/menu/components/menu-sub-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -18127,30 +16853,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 32
-		},
-		"end": {
-			"line": 4,
-			"character": 45
 		}
 	},
 	{
@@ -18347,7 +17049,7 @@
 	}
 ]
 
-=== 1792 packages/bits-ui/src/lib/bits/menu/components/menu-sub-trigger.svelte	json
+=== 1581 packages/bits-ui/src/lib/bits/menu/components/menu-sub-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -18359,18 +17061,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -18447,7 +17137,7 @@
 	}
 ]
 
-=== 1099 packages/bits-ui/src/lib/bits/menu/components/menu-sub.svelte	json
+=== 888 packages/bits-ui/src/lib/bits/menu/components/menu-sub.svelte	json
 [
 	{
 		"code": 2307,
@@ -18459,18 +17149,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 35
-		},
-		"end": {
-			"line": 2,
-			"character": 48
 		}
 	},
 	{
@@ -18511,7 +17189,7 @@
 	}
 ]
 
-=== 1322 packages/bits-ui/src/lib/bits/menu/components/menu-trigger.svelte	json
+=== 1111 packages/bits-ui/src/lib/bits/menu/components/menu-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -18523,18 +17201,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -18587,7 +17253,7 @@
 	}
 ]
 
-=== 1345 packages/bits-ui/src/lib/bits/menu/components/menu.svelte	json
+=== 1134 packages/bits-ui/src/lib/bits/menu/components/menu.svelte	json
 [
 	{
 		"code": 2307,
@@ -18599,18 +17265,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
 		}
 	},
 	{
@@ -18663,7 +17317,7 @@
 	}
 ]
 
-=== 1310 packages/bits-ui/src/lib/bits/menubar/components/menubar-content-static.svelte	json
+=== 1099 packages/bits-ui/src/lib/bits/menubar/components/menubar-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -18675,18 +17329,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 61
 		}
 	},
 	{
@@ -18739,7 +17381,7 @@
 	}
 ]
 
-=== 1303 packages/bits-ui/src/lib/bits/menubar/components/menubar-content.svelte	json
+=== 1092 packages/bits-ui/src/lib/bits/menubar/components/menubar-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -18751,18 +17393,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -18815,7 +17445,7 @@
 	}
 ]
 
-=== 1300 packages/bits-ui/src/lib/bits/menubar/components/menubar-menu.svelte	json
+=== 1089 packages/bits-ui/src/lib/bits/menubar/components/menubar-menu.svelte	json
 [
 	{
 		"code": 2307,
@@ -18827,18 +17457,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -18891,7 +17509,7 @@
 	}
 ]
 
-=== 1546 packages/bits-ui/src/lib/bits/menubar/components/menubar-trigger.svelte	json
+=== 1335 packages/bits-ui/src/lib/bits/menubar/components/menubar-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -18903,18 +17521,6 @@
 		"end": {
 			"line": 1,
 			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -18979,7 +17585,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/menubar/components/menubar.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/menubar/components/menubar.svelte	json
 [
 	{
 		"code": 2307,
@@ -18991,18 +17597,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -19055,7 +17649,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/meter/components/meter.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/meter/components/meter.svelte	json
 [
 	{
 		"code": 2307,
@@ -19067,18 +17661,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 50
 		}
 	},
 	{
@@ -19107,7 +17689,7 @@
 	}
 ]
 
-=== 2767 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-content-impl.svelte	json
+=== 2556 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-content-impl.svelte	json
 [
 	{
 		"code": 2307,
@@ -19119,18 +17701,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 49
-		},
-		"end": {
-			"line": 3,
-			"character": 62
 		}
 	},
 	{
@@ -19379,7 +17949,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-indicator-impl.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-indicator-impl.svelte	json
 [
 	{
 		"code": 2307,
@@ -19391,18 +17961,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 64
 		}
 	},
 	{
@@ -19431,7 +17989,7 @@
 	}
 ]
 
-=== 1578 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-indicator.svelte	json
+=== 1367 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-indicator.svelte	json
 [
 	{
 		"code": 2307,
@@ -19443,18 +18001,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 51
-		},
-		"end": {
-			"line": 2,
-			"character": 64
 		}
 	},
 	{
@@ -19519,7 +18065,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-item.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -19531,18 +18077,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -19571,7 +18105,7 @@
 	}
 ]
 
-=== 1058 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-link.svelte	json
+=== 847 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-link.svelte	json
 [
 	{
 		"code": 2307,
@@ -19583,18 +18117,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -19635,7 +18157,7 @@
 	}
 ]
 
-=== 1071 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-list.svelte	json
+=== 860 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-list.svelte	json
 [
 	{
 		"code": 2307,
@@ -19647,18 +18169,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -19699,7 +18209,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-sub.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-sub.svelte	json
 [
 	{
 		"code": 2307,
@@ -19711,18 +18221,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -19775,7 +18273,7 @@
 	}
 ]
 
-=== 1329 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-trigger.svelte	json
+=== 1118 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -19787,18 +18285,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 49
-		},
-		"end": {
-			"line": 2,
-			"character": 62
 		}
 	},
 	{
@@ -19851,20 +18337,8 @@
 	}
 ]
 
-=== 1961 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-viewport.svelte	json
+=== 1750 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-viewport.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 50
-		},
-		"end": {
-			"line": 1,
-			"character": 63
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
@@ -19963,7 +18437,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu.svelte	json
 [
 	{
 		"code": 2307,
@@ -19975,18 +18449,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -20039,7 +18501,7 @@
 	}
 ]
 
-=== 1086 packages/bits-ui/src/lib/bits/pagination/components/pagination-next-button.svelte	json
+=== 875 packages/bits-ui/src/lib/bits/pagination/components/pagination-next-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -20051,18 +18513,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 61
 		}
 	},
 	{
@@ -20103,7 +18553,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/pagination/components/pagination-page.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/pagination/components/pagination-page.svelte	json
 [
 	{
 		"code": 2307,
@@ -20115,18 +18565,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -20155,7 +18593,7 @@
 	}
 ]
 
-=== 1086 packages/bits-ui/src/lib/bits/pagination/components/pagination-prev-button.svelte	json
+=== 875 packages/bits-ui/src/lib/bits/pagination/components/pagination-prev-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -20167,18 +18605,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 61
 		}
 	},
 	{
@@ -20219,7 +18645,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/pagination/components/pagination.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/pagination/components/pagination.svelte	json
 [
 	{
 		"code": 2307,
@@ -20231,18 +18657,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -20295,7 +18709,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/pin-input/components/pin-input-cell.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/pin-input/components/pin-input-cell.svelte	json
 [
 	{
 		"code": 2307,
@@ -20307,18 +18721,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -20347,7 +18749,7 @@
 	}
 ]
 
-=== 1422 packages/bits-ui/src/lib/bits/pin-input/components/pin-input.svelte	json
+=== 1211 packages/bits-ui/src/lib/bits/pin-input/components/pin-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -20359,18 +18761,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -20435,20 +18825,8 @@
 	}
 ]
 
-=== 488 packages/bits-ui/src/lib/bits/popover/components/popover-arrow.svelte	json
+=== 277 packages/bits-ui/src/lib/bits/popover/components/popover-arrow.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 40
-		},
-		"end": {
-			"line": 1,
-			"character": 53
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/bits/utilities/floating-layer/components/floating-layer-arrow.svelte' or its corresponding type declarations.",
@@ -20463,7 +18841,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/popover/components/popover-close.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/popover/components/popover-close.svelte	json
 [
 	{
 		"code": 2307,
@@ -20475,18 +18853,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -20515,7 +18881,7 @@
 	}
 ]
 
-=== 3033 packages/bits-ui/src/lib/bits/popover/components/popover-content-static.svelte	json
+=== 2822 packages/bits-ui/src/lib/bits/popover/components/popover-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -20527,18 +18893,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 61
 		}
 	},
 	{
@@ -20687,7 +19041,7 @@
 	}
 ]
 
-=== 3439 packages/bits-ui/src/lib/bits/popover/components/popover-content.svelte	json
+=== 3228 packages/bits-ui/src/lib/bits/popover/components/popover-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -20699,18 +19053,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -20883,7 +19225,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/popover/components/popover-overlay.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/popover/components/popover-overlay.svelte	json
 [
 	{
 		"code": 2307,
@@ -20895,18 +19237,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -20935,7 +19265,7 @@
 	}
 ]
 
-=== 1317 packages/bits-ui/src/lib/bits/popover/components/popover-trigger.svelte	json
+=== 1106 packages/bits-ui/src/lib/bits/popover/components/popover-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -20947,18 +19277,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -21011,7 +19329,7 @@
 	}
 ]
 
-=== 1099 packages/bits-ui/src/lib/bits/popover/components/popover.svelte	json
+=== 888 packages/bits-ui/src/lib/bits/popover/components/popover.svelte	json
 [
 	{
 		"code": 2307,
@@ -21023,18 +19341,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -21075,7 +19381,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/progress/components/progress.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/progress/components/progress.svelte	json
 [
 	{
 		"code": 2307,
@@ -21087,18 +19393,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 53
 		}
 	},
 	{
@@ -21143,7 +19437,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/radio-group/components/radio-group-item.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/radio-group/components/radio-group-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -21155,18 +19449,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -21195,7 +19477,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/radio-group/components/radio-group.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/radio-group/components/radio-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -21207,18 +19489,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -21271,7 +19541,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar-cell.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar-cell.svelte	json
 [
 	{
 		"code": 2307,
@@ -21283,18 +19553,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -21323,7 +19581,7 @@
 	}
 ]
 
-=== 1046 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar-day.svelte	json
+=== 835 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar-day.svelte	json
 [
 	{
 		"code": 2307,
@@ -21335,18 +19593,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -21387,7 +19633,7 @@
 	}
 ]
 
-=== 2946 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar.svelte	json
+=== 2735 packages/bits-ui/src/lib/bits/range-calendar/components/range-calendar.svelte	json
 [
 	{
 		"code": 2307,
@@ -21423,18 +19669,6 @@
 		"end": {
 			"line": 3,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 45
-		},
-		"end": {
-			"line": 4,
-			"character": 58
 		}
 	},
 	{
@@ -21575,7 +19809,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/rating-group/components/rating-group-item.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/rating-group/components/rating-group-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -21587,18 +19821,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -21627,7 +19849,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/rating-group/components/rating-group.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/rating-group/components/rating-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -21639,18 +19861,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -21703,7 +19913,7 @@
 	}
 ]
 
-=== 611 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-corner-impl.svelte	json
+=== 400 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-corner-impl.svelte	json
 [
 	{
 		"code": 2307,
@@ -21715,18 +19925,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -21743,20 +19941,8 @@
 	}
 ]
 
-=== 440 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-corner.svelte	json
+=== 229 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-corner.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 44
-		},
-		"end": {
-			"line": 1,
-			"character": 57
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
@@ -21771,7 +19957,7 @@
 	}
 ]
 
-=== 895 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-auto.svelte	json
+=== 684 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-auto.svelte	json
 [
 	{
 		"code": 2307,
@@ -21783,18 +19969,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -21823,7 +19997,7 @@
 	}
 ]
 
-=== 895 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-hover.svelte	json
+=== 684 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-hover.svelte	json
 [
 	{
 		"code": 2307,
@@ -21835,18 +20009,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 42
-		},
-		"end": {
-			"line": 6,
-			"character": 55
 		}
 	},
 	{
@@ -21875,7 +20037,7 @@
 	}
 ]
 
-=== 895 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-scroll.svelte	json
+=== 684 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-scroll.svelte	json
 [
 	{
 		"code": 2307,
@@ -21887,18 +20049,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -21927,7 +20077,7 @@
 	}
 ]
 
-=== 429 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-shared.svelte	json
+=== 218 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-shared.svelte	json
 [
 	{
 		"code": 2307,
@@ -21940,78 +20090,38 @@
 			"line": 1,
 			"character": 45
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
-		}
 	}
 ]
 
-=== 214 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-visible.svelte	json
+=== 871 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-visible.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
+		"code": 2322,
+		"message": "Type '{ [x: string]: any; [x: number]: any; [x: symbol]: any; }' is not assignable to type 'Omit<any, \"id\" | \"orientation\" | \"ref\"> & { id: string; }'.\n  Property 'id' is missing in type '{ [x: string]: any; [x: number]: any; [x: symbol]: any; }' but required in type '{ id: string; }'.",
 		"start": {
-			"line": 2,
-			"character": 42
+			"line": 12,
+			"character": 21
 		},
 		"end": {
-			"line": 2,
-			"character": 55
+			"line": 12,
+			"character": 21
+		}
+	},
+	{
+		"code": 2322,
+		"message": "Type '{ [x: string]: any; [x: number]: any; [x: symbol]: any; }' is not assignable to type 'Omit<any, \"id\" | \"orientation\" | \"ref\"> & { id: string; }'.\n  Property 'id' is missing in type '{ [x: string]: any; [x: number]: any; [x: symbol]: any; }' but required in type '{ id: string; }'.",
+		"start": {
+			"line": 14,
+			"character": 21
+		},
+		"end": {
+			"line": 14,
+			"character": 21
 		}
 	}
 ]
 
-=== 634 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-x.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module 'runed' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 27
-		},
-		"end": {
-			"line": 1,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 55
-		}
-	}
-]
-
-=== 634 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-y.svelte	json
+=== 423 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-x.svelte	json
 [
 	{
 		"code": 2307,
@@ -22036,22 +20146,38 @@
 			"line": 2,
 			"character": 54
 		}
+	}
+]
+
+=== 423 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-y.svelte	json
+[
+	{
+		"code": 2307,
+		"message": "Cannot find module 'runed' or its corresponding type declarations.",
+		"start": {
+			"line": 1,
+			"character": 27
+		},
+		"end": {
+			"line": 1,
+			"character": 34
+		}
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
+		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
 		"start": {
-			"line": 4,
-			"character": 42
+			"line": 2,
+			"character": 37
 		},
 		"end": {
-			"line": 4,
-			"character": 55
+			"line": 2,
+			"character": 54
 		}
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar.svelte	json
 [
 	{
 		"code": 2307,
@@ -22063,18 +20189,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 60
 		}
 	},
 	{
@@ -22103,7 +20217,7 @@
 	}
 ]
 
-=== 816 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-thumb-impl.svelte	json
+=== 605 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-thumb-impl.svelte	json
 [
 	{
 		"code": 2307,
@@ -22130,18 +20244,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 43
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'v' implicitly has an 'any' type.",
 		"start": {
@@ -22155,20 +20257,8 @@
 	}
 ]
 
-=== 892 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-thumb.svelte	json
+=== 681 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-thumb.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 43
-		},
-		"end": {
-			"line": 1,
-			"character": 56
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
@@ -22207,7 +20297,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-viewport.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-viewport.svelte	json
 [
 	{
 		"code": 2307,
@@ -22219,18 +20309,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -22259,7 +20337,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area.svelte	json
 [
 	{
 		"code": 2307,
@@ -22271,18 +20349,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -22311,7 +20377,7 @@
 	}
 ]
 
-=== 1963 packages/bits-ui/src/lib/bits/select/components/select-content-static.svelte	json
+=== 1752 packages/bits-ui/src/lib/bits/select/components/select-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -22323,18 +20389,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 60
 		}
 	},
 	{
@@ -22423,7 +20477,7 @@
 	}
 ]
 
-=== 2365 packages/bits-ui/src/lib/bits/select/components/select-content.svelte	json
+=== 2154 packages/bits-ui/src/lib/bits/select/components/select-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -22434,18 +20488,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
 			"character": 54
 		}
 	},
@@ -22559,7 +20601,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/select/components/select-group-heading.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/select/components/select-group-heading.svelte	json
 [
 	{
 		"code": 2307,
@@ -22571,18 +20613,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
 		}
 	},
 	{
@@ -22611,7 +20641,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/select/components/select-group.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/select/components/select-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -22623,18 +20653,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	},
 	{
@@ -22691,7 +20709,7 @@
 	}
 ]
 
-=== 1292 packages/bits-ui/src/lib/bits/select/components/select-item.svelte	json
+=== 1081 packages/bits-ui/src/lib/bits/select/components/select-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -22703,18 +20721,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 51
 		}
 	},
 	{
@@ -22767,7 +20773,7 @@
 	}
 ]
 
-=== 1065 packages/bits-ui/src/lib/bits/select/components/select-scroll-down-button.svelte	json
+=== 854 packages/bits-ui/src/lib/bits/select/components/select-scroll-down-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -22779,18 +20785,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 50
-		},
-		"end": {
-			"line": 2,
-			"character": 63
 		}
 	},
 	{
@@ -22831,7 +20825,7 @@
 	}
 ]
 
-=== 1065 packages/bits-ui/src/lib/bits/select/components/select-scroll-up-button.svelte	json
+=== 854 packages/bits-ui/src/lib/bits/select/components/select-scroll-up-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -22843,18 +20837,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 61
 		}
 	},
 	{
@@ -22895,7 +20877,7 @@
 	}
 ]
 
-=== 1284 packages/bits-ui/src/lib/bits/select/components/select-trigger.svelte	json
+=== 1073 packages/bits-ui/src/lib/bits/select/components/select-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -22906,18 +20888,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
 			"character": 54
 		}
 	},
@@ -22971,7 +20941,7 @@
 	}
 ]
 
-=== 1028 packages/bits-ui/src/lib/bits/select/components/select-value.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/select/components/select-value.svelte	json
 [
 	{
 		"code": 2307,
@@ -22982,134 +20952,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 54
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'v' implicitly has an 'any' type.",
-		"start": {
-			"line": 21,
-			"character": 4
-		},
-		"end": {
-			"line": 21,
-			"character": 5
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'selected' implicitly has an 'any' type.",
-		"start": {
-			"line": 40,
-			"character": 12
-		},
-		"end": {
-			"line": 40,
-			"character": 20
-		}
-	}
-]
-
-=== 837 packages/bits-ui/src/lib/bits/select/components/select-viewport.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 54
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'v' implicitly has an 'any' type.",
-		"start": {
-			"line": 20,
-			"character": 4
-		},
-		"end": {
-			"line": 20,
-			"character": 5
-		}
-	}
-]
-
-=== 837 packages/bits-ui/src/lib/bits/separator/components/separator.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
 			"character": 54
 		}
 	},
@@ -23139,7 +20981,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/slider/components/slider-range.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/select/components/select-viewport.svelte	json
 [
 	{
 		"code": 2307,
@@ -23151,18 +20993,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -23191,7 +21021,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/slider/components/slider-thumb-label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/separator/components/separator.svelte	json
 [
 	{
 		"code": 2307,
@@ -23207,14 +21037,82 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
+		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
 		"start": {
-			"line": 2,
-			"character": 44
+			"line": 4,
+			"character": 26
 		},
 		"end": {
-			"line": 2,
-			"character": 57
+			"line": 4,
+			"character": 54
+		}
+	},
+	{
+		"code": 7006,
+		"message": "Parameter 'v' implicitly has an 'any' type.",
+		"start": {
+			"line": 21,
+			"character": 4
+		},
+		"end": {
+			"line": 21,
+			"character": 5
+		}
+	}
+]
+
+=== 626 packages/bits-ui/src/lib/bits/slider/components/slider-range.svelte	json
+[
+	{
+		"code": 2307,
+		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
+		"start": {
+			"line": 1,
+			"character": 37
+		},
+		"end": {
+			"line": 1,
+			"character": 54
+		}
+	},
+	{
+		"code": 2307,
+		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
+		"start": {
+			"line": 4,
+			"character": 26
+		},
+		"end": {
+			"line": 4,
+			"character": 54
+		}
+	},
+	{
+		"code": 7006,
+		"message": "Parameter 'v' implicitly has an 'any' type.",
+		"start": {
+			"line": 20,
+			"character": 4
+		},
+		"end": {
+			"line": 20,
+			"character": 5
+		}
+	}
+]
+
+=== 626 packages/bits-ui/src/lib/bits/slider/components/slider-thumb-label.svelte	json
+[
+	{
+		"code": 2307,
+		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
+		"start": {
+			"line": 1,
+			"character": 37
+		},
+		"end": {
+			"line": 1,
+			"character": 54
 		}
 	},
 	{
@@ -23243,7 +21141,7 @@
 	}
 ]
 
-=== 1245 packages/bits-ui/src/lib/bits/slider/components/slider-thumb.svelte	json
+=== 1034 packages/bits-ui/src/lib/bits/slider/components/slider-thumb.svelte	json
 [
 	{
 		"code": 2307,
@@ -23255,18 +21153,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -23319,7 +21205,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/slider/components/slider-tick-label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/slider/components/slider-tick-label.svelte	json
 [
 	{
 		"code": 2307,
@@ -23331,18 +21217,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -23371,7 +21245,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/slider/components/slider-tick.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/slider/components/slider-tick.svelte	json
 [
 	{
 		"code": 2307,
@@ -23383,18 +21257,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{
@@ -23423,7 +21285,7 @@
 	}
 ]
 
-=== 2040 packages/bits-ui/src/lib/bits/slider/components/slider.svelte	json
+=== 1829 packages/bits-ui/src/lib/bits/slider/components/slider.svelte	json
 [
 	{
 		"code": 2307,
@@ -23435,18 +21297,6 @@
 		"end": {
 			"line": 1,
 			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{
@@ -23563,7 +21413,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/switch/components/switch-thumb.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/switch/components/switch-thumb.svelte	json
 [
 	{
 		"code": 2307,
@@ -23575,18 +21425,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -23615,7 +21453,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/switch/components/switch.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/switch/components/switch.svelte	json
 [
 	{
 		"code": 2307,
@@ -23627,18 +21465,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{
@@ -23691,7 +21517,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/tabs/components/tabs-content.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/tabs/components/tabs-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -23703,18 +21529,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -23743,7 +21557,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/tabs/components/tabs-list.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/tabs/components/tabs-list.svelte	json
 [
 	{
 		"code": 2307,
@@ -23755,18 +21569,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
 		}
 	},
 	{
@@ -23795,7 +21597,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/tabs/components/tabs-trigger.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/tabs/components/tabs-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -23807,18 +21609,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -23847,7 +21637,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/tabs/components/tabs.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/tabs/components/tabs.svelte	json
 [
 	{
 		"code": 2307,
@@ -23859,18 +21649,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
 		}
 	},
 	{
@@ -23939,7 +21717,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/time-field/components/time-field-input.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/time-field/components/time-field-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -23951,18 +21729,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -23991,7 +21757,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/time-field/components/time-field-label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/time-field/components/time-field-label.svelte	json
 [
 	{
 		"code": 2307,
@@ -24003,18 +21769,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -24043,7 +21797,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/time-field/components/time-field-segment.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/time-field/components/time-field-segment.svelte	json
 [
 	{
 		"code": 2307,
@@ -24055,18 +21809,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 57
 		}
 	},
 	{
@@ -24095,7 +21837,7 @@
 	}
 ]
 
-=== 2151 packages/bits-ui/src/lib/bits/time-field/components/time-field.svelte	json
+=== 1938 packages/bits-ui/src/lib/bits/time-field/components/time-field.svelte	json
 [
 	{
 		"code": 2307,
@@ -24147,18 +21889,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 41
-		},
-		"end": {
-			"line": 10,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/internal/noop.js' or its corresponding type declarations.",
 		"start": {
 			"line": 11,
@@ -24219,7 +21949,7 @@
 	}
 ]
 
-=== 1099 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field-input.svelte	json
+=== 888 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -24231,18 +21961,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 60
 		}
 	},
 	{
@@ -24283,7 +22001,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field-label.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field-label.svelte	json
 [
 	{
 		"code": 2307,
@@ -24295,18 +22013,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 47
-		},
-		"end": {
-			"line": 3,
-			"character": 60
 		}
 	},
 	{
@@ -24335,7 +22041,7 @@
 	}
 ]
 
-=== 2933 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field.svelte	json
+=== 2720 packages/bits-ui/src/lib/bits/time-range-field/components/time-range-field.svelte	json
 [
 	{
 		"code": 2307,
@@ -24387,18 +22093,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 46
-		},
-		"end": {
-			"line": 11,
-			"character": 59
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/internal/create-id.js' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -24507,7 +22201,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/toggle-group/components/toggle-group-item.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/toggle-group/components/toggle-group-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -24519,18 +22213,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -24559,7 +22241,7 @@
 	}
 ]
 
-=== 2079 packages/bits-ui/src/lib/bits/toggle-group/components/toggle-group.svelte	json
+=== 1868 packages/bits-ui/src/lib/bits/toggle-group/components/toggle-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -24583,18 +22265,6 @@
 		"end": {
 			"line": 2,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 43
-		},
-		"end": {
-			"line": 3,
-			"character": 56
 		}
 	},
 	{
@@ -24683,7 +22353,7 @@
 	}
 ]
 
-=== 1240 packages/bits-ui/src/lib/bits/toggle/components/toggle.svelte	json
+=== 1029 packages/bits-ui/src/lib/bits/toggle/components/toggle.svelte	json
 [
 	{
 		"code": 2307,
@@ -24695,18 +22365,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{
@@ -24759,7 +22417,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-button.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -24770,18 +22428,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
 			"character": 54
 		}
 	},
@@ -24811,7 +22457,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-group-item.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-group-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -24823,18 +22469,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	},
 	{
@@ -24863,7 +22497,7 @@
 	}
 ]
 
-=== 2080 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-group.svelte	json
+=== 1869 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-group.svelte	json
 [
 	{
 		"code": 2307,
@@ -24887,18 +22521,6 @@
 		"end": {
 			"line": 2,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 53
 		}
 	},
 	{
@@ -24987,7 +22609,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-link.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/toolbar/components/toolbar-link.svelte	json
 [
 	{
 		"code": 2307,
@@ -24999,18 +22621,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	},
 	{
@@ -25039,7 +22649,7 @@
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/toolbar/components/toolbar.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/toolbar/components/toolbar.svelte	json
 [
 	{
 		"code": 2307,
@@ -25051,18 +22661,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -25091,20 +22689,8 @@
 	}
 ]
 
-=== 488 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-arrow.svelte	json
+=== 277 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-arrow.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 40
-		},
-		"end": {
-			"line": 1,
-			"character": 53
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/bits/utilities/floating-layer/components/floating-layer-arrow.svelte' or its corresponding type declarations.",
@@ -25119,7 +22705,7 @@
 	}
 ]
 
-=== 3033 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-content-static.svelte	json
+=== 2822 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-content-static.svelte	json
 [
 	{
 		"code": 2307,
@@ -25131,18 +22717,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 61
 		}
 	},
 	{
@@ -25291,7 +22865,7 @@
 	}
 ]
 
-=== 3443 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-content.svelte	json
+=== 3232 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -25303,18 +22877,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -25487,7 +23049,7 @@
 	}
 ]
 
-=== 429 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-provider.svelte	json
+=== 218 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-provider.svelte	json
 [
 	{
 		"code": 2307,
@@ -25500,22 +23062,10 @@
 			"line": 1,
 			"character": 42
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 56
-		}
 	}
 ]
 
-=== 837 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-trigger.svelte	json
+=== 626 packages/bits-ui/src/lib/bits/tooltip/components/tooltip-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -25527,18 +23077,6 @@
 		"end": {
 			"line": 5,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 42
-		},
-		"end": {
-			"line": 6,
-			"character": 55
 		}
 	},
 	{
@@ -25567,7 +23105,7 @@
 	}
 ]
 
-=== 1281 packages/bits-ui/src/lib/bits/tooltip/components/tooltip.svelte	json
+=== 1070 packages/bits-ui/src/lib/bits/tooltip/components/tooltip.svelte	json
 [
 	{
 		"code": 2307,
@@ -25579,18 +23117,6 @@
 		"end": {
 			"line": 5,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 39
-		},
-		"end": {
-			"line": 6,
-			"character": 52
 		}
 	},
 	{
@@ -25643,7 +23169,7 @@
 	}
 ]
 
-=== 651 packages/bits-ui/src/lib/bits/utilities/arrow/arrow.svelte	json
+=== 441 packages/bits-ui/src/lib/bits/utilities/arrow/arrow.svelte	json
 [
 	{
 		"code": 2307,
@@ -25654,18 +23180,6 @@
 		},
 		"end": {
 			"line": 1,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
 			"character": 45
 		}
 	},
@@ -25683,7 +23197,7 @@
 	}
 ]
 
-=== 670 packages/bits-ui/src/lib/bits/utilities/config/components/bits-config.svelte	json
+=== 453 packages/bits-ui/src/lib/bits/utilities/config/components/bits-config.svelte	json
 [
 	{
 		"code": 2307,
@@ -25695,18 +23209,6 @@
 		"end": {
 			"line": 1,
 			"character": 75
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../bits-config.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 31
-		},
-		"end": {
-			"line": 2,
-			"character": 50
 		}
 	},
 	{
@@ -25723,7 +23225,7 @@
 	}
 ]
 
-=== 898 packages/bits-ui/src/lib/bits/utilities/dismissible-layer/dismissible-layer.svelte	json
+=== 688 packages/bits-ui/src/lib/bits/utilities/dismissible-layer/dismissible-layer.svelte	json
 [
 	{
 		"code": 2307,
@@ -25735,18 +23237,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 60
 		}
 	},
 	{
@@ -25775,7 +23265,7 @@
 	}
 ]
 
-=== 913 packages/bits-ui/src/lib/bits/utilities/escape-layer/escape-layer.svelte	json
+=== 703 packages/bits-ui/src/lib/bits/utilities/escape-layer/escape-layer.svelte	json
 [
 	{
 		"code": 2307,
@@ -25787,18 +23277,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 55
 		}
 	},
 	{
@@ -25827,7 +23305,7 @@
 	}
 ]
 
-=== 666 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-anchor.svelte	json
+=== 456 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-anchor.svelte	json
 [
 	{
 		"code": 2307,
@@ -25839,18 +23317,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 34
-		},
-		"end": {
-			"line": 3,
-			"character": 46
 		}
 	},
 	{
@@ -25922,7 +23388,7 @@
 === 3 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-content-static.svelte	json
 []
 
-=== 651 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-content.svelte	json
+=== 441 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -25934,18 +23400,6 @@
 		"end": {
 			"line": 1,
 			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 51
 		}
 	},
 	{
@@ -25965,7 +23419,7 @@
 === 3 packages/bits-ui/src/lib/bits/utilities/floating-layer/components/floating-layer.svelte	json
 []
 
-=== 892 packages/bits-ui/src/lib/bits/utilities/focus-scope/focus-scope.svelte	json
+=== 682 packages/bits-ui/src/lib/bits/utilities/focus-scope/focus-scope.svelte	json
 [
 	{
 		"code": 2307,
@@ -25977,18 +23431,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 54
 		}
 	},
 	{
@@ -26061,39 +23503,13 @@
 	}
 ]
 
-=== 229 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-content.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../floating-layer/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 52
-		},
-		"end": {
-			"line": 3,
-			"character": 80
-		}
-	}
-]
+=== 3 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-content.svelte	json
+[]
 
-=== 213 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer-force-mount.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 43
-		},
-		"end": {
-			"line": 1,
-			"character": 55
-		}
-	}
-]
+=== 3 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer-force-mount.svelte	json
+[]
 
-=== 2275 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer-inner.svelte	json
+=== 1662 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer-inner.svelte	json
 [
 	{
 		"code": 2307,
@@ -26105,18 +23521,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 43
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -26169,30 +23573,6 @@
 	},
 	{
 		"code": 7031,
-		"message": "Binding element 'floatingProps' implicitly has an 'any' type.",
-		"start": {
-			"line": 82,
-			"character": 28
-		},
-		"end": {
-			"line": 82,
-			"character": 41
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'wrapperProps' implicitly has an 'any' type.",
-		"start": {
-			"line": 82,
-			"character": 43
-		},
-		"end": {
-			"line": 82,
-			"character": 55
-		}
-	},
-	{
-		"code": 7031,
 		"message": "Binding element 'focusScopeProps' implicitly has an 'any' type.",
 		"start": {
 			"line": 97,
@@ -26217,26 +23597,13 @@
 	}
 ]
 
-=== 213 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 43
-		},
-		"end": {
-			"line": 1,
-			"character": 55
-		}
-	}
-]
+=== 3 packages/bits-ui/src/lib/bits/utilities/popper-layer/popper-layer.svelte	json
+[]
 
 === 3 packages/bits-ui/src/lib/bits/utilities/portal/portal-consumer.svelte	json
 []
 
-=== 1480 packages/bits-ui/src/lib/bits/utilities/portal/portal.svelte	json
+=== 1270 packages/bits-ui/src/lib/bits/utilities/portal/portal.svelte	json
 [
 	{
 		"code": 2307,
@@ -26260,18 +23627,6 @@
 		"end": {
 			"line": 3,
 			"character": 30
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 34
-		},
-		"end": {
-			"line": 5,
-			"character": 46
 		}
 	},
 	{
@@ -26324,7 +23679,7 @@
 	}
 ]
 
-=== 428 packages/bits-ui/src/lib/bits/utilities/presence-layer/presence-layer.svelte	json
+=== 218 packages/bits-ui/src/lib/bits/utilities/presence-layer/presence-layer.svelte	json
 [
 	{
 		"code": 2307,
@@ -26337,35 +23692,11 @@
 			"line": 1,
 			"character": 42
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 45
-		},
-		"end": {
-			"line": 2,
-			"character": 57
-		}
 	}
 ]
 
-=== 453 packages/bits-ui/src/lib/bits/utilities/scroll-lock/scroll-lock.svelte	json
+=== 243 packages/bits-ui/src/lib/bits/utilities/scroll-lock/scroll-lock.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 38
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/internal/body-scroll-lock.svelte.js' or its corresponding type declarations.",
@@ -26380,7 +23711,7 @@
 	}
 ]
 
-=== 649 packages/bits-ui/src/lib/bits/utilities/text-selection-layer/text-selection-layer.svelte	json
+=== 439 packages/bits-ui/src/lib/bits/utilities/text-selection-layer/text-selection-layer.svelte	json
 [
 	{
 		"code": 2307,
@@ -26392,18 +23723,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 50
-		},
-		"end": {
-			"line": 2,
-			"character": 62
 		}
 	},
 	{
@@ -26420,7 +23739,7 @@
 	}
 ]
 
-=== 648 packages/bits-ui/src/lib/bits/utilities/visually-hidden/visually-hidden.svelte	json
+=== 438 packages/bits-ui/src/lib/bits/utilities/visually-hidden/visually-hidden.svelte	json
 [
 	{
 		"code": 2307,
@@ -26432,18 +23751,6 @@
 		"end": {
 			"line": 1,
 			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 54
 		}
 	},
 	{
@@ -29099,7 +26406,7 @@
 	}
 ]
 
-=== 1574 tests/src/tests/select/select-force-mount-test.svelte	json
+=== 1357 tests/src/tests/select/select-force-mount-test.svelte	json
 [
 	{
 		"code": 2307,
@@ -29111,18 +26418,6 @@
 		"end": {
 			"line": 6,
 			"character": 17
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../helpers/select' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 32
-		},
-		"end": {
-			"line": 7,
-			"character": 51
 		}
 	},
 	{
@@ -29199,7 +26494,7 @@
 	}
 ]
 
-=== 1385 tests/src/tests/select/select-multi-test.svelte	json
+=== 1168 tests/src/tests/select/select-multi-test.svelte	json
 [
 	{
 		"code": 2307,
@@ -29211,18 +26506,6 @@
 		"end": {
 			"line": 6,
 			"character": 17
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../helpers/select' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 32
-		},
-		"end": {
-			"line": 7,
-			"character": 51
 		}
 	},
 	{
@@ -29315,7 +26598,7 @@
 	}
 ]
 
-=== 1420 tests/src/tests/select/select-test.svelte	json
+=== 1203 tests/src/tests/select/select-test.svelte	json
 [
 	{
 		"code": 2307,
@@ -29327,18 +26610,6 @@
 		"end": {
 			"line": 6,
 			"character": 17
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../helpers/select' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 32
-		},
-		"end": {
-			"line": 7,
-			"character": 51
 		}
 	},
 	{
@@ -29403,7 +26674,7 @@
 	}
 ]
 
-=== 1445 tests/src/tests/select/select-value-child-test.svelte	json
+=== 1228 tests/src/tests/select/select-value-child-test.svelte	json
 [
 	{
 		"code": 2307,
@@ -29415,18 +26686,6 @@
 		"end": {
 			"line": 1,
 			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../helpers/select' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{
@@ -29491,7 +26750,7 @@
 	}
 ]
 
-=== 1619 tests/src/tests/select/select-value-children-multi-test.svelte	json
+=== 1402 tests/src/tests/select/select-value-children-multi-test.svelte	json
 [
 	{
 		"code": 2307,
@@ -29503,18 +26762,6 @@
 		"end": {
 			"line": 1,
 			"character": 85
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../helpers/select' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{
@@ -29591,7 +26838,7 @@
 	}
 ]
 
-=== 649 tests/src/tests/select/select-viewport-test.svelte	json
+=== 432 tests/src/tests/select/select-viewport-test.svelte	json
 [
 	{
 		"code": 2307,
@@ -29603,18 +26850,6 @@
 		"end": {
 			"line": 1,
 			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../helpers/select' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	},
 	{

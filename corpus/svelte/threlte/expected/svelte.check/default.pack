@@ -11,49 +11,11 @@
 === 3 apps/docs/src/components/Code/CopyCodeButton.svelte	json
 []
 
-=== 211 apps/docs/src/components/ContactForm/ContactForm.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './fields' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 65
-		},
-		"end": {
-			"line": 2,
-			"character": 75
-		}
-	}
-]
+=== 3 apps/docs/src/components/ContactForm/ContactForm.svelte	json
+[]
 
-=== 418 apps/docs/src/components/ContactForm/Form.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './toast' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 24
-		},
-		"end": {
-			"line": 4,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fields' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 27
-		},
-		"end": {
-			"line": 6,
-			"character": 37
-		}
-	}
-]
+=== 3 apps/docs/src/components/ContactForm/Form.svelte	json
+[]
 
 === 3 apps/docs/src/components/ContactForm/fields/EmailField.svelte	json
 []
@@ -73,21 +35,8 @@
 === 3 apps/docs/src/components/ContactForm/fields/TextField.svelte	json
 []
 
-=== 210 apps/docs/src/components/ContactForm/toast/Toast.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 51
-		},
-		"end": {
-			"line": 1,
-			"character": 60
-		}
-	}
-]
+=== 3 apps/docs/src/components/ContactForm/toast/Toast.svelte	json
+[]
 
 === 3 apps/docs/src/components/ContactForm/toast/icons/Checkmark.svelte	json
 []
@@ -101,33 +50,8 @@
 === 3 apps/docs/src/components/ContactForm/toast/icons/Warning.svelte	json
 []
 
-=== 397 apps/docs/src/components/Example/CodeExplorer.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'item' implicitly has an 'any' type.",
-		"start": {
-			"line": 30,
-			"character": 45
-		},
-		"end": {
-			"line": 30,
-			"character": 49
-		}
-	}
-]
+=== 3 apps/docs/src/components/Example/CodeExplorer.svelte	json
+[]
 
 === 216 apps/docs/src/components/Example/CodeWrapper.svelte	json
 [
@@ -145,7 +69,7 @@
 	}
 ]
 
-=== 791 apps/docs/src/components/Example/Directory.svelte	json
+=== 216 apps/docs/src/components/Example/Directory.svelte	json
 [
 	{
 		"code": 2307,
@@ -158,75 +82,14 @@
 			"line": 1,
 			"character": 66
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 42
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'a' implicitly has an 'any' type.",
-		"start": {
-			"line": 15,
-			"character": 26
-		},
-		"end": {
-			"line": 15,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'b' implicitly has an 'any' type.",
-		"start": {
-			"line": 15,
-			"character": 29
-		},
-		"end": {
-			"line": 15,
-			"character": 30
-		}
 	}
 ]
 
-=== 210 apps/docs/src/components/Example/File.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 28
-		},
-		"end": {
-			"line": 2,
-			"character": 37
-		}
-	}
-]
+=== 3 apps/docs/src/components/Example/File.svelte	json
+[]
 
-=== 439 apps/docs/src/components/Example/OpenInStackblitz.svelte	json
+=== 218 apps/docs/src/components/Example/OpenInStackblitz.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './stackblitz-template' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 43
-		},
-		"end": {
-			"line": 1,
-			"character": 66
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@stackblitz/sdk' or its corresponding type declarations.",
@@ -241,7 +104,7 @@
 	}
 ]
 
-=== 830 apps/docs/src/components/Example/SvelteWrapper.svelte	json
+=== 408 apps/docs/src/components/Example/SvelteWrapper.svelte	json
 [
 	{
 		"code": 2307,
@@ -256,18 +119,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './globLoader' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 49
-		}
-	},
-	{
 		"code": 2339,
 		"message": "Property 'env' does not exist on type 'ImportMeta'.",
 		"start": {
@@ -278,25 +129,13 @@
 			"line": 88,
 			"character": 27
 		}
-	},
-	{
-		"code": 2349,
-		"message": "This expression is not callable.\n  Type '{}' has no call signatures.",
-		"start": {
-			"line": 94,
-			"character": 12
-		},
-		"end": {
-			"line": 94,
-			"character": 21
-		}
 	}
 ]
 
 === 3 apps/docs/src/components/Example/stackblitz-files/src/Layout.svelte	json
 []
 
-=== 1415 apps/docs/src/components/Hero/AnimatableCube.svelte	json
+=== 1208 apps/docs/src/components/Hero/AnimatableCube.svelte	json
 [
 	{
 		"code": 2307,
@@ -320,18 +159,6 @@
 		"end": {
 			"line": 2,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './state' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 31
-		},
-		"end": {
-			"line": 4,
-			"character": 40
 		}
 	},
 	{
@@ -448,7 +275,7 @@
 	}
 ]
 
-=== 2020 apps/docs/src/components/Hero/App.svelte	json
+=== 1813 apps/docs/src/components/Hero/App.svelte	json
 [
 	{
 		"code": 2307,
@@ -508,18 +335,6 @@
 		"end": {
 			"line": 5,
 			"character": 74
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './state' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 31
-		},
-		"end": {
-			"line": 8,
-			"character": 40
 		}
 	},
 	{
@@ -588,7 +403,7 @@
 	}
 ]
 
-=== 1063 apps/docs/src/components/Hero/HeroWrapper.svelte	json
+=== 851 apps/docs/src/components/Hero/HeroWrapper.svelte	json
 [
 	{
 		"code": 2307,
@@ -628,18 +443,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './scrollPos' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 9
-		},
-		"end": {
-			"line": 17,
-			"character": 22
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module './state.json' or its corresponding type declarations.",
 		"start": {
 			"line": 19,
@@ -652,7 +455,7 @@
 	}
 ]
 
-=== 1605 apps/docs/src/components/Hero/Intro/Intro.svelte	json
+=== 1393 apps/docs/src/components/Hero/Intro/Intro.svelte	json
 [
 	{
 		"code": 2307,
@@ -676,18 +479,6 @@
 		"end": {
 			"line": 2,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../scrollPos' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 48
 		}
 	},
 	{
@@ -876,7 +667,7 @@
 	}
 ]
 
-=== 3242 apps/docs/src/components/Hero/Scene.svelte	json
+=== 2820 apps/docs/src/components/Hero/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -924,30 +715,6 @@
 		"end": {
 			"line": 4,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './scrollPos' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 53
-		},
-		"end": {
-			"line": 10,
-			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './state' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 24
-		},
-		"end": {
-			"line": 11,
-			"character": 33
 		}
 	},
 	{
@@ -1072,7 +839,7 @@
 	}
 ]
 
-=== 870 apps/docs/src/components/Hero/ScrollSheet.svelte	json
+=== 659 apps/docs/src/components/Hero/ScrollSheet.svelte	json
 [
 	{
 		"code": 2307,
@@ -1108,18 +875,6 @@
 		"end": {
 			"line": 4,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './scrollPos' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 45
-		},
-		"end": {
-			"line": 5,
-			"character": 58
 		}
 	}
 ]
@@ -1240,23 +995,10 @@
 	}
 ]
 
-=== 214 apps/docs/src/components/Hero/Trigger.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './scrollPos' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 28
-		},
-		"end": {
-			"line": 2,
-			"character": 41
-		}
-	}
-]
+=== 3 apps/docs/src/components/Hero/Trigger.svelte	json
+[]
 
-=== 1507 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	json
+=== 1087 apps/docs/src/components/Hero/materials/DissolveMaterial.svelte	json
 [
 	{
 		"code": 2307,
@@ -1292,30 +1034,6 @@
 		"end": {
 			"line": 11,
 			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shaders' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 47
-		},
-		"end": {
-			"line": 12,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 45
-		},
-		"end": {
-			"line": 13,
-			"character": 54
 		}
 	},
 	{
@@ -1459,20 +1177,8 @@
 	}
 ]
 
-=== 700 apps/docs/src/components/Menu/MobileDocsNav.svelte	json
+=== 195 apps/docs/src/components/Menu/MobileDocsNav.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './LeftSidebar/getLeftSidebarMenu' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 42
-		},
-		"end": {
-			"line": 3,
-			"character": 76
-		}
-	},
 	{
 		"code": 2339,
 		"message": "Property 'env' does not exist on type 'ImportMeta'.",
@@ -1483,18 +1189,6 @@
 		"end": {
 			"line": 25,
 			"character": 27
-		}
-	},
-	{
-		"code": 2322,
-		"message": "Type 'string | number | symbol' is not assignable to type 'string | undefined'.\n  Type 'number' is not assignable to type 'string'.",
-		"start": {
-			"line": 38,
-			"character": 14
-		},
-		"end": {
-			"line": 38,
-			"character": 16
 		}
 	}
 ]
@@ -1539,7 +1233,7 @@
 	}
 ]
 
-=== 672 apps/docs/src/components/Menu/MobileNav.svelte	json
+=== 459 apps/docs/src/components/Menu/MobileNav.svelte	json
 [
 	{
 		"code": 2307,
@@ -1551,18 +1245,6 @@
 		"end": {
 			"line": 2,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './customSlide' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 45
 		}
 	},
 	{
@@ -1595,21 +1277,8 @@
 	}
 ]
 
-=== 216 apps/docs/src/components/Search/Search.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './searchStore' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 31
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	}
-]
+=== 3 apps/docs/src/components/Search/Search.svelte	json
+[]
 
 === 3 apps/docs/src/examples/animating-with-theatre/step-1/App.svelte	json
 []
@@ -1632,7 +1301,7 @@
 === 3 apps/docs/src/examples/animating-with-theatre/step-5/App.svelte	json
 []
 
-=== 642 apps/docs/src/examples/animation/transitions/App.svelte	json
+=== 435 apps/docs/src/examples/animation/transitions/App.svelte	json
 [
 	{
 		"code": 2307,
@@ -1657,22 +1326,10 @@
 			"line": 2,
 			"character": 40
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 40
-		},
-		"end": {
-			"line": 4,
-			"character": 49
-		}
 	}
 ]
 
-=== 801 apps/docs/src/examples/animation/transitions/Character.svelte	json
+=== 594 apps/docs/src/examples/animation/transitions/Character.svelte	json
 [
 	{
 		"code": 2307,
@@ -1684,18 +1341,6 @@
 		"end": {
 			"line": 1,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 49
 		}
 	},
 	{
@@ -1860,7 +1505,7 @@
 	}
 ]
 
-=== 1082 apps/docs/src/examples/core/three-arcade-game/App.svelte	json
+=== 851 apps/docs/src/examples/core/three-arcade-game/App.svelte	json
 [
 	{
 		"code": 2307,
@@ -1896,18 +1541,6 @@
 		"end": {
 			"line": 3,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './game/objects/CustomGridHelper' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 68
 		}
 	},
 	{
@@ -2044,7 +1677,7 @@
 	}
 ]
 
-=== 1755 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	json
+=== 1548 apps/docs/src/examples/core/three-arcade-game/arcade/Machine.svelte	json
 [
 	{
 		"code": 2307,
@@ -2092,18 +1725,6 @@
 		"end": {
 			"line": 4,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 40
-		},
-		"end": {
-			"line": 6,
-			"character": 49
 		}
 	},
 	{
@@ -2156,7 +1777,7 @@
 	}
 ]
 
-=== 845 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	json
+=== 636 apps/docs/src/examples/core/three-arcade-game/arcade/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -2192,18 +1813,6 @@
 		"end": {
 			"line": 5,
 			"character": 67
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 40
-		},
-		"end": {
-			"line": 10,
-			"character": 49
 		}
 	}
 ]
@@ -2328,7 +1937,7 @@
 	}
 ]
 
-=== 1070 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	json
+=== 636 apps/docs/src/examples/core/three-arcade-game/game/objects/Arena.svelte	json
 [
 	{
 		"code": 2307,
@@ -2365,30 +1974,6 @@
 			"line": 3,
 			"character": 44
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../config' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 54
-		},
-		"end": {
-			"line": 4,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../hooks/useArenaCollider' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 46
-		},
-		"end": {
-			"line": 5,
-			"character": 73
-		}
 	}
 ]
 
@@ -2411,7 +1996,7 @@
 === 3 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/BallOut.svelte	json
 []
 
-=== 1077 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	json
+=== 655 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/DynamicBall.svelte	json
 [
 	{
 		"code": 2307,
@@ -2448,34 +2033,10 @@
 			"line": 7,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../config' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 68
-		},
-		"end": {
-			"line": 8,
-			"character": 82
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './common' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 45
-		},
-		"end": {
-			"line": 10,
-			"character": 55
-		}
 	}
 ]
 
-=== 636 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	json
+=== 216 apps/docs/src/examples/core/three-arcade-game/game/objects/Ball/StaticBall.svelte	json
 [
 	{
 		"code": 2307,
@@ -2488,47 +2049,11 @@
 			"line": 1,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../config' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 68
-		},
-		"end": {
-			"line": 2,
-			"character": 82
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './common' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 45
-		},
-		"end": {
-			"line": 4,
-			"character": 55
-		}
 	}
 ]
 
-=== 1273 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	json
+=== 1057 apps/docs/src/examples/core/three-arcade-game/game/objects/Block.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../objects/types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 51
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -2591,7 +2116,7 @@
 	}
 ]
 
-=== 1473 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	json
+=== 1264 apps/docs/src/examples/core/three-arcade-game/game/objects/Player.svelte	json
 [
 	{
 		"code": 2307,
@@ -2651,18 +2176,6 @@
 		"end": {
 			"line": 5,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../config' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 82
-		},
-		"end": {
-			"line": 6,
-			"character": 93
 		}
 	},
 	{
@@ -2771,7 +2284,7 @@
 	}
 ]
 
-=== 851 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	json
+=== 218 apps/docs/src/examples/core/three-arcade-game/game/scenes/Level.svelte	json
 [
 	{
 		"code": 2307,
@@ -2783,42 +2296,6 @@
 		"end": {
 			"line": 1,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../config' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 70
-		},
-		"end": {
-			"line": 3,
-			"character": 81
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './levels' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 25
-		},
-		"end": {
-			"line": 5,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../objects/types' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 33
-		},
-		"end": {
-			"line": 8,
-			"character": 51
 		}
 	}
 ]
@@ -3619,20 +3096,8 @@
 	}
 ]
 
-=== 1029 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	json
+=== 822 apps/docs/src/examples/extras/bake-shadows/spaceships/Scene.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/extras' or its corresponding type declarations.",
@@ -3683,20 +3148,8 @@
 	}
 ]
 
-=== 824 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	json
+=== 617 apps/docs/src/examples/extras/bake-shadows/spaceships/Spaceship.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 38
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -3831,7 +3284,7 @@
 	}
 ]
 
-=== 1812 apps/docs/src/examples/extras/bounds/Scene.svelte	json
+=== 1390 apps/docs/src/examples/extras/bounds/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -3867,30 +3320,6 @@
 		"end": {
 			"line": 19,
 			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vertex' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 27
-		},
-		"end": {
-			"line": 20,
-			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fragment' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 29
-		},
-		"end": {
-			"line": 21,
-			"character": 41
 		}
 	},
 	{
@@ -5871,7 +5300,7 @@
 	}
 ]
 
-=== 1044 apps/docs/src/examples/extras/html/phone/Scene.svelte	json
+=== 822 apps/docs/src/examples/extras/html/phone/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -5907,18 +5336,6 @@
 		"end": {
 			"line": 3,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './RoundedPlaneGeometry' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 39
-		},
-		"end": {
-			"line": 5,
-			"character": 63
 		}
 	},
 	{
@@ -6055,32 +5472,8 @@
 	}
 ]
 
-=== 1837 apps/docs/src/examples/extras/image-material/Scene.svelte	json
+=== 1391 apps/docs/src/examples/extras/image-material/Scene.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './rgbaProcessingTexture' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 47
-		},
-		"end": {
-			"line": 17,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './BentPlaneGeometry' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 36
-		},
-		"end": {
-			"line": 18,
-			"character": 57
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -6563,7 +5956,7 @@
 	}
 ]
 
-=== 1214 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	json
+=== 626 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	json
 [
 	{
 		"code": 2307,
@@ -6575,18 +5968,6 @@
 		"end": {
 			"line": 10,
 			"character": 95
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 54
-		},
-		"end": {
-			"line": 11,
-			"character": 62
 		}
 	},
 	{
@@ -6603,30 +5984,6 @@
 	},
 	{
 		"code": 7031,
-		"message": "Binding element 'x' implicitly has an 'any' type.",
-		"start": {
-			"line": 76,
-			"character": 51
-		},
-		"end": {
-			"line": 76,
-			"character": 52
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'y' implicitly has an 'any' type.",
-		"start": {
-			"line": 76,
-			"character": 54
-		},
-		"end": {
-			"line": 76,
-			"character": 55
-		}
-	},
-	{
-		"code": 7031,
 		"message": "Binding element 'Instance' implicitly has an 'any' type.",
 		"start": {
 			"line": 115,
@@ -6639,7 +5996,7 @@
 	}
 ]
 
-=== 1030 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	json
+=== 824 apps/docs/src/examples/extras/instanced-sprite/WalkingBehaviour.svelte	json
 [
 	{
 		"code": 2307,
@@ -6675,18 +6032,6 @@
 		"end": {
 			"line": 3,
 			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './util' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 41
 		}
 	},
 	{
@@ -7525,7 +6870,7 @@
 	}
 ]
 
-=== 1579 apps/docs/src/examples/extras/positional-audio/Button.svelte	json
+=== 1372 apps/docs/src/examples/extras/positional-audio/Button.svelte	json
 [
 	{
 		"code": 2307,
@@ -7561,18 +6906,6 @@
 		"end": {
 			"line": 4,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 35
-		},
-		"end": {
-			"line": 5,
-			"character": 44
 		}
 	},
 	{
@@ -7625,7 +6958,7 @@
 	}
 ]
 
-=== 1030 apps/docs/src/examples/extras/positional-audio/Disc.svelte	json
+=== 823 apps/docs/src/examples/extras/positional-audio/Disc.svelte	json
 [
 	{
 		"code": 2307,
@@ -7661,18 +6994,6 @@
 		"end": {
 			"line": 3,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 42
 		}
 	},
 	{
@@ -7753,7 +7074,7 @@
 	}
 ]
 
-=== 843 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	json
+=== 636 apps/docs/src/examples/extras/positional-audio/Speaker.svelte	json
 [
 	{
 		"code": 2307,
@@ -7790,22 +7111,10 @@
 			"line": 3,
 			"character": 41
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 36
-		},
-		"end": {
-			"line": 6,
-			"character": 45
-		}
 	}
 ]
 
-=== 843 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	json
+=== 636 apps/docs/src/examples/extras/positional-audio/Turntable.svelte	json
 [
 	{
 		"code": 2307,
@@ -7841,18 +7150,6 @@
 		"end": {
 			"line": 4,
 			"character": 94
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 38
-		},
-		"end": {
-			"line": 7,
-			"character": 47
 		}
 	}
 ]
@@ -8129,20 +7426,8 @@
 	}
 ]
 
-=== 1068 apps/docs/src/examples/extras/sky/App.svelte	json
+=== 650 apps/docs/src/examples/extras/sky/App.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './presets' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 41
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -8177,18 +7462,6 @@
 		"end": {
 			"line": 5,
 			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './presets' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 37
 		}
 	}
 ]
@@ -8569,7 +7842,7 @@
 	}
 ]
 
-=== 638 apps/docs/src/examples/extras/suspense/Spaceship.svelte	json
+=== 431 apps/docs/src/examples/extras/suspense/Spaceship.svelte	json
 [
 	{
 		"code": 2307,
@@ -8593,18 +7866,6 @@
 		"end": {
 			"line": 2,
 			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 47
 		}
 	}
 ]
@@ -9052,7 +8313,7 @@
 === 3 apps/docs/src/examples/extras/transitions/App.svelte	json
 []
 
-=== 644 apps/docs/src/examples/extras/transitions/Scene.svelte	json
+=== 431 apps/docs/src/examples/extras/transitions/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -9076,18 +8337,6 @@
 		"end": {
 			"line": 2,
 			"character": 94
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './transitions' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 30
-		},
-		"end": {
-			"line": 3,
-			"character": 45
 		}
 	}
 ]
@@ -10180,7 +9429,7 @@
 	}
 ]
 
-=== 843 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	json
+=== 636 apps/docs/src/examples/extras/view/multiple-scenes/App.svelte	json
 [
 	{
 		"code": 2307,
@@ -10216,18 +9465,6 @@
 		"end": {
 			"line": 4,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 32
-		},
-		"end": {
-			"line": 5,
-			"character": 41
 		}
 	}
 ]
@@ -12649,33 +11886,8 @@
 === 3 apps/docs/src/examples/geometry/random-placement/poisson-random/App.svelte	json
 []
 
-=== 421 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './stores' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 40
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './sampling' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 54
-		},
-		"end": {
-			"line": 2,
-			"character": 66
-		}
-	}
-]
+=== 3 apps/docs/src/examples/geometry/random-placement/poisson-random/Random.svelte	json
+[]
 
 === 3 apps/docs/src/examples/geometry/random-placement/poisson-random/Scene.svelte	json
 []
@@ -12723,7 +11935,7 @@
 === 3 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/App.svelte	json
 []
 
-=== 1543 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	json
+=== 211 apps/docs/src/examples/geometry/random-placement/variable-poisson-random/Random.svelte	json
 [
 	{
 		"code": 2307,
@@ -12735,90 +11947,6 @@
 		"end": {
 			"line": 1,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './sampling' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 59
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'obj' implicitly has an 'any' type.",
-		"start": {
-			"line": 19,
-			"character": 15
-		},
-		"end": {
-			"line": 19,
-			"character": 18
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 20,
-			"character": 12
-		},
-		"end": {
-			"line": 20,
-			"character": 17
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'obj' implicitly has an 'any' type.",
-		"start": {
-			"line": 27,
-			"character": 15
-		},
-		"end": {
-			"line": 27,
-			"character": 18
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 28,
-			"character": 12
-		},
-		"end": {
-			"line": 28,
-			"character": 17
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'obj' implicitly has an 'any' type.",
-		"start": {
-			"line": 35,
-			"character": 15
-		},
-		"end": {
-			"line": 35,
-			"character": 18
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'value' implicitly has an 'any' type.",
-		"start": {
-			"line": 36,
-			"character": 12
-		},
-		"end": {
-			"line": 36,
-			"character": 17
 		}
 	}
 ]
@@ -13331,7 +12459,7 @@
 	}
 ]
 
-=== 1032 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	json
+=== 825 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviour.svelte	json
 [
 	{
 		"code": 2307,
@@ -13370,18 +12498,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../util' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 42
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter '_delta' implicitly has an 'any' type.",
 		"start": {
@@ -13395,7 +12511,7 @@
 	}
 ]
 
-=== 817 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	json
+=== 610 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/FlyingBehaviourHook.svelte	json
 [
 	{
 		"code": 2307,
@@ -13422,18 +12538,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../util' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 33
-		},
-		"end": {
-			"line": 5,
-			"character": 42
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter '_delta' implicitly has an 'any' type.",
 		"start": {
@@ -13447,7 +12551,7 @@
 	}
 ]
 
-=== 1031 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	json
+=== 824 apps/docs/src/examples/instancing/instanced-sprite-mania/behaviours/WalkingBehaviour.svelte	json
 [
 	{
 		"code": 2307,
@@ -13483,18 +12587,6 @@
 		"end": {
 			"line": 3,
 			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 42
 		}
 	},
 	{
@@ -13623,7 +12715,7 @@
 	}
 ]
 
-=== 1019 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	json
+=== 626 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	json
 [
 	{
 		"code": 2307,
@@ -13639,18 +12731,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../util' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 54
-		},
-		"end": {
-			"line": 11,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -13659,18 +12739,6 @@
 		"end": {
 			"line": 12,
 			"character": 43
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'v' implicitly has an 'any' type.",
-		"start": {
-			"line": 76,
-			"character": 50
-		},
-		"end": {
-			"line": 76,
-			"character": 51
 		}
 	},
 	{
@@ -13687,7 +12755,7 @@
 	}
 ]
 
-=== 642 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	json
+=== 646 apps/docs/src/examples/marching-cubes/lava-lamp/App.svelte	json
 [
 	{
 		"code": 2307,
@@ -13714,33 +12782,21 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
+		"code": 2345,
+		"message": "Argument of type '\"y\"' is not assignable to parameter of type 'never'.",
 		"start": {
-			"line": 4,
-			"character": 41
+			"line": 8,
+			"character": 44
 		},
 		"end": {
-			"line": 4,
-			"character": 50
+			"line": 8,
+			"character": 47
 		}
 	}
 ]
 
-=== 1715 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	json
+=== 1282 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCubes.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 43
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -13767,18 +12823,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './MarchingCube' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 31
-		},
-		"end": {
-			"line": 21,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'three/examples/jsm/Addons.js' or its corresponding type declarations.",
 		"start": {
 			"line": 22,
@@ -13787,18 +12831,6 @@
 		"end": {
 			"line": 22,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './MarchingPlane' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 32
-		},
-		"end": {
-			"line": 23,
-			"character": 49
 		}
 	},
 	{
@@ -13824,10 +12856,22 @@
 			"line": 25,
 			"character": 44
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getWorldPosition' does not exist on type 'MarchingCube'.",
+		"start": {
+			"line": 55,
+			"character": 16
+		},
+		"end": {
+			"line": 55,
+			"character": 32
+		}
 	}
 ]
 
-=== 644 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	json
+=== 429 apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.svelte	json
 [
 	{
 		"code": 2307,
@@ -13852,35 +12896,11 @@
 			"line": 2,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './MarchingPlane' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 32
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
 	}
 ]
 
-=== 1245 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	json
+=== 1410 apps/docs/src/examples/marching-cubes/lava-lamp/Scene.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -13907,18 +12927,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './MarchingCube' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 31
-		},
-		"end": {
-			"line": 6,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
 		"start": {
 			"line": 7,
@@ -13927,6 +12935,30 @@
 		"end": {
 			"line": 7,
 			"character": 44
+		}
+	},
+	{
+		"code": 2322,
+		"message": "Type '\"y\"' is not assignable to type 'never'.",
+		"start": {
+			"line": 16,
+			"character": 39
+		},
+		"end": {
+			"line": 16,
+			"character": 48
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'position' does not exist on type 'MarchingCube'.",
+		"start": {
+			"line": 33,
+			"character": 11
+		},
+		"end": {
+			"line": 33,
+			"character": 19
 		}
 	},
 	{
@@ -13939,6 +12971,18 @@
 		"end": {
 			"line": 42,
 			"character": 16
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'position' does not exist on type 'MarchingCube'.",
+		"start": {
+			"line": 46,
+			"character": 11
+		},
+		"end": {
+			"line": 46,
+			"character": 19
 		}
 	}
 ]
@@ -14099,7 +13143,7 @@
 	}
 ]
 
-=== 1464 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	json
+=== 1257 apps/docs/src/examples/misc/gaussian-splatting/LumaSplatsThree/LumaSplatsThree.svelte	json
 [
 	{
 		"code": 2307,
@@ -14147,18 +13191,6 @@
 		"end": {
 			"line": 4,
 			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 44
-		},
-		"end": {
-			"line": 5,
-			"character": 53
 		}
 	},
 	{
@@ -14291,7 +13323,7 @@
 	}
 ]
 
-=== 638 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	json
+=== 431 apps/docs/src/examples/misc/gaussian-splatting/Splat/Splat.svelte	json
 [
 	{
 		"code": 2307,
@@ -14315,18 +13347,6 @@
 		"end": {
 			"line": 2,
 			"character": 67
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 34
-		},
-		"end": {
-			"line": 3,
-			"character": 43
 		}
 	}
 ]
@@ -14371,7 +13391,7 @@
 	}
 ]
 
-=== 1052 apps/docs/src/examples/postprocessing/outline/App.svelte	json
+=== 845 apps/docs/src/examples/postprocessing/outline/App.svelte	json
 [
 	{
 		"code": 2307,
@@ -14383,18 +13403,6 @@
 		"end": {
 			"line": 3,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 37
 		}
 	},
 	{
@@ -14487,7 +13495,7 @@
 	}
 ]
 
-=== 1235 apps/docs/src/examples/postprocessing/outline/Scene.svelte	json
+=== 1028 apps/docs/src/examples/postprocessing/outline/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -14499,18 +13507,6 @@
 		"end": {
 			"line": 1,
 			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 28
-		},
-		"end": {
-			"line": 2,
-			"character": 37
 		}
 	},
 	{
@@ -17397,7 +16393,7 @@
 	}
 ]
 
-=== 649 apps/docs/src/examples/rapier/rocketry/Level.svelte	json
+=== 431 apps/docs/src/examples/rapier/rocketry/Level.svelte	json
 [
 	{
 		"code": 2307,
@@ -17422,22 +16418,10 @@
 			"line": 2,
 			"character": 49
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './levels/LevelData' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 33
-		},
-		"end": {
-			"line": 6,
-			"character": 53
-		}
 	}
 ]
 
-=== 1470 apps/docs/src/examples/rapier/rocketry/Player.svelte	json
+=== 1263 apps/docs/src/examples/rapier/rocketry/Player.svelte	json
 [
 	{
 		"code": 2307,
@@ -17500,18 +16484,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './utils' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 38
-		},
-		"end": {
-			"line": 7,
-			"character": 47
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'delta' implicitly has an 'any' type.",
 		"start": {
@@ -17565,7 +16537,7 @@
 	}
 ]
 
-=== 851 apps/docs/src/examples/rapier/rocketry/Scene.svelte	json
+=== 636 apps/docs/src/examples/rapier/rocketry/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -17577,18 +16549,6 @@
 		"end": {
 			"line": 1,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './levels/levels' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 50
 		}
 	},
 	{
@@ -17761,23 +16721,10 @@
 	}
 ]
 
-=== 223 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './useBatchedRenderer' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 59
-		}
-	}
-]
+=== 3 apps/docs/src/examples/rapier/rocketry/quarks/BatchedRenderer.svelte	json
+[]
 
-=== 648 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	json
+=== 428 apps/docs/src/examples/rapier/rocketry/quarks/ParticleSystem.svelte	json
 [
 	{
 		"code": 2307,
@@ -17801,18 +16748,6 @@
 		"end": {
 			"line": 3,
 			"character": 78
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './useBatchedRenderer' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 37
-		},
-		"end": {
-			"line": 4,
-			"character": 59
 		}
 	}
 ]
@@ -18700,20 +17635,8 @@
 	}
 ]
 
-=== 852 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	json
+=== 643 apps/docs/src/examples/shaders/webgpu/slice/SliceMaterial.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 42
-		},
-		"end": {
-			"line": 10,
-			"character": 51
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -21632,7 +20555,7 @@
 	}
 ]
 
-=== 844 apps/docs/src/examples/xr/xr-factory/Scene.svelte	json
+=== 632 apps/docs/src/examples/xr/xr-factory/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -21668,18 +20591,6 @@
 		"end": {
 			"line": 3,
 			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './setupHands' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 29
-		},
-		"end": {
-			"line": 4,
-			"character": 43
 		}
 	}
 ]
@@ -21804,52 +20715,14 @@
 	}
 ]
 
-=== 426 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './_appModules' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 35
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	},
-	{
-		"code": 2349,
-		"message": "This expression is not callable.\n  Type '{}' has no call signatures.",
-		"start": {
-			"line": 24,
-			"character": 10
-		},
-		"end": {
-			"line": 24,
-			"character": 19
-		}
-	}
-]
+=== 3 apps/docs/src/pages/examples/[...slug]/_Loader.svelte	json
+[]
 
 === 3 packages/core/src/lib/Canvas.svelte	json
 []
 
-=== 240 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../context/compounds/useThrelte.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 50
-		},
-		"end": {
-			"line": 4,
-			"character": 89
-		}
-	}
-]
+=== 3 packages/core/src/lib/__tests__/__fixtures__/CanvasContext.svelte	json
+[]
 
 === 3 packages/core/src/lib/components/Context/Context.svelte	json
 []
@@ -21870,93 +20743,8 @@
 	}
 ]
 
-=== 1579 packages/core/src/lib/components/T/T.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/useIs.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 24
-		},
-		"end": {
-			"line": 7,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/usePlugins.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 29
-		},
-		"end": {
-			"line": 8,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 31
-		},
-		"end": {
-			"line": 10,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../utilities/isInstanceOf.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 31
-		},
-		"end": {
-			"line": 11,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../context/fragments/parentObject3D.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 46
-		},
-		"end": {
-			"line": 13,
-			"character": 89
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../context/fragments/parent.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 38
-		},
-		"end": {
-			"line": 14,
-			"character": 73
-		}
-	}
-]
+=== 3 packages/core/src/lib/components/T/T.svelte	json
+[]
 
 === 421 packages/core/src/lib/components/T/__tests__/__fixtures__/Attach.svelte	json
 [
@@ -22242,23 +21030,10 @@
 	}
 ]
 
-=== 218 packages/core/src/routes/+page.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 25
-		},
-		"end": {
-			"line": 1,
-			"character": 42
-		}
-	}
-]
+=== 3 packages/core/src/routes/+page.svelte	json
+[]
 
-=== 796 packages/core/src/routes/scene.svelte	json
+=== 394 packages/core/src/routes/scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -22270,30 +21045,6 @@
 		"end": {
 			"line": 1,
 			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 60
-		},
-		"end": {
-			"line": 2,
-			"character": 77
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'args' implicitly has an 'any' type.",
-		"start": {
-			"line": 27,
-			"character": 31
-		},
-		"end": {
-			"line": 27,
-			"character": 35
 		}
 	},
 	{
@@ -22310,7 +21061,7 @@
 	}
 ]
 
-=== 852 packages/extras/src/lib/audio/Audio/Audio.svelte	json
+=== 421 packages/extras/src/lib/audio/Audio/Audio.svelte	json
 [
 	{
 		"code": 2307,
@@ -22335,34 +21086,10 @@
 			"line": 2,
 			"character": 31
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useThrelteAudio.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 34
-		},
-		"end": {
-			"line": 5,
-			"character": 46
-		}
 	}
 ]
 
-=== 1067 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	json
+=== 421 packages/extras/src/lib/audio/AudioListener/AudioListener.svelte	json
 [
 	{
 		"code": 2307,
@@ -22387,46 +21114,10 @@
 			"line": 2,
 			"character": 39
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useThrelteAudio.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 34
-		},
-		"end": {
-			"line": 3,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './autoResume.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 36
-		},
-		"end": {
-			"line": 4,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 54
-		}
 	}
 ]
 
-=== 852 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	json
+=== 421 packages/extras/src/lib/audio/PositionalAudio/PositionalAudio.svelte	json
 [
 	{
 		"code": 2307,
@@ -22451,34 +21142,10 @@
 			"line": 2,
 			"character": 41
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useThrelteAudio.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 44
-		},
-		"end": {
-			"line": 5,
-			"character": 56
-		}
 	}
 ]
 
-=== 821 packages/extras/src/lib/components/Align/Align.svelte	json
+=== 609 packages/extras/src/lib/components/Align/Align.svelte	json
 [
 	{
 		"code": 2307,
@@ -22505,18 +21172,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 34
-		},
-		"end": {
-			"line": 12,
-			"character": 46
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'args' implicitly has an 'any' type.",
 		"start": {
@@ -22530,7 +21185,7 @@
 	}
 ]
 
-=== 2258 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	json
+=== 1727 packages/extras/src/lib/components/AnimatedSpriteMaterial/AnimatedSpriteMaterial.svelte	json
 [
 	{
 		"code": 2307,
@@ -22554,42 +21209,6 @@
 		"end": {
 			"line": 21,
 			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useTexture.js' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 29
-		},
-		"end": {
-			"line": 22,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 30
-		},
-		"end": {
-			"line": 23,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 24,
-			"character": 80
-		},
-		"end": {
-			"line": 24,
-			"character": 92
 		}
 	},
 	{
@@ -22617,18 +21236,6 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'tag' implicitly has an 'any' type.",
-		"start": {
-			"line": 189,
-			"character": 42
-		},
-		"end": {
-			"line": 189,
-			"character": 45
-		}
-	},
-	{
 		"code": 7031,
 		"message": "Binding element 'nextTexture' implicitly has an 'any' type.",
 		"start": {
@@ -22653,33 +21260,45 @@
 		}
 	},
 	{
-		"code": 2339,
-		"message": "Property 'sourceSize' does not exist on type 'unknown'.",
+		"code": 18048,
+		"message": "'json' is possibly 'undefined'.",
+		"start": {
+			"line": 284,
+			"character": 31
+		},
+		"end": {
+			"line": 284,
+			"character": 35
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'json' is possibly 'undefined'.",
+		"start": {
+			"line": 286,
+			"character": 24
+		},
+		"end": {
+			"line": 286,
+			"character": 28
+		}
+	},
+	{
+		"code": 18048,
+		"message": "'json' is possibly 'undefined'.",
 		"start": {
 			"line": 288,
-			"character": 14
+			"character": 43
 		},
 		"end": {
 			"line": 288,
-			"character": 24
+			"character": 47
 		}
 	}
 ]
 
-=== 1033 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	json
+=== 823 packages/extras/src/lib/components/AsciiRenderer/AsciiRenderer.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 42
-		},
-		"end": {
-			"line": 1,
-			"character": 54
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three/examples/jsm/effects/AsciiEffect.js' or its corresponding type declarations.",
@@ -22730,7 +21349,7 @@
 	}
 ]
 
-=== 631 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	json
+=== 622 packages/extras/src/lib/components/BackdropGeometry/BackdropGeometry.svelte	json
 [
 	{
 		"code": 2307,
@@ -22757,15 +21376,15 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'ref' does not exist on type 'BackdropGeometryProps'.",
 		"start": {
-			"line": 3,
-			"character": 45
+			"line": 5,
+			"character": 35
 		},
 		"end": {
-			"line": 3,
-			"character": 57
+			"line": 5,
+			"character": 38
 		}
 	}
 ]
@@ -22798,7 +21417,7 @@
 	}
 ]
 
-=== 631 packages/extras/src/lib/components/Billboard/Billboard.svelte	json
+=== 421 packages/extras/src/lib/components/Billboard/Billboard.svelte	json
 [
 	{
 		"code": 2307,
@@ -22823,22 +21442,10 @@
 			"line": 2,
 			"character": 43
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
 	}
 ]
 
-=== 1307 packages/extras/src/lib/components/Bounds/Bounds.svelte	json
+=== 1252 packages/extras/src/lib/components/Bounds/Bounds.svelte	json
 [
 	{
 		"code": 2307,
@@ -22866,30 +21473,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../controls/useControlsContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 37
-		},
-		"end": {
-			"line": 4,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 35
-		},
-		"end": {
-			"line": 5,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'three/examples/jsm/Addons.js' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -22910,6 +21493,30 @@
 		"end": {
 			"line": 7,
 			"character": 51
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'ref' does not exist on type 'BoundsProps'.",
+		"start": {
+			"line": 15,
+			"character": 4
+		},
+		"end": {
+			"line": 15,
+			"character": 7
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'children' does not exist on type 'BoundsProps'.",
+		"start": {
+			"line": 16,
+			"character": 4
+		},
+		"end": {
+			"line": 16,
+			"character": 12
 		}
 	}
 ]
@@ -23098,7 +21705,7 @@
 	}
 ]
 
-=== 1490 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	json
+=== 1451 packages/extras/src/lib/components/CameraControls/CameraControls.svelte	json
 [
 	{
 		"code": 2307,
@@ -23126,18 +21733,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 43
-		},
-		"end": {
-			"line": 17,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'camera-controls' or its corresponding type declarations.",
 		"start": {
 			"line": 18,
@@ -23150,18 +21745,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../controls/useControlsContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 37
-		},
-		"end": {
-			"line": 19,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'camera-controls' or its corresponding type declarations.",
 		"start": {
 			"line": 22,
@@ -23170,6 +21753,30 @@
 		"end": {
 			"line": 22,
 			"character": 64
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'camera' does not exist on type 'CameraControlsProps'.",
+		"start": {
+			"line": 54,
+			"character": 4
+		},
+		"end": {
+			"line": 54,
+			"character": 10
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'children' does not exist on type 'CameraControlsProps'.",
+		"start": {
+			"line": 57,
+			"character": 4
+		},
+		"end": {
+			"line": 57,
+			"character": 12
 		}
 	},
 	{
@@ -23186,7 +21793,7 @@
 	}
 ]
 
-=== 1325 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	json
+=== 1113 packages/extras/src/lib/components/ContactShadows/ContactShadows.svelte	json
 [
 	{
 		"code": 2307,
@@ -23237,18 +21844,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 43
-		},
-		"end": {
-			"line": 16,
-			"character": 55
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'shader' implicitly has an 'any' type.",
 		"start": {
@@ -23262,20 +21857,8 @@
 	}
 ]
 
-=== 631 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	json
+=== 817 packages/extras/src/lib/components/CubeCamera/CubeCamera.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 39
-		},
-		"end": {
-			"line": 1,
-			"character": 51
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -23299,10 +21882,34 @@
 			"line": 3,
 			"character": 65
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'children' does not exist on type 'CubeCameraProps'.",
+		"start": {
+			"line": 15,
+			"character": 4
+		},
+		"end": {
+			"line": 15,
+			"character": 12
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'ref' does not exist on type 'CubeCameraProps'.",
+		"start": {
+			"line": 16,
+			"character": 4
+		},
+		"end": {
+			"line": 16,
+			"character": 7
+		}
 	}
 ]
 
-=== 1130 packages/extras/src/lib/components/Decal/Decal.svelte	json
+=== 672 packages/extras/src/lib/components/Decal/Decal.svelte	json
 [
 	{
 		"code": 2307,
@@ -23339,47 +21946,11 @@
 			"line": 24,
 			"character": 89
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 30
-		},
-		"end": {
-			"line": 27,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useTexture.js' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 29
-		},
-		"end": {
-			"line": 28,
-			"character": 56
-		}
 	}
 ]
 
-=== 1978 packages/extras/src/lib/components/Detailed/Detailed.svelte	json
+=== 1768 packages/extras/src/lib/components/Detailed/Detailed.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -23490,7 +22061,7 @@
 	}
 ]
 
-=== 811 packages/extras/src/lib/components/Edges/Edges.svelte	json
+=== 601 packages/extras/src/lib/components/Edges/Edges.svelte	json
 [
 	{
 		"code": 2307,
@@ -23517,18 +22088,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 46
-		}
-	},
-	{
 		"code": 18046,
 		"message": "'parent.current' is of type 'unknown'.",
 		"start": {
@@ -23542,7 +22101,7 @@
 	}
 ]
 
-=== 1055 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	json
+=== 421 packages/extras/src/lib/components/FakeGlowMaterial/FakeGlowMaterial.svelte	json
 [
 	{
 		"code": 2307,
@@ -23567,46 +22126,10 @@
 			"line": 2,
 			"character": 65
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 45
-		},
-		"end": {
-			"line": 3,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fragment.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vertex.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 31
-		},
-		"end": {
-			"line": 5,
-			"character": 44
-		}
 	}
 ]
 
-=== 1024 packages/extras/src/lib/components/Float/Float.svelte	json
+=== 814 packages/extras/src/lib/components/Float/Float.svelte	json
 [
 	{
 		"code": 2307,
@@ -23645,18 +22168,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 46
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'delta' implicitly has an 'any' type.",
 		"start": {
@@ -23670,7 +22181,7 @@
 	}
 ]
 
-=== 1097 packages/extras/src/lib/components/GLTF/GLTF.svelte	json
+=== 216 packages/extras/src/lib/components/GLTF/GLTF.svelte	json
 [
 	{
 		"code": 2307,
@@ -23683,58 +22194,10 @@
 			"line": 1,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useGltf.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 30
-		},
-		"end": {
-			"line": 3,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 33
-		},
-		"end": {
-			"line": 5,
-			"character": 45
-		}
 	}
 ]
 
-=== 1348 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	json
+=== 1138 packages/extras/src/lib/components/Gizmo/Gizmo.svelte	json
 [
 	{
 		"code": 2307,
@@ -23758,18 +22221,6 @@
 		"end": {
 			"line": 8,
 			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 44
-		},
-		"end": {
-			"line": 9,
-			"character": 56
 		}
 	},
 	{
@@ -23810,20 +22261,8 @@
 	}
 ]
 
-=== 843 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	json
+=== 421 packages/extras/src/lib/components/GradientTexture/linear/LinearGradientTexture.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 50
-		},
-		"end": {
-			"line": 1,
-			"character": 62
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -23847,35 +22286,11 @@
 			"line": 3,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../common.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 27
-		},
-		"end": {
-			"line": 4,
-			"character": 41
-		}
 	}
 ]
 
-=== 843 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	json
+=== 421 packages/extras/src/lib/components/GradientTexture/radial/RadialGradientTexture.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 50
-		},
-		"end": {
-			"line": 1,
-			"character": 62
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -23899,22 +22314,10 @@
 			"line": 3,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../common.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 27
-		},
-		"end": {
-			"line": 4,
-			"character": 41
-		}
 	}
 ]
 
-=== 1666 packages/extras/src/lib/components/Grid/Grid.svelte	json
+=== 1228 packages/extras/src/lib/components/Grid/Grid.svelte	json
 [
 	{
 		"code": 2307,
@@ -23941,32 +22344,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './gridShaders.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 47
-		},
-		"end": {
-			"line": 5,
-			"character": 65
-		}
-	},
-	{
 		"code": 7053,
-		"message": "Element implicitly has an 'any' type because expression of type 'GridProps' can't be used to index type '{ readonly xz: { readonly axes: \"xzy\"; readonly normal: readonly [0, 1, 0]; }; readonly xy: { readonly axes: \"xyz\"; readonly normal: readonly [0, 0, 1]; }; readonly zy: { readonly axes: \"zyx\"; readonly normal: readonly [1, 0, 0]; }; }'.",
+		"message": "Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly xz: { readonly axes: \"xzy\"; readonly normal: readonly [0, 1, 0]; }; readonly xy: { readonly axes: \"xyz\"; readonly normal: readonly [0, 0, 1]; }; readonly zy: { readonly axes: \"zyx\"; readonly normal: readonly [1, 0, 0]; }; }'.",
 		"start": {
 			"line": 89,
 			"character": 29
@@ -23978,7 +22357,7 @@
 	},
 	{
 		"code": 7053,
-		"message": "Element implicitly has an 'any' type because expression of type 'GridProps' can't be used to index type '{ readonly grid: 0; readonly lines: 1; readonly circular: 2; readonly polar: 3; }'.",
+		"message": "Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly grid: 0; readonly lines: 1; readonly circular: 2; readonly polar: 3; }'.",
 		"start": {
 			"line": 160,
 			"character": 30
@@ -23990,7 +22369,7 @@
 	}
 ]
 
-=== 1292 packages/extras/src/lib/components/HTML/HTML.svelte	json
+=== 424 packages/extras/src/lib/components/HTML/HTML.svelte	json
 [
 	{
 		"code": 2307,
@@ -24015,58 +22394,10 @@
 			"line": 43,
 			"character": 16
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 44,
-			"character": 30
-		},
-		"end": {
-			"line": 44,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shaders.js' or its corresponding type declarations.",
-		"start": {
-			"line": 45,
-			"character": 55
-		},
-		"end": {
-			"line": 45,
-			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 46,
-			"character": 33
-		},
-		"end": {
-			"line": 46,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 57,
-			"character": 9
-		},
-		"end": {
-			"line": 57,
-			"character": 21
-		}
 	}
 ]
 
-=== 426 packages/extras/src/lib/components/HUD/HUD.svelte	json
+=== 216 packages/extras/src/lib/components/HUD/HUD.svelte	json
 [
 	{
 		"code": 2307,
@@ -24079,22 +22410,10 @@
 			"line": 1,
 			"character": 88
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 44
-		}
 	}
 ]
 
-=== 1297 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	json
+=== 421 packages/extras/src/lib/components/ImageMaterial/ImageMaterial.svelte	json
 [
 	{
 		"code": 2307,
@@ -24119,54 +22438,6 @@
 			"line": 2,
 			"character": 99
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useTexture.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 29
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shaders.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 47
-		},
-		"end": {
-			"line": 5,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 42
-		},
-		"end": {
-			"line": 6,
-			"character": 54
-		}
 	}
 ]
 
@@ -24186,7 +22457,7 @@
 	}
 ]
 
-=== 866 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	json
+=== 654 packages/extras/src/lib/components/InstancedSprite/InstancedSprite.svelte	json
 [
 	{
 		"code": 2307,
@@ -24223,38 +22494,13 @@
 			"line": 9,
 			"character": 16
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 68
-		},
-		"end": {
-			"line": 12,
-			"character": 80
-		}
 	}
 ]
 
-=== 213 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 67
-		},
-		"end": {
-			"line": 2,
-			"character": 79
-		}
-	}
-]
+=== 3 packages/extras/src/lib/components/InstancedSprite/SpriteInstance.svelte	json
+[]
 
-=== 834 packages/extras/src/lib/components/Instancing/Api.svelte	json
+=== 626 packages/extras/src/lib/components/Instancing/Api.svelte	json
 [
 	{
 		"code": 2307,
@@ -24291,22 +22537,10 @@
 			"line": 4,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './api.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 28
-		},
-		"end": {
-			"line": 5,
-			"character": 38
-		}
 	}
 ]
 
-=== 1069 packages/extras/src/lib/components/Instancing/Instance.svelte	json
+=== 216 packages/extras/src/lib/components/Instancing/Instance.svelte	json
 [
 	{
 		"code": 2307,
@@ -24319,58 +22553,10 @@
 			"line": 1,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './PositionMesh.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 31
-		},
-		"end": {
-			"line": 3,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './api.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 37
-		},
-		"end": {
-			"line": 5,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './useInstanceId.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 32
-		},
-		"end": {
-			"line": 6,
-			"character": 52
-		}
 	}
 ]
 
-=== 631 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	json
+=== 421 packages/extras/src/lib/components/Instancing/InstancedMesh.svelte	json
 [
 	{
 		"code": 2307,
@@ -24395,18 +22581,6 @@
 			"line": 2,
 			"character": 39
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 54
-		}
 	}
 ]
 
@@ -24426,20 +22600,8 @@
 	}
 ]
 
-=== 637 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	json
+=== 208 packages/extras/src/lib/components/Instancing/InstancedMeshes/InstancedMeshes.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useInstanceId.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 63
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -24451,22 +22613,10 @@
 			"line": 5,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 52
-		},
-		"end": {
-			"line": 8,
-			"character": 64
-		}
 	}
 ]
 
-=== 631 packages/extras/src/lib/components/Mask/Mask.svelte	json
+=== 421 packages/extras/src/lib/components/Mask/Mask.svelte	json
 [
 	{
 		"code": 2307,
@@ -24491,59 +22641,11 @@
 			"line": 6,
 			"character": 67
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 33
-		},
-		"end": {
-			"line": 7,
-			"character": 45
-		}
 	}
 ]
 
-=== 850 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	json
+=== 216 packages/extras/src/lib/components/MeshDiscardMaterial/MeshDiscardMaterial.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 48
-		},
-		"end": {
-			"line": 1,
-			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fragment.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vertex.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 31
-		},
-		"end": {
-			"line": 3,
-			"character": 44
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -24558,20 +22660,8 @@
 	}
 ]
 
-=== 637 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	json
+=== 425 packages/extras/src/lib/components/MeshLine/MeshLineGeometry.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 45
-		},
-		"end": {
-			"line": 11,
-			"character": 57
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -24598,20 +22688,8 @@
 	}
 ]
 
-=== 1055 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	json
+=== 421 packages/extras/src/lib/components/MeshLine/MeshLineMaterial.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 45
-		},
-		"end": {
-			"line": 1,
-			"character": 57
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -24635,34 +22713,10 @@
 			"line": 3,
 			"character": 74
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fragment.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vertex.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 31
-		},
-		"end": {
-			"line": 5,
-			"character": 44
-		}
 	}
 ]
 
-=== 1269 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	json
+=== 635 packages/extras/src/lib/components/MeshRefractionMaterial/MeshRefractionMaterial.svelte	json
 [
 	{
 		"code": 2307,
@@ -24699,46 +22753,10 @@
 			"line": 4,
 			"character": 69
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 51
-		},
-		"end": {
-			"line": 5,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fragment.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 33
-		},
-		"end": {
-			"line": 6,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vertex.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 31
-		},
-		"end": {
-			"line": 7,
-			"character": 44
-		}
 	}
 ]
 
-=== 1997 packages/extras/src/lib/components/Outlines/Outlines.svelte	json
+=== 1571 packages/extras/src/lib/components/Outlines/Outlines.svelte	json
 [
 	{
 		"code": 2307,
@@ -24774,30 +22792,6 @@
 		"end": {
 			"line": 13,
 			"character": 84
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shaders.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 47
-		},
-		"end": {
-			"line": 14,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 37
-		},
-		"end": {
-			"line": 15,
-			"character": 49
 		}
 	},
 	{
@@ -24862,7 +22856,7 @@
 	}
 ]
 
-=== 636 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	json
+=== 426 packages/extras/src/lib/components/PerfMonitor/PerfMonitor.svelte	json
 [
 	{
 		"code": 2307,
@@ -24887,22 +22881,10 @@
 			"line": 2,
 			"character": 40
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 52
-		}
 	}
 ]
 
-=== 1048 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	json
+=== 1037 packages/extras/src/lib/components/PointsMaterial/PointsMaterial.svelte	json
 [
 	{
 		"code": 2307,
@@ -24929,18 +22911,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 43
-		},
-		"end": {
-			"line": 10,
-			"character": 55
-		}
-	},
-	{
 		"code": 2339,
 		"message": "Property 'alphaToCoverage' does not exist on type 'PointsMaterial'.",
 		"start": {
@@ -24963,10 +22933,22 @@
 			"line": 26,
 			"character": 26
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'ref' does not exist on type 'PointsMaterialProps'.",
+		"start": {
+			"line": 41,
+			"character": 18
+		},
+		"end": {
+			"line": 41,
+			"character": 21
+		}
 	}
 ]
 
-=== 823 packages/extras/src/lib/components/Resize/Resize.svelte	json
+=== 611 packages/extras/src/lib/components/Resize/Resize.svelte	json
 [
 	{
 		"code": 2307,
@@ -24993,18 +22975,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 35
-		},
-		"end": {
-			"line": 20,
-			"character": 47
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'args' implicitly has an 'any' type.",
 		"start": {
@@ -25018,7 +22988,7 @@
 	}
 ]
 
-=== 878 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	json
+=== 668 packages/extras/src/lib/components/RoundedBoxGeometry/RoundedBoxGeometry.svelte	json
 [
 	{
 		"code": 2307,
@@ -25055,22 +23025,10 @@
 			"line": 3,
 			"character": 84
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 47
-		},
-		"end": {
-			"line": 4,
-			"character": 59
-		}
 	}
 ]
 
-=== 1002 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	json
+=== 790 packages/extras/src/lib/components/ShadowAlpha/ShadowAlpha.svelte	json
 [
 	{
 		"code": 2307,
@@ -25094,18 +23052,6 @@
 		"end": {
 			"line": 12,
 			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 40
-		},
-		"end": {
-			"line": 13,
-			"character": 52
 		}
 	},
 	{
@@ -25134,32 +23080,8 @@
 	}
 ]
 
-=== 866 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	json
+=== 425 packages/extras/src/lib/components/ShadowMaterial/ShadowMaterial.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../GradientTexture/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 33
-		},
-		"end": {
-			"line": 16,
-			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 35
-		},
-		"end": {
-			"line": 17,
-			"character": 47
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
@@ -25186,7 +23108,7 @@
 	}
 ]
 
-=== 867 packages/extras/src/lib/components/Sky/Sky.svelte	json
+=== 655 packages/extras/src/lib/components/Sky/Sky.svelte	json
 [
 	{
 		"code": 2307,
@@ -25222,18 +23144,6 @@
 		"end": {
 			"line": 10,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 32
-		},
-		"end": {
-			"line": 11,
-			"character": 44
 		}
 	}
 ]
@@ -25278,7 +23188,7 @@
 	}
 ]
 
-=== 1451 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	json
+=== 1023 packages/extras/src/lib/components/Sparkles/Sparkles.svelte	json
 [
 	{
 		"code": 2307,
@@ -25302,30 +23212,6 @@
 		"end": {
 			"line": 12,
 			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fragment.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 29
-		},
-		"end": {
-			"line": 13,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vertex.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 27
-		},
-		"end": {
-			"line": 14,
-			"character": 40
 		}
 	},
 	{
@@ -25366,7 +23252,7 @@
 	}
 ]
 
-=== 1249 packages/extras/src/lib/components/Stars/Stars.svelte	json
+=== 609 packages/extras/src/lib/components/Stars/Stars.svelte	json
 [
 	{
 		"code": 2307,
@@ -25393,42 +23279,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 34
-		},
-		"end": {
-			"line": 12,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './fragment.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 33
-		},
-		"end": {
-			"line": 13,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vertex.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 31
-		},
-		"end": {
-			"line": 14,
-			"character": 44
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'dt' implicitly has an 'any' type.",
 		"start": {
@@ -25442,7 +23292,7 @@
 	}
 ]
 
-=== 1635 packages/extras/src/lib/components/Svg/Svg.svelte	json
+=== 1406 packages/extras/src/lib/components/Svg/Svg.svelte	json
 [
 	{
 		"code": 2307,
@@ -25478,18 +23328,6 @@
 		"end": {
 			"line": 3,
 			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 61
 		}
 	},
 	{
@@ -25542,7 +23380,7 @@
 	}
 ]
 
-=== 872 packages/extras/src/lib/components/Text/Text.svelte	json
+=== 433 packages/extras/src/lib/components/Text/Text.svelte	json
 [
 	{
 		"code": 2307,
@@ -25567,34 +23405,10 @@
 			"line": 3,
 			"character": 69
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 30
-		},
-		"end": {
-			"line": 4,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 33
-		},
-		"end": {
-			"line": 5,
-			"character": 45
-		}
 	}
 ]
 
-=== 1387 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	json
+=== 948 packages/extras/src/lib/components/Text3DGeometry/Text3DGeometry.svelte	json
 [
 	{
 		"code": 2307,
@@ -25642,30 +23456,6 @@
 		"end": {
 			"line": 4,
 			"character": 84
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 30
-		},
-		"end": {
-			"line": 5,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 35
-		},
-		"end": {
-			"line": 6,
-			"character": 47
 		}
 	}
 ]
@@ -25738,23 +23528,10 @@
 	}
 ]
 
-=== 213 packages/extras/src/lib/components/View/View.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 45
-		}
-	}
-]
+=== 3 packages/extras/src/lib/components/View/View.svelte	json
+[]
 
-=== 1237 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	json
+=== 814 packages/extras/src/lib/components/Wireframe/Wireframe.svelte	json
 [
 	{
 		"code": 2307,
@@ -25766,30 +23543,6 @@
 		"end": {
 			"line": 4,
 			"character": 98
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 38
-		},
-		"end": {
-			"line": 6,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './material.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 39
-		},
-		"end": {
-			"line": 7,
-			"character": 54
 		}
 	},
 	{
@@ -25830,7 +23583,7 @@
 	}
 ]
 
-=== 1595 packages/extras/src/lib/components/Wobble/Wobble.svelte	json
+=== 1381 packages/extras/src/lib/components/Wobble/Wobble.svelte	json
 [
 	{
 		"code": 2307,
@@ -25905,18 +23658,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 293,
-			"character": 35
-		},
-		"end": {
-			"line": 293,
-			"character": 47
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'delta' implicitly has an 'any' type.",
 		"start": {
@@ -25930,7 +23671,7 @@
 	}
 ]
 
-=== 1098 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	json
+=== 1643 packages/extras/src/lib/components/controls/OrbitControls/OrbitControls.svelte	json
 [
 	{
 		"code": 2307,
@@ -25958,30 +23699,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../useControlsContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 37
-		},
-		"end": {
-			"line": 6,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 42
-		},
-		"end": {
-			"line": 7,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
 		"start": {
 			"line": 8,
@@ -25991,10 +23708,70 @@
 			"line": 8,
 			"character": 36
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'ref' does not exist on type 'OrbitControlsProps'.",
+		"start": {
+			"line": 11,
+			"character": 16
+		},
+		"end": {
+			"line": 11,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'children' does not exist on type 'OrbitControlsProps'.",
+		"start": {
+			"line": 11,
+			"character": 35
+		},
+		"end": {
+			"line": 11,
+			"character": 43
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'autoRotate' does not exist on type '{}'.",
+		"start": {
+			"line": 36,
+			"character": 27
+		},
+		"end": {
+			"line": 36,
+			"character": 37
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'enableDamping' does not exist on type '{}'.",
+		"start": {
+			"line": 36,
+			"character": 47
+		},
+		"end": {
+			"line": 36,
+			"character": 60
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'onchange' does not exist on type '{}'.",
+		"start": {
+			"line": 42,
+			"character": 10
+		},
+		"end": {
+			"line": 42,
+			"character": 18
+		}
 	}
 ]
 
-=== 1114 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	json
+=== 1297 packages/extras/src/lib/components/controls/TrackballControls/TrackballControls.svelte	json
 [
 	{
 		"code": 2307,
@@ -26022,30 +23799,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../useControlsContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 37
-		},
-		"end": {
-			"line": 40,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 41,
-			"character": 46
-		},
-		"end": {
-			"line": 41,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
 		"start": {
 			"line": 42,
@@ -26055,10 +23808,46 @@
 			"line": 42,
 			"character": 36
 		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'onchange' does not exist on type 'TrackballControlsProps'.",
+		"start": {
+			"line": 45,
+			"character": 8
+		},
+		"end": {
+			"line": 45,
+			"character": 16
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'ref' does not exist on type 'TrackballControlsProps'.",
+		"start": {
+			"line": 45,
+			"character": 26
+		},
+		"end": {
+			"line": 45,
+			"character": 29
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'children' does not exist on type 'TrackballControlsProps'.",
+		"start": {
+			"line": 45,
+			"character": 45
+		},
+		"end": {
+			"line": 45,
+			"character": 53
+		}
 	}
 ]
 
-=== 3884 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	json
+=== 3450 packages/extras/src/lib/components/controls/TransformControls/TransformControls.svelte	json
 [
 	{
 		"code": 2307,
@@ -26094,30 +23883,6 @@
 		"end": {
 			"line": 6,
 			"character": 59
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useControlsContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 37
-		},
-		"end": {
-			"line": 7,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 46
-		},
-		"end": {
-			"line": 8,
-			"character": 58
 		}
 	},
 	{
@@ -26290,7 +24055,7 @@
 	}
 ]
 
-=== 1497 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	json
+=== 1051 packages/extras/src/lib/components/environment/CubeEnvironment/CubeEnvironment.svelte	json
 [
 	{
 		"code": 2307,
@@ -26329,30 +24094,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 14,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 44
-		},
-		"end": {
-			"line": 16,
-			"character": 56
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 't' implicitly has an 'any' type.",
 		"start": {
@@ -26378,7 +24119,7 @@
 	}
 ]
 
-=== 1974 packages/extras/src/lib/components/environment/Environment/Environment.svelte	json
+=== 1528 packages/extras/src/lib/components/environment/Environment/Environment.svelte	json
 [
 	{
 		"code": 2307,
@@ -26441,30 +24182,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../suspense/useSuspense.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 30
-		},
-		"end": {
-			"line": 17,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 55
-		},
-		"end": {
-			"line": 19,
-			"character": 67
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 't' implicitly has an 'any' type.",
 		"start": {
@@ -26490,20 +24207,8 @@
 	}
 ]
 
-=== 426 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	json
+=== 216 packages/extras/src/lib/components/environment/VirtualEnvironment/VirtualEnvironment.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 47
-		},
-		"end": {
-			"line": 1,
-			"character": 59
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@threlte/core' or its corresponding type declarations.",
@@ -26524,7 +24229,7 @@
 === 3 packages/extras/src/lib/components/portals/PortalTarget.svelte	json
 []
 
-=== 635 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	json
+=== 421 packages/extras/src/lib/interactivity/__tests__/__fixtures__/OverlappingScene.svelte	json
 [
 	{
 		"code": 2307,
@@ -26549,22 +24254,10 @@
 			"line": 2,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
-			"character": 57
-		}
 	}
 ]
 
-=== 635 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	json
+=== 421 packages/extras/src/lib/interactivity/__tests__/__fixtures__/PropagationScene.svelte	json
 [
 	{
 		"code": 2307,
@@ -26589,22 +24282,10 @@
 			"line": 2,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
-			"character": 57
-		}
 	}
 ]
 
-=== 851 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	json
+=== 421 packages/extras/src/lib/interactivity/__tests__/__fixtures__/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -26620,18 +24301,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../../context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 35
-		},
-		"end": {
-			"line": 2,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module 'three' or its corresponding type declarations.",
 		"start": {
 			"line": 3,
@@ -26641,22 +24310,10 @@
 			"line": 3,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 41
-		},
-		"end": {
-			"line": 4,
-			"character": 57
-		}
 	}
 ]
 
-=== 633 packages/extras/src/lib/suspense/Suspense.svelte	json
+=== 1187 packages/extras/src/lib/suspense/Suspense.svelte	json
 [
 	{
 		"code": 2307,
@@ -26683,15 +24340,39 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
+		"code": 2345,
+		"message": "Argument of type 'unknown[]' is not assignable to parameter of type 'Error[]'.\n  Type 'unknown' is not assignable to type 'Error'.",
 		"start": {
-			"line": 4,
-			"character": 40
+			"line": 29,
+			"character": 38
 		},
 		"end": {
-			"line": 4,
-			"character": 54
+			"line": 29,
+			"character": 45
+		}
+	},
+	{
+		"code": 2322,
+		"message": "Type 'unknown[]' is not assignable to type 'Error[]'.\n  Type 'unknown' is not assignable to type 'Error'.",
+		"start": {
+			"line": 63,
+			"character": 47
+		},
+		"end": {
+			"line": 63,
+			"character": 53
+		}
+	},
+	{
+		"code": 2322,
+		"message": "Type 'unknown[]' is not assignable to type 'Error[]'.\n  Type 'unknown' is not assignable to type 'Error'.",
+		"start": {
+			"line": 67,
+			"character": 21
+		},
+		"end": {
+			"line": 67,
+			"character": 27
 		}
 	}
 ]
@@ -26712,39 +24393,13 @@
 	}
 ]
 
-=== 224 packages/extras/src/routes/Gamepad.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './gamepadSimulator.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 24
-		},
-		"end": {
-			"line": 6,
-			"character": 47
-		}
-	}
-]
+=== 3 packages/extras/src/routes/Gamepad.svelte	json
+[]
 
-=== 218 packages/extras/src/routes/MountedGamepad.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 29
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	}
-]
+=== 3 packages/extras/src/routes/MountedGamepad.svelte	json
+[]
 
-=== 833 packages/extras/src/routes/Scene.svelte	json
+=== 618 packages/extras/src/routes/Scene.svelte	json
 [
 	{
 		"code": 2307,
@@ -26771,18 +24426,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 43
-		},
-		"end": {
-			"line": 3,
-			"character": 60
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'ref' implicitly has an 'any' type.",
 		"start": {
@@ -26796,7 +24439,7 @@
 	}
 ]
 
-=== 1884 packages/flex/src/lib/Box/Box.svelte	json
+=== 797 packages/flex/src/lib/Box/Box.svelte	json
 [
 	{
 		"code": 2307,
@@ -26820,66 +24463,6 @@
 		"end": {
 			"line": 3,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../Flex/context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../hooks/useDimensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 45
-		},
-		"end": {
-			"line": 5,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/props.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 33
-		},
-		"end": {
-			"line": 6,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../nodes/context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 36
-		},
-		"end": {
-			"line": 7,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 32
-		},
-		"end": {
-			"line": 8,
-			"character": 44
 		}
 	},
 	{
@@ -26908,7 +24491,7 @@
 	}
 ]
 
-=== 1013 packages/flex/src/lib/Flex/Flex.svelte	json
+=== 219 packages/flex/src/lib/Flex/Flex.svelte	json
 [
 	{
 		"code": 2307,
@@ -26921,58 +24504,10 @@
 			"line": 1,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 45
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'reflow' implicitly has an 'any' type.",
-		"start": {
-			"line": 22,
-			"character": 25
-		},
-		"end": {
-			"line": 22,
-			"character": 31
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'width' implicitly has an 'any' type.",
-		"start": {
-			"line": 22,
-			"character": 33
-		},
-		"end": {
-			"line": 22,
-			"character": 38
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'height' implicitly has an 'any' type.",
-		"start": {
-			"line": 22,
-			"character": 40
-		},
-		"end": {
-			"line": 22,
-			"character": 46
-		}
 	}
 ]
 
-=== 3760 packages/flex/src/lib/Flex/InnerFlex.svelte	json
+=== 632 packages/flex/src/lib/Flex/InnerFlex.svelte	json
 [
 	{
 		"code": 2307,
@@ -27008,186 +24543,6 @@
 		"end": {
 			"line": 4,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../hooks/useDimensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 45
-		},
-		"end": {
-			"line": 5,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/getDepthAxis.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 31
-		},
-		"end": {
-			"line": 6,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/getOrientedBoundingBoxSize.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 45
-		},
-		"end": {
-			"line": 7,
-			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/getRootShift.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 31
-		},
-		"end": {
-			"line": 8,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/props.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 60
-		},
-		"end": {
-			"line": 9,
-			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/propsChanged.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 31
-		},
-		"end": {
-			"line": 10,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../nodes/context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 36
-		},
-		"end": {
-			"line": 11,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 36
-		},
-		"end": {
-			"line": 12,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 38
-		},
-		"end": {
-			"line": 13,
-			"character": 50
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'node' implicitly has an 'any' type.",
-		"start": {
-			"line": 123,
-			"character": 12
-		},
-		"end": {
-			"line": 123,
-			"character": 16
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'group' implicitly has an 'any' type.",
-		"start": {
-			"line": 123,
-			"character": 18
-		},
-		"end": {
-			"line": 123,
-			"character": 23
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'props' implicitly has an 'any' type.",
-		"start": {
-			"line": 123,
-			"character": 25
-		},
-		"end": {
-			"line": 123,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'node' implicitly has an 'any' type.",
-		"start": {
-			"line": 127,
-			"character": 20
-		},
-		"end": {
-			"line": 127,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'props' implicitly has an 'any' type.",
-		"start": {
-			"line": 127,
-			"character": 26
-		},
-		"end": {
-			"line": 127,
-			"character": 31
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'node' implicitly has an 'any' type.",
-		"start": {
-			"line": 137,
-			"character": 15
-		},
-		"end": {
-			"line": 137,
-			"character": 19
 		}
 	}
 ]
@@ -28014,7 +25369,7 @@
 	}
 ]
 
-=== 1574 packages/rapier/src/lib/components/Attractor/Attractor.svelte	json
+=== 1129 packages/rapier/src/lib/components/Attractor/Attractor.svelte	json
 [
 	{
 		"code": 2307,
@@ -28053,32 +25408,8 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useRapier.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 38
-		},
-		"end": {
-			"line": 5,
-			"character": 50
-		}
-	},
-	{
 		"code": 7053,
-		"message": "Element implicitly has an 'any' type because expression of type 'AttractorProps' can't be used to index type '{ static: (s: number, _m2: number, _r: number, _d: number, _G: number) => number; linear: (s: number, _m2: number, r: number, d: number, _G: number) => number; newtonian: (s: number, m2: number, _r: number, d: number, G: number) => number; }'.",
+		"message": "Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ static: (s: number, _m2: number, _r: number, _d: number, _G: number) => number; linear: (s: number, _m2: number, r: number, d: number, _G: number) => number; newtonian: (s: number, m2: number, _r: number, d: number, G: number) => number; }'.",
 		"start": {
 			"line": 34,
 			"character": 22
@@ -28090,7 +25421,7 @@
 	}
 ]
 
-=== 2648 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	json
+=== 646 packages/rapier/src/lib/components/Colliders/AutoColliders/AutoColliders.svelte	json
 [
 	{
 		"code": 2307,
@@ -28127,118 +25458,10 @@
 			"line": 7,
 			"character": 31
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../hooks/useRapier.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../hooks/useRigidBody.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 51
-		},
-		"end": {
-			"line": 10,
-			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/applyColliderActiveEvents.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 44
-		},
-		"end": {
-			"line": 11,
-			"character": 87
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/createCollidersFromChildren.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 46
-		},
-		"end": {
-			"line": 12,
-			"character": 91
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/eulerToQuaternion.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 36
-		},
-		"end": {
-			"line": 13,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/rigidBodyObjectContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 43
-		},
-		"end": {
-			"line": 14,
-			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 51
-		},
-		"end": {
-			"line": 15,
-			"character": 63
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'c' implicitly has an 'any' type.",
-		"start": {
-			"line": 62,
-			"character": 23
-		},
-		"end": {
-			"line": 62,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'c' implicitly has an 'any' type.",
-		"start": {
-			"line": 79,
-			"character": 23
-		},
-		"end": {
-			"line": 79,
-			"character": 24
-		}
 	}
 ]
 
-=== 2685 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	json
+=== 823 packages/rapier/src/lib/components/Colliders/Collider/Collider.svelte	json
 [
 	{
 		"code": 2307,
@@ -28277,102 +25500,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../hooks/useRapier.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 28
-		},
-		"end": {
-			"line": 13,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../hooks/useRigidBody.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 51
-		},
-		"end": {
-			"line": 14,
-			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/applyColliderActiveEvents.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 44
-		},
-		"end": {
-			"line": 15,
-			"character": 87
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/eulerToQuaternion.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 36
-		},
-		"end": {
-			"line": 16,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/getWorldTransforms.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 55
-		},
-		"end": {
-			"line": 17,
-			"character": 91
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/rigidBodyObjectContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 43
-		},
-		"end": {
-			"line": 18,
-			"character": 83
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../lib/scaleColliderArgs.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 36
-		},
-		"end": {
-			"line": 19,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 53
-		},
-		"end": {
-			"line": 20,
-			"character": 65
-		}
-	},
-	{
 		"code": 2578,
 		"message": "Unused '@ts-expect-error' directive.",
 		"start": {
@@ -28386,47 +25513,10 @@
 	}
 ]
 
-=== 660 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../lib/computeBitMask.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 33
-		},
-		"end": {
-			"line": 5,
-			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 46
-		},
-		"end": {
-			"line": 6,
-			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 85
-		},
-		"end": {
-			"line": 7,
-			"character": 97
-		}
-	}
-]
+=== 3 packages/rapier/src/lib/components/CollisionGroups/CollisionGroups.svelte	json
+[]
 
-=== 855 packages/rapier/src/lib/components/Debug/Debug.svelte	json
+=== 421 packages/rapier/src/lib/components/Debug/Debug.svelte	json
 [
 	{
 		"code": 2307,
@@ -28451,34 +25541,10 @@
 			"line": 2,
 			"character": 71
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useRapier.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 28
-		},
-		"end": {
-			"line": 3,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 46
-		}
 	}
 ]
 
-=== 2240 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	json
+=== 421 packages/rapier/src/lib/components/RigidBody/RigidBody.svelte	json
 [
 	{
 		"code": 2307,
@@ -28503,160 +25569,14 @@
 			"line": 3,
 			"character": 43
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useRapier.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../lib/createPhysicsTasks.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 9
-		},
-		"end": {
-			"line": 8,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../lib/getWorldTransforms.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 9
-		},
-		"end": {
-			"line": 13,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../lib/parseRigidBodyType.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 37
-		},
-		"end": {
-			"line": 14,
-			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../lib/rigidBodyObjectContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 43
-		},
-		"end": {
-			"line": 15,
-			"character": 80
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 40
-		},
-		"end": {
-			"line": 16,
-			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 38
-		},
-		"end": {
-			"line": 18,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../hooks/useRigidBody.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 59
-		},
-		"end": {
-			"line": 19,
-			"character": 88
-		}
 	}
 ]
 
-=== 665 packages/rapier/src/lib/components/World/InnerWorld.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../lib/createRapierContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 38
-		},
-		"end": {
-			"line": 2,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 59
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 34
-		},
-		"end": {
-			"line": 4,
-			"character": 46
-		}
-	}
-]
+=== 3 packages/rapier/src/lib/components/World/InnerWorld.svelte	json
+[]
 
-=== 213 packages/rapier/src/lib/components/World/World.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 34
-		},
-		"end": {
-			"line": 3,
-			"character": 46
-		}
-	}
-]
+=== 3 packages/rapier/src/lib/components/World/World.svelte	json
+[]
 
 === 823 packages/rapier/src/routes/+page.svelte	json
 [
@@ -28845,69 +25765,8 @@
 === 3 packages/studio/src/lib/components/Portal.svelte	json
 []
 
-=== 1006 packages/studio/src/lib/components/Studio.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 47
-		},
-		"end": {
-			"line": 15,
-			"character": 74
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 61,
-			"character": 14
-		},
-		"end": {
-			"line": 61,
-			"character": 21
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 65,
-			"character": 17
-		},
-		"end": {
-			"line": 65,
-			"character": 22
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'alt' implicitly has an 'any' type.",
-		"start": {
-			"line": 73,
-			"character": 13
-		},
-		"end": {
-			"line": 73,
-			"character": 16
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'shift' implicitly has an 'any' type.",
-		"start": {
-			"line": 73,
-			"character": 18
-		},
-		"end": {
-			"line": 73,
-			"character": 23
-		}
-	}
-]
+=== 3 packages/studio/src/lib/components/Studio.svelte	json
+[]
 
 === 444 packages/studio/src/lib/components/Toolbar.svelte	json
 [
@@ -28971,7 +25830,7 @@
 	}
 ]
 
-=== 1290 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	json
+=== 1043 packages/studio/src/lib/extensions/editor-camera/CameraControls.svelte	json
 [
 	{
 		"code": 2307,
@@ -29011,18 +25870,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../transform-controls/useTransformControls.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 39
-		},
-		"end": {
-			"line": 27,
-			"character": 86
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@threlte/extras' or its corresponding type declarations.",
 		"start": {
 			"line": 28,
@@ -29047,7 +25894,7 @@
 	}
 ]
 
-=== 1935 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	json
+=== 641 packages/studio/src/lib/extensions/editor-camera/DefaultCamera.svelte	json
 [
 	{
 		"code": 2307,
@@ -29084,94 +25931,10 @@
 			"line": 10,
 			"character": 16
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 28
-		},
-		"end": {
-			"line": 12,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 86
-		},
-		"end": {
-			"line": 14,
-			"character": 98
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'obj' is of type 'unknown'.",
-		"start": {
-			"line": 110,
-			"character": 8
-		},
-		"end": {
-			"line": 110,
-			"character": 11
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'obj' is of type 'unknown'.",
-		"start": {
-			"line": 110,
-			"character": 63
-		},
-		"end": {
-			"line": 110,
-			"character": 66
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'obj' is of type 'unknown'.",
-		"start": {
-			"line": 111,
-			"character": 8
-		},
-		"end": {
-			"line": 111,
-			"character": 11
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'obj' is of type 'unknown'.",
-		"start": {
-			"line": 123,
-			"character": 8
-		},
-		"end": {
-			"line": 123,
-			"character": 11
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'obj' is of type 'unknown'.",
-		"start": {
-			"line": 123,
-			"character": 22
-		},
-		"end": {
-			"line": 123,
-			"character": 25
-		}
 	}
 ]
 
-=== 5947 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	json
+=== 1849 packages/studio/src/lib/extensions/editor-camera/EditorCamera.svelte	json
 [
 	{
 		"code": 2307,
@@ -29219,258 +25982,6 @@
 		"end": {
 			"line": 5,
 			"character": 86
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 28
-		},
-		"end": {
-			"line": 10,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 86
-		},
-		"end": {
-			"line": 15,
-			"character": 98
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 43,
-			"character": 12
-		},
-		"end": {
-			"line": 43,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 58,
-			"character": 22
-		},
-		"end": {
-			"line": 58,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 61,
-			"character": 19
-		},
-		"end": {
-			"line": 61,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'active' implicitly has an 'any' type.",
-		"start": {
-			"line": 61,
-			"character": 28
-		},
-		"end": {
-			"line": 61,
-			"character": 34
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 64,
-			"character": 24
-		},
-		"end": {
-			"line": 64,
-			"character": 29
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 67,
-			"character": 23
-		},
-		"end": {
-			"line": 67,
-			"character": 28
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 70,
-			"character": 33
-		},
-		"end": {
-			"line": 70,
-			"character": 38
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'position' implicitly has an 'any' type.",
-		"start": {
-			"line": 70,
-			"character": 42
-		},
-		"end": {
-			"line": 70,
-			"character": 50
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'target' implicitly has an 'any' type.",
-		"start": {
-			"line": 70,
-			"character": 52
-		},
-		"end": {
-			"line": 70,
-			"character": 58
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 74,
-			"character": 16
-		},
-		"end": {
-			"line": 74,
-			"character": 21
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'mode' implicitly has an 'any' type.",
-		"start": {
-			"line": 74,
-			"character": 25
-		},
-		"end": {
-			"line": 74,
-			"character": 29
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 77,
-			"character": 19
-		},
-		"end": {
-			"line": 77,
-			"character": 24
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 80,
-			"character": 35
-		},
-		"end": {
-			"line": 80,
-			"character": 40
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 83,
-			"character": 32
-		},
-		"end": {
-			"line": 83,
-			"character": 37
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 83,
-			"character": 41
-		},
-		"end": {
-			"line": 83,
-			"character": 48
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 86,
-			"character": 31
-		},
-		"end": {
-			"line": 86,
-			"character": 36
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 86,
-			"character": 40
-		},
-		"end": {
-			"line": 86,
-			"character": 46
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 95,
-			"character": 49
-		},
-		"end": {
-			"line": 95,
-			"character": 55
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'shift' implicitly has an 'any' type.",
-		"start": {
-			"line": 107,
-			"character": 13
-		},
-		"end": {
-			"line": 107,
-			"character": 18
 		}
 	},
 	{
@@ -29535,7 +26046,7 @@
 	}
 ]
 
-=== 3002 packages/studio/src/lib/extensions/grid/Grid.svelte	json
+=== 641 packages/studio/src/lib/extensions/grid/Grid.svelte	json
 [
 	{
 		"code": 2307,
@@ -29571,150 +26082,6 @@
 		"end": {
 			"line": 9,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 28
-		},
-		"end": {
-			"line": 14,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 62
-		},
-		"end": {
-			"line": 16,
-			"character": 74
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 28,
-			"character": 12
-		},
-		"end": {
-			"line": 28,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 37,
-			"character": 19
-		},
-		"end": {
-			"line": 37,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 37,
-			"character": 28
-		},
-		"end": {
-			"line": 37,
-			"character": 35
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 40,
-			"character": 22
-		},
-		"end": {
-			"line": 40,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 43,
-			"character": 17
-		},
-		"end": {
-			"line": 43,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'color' implicitly has an 'any' type.",
-		"start": {
-			"line": 43,
-			"character": 26
-		},
-		"end": {
-			"line": 43,
-			"character": 31
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 46,
-			"character": 16
-		},
-		"end": {
-			"line": 46,
-			"character": 21
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'step' implicitly has an 'any' type.",
-		"start": {
-			"line": 46,
-			"character": 25
-		},
-		"end": {
-			"line": 46,
-			"character": 29
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 49,
-			"character": 17
-		},
-		"end": {
-			"line": 49,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'plane' implicitly has an 'any' type.",
-		"start": {
-			"line": 49,
-			"character": 26
-		},
-		"end": {
-			"line": 49,
-			"character": 31
 		}
 	}
 ]
@@ -29811,7 +26178,7 @@
 	}
 ]
 
-=== 2120 packages/studio/src/lib/extensions/helpers/Helpers.svelte	json
+=== 670 packages/studio/src/lib/extensions/helpers/Helpers.svelte	json
 [
 	{
 		"code": 2307,
@@ -29847,90 +26214,6 @@
 		"end": {
 			"line": 3,
 			"character": 89
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 28
-		},
-		"end": {
-			"line": 7,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transactions/useTransactions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 34
-		},
-		"end": {
-			"line": 10,
-			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 71
-		},
-		"end": {
-			"line": 14,
-			"character": 83
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 25,
-			"character": 12
-		},
-		"end": {
-			"line": 25,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 31,
-			"character": 22
-		},
-		"end": {
-			"line": 31,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 34,
-			"character": 19
-		},
-		"end": {
-			"line": 34,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 34,
-			"character": 28
-		},
-		"end": {
-			"line": 34,
-			"character": 35
 		}
 	}
 ]
@@ -29987,7 +26270,7 @@
 	}
 ]
 
-=== 646 packages/studio/src/lib/extensions/inspector/Bindings.svelte	json
+=== 427 packages/studio/src/lib/extensions/inspector/Bindings.svelte	json
 [
 	{
 		"code": 2307,
@@ -30012,22 +26295,10 @@
 			"line": 2,
 			"character": 39
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './bindings/utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 60
-		},
-		"end": {
-			"line": 8,
-			"character": 81
-		}
 	}
 ]
 
-=== 2297 packages/studio/src/lib/extensions/inspector/Inspector.svelte	json
+=== 656 packages/studio/src/lib/extensions/inspector/Inspector.svelte	json
 [
 	{
 		"code": 2307,
@@ -30064,106 +26335,10 @@
 			"line": 5,
 			"character": 53
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transactions/useTransactions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 34
-		},
-		"end": {
-			"line": 8,
-			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 77
-		},
-		"end": {
-			"line": 10,
-			"character": 89
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 20,
-			"character": 12
-		},
-		"end": {
-			"line": 20,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 26,
-			"character": 19
-		},
-		"end": {
-			"line": 26,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 26,
-			"character": 28
-		},
-		"end": {
-			"line": 26,
-			"character": 35
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 29,
-			"character": 22
-		},
-		"end": {
-			"line": 29,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'meta' implicitly has an 'any' type.",
-		"start": {
-			"line": 33,
-			"character": 13
-		},
-		"end": {
-			"line": 33,
-			"character": 17
-		}
 	}
 ]
 
-=== 645 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	json
+=== 815 packages/studio/src/lib/extensions/inspector/bindings/Camera.svelte	json
 [
 	{
 		"code": 2307,
@@ -30190,60 +26365,60 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'forEach' does not exist on type 'never'.",
 		"start": {
-			"line": 4,
-			"character": 28
+			"line": 94,
+			"character": 16
 		},
 		"end": {
-			"line": 4,
-			"character": 40
+			"line": 94,
+			"character": 23
 		}
-	}
-]
-
-=== 638 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	json
-[
+	},
 	{
-		"code": 2307,
-		"message": "Cannot find module 'svelte-tweakpane-ui' or its corresponding type declarations.",
+		"code": 7006,
+		"message": "Parameter 'object' implicitly has an 'any' type.",
 		"start": {
-			"line": 1,
+			"line": 94,
 			"character": 25
 		},
 		"end": {
-			"line": 1,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module 'three' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 9
-		},
-		"end": {
-			"line": 9,
-			"character": 16
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
+			"line": 94,
 			"character": 31
-		},
-		"end": {
-			"line": 12,
-			"character": 43
 		}
 	}
 ]
 
-=== 640 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	json
+=== 426 packages/studio/src/lib/extensions/inspector/bindings/Light.svelte	json
+[
+	{
+		"code": 2307,
+		"message": "Cannot find module 'svelte-tweakpane-ui' or its corresponding type declarations.",
+		"start": {
+			"line": 1,
+			"character": 25
+		},
+		"end": {
+			"line": 1,
+			"character": 46
+		}
+	},
+	{
+		"code": 2307,
+		"message": "Cannot find module 'three' or its corresponding type declarations.",
+		"start": {
+			"line": 9,
+			"character": 9
+		},
+		"end": {
+			"line": 9,
+			"character": 16
+		}
+	}
+]
+
+=== 428 packages/studio/src/lib/extensions/inspector/bindings/Material.svelte	json
 [
 	{
 		"code": 2307,
@@ -30268,22 +26443,10 @@
 			"line": 31,
 			"character": 16
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 35,
-			"character": 43
-		},
-		"end": {
-			"line": 35,
-			"character": 55
-		}
 	}
 ]
 
-=== 645 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	json
+=== 435 packages/studio/src/lib/extensions/inspector/bindings/Object3D.svelte	json
 [
 	{
 		"code": 2307,
@@ -30308,22 +26471,10 @@
 			"line": 2,
 			"character": 64
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 31
-		},
-		"end": {
-			"line": 5,
-			"character": 43
-		}
 	}
 ]
 
-=== 637 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	json
+=== 427 packages/studio/src/lib/extensions/inspector/bindings/Shadow.svelte	json
 [
 	{
 		"code": 2307,
@@ -30335,18 +26486,6 @@
 		"end": {
 			"line": 1,
 			"character": 81
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 31
-		},
-		"end": {
-			"line": 4,
-			"character": 43
 		}
 	},
 	{
@@ -30363,7 +26502,7 @@
 	}
 ]
 
-=== 935 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	json
+=== 439 packages/studio/src/lib/extensions/inspector/bindings/TransactionalBinding.svelte	json
 [
 	{
 		"code": 2307,
@@ -30388,34 +26527,10 @@
 			"line": 29,
 			"character": 77
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../transactions/useTransactions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 30,
-			"character": 34
-		},
-		"end": {
-			"line": 30,
-			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../transactions/TransactionQueue/buildTransaction.js' or its corresponding type declarations.",
-		"start": {
-			"line": 31,
-			"character": 35
-		},
-		"end": {
-			"line": 31,
-			"character": 92
-		}
 	}
 ]
 
-=== 1111 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	json
+=== 619 packages/studio/src/lib/extensions/inspector/bindings/TransactionalList.svelte	json
 [
 	{
 		"code": 2307,
@@ -30439,30 +26554,6 @@
 		"end": {
 			"line": 2,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../transactions/useTransactions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 34
-		},
-		"end": {
-			"line": 3,
-			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../transactions/TransactionQueue/buildTransaction.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 92
 		}
 	},
 	{
@@ -30543,7 +26634,7 @@
 	}
 ]
 
-=== 5864 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	json
+=== 216 packages/studio/src/lib/extensions/object-selection/ObjectSelection.svelte	json
 [
 	{
 		"code": 2307,
@@ -30556,358 +26647,10 @@
 			"line": 1,
 			"character": 44
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 28
-		},
-		"end": {
-			"line": 5,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 9
-		},
-		"end": {
-			"line": 13,
-			"character": 21
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/useOnRemove.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 14,
-			"character": 61
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 26,
-			"character": 14
-		},
-		"end": {
-			"line": 26,
-			"character": 21
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 33,
-			"character": 22
-		},
-		"end": {
-			"line": 33,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'objects' implicitly has an 'any' type.",
-		"start": {
-			"line": 33,
-			"character": 31
-		},
-		"end": {
-			"line": 33,
-			"character": 38
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 37,
-			"character": 23
-		},
-		"end": {
-			"line": 37,
-			"character": 28
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 41,
-			"character": 23
-		},
-		"end": {
-			"line": 41,
-			"character": 28
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'objects' implicitly has an 'any' type.",
-		"start": {
-			"line": 41,
-			"character": 32
-		},
-		"end": {
-			"line": 41,
-			"character": 39
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'a' implicitly has an 'any' type.",
-		"start": {
-			"line": 44,
-			"character": 53
-		},
-		"end": {
-			"line": 44,
-			"character": 54
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 53,
-			"character": 28
-		},
-		"end": {
-			"line": 53,
-			"character": 33
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'objects' implicitly has an 'any' type.",
-		"start": {
-			"line": 53,
-			"character": 37
-		},
-		"end": {
-			"line": 53,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 54,
-			"character": 62
-		},
-		"end": {
-			"line": 54,
-			"character": 68
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 57,
-			"character": 24
-		},
-		"end": {
-			"line": 57,
-			"character": 29
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'objects' implicitly has an 'any' type.",
-		"start": {
-			"line": 57,
-			"character": 33
-		},
-		"end": {
-			"line": 57,
-			"character": 40
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 58,
-			"character": 38
-		},
-		"end": {
-			"line": 58,
-			"character": 44
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 59,
-			"character": 41
-		},
-		"end": {
-			"line": 59,
-			"character": 47
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 61,
-			"character": 43
-		},
-		"end": {
-			"line": 61,
-			"character": 49
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 66,
-			"character": 22
-		},
-		"end": {
-			"line": 66,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 69,
-			"character": 19
-		},
-		"end": {
-			"line": 69,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 69,
-			"character": 28
-		},
-		"end": {
-			"line": 69,
-			"character": 35
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 72,
-			"character": 16
-		},
-		"end": {
-			"line": 72,
-			"character": 21
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'mode' implicitly has an 'any' type.",
-		"start": {
-			"line": 72,
-			"character": 25
-		},
-		"end": {
-			"line": 72,
-			"character": 29
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 76,
-			"character": 19
-		},
-		"end": {
-			"line": 76,
-			"character": 24
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 80,
-			"character": 17
-		},
-		"end": {
-			"line": 80,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'inUse' implicitly has an 'any' type.",
-		"start": {
-			"line": 80,
-			"character": 26
-		},
-		"end": {
-			"line": 80,
-			"character": 31
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 83,
-			"character": 21
-		},
-		"end": {
-			"line": 83,
-			"character": 26
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 86,
-			"character": 20
-		},
-		"end": {
-			"line": 86,
-			"character": 25
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 97,
-			"character": 21
-		},
-		"end": {
-			"line": 97,
-			"character": 27
-		}
 	}
 ]
 
-=== 1836 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	json
+=== 832 packages/studio/src/lib/extensions/object-selection/RenderSelectedObjects.svelte	json
 [
 	{
 		"code": 2307,
@@ -30934,54 +26677,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './shader/fragment.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 33
-		},
-		"end": {
-			"line": 14,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shader/vertex.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 31
-		},
-		"end": {
-			"line": 15,
-			"character": 51
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 74,
-			"character": 47
-		},
-		"end": {
-			"line": 74,
-			"character": 53
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'i' implicitly has an 'any' type.",
-		"start": {
-			"line": 74,
-			"character": 55
-		},
-		"end": {
-			"line": 74,
-			"character": 56
-		}
-	},
-	{
 		"code": 2339,
 		"message": "Property 'id' does not exist on type '{ material: Material; }'.",
 		"start": {
@@ -30991,18 +26686,6 @@
 		"end": {
 			"line": 81,
 			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 95,
-			"character": 47
-		},
-		"end": {
-			"line": 95,
-			"character": 53
 		}
 	},
 	{
@@ -31019,7 +26702,7 @@
 	}
 ]
 
-=== 1600 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	json
+=== 916 packages/studio/src/lib/extensions/object-selection/SelectRect.svelte	json
 [
 	{
 		"code": 2307,
@@ -31068,42 +26751,6 @@
 			"line": 5,
 			"character": 85
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transform-controls/useTransformControls.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 39
-		},
-		"end": {
-			"line": 8,
-			"character": 86
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 9
-		},
-		"end": {
-			"line": 13,
-			"character": 21
-		}
 	}
 ]
 
@@ -31147,7 +26794,7 @@
 	}
 ]
 
-=== 2023 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	json
+=== 616 packages/studio/src/lib/extensions/render-modes/RenderModes.svelte	json
 [
 	{
 		"code": 2307,
@@ -31174,90 +26821,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 28
-		},
-		"end": {
-			"line": 14,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 83
-		},
-		"end": {
-			"line": 15,
-			"character": 95
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 28,
-			"character": 14
-		},
-		"end": {
-			"line": 28,
-			"character": 21
-		}
-	},
-	{
-		"code": 2347,
-		"message": "Untyped function calls may not accept type arguments.",
-		"start": {
-			"line": 29,
-			"character": 18
-		},
-		"end": {
-			"line": 29,
-			"character": 69
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 32,
-			"character": 24
-		},
-		"end": {
-			"line": 32,
-			"character": 29
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 40,
-			"character": 22
-		},
-		"end": {
-			"line": 40,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'mode' implicitly has an 'any' type.",
-		"start": {
-			"line": 40,
-			"character": 31
-		},
-		"end": {
-			"line": 40,
-			"character": 35
-		}
-	},
-	{
 		"code": 7019,
 		"message": "Rest parameter 'args' implicitly has an 'any[]' type.",
 		"start": {
@@ -31271,7 +26834,7 @@
 	}
 ]
 
-=== 1837 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	json
+=== 431 packages/studio/src/lib/extensions/scene-hierarchy/SceneHierarchy.svelte	json
 [
 	{
 		"code": 2307,
@@ -31296,94 +26859,10 @@
 			"line": 2,
 			"character": 49
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 9
-		},
-		"end": {
-			"line": 12,
-			"character": 21
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 21,
-			"character": 12
-		},
-		"end": {
-			"line": 21,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 27,
-			"character": 22
-		},
-		"end": {
-			"line": 27,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 30,
-			"character": 19
-		},
-		"end": {
-			"line": 30,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 30,
-			"character": 28
-		},
-		"end": {
-			"line": 30,
-			"character": 35
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'meta' implicitly has an 'any' type.",
-		"start": {
-			"line": 34,
-			"character": 13
-		},
-		"end": {
-			"line": 34,
-			"character": 17
-		}
 	}
 ]
 
-=== 2427 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	json
+=== 1013 packages/studio/src/lib/extensions/scene-hierarchy/Tree.svelte	json
 [
 	{
 		"code": 2307,
@@ -31422,30 +26901,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/useOnAdd.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 27
-		},
-		"end": {
-			"line": 4,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/useOnRemove.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 30
-		},
-		"end": {
-			"line": 5,
-			"character": 61
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'child' implicitly has an 'any' type.",
 		"start": {
@@ -31468,70 +26923,10 @@
 			"line": 151,
 			"character": 36
 		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 176,
-			"character": 18
-		},
-		"end": {
-			"line": 176,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 182,
-			"character": 21
-		},
-		"end": {
-			"line": 182,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 194,
-			"character": 12
-		},
-		"end": {
-			"line": 194,
-			"character": 18
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'treeitem' implicitly has an 'any' type.",
-		"start": {
-			"line": 200,
-			"character": 23
-		},
-		"end": {
-			"line": 200,
-			"character": 31
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'treeitem' implicitly has an 'any' type.",
-		"start": {
-			"line": 208,
-			"character": 25
-		},
-		"end": {
-			"line": 208,
-			"character": 33
-		}
 	}
 ]
 
-=== 3321 packages/studio/src/lib/extensions/snapping/Snapping.svelte	json
+=== 958 packages/studio/src/lib/extensions/snapping/Snapping.svelte	json
 [
 	{
 		"code": 2307,
@@ -31543,150 +26938,6 @@
 		"end": {
 			"line": 1,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 74
-		},
-		"end": {
-			"line": 7,
-			"character": 86
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 20,
-			"character": 12
-		},
-		"end": {
-			"line": 20,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 29,
-			"character": 22
-		},
-		"end": {
-			"line": 29,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 32,
-			"character": 19
-		},
-		"end": {
-			"line": 32,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 32,
-			"character": 28
-		},
-		"end": {
-			"line": 32,
-			"character": 35
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 35,
-			"character": 18
-		},
-		"end": {
-			"line": 35,
-			"character": 23
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'rotate' implicitly has an 'any' type.",
-		"start": {
-			"line": 35,
-			"character": 27
-		},
-		"end": {
-			"line": 35,
-			"character": 33
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 38,
-			"character": 17
-		},
-		"end": {
-			"line": 38,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'scale' implicitly has an 'any' type.",
-		"start": {
-			"line": 38,
-			"character": 26
-		},
-		"end": {
-			"line": 38,
-			"character": 31
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 41,
-			"character": 21
-		},
-		"end": {
-			"line": 41,
-			"character": 26
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'translate' implicitly has an 'any' type.",
-		"start": {
-			"line": 41,
-			"character": 30
-		},
-		"end": {
-			"line": 41,
-			"character": 39
 		}
 	},
 	{
@@ -31739,83 +26990,10 @@
 	}
 ]
 
-=== 1213 packages/studio/src/lib/extensions/space/Space.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 65
-		},
-		"end": {
-			"line": 5,
-			"character": 77
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 14,
-			"character": 12
-		},
-		"end": {
-			"line": 14,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 20,
-			"character": 17
-		},
-		"end": {
-			"line": 20,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'space' implicitly has an 'any' type.",
-		"start": {
-			"line": 20,
-			"character": 26
-		},
-		"end": {
-			"line": 20,
-			"character": 31
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 23,
-			"character": 20
-		},
-		"end": {
-			"line": 23,
-			"character": 25
-		}
-	}
-]
+=== 3 packages/studio/src/lib/extensions/space/Space.svelte	json
+[]
 
-=== 2679 packages/studio/src/lib/extensions/static-state/StaticState.svelte	json
+=== 408 packages/studio/src/lib/extensions/static-state/StaticState.svelte	json
 [
 	{
 		"code": 2307,
@@ -31827,138 +27005,6 @@
 		"end": {
 			"line": 2,
 			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../config.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 37
-		},
-		"end": {
-			"line": 6,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 28
-		},
-		"end": {
-			"line": 7,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../rpc/clientRpc.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 28
-		},
-		"end": {
-			"line": 8,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 32
-		},
-		"end": {
-			"line": 9,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './StaticState.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 62
-		},
-		"end": {
-			"line": 10,
-			"character": 80
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 83
-		},
-		"end": {
-			"line": 11,
-			"character": 95
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 19,
-			"character": 12
-		},
-		"end": {
-			"line": 19,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 25,
-			"character": 21
-		},
-		"end": {
-			"line": 25,
-			"character": 26
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 28,
-			"character": 21
-		},
-		"end": {
-			"line": 28,
-			"character": 26
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 31,
-			"character": 22
-		},
-		"end": {
-			"line": 31,
-			"character": 27
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'm' implicitly has an 'any' type.",
-		"start": {
-			"line": 80,
-			"character": 59
-		},
-		"end": {
-			"line": 80,
-			"character": 60
 		}
 	},
 	{
@@ -31975,123 +27021,13 @@
 	}
 ]
 
-=== 1206 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 28
-		},
-		"end": {
-			"line": 2,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 9
-		},
-		"end": {
-			"line": 7,
-			"character": 21
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 26,
-			"character": 18
-		},
-		"end": {
-			"line": 26,
-			"character": 23
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 26,
-			"character": 27
-		},
-		"end": {
-			"line": 26,
-			"character": 33
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 29,
-			"character": 21
-		},
-		"end": {
-			"line": 29,
-			"character": 26
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 29,
-			"character": 30
-		},
-		"end": {
-			"line": 29,
-			"character": 36
-		}
-	}
-]
+=== 3 packages/studio/src/lib/extensions/studio-objects-registry/StudioObjectsRegistry.svelte	json
+[]
 
-=== 625 packages/studio/src/lib/extensions/transactions/Changes.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 86
-		},
-		"end": {
-			"line": 2,
-			"character": 98
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 't' implicitly has an 'any' type.",
-		"start": {
-			"line": 10,
-			"character": 54
-		},
-		"end": {
-			"line": 10,
-			"character": 55
-		}
-	}
-]
+=== 3 packages/studio/src/lib/extensions/transactions/Changes.svelte	json
+[]
 
-=== 6205 packages/studio/src/lib/extensions/transactions/Transactions.svelte	json
+=== 994 packages/studio/src/lib/extensions/transactions/Transactions.svelte	json
 [
 	{
 		"code": 2307,
@@ -32118,78 +27054,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 28
-		},
-		"end": {
-			"line": 8,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../rpc/clientRpc.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 35
-		},
-		"end": {
-			"line": 10,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/getThrelteStudioUserData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 43
-		},
-		"end": {
-			"line": 13,
-			"character": 87
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 86
-		},
-		"end": {
-			"line": 15,
-			"character": 98
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './vitePluginEnabled.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 36
-		},
-		"end": {
-			"line": 16,
-			"character": 60
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'args' implicitly has an 'any' type.",
 		"start": {
@@ -32199,246 +27063,6 @@
 		"end": {
 			"line": 48,
 			"character": 18
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 71,
-			"character": 14
-		},
-		"end": {
-			"line": 71,
-			"character": 21
-		}
-	},
-	{
-		"code": 2347,
-		"message": "Untyped function calls may not accept type arguments.",
-		"start": {
-			"line": 73,
-			"character": 17
-		},
-		"end": {
-			"line": 73,
-			"character": 39
-		}
-	},
-	{
-		"code": 2347,
-		"message": "Untyped function calls may not accept type arguments.",
-		"start": {
-			"line": 74,
-			"character": 14
-		},
-		"end": {
-			"line": 74,
-			"character": 48
-		}
-	},
-	{
-		"code": 2347,
-		"message": "Untyped function calls may not accept type arguments.",
-		"start": {
-			"line": 75,
-			"character": 19
-		},
-		"end": {
-			"line": 75,
-			"character": 37
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 80,
-			"character": 22
-		},
-		"end": {
-			"line": 80,
-			"character": 27
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 83,
-			"character": 19
-		},
-		"end": {
-			"line": 83,
-			"character": 24
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'enabled' implicitly has an 'any' type.",
-		"start": {
-			"line": 83,
-			"character": 28
-		},
-		"end": {
-			"line": 83,
-			"character": 35
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 86,
-			"character": 16
-		},
-		"end": {
-			"line": 86,
-			"character": 21
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'mode' implicitly has an 'any' type.",
-		"start": {
-			"line": 86,
-			"character": 25
-		},
-		"end": {
-			"line": 86,
-			"character": 29
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 89,
-			"character": 21
-		},
-		"end": {
-			"line": 89,
-			"character": 26
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'precision' implicitly has an 'any' type.",
-		"start": {
-			"line": 89,
-			"character": 30
-		},
-		"end": {
-			"line": 89,
-			"character": 39
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 92,
-			"character": 15
-		},
-		"end": {
-			"line": 92,
-			"character": 20
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'transaction' implicitly has an 'any' type.",
-		"start": {
-			"line": 92,
-			"character": 24
-		},
-		"end": {
-			"line": 92,
-			"character": 35
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 96,
-			"character": 13
-		},
-		"end": {
-			"line": 96,
-			"character": 18
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 100,
-			"character": 13
-		},
-		"end": {
-			"line": 100,
-			"character": 18
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 104,
-			"character": 13
-		},
-		"end": {
-			"line": 104,
-			"character": 18
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter '_' implicitly has an 'any' type.",
-		"start": {
-			"line": 107,
-			"character": 25
-		},
-		"end": {
-			"line": 107,
-			"character": 26
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'object' implicitly has an 'any' type.",
-		"start": {
-			"line": 107,
-			"character": 28
-		},
-		"end": {
-			"line": 107,
-			"character": 34
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'meta' implicitly has an 'any' type.",
-		"start": {
-			"line": 121,
-			"character": 13
-		},
-		"end": {
-			"line": 121,
-			"character": 17
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'shift' implicitly has an 'any' type.",
-		"start": {
-			"line": 121,
-			"character": 19
-		},
-		"end": {
-			"line": 121,
-			"character": 24
 		}
 	},
 	{
@@ -32467,7 +27091,7 @@
 	}
 ]
 
-=== 2439 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	json
+=== 1298 packages/studio/src/lib/extensions/transform-controls/ContainerTransform.svelte	json
 [
 	{
 		"code": 2307,
@@ -32530,66 +27154,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 28
-		},
-		"end": {
-			"line": 7,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../space/useSpace.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 27
-		},
-		"end": {
-			"line": 10,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 9
-		},
-		"end": {
-			"line": 16,
-			"character": 21
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transactions/useTransactions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 34
-		},
-		"end": {
-			"line": 17,
-			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/getThrelteStudioUserData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 43
-		},
-		"end": {
-			"line": 19,
-			"character": 87
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'node' implicitly has an 'any' type.",
 		"start": {
@@ -32603,7 +27167,7 @@
 	}
 ]
 
-=== 1980 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	json
+=== 1085 packages/studio/src/lib/extensions/transform-controls/SingleTransform.svelte	json
 [
 	{
 		"code": 2307,
@@ -32654,54 +27218,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../space/useSpace.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 27
-		},
-		"end": {
-			"line": 9,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transactions/useTransactions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 34
-		},
-		"end": {
-			"line": 11,
-			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 9
-		},
-		"end": {
-			"line": 16,
-			"character": 21
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'node' implicitly has an 'any' type.",
 		"start": {
@@ -32715,7 +27231,7 @@
 	}
 ]
 
-=== 3175 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	json
+=== 613 packages/studio/src/lib/extensions/transform-controls/TransformControls.svelte	json
 [
 	{
 		"code": 2307,
@@ -32739,162 +27255,6 @@
 		"end": {
 			"line": 2,
 			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../internal/extensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 28
-		},
-		"end": {
-			"line": 7,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 9
-		},
-		"end": {
-			"line": 15,
-			"character": 21
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'persist' implicitly has an 'any' type.",
-		"start": {
-			"line": 24,
-			"character": 14
-		},
-		"end": {
-			"line": 24,
-			"character": 21
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 30,
-			"character": 15
-		},
-		"end": {
-			"line": 30,
-			"character": 20
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 33,
-			"character": 16
-		},
-		"end": {
-			"line": 33,
-			"character": 21
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 37,
-			"character": 15
-		},
-		"end": {
-			"line": 37,
-			"character": 20
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 43,
-			"character": 16
-		},
-		"end": {
-			"line": 43,
-			"character": 21
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'mode' implicitly has an 'any' type.",
-		"start": {
-			"line": 43,
-			"character": 25
-		},
-		"end": {
-			"line": 43,
-			"character": 29
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 46,
-			"character": 18
-		},
-		"end": {
-			"line": 46,
-			"character": 23
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 49,
-			"character": 15
-		},
-		"end": {
-			"line": 49,
-			"character": 20
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 52,
-			"character": 14
-		},
-		"end": {
-			"line": 52,
-			"character": 19
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'state' implicitly has an 'any' type.",
-		"start": {
-			"line": 55,
-			"character": 17
-		},
-		"end": {
-			"line": 55,
-			"character": 22
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'inUse' implicitly has an 'any' type.",
-		"start": {
-			"line": 55,
-			"character": 26
-		},
-		"end": {
-			"line": 55,
-			"character": 31
 		}
 	},
 	{
@@ -32966,32 +27326,8 @@
 === 3 packages/studio/src/routes/Scene.svelte	json
 []
 
-=== 641 packages/theatre/src/lib/project/Project.svelte	json
+=== 216 packages/theatre/src/lib/project/Project.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../consts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 33
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../theatre.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 29
-		},
-		"end": {
-			"line": 2,
-			"character": 44
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@theatre/core' or its corresponding type declarations.",
@@ -33006,7 +27342,7 @@
 	}
 ]
 
-=== 871 packages/theatre/src/lib/sheet/Sheet.svelte	json
+=== 216 packages/theatre/src/lib/sheet/Sheet.svelte	json
 [
 	{
 		"code": 2307,
@@ -33019,59 +27355,11 @@
 			"line": 1,
 			"character": 55
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sequence/SequenceController.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../consts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 31
-		},
-		"end": {
-			"line": 4,
-			"character": 45
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 36
-		},
-		"end": {
-			"line": 5,
-			"character": 48
-		}
 	}
 ]
 
-=== 2288 packages/theatre/src/lib/sheetObject/SheetObject.svelte	json
+=== 1420 packages/theatre/src/lib/sheetObject/SheetObject.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../studio/useStudio.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 52
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@theatre/core' or its corresponding type declarations.",
@@ -33094,42 +27382,6 @@
 		"end": {
 			"line": 11,
 			"character": 92
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sheet/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 36
-		},
-		"end": {
-			"line": 13,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 40
-		},
-		"end": {
-			"line": 15,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './useSheet.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 37
-		},
-		"end": {
-			"line": 18,
-			"character": 52
 		}
 	},
 	{
@@ -33194,7 +27446,7 @@
 	}
 ]
 
-=== 1236 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	json
+=== 812 packages/theatre/src/lib/sheetObject/declare/Declare.svelte	json
 [
 	{
 		"code": 2307,
@@ -33218,30 +27470,6 @@
 		"end": {
 			"line": 5,
 			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useSheet.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 27
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 36
-		},
-		"end": {
-			"line": 8,
-			"character": 48
 		}
 	},
 	{
@@ -33270,7 +27498,7 @@
 	}
 ]
 
-=== 3000 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	json
+=== 993 packages/theatre/src/lib/sheetObject/sync/Sync.svelte	json
 [
 	{
 		"code": 2307,
@@ -33282,114 +27510,6 @@
 		"end": {
 			"line": 4,
 			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../studio/useStudio.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 28
-		},
-		"end": {
-			"line": 6,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transfomers/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 35
-		},
-		"end": {
-			"line": 7,
-			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useSheet.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 27
-		},
-		"end": {
-			"line": 8,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 42
-		},
-		"end": {
-			"line": 9,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/getInitialValue.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 34
-		},
-		"end": {
-			"line": 10,
-			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/isComplexProp.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 32
-		},
-		"end": {
-			"line": 11,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/isStringProp.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 31
-		},
-		"end": {
-			"line": 12,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/makeAlphanumeric.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 35
-		},
-		"end": {
-			"line": 13,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils/parsePropLabel.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 33
-		},
-		"end": {
-			"line": 14,
-			"character": 60
 		}
 	},
 	{
@@ -33442,7 +27562,7 @@
 	}
 ]
 
-=== 3408 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	json
+=== 2294 packages/theatre/src/lib/sheetObject/transform/Transform.svelte	json
 [
 	{
 		"code": 2307,
@@ -33517,66 +27637,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../studio/useStudio.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 28
-		},
-		"end": {
-			"line": 11,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../theatre.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 24
-		},
-		"end": {
-			"line": 12,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../transfomers/getDefaultTransformer.js' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 40
-		},
-		"end": {
-			"line": 13,
-			"character": 81
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../useSheet.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 27
-		},
-		"end": {
-			"line": 14,
-			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 38
-		},
-		"end": {
-			"line": 15,
-			"character": 50
-		}
-	},
-	{
 		"code": 7031,
 		"message": "Binding element 'sheetObject' implicitly has an 'any' type.",
 		"start": {
@@ -33638,7 +27698,7 @@
 	}
 ]
 
-=== 1032 packages/theatre/src/lib/studio/InnerStudio.svelte	json
+=== 820 packages/theatre/src/lib/studio/InnerStudio.svelte	json
 [
 	{
 		"code": 2307,
@@ -33650,18 +27710,6 @@
 		"end": {
 			"line": 4,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../consts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 25
-		},
-		"end": {
-			"line": 5,
-			"character": 39
 		}
 	},
 	{
@@ -33705,7 +27753,7 @@
 === 3 packages/theatre/src/lib/studio/Studio.svelte	json
 []
 
-=== 427 packages/theatre/src/lib/theatre/Theatre.svelte	json
+=== 216 packages/theatre/src/lib/theatre/Theatre.svelte	json
 [
 	{
 		"code": 2307,
@@ -33717,18 +27765,6 @@
 		"end": {
 			"line": 2,
 			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
-			"character": 54
 		}
 	}
 ]
@@ -33825,20 +27861,8 @@
 	}
 ]
 
-=== 409 packages/xr/src/lib/components/ARButton.svelte	json
+=== 177 packages/xr/src/lib/components/ARButton.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../internal/defaultFeatures.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 34
-		},
-		"end": {
-			"line": 14,
-			"character": 66
-		}
-	},
 	{
 		"code": 2304,
 		"message": "Cannot find name 'XRSessionInit'.",
@@ -33853,7 +27877,7 @@
 	}
 ]
 
-=== 427 packages/xr/src/lib/components/Controller.svelte	json
+=== 216 packages/xr/src/lib/components/Controller.svelte	json
 [
 	{
 		"code": 2307,
@@ -33866,22 +27890,10 @@
 			"line": 4,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 42
-		},
-		"end": {
-			"line": 9,
-			"character": 55
-		}
 	}
 ]
 
-=== 632 packages/xr/src/lib/components/Hand.svelte	json
+=== 421 packages/xr/src/lib/components/Hand.svelte	json
 [
 	{
 		"code": 2307,
@@ -33906,22 +27918,10 @@
 			"line": 2,
 			"character": 66
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 36
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
 	}
 ]
 
-=== 643 packages/xr/src/lib/components/Headset.svelte	json
+=== 421 packages/xr/src/lib/components/Headset.svelte	json
 [
 	{
 		"code": 2307,
@@ -33946,38 +27946,13 @@
 			"line": 3,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../hooks/useHeadset.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 29
-		},
-		"end": {
-			"line": 4,
-			"character": 53
-		}
 	}
 ]
 
-=== 235 packages/xr/src/lib/components/VRButton.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../internal/defaultFeatures.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 34
-		},
-		"end": {
-			"line": 14,
-			"character": 66
-		}
-	}
-]
+=== 3 packages/xr/src/lib/components/VRButton.svelte	json
+[]
 
-=== 6078 packages/xr/src/lib/components/XR.svelte	json
+=== 5154 packages/xr/src/lib/components/XR.svelte	json
 [
 	{
 		"code": 2339,
@@ -34037,54 +28012,6 @@
 		"end": {
 			"line": 35,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../internal/setupInputSources.js' or its corresponding type declarations.",
-		"start": {
-			"line": 47,
-			"character": 36
-		},
-		"end": {
-			"line": 47,
-			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../internal/defaultFeatures.js' or its corresponding type declarations.",
-		"start": {
-			"line": 49,
-			"character": 34
-		},
-		"end": {
-			"line": 49,
-			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/getXRSessionOptions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 50,
-			"character": 38
-		},
-		"end": {
-			"line": 50,
-			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/toggleXRSession.js' or its corresponding type declarations.",
-		"start": {
-			"line": 51,
-			"character": 34
-		},
-		"end": {
-			"line": 51,
-			"character": 61
 		}
 	},
 	{
@@ -34353,32 +28280,8 @@
 	}
 ]
 
-=== 1125 packages/xr/src/lib/components/XRButton.svelte	json
+=== 669 packages/xr/src/lib/components/XRButton.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/getXRSupportState.js' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 36
-		},
-		"end": {
-			"line": 21,
-			"character": 65
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/toggleXRSession.js' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 34
-		},
-		"end": {
-			"line": 22,
-			"character": 61
-		}
-	},
 	{
 		"code": 2304,
 		"message": "Cannot find name 'XRSessionMode'.",
@@ -34637,45 +28540,8 @@
 	}
 ]
 
-=== 607 packages/xr/src/routes/Gamepad.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../extras/src/lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 29
-		},
-		"end": {
-			"line": 1,
-			"character": 63
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'event' implicitly has an 'any' type.",
-		"start": {
-			"line": 6,
-			"character": 24
-		},
-		"end": {
-			"line": 6,
-			"character": 29
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'event' implicitly has an 'any' type.",
-		"start": {
-			"line": 7,
-			"character": 25
-		},
-		"end": {
-			"line": 7,
-			"character": 30
-		}
-	}
-]
+=== 3 packages/xr/src/routes/Gamepad.svelte	json
+[]
 
 === 429 packages/xr/src/routes/Teleport.svelte	json
 [
