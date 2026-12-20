@@ -6,7 +6,7 @@ use crate::typecheck_events::check;
 /// An unknown property and an empty rule in plain CSS, which svelte-check 4.7.8 reports as
 /// these two warnings, and a sheet in `PostCSS`, where it reports nothing.
 #[test]
-fn typecheck_reports_the_css_lint_warnings() {
+fn typecheck_reports_the_stylesheet_lint_warnings() {
     let report = check(&[
         (
             "src/A.svelte",
