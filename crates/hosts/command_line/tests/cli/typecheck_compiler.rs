@@ -86,3 +86,67 @@ fn typecheck_reports_the_compilers_errors_and_warnings() {
             .native(),
     );
 }
+
+/// The `compilerOptions` of the nearest `svelte.config.*` reach the compile, as svelte-check
+/// imports the file: `experimental.async` allows an `await`, and `runes` decides the mode.
+/// svelte-check 4.7.8 reports these lines.
+#[test]
+fn typecheck_compiles_with_the_options_of_svelte_config() {
+    const TSCONFIG: &str = r#"{"compilerOptions":{"strict":true,"module":"esnext",
+"moduleResolution":"bundler","target":"esnext","types":[],"skipLibCheck":true},
+"include":["src", "runes"]}"#;
+    let report = check(&[
+        ("tsconfig.json", TSCONFIG),
+        (
+            "svelte.config.js",
+            "const config = { compilerOptions: { experimental: { async: true } } };\n\
+             export default config;\n",
+        ),
+        (
+            "src/Await.svelte",
+            "<script lang=\"ts\">\n\tconst n = await Promise.resolve(1);\n</script>\n\n\
+             <p>{await Promise.resolve(n)}</p>\n",
+        ),
+        (
+            "runes/svelte.config.mjs",
+            "export default { compilerOptions: { runes: true } };\n",
+        ),
+        (
+            "runes/Count.svelte",
+            "<script lang=\"ts\">\n\tlet count = 0;\n</script>\n\n\
+             <button onclick={() => count++}>{count}</button>\n",
+        ),
+    ]);
+    assert_eq!(
+        report,
+        "runes/Count.svelte(2,6): warning non_reactive_update: `count` is updated, but is not \
+         declared with `$state(...)`. Changing its value will not correctly trigger updates\n\
+         https://svelte.dev/e/non_reactive_update\n"
+            .native(),
+    );
+}
+
+/// A static `experimental.async` that is no boolean fails every compile at its start, as Svelte
+/// validates its options first. svelte-check 4.7.8 reports this line.
+#[test]
+fn typecheck_reports_an_invalid_option_of_svelte_config() {
+    let report = check(&[
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"types":[],"skipLibCheck":true},
+"include":["src"]}"#,
+        ),
+        (
+            "svelte.config.js",
+            "export default { compilerOptions: { experimental: { async: 'yes' } } };\n",
+        ),
+        ("src/A.svelte", "<p>a</p>\n"),
+    ]);
+    assert_eq!(
+        report,
+        "src/A.svelte(1,1): error options_invalid_value: Invalid compiler option: \
+         experimental.async should be true or false, if specified\n\
+         https://svelte.dev/e/options_invalid_value\n\nFound 1 error in 1 file.\n"
+            .native(),
+    );
+}
