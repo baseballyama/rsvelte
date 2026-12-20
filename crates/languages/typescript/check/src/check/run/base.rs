@@ -4,9 +4,10 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
-use rsvelte_typescript_api::{Layer, Session};
+use rsvelte_typescript_api::{Layer, Project, Session};
 
 use super::selection::{self, Selected};
+use super::shares::Modules;
 use super::untyped::{self, UntypedJavaScript};
 use crate::check::CheckRequest;
 
@@ -28,6 +29,9 @@ pub(crate) struct BaseProject {
     /// documents where a package's JavaScript is untyped, those a search of `node_modules`
     /// found.
     pub(super) selected: Selected,
+    /// The modules the documents' imports read, as the selection's project resolves them, where
+    /// a package's component reads as untyped and the project holds every document that imports.
+    pub(super) modules: Option<Modules>,
 }
 
 /// The project of the tsconfig `base`, whose `javascript` documents a search of `node_modules`
@@ -38,6 +42,7 @@ pub(super) fn base_project(
     req: &CheckRequest<'_>,
     (overlay, store): (&Path, &Path),
     javascript: &HashSet<PathBuf>,
+    paths: &[PathBuf],
     layer: &mut Layer,
 ) -> Result<BaseProject, String> {
     let Some(base) = base else {
@@ -90,6 +95,12 @@ pub(super) fn base_project(
             }
         }
     }
+    let resolve = (req, paths, javascript);
+    let modules = if selected.external.is_empty() {
+        None
+    } else {
+        resolved(session, selection_project, &selected, resolve)?
+    };
     session.release(project.snapshot)?;
     Ok(BaseProject {
         roots: selection.map_or(project.root_files, |selection| selection.root_files),
@@ -98,5 +109,34 @@ pub(super) fn base_project(
         node_resolution: project.node_resolution,
         script_modules: false,
         selected,
+        modules,
     })
+}
+
+/// The modules each typed document's imports read in `project`, the selection's, so that the
+/// check knows its untyped components before it checks; `None` where a document with imports is
+/// not in the project, which then holds no answer for it.
+fn resolved(
+    session: &mut Session,
+    project: &Project,
+    selected: &Selected,
+    (req, paths, javascript): (&CheckRequest<'_>, &[PathBuf], &HashSet<PathBuf>),
+) -> Result<Option<Modules>, String> {
+    let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
+    let held = |path: &PathBuf| roots.contains(path.as_path()) || selected.reached.contains(path);
+    let mut modules = Vec::new();
+    for (file, path) in paths.iter().enumerate() {
+        if req.imports[file].is_empty() {
+            continue;
+        }
+        if !held(path) {
+            return Ok(None);
+        }
+        let typed = !javascript.contains(path);
+        let read = untyped::modules(req, session, project, paths, file, typed)?;
+        if !read.is_empty() {
+            modules.push((file, read));
+        }
+    }
+    Ok(Some(modules))
 }
