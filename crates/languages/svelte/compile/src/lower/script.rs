@@ -8,6 +8,8 @@ mod declarators;
 mod exports;
 mod patterns;
 mod program;
+mod prologue;
+pub(super) use prologue::with_prologue;
 mod props;
 mod read;
 pub(super) use read::Read;
@@ -539,30 +541,6 @@ pub(super) fn should_proxy_read(res: &Resolution, e: &Expression<'_>) -> bool {
     prop || res.should_proxy(e)
 }
 
-/// Makes the instance script's directives that open the component's function, or the server's
-/// context callback in it, its prologue: upstream prints a directive bare, where it is one there.
-/// Any other string statement is none, wherever it lands.
-pub(super) fn with_prologue<'o>(
-    b: &Builder<'o>,
-    mut function: Statement<'o>,
-    component: rsvelte_svelte_semantic::input::ComponentInput<'_>,
-) -> Statement<'o> {
-    let directives = component.instance.map_or(&[][..], |instance| {
-        component
-            .javascript
-            .get_program(instance)
-            .directives
-            .as_slice()
-    });
-    if let Statement::FunctionDeclaration(f) = &mut function
-        && let Some(body) = &mut f.body
-        && !directives.is_empty()
-    {
-        hoist_body(b, body, directives);
-    }
-    function
-}
-
 /// Where the instance script stands in the source, or [`SPAN`](oxc_span::SPAN) without one.
 /// Upstream gives the block that holds the script's statements this position, so that its printer
 /// writes the script's comments there.
@@ -570,44 +548,4 @@ pub(super) fn instance_span(component: rsvelte_svelte_semantic::input::Component
     component.instance.map_or(SPAN, |instance| {
         component.javascript.get_program(instance).span
     })
-}
-
-fn hoist_body<'o>(
-    b: &Builder<'o>,
-    body: &mut oxc_ast::ast::FunctionBody<'o>,
-    directives: &[oxc_ast::ast::Directive<'_>],
-) {
-    hoist_into(b, body, directives);
-    if let [Statement::ExpressionStatement(statement)] = body.statements.as_mut_slice()
-        && let Expression::CallExpression(call) = &mut statement.expression
-        && let Some(Argument::ArrowFunctionExpression(callback)) = call.arguments.first_mut()
-        && let oxc_ast::ast::ArrowFunctionBody::FunctionBody(body) = &mut callback.body
-    {
-        hoist_into(b, body, directives);
-    }
-}
-
-fn hoist_into<'o>(
-    b: &Builder<'o>,
-    body: &mut oxc_ast::ast::FunctionBody<'o>,
-    directives: &[oxc_ast::ast::Directive<'_>],
-) {
-    let hoisted: Vec<_> = (body.statements.iter())
-        .map_while(|s| match s {
-            Statement::ExpressionStatement(e) => match &e.expression {
-                Expression::StringLiteral(literal) => directives
-                    .iter()
-                    .find(|d| d.expression.span == literal.span),
-                _ => None,
-            },
-            _ => None,
-        })
-        .collect();
-    body.statements.drain(..hoisted.len());
-    for directive in hoisted {
-        // Printed as written: a directive's escapes are part of what it means.
-        let span = directive.expression.span;
-        body.directives
-            .push(b.directive(span, directive.directive.as_str()));
-    }
 }
