@@ -91,7 +91,8 @@ impl Builder<'_> {
             None => self.alias_generics(&aliases, edits)?,
         };
         // svelte2tsx reads no generics in a list that does not parse, so it hoists as without one.
-        self.hoist(program, &aliases, exported, edits)?;
+        let parsed = !crate::read::copies_generics(script, self.source);
+        self.hoist(program, &aliases, parsed, edits)?;
         Ok(Generics {
             start: 0,
             type_parameters: Some(type_parameters),

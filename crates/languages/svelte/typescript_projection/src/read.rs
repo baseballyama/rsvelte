@@ -75,9 +75,17 @@ pub fn cut_short_at(script: &Script) -> Option<Span> {
 /// Whether `script` has a `generics` list that does not parse, which svelte2tsx copies as the
 /// render function's type parameters, where it can close the function early.
 pub(crate) fn copies_generics(script: &Script, source_text: &str) -> bool {
+    // The parser reads a list in a TypeScript script only; svelte2tsx copies one in JavaScript.
     script.generics.is_none()
-        && (script.attributes.iter())
-            .any(|(name, value)| value.is_some() && name.text(source_text) == "generics")
+        && (script.attributes.iter()).any(|(name, value)| {
+            name.text(source_text) == "generics"
+                && value.is_some_and(|value| {
+                    script.typescript
+                        || !rsvelte_typescript_tree::parses_as_type_parameters(
+                            value.text(source_text),
+                        )
+                })
+        })
 }
 
 impl<'a> Read<'a> {
