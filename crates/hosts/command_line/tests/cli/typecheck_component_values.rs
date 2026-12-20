@@ -139,7 +139,8 @@ fn typecheck_reports_a_tag_that_ends_in_an_astral_character_at_its_start() {
 /// is typed. svelte-check 4.7.8 reports this one line.
 #[test]
 fn typecheck_infers_the_generics_of_a_class_component_from_its_props() {
-    let types = "import type { ComponentConstructorOptions, Snippet, SvelteComponent } from 'svelte';\n\
+    let types = "import type { ComponentConstructorOptions, Snippet, SvelteComponent }\n\
+        from 'svelte';\n\
         type Props<T> = { items: T[]; children: Snippet<[T]> };\n\
         export type FnAndClass = (<T>(internal: any, props: Props<T>) => {}) &\n\
         \t(new <T>(opts: ComponentConstructorOptions<Props<T>>) => SvelteComponent);\n\
