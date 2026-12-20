@@ -33,6 +33,9 @@ mod typecheck_config_dir;
 mod typecheck_declarations;
 mod typecheck_each;
 mod typecheck_events;
+// Only outside Windows can a file name hold a `\`.
+#[cfg(unix)]
+mod typecheck_file_names;
 mod typecheck_generics;
 mod typecheck_instantiation;
 mod typecheck_javascript;

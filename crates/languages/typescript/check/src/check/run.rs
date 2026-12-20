@@ -295,8 +295,10 @@ impl Tsc {
             .map(|d| (false, d))
             .chain(syntactic.into_iter().map(|d| (true, d)))
             .chain(semantic.into_iter().map(|d| (false, d)))
-            // The command line reports errors only; svelte-check's errors are the oracle.
-            .filter(|(_, d)| d.is_error())
+            // The command line reports errors only; svelte-check's errors are the oracle. A root
+            // TypeScript does not find is a warning of the tsconfig in svelte-check, which checks
+            // the rest.
+            .filter(|(_, d)| d.is_error() && !(d.file_name.is_none() && d.code == FILE_NOT_FOUND))
             .map(|(syntactic, d)| {
                 located(&d, index, &lines, syntactic).ok_or_else(|| unlocated(&self.checker, &d))
             })
@@ -496,6 +498,9 @@ fn untyped_store(
     let untyped = mapped::untyped_store(req, root, paths, external, store.to_owned())?;
     Ok((untyped != store).then_some(untyped))
 }
+
+/// `File '{0}' not found.`
+const FILE_NOT_FOUND: u32 = 6053;
 
 /// A diagnostic outside every document, such as one in tsconfig.json, fails the whole check.
 fn unlocated(checker: &TypeChecker, d: &rsvelte_typescript_api::Diagnostic) -> String {
