@@ -559,3 +559,28 @@ fn a_run_on_a_replaced_file_reads_the_replaced_text() {
         "{stdout}"
     );
 }
+
+/// A stray `}` closes the render function before an exported function, so the exports contract
+/// reads a name out of scope. svelte2tsx writes that contract unmapped and svelte-check drops the
+/// finding; svelte-check 4.7.8 reports only the template's `n`.
+#[test]
+fn typecheck_drops_a_finding_in_the_exports_after_a_stray_brace() {
+    let report = crate::typecheck_events::check(&[
+        (
+            "src/S.svelte",
+            "<script lang=\"ts\">\n\tlet { n }: { n: number } = $props();\n\
+             \texport function f() { return 1 }\n\t}\n</script>\n\n<p>{n}</p>\n",
+        ),
+        (
+            "src/I.svelte",
+            "<script lang=\"ts\">\n\timport S from \"./S.svelte\";\n\
+             \tlet inst: any = $state();\n</script>\n\n<S bind:this={inst} n=\"x\" />\n\
+             {inst?.f()}\n",
+        ),
+    ]);
+    assert_eq!(
+        report,
+        "src/S.svelte(7,5): error TS2304: Cannot find name 'n'.\n\nFound 1 error in 1 file.\n"
+            .native()
+    );
+}
