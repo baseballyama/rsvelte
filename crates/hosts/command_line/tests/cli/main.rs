@@ -32,6 +32,7 @@ mod typecheck_config_dir;
 mod typecheck_declarations;
 mod typecheck_each;
 mod typecheck_events;
+mod typecheck_generics;
 mod typecheck_instantiation;
 mod typecheck_javascript;
 mod typecheck_line_ends;
