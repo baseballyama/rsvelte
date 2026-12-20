@@ -248,3 +248,63 @@ fn typecheck_loads_a_project_javascript_component_where_javascript_is_allowed() 
         (Some(0), String::new())
     );
 }
+
+/// A JavaScript component inside a package's `node_modules` is no document of the run, so the run
+/// reads its text to learn that it is JavaScript: its import reports TS7016, with or without
+/// `allowJs`. Where `maxNodeModuleJsDepth` reaches the package, TypeScript loads it, and a
+/// TypeScript component there stays typed. The expected lines are svelte-check 4.7.8's.
+#[test]
+fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
+    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    let page = "<script lang=\"ts\">\n\timport Plain from \"dep/src/Plain.svelte\";\n</script>\n\n\
+                <Plain n=\"s\" />\n";
+    let javascript = "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n";
+    let typed = "<script lang=\"ts\">\n\tlet { n }: { n: number } = $props();\n</script>\n\n{n}\n";
+    let cells = [
+        ("", javascript, true),
+        (r#","allowJs":true"#, javascript, true),
+        (
+            r#","allowJs":true,"maxNodeModuleJsDepth":1"#,
+            javascript,
+            false,
+        ),
+        ("", typed, false),
+    ];
+    for (options, component, untyped) in cells {
+        let tsconfig = format!(
+            r#"{{"compilerOptions":{{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[]{options}}},"include":["src"]}}"#
+        );
+        let project = Project::new(&[
+            ("rsvelte.config.json", &config),
+            ("tsconfig.json", &tsconfig),
+            ("src/Page.svelte", page),
+            (
+                "node_modules/dep/package.json",
+                r#"{"name":"dep","type":"module"}"#,
+            ),
+            ("node_modules/dep/src/Plain.svelte", component),
+        ]);
+        let plain = project.0.join("node_modules/dep/src/Plain.svelte");
+        let output = project.rsvelte(&["typecheck"]);
+        let expected = if untyped {
+            format!(
+                "src/Page.svelte(2,20): error TS7016: Could not find a declaration file for \
+                 module 'dep/src/Plain.svelte'. '{}' implicitly has an 'any' type.\n\
+                 \nFound 1 error in 1 file.\n",
+                typescript(&plain)
+            )
+        } else if component == typed {
+            "src/Page.svelte(5,8): error TS2322: Type 'string' is not assignable to type \
+             'number'.\n\nFound 1 error in 1 file.\n"
+                .to_owned()
+        } else {
+            String::new()
+        };
+        assert_eq!(
+            format!("{}{}", text(&output.stdout), text(&output.stderr)),
+            expected.native(),
+            "{options} {component}"
+        );
+    }
+}
