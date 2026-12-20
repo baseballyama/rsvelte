@@ -237,6 +237,9 @@ pub struct Check {
     /// Documents the run passes to the checker as they are, unchecked, so imports of them
     /// resolve as on the disk.
     pub imported: Option<fn(&Document) -> bool>,
+    /// Whether the check reports each document's [`LanguageDiagnostics`], as svelte-check
+    /// reports its compiler's. A check of one language's TypeScript findings does not.
+    pub languages: bool,
 }
 
 /// The languages whose documents the checker reads through a content mapper, so a project check
@@ -312,6 +315,8 @@ struct Prepared {
     /// Whether `source_text` is what the disk holds in the document's file.
     on_disk: bool,
     document: Arc<CheckedDocument>,
+    /// The document's [`LanguageDiagnostics`] the check reports.
+    language: Vec<Diagnostic>,
 }
 
 impl FinishTask for Check {
@@ -344,12 +349,15 @@ impl FinishTask for Check {
                 env: None,
             }));
         }
+        let language = || self.language_diagnostics(context);
         match context.facet::<TypeScriptView>()? {
             Err(d) => {
+                out.diagnostics.extend(language());
                 out.diagnostics.push(d.clone());
                 self.stand_in(context, false, None)
             }
             Ok(TypeScriptDocument::Unchecked { env }) => {
+                out.diagnostics.extend(language());
                 out.file(
                     "json",
                     render_findings::<&str>(
@@ -365,6 +373,7 @@ impl FinishTask for Check {
                 javascript,
                 env,
             }) => {
+                out.diagnostics.extend(language());
                 out.file(
                     "json",
                     render_findings(
@@ -389,6 +398,7 @@ impl FinishTask for Check {
                 source_text: context.source_text().to_owned(),
                 on_disk: context.document.on_disk,
                 document: Arc::clone(document),
+                language: language(),
             })),
         }
     }
@@ -556,6 +566,9 @@ mod findings;
 pub(crate) use findings::render_findings;
 pub use findings::reported_lines;
 use findings::{byte_order_mark, write_findings};
+
+mod language;
+pub use language::LanguageDiagnostics;
 
 mod run;
 pub(crate) use run::{CheckRequest, ContentMappedInput, Report};

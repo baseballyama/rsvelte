@@ -126,10 +126,12 @@ fn typecheck_reads_a_rejected_component_where_no_component_is_checked() {
         let report = check(&[tsconfig, ("src/X.svelte", &component), importer]);
         assert_eq!(
             report,
-            "src/X.svelte(5,6): error check_rejected: Attribute shorthand cannot be empty\n\
+            "src/X.svelte(5,6): error attribute_empty_shorthand: Attribute shorthand cannot be \
+             empty\nhttps://svelte.dev/e/attribute_empty_shorthand\n\
+             src/X.svelte(5,6): error check_rejected: Attribute shorthand cannot be empty\n\
              https://svelte.dev/e/attribute_empty_shorthand\n\
              src/R.ts(2,14): error TS2322: Type 'number' is not assignable to type 'string'.\n\
-             \nFound 2 errors in 2 files.\n"
+             \nFound 3 errors in 2 files.\n"
                 .native(),
             "{component:?}"
         );
@@ -174,7 +176,7 @@ fn typecheck_reports_no_missing_export_of_a_rejected_component() {
         lines[2],
         "src/A.svelte(4,11): error TS2305: Module '\"./typed\"' has no exported member 'nope'.",
     );
-    assert_eq!(path("src/Broken.svelte"), 1, "{report}");
+    assert_eq!(path("src/Broken.svelte"), 2, "{report}");
 }
 
 /// An import of a JavaScript component svelte2tsx rejects that exports from its script is of an
