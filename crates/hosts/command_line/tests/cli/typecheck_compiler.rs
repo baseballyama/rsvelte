@@ -13,7 +13,8 @@ fn typecheck_reports_the_compilers_errors_and_warnings() {
         (
             "tsconfig.json",
             r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
-"target":"esnext","types":[],"skipLibCheck":true,"allowJs":true,"checkJs":true},"include":["src"]}"#,
+"target":"esnext","types":[],"skipLibCheck":true,"allowJs":true,"checkJs":true},
+"include":["src"]}"#,
         ),
         (
             "src/Await.svelte",

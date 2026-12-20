@@ -4,7 +4,7 @@
 //! diagnostics. Content-mapped inputs receive them in original coordinates. Plain generated
 //! inputs use their language's mapping policy.
 
-use std::path::{Component, Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::Arc;
 
 use rsvelte_kernel::computation::database::{ArtifactRegistry, DocumentContext, Facet};
@@ -240,17 +240,6 @@ pub struct Check {
     pub languages: bool,
 }
 
-/// The diagnostics of a document's own language, such as its compiler's, which a check reports
-/// before its findings in a document the checker loads under the project's directory.
-#[derive(Debug)]
-pub struct LanguageDiagnostics;
-
-impl Facet for LanguageDiagnostics {
-    type Output = Vec<Diagnostic>;
-
-    const NAME: &'static str = "ts.language_diagnostics";
-}
-
 /// The languages whose documents the checker reads through a content mapper, so a project check
 /// can ask the checker for their files. The language's own plugin adds itself.
 #[derive(Debug)]
@@ -457,31 +446,6 @@ impl FinishTask for Check {
 }
 
 impl Check {
-    /// The document's [`LanguageDiagnostics`], where the check reports them: svelte-check
-    /// compiles only the files it finds under its workspace: the tsconfig's directory here, else
-    /// the current one.
-    fn language_diagnostics(&self, context: &DocumentContext<'_>) -> Vec<Diagnostic> {
-        if !self.languages {
-            return Vec::new();
-        }
-        let Some(found) = context
-            .facet::<LanguageDiagnostics>()
-            .filter(|f| !f.is_empty())
-        else {
-            return Vec::new();
-        };
-        let config = self.tsc.as_ref().and_then(|tsc| tsc.tsconfig.as_deref());
-        let root = config
-            .and_then(Path::parent)
-            .filter(|root| !root.as_os_str().is_empty());
-        let workspace =
-            rsvelte_kernel::source::paths::canonicalize(root.unwrap_or_else(|| Path::new(".")));
-        if !workspace.is_ok_and(|root| in_workspace(context.document.file_path(), &root)) {
-            return Vec::new();
-        }
-        found.clone()
-    }
-
     /// The stand-in of a document the view does not check, `javascript` and the language's `env`
     /// as the view says.
     fn stand_in(
@@ -507,21 +471,6 @@ impl Check {
             env: env.cloned(),
         }))
     }
-}
-
-/// Whether svelte-check finds `path` under `root`: in no `node_modules` and no directory whose
-/// name starts with a dot.
-fn in_workspace(path: &Path, root: &Path) -> bool {
-    let Ok(inside) = path.strip_prefix(root) else {
-        return false;
-    };
-    let mut directories = inside.parent().into_iter().flat_map(Path::components);
-    !directories.any(|c| match c {
-        Component::Normal(name) => {
-            name == "node_modules" || name.as_encoded_bytes().starts_with(b".")
-        }
-        _ => true,
-    })
 }
 
 fn fail(outs: Vec<&mut TaskOutput>, msg: &str) {
@@ -615,6 +564,9 @@ mod findings;
 pub(crate) use findings::render_findings;
 pub use findings::reported_lines;
 use findings::{byte_order_mark, write_findings};
+
+mod language;
+pub use language::LanguageDiagnostics;
 
 mod run;
 pub(crate) use run::{CheckRequest, ContentMappedInput, Report};

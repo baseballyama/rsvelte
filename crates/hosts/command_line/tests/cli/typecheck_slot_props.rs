@@ -168,9 +168,10 @@ fn typecheck_reads_a_block_name_in_the_blocks_other_branches() {
     assert_eq!(
         report,
         [
-        slot_deprecated("src/Fallback.svelte(4,42)"),
+            slot_deprecated("src/Fallback.svelte(4,42)"),
             slot_deprecated("src/Fallback.svelte(5,11)"),
-            "src/Fallback.svelte(4,49): error TS2552: Cannot find name 'item'. Did you mean 'items'?\n\
+            "src/Fallback.svelte(4,49): error TS2552: Cannot find name 'item'. Did you mean \
+             'items'?\n\
          src/Fallback.svelte(5,33): error TS18004: No value exists in scope for the shorthand \
          property 'v'. Either declare one or provide an initializer.\n\
          src/App.svelte(4,61): error TS2339: Property 'foo' does not exist on type 'number'.\n\
