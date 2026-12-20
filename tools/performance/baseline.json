@@ -27,8 +27,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 40678063,
-	"alloc_bytes": 12204210004,
+	"allocs": 40676248,
+	"alloc_bytes": 12203024218,
 	"peak_live_growth_bytes": 4863807,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -43,8 +43,8 @@
 		},
 		"no-unused-vars": {
 			"calls": 35481,
-			"allocs": 101713,
-			"alloc_bytes": 12170169
+			"allocs": 100275,
+			"alloc_bytes": 11650279
 		},
 		"svelte.analyze": {
 			"calls": 46879,
@@ -138,8 +138,8 @@
 		},
 		"svelte.lint/default": {
 			"calls": 37707,
-			"allocs": 242250,
-			"alloc_bytes": 32111497
+			"allocs": 241835,
+			"alloc_bytes": 31437089
 		},
 		"svelte.lower.client": {
 			"calls": 73970,
@@ -223,8 +223,8 @@
 		},
 		"svelte/button-has-type": {
 			"calls": 35481,
-			"allocs": 8220,
-			"alloc_bytes": 1804556
+			"allocs": 8258,
+			"alloc_bytes": 1813068
 		},
 		"svelte/comment-directive": {
 			"calls": 4,
