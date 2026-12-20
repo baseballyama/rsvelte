@@ -1,0 +1,3996 @@
+# rsvelte pack 1
+=== 0 docs/src/content/guides/layers/FeatureTable.svelte	hover.txt
+
+=== 0 docs/src/content/guides/scales/DomainRangeChart.svelte	hover.txt
+
+=== 0 docs/src/content/guides/scales/ResizableRect.svelte	hover.txt
+
+=== 0 docs/src/content/guides/styles/color-schemes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/bar-chart.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal-with-range.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/sloped.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical-with-rotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationLine/vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/band-scale-on-axis.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/band-scale-on-value.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/line-to-point.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/link-callouts.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-axis-with-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-series-with-line-and-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/on-series-with-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/series-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/us-cities.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationPoint/world-landmarks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(multiple).svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(single).svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/bar-chart-(value).svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/hide-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-fill-multiple.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-lower-bound.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-range.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/horizontal-with-pattern-upper-bound.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/label-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-gradient-range.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-lower-bound.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-range.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AnnotationRange/vertical-with-pattern-upper-bound.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/clock.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/color-wheel.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/concentric.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/draggable-arc.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/gauge-gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/gauge.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/label-direction.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/partial-arc.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/segmented-arc-clip-mask.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/segmented-arc.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/speedometer.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Arc/tween-value-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/gradient-with-text.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-fixed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-offset.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/radius-percent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-arc.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-individual.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-motion-spring.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-motion-tween.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-start-180.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-start-90.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series-track-color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ArcChart/series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/clip-tween-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/clipped-area-on-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/explicit-axis-ticks-min-max.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/gradient-separate-stroke.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/highlight-color-based-on-value-using-color-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/highlight-color-based-on-value-using-tooltip-slot-prop.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-using-overrides.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series-with-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/multiple-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/oscilloscope-ridgeline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/ridgeline-kde.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/ridgeline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/stack-with-gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/stack.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-lineargradient-over-under.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-lineargradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-rectclippath-over-under.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/threshold-with-rectclippath.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/tween-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/with-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Area/with-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/all-zero.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/band-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/brush-sync.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/curve.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/custom-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/custom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/default-series-label.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/funnel.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/line-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/markers.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/motion-tween.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/null-gaps.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/point-annotations.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/point-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/points.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/radial.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/range-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-individual-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-overlap.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-point-annotations.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-point-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-separate-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-diverging.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-expand.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack-legend.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-stack.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/series-tooltip-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/single-axis-x.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/single-axis-y.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/sparkline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/threshold-gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/threshold.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-external.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-fixed-with-hide-delay.svelte	hover.txt
+
+=== 0 docs/src/examples/components/AreaChart/tooltip-locking.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/arrow-markers.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/axis-label-placement-left-right.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/axis-label-placement-top-bottom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/barchart-tickspacing.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/barchart-xinterval-xinset.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/explicit-ticks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/extent-ticks-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/grid-dashed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/grid.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/hide-zero-filter.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/hide-zero-format.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/inject-ticks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/integer-only-filter.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/integer-only-format.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/labels-next-hash.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/linechart-tickspacing.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/log-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/multiline-tick-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-and-rules-separate-grid.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-and-rules.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-grid-with-single-rule.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-same-placement-bottom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/multiple-axis-same-placement-right.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/override-axis-ticks-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/placement-bottom-left-rule.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/placement-bottom-left.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/placement-top-right-rule.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/placement-top-right.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/radial-grid.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/radial-rule.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/remove-tick-marks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/rotate-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/tick-count.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/tick-label-styling.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/tick-spacing.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto-format-filtering.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto-multiline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-auto.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-brush-multiline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-explicit-multiline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/time-scale-explicit.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Axis/utc-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/axis-labels-inside-bars-using-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/axis-labels-inside-bars.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/both-axis-grid-align-between.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/both-axis-grid.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-band.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-pan-zoom-band.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/brush-pan-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/color-bars-class.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/color-per-value.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/color-threshold.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/color-using-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/company-race.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/custom-chart.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/custom-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-dense-lanes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-dense.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars-lanes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-bars.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-civilization-timeline-dense.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-civilization-timeline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-points-color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration-points.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/duration.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/dynamic-height.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/facet-stack-long-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-long-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-bar-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series-series-long-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-long-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-series-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/group-stack-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/highlight-below-marks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-date-time-count.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-date-time-interval.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-random-distribution.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/histogram-vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/labels-inside-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/labels-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/language-race.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-custom-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-group-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/legend-stack-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/line-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/motion-tween.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/oscilloscope-frequency.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/override-axis-ticks-with-custom-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-band.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-domain-extent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom-scale-extent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/pan-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/point-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-color-per-value.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-duration.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal-grid-between.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical-arcpadding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical-yrange.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/radial-weather.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-multiple.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-single.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/range-annotation-value.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/remove-rounding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/scale-override.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-diverging.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-as-percent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-label-gap.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging-split-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-diverging.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series-stack-separate-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/single-axis-x.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/single-axis-y.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/single-dimension.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/single-stack-with-indicator.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-fixed-position-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-negative-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph-with-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar-within-a-paragraph.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/sparkbar.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-long-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-diverging.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-expand.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series-padded.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/stack-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval-with-inset.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/time-scale-interval.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/tooltip-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/vertical-default.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/vertical-fixed-width.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BarChart/waterfall.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-average-annotation-rule.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-calculated-value-domain-negative.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-calculated-value-domain-positive.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-candlestick-bars.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-click-handler.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-customize-individual-styles.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped-and-stacked.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped-stacked-or-both-transition.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-grouped.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-highlight-individual-bar-line.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-highlight-individual-bar.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-inside-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-limit-ticks-count.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-limit-ticks-second-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-multiple-diverging.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-multiple-overlapping.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-outside-labels-default.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-rounded-right-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stacked-percent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stacked.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-stagger-tween-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-inset.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-interval.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-time-scale-with-missing-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-bar-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-clipped-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-tween-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-with-grid-on-top-mix-blend.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/horizontal-with-grid-on-top.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-average-annotation-rule.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-calculated-value-domain-negative.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-calculated-value-domain-positive.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-click-handler.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-customize-individual-styles.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-fixed-width.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped-and-stacked.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped-stacked-or-both-transition.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-grouped.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-highlight-individual-bar-line.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-highlight-individual-bar.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-inside-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-limit-ticks-count.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-limit-ticks-second-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-diverging-rounded-specific.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-diverging.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-multiple-overlapping.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-outside-labels-default.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-rounded-top-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stacked-percent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stacked.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount-rounded-edge.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-stagger-tween-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-inset.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-interval-months.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-time-scale-with-missing-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-bar-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-click-handlers-for-individual-stack-grouped-bar.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-clipped-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tween-on-mount-rounded-edge.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-tween-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-with-grid-on-top-mix-blend.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Bars/vertical-with-grid-on-top.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BoxPlot/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BoxPlot/horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BoxPlot/pre-computed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BoxPlot/styled.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BoxPlot/with-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BoxPlot/with-violin.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Brush/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Brush/html.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Brush/programmatic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Brush/region.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Brush/two-dimensional.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Brush/vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/constant-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/flame-chart.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/handle-arrows.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/handle-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(both-axis-area).svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(x-axis).svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/integrated-brush-(y-axis).svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/max-window.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/min-max-extent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/minimap.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/programmatic-control.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/selection.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(clip-data).svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(clip-data-y-axis).svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/separate-chart-(filter-data).svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/simple-styling.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/snap-to-month.svelte	hover.txt
+
+=== 248 docs/src/examples/components/BrushContext/striped-background.svelte	hover.txt
+18:1 18:1-18:29 marked df05b1e1374b868f
+18:29 18:1-18:29 marked df05b1e1374b868f
+19:2 19:2-19:79 markdown d7ed7b708bc8a5e3
+19:9 19:2-19:79 markdown d7ed7b708bc8a5e3
+20:2 20:2-24:3 markdown 9658abd1483a3653
+20:12 20:2-24:3 markdown 9658abd1483a3653
+
+=== 0 docs/src/examples/components/BrushContext/synced-brushes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/BrushContext/tooltip-interop.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/90-days.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/fixed-cell-size.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/html-with-padding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/last-month.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/multiple-years.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/responsive-cell-size-default.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Calendar/rounded-cells.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Cell/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Cell/circle.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Cell/color-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Cell/punchcard.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Cell/rounded-insets.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/compound-common-scale-with-extra-marks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/compound-dual-axis-with-single-chart-using-remapped-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/compound-dual-axis-with-stacked-charts.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-and-overridden-marks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/compound-separate-scales-with-stacked-charts-with-inverted-range-top-down.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/data-chart-multi.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/data-chart-single.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/data-mark-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/data-primitive-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/data-series-chart-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/data-series-separate-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-bars.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-band.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-overview.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-summary.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-composed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-grid.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-lines.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-non-faceted-marks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-spacing.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-two-dimensional.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-wrap.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-x.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/facet-y.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/mixed-marks-with-stack-long-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chart/mixed-marks-with-stack.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/coordinated-views.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/faceted-group.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/highlight-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/minimap.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/programmatic-control.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-brushes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-legend.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ChartGroup/synced-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chord/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chord/directed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chord/gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chord/hover.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Chord/ticks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Circle/color-via-ordinal-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Circle/color-via-threshold-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Circle/data-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-attributes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-classes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Circle/styling-using-css-variables.svelte	hover.txt
+
+=== 0 docs/src/examples/components/CircleLegend/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/CircleLegend/label-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/CircleLegend/scale-types.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ClipPath/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ClipPath/clip-snippet.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ClipPath/inverted.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ClipPath/use-id.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ColorRamp/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ColorRamp/pixelated.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ColorRamp/schemes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Contour/sampled-interactive.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Contour/sampled.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-filled-interactive.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-filled.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Contour/volcano-lines.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dagre/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dagre/software-user-flow.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dagre/tcp-state-diagram.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Density/bandwidth.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Density/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Density/stroke-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Density/thresholds.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Density/walmart.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/anchor.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/bank-failures.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/beeswarm.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/duration-bars-dense-lanes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/grouped-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/grouped-vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/image-beeswarm.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/penguins.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/tech-layoffs.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/text-beeswarm.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/timeline-bidirectional.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/timeline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Dodge/variable-radius.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Ellipse/color-via-ordinal-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Ellipse/color-via-threshold-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Ellipse/data-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-attributes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-classes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Ellipse/styling-using-css-variables.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/beeswarm.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/collision-detection.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/disjoint-graph.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/games-industry-layoffs.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/graph-drag.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/graph-playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/lattice.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/layoffs-by-industry.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/text.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ForceSimulation/tree.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Frame/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Frame/border.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Frame/full.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Frame/gradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoCircle/earthquake-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoCircle/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoClipPath/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoLegend/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoLegend/canvas-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoLegend/stacked-units.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoLegend/tick-format.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoLegend/ticks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoLegend/variants.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/animated-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/bubble-map.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/choropleth.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/eclipses-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/interpolating-projections.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/paint-brush-selection.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/sketchy-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/spike-map.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/submarine-cables-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/timezones.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-canvas-scale-extent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-canvas.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-globe-constrain.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-globe-inertia.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/transform-projection.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/translucent-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-country-map.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state-with-counties.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state-with-surrounding-states.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoPath/us-state.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoProjection/geojson-preview.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoProjection/satellite.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoProjection/shapefile-preview.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoProjection/topojson-preview.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoProjection/true-size-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoProjection/true-size.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoRaster/globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoRaster/planets.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoRaster/projections.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoRaster/textures.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoRaster/tiles-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoSpline/draggable-globe.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoSpline/world-map.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoTile/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoTile/clipped.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable-seamless-layers.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable-with-padding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/GeoTile/zoomable.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Graticule/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/band-scale-between.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/band-scale-default.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/dashed-lines.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/explicit-ticks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/inject-tick-value.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/integer-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/padding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/radial-linear.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/radial.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/tick-count-null.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/tick-count.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/x-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Grid/y-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Group/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Group/data-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Image/country-flags.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Image/pixel-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Image/planets.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Image/sports-logos.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Image/us-presidents.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Labels/voronoi-geo.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Labels/voronoi.svelte	hover.txt
+
+=== 421 docs/src/examples/components/Layer/all-3-layers.svelte	hover.txt
+27:1 27:1-27:19 marked df05b1e1374b868f
+27:19 27:1-27:19 marked df05b1e1374b868f
+28:2 28:2-28:26 markdown cbdaedf102ff1340
+28:18 28:2-28:26 markdown cbdaedf102ff1340
+29:2 29:2-29:43 markdown 11ff9b2a2d5e623e
+29:11 29:2-29:43 markdown 11ff9b2a2d5e623e
+37:3 37:3-37:45 markdown 44cd664ae6669b6b
+37:12 37:3-37:45 markdown 44cd664ae6669b6b
+43:3 43:3-43:47 markdown 44cd664ae6669b6b
+43:12 43:3-43:47 markdown 44cd664ae6669b6b
+
+=== 0 docs/src/examples/components/Legend/chart-integration.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/chart-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/children-override.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/click-handler.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/diverging-sqrt.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/diverging.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/ordinal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/quantile.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/quantize.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/responsive-swatches.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-log.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-quantile.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/sequential-sqrt.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/sequential.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/sqrt.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/square-swatch.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/styling.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/threshold.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Legend/vertical-orientation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Line/color-via-ordinal-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Line/color-via-threshold-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Line/data-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-attributes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-classes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Line/styling-using-css-variables.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/axis-labels-inside.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/brush-pan-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/bump-state-population-ranks.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/curve.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/custom-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/custom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/default-series-label.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/draw.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/dynamic-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/gradient-encoding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/gradient-threshold.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/labels-with-points.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/labels-within-points.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/large-radial-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/large-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/legend.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/line-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/long-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/motion-tween.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/null-dashed-gaps.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/null-gaps.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/oscilloscope-time.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/override-color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-custom-constrain.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-domain-extent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom-with-overview.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/pan-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-dimension-arrays-processed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-dimension-arrays.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-series-arrays.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-streaming.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-wide-data-processed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/perf-wide-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/persist-brush-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/persist-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/point-annotations.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/points.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/radar-rounded.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/radar-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/radar.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/range-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-custom-highlight-point.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-individual-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-labels-hover.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-point-annotations.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-point-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-programmatic-control.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-separate-data-diff-length.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-separate-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series-with-nulls.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/single-axis-x.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/single-axis-y.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/smart-labels-with-points.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-fixed-position-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-within-a-paragraph-with-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-within-a-paragraph.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline-zero-axis.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/sparkline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/svelte-milestones.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/threshold.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/tooltip-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LineChart/vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LinearGradient/direction-with-custom-colors.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LinearGradient/explicit-offsets.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LinearGradient/tailwind-colors.svelte	hover.txt
+
+=== 0 docs/src/examples/components/LinearGradient/units.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Link/bended-arrows.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Link/curves.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Link/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Link/types.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Marker/line.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Marker/orientation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Marker/spline-w-thicker-stroke.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Marker/spline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Marker/styling.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Month/90-days.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Month/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Month/custom-cell-size.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Month/multiple-years.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Month/without-day-numbers.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Month/without-month-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/MotionPath/repeat-indefinitely.svelte	hover.txt
+
+=== 0 docs/src/examples/components/MotionPath/rotate-object-with-path.svelte	hover.txt
+
+=== 0 docs/src/examples/components/MotionPath/sync-with-draw.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pack/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Partition/filterable.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Partition/flame-graph.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Partition/horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Partition/sunburst.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Partition/vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Path/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/circles-custom-pattern-svg-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/circles.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/lineargradient-as-pattern.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/lines-custom-pattern-svg-only.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/lines.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/rects.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/with-fill-color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pattern/with-lineargradient.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/default-slot-render-each-arc.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/disable-sorting.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/inner-radius-negative.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/inner-radius-positive.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/labels-centroid-multiple.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/labels-centroid.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer-radial.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer-with-padding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/labels-outer.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/multiple-data-prop.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/offset.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/outer-radius.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/pad-angle-with-inner-radius.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/pad-angle.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/partial-range-chart-xrange.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/partial-range-range-prop.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/placement-center.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/placement-left.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/placement-right.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/tooltip-with-arcs-slot.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Pie/tweened.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/arc-props.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/arc.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-data-prop.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-interpolator.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-scheme.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/colors-variables.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/donut-with-text.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/donut.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/labels-callout.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-custom-label.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-placement.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-programmatic-control.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-responsive.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/legend-with-padding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/legend.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/motion-spring.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/motion-tween.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/offset-slice.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-custom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-left.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/placement-right.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-fixed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-offset.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/radius-percent.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/segments.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/series-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/series-props.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/PieChart/tooltip-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Point/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Points/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Points/color-via-class.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Points/color-via-fill.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Points/color-via-ordinal-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Points/color-via-threshold-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Points/with-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Points/with-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/10-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/12-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/14-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/16-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/18-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/20-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/6-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/8-point-star.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/arrow.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/color-via-ordinal-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/color-via-threshold-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/cross.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/data-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/diamond.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/hexagon.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/octagon.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/parallelogram.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/pentagon.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/rectangle.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/rhombus.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/square.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/trapezoid.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Polygon/triangle.svelte	hover.txt
+
+=== 0 docs/src/examples/components/RadialGradient/focal-location-and-radius-with-custom-colors.svelte	hover.txt
+
+=== 0 docs/src/examples/components/RadialGradient/spreadmethod.svelte	hover.txt
+
+=== 0 docs/src/examples/components/RadialGradient/tailwind-colors.svelte	hover.txt
+
+=== 0 docs/src/examples/components/RadialGradient/units.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Raster/mandelbrot.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Raster/math-functions.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Raster/sampled.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Raster/volcano.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Raster/with-contour-overlay.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rect/color-via-ordinal-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rect/color-via-threshold-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rect/data-mode-edge.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rect/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-attributes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-classes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rect/styling-using-css-variables.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/annotation-x.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/annotation-y.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-top-right.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-x-negative.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-x-y.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/baseline-y-negative.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick-open-close-line-color.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick-with-brushing.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/candlestick.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-band.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-date.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/data-x-range.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/data-y-range.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Rule/lollipop.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Sankey/complex.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Sankey/hierarchy.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Sankey/node-select.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Sankey/simple.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Sankey/tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/custom-tooltip.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/custom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/date-series-color-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-baseline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-nice.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/domain-padding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/line-annotation.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/point-annotations.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/punchcard.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/radius-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-both.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/range-annotation-vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-axis-x.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-axis-y.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/single-dimension.svelte	hover.txt
+
+=== 0 docs/src/examples/components/ScatterChart/tooltip-click.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/basic-start-and-end-snippets.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/draw.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/end-slot-with-draw-with-value.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/end-snippet-with-draw.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/gradient-encoding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/gradient-threshold.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/label-using-start-end-snippets.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/markers-arrows.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/math-formula.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-using-overrides.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series-with-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/multiple-series.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-brush.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-faceted.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates-mixed.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/parallel-coordinates.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/radial-line-with-areas.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/radial-multi-year-lines.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/radial-radar.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/stroke-grouping-with-legend.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/stroke-grouping.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/tween-on-mount.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/tweened.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/vertical.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/with-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Spline/with-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/color-via-ordinal-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/color-via-threshold-scale.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/data-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/segments.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/truncate-axis-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/word-wrap-axis-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Text/word-wrap-with-explicit-newline.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Threshold/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Threshold/with-labels.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Threshold/with-tooltip-and-highlight.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/anchor-location.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/area.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/color-swatch-using-theme.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/color-swatch.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/custom-content.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/data-snapping.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/disable-motion.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/duration.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/externally-access-tooltip-data.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/invert-variant.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-overlapping-bars.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-overlapping-durations.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis-scaleband.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/multiple-tooltips-with-fixed-single-axis.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/portal-overflow.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/programmatic-control.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/scatter-plot.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/simple-bars.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/single-date-time.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tooltip/stacked-area.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Trail/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Trail/curves.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Trail/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Trail/tdf-stage.svelte	hover.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-axes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-html-image.svelte	hover.txt
+
+=== 0 docs/src/examples/components/TransformContext/pan-zoom-svg-image.svelte	hover.txt
+
+=== 0 docs/src/examples/components/TransformContext/planet-distances.svelte	hover.txt
+
+=== 0 docs/src/examples/components/TransformContext/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/TransformContext/scroll-activation-key.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tree/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tree/html-nodes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Tree/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Treemap/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Treemap/complex.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Treemap/nested-filter.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Treemap/nested-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Treemap/playground.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Treemap/stacked-zoom.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Vector/anchor.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Vector/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Vector/data-mode.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Vector/election-wind-map.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Vector/shapes.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Vector/wind-map.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Violin/bandwidth.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Violin/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Violin/horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Violin/with-box-median.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Voronoi/radius.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/auto-multiple.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/band-padding.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/basic.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/circular-cells.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/custom-symbol.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/horizontal.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/months.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-by-birth-year.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-by-sex.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/olympians-weight-by-sex.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/penguins.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/stacked.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/survey.svelte	hover.txt
+
+=== 0 docs/src/examples/components/Waffle/unit-multiple.svelte	hover.txt
+
+=== 0 docs/src/examples/utils/pivot/pivot-longer.svelte	hover.txt
+
+=== 0 docs/src/examples/utils/pivot/pivot-wider.svelte	hover.txt
+
+=== 0 docs/src/examples/utils/stats/compute-box-stats.svelte	hover.txt
+
+=== 0 docs/src/examples/utils/stats/kde.svelte	hover.txt
+
+=== 0 docs/src/lib/components/DocsMenu.svelte	hover.txt
+
+=== 0 docs/src/lib/components/Example.svelte	hover.txt
+
+=== 0 docs/src/lib/components/Logo.svelte	hover.txt
+
+=== 0 docs/src/lib/components/OpenWithButton.svelte	hover.txt
+
+=== 0 docs/src/lib/components/PromiseExample.svelte	hover.txt
+
+=== 0 docs/src/lib/components/SourceExample.svelte	hover.txt
+
+=== 0 docs/src/lib/components/Stats.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/AnnotationRangePointLineControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/ArcControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/ArcPlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/AreaPlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/AxisControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/BarsControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/ColorRampControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/DagreControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/DagrePlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/ForceGraphPlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/ForceSimluationControls2.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/ForceSimulationControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/ForceTextControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoCircleEarthquakeControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoCirclePlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoContextPlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathGlobeControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathGlobeControls2.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathProjectionControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathStatesControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathSubmarineControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoPathTimezonesControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoPointControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GeoTileControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/GraticuleControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/HistogramControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/LineChartControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/LinkControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/MarkerControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/MarkerControls2.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/MotionPathControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/PackControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/PartitionControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/PieChartControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/PolygonControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/PolygonPlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/SankeyControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/SplineControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/SplineControls2.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/SunburstControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/TextPlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/TextTruncateControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/TooltipContextControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/TooltipContextControls2.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/TrailControls.svelte	hover.txt
+
+=== 3516 docs/src/lib/components/controls/TransformContextControls.svelte	hover.txt
+175:2 175:2-175:32 marked af59340bbd42f4ad
+175:32 175:2-175:32 marked af59340bbd42f4ad
+176:3 176:3-176:16 markdown 9c48a48d1ce19a1f
+176:10 176:3-176:16 markdown 9c48a48d1ce19a1f
+177:3 177:3-181:4 markdown 9658abd1483a3653
+177:13 177:3-181:4 markdown 9658abd1483a3653
+182:3 182:3-183:84 markdown 18d3f67b069201b0
+182:9 182:3-183:84 markdown 18d3f67b069201b0
+184:3 184:3-184:24 markdown 7ce2b98c1401a900
+184:16 184:3-184:24 markdown 7ce2b98c1401a900
+185:3 185:3-185:14 markdown 32217843fc8d8176
+185:9 185:3-185:14 markdown 32217843fc8d8176
+186:3 186:3-186:29 markdown 733b90eada2e757e
+186:18 186:3-186:29 markdown 733b90eada2e757e
+187:3 187:3-187:14 markdown 59cc5244bbbbd2dd
+187:10 187:3-187:14 markdown 59cc5244bbbbd2dd
+189:3 189:3-189:33 marked e0ffbc880250f1bb
+189:4 189:3-189:33 marked e0ffbc880250f1bb
+189:33 189:3-189:33 marked e0ffbc880250f1bb
+190:4 190:4-190:26 markdown acf020595c8fad10
+190:18 190:4-190:26 markdown acf020595c8fad10
+193:3 193:3-193:20 marked a73bdf53f5ddb5fa
+193:4 193:3-193:20 marked a73bdf53f5ddb5fa
+193:20 193:3-193:20 marked a73bdf53f5ddb5fa
+194:4 194:4-194:22 markdown 087030378d355ce5
+194:12 194:4-194:22 markdown 087030378d355ce5
+197:3 197:3-197:31 marked d50892eb8732bb22
+197:4 197:3-197:31 marked d50892eb8732bb22
+197:31 197:3-197:31 marked d50892eb8732bb22
+198:4 198:4-198:10 markdown 4887be07b242adaa
+198:7 198:4-198:10 markdown 4887be07b242adaa
+199:4 199:4-199:11 markdown c2f1e7ef90f7b85d
+199:8 199:4-199:11 markdown c2f1e7ef90f7b85d
+201:3 201:3-201:26 marked 00f43355a71fd40b
+201:4 201:3-201:26 marked 00f43355a71fd40b
+201:26 201:3-201:26 marked 00f43355a71fd40b
+202:4 202:4-202:10 markdown 4887be07b242adaa
+202:7 202:4-202:10 markdown 4887be07b242adaa
+203:4 203:4-203:13 markdown c2f1e7ef90f7b85d
+203:8 203:4-203:13 markdown c2f1e7ef90f7b85d
+204:4 204:4-204:31 markdown 44cd664ae6669b6b
+204:13 204:4-204:31 markdown 44cd664ae6669b6b
+206:3 206:3-206:32 marked 0461109041881047
+206:4 206:3-206:32 marked 0461109041881047
+206:32 206:3-206:32 marked 0461109041881047
+207:4 207:4-207:10 markdown 4887be07b242adaa
+207:7 207:4-207:10 markdown 4887be07b242adaa
+208:4 208:4-208:12 markdown 54d427c4395bf48b
+208:9 208:4-208:12 markdown 54d427c4395bf48b
+210:3 210:3-210:27 marked 3360df5101fc9391
+210:4 210:3-210:27 marked 3360df5101fc9391
+210:27 210:3-210:27 marked 3360df5101fc9391
+211:4 211:4-211:12 markdown 4887be07b242adaa
+211:7 211:4-211:12 markdown 4887be07b242adaa
+212:4 212:4-212:11 markdown c2f1e7ef90f7b85d
+212:8 212:4-212:11 markdown c2f1e7ef90f7b85d
+213:4 213:4-213:31 markdown 44cd664ae6669b6b
+213:13 213:4-213:31 markdown 44cd664ae6669b6b
+215:3 215:3-215:29 marked 8dcb70be3f16b40b
+215:4 215:3-215:29 marked 8dcb70be3f16b40b
+215:29 215:3-215:29 marked 8dcb70be3f16b40b
+216:4 216:4-216:12 markdown 4887be07b242adaa
+216:7 216:4-216:12 markdown 4887be07b242adaa
+217:4 217:4-217:13 markdown c2f1e7ef90f7b85d
+217:8 217:4-217:13 markdown c2f1e7ef90f7b85d
+218:4 218:4-218:36 markdown 44cd664ae6669b6b
+218:13 218:4-218:36 markdown 44cd664ae6669b6b
+220:3 220:3-220:28 marked 0bc339c9e30b6829
+220:4 220:3-220:28 marked 0bc339c9e30b6829
+220:28 220:3-220:28 marked 0bc339c9e30b6829
+221:4 221:4-221:12 markdown 4887be07b242adaa
+221:7 221:4-221:12 markdown 4887be07b242adaa
+222:4 222:4-222:12 markdown 54d427c4395bf48b
+222:9 222:4-222:12 markdown 54d427c4395bf48b
+223:4 223:4-223:31 markdown 44cd664ae6669b6b
+223:13 223:4-223:31 markdown 44cd664ae6669b6b
+225:3 225:3-225:34 marked b02b697227bd966a
+225:4 225:3-225:34 marked b02b697227bd966a
+225:34 225:3-225:34 marked b02b697227bd966a
+
+=== 0 docs/src/lib/components/controls/TransformContextPlaygroundControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/TreeControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/TreemapControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/VoronoiControls.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/fields/CurveMenuField.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/fields/OscilloscopeField.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/fields/PathDataMenuField.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/fields/RadialField.svelte	hover.txt
+
+=== 0 docs/src/lib/components/controls/fields/ShowField.svelte	hover.txt
+
+=== 0 docs/src/routes/+layout.svelte	hover.txt
+
+=== 449 docs/src/routes/+page.svelte	hover.txt
+313:1 313:1-313:17 marked 709ddac5750bd7f5
+313:17 313:1-313:17 marked 709ddac5750bd7f5
+318:2 318:2-350:5 markdown 7a07a087b31675fa
+318:18 318:2-350:5 markdown 7a07a087b31675fa
+351:2 351:2-351:43 markdown 11ff9b2a2d5e623e
+351:11 351:2-351:43 markdown 11ff9b2a2d5e623e
+356:3 356:3-356:42 markdown 44cd664ae6669b6b
+356:12 356:3-356:42 markdown 44cd664ae6669b6b
+359:3 359:3-359:52 markdown 44cd664ae6669b6b
+359:12 359:3-359:52 markdown 44cd664ae6669b6b
+
+=== 0 docs/src/routes/api/charts/area/AreaChart.svelte	hover.txt
+
+=== 0 docs/src/routes/api/charts/bar/BarChart.svelte	hover.txt
+
+=== 0 docs/src/routes/api/charts/geo/GeoChart.svelte	hover.txt
+
+=== 0 docs/src/routes/api/charts/line/LineChart.svelte	hover.txt
+
+=== 0 docs/src/routes/api/charts/sankey/SankeyChart.svelte	hover.txt
+
+=== 0 docs/src/routes/api/charts/scatter/ScatterChart.svelte	hover.txt
+
+=== 0 docs/src/routes/api/charts/tree/TreeChart.svelte	hover.txt
+
+=== 0 docs/src/routes/api/charts/treemap/TreemapChart.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/+layout.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/components/[name]/+layout.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/components/[name]/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/components/[name]/[example]/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/components/[name]/examples/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/examples/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/getting-started/+layout.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/guides/[...name]/+layout.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/guides/[...name]/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/playground/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/playground/CodeEditor.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/FileTree.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/TreeView/TreeView.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/playground/FileTree/TreeView/TreeViewNode.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/playground/template/src/routes/+layout.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/playground/template/src/routes/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/releases/+page.svelte	hover.txt
+
+=== 1098 docs/src/routes/docs/releases/ReleaseContent.svelte	hover.txt
+11:1 11:1-11:29 marked 995bc77edb13052e
+11:18 11:1-11:29 marked 995bc77edb13052e
+11:29 11:1-11:29 marked 995bc77edb13052e
+15:1 15:1-15:29 marked 995bc77edb13052e
+15:18 15:1-15:29 marked 995bc77edb13052e
+15:29 15:1-15:29 marked 995bc77edb13052e
+19:1 19:1-19:29 marked 995bc77edb13052e
+19:18 19:1-19:29 marked 995bc77edb13052e
+19:29 19:1-19:29 marked 995bc77edb13052e
+23:1 23:1-23:29 marked 995bc77edb13052e
+23:18 23:1-23:29 marked 995bc77edb13052e
+23:29 23:1-23:29 marked 995bc77edb13052e
+27:1 27:1-27:28 marked 995bc77edb13052e
+27:18 27:1-27:28 marked 995bc77edb13052e
+27:28 27:1-27:28 marked 995bc77edb13052e
+31:1 31:1-31:28 marked 995bc77edb13052e
+31:18 31:1-31:28 marked 995bc77edb13052e
+31:28 31:1-31:28 marked 995bc77edb13052e
+35:1 35:1-35:37 marked 995bc77edb13052e
+35:18 35:1-35:37 marked 995bc77edb13052e
+35:37 35:1-35:37 marked 995bc77edb13052e
+39:1 39:1-39:65 marked 995bc77edb13052e
+39:18 39:1-39:65 marked 995bc77edb13052e
+39:65 39:1-39:65 marked 995bc77edb13052e
+43:1 43:1-43:69 marked 995bc77edb13052e
+43:18 43:1-43:69 marked 995bc77edb13052e
+43:69 43:1-43:69 marked 995bc77edb13052e
+
+=== 0 docs/src/routes/docs/releases/[tag]/+page.svelte	hover.txt
+
+=== 166 docs/src/routes/docs/screenshot/[component]/+layout@.svelte	hover.txt
+17:1 17:1-17:14 marked df05b1e1374b868f
+17:14 17:1-17:14 marked df05b1e1374b868f
+19:2 19:2-19:19 markdown 9658abd1483a3653
+19:12 19:2-19:19 markdown 9658abd1483a3653
+
+=== 0 docs/src/routes/docs/screenshot/[component]/[example]/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/showcase/Showcase.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/utils/[name]/+layout.svelte	hover.txt
+
+=== 0 docs/src/routes/docs/utils/[name]/+page.svelte	hover.txt
+
+=== 0 docs/src/routes/og/Thumbnail.svelte	hover.txt
+
+=== 0 examples/daisyui-5/src/routes/+layout.svelte	hover.txt
+
+=== 0 examples/daisyui-5/src/routes/+page.svelte	hover.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-container.svelte	hover.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-style.svelte	hover.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-tooltip.svelte	hover.txt
+
+=== 0 examples/shadcn-svelte-1/src/lib/components/ui/switch/switch.svelte	hover.txt
+
+=== 0 examples/shadcn-svelte-1/src/routes/+layout.svelte	hover.txt
+
+=== 0 examples/shadcn-svelte-1/src/routes/container/+page.svelte	hover.txt
+
+=== 0 examples/skeleton-3/src/routes/+layout.svelte	hover.txt
+
+=== 0 examples/skeleton-4/src/routes/+layout.svelte	hover.txt
+
+=== 0 examples/standalone/src/routes/+layout.svelte	hover.txt
+
+=== 577 examples/standalone/src/routes/+page.svelte	hover.txt
+64:1 64:1-64:5 marked 5666fcb334a72a58
+64:5 64:1-64:5 marked 5666fcb334a72a58
+65:2 65:2-65:15 markdown c5cde87b0f1ea3bd
+65:9 65:2-65:15 markdown c5cde87b0f1ea3bd
+66:2 66:2-66:15 markdown 9c48a48d1ce19a1f
+66:9 66:2-66:15 markdown 9c48a48d1ce19a1f
+67:2 67:2-67:32 markdown f4dda7dd7b039cc6
+67:23 67:2-67:32 markdown f4dda7dd7b039cc6
+68:2 68:2-68:11 markdown 8f5b6e8f47444608
+68:5 68:2-68:11 markdown 8f5b6e8f47444608
+71:1 71:1-71:7 marked d965c9af665b4247
+71:7 71:1-71:7 marked d965c9af665b4247
+72:2 72:2-72:15 markdown 3afd81d167474656
+72:8 72:2-72:15 markdown 3afd81d167474656
+
+=== 0 examples/svelte-ux-2/src/routes/+layout.svelte	hover.txt
+
+=== 0 examples/unocss-1/src/routes/+layout.svelte	hover.txt
+
+=== 0 examples/unocss-1/src/routes/+page.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/bench/ComposableLineChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/bench/GeoBench.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/bench/PrimitiveBench.svelte	hover.txt
+
+=== 356 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.base.svelte	hover.txt
+177:4 177:4-177:40 marked df05b1e1374b868f
+177:40 177:4-177:40 marked df05b1e1374b868f
+181:4 181:4-181:46 marked df05b1e1374b868f
+181:46 181:4-181:46 marked df05b1e1374b868f
+182:6 182:6-182:21 markdown f5d87eb78f886392
+182:15 182:6-182:21 markdown f5d87eb78f886392
+183:6 183:6-183:26 markdown a00d980e7b8c34ac
+183:20 183:6-183:26 markdown a00d980e7b8c34ac
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationLine/AnnotationLine.svg.svelte	hover.txt
+
+=== 534 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.base.svelte	hover.txt
+176:4 176:4-176:47 marked df05b1e1374b868f
+176:47 176:4-176:47 marked df05b1e1374b868f
+177:6 177:6-177:26 markdown a00d980e7b8c34ac
+177:20 177:6-177:26 markdown a00d980e7b8c34ac
+180:4 180:4-180:46 marked df05b1e1374b868f
+180:46 180:4-180:46 marked df05b1e1374b868f
+185:4 185:4-185:46 marked df05b1e1374b868f
+185:46 185:4-185:46 marked df05b1e1374b868f
+187:6 187:6-187:16 markdown b4dc126f2f707202
+187:10 187:6-187:16 markdown b4dc126f2f707202
+188:6 188:6-188:26 markdown a00d980e7b8c34ac
+188:20 188:6-188:26 markdown a00d980e7b8c34ac
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationPoint/AnnotationPoint.svg.svelte	hover.txt
+
+=== 269 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.base.svelte	hover.txt
+131:4 131:4-131:47 marked df05b1e1374b868f
+131:47 131:4-131:47 marked df05b1e1374b868f
+132:6 132:6-132:21 markdown f5d87eb78f886392
+132:15 132:6-132:21 markdown f5d87eb78f886392
+133:6 133:6-133:26 markdown a00d980e7b8c34ac
+133:20 133:6-133:26 markdown a00d980e7b8c34ac
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/AnnotationRange/AnnotationRange.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Arc/Arc.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ArcLabel/ArcLabel.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Area/Area.svg.svelte	hover.txt
+
+=== 712 packages/layerchart/src/lib/components/Axis/Axis.base.svelte	hover.txt
+175:4 175:4-175:34 marked df05b1e1374b868f
+175:34 175:4-175:34 marked df05b1e1374b868f
+183:4 183:4-183:34 marked df05b1e1374b868f
+183:34 183:4-183:34 marked df05b1e1374b868f
+191:4 191:4-191:34 marked df05b1e1374b868f
+191:34 191:4-191:34 marked df05b1e1374b868f
+199:4 199:4-199:56 marked df05b1e1374b868f
+199:56 199:4-199:56 marked df05b1e1374b868f
+200:6 200:6-200:21 markdown f5d87eb78f886392
+200:15 200:6-200:21 markdown f5d87eb78f886392
+201:6 201:6-201:64 markdown b6714118685bd602
+201:12 201:6-201:64 markdown b6714118685bd602
+202:6 202:6-202:23 markdown 3adc0cb96621957a
+202:18 202:6-202:23 markdown 3adc0cb96621957a
+203:6 203:6-203:22 markdown 84ea4dcc11995a85
+203:17 203:6-203:22 markdown 84ea4dcc11995a85
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Axis/Axis.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bar/Bar.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bars/Bars.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Blur/Blur.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Bounds.svelte	hover.txt
+
+=== 261 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.base.svelte	hover.txt
+292:4 292:4-292:32 marked df05b1e1374b868f
+292:32 292:4-292:32 marked df05b1e1374b868f
+296:4 296:4-296:36 marked df05b1e1374b868f
+296:36 296:4-296:36 marked df05b1e1374b868f
+305:4 305:4-305:40 marked df05b1e1374b868f
+305:40 305:4-305:40 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/BoxPlot/BoxPlot.svg.svelte	hover.txt
+
+=== 1151 packages/layerchart/src/lib/components/Brush/Brush.base.svelte	hover.txt
+197:4 197:4-197:35 marked df05b1e1374b868f
+197:35 197:4-197:35 marked df05b1e1374b868f
+198:4 198:4-198:40 marked df05b1e1374b868f
+198:40 198:4-198:40 marked df05b1e1374b868f
+199:4 199:4-199:37 marked df05b1e1374b868f
+199:37 199:4-199:37 marked df05b1e1374b868f
+200:6 200:6-200:24 markdown 5251ead05606ee71
+200:18 200:6-200:24 markdown 5251ead05606ee71
+203:4 203:4-203:40 marked df05b1e1374b868f
+203:40 203:4-203:40 marked df05b1e1374b868f
+204:6 204:6-204:92 markdown b4dc126f2f707202
+204:10 204:6-204:92 markdown b4dc126f2f707202
+207:4 207:4-207:37 marked df05b1e1374b868f
+207:37 207:4-207:37 marked df05b1e1374b868f
+208:6 208:6-208:23 markdown b4dc126f2f707202
+208:10 208:6-208:23 markdown b4dc126f2f707202
+216:4 216:4-216:51 marked df05b1e1374b868f
+216:51 216:4-216:51 marked df05b1e1374b868f
+217:4 217:4-217:53 marked df05b1e1374b868f
+217:53 217:4-217:53 marked df05b1e1374b868f
+218:6 218:6-218:29 markdown 9658abd1483a3653
+218:16 218:6-218:29 markdown 9658abd1483a3653
+221:4 221:4-221:56 marked df05b1e1374b868f
+221:56 221:4-221:56 marked df05b1e1374b868f
+222:6 222:6-222:98 markdown 9658abd1483a3653
+222:16 222:6-222:98 markdown 9658abd1483a3653
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Brush/Brush.svg.svelte	hover.txt
+
+=== 2229 packages/layerchart/src/lib/components/BrushContext.svelte	hover.txt
+359:4 359:4-359:29 marked af59340bbd42f4ad
+359:29 359:4-359:29 marked af59340bbd42f4ad
+360:6 360:6-360:24 markdown 087030378d355ce5
+360:14 360:6-360:24 markdown 087030378d355ce5
+361:6 361:6-361:24 markdown 5251ead05606ee71
+361:18 361:6-361:24 markdown 5251ead05606ee71
+364:4 364:4-364:31 marked af59340bbd42f4ad
+364:31 364:4-364:31 marked af59340bbd42f4ad
+365:6 365:6-365:24 markdown 087030378d355ce5
+365:14 365:6-365:24 markdown 087030378d355ce5
+368:4 368:4-368:27 marked af59340bbd42f4ad
+368:27 368:4-368:27 marked af59340bbd42f4ad
+369:6 369:6-369:24 markdown 087030378d355ce5
+369:14 369:6-369:24 markdown 087030378d355ce5
+372:4 372:4-372:27 marked af59340bbd42f4ad
+372:27 372:4-372:27 marked af59340bbd42f4ad
+373:6 373:6-373:24 markdown 087030378d355ce5
+373:14 373:6-373:24 markdown 087030378d355ce5
+374:6 374:6-374:18 markdown 731e040c59d9c4eb
+374:12 374:6-374:18 markdown 731e040c59d9c4eb
+375:6 375:6-375:23 markdown 421aaad990739db9
+375:17 375:6-375:23 markdown 421aaad990739db9
+376:6 376:6-376:17 markdown 59cc5244bbbbd2dd
+376:13 376:6-376:17 markdown 59cc5244bbbbd2dd
+377:6 377:6-377:98 markdown 9658abd1483a3653
+377:16 377:6-377:98 markdown 9658abd1483a3653
+380:4 380:4-380:28 marked af59340bbd42f4ad
+380:28 380:4-380:28 marked af59340bbd42f4ad
+381:6 381:6-381:24 markdown 087030378d355ce5
+381:14 381:6-381:24 markdown 087030378d355ce5
+382:6 382:6-382:23 markdown 421aaad990739db9
+382:17 382:6-382:23 markdown 421aaad990739db9
+383:6 383:6-383:17 markdown 59cc5244bbbbd2dd
+383:13 383:6-383:17 markdown 59cc5244bbbbd2dd
+385:6 385:6-385:28 marked 4caa1f7aa92231fc
+385:7 385:6-385:28 marked 4caa1f7aa92231fc
+385:28 385:6-385:28 marked 4caa1f7aa92231fc
+386:6 386:6-386:31 marked d3075b037695de51
+386:7 386:6-386:31 marked d3075b037695de51
+386:31 386:6-386:31 marked d3075b037695de51
+387:8 387:8-387:25 markdown 731e040c59d9c4eb
+387:14 387:8-387:25 markdown 731e040c59d9c4eb
+390:6 390:6-390:29 marked b381fc9b00723815
+390:7 390:6-390:29 marked b381fc9b00723815
+390:29 390:6-390:29 marked b381fc9b00723815
+391:6 391:6-391:30 marked 66326a6fade6928d
+391:7 391:6-391:30 marked 66326a6fade6928d
+391:30 391:6-391:30 marked 66326a6fade6928d
+392:8 392:8-392:25 markdown 731e040c59d9c4eb
+392:14 392:8-392:25 markdown 731e040c59d9c4eb
+
+=== 265 packages/layerchart/src/lib/components/Calendar/Calendar.base.svelte	hover.txt
+114:4 114:4-114:38 marked df05b1e1374b868f
+114:38 114:4-114:38 marked df05b1e1374b868f
+122:4 122:4-122:45 marked df05b1e1374b868f
+122:45 122:4-122:45 marked df05b1e1374b868f
+123:6 123:6-123:21 markdown f5d87eb78f886392
+123:15 123:6-123:21 markdown f5d87eb78f886392
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Calendar/Calendar.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Cell/Cell.svg.svelte	hover.txt
+
+=== 578 packages/layerchart/src/lib/components/Chart/Chart.base.svelte	hover.txt
+592:2 592:2-592:20 marked 27d423a7c86fdbee
+592:20 592:2-592:20 marked 27d423a7c86fdbee
+593:2 593:2-593:31 marked 11160a640aea2df5
+593:21 593:2-593:31 marked 11160a640aea2df5
+593:31 593:2-593:31 marked 11160a640aea2df5
+594:4 594:4-594:26 markdown 063c8a0c25532c45
+594:14 594:4-594:26 markdown 063c8a0c25532c45
+607:2 607:2-607:20 marked 27d423a7c86fdbee
+607:20 607:2-607:20 marked 27d423a7c86fdbee
+608:4 608:4-608:52 markdown ac354c3140bafdf4
+608:23 608:4-608:52 markdown ac354c3140bafdf4
+609:4 609:4-609:44 markdown 421aaad990739db9
+609:15 609:4-609:44 markdown 421aaad990739db9
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/Chart.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Chart/ChartCore.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartChildren/ChartChildren.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartClipPath/ChartClipPath.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ChartGroup.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.canvas.svelte	hover.txt
+
+=== 579 packages/layerchart/src/lib/components/Circle/Circle.html.svelte	hover.txt
+85:4 85:4-85:31 marked df05b1e1374b868f
+85:31 85:4-85:31 marked df05b1e1374b868f
+91:4 91:4-91:47 marked df05b1e1374b868f
+91:47 91:4-91:47 marked df05b1e1374b868f
+93:6 93:6-93:28 markdown 063c8a0c25532c45
+93:16 93:6-93:28 markdown 063c8a0c25532c45
+95:4 95:4-95:65 marked df05b1e1374b868f
+95:65 95:4-95:65 marked df05b1e1374b868f
+96:6 96:6-96:35 markdown 9658abd1483a3653
+96:16 96:6-96:35 markdown 9658abd1483a3653
+98:4 98:4-98:67 marked df05b1e1374b868f
+98:67 98:4-98:67 marked df05b1e1374b868f
+99:6 99:6-99:39 markdown 50163d575291167c
+99:18 99:6-99:39 markdown 50163d575291167c
+
+=== 0 packages/layerchart/src/lib/components/Circle/Circle.svelte	hover.txt
+
+=== 413 packages/layerchart/src/lib/components/Circle/Circle.svg.svelte	hover.txt
+67:4 67:4-67:31 marked df05b1e1374b868f
+67:31 67:4-67:31 marked df05b1e1374b868f
+73:4 73:4-73:73 marked df05b1e1374b868f
+73:73 73:4-73:73 marked df05b1e1374b868f
+74:6 74:6-74:29 markdown b4dc126f2f707202
+74:10 74:6-74:29 markdown b4dc126f2f707202
+76:4 76:4-76:75 marked df05b1e1374b868f
+76:75 76:4-76:75 marked df05b1e1374b868f
+77:6 77:6-77:33 markdown b6714118685bd602
+77:12 77:6-77:33 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/CircleClipPath/CircleClipPath.svg.svelte	hover.txt
+
+=== 3527 packages/layerchart/src/lib/components/CircleLegend.svelte	hover.txt
+312:4 312:4-312:39 marked af59340bbd42f4ad
+312:39 312:4-312:39 marked af59340bbd42f4ad
+313:6 313:6-313:27 markdown 9c48a48d1ce19a1f
+313:13 313:6-313:27 markdown 9c48a48d1ce19a1f
+314:6 314:6-314:16 markdown 59cc5244bbbbd2dd
+314:13 314:6-314:16 markdown 59cc5244bbbbd2dd
+316:6 316:6-316:23 marked a73bdf53f5ddb5fa
+316:7 316:6-316:23 marked a73bdf53f5ddb5fa
+316:23 316:6-316:23 marked a73bdf53f5ddb5fa
+317:8 317:8-317:26 markdown 087030378d355ce5
+317:16 317:8-317:26 markdown 087030378d355ce5
+320:6 320:6-320:34 marked d50892eb8732bb22
+320:7 320:6-320:34 marked d50892eb8732bb22
+320:34 320:6-320:34 marked d50892eb8732bb22
+321:8 321:8-321:14 markdown 4887be07b242adaa
+321:11 321:8-321:14 markdown 4887be07b242adaa
+322:8 322:8-322:15 markdown c2f1e7ef90f7b85d
+322:12 322:8-322:15 markdown c2f1e7ef90f7b85d
+324:6 324:6-324:29 marked 00f43355a71fd40b
+324:7 324:6-324:29 marked 00f43355a71fd40b
+324:29 324:6-324:29 marked 00f43355a71fd40b
+325:8 325:8-325:14 markdown 4887be07b242adaa
+325:11 325:8-325:14 markdown 4887be07b242adaa
+326:8 326:8-326:17 markdown c2f1e7ef90f7b85d
+326:12 326:8-326:17 markdown c2f1e7ef90f7b85d
+327:8 327:8-327:35 markdown 44cd664ae6669b6b
+327:17 327:8-327:35 markdown 44cd664ae6669b6b
+329:6 329:6-329:35 marked 0461109041881047
+329:7 329:6-329:35 marked 0461109041881047
+329:35 329:6-329:35 marked 0461109041881047
+330:8 330:8-330:14 markdown 4887be07b242adaa
+330:11 330:8-330:14 markdown 4887be07b242adaa
+331:8 331:8-331:16 markdown 54d427c4395bf48b
+331:13 331:8-331:16 markdown 54d427c4395bf48b
+333:6 333:6-333:30 marked 3360df5101fc9391
+333:7 333:6-333:30 marked 3360df5101fc9391
+333:30 333:6-333:30 marked 3360df5101fc9391
+334:8 334:8-334:16 markdown 4887be07b242adaa
+334:11 334:8-334:16 markdown 4887be07b242adaa
+335:8 335:8-335:15 markdown c2f1e7ef90f7b85d
+335:12 335:8-335:15 markdown c2f1e7ef90f7b85d
+336:8 336:8-336:35 markdown 44cd664ae6669b6b
+336:17 336:8-336:35 markdown 44cd664ae6669b6b
+338:6 338:6-338:32 marked 8dcb70be3f16b40b
+338:7 338:6-338:32 marked 8dcb70be3f16b40b
+338:32 338:6-338:32 marked 8dcb70be3f16b40b
+339:8 339:8-339:16 markdown 4887be07b242adaa
+339:11 339:8-339:16 markdown 4887be07b242adaa
+340:8 340:8-340:17 markdown c2f1e7ef90f7b85d
+340:12 340:8-340:17 markdown c2f1e7ef90f7b85d
+341:8 341:8-341:40 markdown 44cd664ae6669b6b
+341:17 341:8-341:40 markdown 44cd664ae6669b6b
+343:6 343:6-343:31 marked 0bc339c9e30b6829
+343:7 343:6-343:31 marked 0bc339c9e30b6829
+343:31 343:6-343:31 marked 0bc339c9e30b6829
+344:8 344:8-344:16 markdown 4887be07b242adaa
+344:11 344:8-344:16 markdown 4887be07b242adaa
+345:8 345:8-345:16 markdown 54d427c4395bf48b
+345:13 345:8-345:16 markdown 54d427c4395bf48b
+346:8 346:8-346:35 markdown 44cd664ae6669b6b
+346:17 346:8-346:35 markdown 44cd664ae6669b6b
+348:6 348:6-348:37 marked b02b697227bd966a
+348:7 348:6-348:37 marked b02b697227bd966a
+348:37 348:6-348:37 marked b02b697227bd966a
+349:8 349:8-349:17 markdown 2430b544c97c32b7
+349:14 349:8-349:17 markdown 2430b544c97c32b7
+350:8 350:8-350:15 markdown c2f1e7ef90f7b85d
+350:12 350:8-350:15 markdown c2f1e7ef90f7b85d
+352:6 352:6-352:32 marked ce55df112f473884
+352:7 352:6-352:32 marked ce55df112f473884
+352:32 352:6-352:32 marked ce55df112f473884
+353:8 353:8-353:17 markdown 2430b544c97c32b7
+353:14 353:8-353:17 markdown 2430b544c97c32b7
+354:8 354:8-354:17 markdown c2f1e7ef90f7b85d
+354:12 354:8-354:17 markdown c2f1e7ef90f7b85d
+355:8 355:8-355:35 markdown 44cd664ae6669b6b
+355:17 355:8-355:35 markdown 44cd664ae6669b6b
+357:6 357:6-357:38 marked 52fb9986d26815fb
+357:7 357:6-357:38 marked 52fb9986d26815fb
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ClipPath/ClipPath.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/ColorRamp.svelte	hover.txt
+
+=== 166 packages/layerchart/src/lib/components/ComputedStyles.svelte	hover.txt
+30:4 30:4-30:40 marked df05b1e1374b868f
+30:40 30:4-30:40 marked df05b1e1374b868f
+31:6 31:6-31:19 markdown 9c48a48d1ce19a1f
+31:13 31:6-31:19 markdown 9c48a48d1ce19a1f
+
+=== 87 packages/layerchart/src/lib/components/Contour/Contour.base.svelte	hover.txt
+243:4 243:4-243:37 marked df05b1e1374b868f
+243:37 243:4-243:37 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Contour/Contour.svg.svelte	hover.txt
+
+=== 87 packages/layerchart/src/lib/components/Density/Density.base.svelte	hover.txt
+126:4 126:4-126:40 marked df05b1e1374b868f
+126:40 126:4-126:40 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Density/Density.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Dodge/Dodge.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.canvas.svelte	hover.txt
+
+=== 579 packages/layerchart/src/lib/components/Ellipse/Ellipse.html.svelte	hover.txt
+73:4 73:4-73:32 marked df05b1e1374b868f
+73:32 73:4-73:32 marked df05b1e1374b868f
+78:4 78:4-78:48 marked df05b1e1374b868f
+78:48 78:4-78:48 marked df05b1e1374b868f
+79:6 79:6-79:28 markdown 063c8a0c25532c45
+79:16 79:6-79:28 markdown 063c8a0c25532c45
+81:4 81:4-81:66 marked df05b1e1374b868f
+81:66 81:4-81:66 marked df05b1e1374b868f
+82:6 82:6-82:35 markdown 9658abd1483a3653
+82:16 82:6-82:35 markdown 9658abd1483a3653
+84:4 84:4-84:68 marked df05b1e1374b868f
+84:68 84:4-84:68 marked df05b1e1374b868f
+85:6 85:6-85:39 markdown 50163d575291167c
+85:18 85:6-85:39 markdown 50163d575291167c
+
+=== 0 packages/layerchart/src/lib/components/Ellipse/Ellipse.svelte	hover.txt
+
+=== 413 packages/layerchart/src/lib/components/Ellipse/Ellipse.svg.svelte	hover.txt
+76:4 76:4-76:32 marked df05b1e1374b868f
+76:32 76:4-76:32 marked df05b1e1374b868f
+82:4 82:4-82:75 marked df05b1e1374b868f
+82:75 82:4-82:75 marked df05b1e1374b868f
+83:6 83:6-83:29 markdown b4dc126f2f707202
+83:10 83:6-83:29 markdown b4dc126f2f707202
+85:4 85:4-85:77 marked df05b1e1374b868f
+85:77 85:4-85:77 marked df05b1e1374b868f
+86:6 86:6-86:33 markdown b6714118685bd602
+86:12 86:6-86:33 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/Facet.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/FacetAxis.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/FacetPanel.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Frame/Frame.svg.svelte	hover.txt
+
+=== 171 packages/layerchart/src/lib/components/Grid/Grid.base.svelte	hover.txt
+198:4 198:4-207:5 marked df05b1e1374b868f
+207:5 198:4-207:5 marked df05b1e1374b868f
+215:4 215:4-215:45 marked df05b1e1374b868f
+215:45 215:4-215:45 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Grid/Grid.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.canvas.svelte	hover.txt
+
+=== 166 packages/layerchart/src/lib/components/Group/Group.html.svelte	hover.txt
+95:4 95:4-95:25 marked af59340bbd42f4ad
+95:25 95:4-95:25 marked af59340bbd42f4ad
+96:6 96:6-96:24 markdown 087030378d355ce5
+96:14 96:6-96:24 markdown 087030378d355ce5
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Group/Group.svg.svelte	hover.txt
+
+=== 803 packages/layerchart/src/lib/components/Highlight/Highlight.base.svelte	hover.txt
+172:4 172:4-172:39 marked df05b1e1374b868f
+172:39 172:4-172:39 marked df05b1e1374b868f
+176:4 176:4-176:38 marked df05b1e1374b868f
+176:38 176:4-176:38 marked df05b1e1374b868f
+180:4 180:4-180:39 marked df05b1e1374b868f
+180:39 180:4-180:39 marked df05b1e1374b868f
+186:6 186:6-186:21 markdown 3adc0cb96621957a
+186:18 186:6-186:21 markdown 3adc0cb96621957a
+187:6 187:6-187:27 markdown 04468675754b0b28
+187:22 187:6-187:27 markdown 04468675754b0b28
+188:6 188:6-188:26 markdown a00d980e7b8c34ac
+188:20 188:6-188:26 markdown a00d980e7b8c34ac
+191:4 191:4-191:40 marked df05b1e1374b868f
+191:40 191:4-191:40 marked df05b1e1374b868f
+194:6 194:6-194:25 markdown 47b5c05c83692967
+194:17 194:6-194:25 markdown 47b5c05c83692967
+195:6 195:6-195:77 markdown ec71819de422c546
+195:12 195:6-195:77 markdown ec71819de422c546
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Highlight/Highlight.svg.svelte	hover.txt
+
+=== 178 packages/layerchart/src/lib/components/Hull/Hull.base.svelte	hover.txt
+116:4 116:4-116:53 marked df05b1e1374b868f
+116:53 116:4-116:53 marked df05b1e1374b868f
+117:6 117:6-117:23 markdown b4dc126f2f707202
+117:10 117:6-117:23 markdown b4dc126f2f707202
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Hull/Hull.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Image/Image.svg.svelte	hover.txt
+
+=== 798 packages/layerchart/src/lib/components/Labels/Labels.base.svelte	hover.txt
+133:4 133:4-133:36 marked df05b1e1374b868f
+133:36 133:4-133:36 marked df05b1e1374b868f
+135:6 135:6-135:46 markdown f5d87eb78f886392
+135:15 135:6-135:46 markdown f5d87eb78f886392
+140:6 140:6-140:32 marked 4a5e96862be3fe8a
+140:7 140:6-140:32 marked 4a5e96862be3fe8a
+140:32 140:6-140:32 marked 4a5e96862be3fe8a
+141:6 141:6-141:32 marked 2e415243a5be41d0
+141:7 141:6-141:32 marked 2e415243a5be41d0
+141:32 141:6-141:32 marked 2e415243a5be41d0
+147:4 147:4-147:36 marked df05b1e1374b868f
+147:36 147:4-147:36 marked df05b1e1374b868f
+149:6 149:6-149:16 markdown b4dc126f2f707202
+149:10 149:6-149:16 markdown b4dc126f2f707202
+150:6 150:6-150:18 markdown 6061fd0400350d9e
+150:13 150:6-150:18 markdown 6061fd0400350d9e
+151:6 151:6-151:26 markdown a00d980e7b8c34ac
+151:20 151:6-151:26 markdown a00d980e7b8c34ac
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Labels/Labels.svg.svelte	hover.txt
+
+=== 3527 packages/layerchart/src/lib/components/Legend.svelte	hover.txt
+536:4 536:4-536:32 marked af59340bbd42f4ad
+536:32 536:4-536:32 marked af59340bbd42f4ad
+537:6 537:6-537:27 markdown 9c48a48d1ce19a1f
+537:13 537:6-537:27 markdown 9c48a48d1ce19a1f
+538:6 538:6-538:16 markdown 59cc5244bbbbd2dd
+538:13 538:6-538:16 markdown 59cc5244bbbbd2dd
+540:6 540:6-540:23 marked a73bdf53f5ddb5fa
+540:7 540:6-540:23 marked a73bdf53f5ddb5fa
+540:23 540:6-540:23 marked a73bdf53f5ddb5fa
+541:8 541:8-541:26 markdown 087030378d355ce5
+541:16 541:8-541:26 markdown 087030378d355ce5
+544:6 544:6-544:34 marked d50892eb8732bb22
+544:7 544:6-544:34 marked d50892eb8732bb22
+544:34 544:6-544:34 marked d50892eb8732bb22
+545:8 545:8-545:14 markdown 4887be07b242adaa
+545:11 545:8-545:14 markdown 4887be07b242adaa
+546:8 546:8-546:15 markdown c2f1e7ef90f7b85d
+546:12 546:8-546:15 markdown c2f1e7ef90f7b85d
+548:6 548:6-548:29 marked 00f43355a71fd40b
+548:7 548:6-548:29 marked 00f43355a71fd40b
+548:29 548:6-548:29 marked 00f43355a71fd40b
+549:8 549:8-549:14 markdown 4887be07b242adaa
+549:11 549:8-549:14 markdown 4887be07b242adaa
+550:8 550:8-550:17 markdown c2f1e7ef90f7b85d
+550:12 550:8-550:17 markdown c2f1e7ef90f7b85d
+551:8 551:8-551:35 markdown 44cd664ae6669b6b
+551:17 551:8-551:35 markdown 44cd664ae6669b6b
+553:6 553:6-553:35 marked 0461109041881047
+553:7 553:6-553:35 marked 0461109041881047
+553:35 553:6-553:35 marked 0461109041881047
+554:8 554:8-554:14 markdown 4887be07b242adaa
+554:11 554:8-554:14 markdown 4887be07b242adaa
+555:8 555:8-555:16 markdown 54d427c4395bf48b
+555:13 555:8-555:16 markdown 54d427c4395bf48b
+557:6 557:6-557:30 marked 3360df5101fc9391
+557:7 557:6-557:30 marked 3360df5101fc9391
+557:30 557:6-557:30 marked 3360df5101fc9391
+558:8 558:8-558:16 markdown 4887be07b242adaa
+558:11 558:8-558:16 markdown 4887be07b242adaa
+559:8 559:8-559:15 markdown c2f1e7ef90f7b85d
+559:12 559:8-559:15 markdown c2f1e7ef90f7b85d
+560:8 560:8-560:35 markdown 44cd664ae6669b6b
+560:17 560:8-560:35 markdown 44cd664ae6669b6b
+562:6 562:6-562:32 marked 8dcb70be3f16b40b
+562:7 562:6-562:32 marked 8dcb70be3f16b40b
+562:32 562:6-562:32 marked 8dcb70be3f16b40b
+563:8 563:8-563:16 markdown 4887be07b242adaa
+563:11 563:8-563:16 markdown 4887be07b242adaa
+564:8 564:8-564:17 markdown c2f1e7ef90f7b85d
+564:12 564:8-564:17 markdown c2f1e7ef90f7b85d
+565:8 565:8-565:40 markdown 44cd664ae6669b6b
+565:17 565:8-565:40 markdown 44cd664ae6669b6b
+567:6 567:6-567:31 marked 0bc339c9e30b6829
+567:7 567:6-567:31 marked 0bc339c9e30b6829
+567:31 567:6-567:31 marked 0bc339c9e30b6829
+568:8 568:8-568:16 markdown 4887be07b242adaa
+568:11 568:8-568:16 markdown 4887be07b242adaa
+569:8 569:8-569:16 markdown 54d427c4395bf48b
+569:13 569:8-569:16 markdown 54d427c4395bf48b
+570:8 570:8-570:35 markdown 44cd664ae6669b6b
+570:17 570:8-570:35 markdown 44cd664ae6669b6b
+572:6 572:6-572:37 marked b02b697227bd966a
+572:7 572:6-572:37 marked b02b697227bd966a
+572:37 572:6-572:37 marked b02b697227bd966a
+573:8 573:8-573:17 markdown 2430b544c97c32b7
+573:14 573:8-573:17 markdown 2430b544c97c32b7
+574:8 574:8-574:15 markdown c2f1e7ef90f7b85d
+574:12 574:8-574:15 markdown c2f1e7ef90f7b85d
+576:6 576:6-576:32 marked ce55df112f473884
+576:7 576:6-576:32 marked ce55df112f473884
+576:32 576:6-576:32 marked ce55df112f473884
+577:8 577:8-577:17 markdown 2430b544c97c32b7
+577:14 577:8-577:17 markdown 2430b544c97c32b7
+578:8 578:8-578:17 markdown c2f1e7ef90f7b85d
+578:12 578:8-578:17 markdown c2f1e7ef90f7b85d
+579:8 579:8-579:35 markdown 44cd664ae6669b6b
+579:17 579:8-579:35 markdown 44cd664ae6669b6b
+581:6 581:6-581:38 marked 52fb9986d26815fb
+581:7 581:6-581:38 marked 52fb9986d26815fb
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.canvas.svelte	hover.txt
+
+=== 247 packages/layerchart/src/lib/components/Line/Line.html.svelte	hover.txt
+75:4 75:4-75:29 marked df05b1e1374b868f
+75:29 75:4-75:29 marked df05b1e1374b868f
+80:4 80:4-80:69 marked df05b1e1374b868f
+80:69 80:4-80:69 marked df05b1e1374b868f
+81:6 81:6-81:43 markdown 4ce119a38252a035
+81:22 81:6-81:43 markdown 4ce119a38252a035
+
+=== 0 packages/layerchart/src/lib/components/Line/Line.svelte	hover.txt
+
+=== 265 packages/layerchart/src/lib/components/Line/Line.svg.svelte	hover.txt
+108:4 108:4-108:29 marked df05b1e1374b868f
+108:29 108:4-108:29 marked df05b1e1374b868f
+113:4 113:4-113:71 marked df05b1e1374b868f
+113:71 113:4-113:71 marked df05b1e1374b868f
+114:6 114:6-114:33 markdown b6714118685bd602
+114:12 114:6-114:33 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/LinearGradient/LinearGradient.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Link/Link.svg.svelte	hover.txt
+
+=== 2245 packages/layerchart/src/lib/components/Marker.svelte	hover.txt
+135:4 135:4-135:31 marked df05b1e1374b868f
+135:31 135:4-135:31 marked df05b1e1374b868f
+136:6 136:6-136:23 markdown 5bc9581680e880f3
+136:14 136:6-136:23 markdown 5bc9581680e880f3
+138:6 138:6-138:26 marked 1f9699018ef41f9d
+138:7 138:6-138:26 marked 1f9699018ef41f9d
+138:26 138:6-138:26 marked 1f9699018ef41f9d
+139:6 139:6-139:34 marked 84ae76c426ae4ba7
+139:7 139:6-139:34 marked 84ae76c426ae4ba7
+139:34 139:6-139:34 marked 84ae76c426ae4ba7
+140:6 140:6-140:34 marked fc47a8ac52c45a2a
+140:7 140:6-140:34 marked fc47a8ac52c45a2a
+140:34 140:6-140:34 marked fc47a8ac52c45a2a
+141:6 141:6-141:25 marked 0065a6531193da8d
+141:7 141:6-141:25 marked 0065a6531193da8d
+141:25 141:6-141:25 marked 0065a6531193da8d
+142:8 142:8-142:18 markdown b4dc126f2f707202
+142:12 142:8-142:18 markdown b4dc126f2f707202
+143:8 143:8-143:30 markdown b6714118685bd602
+143:14 143:8-143:30 markdown b6714118685bd602
+144:8 144:8-144:29 markdown 5ae598da782d81b2
+144:22 144:8-144:29 markdown 5ae598da782d81b2
+145:8 145:8-145:30 markdown e2f8f3172f3a2ee9
+145:23 145:8-145:30 markdown e2f8f3172f3a2ee9
+148:6 148:6-148:27 marked 9098d143196c6e22
+148:7 148:6-148:27 marked 9098d143196c6e22
+148:27 148:6-148:27 marked 9098d143196c6e22
+149:8 149:8-149:66 markdown b6714118685bd602
+149:14 149:8-149:66 markdown b6714118685bd602
+152:6 152:6-152:29 marked 0f3d3d73edb75edf
+152:7 152:6-152:29 marked 0f3d3d73edb75edf
+152:29 152:6-152:29 marked 0f3d3d73edb75edf
+153:6 153:6-153:24 marked 72d315cb7a945dc7
+153:7 153:6-153:24 marked 72d315cb7a945dc7
+153:24 153:6-153:24 marked 72d315cb7a945dc7
+154:6 154:6-154:27 marked 9098d143196c6e22
+154:7 154:6-154:27 marked 9098d143196c6e22
+154:27 154:6-154:27 marked 9098d143196c6e22
+155:6 155:6-155:27 marked 5537480ac8984fa9
+155:7 155:6-155:27 marked 5537480ac8984fa9
+155:27 155:6-155:27 marked 5537480ac8984fa9
+156:8 156:8-156:28 markdown b4dc126f2f707202
+156:12 156:8-156:28 markdown b4dc126f2f707202
+159:6 159:6-159:34 marked 84ae76c426ae4ba7
+159:7 159:6-159:34 marked 84ae76c426ae4ba7
+159:34 159:6-159:34 marked 84ae76c426ae4ba7
+160:6 160:6-160:34 marked fc47a8ac52c45a2a
+160:7 160:6-160:34 marked fc47a8ac52c45a2a
+160:34 160:6-160:34 marked fc47a8ac52c45a2a
+161:8 161:8-161:64 markdown b4dc126f2f707202
+161:12 161:8-161:64 markdown b4dc126f2f707202
+
+=== 0 packages/layerchart/src/lib/components/MarkerWrapper.svelte	hover.txt
+
+=== 898 packages/layerchart/src/lib/components/Month/Month.base.svelte	hover.txt
+169:4 169:4-169:35 marked df05b1e1374b868f
+169:35 169:4-169:35 marked df05b1e1374b868f
+170:6 170:6-170:21 markdown 3adc0cb96621957a
+170:18 170:6-170:21 markdown 3adc0cb96621957a
+178:4 178:4-178:41 marked df05b1e1374b868f
+178:41 178:4-178:41 marked df05b1e1374b868f
+179:6 179:6-179:21 markdown f5d87eb78f886392
+179:15 179:6-179:21 markdown f5d87eb78f886392
+180:6 180:6-180:26 markdown a00d980e7b8c34ac
+180:20 180:6-180:26 markdown a00d980e7b8c34ac
+181:6 181:6-181:64 markdown b6714118685bd602
+181:12 181:6-181:64 markdown b6714118685bd602
+182:6 182:6-182:23 markdown 3adc0cb96621957a
+182:18 182:6-182:23 markdown 3adc0cb96621957a
+183:6 183:6-183:22 markdown 84ea4dcc11995a85
+183:17 183:6-183:22 markdown 84ea4dcc11995a85
+186:4 186:4-186:42 marked df05b1e1374b868f
+186:42 186:4-186:42 marked df05b1e1374b868f
+187:6 187:6-187:21 markdown f5d87eb78f886392
+187:15 187:6-187:21 markdown f5d87eb78f886392
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Month/Month.svg.svelte	hover.txt
+
+=== 81 packages/layerchart/src/lib/components/MonthPath.svelte	hover.txt
+82:4 82:4-82:35 marked df05b1e1374b868f
+82:35 82:4-82:35 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/MotionPath.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Path/Path.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Path/Path.svelte	hover.txt
+
+=== 443 packages/layerchart/src/lib/components/Path/Path.svg.svelte	hover.txt
+175:4 175:4-175:29 marked df05b1e1374b868f
+175:29 175:4-175:29 marked df05b1e1374b868f
+180:4 180:4-180:69 marked df05b1e1374b868f
+180:69 180:4-180:69 marked df05b1e1374b868f
+181:6 181:6-181:29 markdown b4dc126f2f707202
+181:10 181:6-181:29 markdown b4dc126f2f707202
+183:4 183:4-183:71 marked df05b1e1374b868f
+183:71 183:4-183:71 marked df05b1e1374b868f
+184:6 184:6-184:33 markdown b6714118685bd602
+184:12 184:6-184:33 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Pattern/Pattern.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Pie/Pie.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Point.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Points/Points.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Polygon/Polygon.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Polygon/Polygon.svelte	hover.txt
+
+=== 413 packages/layerchart/src/lib/components/Polygon/Polygon.svg.svelte	hover.txt
+62:4 62:4-62:32 marked df05b1e1374b868f
+62:32 62:4-62:32 marked df05b1e1374b868f
+68:4 68:4-68:75 marked df05b1e1374b868f
+68:75 68:4-68:75 marked df05b1e1374b868f
+69:6 69:6-69:29 markdown b4dc126f2f707202
+69:10 69:6-69:29 markdown b4dc126f2f707202
+71:4 71:4-71:77 marked df05b1e1374b868f
+71:77 71:4-71:77 marked df05b1e1374b868f
+72:6 72:6-72:33 markdown b6714118685bd602
+72:12 72:6-72:33 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/RadialGradient/RadialGradient.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Raster/Raster.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.canvas.svelte	hover.txt
+
+=== 579 packages/layerchart/src/lib/components/Rect/Rect.html.svelte	hover.txt
+86:4 86:4-86:29 marked df05b1e1374b868f
+86:29 86:4-86:29 marked df05b1e1374b868f
+92:4 92:4-92:45 marked df05b1e1374b868f
+92:45 92:4-92:45 marked df05b1e1374b868f
+93:6 93:6-93:28 markdown 063c8a0c25532c45
+93:16 93:6-93:28 markdown 063c8a0c25532c45
+95:4 95:4-95:63 marked df05b1e1374b868f
+95:63 95:4-95:63 marked df05b1e1374b868f
+96:6 96:6-96:35 markdown 9658abd1483a3653
+96:16 96:6-96:35 markdown 9658abd1483a3653
+98:4 98:4-98:65 marked df05b1e1374b868f
+98:65 98:4-98:65 marked df05b1e1374b868f
+99:6 99:6-99:39 markdown 50163d575291167c
+99:18 99:6-99:39 markdown 50163d575291167c
+
+=== 0 packages/layerchart/src/lib/components/Rect/Rect.svelte	hover.txt
+
+=== 443 packages/layerchart/src/lib/components/Rect/Rect.svg.svelte	hover.txt
+137:4 137:4-137:29 marked df05b1e1374b868f
+137:29 137:4-137:29 marked df05b1e1374b868f
+143:4 143:4-143:69 marked df05b1e1374b868f
+143:69 143:4-143:69 marked df05b1e1374b868f
+144:6 144:6-144:29 markdown b4dc126f2f707202
+144:10 144:6-144:29 markdown b4dc126f2f707202
+146:4 146:4-146:71 marked df05b1e1374b868f
+146:71 146:4-146:71 marked df05b1e1374b868f
+147:6 147:6-147:33 markdown b6714118685bd602
+147:12 147:6-147:33 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/RectClipPath/RectClipPath.svg.svelte	hover.txt
+
+=== 165 packages/layerchart/src/lib/components/Rule/Rule.base.svelte	hover.txt
+88:4 88:4-95:5 marked df05b1e1374b868f
+95:5 88:4-95:5 marked df05b1e1374b868f
+103:4 103:4-103:45 marked df05b1e1374b868f
+103:45 103:4-103:45 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.html.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Rule/Rule.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Spline/Spline.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.canvas.svelte	hover.txt
+
+=== 609 packages/layerchart/src/lib/components/Text/Text.html.svelte	hover.txt
+90:4 90:4-90:29 marked df05b1e1374b868f
+90:29 90:4-90:29 marked df05b1e1374b868f
+96:4 96:4-96:45 marked df05b1e1374b868f
+96:45 96:4-96:45 marked df05b1e1374b868f
+101:6 101:6-101:40 markdown 522fceb72b9f0d4d
+101:14 101:6-101:40 markdown 522fceb72b9f0d4d
+103:4 103:4-103:69 marked df05b1e1374b868f
+103:69 103:4-103:69 marked df05b1e1374b868f
+104:6 104:6-104:30 markdown 8e6072be2336815a
+104:11 104:6-104:30 markdown 8e6072be2336815a
+106:4 106:4-106:65 marked df05b1e1374b868f
+106:65 106:4-106:65 marked df05b1e1374b868f
+107:6 107:6-107:39 markdown 50163d575291167c
+107:18 107:6-107:39 markdown 50163d575291167c
+
+=== 0 packages/layerchart/src/lib/components/Text/Text.svelte	hover.txt
+
+=== 803 packages/layerchart/src/lib/components/Text/Text.svg.svelte	hover.txt
+163:4 163:4-163:29 marked df05b1e1374b868f
+163:29 163:4-163:29 marked df05b1e1374b868f
+168:4 168:4-168:33 marked df05b1e1374b868f
+168:33 168:4-168:33 marked df05b1e1374b868f
+169:6 169:6-169:23 markdown 5bc9581680e880f3
+169:14 169:6-169:23 markdown 5bc9581680e880f3
+170:6 170:6-170:25 markdown 47b5c05c83692967
+170:17 170:6-170:25 markdown 47b5c05c83692967
+174:4 174:4-174:69 marked df05b1e1374b868f
+174:69 174:4-174:69 marked df05b1e1374b868f
+175:6 175:6-175:30 markdown 8e6072be2336815a
+175:11 175:6-175:30 markdown 8e6072be2336815a
+176:6 176:6-176:24 markdown b4dc126f2f707202
+176:10 176:6-176:24 markdown b4dc126f2f707202
+178:4 178:4-178:71 marked df05b1e1374b868f
+178:71 178:4-178:71 marked df05b1e1374b868f
+179:6 179:6-179:33 markdown b6714118685bd602
+179:12 179:6-179:33 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Threshold/Threshold.svg.svelte	hover.txt
+
+=== 265 packages/layerchart/src/lib/components/Trail/Trail.base.svelte	hover.txt
+155:4 155:4-155:30 marked df05b1e1374b868f
+155:30 155:4-155:30 marked df05b1e1374b868f
+159:4 159:4-159:71 marked df05b1e1374b868f
+159:71 159:4-159:71 marked df05b1e1374b868f
+160:6 160:6-160:29 markdown b4dc126f2f707202
+160:10 160:6-160:29 markdown b4dc126f2f707202
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Trail/Trail.svg.svelte	hover.txt
+
+=== 178 packages/layerchart/src/lib/components/TransformContext.svelte	hover.txt
+240:4 240:4-240:33 marked af59340bbd42f4ad
+240:33 240:4-240:33 marked af59340bbd42f4ad
+241:6 241:6-241:18 markdown 3afd81d167474656
+241:12 241:6-241:18 markdown 3afd81d167474656
+
+=== 981 packages/layerchart/src/lib/components/Vector/Vector.base.svelte	hover.txt
+242:4 242:4-242:31 marked df05b1e1374b868f
+242:31 242:4-242:31 marked df05b1e1374b868f
+243:6 243:6-243:27 markdown 5ae598da782d81b2
+243:20 243:6-243:27 markdown 5ae598da782d81b2
+244:6 244:6-244:28 markdown e2f8f3172f3a2ee9
+244:21 244:6-244:28 markdown e2f8f3172f3a2ee9
+247:4 247:4-247:91 marked df05b1e1374b868f
+247:91 247:4-247:91 marked df05b1e1374b868f
+248:6 248:6-248:56 markdown b6714118685bd602
+248:12 248:6-248:56 markdown b6714118685bd602
+250:4 250:4-250:89 marked df05b1e1374b868f
+250:89 250:4-250:89 marked df05b1e1374b868f
+251:6 251:6-251:16 markdown b4dc126f2f707202
+251:10 251:6-251:16 markdown b4dc126f2f707202
+254:4 254:4-254:87 marked df05b1e1374b868f
+254:87 254:4-254:87 marked df05b1e1374b868f
+255:6 255:6-255:54 markdown b4dc126f2f707202
+255:10 255:6-255:54 markdown b4dc126f2f707202
+257:4 257:4-257:89 marked df05b1e1374b868f
+257:89 257:4-257:89 marked df05b1e1374b868f
+258:6 258:6-258:18 markdown b6714118685bd602
+258:12 258:6-258:18 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Vector/Vector.svg.svelte	hover.txt
+
+=== 174 packages/layerchart/src/lib/components/Violin/Violin.base.svelte	hover.txt
+238:4 238:4-238:31 marked df05b1e1374b868f
+238:31 238:4-238:31 marked df05b1e1374b868f
+242:4 242:4-242:36 marked df05b1e1374b868f
+242:36 242:4-242:36 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Violin/Violin.svg.svelte	hover.txt
+
+=== 269 packages/layerchart/src/lib/components/Voronoi/Voronoi.base.svelte	hover.txt
+207:4 207:4-207:59 marked df05b1e1374b868f
+207:59 207:4-207:59 marked df05b1e1374b868f
+208:6 208:6-208:23 markdown b4dc126f2f707202
+208:10 208:6-208:23 markdown b4dc126f2f707202
+209:6 209:6-209:25 markdown b6714118685bd602
+209:12 209:6-209:25 markdown b6714118685bd602
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/Voronoi/Voronoi.svg.svelte	hover.txt
+
+=== 87 packages/layerchart/src/lib/components/Waffle/Waffle.svelte	hover.txt
+142:4 142:4-142:36 marked df05b1e1374b868f
+142:36 142:4-142:36 marked df05b1e1374b868f
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ArcChart/ArcChart.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/AreaChart/AreaChart.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChart/BarChart.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/BarChartFixedWidthTest.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ChartAnnotations.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/DefaultTooltip.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/LineChart/LineChart.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/PieChart/PieChart.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/ScatterChart/ScatterChart.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/__fixtures__/ArcChartTooltip.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/charts/__fixtures__/LineChartCustomMarks.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/force/ForceSimulation.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoCircle/GeoCircle.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoClipPath/GeoClipPath.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoEdgeFade/GeoEdgeFade.svg.svelte	hover.txt
+
+=== 3527 packages/layerchart/src/lib/components/geo/GeoLegend/GeoLegend.svelte	hover.txt
+360:4 360:4-360:36 marked af59340bbd42f4ad
+360:36 360:4-360:36 marked af59340bbd42f4ad
+361:6 361:6-361:27 markdown 9c48a48d1ce19a1f
+361:13 361:6-361:27 markdown 9c48a48d1ce19a1f
+362:6 362:6-362:16 markdown 59cc5244bbbbd2dd
+362:13 362:6-362:16 markdown 59cc5244bbbbd2dd
+364:6 364:6-364:23 marked a73bdf53f5ddb5fa
+364:7 364:6-364:23 marked a73bdf53f5ddb5fa
+364:23 364:6-364:23 marked a73bdf53f5ddb5fa
+365:8 365:8-365:26 markdown 087030378d355ce5
+365:16 365:8-365:26 markdown 087030378d355ce5
+368:6 368:6-368:34 marked d50892eb8732bb22
+368:7 368:6-368:34 marked d50892eb8732bb22
+368:34 368:6-368:34 marked d50892eb8732bb22
+369:8 369:8-369:14 markdown 4887be07b242adaa
+369:11 369:8-369:14 markdown 4887be07b242adaa
+370:8 370:8-370:15 markdown c2f1e7ef90f7b85d
+370:12 370:8-370:15 markdown c2f1e7ef90f7b85d
+372:6 372:6-372:29 marked 00f43355a71fd40b
+372:7 372:6-372:29 marked 00f43355a71fd40b
+372:29 372:6-372:29 marked 00f43355a71fd40b
+373:8 373:8-373:14 markdown 4887be07b242adaa
+373:11 373:8-373:14 markdown 4887be07b242adaa
+374:8 374:8-374:17 markdown c2f1e7ef90f7b85d
+374:12 374:8-374:17 markdown c2f1e7ef90f7b85d
+375:8 375:8-375:35 markdown 44cd664ae6669b6b
+375:17 375:8-375:35 markdown 44cd664ae6669b6b
+377:6 377:6-377:35 marked 0461109041881047
+377:7 377:6-377:35 marked 0461109041881047
+377:35 377:6-377:35 marked 0461109041881047
+378:8 378:8-378:14 markdown 4887be07b242adaa
+378:11 378:8-378:14 markdown 4887be07b242adaa
+379:8 379:8-379:16 markdown 54d427c4395bf48b
+379:13 379:8-379:16 markdown 54d427c4395bf48b
+381:6 381:6-381:30 marked 3360df5101fc9391
+381:7 381:6-381:30 marked 3360df5101fc9391
+381:30 381:6-381:30 marked 3360df5101fc9391
+382:8 382:8-382:16 markdown 4887be07b242adaa
+382:11 382:8-382:16 markdown 4887be07b242adaa
+383:8 383:8-383:15 markdown c2f1e7ef90f7b85d
+383:12 383:8-383:15 markdown c2f1e7ef90f7b85d
+384:8 384:8-384:35 markdown 44cd664ae6669b6b
+384:17 384:8-384:35 markdown 44cd664ae6669b6b
+386:6 386:6-386:32 marked 8dcb70be3f16b40b
+386:7 386:6-386:32 marked 8dcb70be3f16b40b
+386:32 386:6-386:32 marked 8dcb70be3f16b40b
+387:8 387:8-387:16 markdown 4887be07b242adaa
+387:11 387:8-387:16 markdown 4887be07b242adaa
+388:8 388:8-388:17 markdown c2f1e7ef90f7b85d
+388:12 388:8-388:17 markdown c2f1e7ef90f7b85d
+389:8 389:8-389:40 markdown 44cd664ae6669b6b
+389:17 389:8-389:40 markdown 44cd664ae6669b6b
+391:6 391:6-391:31 marked 0bc339c9e30b6829
+391:7 391:6-391:31 marked 0bc339c9e30b6829
+391:31 391:6-391:31 marked 0bc339c9e30b6829
+392:8 392:8-392:16 markdown 4887be07b242adaa
+392:11 392:8-392:16 markdown 4887be07b242adaa
+393:8 393:8-393:16 markdown 54d427c4395bf48b
+393:13 393:8-393:16 markdown 54d427c4395bf48b
+394:8 394:8-394:35 markdown 44cd664ae6669b6b
+394:17 394:8-394:35 markdown 44cd664ae6669b6b
+396:6 396:6-396:37 marked b02b697227bd966a
+396:7 396:6-396:37 marked b02b697227bd966a
+396:37 396:6-396:37 marked b02b697227bd966a
+397:8 397:8-397:17 markdown 2430b544c97c32b7
+397:14 397:8-397:17 markdown 2430b544c97c32b7
+398:8 398:8-398:15 markdown c2f1e7ef90f7b85d
+398:12 398:8-398:15 markdown c2f1e7ef90f7b85d
+400:6 400:6-400:32 marked ce55df112f473884
+400:7 400:6-400:32 marked ce55df112f473884
+400:32 400:6-400:32 marked ce55df112f473884
+401:8 401:8-401:17 markdown 2430b544c97c32b7
+401:14 401:8-401:17 markdown 2430b544c97c32b7
+402:8 402:8-402:17 markdown c2f1e7ef90f7b85d
+402:12 402:8-402:17 markdown c2f1e7ef90f7b85d
+403:8 403:8-403:35 markdown 44cd664ae6669b6b
+403:17 403:8-403:35 markdown 44cd664ae6669b6b
+405:6 405:6-405:38 marked 52fb9986d26815fb
+405:7 405:6-405:38 marked 52fb9986d26815fb
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPath/GeoPath.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoPoint/GeoPoint.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoProjection/GeoProjection.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoRaster/GeoRaster.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoSpline/GeoSpline.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/GeoVisible/GeoVisible.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/Graticule/Graticule.svg.svelte	hover.txt
+
+=== 538 packages/layerchart/src/lib/components/geo/TileImage/TileImage.base.svelte	hover.txt
+113:4 113:4-113:46 marked df05b1e1374b868f
+113:46 113:4-113:46 marked df05b1e1374b868f
+114:6 114:6-114:16 markdown b4dc126f2f707202
+114:10 114:6-114:16 markdown b4dc126f2f707202
+115:6 115:6-115:38 markdown b6714118685bd602
+115:12 115:6-115:38 markdown b6714118685bd602
+118:4 118:4-118:46 marked df05b1e1374b868f
+118:46 118:4-118:46 marked df05b1e1374b868f
+120:6 120:6-120:21 markdown f5d87eb78f886392
+120:15 120:6-120:21 markdown f5d87eb78f886392
+121:6 121:6-121:22 markdown 84ea4dcc11995a85
+121:17 121:6-121:22 markdown 84ea4dcc11995a85
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/geo/TileImage/TileImage.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Chord.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Dagre.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.base.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.canvas.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Ribbon/Ribbon.svg.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/graph/Sankey.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Pack.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Partition.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Tree.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/hierarchy/Treemap.svelte	hover.txt
+
+=== 1344 packages/layerchart/src/lib/components/layers/Canvas.svelte	hover.txt
+491:4 491:4-491:29 marked af59340bbd42f4ad
+491:29 491:4-491:29 marked af59340bbd42f4ad
+492:6 492:6-492:24 markdown 087030378d355ce5
+492:14 492:6-492:24 markdown 087030378d355ce5
+493:6 493:6-493:14 markdown 3f24076fde06b08e
+493:11 493:6-493:14 markdown 3f24076fde06b08e
+495:6 495:6-495:28 marked 75a18cd257f0d810
+495:7 495:6-495:28 marked 75a18cd257f0d810
+495:28 495:6-495:28 marked 75a18cd257f0d810
+496:8 496:8-496:28 markdown a00d980e7b8c34ac
+496:22 496:8-496:28 markdown a00d980e7b8c34ac
+500:4 500:4-500:26 marked af59340bbd42f4ad
+500:26 500:4-500:26 marked af59340bbd42f4ad
+501:6 501:6-501:24 markdown 087030378d355ce5
+501:14 501:6-501:24 markdown 087030378d355ce5
+502:6 502:6-502:14 markdown 3f24076fde06b08e
+502:11 502:6-502:14 markdown 3f24076fde06b08e
+503:6 503:6-503:26 markdown a00d980e7b8c34ac
+503:20 503:6-503:26 markdown a00d980e7b8c34ac
+504:6 504:6-504:32 markdown f0a0e8a03cd968e7
+504:21 504:6-504:32 markdown f0a0e8a03cd968e7
+506:6 506:6-506:16 markdown 6061fd0400350d9e
+506:13 506:6-506:16 markdown 6061fd0400350d9e
+507:6 507:6-507:13 marked e1fc1812029afa6b
+507:7 507:6-507:13 marked e1fc1812029afa6b
+507:13 507:6-507:13 marked e1fc1812029afa6b
+508:8 508:8-508:50 markdown 18d3f67b069201b0
+508:14 508:8-508:50 markdown 18d3f67b069201b0
+509:8 509:8-509:18 markdown 6061fd0400350d9e
+509:15 509:8-509:18 markdown 6061fd0400350d9e
+
+=== 711 packages/layerchart/src/lib/components/layers/Html.svelte	hover.txt
+125:4 125:4-125:27 marked af59340bbd42f4ad
+125:27 125:4-125:27 marked af59340bbd42f4ad
+126:6 126:6-126:24 markdown 087030378d355ce5
+126:14 126:6-126:24 markdown 087030378d355ce5
+127:6 127:6-127:14 markdown 3f24076fde06b08e
+127:11 127:6-127:14 markdown 3f24076fde06b08e
+129:6 129:6-129:28 marked 75a18cd257f0d810
+129:7 129:6-129:28 marked 75a18cd257f0d810
+129:28 129:6-129:28 marked 75a18cd257f0d810
+130:8 130:8-130:28 markdown a00d980e7b8c34ac
+130:22 130:8-130:28 markdown a00d980e7b8c34ac
+133:6 133:6-133:12 marked ed2a255868ce918d
+133:7 133:6-133:12 marked ed2a255868ce918d
+133:12 133:6-133:12 marked ed2a255868ce918d
+134:8 134:8-134:24 markdown 5bc9581680e880f3
+134:16 134:8-134:24 markdown 5bc9581680e880f3
+
+=== 81 packages/layerchart/src/lib/components/layers/Layer.svelte	hover.txt
+80:4 80:4-80:36 marked df05b1e1374b868f
+80:36 80:4-80:36 marked df05b1e1374b868f
+
+=== 802 packages/layerchart/src/lib/components/layers/Svg.svelte	hover.txt
+165:4 165:4-165:26 marked af59340bbd42f4ad
+165:26 165:4-165:26 marked af59340bbd42f4ad
+166:6 166:6-166:24 markdown 087030378d355ce5
+166:14 166:6-166:24 markdown 087030378d355ce5
+167:6 167:6-167:14 markdown 3f24076fde06b08e
+167:11 167:6-167:14 markdown 3f24076fde06b08e
+168:6 168:6-168:23 markdown 5bc9581680e880f3
+168:14 168:6-168:23 markdown 5bc9581680e880f3
+170:6 170:6-170:28 marked 75a18cd257f0d810
+170:7 170:6-170:28 marked 75a18cd257f0d810
+170:28 170:6-170:28 marked 75a18cd257f0d810
+171:8 171:8-171:28 markdown a00d980e7b8c34ac
+171:22 171:8-171:28 markdown a00d980e7b8c34ac
+174:6 174:6-174:12 marked ed2a255868ce918d
+174:7 174:6-174:12 marked ed2a255868ce918d
+174:12 174:6-174:12 marked ed2a255868ce918d
+175:8 175:8-175:24 markdown 5bc9581680e880f3
+175:16 175:8-175:24 markdown 5bc9581680e880f3
+
+=== 490 packages/layerchart/src/lib/components/layers/WebGL.svelte	hover.txt
+145:4 145:4-145:28 marked af59340bbd42f4ad
+145:28 145:4-145:28 marked af59340bbd42f4ad
+146:6 146:6-146:24 markdown 087030378d355ce5
+146:14 146:6-146:24 markdown 087030378d355ce5
+147:6 147:6-147:14 markdown 3f24076fde06b08e
+147:11 147:6-147:14 markdown 3f24076fde06b08e
+149:6 149:6-149:28 marked 75a18cd257f0d810
+149:7 149:6-149:28 marked 75a18cd257f0d810
+149:28 149:6-149:28 marked 75a18cd257f0d810
+150:8 150:8-150:28 markdown a00d980e7b8c34ac
+150:22 150:8-150:28 markdown a00d980e7b8c34ac
+
+=== 0 packages/layerchart/src/lib/components/tests/BarsStackTestHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushContextAccessHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushMarkHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/BrushTestHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartCoreTestHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartGroupTestHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/ChartWithMarkSeries.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/MixedMarksHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TestHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TooltipTestHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/components/tests/TransformTestHarness.svelte	hover.txt
+
+=== 2638 packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	hover.txt
+560:4 560:4-560:28 marked af59340bbd42f4ad
+560:28 560:4-560:28 marked af59340bbd42f4ad
+561:6 561:6-561:24 markdown 087030378d355ce5
+561:14 561:6-561:24 markdown 087030378d355ce5
+562:6 562:6-562:17 markdown 59cc5244bbbbd2dd
+562:13 562:6-562:17 markdown 59cc5244bbbbd2dd
+563:6 563:6-563:23 markdown 421aaad990739db9
+563:17 563:6-563:23 markdown 421aaad990739db9
+565:6 565:6-565:16 marked 531276b90bcded49
+565:7 565:6-565:16 marked 531276b90bcded49
+565:16 565:6-565:16 marked 531276b90bcded49
+566:8 566:8-566:23 markdown 087030378d355ce5
+566:16 566:8-566:23 markdown 087030378d355ce5
+569:6 569:6-569:28 marked 75a18cd257f0d810
+569:7 569:6-569:28 marked 75a18cd257f0d810
+569:28 569:6-569:28 marked 75a18cd257f0d810
+570:8 570:8-570:28 markdown a00d980e7b8c34ac
+570:22 570:8-570:28 markdown a00d980e7b8c34ac
+574:4 574:4-574:33 marked af59340bbd42f4ad
+574:33 574:4-574:33 marked af59340bbd42f4ad
+575:6 575:6-575:34 marked 299e4f306a78ec8d
+575:7 575:6-575:34 marked 299e4f306a78ec8d
+575:34 575:6-575:34 marked 299e4f306a78ec8d
+576:8 576:8-576:27 markdown f5d87eb78f886392
+576:17 576:8-576:27 markdown f5d87eb78f886392
+577:8 577:8-577:28 markdown 06d3875bec6ca1a4
+577:19 577:8-577:28 markdown 06d3875bec6ca1a4
+578:8 578:8-578:24 markdown c5cde87b0f1ea3bd
+578:15 578:8-578:24 markdown c5cde87b0f1ea3bd
+579:8 579:8-579:20 markdown 3afd81d167474656
+579:14 579:8-579:20 markdown 3afd81d167474656
+580:8 580:8-580:30 markdown 7ce2b98c1401a900
+580:21 580:8-580:30 markdown 7ce2b98c1401a900
+581:8 581:8-584:44 markdown a5301faf44e8d91a
+581:18 581:8-584:44 markdown a5301faf44e8d91a
+586:8 586:8-586:34 markdown 733b90eada2e757e
+586:23 586:8-586:34 markdown 733b90eada2e757e
+589:6 589:6-589:31 marked d7a437291ec94b2a
+589:7 589:6-589:31 marked d7a437291ec94b2a
+589:31 589:6-589:31 marked d7a437291ec94b2a
+590:8 590:8-590:57 markdown 8e6072be2336815a
+590:13 590:8-590:57 markdown 8e6072be2336815a
+591:8 591:8-595:9 markdown 4ce119a38252a035
+591:24 591:8-595:9 markdown 4ce119a38252a035
+597:8 597:8-597:25 marked a9caf6ce097252dc
+597:25 597:8-597:25 marked a9caf6ce097252dc
+598:10 598:10-598:97 markdown 8e6072be2336815a
+598:15 598:10-598:97 markdown 8e6072be2336815a
+602:6 602:6-602:30 marked 7e96ae281bb03457
+602:7 602:6-602:30 marked 7e96ae281bb03457
+602:30 602:6-602:30 marked 7e96ae281bb03457
+603:8 603:8-603:65 markdown 8e6072be2336815a
+603:13 603:8-603:65 markdown 8e6072be2336815a
+604:8 604:8-608:9 markdown 4ce119a38252a035
+604:24 604:8-608:9 markdown 4ce119a38252a035
+610:8 610:8-610:25 marked f9ae8feaa9838ece
+610:25 610:8-610:25 marked f9ae8feaa9838ece
+611:10 611:10-615:11 markdown 8e6072be2336815a
+611:15 611:10-615:11 markdown 8e6072be2336815a
+
+=== 2138 packages/layerchart/src/lib/components/tooltip/TooltipContext.svelte	hover.txt
+943:4 943:4-943:41 marked af59340bbd42f4ad
+943:41 943:4-943:41 marked af59340bbd42f4ad
+944:6 944:6-944:24 markdown 087030378d355ce5
+944:14 944:6-944:24 markdown 087030378d355ce5
+947:4 947:4-947:31 marked af59340bbd42f4ad
+947:31 947:4-947:31 marked af59340bbd42f4ad
+948:6 948:6-948:24 markdown 087030378d355ce5
+948:14 948:6-948:24 markdown 087030378d355ce5
+949:6 949:6-949:39 markdown 5251ead05606ee71
+949:18 949:6-949:39 markdown 5251ead05606ee71
+951:6 951:6-951:13 marked e1fc1812029afa6b
+951:7 951:6-951:13 marked e1fc1812029afa6b
+951:13 951:6-951:13 marked e1fc1812029afa6b
+952:8 952:8-952:46 markdown d7ed7b708bc8a5e3
+952:15 952:8-952:46 markdown d7ed7b708bc8a5e3
+953:8 953:8-953:83 markdown 4ce119a38252a035
+953:24 953:8-953:83 markdown 4ce119a38252a035
+957:4 957:4-957:45 marked df05b1e1374b868f
+957:45 957:4-957:45 marked df05b1e1374b868f
+958:6 958:6-958:13 marked 7a4e3b8be98b26b8
+958:7 958:6-958:13 marked 7a4e3b8be98b26b8
+958:13 958:6-958:13 marked 7a4e3b8be98b26b8
+959:8 959:8-959:35 markdown b6714118685bd602
+959:14 959:8-959:35 markdown b6714118685bd602
+960:8 960:8-960:71 markdown b4dc126f2f707202
+960:12 960:8-960:71 markdown b4dc126f2f707202
+964:4 964:4-964:28 marked af59340bbd42f4ad
+964:28 964:4-964:28 marked af59340bbd42f4ad
+965:6 965:6-965:23 markdown b4dc126f2f707202
+965:10 965:6-965:23 markdown b4dc126f2f707202
+967:6 967:6-967:13 marked e1fc1812029afa6b
+967:7 967:6-967:13 marked e1fc1812029afa6b
+967:13 967:6-967:13 marked e1fc1812029afa6b
+968:8 968:8-968:35 markdown b6714118685bd602
+968:14 968:8-968:35 markdown b6714118685bd602
+969:8 969:8-969:71 markdown b4dc126f2f707202
+969:12 969:8-969:71 markdown b4dc126f2f707202
+973:4 973:4-973:37 marked af59340bbd42f4ad
+973:37 973:4-973:37 marked af59340bbd42f4ad
+974:6 974:6-974:23 markdown b4dc126f2f707202
+974:10 974:6-974:23 markdown b4dc126f2f707202
+976:6 976:6-976:13 marked e1fc1812029afa6b
+976:7 976:6-976:13 marked e1fc1812029afa6b
+976:13 976:6-976:13 marked e1fc1812029afa6b
+977:8 977:8-977:35 markdown b6714118685bd602
+977:14 977:8-977:35 markdown b6714118685bd602
+978:8 978:8-978:71 markdown b4dc126f2f707202
+978:12 978:8-978:71 markdown b4dc126f2f707202
+
+=== 1447 packages/layerchart/src/lib/components/tooltip/TooltipHeader.svelte	hover.txt
+111:4 111:4-111:30 marked af59340bbd42f4ad
+111:30 111:4-111:30 marked af59340bbd42f4ad
+112:6 112:6-112:22 markdown 84ea4dcc11995a85
+112:17 112:6-112:22 markdown 84ea4dcc11995a85
+113:6 113:6-113:25 markdown 05dd9cbfff47936b
+113:17 113:6-113:25 markdown 05dd9cbfff47936b
+114:6 114:6-115:88 markdown ed95289a11ef197b
+114:19 114:6-115:88 markdown ed95289a11ef197b
+116:6 116:6-116:24 markdown b8a696511dba3e3a
+116:19 116:6-116:24 markdown b8a696511dba3e3a
+117:6 117:6-117:25 markdown b2825af07f0ef024
+117:20 117:6-117:25 markdown b2825af07f0ef024
+118:6 118:6-118:19 markdown 9c48a48d1ce19a1f
+118:13 118:6-118:19 markdown 9c48a48d1ce19a1f
+119:6 119:6-119:25 markdown 22bd5b873879e966
+119:17 119:6-119:25 markdown 22bd5b873879e966
+120:6 120:6-120:14 markdown 8f5b6e8f47444608
+120:9 120:6-120:14 markdown 8f5b6e8f47444608
+123:4 123:4-123:36 marked af59340bbd42f4ad
+123:36 123:4-123:36 marked af59340bbd42f4ad
+124:6 124:6-124:27 markdown 9c48a48d1ce19a1f
+124:13 124:6-124:27 markdown 9c48a48d1ce19a1f
+125:6 125:6-125:16 markdown 17e4e10758d72b88
+125:11 125:6-125:16 markdown 17e4e10758d72b88
+126:6 126:6-126:17 markdown 3afd81d167474656
+126:12 126:6-126:17 markdown 3afd81d167474656
+127:6 127:6-127:27 markdown 7ce2b98c1401a900
+127:19 127:6-127:27 markdown 7ce2b98c1401a900
+128:6 128:6-128:36 markdown 4ce119a38252a035
+128:22 128:6-128:36 markdown 4ce119a38252a035
+129:6 129:6-129:20 markdown 5c7ca4edc6dcc4f6
+129:17 129:6-129:20 markdown 5c7ca4edc6dcc4f6
+
+=== 2323 packages/layerchart/src/lib/components/tooltip/TooltipItem.svelte	hover.txt
+171:4 171:4-171:33 marked af59340bbd42f4ad
+171:33 171:4-171:33 marked af59340bbd42f4ad
+172:6 172:6-172:23 markdown 9c48a48d1ce19a1f
+172:13 172:6-172:23 markdown 9c48a48d1ce19a1f
+175:4 175:4-176:62 marked 06d2e6b7d7237c88
+176:8 175:4-176:62 marked 06d2e6b7d7237c88
+176:62 175:4-176:62 marked 06d2e6b7d7237c88
+177:6 177:6-177:16 markdown 6061fd0400350d9e
+177:13 177:6-177:16 markdown 6061fd0400350d9e
+178:6 178:6-178:36 markdown 76405ffbd7d7428e
+178:16 178:6-178:36 markdown 76405ffbd7d7428e
+181:4 181:4-182:62 marked 06d2e6b7d7237c88
+182:8 181:4-182:62 marked 06d2e6b7d7237c88
+182:62 181:4-182:62 marked 06d2e6b7d7237c88
+183:6 183:6-183:18 markdown 6061fd0400350d9e
+183:13 183:6-183:18 markdown 6061fd0400350d9e
+186:4 186:4-186:34 marked af59340bbd42f4ad
+186:34 186:4-186:34 marked af59340bbd42f4ad
+187:6 187:6-187:27 markdown 9c48a48d1ce19a1f
+187:13 187:6-187:27 markdown 9c48a48d1ce19a1f
+188:6 188:6-188:16 markdown 17e4e10758d72b88
+188:11 188:6-188:16 markdown 17e4e10758d72b88
+189:6 189:6-189:17 markdown 3afd81d167474656
+189:12 189:6-189:17 markdown 3afd81d167474656
+190:6 190:6-190:27 markdown 7ce2b98c1401a900
+190:19 190:6-190:27 markdown 7ce2b98c1401a900
+191:6 191:6-191:36 markdown 4ce119a38252a035
+191:22 191:6-191:36 markdown 4ce119a38252a035
+194:4 194:4-194:34 marked af59340bbd42f4ad
+194:34 194:4-194:34 marked af59340bbd42f4ad
+195:6 195:6-195:19 markdown 9c48a48d1ce19a1f
+195:13 195:6-195:19 markdown 9c48a48d1ce19a1f
+196:6 196:6-196:25 markdown 22bd5b873879e966
+196:17 196:6-196:25 markdown 22bd5b873879e966
+197:6 197:6-197:14 markdown 8f5b6e8f47444608
+197:9 197:6-197:14 markdown 8f5b6e8f47444608
+198:6 198:6-198:25 markdown 05dd9cbfff47936b
+198:17 198:6-198:25 markdown 05dd9cbfff47936b
+201:4 201:4-201:34 marked af59340bbd42f4ad
+201:34 201:4-201:34 marked af59340bbd42f4ad
+203:6 203:6-203:40 markdown f8f3a3fa6c65b21e
+203:26 203:6-203:40 markdown f8f3a3fa6c65b21e
+205:6 205:6-205:27 marked 821aeb20b31f2c30
+205:7 205:6-205:27 marked 821aeb20b31f2c30
+205:27 205:6-205:27 marked 821aeb20b31f2c30
+206:8 206:8-206:25 markdown 5b618f05c79b9be3
+206:18 206:8-206:25 markdown 5b618f05c79b9be3
+209:6 209:6-209:28 marked 5b1cdb2fa823db92
+209:7 209:6-209:28 marked 5b1cdb2fa823db92
+209:28 209:6-209:28 marked 5b1cdb2fa823db92
+210:8 210:8-210:26 markdown 5b618f05c79b9be3
+210:18 210:8-210:26 markdown 5b618f05c79b9be3
+
+=== 420 packages/layerchart/src/lib/components/tooltip/TooltipList.svelte	hover.txt
+38:4 38:4-38:28 marked af59340bbd42f4ad
+38:28 38:4-38:28 marked af59340bbd42f4ad
+39:6 39:6-39:19 markdown 9c48a48d1ce19a1f
+39:13 39:6-39:19 markdown 9c48a48d1ce19a1f
+40:6 40:6-40:37 markdown f4dda7dd7b039cc6
+40:27 40:6-40:37 markdown f4dda7dd7b039cc6
+41:6 41:6-41:18 markdown 8f5b6e8f47444608
+41:9 41:6-41:18 markdown 8f5b6e8f47444608
+42:6 42:6-42:24 markdown 22bd5b873879e966
+42:17 42:6-42:24 markdown 22bd5b873879e966
+
+=== 589 packages/layerchart/src/lib/components/tooltip/TooltipSeparator.svelte	hover.txt
+37:4 37:4-37:33 marked af59340bbd42f4ad
+37:33 37:4-37:33 marked af59340bbd42f4ad
+38:6 38:6-38:17 markdown 3afd81d167474656
+38:12 38:6-38:17 markdown 3afd81d167474656
+39:6 39:6-39:24 markdown 7ce2b98c1401a900
+39:19 39:6-39:24 markdown 7ce2b98c1401a900
+40:6 40:6-44:7 markdown 4ce119a38252a035
+40:22 40:6-44:7 markdown 4ce119a38252a035
+45:6 45:6-45:21 markdown a01e9ee13082d9b0
+45:16 45:6-45:21 markdown a01e9ee13082d9b0
+46:6 46:6-46:24 markdown b8a696511dba3e3a
+46:19 46:6-46:24 markdown b8a696511dba3e3a
+47:6 47:6-47:25 markdown 018c3d56d7baeaf1
+47:17 47:6-47:25 markdown 018c3d56d7baeaf1
+
+=== 0 packages/layerchart/src/lib/server/ContextCapture.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/server/ServerChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/server/TestBarChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/server/TestLineChart.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleChild.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleHarness.svelte	hover.txt
+
+=== 0 packages/layerchart/src/lib/states/__fixtures__/ComponentNodeLifecycleParent.svelte	hover.txt
+
+=== 0 packages/layerchart/src/routes/+page.svelte	hover.txt
+

@@ -1,0 +1,283 @@
+# rsvelte pack 1
+=== 0 src/lib/AttributionControl.svelte	selection.txt
+
+=== 0 src/lib/BackgroundLayer.svelte	selection.txt
+
+=== 0 src/lib/CircleLayer.svelte	selection.txt
+
+=== 0 src/lib/Control.svelte	selection.txt
+
+=== 1025 src/lib/ControlButton.svelte	selection.txt
+33:2 33:2-33:18 33:2-38:3
+33:18 33:3-33:18 33:2-33:18 33:2-38:3
+34:4 34:4-34:11 34:4-34:28 33:20-38:2 33:19-38:3 33:2-38:3
+34:11 34:4-34:11 34:4-34:28 33:20-38:2 33:19-38:3 33:2-38:3
+34:13 34:13-34:17 34:4-34:28 33:20-38:2 33:19-38:3 33:2-38:3
+34:28 34:18-34:28 34:4-34:28 33:20-38:2 33:19-38:3 33:2-38:3
+35:4 35:4-35:10 35:4-35:16 33:20-38:2 33:19-38:3 33:2-38:3
+35:10 35:4-35:10 35:4-35:16 33:20-38:2 33:19-38:3 33:2-38:3
+35:12 35:12-35:16 35:4-35:16 33:20-38:2 33:19-38:3 33:2-38:3
+35:16 35:12-35:16 35:4-35:16 33:20-38:2 33:19-38:3 33:2-38:3
+36:4 36:4-36:9 36:4-36:15 33:20-38:2 33:19-38:3 33:2-38:3
+36:9 36:4-36:9 36:4-36:15 33:20-38:2 33:19-38:3 33:2-38:3
+36:11 36:11-36:15 36:4-36:15 33:20-38:2 33:19-38:3 33:2-38:3
+36:15 36:11-36:15 36:4-36:15 33:20-38:2 33:19-38:3 33:2-38:3
+37:4 37:4-37:15 37:4-37:23 33:20-38:2 33:19-38:3 33:2-38:3
+37:15 37:4-37:15 37:4-37:23 33:20-38:2 33:19-38:3 33:2-38:3
+37:17 37:17-37:23 37:4-37:23 33:20-38:2 33:19-38:3 33:2-38:3
+37:23 37:17-37:23 37:4-37:23 33:20-38:2 33:19-38:3 33:2-38:3
+
+=== 0 src/lib/ControlGroup.svelte	selection.txt
+
+=== 0 src/lib/DeckGlLayer.svelte	selection.txt
+
+=== 0 src/lib/DefaultMarker.svelte	selection.txt
+
+=== 0 src/lib/FillExtrusionLayer.svelte	selection.txt
+
+=== 0 src/lib/FillLayer.svelte	selection.txt
+
+=== 0 src/lib/FullscreenControl.svelte	selection.txt
+
+=== 0 src/lib/GeoJSON.svelte	selection.txt
+
+=== 0 src/lib/GeolocateControl.svelte	selection.txt
+
+=== 0 src/lib/HeatmapLayer.svelte	selection.txt
+
+=== 0 src/lib/HillshadeLayer.svelte	selection.txt
+
+=== 0 src/lib/ImageSource.svelte	selection.txt
+
+=== 0 src/lib/JoinedData.svelte	selection.txt
+
+=== 0 src/lib/Layer.svelte	selection.txt
+
+=== 0 src/lib/LineLayer.svelte	selection.txt
+
+=== 0 src/lib/MapEvents.svelte	selection.txt
+
+=== 1489 src/lib/MapLibre.svelte	selection.txt
+554:2 554:2-554:13 554:2-560:3
+554:13 554:3-554:13 554:2-554:13 554:2-560:3
+555:4 555:4-555:12 555:4-555:22 554:15-560:2 554:14-560:3 554:2-560:3
+555:12 555:4-555:12 555:4-555:22 554:15-560:2 554:14-560:3 554:2-560:3
+555:14 555:14-555:22 555:4-555:22 554:15-560:2 554:14-560:3 554:2-560:3
+555:22 555:14-555:22 555:4-555:22 554:15-560:2 554:14-560:3 554:2-560:3
+556:4 556:4-556:7 556:4-556:10 554:15-560:2 554:14-560:3 554:2-560:3
+556:7 556:4-556:7 556:4-556:10 554:15-560:2 554:14-560:3 554:2-560:3
+556:9 556:9-556:10 556:4-556:10 554:15-560:2 554:14-560:3 554:2-560:3
+556:10 556:9-556:10 556:4-556:10 554:15-560:2 554:14-560:3 554:2-560:3
+557:4 557:4-557:10 557:4-557:13 554:15-560:2 554:14-560:3 554:2-560:3
+557:10 557:4-557:10 557:4-557:13 554:15-560:2 554:14-560:3 554:2-560:3
+557:12 557:12-557:13 557:4-557:13 554:15-560:2 554:14-560:3 554:2-560:3
+557:13 557:12-557:13 557:4-557:13 554:15-560:2 554:14-560:3 554:2-560:3
+558:4 558:4-558:8 558:4-558:11 554:15-560:2 554:14-560:3 554:2-560:3
+558:8 558:4-558:8 558:4-558:11 554:15-560:2 554:14-560:3 554:2-560:3
+558:10 558:10-558:11 558:4-558:11 554:15-560:2 554:14-560:3 554:2-560:3
+558:11 558:10-558:11 558:4-558:11 554:15-560:2 554:14-560:3 554:2-560:3
+559:4 559:4-559:9 559:4-559:12 554:15-560:2 554:14-560:3 554:2-560:3
+559:9 559:4-559:9 559:4-559:12 554:15-560:2 554:14-560:3 554:2-560:3
+559:11 559:11-559:12 559:4-559:12 554:15-560:2 554:14-560:3 554:2-560:3
+559:12 559:11-559:12 559:4-559:12 554:15-560:2 554:14-560:3 554:2-560:3
+
+=== 0 src/lib/Marker.svelte	selection.txt
+
+=== 0 src/lib/MarkerLayer.svelte	selection.txt
+
+=== 0 src/lib/NavigationControl.svelte	selection.txt
+
+=== 348 src/lib/Popup.svelte	selection.txt
+432:2 432:2-432:31 432:2-434:3
+432:31 432:2-432:31 432:2-434:3
+433:4 433:4-433:11 433:4-433:16 432:33-434:2 432:32-434:3 432:2-434:3
+433:11 433:4-433:11 433:4-433:16 432:33-434:2 432:32-434:3 432:2-434:3
+433:13 433:13-433:16 433:4-433:16 432:33-434:2 432:32-434:3 432:2-434:3
+433:16 433:13-433:16 433:4-433:16 432:33-434:2 432:32-434:3 432:2-434:3
+
+=== 0 src/lib/RasterDEMTileSource.svelte	selection.txt
+
+=== 0 src/lib/RasterLayer.svelte	selection.txt
+
+=== 0 src/lib/RasterTileSource.svelte	selection.txt
+
+=== 0 src/lib/ScaleControl.svelte	selection.txt
+
+=== 0 src/lib/SymbolLayer.svelte	selection.txt
+
+=== 0 src/lib/Terrain.svelte	selection.txt
+
+=== 0 src/lib/TerrainControl.svelte	selection.txt
+
+=== 0 src/lib/TopoJSON.svelte	selection.txt
+
+=== 0 src/lib/VectorTileSource.svelte	selection.txt
+
+=== 0 src/lib/ZoomRange.svelte	selection.txt
+
+=== 0 src/routes/+layout.svelte	selection.txt
+
+=== 0 src/routes/+page.svelte	selection.txt
+
+=== 0 src/routes/LogoAndMenu.svelte	selection.txt
+
+=== 0 src/routes/NavBar.svelte	selection.txt
+
+=== 0 src/routes/examples/+layout.svelte	selection.txt
+
+=== 0 src/routes/examples/3d_buildings/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/3d_terrain/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/ClusterPopup.svelte	selection.txt
+
+=== 0 src/routes/examples/background/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/basic/+page.svelte	selection.txt
+
+=== 2220 src/routes/examples/changing_basemap_style/+page.svelte	selection.txt
+127:2 127:2-127:11 127:2-132:3 127:2-137:3
+127:11 127:3-127:11 127:2-127:11 127:2-132:3 127:2-137:3
+128:4 128:4-128:11 128:4-128:17 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+128:11 128:4-128:11 128:4-128:17 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+128:13 128:13-128:17 128:4-128:17 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+128:17 128:13-128:17 128:4-128:17 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+129:4 129:4-129:18 129:4-129:23 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+129:18 129:4-129:18 129:4-129:23 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+129:20 129:20-129:23 129:4-129:23 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+129:23 129:20-129:23 129:4-129:23 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+130:4 130:4-130:7 130:4-130:13 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+130:7 130:4-130:7 130:4-130:13 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+130:9 130:9-130:13 130:4-130:13 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+130:13 130:9-130:13 130:4-130:13 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+131:4 131:4-131:11 131:4-131:19 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+131:11 131:4-131:11 131:4-131:19 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+131:13 131:13-131:19 131:4-131:19 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+131:19 131:13-131:19 131:4-131:19 127:13-132:2 127:12-132:3 127:2-132:3 127:2-137:3
+134:2 134:2-134:18 134:2-137:3 127:2-137:3
+134:18 134:3-134:18 134:2-134:18 134:2-137:3 127:2-137:3
+135:4 135:4-135:14 135:4-135:26 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+135:14 135:4-135:14 135:4-135:26 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+135:16 135:16-135:26 135:4-135:26 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+135:26 135:16-135:26 135:4-135:26 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+136:4 136:4-136:11 136:4-136:22 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+136:11 136:4-136:11 136:4-136:22 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+136:13 136:13-136:17 136:13-136:22 136:4-136:22 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+136:22 136:18-136:22 136:13-136:22 136:4-136:22 134:20-137:2 134:19-137:3 134:2-137:3 127:2-137:3
+
+=== 0 src/routes/examples/clusters/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/controls/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/cooperative_gestures/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/custom_marker/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/custom_marker_clusters/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/data_join/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/deckgl-arcs/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/draggable_custom_marker/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/draw/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/geojson_extrusion/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/geojson_line_layer/+page.svelte	selection.txt
+
+=== 305 src/routes/examples/geojson_polygon/+page.svelte	selection.txt
+89:2 89:2-89:7 89:2-91:3
+89:7 89:3-89:7 89:2-89:7 89:2-91:3
+90:4 90:4-90:25 90:4-90:51 89:9-91:2 89:8-91:3 89:2-91:3
+90:25 90:4-90:25 90:4-90:51 89:9-91:2 89:8-91:3 89:2-91:3
+90:27 90:27-90:33 90:27-90:51 90:4-90:51 89:9-91:2 89:8-91:3 89:2-91:3
+90:51 90:27-90:51 90:4-90:51 89:9-91:2 89:8-91:3 89:2-91:3
+
+=== 0 src/routes/examples/globe/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/heatmap/+page.svelte	selection.txt
+
+=== 1222 src/routes/examples/image_source/+page.svelte	selection.txt
+58:2 58:2-58:6 58:2-64:3
+58:6 58:3-58:6 58:2-58:6 58:2-64:3
+59:4 59:4-59:9 59:4-59:15 58:8-64:2 58:7-64:3 58:2-64:3
+59:9 59:4-59:9 59:4-59:15 58:8-64:2 58:7-64:3 58:2-64:3
+59:11 59:11-59:15 59:4-59:15 58:8-64:2 58:7-64:3 58:2-64:3
+59:15 59:11-59:15 59:4-59:15 58:8-64:2 58:7-64:3 58:2-64:3
+60:4 60:4-60:10 60:4-60:16 58:8-64:2 58:7-64:3 58:2-64:3
+60:10 60:4-60:10 60:4-60:16 58:8-64:2 58:7-64:3 58:2-64:3
+60:12 60:12-60:16 60:4-60:16 58:8-64:2 58:7-64:3 58:2-64:3
+60:16 60:12-60:16 60:4-60:16 58:8-64:2 58:7-64:3 58:2-64:3
+61:4 61:4-61:17 61:4-61:22 58:8-64:2 58:7-64:3 58:2-64:3
+61:17 61:4-61:17 61:4-61:22 58:8-64:2 58:7-64:3 58:2-64:3
+61:19 61:19-61:22 61:4-61:22 58:8-64:2 58:7-64:3 58:2-64:3
+61:22 61:19-61:22 61:4-61:22 58:8-64:2 58:7-64:3 58:2-64:3
+62:4 62:4-62:11 62:4-62:25 58:8-64:2 58:7-64:3 58:2-64:3
+62:11 62:4-62:11 62:4-62:25 58:8-64:2 58:7-64:3 58:2-64:3
+62:13 62:13-62:25 62:4-62:25 58:8-64:2 58:7-64:3 58:2-64:3
+62:25 62:13-62:25 62:4-62:25 58:8-64:2 58:7-64:3 58:2-64:3
+63:4 63:4-63:20 63:4-63:26 58:8-64:2 58:7-64:3 58:2-64:3
+63:20 63:4-63:20 63:4-63:26 58:8-64:2 58:7-64:3 58:2-64:3
+63:22 63:22-63:26 63:4-63:26 58:8-64:2 58:7-64:3 58:2-64:3
+63:26 63:22-63:26 63:4-63:26 58:8-64:2 58:7-64:3 58:2-64:3
+
+=== 0 src/routes/examples/image_symbols/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/marker/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/marker_layer/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/marker_on_click/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/overlapping_layer_events/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/pmtile_source/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/popup_remote/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/raster_source/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/vector_source/+page.svelte	selection.txt
+
+=== 0 src/routes/examples/zoom_transition/+page.svelte	selection.txt
+
+=== 0 src/routes/tests/change_center_zoom/+page.svelte	selection.txt
+
+=== 0 src/routes/tests/map-style-update/+page.svelte	selection.txt
+
+=== 0 src/routes/tests/marker-class-update/+page.svelte	selection.txt
+
+=== 0 src/routes/tests/marker-z-index/+page.svelte	selection.txt
+
+=== 0 src/routes/tests/replace_source/+page.svelte	selection.txt
+
+=== 0 src/routes/tests/standalone-popup/+page.svelte	selection.txt
+
+=== 0 src/site/CodeSample.svelte	selection.txt
+
+=== 0 src/site/components/CodeBlock.svelte	selection.txt
+
+=== 0 src/site/components/ui/button/button.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-close.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-content.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-description.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-footer.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-header.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-overlay.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-portal.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-title.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet-trigger.svelte	selection.txt
+
+=== 0 src/site/components/ui/sheet/sheet.svelte	selection.txt
+

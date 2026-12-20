@@ -1,0 +1,21 @@
+# rsvelte pack 1
+=== 65 src/lib/VirtualList.svelte	folding.json
+[{"startLine":358,"endLine":361},{"startLine":364,"endLine":367}]
+=== 2 src/lib/VirtualList.test.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 466 src/routes/+page.svelte	folding.json
+[{"startLine":27,"endLine":31},{"startLine":42,"endLine":44},{"startLine":49,"endLine":50},{"startLine":55,"endLine":57},{"startLine":66,"endLine":70},{"startLine":74,"endLine":77},{"startLine":81,"endLine":90},{"startLine":93,"endLine":100},{"startLine":102,"endLine":104},{"startLine":108,"endLine":110},{"startLine":112,"endLine":113},{"startLine":115,"endLine":116},{"startLine":120,"endLine":121},{"startLine":123,"endLine":124},{"startLine":128,"endLine":130}]
+=== 161 src/routes/demos/hacker-news/+page.svelte	folding.json
+[{"startLine":138,"endLine":174},{"startLine":177,"endLine":213},{"startLine":216,"endLine":219},{"startLine":222,"endLine":228},{"startLine":231,"endLine":232}]
+=== 2 src/routes/examples/controlled-scroll-offset/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/elements-of-equal-height/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/horizontal-list/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/scroll-to-index/+page.svelte	folding.json
+[]
+=== 2 src/routes/examples/variable-heights/+page.svelte	folding.json
+[]

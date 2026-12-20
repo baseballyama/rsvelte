@@ -90,9 +90,36 @@ difference and not the projection:
   `(n: number) => void`, and `onclick={(e, x) => {}}` or `on:click={(e, x) => {}}` on a
   `<button>`. In a TypeScript component, both checkers report the TS2322.
 
+- The checkers give an empty object literal that misses a required property different codes.
+
+  ```ts
+  declare function slots<Slots>(): <Name extends keyof Slots>(
+    name: Name,
+    attributes: Slots[Name],
+  ) => Record<string, any>;
+  type S = { default: { x: number }; named: {} };
+  slots<S>()('default', {});
+  ```
+
+  TypeScript 6.0.3 reports TS2345 `Argument of type '{}' is not assignable to parameter of type
+  '{ x: number; }'.` at 6:23, and TypeScript 7.1 reports TS2741 `Property 'x' is missing in type
+  '{}' but required in type '{ x: number; }'.` there. A `<slot />` that misses a required prop of
+  its `$$Slots` gives the same pair, because svelte2tsx writes its props as this call's argument.
+
+  Where that finding starts differs too, for a `<slot>` without attributes. The overwrites
+  svelte2tsx makes of the tag decide where its empty props map, and svelte-check reports at the
+  first of their two braces. Counted in characters from `<slot`, that is +0 for `<slot />` and
+  for a slot inside an element, and +1 for `<slot/>`, `<slot></slot>` and
+  `<slot>fallback</slot>`. The offset is +6 for `<slot  />`, for `<slot name="named" />` and
+  for a named slot whose attribute is on the next line, so the finding can start on another
+  line. The projection maps the braces to `<slot`, +0, in `slot_call` in the projection crate's
+  [`call.rs`](../typescript_projection/src/lower/call.rs).
+
 - Test: `typecheck_prints_what_typescript_7_prints` and
   `typecheck_checks_a_javascript_snippet_s_parameters_as_typescript_7_does` in the command line
   crate's `tests/cli/typecheck_checker.rs`.
+  The slot finding's test is `typecheck_reports_a_missing_slot_prop_at_the_slot_tag` in
+  `tests/cli/typecheck_slots.rs`.
 - The reports are [#5254](https://github.com/baseballyama/rsvelte/issues/5254) and
   [#5319](https://github.com/baseballyama/rsvelte/issues/5319).
 
@@ -173,25 +200,14 @@ itself give TS2552 for the same read in a `.ts` file. That holds at the top leve
 `async` arrow in a function, as the projection has it. svelte2tsx writes the same projection with
 svelte-check's options. The cause is not found.
 
-## A component whose value has no component shape
+## A component tag that ends in an astral character
 
-svelte2tsx constructs a component with `new $$_P0C({ target, props })`. rsvelte calls it with
-`__rsvelte_component(P)(internals, props)`, so that a generic component infers its generics from the
-props (`component_call` in the projection crate's
-[`call.rs`](../typescript_projection/src/lower/call.rs)). For `null` or `undefined`, both give
-`never`. Then svelte-check 4.7.8 reports TS2351 `This expression is not constructable.` at the tag's
-name. rsvelte reports TS2349 `This expression is not callable.` there. For
-`<svelte:component this={P}>`, svelte-check reports it one column after the start of `P`, and
-rsvelte at the start.
+For `<P.𝒜 />` with a `null` value, svelte-check 4.7.8 reports TS2351 `This expression is not
+constructable.` at column 5, the second UTF-16 unit of `𝒜`, which is no character position. rsvelte
+reports it at column 4, the start of `𝒜`.
 
-A function that returns no object, such as `() => 1`, is `never` in svelte2tsx too, and svelte-check
-reports the same TS2351. rsvelte calls the function itself: `() => 1` gets TS2554 `Expected 0
-arguments, but got 2.` and `(a, b) => {}` gets nothing. Upstream's test reads the props, the exports
-and the bindings off `Component<…>`. That test also turns some generic components of the projection
-into `never`, such as one with `generics="T, Key = T extends Map<infer K, unknown> ? K : keyof T"`.
-
-- Test: `typecheck_reports_a_value_that_is_no_component_at_its_tag` in the command line crate's
-  `tests/cli/typecheck_component_values.rs`.
+- Test: `typecheck_reports_a_tag_that_ends_in_an_astral_character_at_its_start` in the command line
+  crate's `tests/cli/typecheck_component_values.rs`.
 
 ## The script of a component svelte2tsx rejects
 
@@ -227,3 +243,22 @@ A bare trailing `export` or `import` is such a script, and so is an `import` ins
   `typecheck_reads_a_rejected_component_as_its_script` and
   `typecheck_declares_no_global_for_a_rejected_component_s_script` in the command line crate's
   `tests/cli/typecheck_rejected.rs`.
+
+## A named import of a JavaScript component without `allowJs`
+
+Without `allowJs`, svelte-check 4.7.8 reads a JavaScript component as a `.js` file that TypeScript
+does not load. Each import of it reports TS7016, and every name it imports is `any`. rsvelte reports
+the same TS7016 and types the default import as `any` (`untyped.rs` in the TypeScript check
+crate's `src/check/run/`). A named or namespace import keeps the types of the component's generated
+text. So a use of such a name can report an error that svelte-check does not, and an import of a
+name the component does not export reports TS2614 or TS2339.
+
+rsvelte cannot make these names `any` from outside. TypeScript 7 loads and types every file a
+content mapper maps, whatever the extension of its generated text, and `allowJs` does not change
+that. The rule is
+[`ResolvedUsingExtraExtensions`](https://github.com/microsoft/TypeScript/blob/6161772c1370bdd4a82f808e6823bd755eb1870d/tsc/internal/module/util.go#L161-L163)
+at the pinned build of TypeScript 7. Item 185 of the
+[upstream bug list](https://github.com/baseballyama/rsvelte/issues/4939) records it.
+
+- Test: `typecheck_types_a_named_import_of_a_javascript_component` in the command line crate's
+  `tests/cli/typecheck_untyped.rs`.

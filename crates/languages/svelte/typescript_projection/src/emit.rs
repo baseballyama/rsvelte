@@ -150,6 +150,13 @@ impl Printer<'_> {
         }
     }
 
+    /// `value`, as a range whose findings svelte-check hides.
+    fn ignored_range(&mut self, value: NodeIdentifier) {
+        let start = self.output.out.len() as u32;
+        self.node(value);
+        self.output.ignore_since(start);
+    }
+
     fn node(&mut self, identifier: NodeIdentifier) {
         match self.tree.node(identifier) {
             Node::Program { span, end_tag } => {
@@ -179,7 +186,7 @@ impl Printer<'_> {
                 self.output.push(".");
                 self.node(property);
             }
-            Node::Call { callee, arguments } => self.call(callee, arguments),
+            node @ (Node::Call { .. } | Node::New { .. }) => self.call(node),
             Node::Let { name, value } => self.declaration("let ", name, value),
             Node::ForOf {
                 binding,
@@ -226,6 +233,7 @@ impl Printer<'_> {
             }
             Node::UnmappedSource(span) => self.output.push(span.text(self.source)),
             Node::Commented { comments, value } => self.commented(comments, value),
+            Node::IgnoredRange(value) => self.ignored_range(value),
             Node::Ignored(statement) => {
                 self.output.push("// @ts-ignore\n");
                 self.indentation();
@@ -381,8 +389,25 @@ impl Printer<'_> {
         }
     }
 
-    fn call(&mut self, callee: NodeIdentifier, arguments: Range) {
-        self.node(callee);
+    fn call(&mut self, node: Node) {
+        let arguments = match node {
+            Node::Call { callee, arguments } => {
+                self.node(callee);
+                arguments
+            }
+            Node::New {
+                callee,
+                arguments,
+                at,
+            } => {
+                self.output.push("new ");
+                self.output.atom("(", Span::new(at, at));
+                self.node(callee);
+                self.output.push(")");
+                arguments
+            }
+            _ => unreachable!("only a call or a construction is emitted as one"),
+        };
         self.output.push("(");
         for (index, &argument) in self.tree.children(arguments).iter().enumerate() {
             if index != 0 {

@@ -1,0 +1,273 @@
+# rsvelte pack 1
+=== 2 src/lib/components/AiSettingsView.svelte	folding.json
+[]
+=== 2 src/lib/components/AppList.svelte	folding.json
+[]
+=== 2 src/lib/components/BaseList.svelte	folding.json
+[]
+=== 2 src/lib/components/Calculator.svelte	folding.json
+[]
+=== 2 src/lib/components/ClipboardHistoryView.svelte	folding.json
+[]
+=== 2 src/lib/components/CommandDeeplinkConfirm.svelte	folding.json
+[]
+=== 2 src/lib/components/Extensions.svelte	folding.json
+[]
+=== 2 src/lib/components/FileSearchView.svelte	folding.json
+[]
+=== 2 src/lib/components/HeaderInput.svelte	folding.json
+[]
+=== 2 src/lib/components/Icon.svelte	folding.json
+[]
+=== 2 src/lib/components/ImportSnippets.svelte	folding.json
+[]
+=== 2 src/lib/components/InfoList.svelte	folding.json
+[]
+=== 2 src/lib/components/KeyboardShortcut.svelte	folding.json
+[]
+=== 2 src/lib/components/LoadingIndicator.svelte	folding.json
+[]
+=== 2 src/lib/components/NodeRenderer.svelte	folding.json
+[]
+=== 2 src/lib/components/OAuthView.svelte	folding.json
+[]
+=== 2 src/lib/components/PasswordInput.svelte	folding.json
+[]
+=== 2 src/lib/components/PluginRunner.svelte	folding.json
+[]
+=== 2 src/lib/components/QuicklinkForm.svelte	folding.json
+[]
+=== 2 src/lib/components/SearchSnippets.svelte	folding.json
+[]
+=== 2 src/lib/components/SettingsView.svelte	folding.json
+[]
+=== 2 src/lib/components/SnippetForm.svelte	folding.json
+[]
+=== 2 src/lib/components/command-palette/ActionBar.svelte	folding.json
+[]
+=== 2 src/lib/components/command-palette/CommandPalette.svelte	folding.json
+[]
+=== 2 src/lib/components/extensions/CategoryFilter.svelte	folding.json
+[]
+=== 2 src/lib/components/extensions/ExtensionDetailView.svelte	folding.json
+[]
+=== 2 src/lib/components/extensions/ExtensionInstallConfirm.svelte	folding.json
+[]
+=== 2 src/lib/components/extensions/ExtensionListItem.svelte	folding.json
+[]
+=== 2 src/lib/components/extensions/ExtensionListView.svelte	folding.json
+[]
+=== 2 src/lib/components/extensions/ImageLightbox.svelte	folding.json
+[]
+=== 2 src/lib/components/layout/Content.svelte	folding.json
+[]
+=== 2 src/lib/components/layout/Header.svelte	folding.json
+[]
+=== 2 src/lib/components/layout/MainLayout.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/Grid.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/GridEmptyView.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/GridItem.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/GridSection.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/List.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/ListItem.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/ListSection.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/detail/Detail.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/detail/Metadata.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataLabel.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataLink.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataSeparator.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataTagList.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/detail/MetadataTagListItem.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/form/Description.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/form/Dropdown.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/form/Form.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/form/LinkAccessory.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/form/TextArea.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/form/TextField.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/list/ItemDetail.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/shared/AccessoryDropdown.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/shared/ActionBar.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/shared/ActionMenu.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/shared/DropdownItem.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/shared/DropdownSection.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/shared/ListItemBase.svelte	folding.json
+[]
+=== 2 src/lib/components/nodes/shared/Toast.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/accordion/accordion.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/alert-dialog/alert-dialog-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/button/button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-next.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel-previous.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/carousel/carousel.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/checkbox/checkbox.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-dialog.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-empty.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-link-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-list.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-shortcut.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-close.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-footer.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-overlay.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input/input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/kbd/kbd.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/label/label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/popover/popover-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/popover/popover-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-group-heading.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-scroll-down-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-scroll-up-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/select/select-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/separator/separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/switch/switch.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-list.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/textarea/textarea.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 2 src/routes/+page.svelte	folding.json
+[]
+=== 31 src/routes/hud/+page.svelte	folding.json
+[{"startLine":42,"endLine":43}]

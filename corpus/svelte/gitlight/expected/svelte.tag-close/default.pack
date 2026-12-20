@@ -1,0 +1,348 @@
+# rsvelte pack 1
+=== 16 src/lib/components/common/DragRegion.svelte	tag-close.txt
+2:19 $0</style>
+
+=== 49 src/lib/components/common/ScrollbarContainer.svelte	tag-close.txt
+0:18 $0</script>
+33:55 $0</div>
+40:19 $0</style>
+
+=== 152 src/lib/components/dashboard/Banner.svelte	tag-close.txt
+0:18 $0</script>
+77:54 $0</DownloadButton>
+78:39 $0</div>
+79:50 $0</button>
+82:5 div>
+83:48 $0</button>
+85:5 div>
+86:4 DownloadButton>
+90:19 $0</style>
+
+=== 125 src/lib/components/dashboard/LoadingScreen.svelte	tag-close.txt
+0:18 $0</script>
+5:27 $0</section>
+7:29 $0</div>
+8:20 $0</h2>
+8:42 div>
+9:22 $0</p>
+9:52 div>
+10:3 section>
+14:19 $0</style>
+
+=== 264 src/lib/components/dashboard/sidebar/WatchedPersons.svelte	tag-close.txt
+0:18 $0</script>
+130:1 $0</SidebarSection>
+133:71 $0</button>
+137:36 $0</div>
+139:7 button>
+141:21 $0</h3>
+141:30 button>
+143:26 $0</span>
+143:36 button>
+145:82 $0</button>
+151:6 button>
+152:5 SidebarSection>
+155:19 $0</p>
+155:42 SidebarSection>
+159:19 $0</style>
+
+=== 651 src/lib/components/dashboard/sidebar/WatchedRepos.svelte	tag-close.txt
+0:18 $0</script>
+170:1 $0</SidebarSection>
+178:5 $0</button>
+182:29 $0</div>
+184:8 button>
+186:22 $0</h3>
+186:46 button>
+188:27 $0</span>
+188:37 button>
+190:94 $0</button>
+196:7 button>
+197:6 SidebarSection>
+199:23 $0</ShrinkableWrapper>
+205:6 $0</button>
+209:30 $0</div>
+211:9 button>
+213:23 $0</h3>
+213:31 button>
+215:28 $0</span>
+215:38 button>
+221:7 $0</button>
+227:8 button>
+228:7 ShrinkableWrapper>
+230:75 $0</button>
+231:30 $0</div>
+233:9 button>
+234:24 $0</h4>
+234:32 button>
+236:29 $0</span>
+236:39 button>
+238:86 $0</button>
+244:9 button>
+245:8 ShrinkableWrapper>
+247:6 SidebarSection>
+251:19 $0</p>
+251:47 SidebarSection>
+255:19 $0</style>
+
+=== 103 src/lib/components/settings/accounts/Accounts.svelte	tag-close.txt
+0:18 $0</script>
+9:29 $0</ul>
+10:61 $0</Account>
+12:3 ul>
+13:61 $0</Account>
+15:3 ul>
+18:19 $0</style>
+
+=== 149 src/lib/components/settings/gitlab-settings/GitlabSettings.svelte	tag-close.txt
+0:18 $0</script>
+7:4 $0</h3>
+13:4 $0</h3>
+14:16 $0</p>
+15:96 $0</a>
+16:8 p>
+19:30 $0</div>
+20:90 $0</Button>
+23:3 div>
+26:4 $0</h3>
+29:19 $0</style>
+
+=== 14 src/lib/icons/AnsweredDiscussionIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ArrowRightIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ArrowUpIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/CheckIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ClosedIssueIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ClosedPullRequestIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/CommitIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/CompletedIssueIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/CrossIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/DiscussionIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/DoubleArrowIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/DoubleCheckIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/DraftPullRequestIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ExclamationMarkIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ExternalLinkIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/GearIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/GithubIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/GitlabIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/HeartIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/LightningIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/LinuxIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/MacosIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/MergedPullRequestIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/MuteIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/MutedIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/OpenIssueIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/OpenPullRequestIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/PersonIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/PinIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/PlusIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/PriorityDownIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/PriorityIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/PriorityUpIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/RefreshIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ReleaseIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/RepositoryIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/RestoreIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/SearchIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/SmallArrowIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/SparklesIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/ThreeDotsIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/TrashIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/UnpinIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/UnreadIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/WindowsIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/WorkflowFailIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/WorkflowSuccessIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 14 src/lib/icons/XIcon.svelte	tag-close.txt
+0:72 $0</svg>
+
+=== 189 src/routes/(app)/deeplink/+page.svelte	tag-close.txt
+0:18 $0</script>
+31:13 $0</svelte:head>
+32:8 $0</title>
+32:18 svelte:head>
+35:27 $0</section>
+37:29 $0</div>
+38:20 $0</h2>
+38:60 div>
+39:36 $0</a>
+39:64 div>
+40:3 section>
+43:19 $0</style>
+
+=== 91 src/routes/(tray)/tray/+page.svelte	tag-close.txt
+0:18 $0</script>
+60:19 $0</main>
+61:71 $0</ScrollbarContainer>
+63:3 main>
+66:19 $0</style>
+
+=== 985 src/routes/+page.svelte	tag-close.txt
+0:18 $0</script>
+27:13 $0</svelte:head>
+28:8 $0</title>
+28:68 svelte:head>
+35:21 $0</div>
+36:24 $0</header>
+37:31 $0</div>
+39:21 $0</h1>
+39:29 $0</strong>
+39:39 h1>
+39:48 div>
+40:4 header>
+41:21 $0</div>
+48:4 $0</a>
+50:5 div>
+57:4 $0</a>
+59:5 div>
+60:4 header>
+61:3 div>
+62:20 $0</main>
+63:30 $0</div>
+64:52 $0</h2>
+65:12 $0</strong>
+65:61 h2>
+66:5 div>
+67:55 $0</h3>
+69:5 div>
+70:4 main>
+71:65 $0</div>
+72:19 $0</DownloadButton>
+73:12 $0</Button>
+76:6 DownloadButton>
+77:5 div>
+78:35 $0</Button>
+78:58 div>
+79:4 main>
+81:60 $0</ul>
+82:23 $0</li>
+84:22 $0</h4>
+84:49 li>
+85:27 $0</p>
+85:35 $0</strong>
+85:43 p>
+85:69 li>
+86:5 ul>
+87:23 $0</li>
+89:22 $0</h4>
+89:30 $0</strong>
+89:36 h4>
+89:56 $0</strong>
+89:69 h4>
+89:78 li>
+90:27 $0</p>
+90:50 li>
+91:5 ul>
+92:23 $0</li>
+94:22 $0</h4>
+94:44 li>
+95:27 $0</p>
+95:46 $0</strong>
+95:53 p>
+95:73 $0</strong>
+95:84 p>
+95:94 li>
+96:5 ul>
+97:4 main>
+98:35 $0</article>
+99:12 $0</picture>
+108:5 article>
+109:4 main>
+110:3 div>
+113:19 $0</style>
+

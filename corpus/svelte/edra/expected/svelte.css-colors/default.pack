@@ -1,0 +1,345 @@
+# rsvelte pack 1
+=== 0 src/lib/components/custom/AppSidebar.svelte	colors.txt
+
+=== 0 src/lib/components/custom/ToggleMode.svelte	colors.txt
+
+=== 0 src/lib/components/custom/Tooltip.svelte	colors.txt
+
+=== 0 src/lib/components/custom/docs/CliCode.svelte	colors.txt
+
+=== 0 src/lib/components/custom/docs/Code.svelte	colors.txt
+
+=== 0 src/lib/components/custom/docs/Search.svelte	colors.txt
+
+=== 0 src/lib/components/custom/icons/Github.svelte	colors.txt
+
+=== 0 src/lib/components/magic/dot-pattern/dot-pattern.svelte	colors.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	colors.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-addon.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-button.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-input.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-text.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input-group/input-group-textarea.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input-group/input-group.svelte	colors.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	colors.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/popover/popover-header.svelte	colors.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-description.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-header.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sheet/sheet-title.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-input.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-inset.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-menu.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-provider.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-rail.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar-separator.svelte	colors.txt
+
+=== 0 src/lib/components/ui/sidebar/sidebar.svelte	colors.txt
+
+=== 0 src/lib/components/ui/skeleton/skeleton.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-content.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip-trigger.svelte	colors.txt
+
+=== 0 src/lib/components/ui/tooltip/tooltip.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/Callout.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/CodeBlock.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/IFrame.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/ImageExtended.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/MediaExtended.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/MediaPlaceHolder.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/Mermaid.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/SlashCommand.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/Toolbar.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/Tooltip.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/VideoExtended.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/menu/AI.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/menu/BubbleMenu.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/menu/Link.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/menu/MathBlock.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/menu/MathInline.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/menu/TableCol.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/menu/TableRow.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/tools/AlignMent.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/tools/Colors.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/tools/Export.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/tools/FontSize.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/tools/Link.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/components/tools/Lists.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/drag-handle.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/editor.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/Popover.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownContent.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownItem.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownLabel.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownPortal.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownRoot.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownSeparator.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownShortcut.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownSub.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownSubContent.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownSubTrigger.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/dropdown/DropdownTrigger.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/tabs/TabsContent.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/tabs/TabsList.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/tabs/TabsRoot.svelte	colors.txt
+
+=== 0 src/lib/edra/headless/primitives/tabs/TabsTrigger.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/Callout.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/CodeBlock.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/IFrame.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/ImageExtended.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/MediaExtended.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/MediaPlaceHolder.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/Mermaid.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/SlashCommand.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/Toolbar.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/Tooltip.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/VideoExtended.svelte	colors.txt
+
+=== 986 src/lib/edra/shadcn/components/menu/AI.svelte	colors.txt
+601:48-601:55 0.8980392156862745 0.03529411764705882 0.03529411764705882 1	rgb(229, 9, 9)	#e50909	hsl(0, 92%, 47%)	hwb(0 4% 10%)	lab(48.1% 73.2 59.53)	lch(48.1% 94.35 39.12)	oklab(58.099000000000004% 0.20602 0.11392)	oklch(58.099% 0.23542 28.942)
+601:57-601:64 0.7843137254901961 0.6980392156862745 0.027450980392156862 1	rgb(200, 178, 7)	#c8b207	hsl(53, 93%, 41%)	hwb(53 3% 22%)	lab(72.32% -6.68 73.62)	lch(72.32% 73.92 95.19)	oklab(75.913% -0.02808 0.15432)	oklch(75.913% 0.15685 100.315)
+601:66-601:73 0.9019607843137255 0.03137254901960784 0.9019607843137255 1	rgb(230, 8, 230)	#e608e6	hsl(300, 93%, 47%)	hwb(300 3% 10%)	lab(54.77% 90.34 -55.99)	lch(54.77% 106.28 328.21)	oklab(65.026% 0.25249 -0.15573)	oklch(65.026% 0.29666 328.335)
+601:75-601:82 0.43137254901960786 0.9254901960784314 0.027450980392156862 1	rgb(110, 236, 7)	#6eec07	hsl(93, 94%, 48%)	hwb(93 3% 7%)	lab(83.61% -66.05 80.02)	lch(83.61% 103.76 129.53)	oklab(83.699% -0.18408 0.17206)	oklch(83.699% 0.25197 136.934)
+
+=== 0 src/lib/edra/shadcn/components/menu/BubbleMenu.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/menu/Link.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/menu/MathBlock.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/menu/MathInline.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/menu/TableCol.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/menu/TableRow.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/tools/AlignMent.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/tools/Colors.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/tools/Export.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/tools/FontSize.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/tools/Link.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/components/tools/Lists.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/drag-handle.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/editor.svelte	colors.txt
+
+=== 0 src/lib/edra/shadcn/toc.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/EditorContent.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/MarkViewContent.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/MarkViewFrame.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/NodeViewContent.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/NodeViewFrame.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/NodeViewWrapper.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/Tiptap.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/TiptapContent.svelte	colors.txt
+
+=== 0 src/lib/edra/tiptap/components/menus/BubbleMenu.svelte	colors.txt
+
+=== 0 src/lib/vitest-examples/Welcome.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/docs/+layout.svelte	colors.txt
+
+=== 0 src/routes/docs/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/collaboration/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/configuration/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/customization/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/customization/localization/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/customization/styling/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/ai/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/callout/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/code-block/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/drag-handle/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/markdown/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/mathematics/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/media-and-mermaid/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/slash-command/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/starter-kit/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/table-of-contents/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/tables/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/tasks/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/extensions/typography-and-colors/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/installation/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/usages/+page.svelte	colors.txt
+
+=== 0 src/routes/docs/usages/serialization/+page.svelte	colors.txt
+
+=== 0 src/routes/headless/+page.svelte	colors.txt
+
+=== 0 src/routes/realtime/+page.svelte	colors.txt
+
+=== 0 src/routes/templates/ai/+page.svelte	colors.txt
+
+=== 0 src/routes/templates/notion/+page.svelte	colors.txt
+
+=== 0 src/routes/templates/simple/+page.svelte	colors.txt
+

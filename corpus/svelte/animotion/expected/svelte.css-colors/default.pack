@@ -1,0 +1,38 @@
+# rsvelte pack 1
+=== 0 src/lib/components/action.svelte	colors.txt
+
+=== 0 src/lib/components/code.svelte	colors.txt
+
+=== 0 src/lib/components/embed.svelte	colors.txt
+
+=== 0 src/lib/components/notes.svelte	colors.txt
+
+=== 0 src/lib/components/presentation.svelte	colors.txt
+
+=== 1103 src/lib/components/recorder.svelte	colors.txt
+145:13-145:28 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+146:19-146:37 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+147:23-147:38 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+160:15-160:30 0.011764705882352941 0.011764705882352941 0.011764705882352941 1	rgb(3, 3, 3)	#030303	hsl(0, 0%, 1%)	hwb(0 1% 99%)	lab(0.82% 0 0)	lch(0.82% 0 296.81)	oklab(9.693% 0 -0.00001)	oklch(9.693% 0.00001 271.152)
+161:21-161:36 0.9725490196078431 0.9725490196078431 0.9725490196078431 1	rgb(248, 248, 248)	#f8f8f8	hsl(0, 0%, 97%)	hwb(0 97% 3%)	lab(97.58% 0.01 -0.01)	lch(97.58% 0.01 296.81)	oklab(97.913% 0 -0.00011)	oklch(97.913% 0.00011 271.152)
+
+=== 0 src/lib/components/slide.svelte	colors.txt
+
+=== 0 src/lib/components/slides.svelte	colors.txt
+
+=== 0 src/lib/components/transition.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/routes/file-based/+page.svelte	colors.txt
+
+=== 0 src/slides/100/slide.svelte	colors.txt
+
+=== 0 src/slides/200/slide.svelte	colors.txt
+
+=== 0 src/slides/300/slide.svelte	colors.txt
+
+=== 0 src/slides/400/slide.svelte	colors.txt
+

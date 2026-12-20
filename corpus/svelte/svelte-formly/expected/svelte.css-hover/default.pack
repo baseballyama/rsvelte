@@ -1,0 +1,19 @@
+# rsvelte pack 1
+=== 335 src/routes/__layout.svelte	hover.txt
+40:1 40:1-40:21 marked df05b1e1374b868f
+40:21 40:1-40:21 marked df05b1e1374b868f
+41:2 41:2-41:21 markdown b8a696511dba3e3a
+41:15 41:2-41:21 markdown b8a696511dba3e3a
+42:2 42:2-42:20 markdown f5d87eb78f886392
+42:11 42:2-42:20 markdown f5d87eb78f886392
+43:2 43:2-43:25 markdown 8e6072be2336815a
+43:7 43:2-43:25 markdown 8e6072be2336815a
+
+=== 0 src/routes/_index.svelte	hover.txt
+
+=== 166 src/routes/index.svelte	hover.txt
+67:1 67:1-67:26 marked df05b1e1374b868f
+67:26 67:1-67:26 marked df05b1e1374b868f
+68:2 68:2-68:21 markdown b8a696511dba3e3a
+68:15 68:2-68:21 markdown b8a696511dba3e3a
+

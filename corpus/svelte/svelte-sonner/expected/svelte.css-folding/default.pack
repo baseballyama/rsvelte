@@ -1,0 +1,61 @@
+# rsvelte pack 1
+=== 257 src/components/CodeBlock.svelte	folding.json
+[{"startLine":133,"endLine":141},{"startLine":144,"endLine":150},{"startLine":153,"endLine":172},{"startLine":175,"endLine":176},{"startLine":179,"endLine":180},{"startLine":183,"endLine":184},{"startLine":187,"endLine":188},{"startLine":191,"endLine":192}]
+=== 2 src/components/Custom.svelte	folding.json
+[]
+=== 2 src/components/Expand.svelte	folding.json
+[]
+=== 211 src/components/Footer.svelte	folding.json
+[{"startLine":15,"endLine":19},{"startLine":22,"endLine":27},{"startLine":30,"endLine":31},{"startLine":34,"endLine":37},{"startLine":40,"endLine":41},{"startLine":44,"endLine":48},{"startLine":45,"endLine":47}]
+=== 532 src/components/Hero.svelte	folding.json
+[{"startLine":39,"endLine":43},{"startLine":46,"endLine":55},{"startLine":58,"endLine":68},{"startLine":71,"endLine":72},{"startLine":75,"endLine":76},{"startLine":79,"endLine":81},{"startLine":84,"endLine":113},{"startLine":116,"endLine":119},{"startLine":121,"endLine":129},{"startLine":132,"endLine":160},{"startLine":163,"endLine":164},{"startLine":167,"endLine":168},{"startLine":171,"endLine":174},{"startLine":177,"endLine":181},{"startLine":184,"endLine":185},{"startLine":188,"endLine":191},{"startLine":189,"endLine":190}]
+=== 91 src/components/Installation.svelte	folding.json
+[{"startLine":61,"endLine":72},{"startLine":75,"endLine":91},{"startLine":94,"endLine":95}]
+=== 2 src/components/Other.svelte	folding.json
+[]
+=== 2 src/components/Position.svelte	folding.json
+[]
+=== 151 src/components/Test.svelte	folding.json
+[{"startLine":25,"endLine":32},{"startLine":35,"endLine":39},{"startLine":42,"endLine":47},{"startLine":50,"endLine":64},{"startLine":67,"endLine":68}]
+=== 2 src/components/TestWithProps.svelte	folding.json
+[]
+=== 2 src/components/Types.svelte	folding.json
+[]
+=== 2 src/components/Usage.svelte	folding.json
+[]
+=== 2 src/lib/Icon.svelte	folding.json
+[]
+=== 2 src/lib/Loader.svelte	folding.json
+[]
+=== 2 src/lib/Toast.svelte	folding.json
+[]
+=== 4020 src/lib/Toaster.svelte	folding.json
+[{"startLine":518,"endLine":1300},{"startLine":520,"endLine":529},{"startLine":533,"endLine":542},{"startLine":545,"endLine":582},{"startLine":585,"endLine":588},{"startLine":586,"endLine":587},{"startLine":591,"endLine":592},{"startLine":595,"endLine":596},{"startLine":599,"endLine":601},{"startLine":604,"endLine":605},{"startLine":608,"endLine":609},{"startLine":612,"endLine":627},{"startLine":630,"endLine":641},{"startLine":644,"endLine":647},{"startLine":650,"endLine":654},{"startLine":657,"endLine":661},{"startLine":664,"endLine":667},{"startLine":671,"endLine":672},{"startLine":675,"endLine":676},{"startLine":679,"endLine":682},{"startLine":685,"endLine":694},{"startLine":697,"endLine":701},{"startLine":704,"endLine":705},{"startLine":708,"endLine":710},{"startLine":713,"endLine":720},{"startLine":717,"endLine":718,"kind":"comment"},{"startLine":723,"endLine":742},{"startLine":745,"endLine":746},{"startLine":749,"endLine":751},{"startLine":754,"endLine":756},{"startLine":761,"endLine":762},{"startLine":765,"endLine":786},{"startLine":790,"endLine":793},{"startLine":796,"endLine":797},{"startLine":801,"endLine":803},{"startLine":806,"endLine":812},{"startLine":815,"endLine":817},{"startLine":820,"endLine":822},{"startLine":825,"endLine":829},{"startLine":832,"endLine":838},{"startLine":841,"endLine":843},{"startLine":846,"endLine":850},{"startLine":853,"endLine":854},{"startLine":857,"endLine":858},{"startLine":861,"endLine":862},{"startLine":866,"endLine":867},{"startLine":870,"endLine":872},{"startLine":875,"endLine":877},{"startLine":880,"endLine":882},{"startLine":885,"endLine":889},{"startLine":892,"endLine":897},{"startLine":900,"endLine":901},{"startLine":904,"endLine":907},{"startLine":910,"endLine":911},{"startLine":915,"endLine":918},{"startLine":921,"endLine":922},{"startLine":925,"endLine":926},{"startLine":929,"endLine":930},{"startLine":933,"endLine":934},{"startLine":937,"endLine":947},{"startLine":938,"endLine":940},{"startLine":943,"endLine":946},{"startLine":950,"endLine":960},{"startLine":951,"endLine":953},{"startLine":956,"endLine":959},{"startLine":963,"endLine":973},{"startLine":964,"endLine":966},{"startLine":969,"endLine":972},{"startLine":976,"endLine":986},{"startLine":977,"endLine":979},{"startLine":982,"endLine":985},{"startLine":989,"endLine":1023},{"startLine":990,"endLine":994},{"startLine":997,"endLine":998},{"startLine":1001,"endLine":1004},{"startLine":1007,"endLine":1008},{"startLine":1011,"endLine":1012},{"startLine":1015,"endLine":1016},{"startLine":1019,"endLine":1022},{"startLine":1026,"endLine":1045},{"startLine":1049,"endLine":1052},{"startLine":1056,"endLine":1059},{"startLine":1062,"endLine":1083},{"startLine":1088,"endLine":1091},{"startLine":1096,"endLine":1098},{"startLine":1101,"endLine":1104},{"startLine":1108,"endLine":1111},{"startLine":1114,"endLine":1117},{"startLine":1121,"endLine":1124},{"startLine":1127,"endLine":1130},{"startLine":1134,"endLine":1137},{"startLine":1140,"endLine":1143},{"startLine":1147,"endLine":1150},{"startLine":1153,"endLine":1159},{"startLine":1162,"endLine":1164},{"startLine":1167,"endLine":1172},{"startLine":1175,"endLine":1183},{"startLine":1186,"endLine":1188},{"startLine":1191,"endLine":1193},{"startLine":1196,"endLine":1198},{"startLine":1201,"endLine":1203},{"startLine":1206,"endLine":1208},{"startLine":1211,"endLine":1213},{"startLine":1216,"endLine":1218},{"startLine":1221,"endLine":1223},{"startLine":1226,"endLine":1228},{"startLine":1231,"endLine":1233},{"startLine":1236,"endLine":1238},{"startLine":1241,"endLine":1243},{"startLine":1246,"endLine":1254},{"startLine":1247,"endLine":1249},{"startLine":1251,"endLine":1253},{"startLine":1257,"endLine":1265},{"startLine":1258,"endLine":1260},{"startLine":1262,"endLine":1264},{"startLine":1268,"endLine":1274},{"startLine":1269,"endLine":1270},{"startLine":1272,"endLine":1273},{"startLine":1277,"endLine":1283},{"startLine":1280,"endLine":1282},{"startLine":1286,"endLine":1294},{"startLine":1297,"endLine":1299}]
+=== 2 src/lib/icons/CloseIcon.svelte	folding.json
+[]
+=== 2 src/lib/icons/ErrorIcon.svelte	folding.json
+[]
+=== 2 src/lib/icons/InfoIcon.svelte	folding.json
+[]
+=== 2 src/lib/icons/SuccessIcon.svelte	folding.json
+[]
+=== 2 src/lib/icons/WarningIcon.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 2 src/routes/+page.svelte	folding.json
+[]
+=== 2 src/routes/test/+page.svelte	folding.json
+[]
+=== 2 src/routes/test/CustomIcon.svelte	folding.json
+[]
+=== 2 src/routes/test/WideDescription.svelte	folding.json
+[]
+=== 2 src/tests/MultiToasterTest.svelte	folding.json
+[]
+=== 2 src/tests/PropsToastTest.svelte	folding.json
+[]
+=== 2 src/tests/TestIcon.svelte	folding.json
+[]
+=== 2 src/tests/ToastTest.svelte	folding.json
+[]

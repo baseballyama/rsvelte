@@ -1,0 +1,25 @@
+[package]
+name = "rsvelte_svelte_editor"
+description = "What an editor shows of a Svelte component, such as where it folds, its symbols and its hovers"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+oxc_ast.workspace = true
+oxc_ast_visit.workspace = true
+oxc_span.workspace = true
+oxc_syntax = { workspace = true, features = ["to_js_string"] }
+rsvelte_markup_syntax.workspace = true
+rsvelte_kernel.workspace = true
+rsvelte_stylesheet_syntax.workspace = true
+rsvelte_svelte_syntax.workspace = true
+rsvelte_typescript_tree.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

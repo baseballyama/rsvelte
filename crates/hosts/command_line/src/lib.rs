@@ -31,6 +31,7 @@
 
 mod commands;
 mod configuration;
+mod imports;
 mod release;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -38,7 +39,7 @@ use std::process::ExitCode;
 use commands::corpus::corpus;
 use commands::run::{run_file, run_files, run_project};
 use commands::{benchmark, format, lint, performance};
-pub use release::{release, release_with};
+pub use release::{format_document, lint_document, release, release_with};
 use rsvelte_configuration_loading::LoadedConfiguration;
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_plugin_interface::{Extension, Selection};
@@ -148,7 +149,9 @@ pub fn development() -> ExitCode {
         defaults: Vec::new(),
         tool_versions: matches!(command, Some("benchmark" | "performance")),
     };
-    let (reg, tools) = match configured_registry(&config, &overrides, installation) {
+    let configured = current_directory()
+        .and_then(|here| configured_registry(&config, &overrides, installation, &here));
+    let (reg, tools) = match configured {
         Ok(configured) => configured,
         Err(error) => return usage(&error),
     };
@@ -178,15 +181,21 @@ struct Installation {
     tool_versions: bool,
 }
 
-/// Installs the plugins with their options, and returns the programs their tasks will run. Every
-/// mistake is reported here, once, not on each file.
+/// The directory a command runs in.
+fn current_directory() -> Result<PathBuf, String> {
+    std::env::current_dir().map_err(|e| format!("current directory: {e}"))
+}
+
+/// Installs the plugins with their options, as run in `directory`, and returns the programs their
+/// tasks will run. Every mistake is reported here, once, not on each file.
 fn configured_registry(
     config: &configuration::Options,
     overrides: &[(&str, &str)],
     installation: Installation,
+    directory: &Path,
 ) -> Result<(Registry, Vec<rsvelte_plugin_interface::Tool>), String> {
-    let loaded = config.load().map_err(|error| error.to_string())?;
-    install(loaded.as_ref(), overrides, installation)
+    let loaded = config.load(directory).map_err(|error| error.to_string())?;
+    install(loaded.as_ref(), overrides, installation, directory)
 }
 
 /// [`configured_registry`] with the configuration already loaded, so that one configuration can
@@ -195,6 +204,7 @@ fn install(
     loaded: Option<&(PathBuf, LoadedConfiguration)>,
     overrides: &[(&str, &str)],
     installation: Installation,
+    directory: &Path,
 ) -> Result<(Registry, Vec<rsvelte_plugin_interface::Tool>), String> {
     let functions: std::sync::Arc<dyn rsvelte_plugin_interface::FunctionResolver> = match loaded {
         Some((_, loaded)) => std::sync::Arc::clone(&loaded.functions),
@@ -218,7 +228,8 @@ fn install(
             settings.set(plugin.clone(), options.clone(), base.clone());
         }
     }
-    let here = std::env::current_dir().map_err(|e| format!("current directory: {e}"))?;
+    // What the defaults and `--options` name is found from the directory the run is in.
+    let here = directory.to_owned();
     for (plugin, options) in installation.defaults {
         if !given.iter().any(|g| g == plugin) {
             let options =
@@ -234,6 +245,7 @@ fn install(
     let mut registry = Registry::new();
     rsvelte_plugin_interface::install(&mut registry, installation.extensions, &mut settings)
         .map_err(|error| error.to_string())?;
+    imports::register(&mut registry);
     registry
         .validate_plugins()
         .map_err(|error| error.to_string())?;

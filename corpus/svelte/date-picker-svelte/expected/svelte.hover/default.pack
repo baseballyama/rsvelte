@@ -1,0 +1,170 @@
+# rsvelte pack 1
+=== 77 src/lib/DateInput.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/DatePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/lib/TimePicker.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/+layout.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 1889 src/routes/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+38:2 38:2-38:8 markdown a8665280a436c6a6
+40:1 40:1-40:12 markdown 948730f17a93de49
+41:2 41:2-41:7 markdown 893e93df97a5536c
+41:28 41:28-41:33 markdown 893e93df97a5536c
+42:2 42:2-42:13 markdown 948730f17a93de49
+44:1 44:1-44:2 markdown d23d57b2c55694f8
+44:36 44:36-44:37 markdown d23d57b2c55694f8
+46:1 46:1-46:2 markdown d23d57b2c55694f8
+46:14 46:14-46:15 markdown d23d57b2c55694f8
+47:1 47:1-47:3 markdown 88c024ceb6d93417
+48:2 48:2-48:4 markdown 2e61b345764dc70b
+48:14 48:14-48:16 markdown 2e61b345764dc70b
+49:2 49:2-49:4 markdown 2e61b345764dc70b
+49:21 49:21-49:23 markdown 2e61b345764dc70b
+50:2 50:2-50:4 markdown 2e61b345764dc70b
+50:34 50:34-50:36 markdown 2e61b345764dc70b
+51:2 51:2-51:4 markdown 2e61b345764dc70b
+54:3 54:3-54:5 markdown 2e61b345764dc70b
+55:2 55:2-55:4 markdown 2e61b345764dc70b
+55:25 55:25-55:27 markdown 2e61b345764dc70b
+56:2 56:2-56:4 markdown 88c024ceb6d93417
+58:1 58:1-58:3 markdown f4a5acdf09ec07ca
+58:4 58:4-58:6 markdown d7ab264a65702248
+58:26 58:26-58:28 markdown f4a5acdf09ec07ca
+59:1 59:1-59:4 markdown 4e6c924a2a3a23c8
+59:5 59:5-59:10 markdown 628a1473bdeda401
+59:58 59:58-59:61 markdown 4e6c924a2a3a23c8
+61:1 61:1-61:4 markdown 4a87e9ccd6f2c172
+62:1 62:1-62:6 markdown 7192e58e17b618a3
+71:2 71:2-71:4 markdown f4a5acdf09ec07ca
+71:5 71:5-71:7 markdown d7ab264a65702248
+71:31 71:31-71:33 markdown f4a5acdf09ec07ca
+74:2 74:2-74:4 markdown f4a5acdf09ec07ca
+74:5 74:5-74:7 markdown d7ab264a65702248
+74:33 74:33-74:35 markdown f4a5acdf09ec07ca
+76:2 76:2-76:5 markdown 4a87e9ccd6f2c172
+78:1 78:1-78:3 markdown f4a5acdf09ec07ca
+78:13 78:13-78:15 markdown f4a5acdf09ec07ca
+80:1 80:1-80:4 markdown 4a87e9ccd6f2c172
+80:5 80:5-80:10 markdown 628a1473bdeda401
+116:2 116:2-116:5 markdown 4a87e9ccd6f2c172
+118:1 118:1-118:6 markdown d347c7749687dae8
+127:2 127:2-127:7 markdown d347c7749687dae8
+
+=== 115 src/routes/404/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+7:2 7:2-7:8 markdown a8665280a436c6a6
+
+=== 834 src/routes/DemoDateInput.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+41:2 41:2-41:8 markdown a8665280a436c6a6
+65:2 65:2-65:17 markdown e5a9c4c38d0b481d
+65:18 65:18-65:22 markdown c3698922b32933d6
+66:3 66:3-66:5 markdown 46a983e6281f34cb
+66:6 66:6-66:11 markdown 628a1473bdeda401
+66:28 66:28-66:30 markdown 46a983e6281f34cb
+89:4 89:4-89:8 markdown c1dc2f3cd5014b5c
+89:9 89:9-89:14 markdown 7192e58e17b618a3
+89:51 89:51-89:55 markdown c1dc2f3cd5014b5c
+92:4 92:4-92:8 markdown c1dc2f3cd5014b5c
+92:9 92:9-92:14 markdown 7192e58e17b618a3
+92:54 92:54-92:57 text 738206843f219f37
+92:67 92:67-92:71 markdown c1dc2f3cd5014b5c
+95:4 95:4-95:8 markdown c1dc2f3cd5014b5c
+95:9 95:9-95:14 markdown 7192e58e17b618a3
+95:54 95:54-95:57 text 738206843f219f37
+95:64 95:64-95:68 markdown c1dc2f3cd5014b5c
+97:3 97:3-97:18 markdown e5a9c4c38d0b481d
+
+=== 871 src/routes/DemoDatePicker.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+21:2 21:2-21:8 markdown a8665280a436c6a6
+24:2 24:2-24:5 markdown 4a87e9ccd6f2c172
+24:6 24:6-24:11 markdown 628a1473bdeda401
+24:19 24:19-24:23 markdown c3698922b32933d6
+34:3 34:3-34:6 markdown 4a87e9ccd6f2c172
+35:2 35:2-35:5 markdown 4a87e9ccd6f2c172
+35:6 35:6-35:10 markdown c3698922b32933d6
+36:3 36:3-36:5 markdown 46a983e6281f34cb
+36:6 36:6-36:11 markdown 628a1473bdeda401
+36:28 36:28-36:30 markdown 46a983e6281f34cb
+49:4 49:4-49:8 markdown c1dc2f3cd5014b5c
+49:9 49:9-49:14 markdown 7192e58e17b618a3
+49:54 49:54-49:57 text 738206843f219f37
+49:67 49:67-49:71 markdown c1dc2f3cd5014b5c
+52:4 52:4-52:8 markdown c1dc2f3cd5014b5c
+52:9 52:9-52:14 markdown 7192e58e17b618a3
+52:54 52:54-52:57 text 738206843f219f37
+52:64 52:64-52:68 markdown c1dc2f3cd5014b5c
+54:3 54:3-54:6 markdown 4a87e9ccd6f2c172
+
+=== 232 src/routes/bug/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:7 markdown 600c68a0ae85886c
+7:1 7:1-7:8 markdown b928462069533b30
+9:26 9:26-9:32 markdown 600c68a0ae85886c
+
+=== 241 src/routes/bug/isdisableddate/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+15:1 15:1-15:7 markdown 600c68a0ae85886c
+16:1 16:1-16:8 markdown b928462069533b30
+18:23 18:23-18:29 markdown 600c68a0ae85886c
+
+=== 232 src/routes/bug/timeprecision/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:7 markdown 600c68a0ae85886c
+7:1 7:1-7:8 markdown b928462069533b30
+9:10 9:10-9:16 markdown 600c68a0ae85886c
+
+=== 905 src/routes/demo/+page.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:12 markdown 948730f17a93de49
+6:2 6:2-6:7 markdown 893e93df97a5536c
+6:35 6:35-6:40 markdown 893e93df97a5536c
+7:2 7:2-7:13 markdown 948730f17a93de49
+10:1 10:1-10:2 markdown ba0d23d7185bacf3
+10:3 10:3-10:5 markdown d7ab264a65702248
+10:15 10:15-10:16 markdown ba0d23d7185bacf3
+11:1 11:1-11:3 markdown b2007c53bd8a317c
+11:10 11:10-11:12 markdown b2007c53bd8a317c
+14:1 14:1-14:2 markdown ba0d23d7185bacf3
+14:3 14:3-14:5 markdown d7ab264a65702248
+14:20 14:20-14:21 markdown ba0d23d7185bacf3
+15:1 15:1-15:3 markdown f4a5acdf09ec07ca
+15:15 15:15-15:17 markdown f4a5acdf09ec07ca
+19:1 19:1-19:2 markdown ba0d23d7185bacf3
+19:3 19:3-19:5 markdown d7ab264a65702248
+19:21 19:21-19:22 markdown ba0d23d7185bacf3
+20:1 20:1-20:3 markdown f4a5acdf09ec07ca
+20:16 20:16-20:18 markdown f4a5acdf09ec07ca
+
+=== 77 src/routes/prop.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 77 src/routes/split.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+

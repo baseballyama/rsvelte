@@ -1,4 +1,4 @@
-//! Upstream's checks of the attributes `<svelte:fragment>` takes and of a component's `let:`.
+//! Upstream's checks of the attributes `<svelte:fragment>` takes and of a `let:`.
 
 use oxc_span::GetSpan;
 use rsvelte_kernel::diagnostics::Diagnostic;
@@ -32,6 +32,29 @@ pub(super) fn fragment(el: &Element, attributes: &[Attribute]) -> Result<(), Dia
             a.span,
         )
     })
+}
+
+/// Upstream's `LetDirective`: a `let:` goes on a component, an element, a `<slot>` or
+/// `<svelte:fragment>`.
+pub(super) fn placement(el: &Element, attributes: &[Attribute]) -> Result<(), Diagnostic> {
+    let allowed = el.kind.renders_component()
+        || matches!(
+            el.kind,
+            ElementKind::Regular
+                | ElementKind::Slot
+                | ElementKind::Metadata(Some(MetadataTag::Element | MetadataTag::Fragment))
+        );
+    let directive = attributes
+        .iter()
+        .find(|a| matches!(a.value, AttributeValue::Let(_)));
+    match directive {
+        Some(a) if !allowed => invalid(
+            "let_directive_invalid_placement",
+            "`let:` directive at invalid position",
+            a.span,
+        ),
+        _ => Ok(()),
+    }
 }
 
 /// A component with a `children` snippet and no text `slot` gets nothing through `let:`.

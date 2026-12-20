@@ -1,0 +1,1095 @@
+# rsvelte pack 1
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	colors.txt
+
+=== 0 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	colors.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	colors.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	colors.txt
+
+=== 0 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	colors.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	colors.txt
+
+=== 245 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	colors.txt
+9:20-9:29 0.6784313725490196 0.8470588235294118 0.9019607843137255 1	rgb(173, 216, 230)	#add8e6	hsl(195, 53%, 79%)	hwb(195 68% 10%)	lab(83.81% -10.89 -11.49)	lch(83.81% 15.82 226.53)	oklab(85.624% -0.03768 -0.03133)	oklch(85.624% 0.049 219.747)
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	colors.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	colors.txt
+
+=== 0 packages/enhanced-img/test/Input.svelte	colors.txt
+
+=== 0 packages/enhanced-img/test/Output.svelte	colors.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	colors.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	colors.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	colors.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	colors.txt
+
+=== 0 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	colors.txt
+
+=== 0 packages/kit/src/runtime/components/error.svelte	colors.txt
+
+=== 0 packages/kit/src/runtime/components/layout.svelte	colors.txt
+
+=== 0 packages/kit/src/runtime/components/root.svelte	colors.txt
+
+=== 179 packages/kit/test/apps/async/src/routes/+error.svelte	colors.txt
+26:9-26:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/async/src/routes/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/fork/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	colors.txt
+
+=== 238 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	colors.txt
+40:14-40:18 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	colors.txt
+
+=== 180 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	colors.txt
+15:21-15:24 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	colors.txt
+
+=== 179 packages/kit/test/apps/basics/src/routes/+error.svelte	colors.txt
+22:9-22:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	colors.txt
+
+=== 238 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	colors.txt
+5:20-5:23 0.8235294117647058 0.7058823529411765 0.5490196078431373 1	rgb(210, 180, 140)	#d2b48c	hsl(34, 44%, 69%)	hwb(34 55% 18%)	lab(74.97% 5.02 24.42)	lch(74.97% 24.93 78.38)	oklab(78.618% 0.01692 0.06146)	oklch(78.618% 0.06374 74.603)
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	colors.txt
+
+=== 469 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	colors.txt
+17:20-17:23 0.8235294117647058 0.7058823529411765 0.5490196078431373 1	rgb(210, 180, 140)	#d2b48c	hsl(34, 44%, 69%)	hwb(34 55% 18%)	lab(74.97% 5.02 24.42)	lch(74.97% 24.93 78.38)	oklab(78.618% 0.01692 0.06146)	oklch(78.618% 0.06374 74.603)
+28:20-28:27 1 0.4117647058823529 0.7058823529411765 1	rgb(255, 105, 180)	#ff69b4	hsl(330, 100%, 71%)	hwb(330 41% 0%)	lab(65.48% 64.25 -10.66)	lch(65.48% 65.13 350.58)	oklab(72.828% 0.19519 -0.02754)	oklch(72.828% 0.19712 351.97)
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	colors.txt
+
+=== 201 packages/kit/test/apps/basics/src/routes/css/+page.svelte	colors.txt
+19:9-19:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	colors.txt
+
+=== 199 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	colors.txt
+4:9-4:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 235 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	colors.txt
+4:9-4:15 0.5019607843137255 0 0.5019607843137255 1	rgb(128, 0, 128)	#800080	hsl(300, 100%, 25%)	hwb(300 0% 50%)	lab(29.78% 58.94 -36.5)	lch(29.78% 69.33 328.23)	oklab(42.089999999999996% 0.16474 -0.10154)	oklch(42.09% 0.19352 328.352)
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/env/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	colors.txt
+
+=== 201 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	colors.txt
+10:9-10:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	colors.txt
+
+=== 177 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	colors.txt
+4:9-4:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	colors.txt
+
+=== 201 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	colors.txt
+10:9-10:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	colors.txt
+
+=== 177 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	colors.txt
+6:9-6:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	colors.txt
+
+=== 179 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	colors.txt
+12:9-12:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	colors.txt
+
+=== 238 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	colors.txt
+5:20-5:23 0.8235294117647058 0.7058823529411765 0.5490196078431373 1	rgb(210, 180, 140)	#d2b48c	hsl(34, 44%, 69%)	hwb(34 55% 18%)	lab(74.97% 5.02 24.42)	lch(74.97% 24.93 78.38)	oklab(78.618% 0.01692 0.06146)	oklch(78.618% 0.06374 74.603)
+
+=== 0 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	colors.txt
+
+=== 235 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	colors.txt
+5:9-5:15 0.5019607843137255 0 0.5019607843137255 1	rgb(128, 0, 128)	#800080	hsl(300, 100%, 25%)	hwb(300 0% 50%)	lab(29.78% 58.94 -36.5)	lch(29.78% 69.33 328.23)	oklab(42.089999999999996% 0.16474 -0.10154)	oklch(42.09% 0.19352 328.352)
+
+=== 0 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	colors.txt
+
+=== 199 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	colors.txt
+4:9-4:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 177 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	colors.txt
+4:9-4:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/options-2/src/routes/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	colors.txt
+
+=== 179 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	colors.txt
+11:9-11:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	colors.txt
+
+=== 205 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	colors.txt
+4:20-4:25 0 0.5019607843137255 0 1	rgb(0, 128, 0)	#008000	hsl(120, 100%, 25%)	hwb(120 0% 50%)	lab(46.23% -51.7 49.9)	lch(46.23% 71.85 136.02)	oklab(51.976% -0.14032 0.10763)	oklch(51.976% 0.17685 142.511)
+
+=== 0 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	colors.txt
+
+=== 227 packages/kit/test/apps/options-3/src/routes/+layout.svelte	colors.txt
+10:9-10:13 0 0.5019607843137255 0.5019607843137255 1	rgb(0, 128, 128)	#008080	hsl(180, 100%, 25%)	hwb(180 0% 50%)	lab(48.26% -28.84 -8.48)	lch(48.26% 30.06 196.39)	oklab(54.313% -0.08965 -0.0237)	oklch(54.313% 0.09273 194.807)
+
+=== 0 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/components/Message.svelte	colors.txt
+
+=== 199 packages/kit/test/apps/options/source/components/SharedCSS.svelte	colors.txt
+6:9-6:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 0 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/error/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	colors.txt
+
+=== 179 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	colors.txt
+16:9-16:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
+
+=== 199 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	colors.txt
+4:9-4:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 199 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	colors.txt
+4:9-4:13 0 0 1 1	rgb(0, 0, 255)	#0000ff	hsl(240, 100%, 50%)	hwb(240 0% 0%)	lab(32.3% 79.2 -107.86)	lch(32.3% 133.82 306.29)	oklab(45.202999999999996% -0.03235 -0.31162)	oklch(45.203% 0.3133 264.073)
+
+=== 219 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	colors.txt
+4:9-4:13 1 0.7529411764705882 0.796078431372549 1	rgb(255, 192, 203)	#ffc0cb	hsl(350, 100%, 88%)	hwb(350 75% 0%)	lab(83.58% 24.15 3.32)	lch(83.58% 24.38 7.82)	oklab(86.773% 0.07299 0.00897)	oklch(86.773% 0.07354 7.009)
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/performance/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/slash/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/+layout.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	colors.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	colors.txt
+
+=== 0 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	colors.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	colors.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	colors.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	colors.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	colors.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	colors.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	colors.txt
+
+=== 0 packages/package/test/watch/expected/post-error.svelte	colors.txt
+
+=== 0 playgrounds/basic/src/routes/+page.svelte	colors.txt
+

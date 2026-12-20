@@ -57,7 +57,11 @@ pub struct TreeBuilder<'a> {
     unchecked_errors: Vec<SyntaxError>,
     as_acorn: Option<TypeScriptReader>,
     acorn_rejection: Option<Stop>,
+    acorn_rejection_outside_programs: Option<Stop>,
+    /// Whether the part read now is one the host keeps as text and never gives acorn.
+    unread_by_acorn: bool,
     parentheses: Vec<(oxc_span::Span, u8)>,
+    non_ecmascript_whitespace: Vec<u32>,
 }
 
 /// The tree of a part the builder just read.
@@ -108,7 +112,10 @@ impl<'a> TreeBuilder<'a> {
             unchecked_errors: Vec::new(),
             as_acorn: None,
             acorn_rejection: None,
+            acorn_rejection_outside_programs: None,
+            unread_by_acorn: false,
             parentheses: Vec::new(),
+            non_ecmascript_whitespace: Vec::new(),
         }
     }
 
@@ -120,9 +127,19 @@ impl<'a> TreeBuilder<'a> {
 
     /// Reads the parts as acorn, which the host's compiler parses with, after `typescript` reads a
     /// TypeScript part: lets pass an error where acorn reads the text, and records where acorn
-    /// first stops in syntax oxc parses, which [`crate::Tree::acorn_rejection`] reads.
+    /// first stops in syntax oxc parses, which [`crate::Tree::acorn_rejection`] and
+    /// [`crate::Tree::acorn_rejection_outside_programs`] read.
     pub const fn read_as_acorn(&mut self, typescript: TypeScriptReader) {
         self.as_acorn = Some(typescript);
+    }
+
+    /// Reads with `read` a part the host keeps as text and never gives acorn, such as a script's
+    /// `generics`: where acorn would stop in it is not recorded.
+    pub fn read_unread_by_acorn<T>(&mut self, read: impl FnOnce(&mut Self) -> T) -> T {
+        self.unread_by_acorn = true;
+        let read = read(self);
+        self.unread_by_acorn = false;
+        read
     }
 
     /// What reads a part of `source_type` before acorn, if it is TypeScript.
@@ -140,12 +157,20 @@ impl<'a> TreeBuilder<'a> {
             declarations: self.declarations,
             type_parameters: self.type_parameters,
             comments: self.comments,
-            rare: (self.acorn_rejection.is_some() || !self.parentheses.is_empty()).then(|| {
+            rare: (self.acorn_rejection.is_some()
+                || self.acorn_rejection_outside_programs.is_some()
+                || !self.parentheses.is_empty()
+                || !self.non_ecmascript_whitespace.is_empty())
+            .then(|| {
                 let mut parentheses = self.parentheses;
                 parentheses.sort_unstable_by_key(|&(span, _)| (span.start, span.end));
+                let mut non_ecmascript_whitespace = self.non_ecmascript_whitespace;
+                non_ecmascript_whitespace.sort_unstable();
                 Box::new(crate::Rare {
                     acorn_rejection: self.acorn_rejection,
+                    acorn_rejection_outside_programs: self.acorn_rejection_outside_programs,
                     parentheses,
+                    non_ecmascript_whitespace,
                 })
             }),
             unchecked: self.unchecked,

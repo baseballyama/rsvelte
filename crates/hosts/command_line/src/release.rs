@@ -11,8 +11,10 @@ use crate::{Installation, configuration, configured_registry, usage};
 
 mod combined;
 mod format;
+pub use format::format_document;
 mod help;
 mod host_lint;
+pub use host_lint::lint_document;
 mod language_server;
 mod node_configuration;
 mod version;
@@ -146,7 +148,9 @@ fn run(arguments: &[String]) -> ExitCode {
 
 /// `typecheck`.
 fn typecheck_alone(config: &configuration::Options) -> ExitCode {
-    match configured_registry(config, &[], installation(TYPECHECK)) {
+    let configured = crate::current_directory()
+        .and_then(|here| configured_registry(config, &[], installation(TYPECHECK), &here));
+    match configured {
         Ok((reg, _)) => typecheck::typecheck(&reg, TYPECHECK),
         Err(error) => usage(&error),
     }

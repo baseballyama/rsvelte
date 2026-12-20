@@ -1,0 +1,55 @@
+# rsvelte pack 1
+=== 31 examples/example-svelte/src/App.svelte	folding.json
+[{"startLine":32,"endLine":35}]
+=== 65 examples/example-svelte/src/routes/Dependencies.svelte	folding.json
+[{"startLine":146,"endLine":148},{"startLine":151,"endLine":154}]
+=== 129 examples/example-svelte/src/routes/Events.svelte	folding.json
+[{"startLine":177,"endLine":179},{"startLine":182,"endLine":185},{"startLine":188,"endLine":189},{"startLine":192,"endLine":193}]
+=== 97 examples/example-svelte/src/routes/External.svelte	folding.json
+[{"startLine":146,"endLine":148},{"startLine":151,"endLine":154},{"startLine":157,"endLine":166}]
+=== 65 examples/example-svelte/src/routes/LargeDataset.svelte	folding.json
+[{"startLine":116,"endLine":118},{"startLine":121,"endLine":124}]
+=== 65 examples/example-svelte/src/routes/Tree.svelte	folding.json
+[{"startLine":184,"endLine":186},{"startLine":189,"endLine":192}]
+=== 361 examples/example-sveltekit/src/routes/+layout.svelte	folding.json
+[{"startLine":25,"endLine":34},{"startLine":37,"endLine":38},{"startLine":41,"endLine":42},{"startLine":45,"endLine":48},{"startLine":51,"endLine":63},{"startLine":52,"endLine":53},{"startLine":56,"endLine":58},{"startLine":61,"endLine":62},{"startLine":66,"endLine":71},{"startLine":74,"endLine":76},{"startLine":79,"endLine":81},{"startLine":84,"endLine":85}]
+=== 301 packages/demo/src/routes/+layout.svelte	folding.json
+[{"startLine":45,"endLine":49},{"startLine":52,"endLine":55},{"startLine":58,"endLine":70},{"startLine":59,"endLine":60},{"startLine":63,"endLine":65},{"startLine":68,"endLine":69},{"startLine":73,"endLine":78},{"startLine":81,"endLine":83},{"startLine":86,"endLine":89},{"startLine":92,"endLine":93}]
+=== 31 packages/demo/src/routes/+page.svelte	folding.json
+[{"startLine":19,"endLine":22}]
+=== 2 packages/docs-mdsvex/src/lib/icons/CloseIcon.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/GithubIcon.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/MenuIcon.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/MoonIcon.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/lib/icons/SunIcon.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/+page.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/FeatureCard.svelte	folding.json
+[]
+=== 31 packages/docs-mdsvex/src/routes/docs/data/rows/RowsExample.svelte	folding.json
+[{"startLine":18,"endLine":19}]
+=== 61 packages/docs-mdsvex/src/routes/docs/data/rows/TreeExample.svelte	folding.json
+[{"startLine":38,"endLine":42},{"startLine":44,"endLine":48}]
+=== 2 packages/docs-mdsvex/src/routes/docs/data/tasks/TaskComponentExample.svelte	folding.json
+[]
+=== 61 packages/docs-mdsvex/src/routes/docs/data/tasks/TasksExample.svelte	folding.json
+[{"startLine":29,"endLine":30},{"startLine":32,"endLine":33}]
+=== 61 packages/docs-mdsvex/src/routes/docs/data/time-ranges/TimeRangesExample.svelte	folding.json
+[{"startLine":40,"endLine":42},{"startLine":44,"endLine":45}]
+=== 2 packages/docs-mdsvex/src/routes/docs/layout.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/docs/modules/create-tasks/CreateTasksExample.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/docs/modules/external/ExternalExample.svelte	folding.json
+[]
+=== 2 packages/docs-mdsvex/src/routes/docs/modules/table/TableExample.svelte	folding.json
+[]
+=== 91 packages/docs-mdsvex/src/routes/docs/options/layout/LayoutExample.svelte	folding.json
+[{"startLine":45,"endLine":46},{"startLine":48,"endLine":49},{"startLine":51,"endLine":52}]
+=== 97 packages/docs-mdsvex/src/routes/docs/options/zoom/ZoomExample.svelte	folding.json
+[{"startLine":111,"endLine":112},{"startLine":114,"endLine":115},{"startLine":117,"endLine":118}]

@@ -1,0 +1,283 @@
+# rsvelte pack 1
+=== 0 src/lib/AttributionControl.svelte	highlight.txt
+
+=== 0 src/lib/BackgroundLayer.svelte	highlight.txt
+
+=== 0 src/lib/CircleLayer.svelte	highlight.txt
+
+=== 0 src/lib/Control.svelte	highlight.txt
+
+=== 398 src/lib/ControlButton.svelte	highlight.txt
+33:2 33:2-33:18 3
+33:18 33:2-33:18 3
+34:4 34:4-34:11 2
+34:11 34:4-34:11 2
+34:13 34:13-34:17 2
+34:28 34:18-34:28 2
+35:4 35:4-35:10 2
+35:10 35:4-35:10 2
+35:12 35:12-35:16 2 36:11-36:15 2
+35:16 35:12-35:16 2 36:11-36:15 2
+36:4 36:4-36:9 2
+36:9 36:4-36:9 2
+36:11 35:12-35:16 2 36:11-36:15 2
+36:15 35:12-35:16 2 36:11-36:15 2
+37:4 37:4-37:15 2
+37:15 37:4-37:15 2
+37:17 37:17-37:23 2
+37:23 37:17-37:23 2
+
+=== 0 src/lib/ControlGroup.svelte	highlight.txt
+
+=== 0 src/lib/DeckGlLayer.svelte	highlight.txt
+
+=== 0 src/lib/DefaultMarker.svelte	highlight.txt
+
+=== 0 src/lib/FillExtrusionLayer.svelte	highlight.txt
+
+=== 0 src/lib/FillLayer.svelte	highlight.txt
+
+=== 0 src/lib/FullscreenControl.svelte	highlight.txt
+
+=== 0 src/lib/GeoJSON.svelte	highlight.txt
+
+=== 0 src/lib/GeolocateControl.svelte	highlight.txt
+
+=== 0 src/lib/HeatmapLayer.svelte	highlight.txt
+
+=== 0 src/lib/HillshadeLayer.svelte	highlight.txt
+
+=== 0 src/lib/ImageSource.svelte	highlight.txt
+
+=== 0 src/lib/JoinedData.svelte	highlight.txt
+
+=== 0 src/lib/Layer.svelte	highlight.txt
+
+=== 0 src/lib/LineLayer.svelte	highlight.txt
+
+=== 0 src/lib/MapEvents.svelte	highlight.txt
+
+=== 854 src/lib/MapLibre.svelte	highlight.txt
+554:2 554:2-554:13 3
+554:13 554:2-554:13 3
+555:4 555:4-555:12 2
+555:12 555:4-555:12 2
+555:14 555:14-555:22 2
+555:22 555:14-555:22 2
+556:4 556:4-556:7 2
+556:7 556:4-556:7 2
+556:9 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+556:10 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+557:4 557:4-557:10 2
+557:10 557:4-557:10 2
+557:12 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+557:13 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+558:4 558:4-558:8 2
+558:8 558:4-558:8 2
+558:10 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+558:11 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+559:4 559:4-559:9 2
+559:9 559:4-559:9 2
+559:11 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+559:12 556:9-556:10 2 557:12-557:13 2 558:10-558:11 2 559:11-559:12 2
+
+=== 0 src/lib/Marker.svelte	highlight.txt
+
+=== 0 src/lib/MarkerLayer.svelte	highlight.txt
+
+=== 0 src/lib/NavigationControl.svelte	highlight.txt
+
+=== 132 src/lib/Popup.svelte	highlight.txt
+432:2 432:2-432:31 3
+432:31 432:2-432:31 3
+433:4 433:4-433:11 2
+433:11 433:4-433:11 2
+433:13 433:13-433:16 2
+433:16 433:13-433:16 2
+
+=== 0 src/lib/RasterDEMTileSource.svelte	highlight.txt
+
+=== 0 src/lib/RasterLayer.svelte	highlight.txt
+
+=== 0 src/lib/RasterTileSource.svelte	highlight.txt
+
+=== 0 src/lib/ScaleControl.svelte	highlight.txt
+
+=== 0 src/lib/SymbolLayer.svelte	highlight.txt
+
+=== 0 src/lib/Terrain.svelte	highlight.txt
+
+=== 0 src/lib/TerrainControl.svelte	highlight.txt
+
+=== 0 src/lib/TopoJSON.svelte	highlight.txt
+
+=== 0 src/lib/VectorTileSource.svelte	highlight.txt
+
+=== 0 src/lib/ZoomRange.svelte	highlight.txt
+
+=== 0 src/routes/+layout.svelte	highlight.txt
+
+=== 0 src/routes/+page.svelte	highlight.txt
+
+=== 0 src/routes/LogoAndMenu.svelte	highlight.txt
+
+=== 0 src/routes/NavBar.svelte	highlight.txt
+
+=== 0 src/routes/examples/+layout.svelte	highlight.txt
+
+=== 0 src/routes/examples/3d_buildings/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/3d_terrain/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/ClusterPopup.svelte	highlight.txt
+
+=== 0 src/routes/examples/background/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/basic/+page.svelte	highlight.txt
+
+=== 674 src/routes/examples/changing_basemap_style/+page.svelte	highlight.txt
+127:2 127:2-127:11 3
+127:11 127:2-127:11 3
+128:4 128:4-128:11 2
+128:11 128:4-128:11 2
+128:13 128:13-128:17 2
+128:17 128:13-128:17 2
+129:4 129:4-129:18 2
+129:18 129:4-129:18 2
+129:20 129:20-129:23 2
+129:23 129:20-129:23 2
+130:4 130:4-130:7 2
+130:7 130:4-130:7 2
+130:9 130:9-130:13 2
+130:13 130:9-130:13 2
+131:4 131:4-131:11 2 136:4-136:11 2
+131:11 131:4-131:11 2 136:4-136:11 2
+131:13 131:13-131:19 2
+131:19 131:13-131:19 2
+134:2 134:2-134:18 3
+134:18 134:2-134:18 3
+135:4 135:4-135:14 2
+135:14 135:4-135:14 2
+135:16 135:16-135:26 2
+135:26 135:16-135:26 2
+136:4 131:4-131:11 2 136:4-136:11 2
+136:11 131:4-131:11 2 136:4-136:11 2
+136:13 136:13-136:17 2
+136:22 136:18-136:22 2
+
+=== 0 src/routes/examples/clusters/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/controls/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/cooperative_gestures/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/custom_marker/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/custom_marker_clusters/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/data_join/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/deckgl-arcs/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/draggable_custom_marker/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/draw/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/geojson_extrusion/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/geojson_line_layer/+page.svelte	highlight.txt
+
+=== 111 src/routes/examples/geojson_polygon/+page.svelte	highlight.txt
+89:2 89:2-89:7 3
+89:7 89:2-89:7 3
+90:4 90:4-90:25 2
+90:25 90:4-90:25 2
+90:27 90:27-90:33 2
+90:51 90:27-90:51 2
+
+=== 0 src/routes/examples/globe/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/heatmap/+page.svelte	highlight.txt
+
+=== 472 src/routes/examples/image_source/+page.svelte	highlight.txt
+58:2 58:2-58:6 3
+58:6 58:2-58:6 3
+59:4 59:4-59:9 2
+59:9 59:4-59:9 2
+59:11 59:11-59:15 2 60:12-60:16 2
+59:15 59:11-59:15 2 60:12-60:16 2
+60:4 60:4-60:10 2
+60:10 60:4-60:10 2
+60:12 59:11-59:15 2 60:12-60:16 2
+60:16 59:11-59:15 2 60:12-60:16 2
+61:4 61:4-61:17 2
+61:17 61:4-61:17 2
+61:19 61:19-61:22 2
+61:22 61:19-61:22 2
+62:4 62:4-62:11 2
+62:11 62:4-62:11 2
+62:13 62:13-62:25 2
+62:25 62:13-62:25 2
+63:4 63:4-63:20 2
+63:20 63:4-63:20 2
+63:22 63:22-63:26 2
+63:26 63:22-63:26 2
+
+=== 0 src/routes/examples/image_symbols/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/marker/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/marker_layer/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/marker_on_click/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/overlapping_layer_events/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/pmtile_source/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/popup_remote/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/raster_source/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/vector_source/+page.svelte	highlight.txt
+
+=== 0 src/routes/examples/zoom_transition/+page.svelte	highlight.txt
+
+=== 0 src/routes/tests/change_center_zoom/+page.svelte	highlight.txt
+
+=== 0 src/routes/tests/map-style-update/+page.svelte	highlight.txt
+
+=== 0 src/routes/tests/marker-class-update/+page.svelte	highlight.txt
+
+=== 0 src/routes/tests/marker-z-index/+page.svelte	highlight.txt
+
+=== 0 src/routes/tests/replace_source/+page.svelte	highlight.txt
+
+=== 0 src/routes/tests/standalone-popup/+page.svelte	highlight.txt
+
+=== 0 src/site/CodeSample.svelte	highlight.txt
+
+=== 0 src/site/components/CodeBlock.svelte	highlight.txt
+
+=== 0 src/site/components/ui/button/button.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-close.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-content.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-description.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-footer.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-header.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-overlay.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-portal.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-title.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet-trigger.svelte	highlight.txt
+
+=== 0 src/site/components/ui/sheet/sheet.svelte	highlight.txt
+

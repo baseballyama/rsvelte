@@ -1,0 +1,402 @@
+# rsvelte pack 1
+=== 0 src/components/Util/Spacer.svelte	tag-close.txt
+
+=== 142 src/routes/breakpoints.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</div>
+5:19 $0</h4>
+5:45 div>
+7:5 $0</p>
+11:4 div>
+13:5 $0</p>
+16:4 div>
+30:5 $0</p>
+31:30 $0</span>
+31:43 p>
+47:4 div>
+
+=== 272 src/routes/color.svelte	tag-close.txt
+0:8 $0</script>
+5:17 $0</h4>
+6:3 $0</p>
+8:69 $0</a>
+8:74 p>
+9:63 $0</a>
+9:73 p>
+13:70 $0</a>
+15:4 p>
+20:77 $0</a>
+22:4 p>
+26:22 $0</h5>
+28:26 $0</span>
+32:47 $0</div>
+34:22 $0</h5>
+36:26 $0</span>
+39:27 $0</h4>
+41:22 $0</h5>
+43:26 $0</span>
+45:26 $0</span>
+50:47 $0</div>
+
+=== 613 src/routes/components/buttons.svelte	tag-close.txt
+0:8 $0</script>
+11:49 $0</blockquote>
+12:5 $0</p>
+12:80 blockquote>
+15:22 $0</h6>
+16:18 $0</div>
+17:10 $0</Button>
+17:18 div>
+20:22 $0</h6>
+21:18 $0</div>
+24:3 $0</Button>
+24:11 div>
+27:22 $0</h6>
+28:18 $0</div>
+29:15 $0</Button>
+29:23 div>
+32:22 $0</h6>
+33:18 $0</div>
+34:35 $0</Button>
+34:43 div>
+58:22 $0</h6>
+59:18 $0</div>
+60:49 $0</Button>
+60:57 div>
+63:22 $0</h6>
+64:18 $0</div>
+70:3 $0</Button>
+70:11 div>
+73:22 $0</h6>
+74:18 $0</div>
+75:15 $0</Button>
+75:23 div>
+78:22 $0</h6>
+79:18 $0</div>
+80:25 $0</Button>
+80:33 div>
+83:22 $0</h6>
+83:109 $0</a>
+83:135 h6>
+84:18 $0</div>
+88:22 $0</h6>
+89:18 $0</div>
+
+=== 244 src/routes/components/cards.svelte	tag-close.txt
+0:8 $0</script>
+11:36 $0</Card.Card>
+12:20 $0</div>
+18:4 Card.Card>
+19:20 $0</div>
+21:4 Card.Card>
+22:62 $0</div>
+30:4 Card.Card>
+31:22 $0</div>
+32:21 $0</div>
+33:19 $0</Button>
+33:23 div>
+34:19 $0</Button>
+34:25 div>
+35:6 div>
+36:4 Card.Card>
+
+=== 196 src/routes/components/chips.svelte	tag-close.txt
+0:8 $0</script>
+13:22 $0</h5>
+22:18 $0</div>
+26:22 $0</h5>
+67:18 $0</div>
+71:30 $0</Snackbar>
+73:21 $0</div>
+74:60 div>
+75:4 Snackbar>
+78:31 $0</Snackbar>
+80:21 $0</div>
+81:61 div>
+82:4 Snackbar>
+
+=== 31 src/routes/components/data-tables.svelte	tag-close.txt
+0:8 $0</script>
+24:31 $0</div>
+
+=== 54 src/routes/components/date-pickers.svelte	tag-close.txt
+0:8 $0</script>
+8:5 $0</div>
+9:7 $0</small>
+9:74 div>
+
+=== 318 src/routes/components/dialogs.svelte	tag-close.txt
+0:8 $0</script>
+10:32 $0</Dialog>
+11:19 $0</h5>
+11:39 Dialog>
+12:48 $0</div>
+12:85 Dialog>
+13:22 $0</div>
+14:65 div>
+15:62 div>
+16:4 Dialog>
+19:44 $0</Dialog>
+20:19 $0</h5>
+20:71 Dialog>
+21:48 $0</div>
+21:59 Dialog>
+22:22 $0</div>
+23:61 div>
+24:60 div>
+25:4 Dialog>
+28:18 $0</div>
+29:60 div>
+32:18 $0</div>
+33:90 div>
+
+=== 64 src/routes/components/images.svelte	tag-close.txt
+0:8 $0</script>
+9:3 $0</p>
+11:69 $0</a>
+11:83 p>
+17:20 $0</div>
+
+=== 286 src/routes/components/index.svelte	tag-close.txt
+0:8 $0</script>
+5:17 $0</h4>
+7:3 $0</p>
+14:28 $0</span>
+14:125 p>
+19:24 $0</div>
+20:19 $0</Button>
+20:36 div>
+23:3 $0</p>
+25:28 $0</span>
+25:125 p>
+33:24 $0</div>
+36:13 $0</Button>
+37:4 div>
+40:3 $0</p>
+50:24 $0</div>
+54:4 div>
+57:3 $0</p>
+61:58 $0</a>
+61:65 p>
+61:117 $0</a>
+61:138 p>
+
+=== 239 src/routes/components/lists.svelte	tag-close.txt
+0:8 $0</script>
+70:5 $0</Tabs>
+74:3 $0</div>
+75:27 $0</Tab>
+86:6 div>
+87:27 $0</Tab>
+106:6 div>
+107:4 Tabs>
+110:22 $0</h6>
+112:22 $0</h6>
+115:22 $0</h6>
+121:22 $0</h6>
+123:7 $0</small>
+125:62 $0</List>
+126:27 $0</li>
+132:6 li>
+133:4 List>
+
+=== 85 src/routes/components/menus.svelte	tag-close.txt
+0:8 $0</script>
+25:7 $0</small>
+27:46 $0</Menu>
+28:24 $0</div>
+29:52 div>
+30:4 Menu>
+
+=== 16 src/routes/components/navigation-drawers.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 106 src/routes/components/progress-indicators.svelte	tag-close.txt
+0:8 $0</script>
+23:17 $0</h5>
+26:22 $0</h5>
+28:20 $0</small>
+31:22 $0</h5>
+34:22 $0</h5>
+36:20 $0</small>
+
+=== 110 src/routes/components/selection-controls.svelte	tag-close.txt
+0:8 $0</script>
+13:60 $0</blockquote>
+14:5 $0</p>
+14:59 blockquote>
+17:39 $0</h5>
+33:42 $0</h5>
+59:37 $0</h5>
+
+=== 120 src/routes/components/sliders.svelte	tag-close.txt
+0:8 $0</script>
+12:18 $0</div>
+16:4 $0</h6>
+18:7 $0</small>
+22:17 $0</h6>
+24:7 $0</small>
+28:17 $0</h6>
+30:7 $0</small>
+
+=== 530 src/routes/components/snackbars.svelte	tag-close.txt
+0:8 $0</script>
+32:57 $0</blockquote>
+33:5 $0</p>
+33:238 blockquote>
+35:19 $0</h6>
+35:30 blockquote>
+36:5 $0</p>
+36:52 blockquote>
+38:19 $0</h6>
+38:28 blockquote>
+39:5 $0</p>
+39:131 blockquote>
+43:36 $0</Snackbar>
+44:7 $0</div>
+44:25 Snackbar>
+45:21 $0</div>
+46:71 div>
+47:4 Snackbar>
+50:57 $0</Snackbar>
+51:7 $0</div>
+51:25 Snackbar>
+58:38 $0</Snackbar>
+59:7 $0</div>
+59:28 Snackbar>
+63:18 $0</div>
+66:18 div>
+68:18 $0</div>
+72:25 div>
+74:18 $0</div>
+77:87 div>
+80:17 $0</p>
+85:20 $0</Button>
+90:19 $0</Button>
+95:19 $0</Button>
+
+=== 191 src/routes/components/tabs.svelte	tag-close.txt
+0:8 $0</script>
+11:3 $0</p>
+21:63 $0</blockquote>
+26:30 $0</div>
+37:7 $0</Tabs>
+41:28 $0</div>
+42:29 $0</Tab>
+49:8 div>
+50:29 $0</Tab>
+57:8 div>
+58:29 $0</Tab>
+65:8 div>
+66:6 Tabs>
+67:4 div>
+
+=== 298 src/routes/components/text-fields.svelte	tag-close.txt
+0:8 $0</script>
+10:54 $0</blockquote>
+11:5 $0</p>
+11:49 blockquote>
+14:22 $0</h6>
+17:4 $0</h6>
+18:21 $0</p>
+19:31 $0</span>
+19:43 p>
+19:78 $0</span>
+19:84 p>
+44:22 $0</h6>
+46:22 $0</h6>
+48:22 $0</h6>
+50:22 $0</h6>
+52:22 $0</h6>
+54:22 $0</h6>
+56:22 $0</h6>
+58:22 $0</h6>
+60:22 $0</h6>
+63:22 $0</h6>
+
+=== 88 src/routes/components/tooltips.svelte	tag-close.txt
+0:8 $0</script>
+7:9 $0</Tooltip>
+8:24 $0</div>
+9:12 $0</Button>
+9:22 div>
+10:4 Tooltip>
+
+=== 31 src/routes/components/treeviews.svelte	tag-close.txt
+0:8 $0</script>
+8:7 $0</small>
+
+=== 186 src/routes/dark-mode.svelte	tag-close.txt
+0:8 $0</script>
+5:17 $0</h4>
+6:3 $0</p>
+8:73 $0</a>
+10:4 p>
+16:3 $0</p>
+18:28 $0</span>
+18:39 p>
+30:3 $0</p>
+32:28 $0</span>
+32:43 p>
+38:19 $0</div>
+49:3 $0</p>
+51:28 $0</span>
+51:45 p>
+
+=== 252 src/routes/index.svelte	tag-close.txt
+0:8 $0</script>
+4:4 $0</h2>
+5:16 $0</p>
+7:46 $0</a>
+7:60 p>
+12:44 $0</a>
+12:54 p>
+15:73 $0</a>
+17:4 p>
+19:32 $0</a>
+19:44 p>
+22:16 $0</p>
+25:34 $0</a>
+25:46 p>
+27:29 $0</a>
+27:37 p>
+30:3 $0</p>
+32:34 $0</a>
+32:48 p>
+34:60 $0</a>
+34:74 p>
+38:40 $0</h4>
+
+=== 378 src/routes/typography.svelte	tag-close.txt
+0:5 $0</div>
+1:19 $0</h4>
+1:59 div>
+2:5 $0</p>
+7:83 $0</a>
+9:6 p>
+10:4 div>
+11:53 $0</div>
+12:8 $0</h1>
+12:22 div>
+13:8 $0</h2>
+13:22 div>
+14:8 $0</h3>
+14:22 div>
+15:8 $0</h4>
+15:22 div>
+16:8 $0</h5>
+16:22 div>
+17:26 $0</h6>
+17:40 div>
+18:28 $0</div>
+18:41 div>
+19:28 $0</div>
+19:41 div>
+20:24 $0</div>
+20:33 div>
+21:24 $0</div>
+21:33 div>
+22:11 $0</small>
+22:21 div>
+23:4 div>
+

@@ -3,7 +3,7 @@
 
 use oxc_ast::ast::{Declaration, ImportDeclarationSpecifier, Statement};
 use rsvelte_kernel::diagnostics::Diagnostic;
-use rsvelte_svelte_semantic::compiler_syntax_tree::NodeKind;
+use rsvelte_svelte_semantic::compiler_syntax_tree::{AttributeValue, NodeKind};
 use rsvelte_svelte_semantic::resolve::{Resolution, TemplateScope};
 use rsvelte_svelte_semantic::warnings::{Raised, Section};
 use rsvelte_typescript_tree::{document_span, node_span};
@@ -17,6 +17,7 @@ pub(super) fn duplicates(input: &CompileInput<'_>, res: &Resolution) -> Vec<(Rai
     let mut out = Vec::new();
     instance_imports(input, res, &mut out);
     template(input, res, &mut out);
+    lets(input, res, &mut out);
     out.extend(module_import_conflict(input));
     out
 }
@@ -162,6 +163,34 @@ fn template(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, D
             };
             if let Some(at) = at {
                 out.push(raised(Section::Template, &name.name, at));
+            }
+        }
+    }
+}
+
+/// A name two `let:` directives of one element declare, at the second: its identifier, or the
+/// whole directive for a shorthand, which upstream names by the directive.
+fn lets(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, Diagnostic)>) {
+    let tree = input.component.compiler_syntax_tree;
+    let scoping = res.scoping();
+    for (identifier, element) in tree.elements() {
+        let Some(scope) = res.template_scope(TemplateScope::Let(identifier)) else {
+            continue;
+        };
+        for (name, &symbol) in scoping.get_bindings(scope) {
+            for again in scoping.symbol_redeclarations(symbol).iter().skip(1) {
+                let at = document_span(again.span);
+                let shorthand = tree.attributes(element.attributes).iter().find(|a| {
+                    matches!(a.value, AttributeValue::Let(None))
+                        && a.span.start_offset <= at.start_offset
+                        && at.end_offset <= a.span.end_offset
+                });
+                let span = shorthand.map_or(at, |a| a.span);
+                let message = format!("`{name}` has already been declared");
+                out.push((
+                    raised_in_scopes_of(Section::Template, span.start_offset),
+                    error("declaration_duplicate", &message, span),
+                ));
             }
         }
     }

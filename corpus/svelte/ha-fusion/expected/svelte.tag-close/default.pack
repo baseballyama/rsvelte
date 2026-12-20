@@ -1,0 +1,177 @@
+# rsvelte pack 1
+=== 17 src/lib/Components/CustomJs.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 73 src/lib/Components/Loader.svelte	tag-close.txt
+0:18 $0</script>
+13:54 $0</div>
+14:27 $0</svg>
+16:4 div>
+20:7 $0</style>
+
+=== 94 src/lib/Drawer/AppearanceButton.svelte	tag-close.txt
+0:18 $0</script>
+43:1 $0</button>
+44:37 $0</figure>
+46:3 button>
+48:7 $0</span>
+48:30 button>
+
+=== 108 src/lib/Drawer/CodeButton.svelte	tag-close.txt
+0:18 $0</script>
+27:1 $0</button>
+28:9 $0</figure>
+30:3 button>
+32:7 $0</span>
+34:3 button>
+37:7 $0</style>
+
+=== 214 src/lib/Drawer/SayButton.svelte	tag-close.txt
+0:18 $0</script>
+113:1 $0</button>
+114:9 $0</figure>
+116:3 button>
+121:22 $0</div>
+123:64 $0</span>
+123:69 div>
+125:8 $0</span>
+125:17 div>
+126:8 $0</span>
+126:19 div>
+128:72 $0</span>
+128:84 div>
+132:7 $0</style>
+
+=== 15 src/lib/Drawer/Separator.svelte	tag-close.txt
+2:7 $0</style>
+
+=== 81 src/lib/Drawer/SidebarButton.svelte	tag-close.txt
+0:18 $0</script>
+27:76 $0</button>
+28:9 $0</figure>
+30:3 button>
+35:7 $0</style>
+
+=== 66 src/lib/Drawer/ViewButton.svelte	tag-close.txt
+0:18 $0</script>
+54:76 $0</button>
+55:31 $0</figure>
+57:3 button>
+
+=== 45 src/lib/Main/Camera/Broken.svelte	tag-close.txt
+0:18 $0</script>
+4:5 $0</div>
+8:7 $0</style>
+
+=== 70 src/lib/Main/DragIndicator.svelte	tag-close.txt
+0:18 $0</script>
+6:89 $0</div>
+7:19 $0</div>
+9:3 div>
+12:7 $0</style>
+
+=== 315 src/lib/Modal/LightModal.svelte	tag-close.txt
+0:18 $0</script>
+126:8 $0</Modal>
+127:19 $0</h1>
+127:43 Modal>
+130:7 $0</h2>
+130:25 Modal>
+133:34 $0</div>
+144:44 div>
+160:8 div>
+162:6 Modal>
+186:6 $0</h2>
+186:25 Modal>
+192:7 $0</h2>
+194:30 $0</span>
+196:6 h2>
+197:5 Modal>
+203:7 $0</h2>
+203:32 Modal>
+207:33 $0</div>
+215:7 div>
+225:7 div>
+235:7 div>
+237:5 Modal>
+
+=== 244 src/lib/Modal/PictureElements/HelpOverlay.svelte	tag-close.txt
+0:18 $0</script>
+106:88 $0</button>
+107:24 $0</div>
+109:24 $0</div>
+110:8 $0</h2>
+110:25 div>
+111:8 $0</ul>
+113:10 $0</li>
+113:15 $0</kbd>
+113:22 li>
+113:36 ul>
+115:6 div>
+116:5 div>
+118:32 $0</button>
+120:4 div>
+121:3 button>
+124:7 $0</style>
+
+=== 160 src/lib/Settings/CustomJs.svelte	tag-close.txt
+0:18 $0</script>
+5:23 $0</div>
+6:6 $0</div>
+7:6 $0</h2>
+7:36 div>
+8:5 $0</p>
+8:11 $0</code>
+8:39 p>
+8:46 div>
+9:3 div>
+11:32 $0</div>
+13:3 div>
+18:7 $0</style>
+
+=== 148 src/lib/Settings/Logout.svelte	tag-close.txt
+0:18 $0</script>
+20:5 $0</div>
+21:7 $0</span>
+22:6 $0</h2>
+22:26 span>
+23:5 $0</p>
+23:22 span>
+24:3 div>
+33:2 $0</button>
+35:3 div>
+38:7 $0</style>
+
+=== 81 src/lib/Settings/Token.svelte	tag-close.txt
+0:18 $0</script>
+13:4 $0</h2>
+15:20 $0</p>
+17:26 $0</a>
+17:34 p>
+30:7 $0</style>
+
+=== 162 src/lib/Settings/Version.svelte	tag-close.txt
+0:18 $0</script>
+107:5 $0</div>
+108:7 $0</span>
+109:6 $0</h2>
+109:15 span>
+110:5 $0</p>
+118:77 $0</a>
+120:6 p>
+126:4 span>
+127:3 div>
+141:3 div>
+144:7 $0</style>
+
+=== 148 src/routes/+layout.svelte	tag-close.txt
+0:18 $0</script>
+9:13 $0</svelte:head>
+10:8 $0</title>
+10:16 svelte:head>
+15:8 $0</Modals>
+30:4 Modals>
+32:21 $0</div>
+34:3 Modals>
+39:7 $0</style>
+

@@ -1,0 +1,443 @@
+# rsvelte pack 1
+=== 0 apps/docs/src/components/Inspect.svelte	colors.txt
+
+=== 289 apps/docs/src/components/editor/CodeEditor.svelte	colors.txt
+85:37-85:46 0 0 0 0.1568627450980392	rgba(0, 0, 0, 0.1568627450980392)	#00000028	hsla(0, 0%, 0%, 0.1568627450980392)	hwb(0 0% 100% / 0.1568627450980392)	lab(0% 0 0 / 0.1568627450980392)	lch(0% 0 0 / 0.1568627450980392)	oklab(0% 0 0 / 0.1568627450980392)	oklch(0% 0 0 / 0.1568627450980392)
+
+=== 462 apps/docs/src/components/global-opts/GlobalOptionsList.svelte	colors.txt
+234:37-234:46 0 0 0 0.1568627450980392	rgba(0, 0, 0, 0.1568627450980392)	#00000028	hsla(0, 0%, 0%, 0.1568627450980392)	hwb(0 0% 100% / 0.1568627450980392)	lab(0% 0 0 / 0.1568627450980392)	lch(0% 0 0 / 0.1568627450980392)	oklab(0% 0 0 / 0.1568627450980392)	oklch(0% 0 0 / 0.1568627450980392)
+336:40-336:56 0 0 0 0.4	rgba(0, 0, 0, 0.4)	#00000066	hsla(0, 0%, 0%, 0.4)	hwb(0 0% 100% / 0.4)	lab(0% 0 0 / 0.4)	lch(0% 0 0 / 0.4)	oklab(0% 0 0 / 0.4)	oklch(0% 0 0 / 0.4)
+
+=== 0 apps/docs/src/components/global-opts/OptionToggleCheck.svelte	colors.txt
+
+=== 0 apps/docs/src/components/global-opts/ScrollToButton.svelte	colors.txt
+
+=== 0 apps/docs/src/components/theming/DefineTheme.svelte	colors.txt
+
+=== 229 apps/docs/src/components/theming/HexString.svelte	colors.txt
+41:13-41:20 1 0.4117647058823529 0.7058823529411765 1	rgb(255, 105, 180)	#ff69b4	hsl(330, 100%, 71%)	hwb(330 41% 0%)	lab(65.48% 64.25 -10.66)	lch(65.48% 65.13 350.58)	oklab(72.828% 0.19519 -0.02754)	oklch(72.828% 0.19712 351.97)
+
+=== 0 apps/docs/src/components/theming/Theming.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/BasicEditable.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/BuiltIns.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/Classes.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/EmbedMedia.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/Functions.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/Generic.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/GettersAndSetters.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/GettingStarted.svelte	colors.txt
+
+=== 1096 apps/docs/src/examples/HTMLElements.svelte	colors.txt
+87:22-87:31 0.37254901960784315 0.6196078431372549 0.6274509803921569 1	rgb(95, 158, 160)	#5f9ea0	hsl(182, 25%, 50%)	hwb(182 37% 37%)	lab(61.15% -19.68 -7.43)	lch(61.15% 21.03 200.68)	oklab(65.769% -0.06172 -0.02049)	oklch(65.769% 0.06503 198.362)
+104:24-104:28 1 0.7529411764705882 0.796078431372549 1	rgb(255, 192, 203)	#ffc0cb	hsl(350, 100%, 88%)	hwb(350 75% 0%)	lab(83.58% 24.15 3.32)	lch(83.58% 24.38 7.82)	oklab(86.773% 0.07299 0.00897)	oklch(86.773% 0.07354 7.009)
+105:13-105:18 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+109:24-109:33 0.6784313725490196 0.8470588235294118 0.9019607843137255 1	rgb(173, 216, 230)	#add8e6	hsl(195, 53%, 79%)	hwb(195 68% 10%)	lab(83.81% -10.89 -11.49)	lch(83.81% 15.82 226.53)	oklab(85.624% -0.03768 -0.03133)	oklch(85.624% 0.049 219.747)
+110:13-110:18 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+115:13-115:18 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 apps/docs/src/examples/Iterators.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/KeyboardNavDemo.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/PackageInfo.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/Promises.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/Stores.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/Themes.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/config/Animation.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/config/ExpandLevel.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/config/PreviewSettings.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/config/RenderIf.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/config/VisibilityToggles.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/custom/AdvancedExample.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/custom/CustomNumber.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/custom/ErrorHandling.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/custom/ErrorOnHover.svelte	colors.txt
+
+=== 0 apps/docs/src/examples/custom/ExpandableNumber.svelte	colors.txt
+
+=== 229 apps/docs/src/examples/custom/HexString.svelte	colors.txt
+35:13-35:20 1 0.4117647058823529 0.7058823529411765 1	rgb(255, 105, 180)	#ff69b4	hsl(330, 100%, 71%)	hwb(330 41% 0%)	lab(65.48% 64.25 -10.66)	lch(65.48% 65.13 350.58)	oklab(72.828% 0.19519 -0.02754)	oklch(72.828% 0.19712 351.97)
+
+=== 0 apps/docs/src/examples/custom/MinimalExample.svelte	colors.txt
+
+=== 1246 apps/docs/src/examples/panel/PanelExample.svelte	colors.txt
+163:22-163:38 0.3686274509803922 0.32941176470588235 0.41568627450980394 1	rgb(94, 84, 106)	#5e546a	hsl(267, 12%, 37%)	hwb(267 33% 58%)	lab(37.41% 8.84 -11.14)	lch(37.41% 14.23 308.43)	oklab(46.381% 0.02163 -0.03026)	oklch(46.381% 0.03719 305.56)
+168:11-168:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+200:13-200:29 0.6666666666666666 0.11764705882352941 0.11764705882352941 1	rgb(170, 30, 30)	#aa1e1e	hsl(0, 70%, 39%)	hwb(0 12% 33%)	lab(37.06% 54.54 37.3)	lch(37.06% 66.07 34.37)	oklab(47.849000000000004% 0.15613 0.07957)	oklch(47.849% 0.17524 27.005)
+217:22-217:26 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+219:11-219:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+230:22-230:40 0.7058823529411765 0.9411764705882353 0.39215686274509803 1	rgb(180, 240, 100)	#b4f064	hsl(86, 82%, 67%)	hwb(86 39% 6%)	lab(88.42% -40.41 60.27)	lch(88.42% 72.57 123.84)	oklab(88.63600000000001% -0.11374 0.1402)	oklch(88.636% 0.18054 129.051)
+
+=== 1246 apps/docs/src/examples/panel/Todo.svelte	colors.txt
+151:11-151:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+164:22-164:38 0.3686274509803922 0.32941176470588235 0.41568627450980394 1	rgb(94, 84, 106)	#5e546a	hsl(267, 12%, 37%)	hwb(267 33% 58%)	lab(37.41% 8.84 -11.14)	lch(37.41% 14.23 308.43)	oklab(46.381% 0.02163 -0.03026)	oklch(46.381% 0.03719 305.56)
+184:13-184:29 0.6666666666666666 0.11764705882352941 0.11764705882352941 1	rgb(170, 30, 30)	#aa1e1e	hsl(0, 70%, 39%)	hwb(0 12% 33%)	lab(37.06% 54.54 37.3)	lch(37.06% 66.07 34.37)	oklab(47.849000000000004% 0.15613 0.07957)	oklch(47.849% 0.17524 27.005)
+201:22-201:26 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+203:11-203:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+214:22-214:40 0.7058823529411765 0.9411764705882353 0.39215686274509803 1	rgb(180, 240, 100)	#b4f064	hsl(86, 82%, 67%)	hwb(86 39% 6%)	lab(88.42% -40.41 60.27)	lch(88.42% 72.57 123.84)	oklab(88.63600000000001% -0.11374 0.1402)	oklch(88.636% 0.18054 129.051)
+
+=== 0 apps/docs/src/examples/search/Narrowing.svelte	colors.txt
+
+=== 259 apps/docs/src/examples/values/ConfiguredExample.svelte	colors.txt
+44:22-44:29 0.11764705882352941 0.17254901960784313 0.24313725490196078 1	rgb(30, 44, 62)	#1e2c3e	hsl(214, 35%, 18%)	hwb(214 12% 76%)	lab(17.58% 0.01 -13.27)	lch(17.58% 13.27 270.05)	oklab(28.927000000000003% -0.00987 -0.03703)	oklch(28.927% 0.03832 255.068)
+
+=== 0 apps/docs/src/examples/values/MinimalExampleValues.svelte	colors.txt
+
+=== 259 packages/svelte/src/doclib/Ace.svelte	colors.txt
+82:22-82:29 0.11764705882352941 0.17254901960784313 0.24313725490196078 1	rgb(30, 44, 62)	#1e2c3e	hsl(214, 35%, 18%)	hwb(214 12% 76%)	lab(17.58% 0.01 -13.27)	lch(17.58% 13.27 270.05)	oklab(28.927000000000003% -0.00987 -0.03703)	oklch(28.927% 0.03832 255.068)
+
+=== 0 packages/svelte/src/doclib/Code.svelte	colors.txt
+
+=== 4253 packages/svelte/src/doclib/DocSearch.svelte	colors.txt
+34:38-34:58 0.03529411764705882 0.0392156862745098 0.06666666666666667 0.8	rgba(9, 10, 17, 0.8)	#090a11cc	hsla(233, 31%, 5%, 0.8)	hwb(233 4% 93% / 0.8)	lab(2.85% 0.92 -3.3 / 0.8)	lch(2.85% 3.42 285.53 / 0.8)	oklab(14.734% 0.00208 -0.01511 / 0.8)	oklch(14.734% 0.01526 277.84 / 0.8)
+36:48-36:55 0.17254901960784313 0.1803921568627451 0.25098039215686274 1	rgb(44, 46, 64)	#2c2e40	hsl(234, 19%, 21%)	hwb(234 17% 75%)	lab(19.47% 4.07 -11.62)	lch(19.47% 12.32 289.32)	oklab(30.729% 0.0053 -0.03209)	oklch(30.729% 0.03252 279.372)
+36:69-36:76 0 0.011764705882352941 0.03529411764705882 1	rgb(0, 3, 9)	#000309	hsl(220, 100%, 2%)	hwb(220 0% 96%)	lab(0.77% 0.05 -2.55)	lch(0.77% 2.55 271.13)	oklab(9.452% -0.00959 -0.02335)	oklch(9.452% 0.02525 247.674)
+38:44-38:48 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+39:27-39:34 0.7450980392156863 0.7647058823529411 0.788235294117647 1	rgb(190, 195, 201)	#bec3c9	hsl(213, 9%, 77%)	hwb(213 75% 21%)	lab(78.57% -0.57 -3.61)	lch(78.57% 3.66 260.97)	oklab(81.506% -0.00297 -0.00972)	oklch(81.506% 0.01016 252.998)
+41:32-41:39 0.03529411764705882 0.0392156862745098 0.06666666666666667 1	rgb(9, 10, 17)	#090a11	hsl(233, 31%, 5%)	hwb(233 4% 93%)	lab(2.85% 0.92 -3.3)	lch(2.85% 3.42 285.53)	oklab(14.734% 0.00208 -0.01511)	oklch(14.734% 0.01526 277.84)
+42:56-42:63 0.33725490196078434 0.34509803921568627 0.4470588235294118 1	rgb(86, 88, 114)	#565872	hsl(236, 14%, 39%)	hwb(236 34% 55%)	lab(38.15% 5.47 -15.04)	lch(38.15% 16 289.99)	oklab(46.883% 0.00818 -0.0413)	oklch(46.883% 0.04211 281.197)
+42:65-42:72 0.19215686274509805 0.20784313725490197 0.3568627450980392 1	rgb(49, 53, 91)	#31355b	hsl(234, 30%, 27%)	hwb(234 19% 64%)	lab(23.52% 9.57 -23.36)	lch(23.52% 25.25 292.26)	oklab(34.429% 0.00896 -0.06583)	oklch(34.429% 0.06644 277.748)
+43:45-43:52 0.1568627450980392 0.17647058823529413 0.3333333333333333 1	rgb(40, 45, 85)	#282d55	hsl(233, 36%, 25%)	hwb(233 16% 67%)	lab(19.98% 10.52 -25.05)	lch(19.98% 27.17 292.78)	oklab(31.413000000000004% 0.00761 -0.07104)	oklch(31.413% 0.07144 276.115)
+43:72-43:79 0.3176470588235294 0.3411764705882353 0.49019607843137253 1	rgb(81, 87, 125)	#51577d	hsl(232, 21%, 40%)	hwb(232 32% 51%)	lab(37.93% 7.5 -22.19)	lch(37.93% 23.42 288.68)	oklab(46.762% 0.00738 -0.06173)	oklch(46.762% 0.06217 276.818)
+44:18-44:36 0.011764705882352941 0.01568627450980392 0.03529411764705882 0.3	rgba(3, 4, 9, 0.3)	#0304094d	hsla(230, 50%, 2%, 0.3)	hwb(230 1% 96% / 0.3)	lab(1.14% 0.43 -1.99 / 0.3)	lch(1.14% 2.03 282.34 / 0.3)	oklab(10.853% 0.00043 -0.01584 / 0.3)	oklch(10.853% 0.01585 271.561 / 0.3)
+45:53-45:60 0.1568627450980392 0.17647058823529413 0.3333333333333333 1	rgb(40, 45, 85)	#282d55	hsl(233, 36%, 25%)	hwb(233 16% 67%)	lab(19.98% 10.52 -25.05)	lch(19.98% 27.17 292.78)	oklab(31.413000000000004% 0.00761 -0.07104)	oklch(31.413% 0.07144 276.115)
+45:80-45:87 0.3176470588235294 0.3411764705882353 0.49019607843137253 1	rgb(81, 87, 125)	#51577d	hsl(232, 21%, 40%)	hwb(232 32% 51%)	lab(37.93% 7.5 -22.19)	lch(37.93% 23.42 288.68)	oklab(46.762% 0.00738 -0.06173)	oklch(46.762% 0.06217 276.818)
+46:18-46:27 0.011764705882352941 0.01568627450980392 0.03529411764705882 0.30196078431372547	rgba(3, 4, 9, 0.30196078431372547)	#0304094d	hsla(230, 50%, 2%, 0.30196078431372547)	hwb(230 1% 96% / 0.30196078431372547)	lab(1.14% 0.43 -1.99 / 0.30196078431372547)	lch(1.14% 2.03 282.34 / 0.30196078431372547)	oklab(10.853% 0.00043 -0.01584 / 0.30196078431372547)	oklch(10.853% 0.01585 271.561 / 0.30196078431372547)
+47:35-47:42 0.11764705882352941 0.12941176470588237 0.21176470588235294 1	rgb(30, 33, 54)	#1e2136	hsl(233, 29%, 16%)	hwb(233 12% 79%)	lab(13.41% 5.13 -14.14)	lch(13.41% 15.05 289.94)	oklab(25.545% 0.00484 -0.03956)	oklch(25.545% 0.03986 276.977)
+48:47-48:69 0.28627450980392155 0.2980392156862745 0.41568627450980394 0.5	rgba(73, 76, 106, 0.5)	#494c6a80	hsla(235, 18%, 35%, 0.5)	hwb(235 29% 58% / 0.5)	lab(33.19% 6.48 -17.76 / 0.5)	lch(33.19% 18.91 290.05 / 0.5)	oklab(42.644999999999996% 0.00835 -0.04918 / 0.5)	oklch(42.645% 0.04989 279.632 / 0.5)
+49:19-49:37 0 0 0 0.2	rgba(0, 0, 0, 0.2)	#00000033	hsla(0, 0%, 0%, 0.2)	hwb(0 0% 100% / 0.2)	lab(0% 0 0 / 0.2)	lch(0% 0 0 / 0.2)	oklab(0% 0 0 / 0.2)	oklch(0% 0 0 / 0.2)
+
+=== 0 packages/svelte/src/doclib/Editor.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/Stack.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/AllTypes.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/BasicEditable.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/Classes.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/ConfiguredExample.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/EmbedMedia.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/Functions.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/GettersAndSetters.svelte	colors.txt
+
+=== 965 packages/svelte/src/doclib/examples/HTMLElements.svelte	colors.txt
+85:22-85:31 0.37254901960784315 0.6196078431372549 0.6274509803921569 1	rgb(95, 158, 160)	#5f9ea0	hsl(182, 25%, 50%)	hwb(182 37% 37%)	lab(61.15% -19.68 -7.43)	lch(61.15% 21.03 200.68)	oklab(65.769% -0.06172 -0.02049)	oklch(65.769% 0.06503 198.362)
+94:24-94:28 1 0.7529411764705882 0.796078431372549 1	rgb(255, 192, 203)	#ffc0cb	hsl(350, 100%, 88%)	hwb(350 75% 0%)	lab(83.58% 24.15 3.32)	lch(83.58% 24.38 7.82)	oklab(86.773% 0.07299 0.00897)	oklch(86.773% 0.07354 7.009)
+95:13-95:18 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+99:24-99:33 0.6784313725490196 0.8470588235294118 0.9019607843137255 1	rgb(173, 216, 230)	#add8e6	hsl(195, 53%, 79%)	hwb(195 68% 10%)	lab(83.81% -10.89 -11.49)	lch(83.81% 15.82 226.53)	oklab(85.624% -0.03768 -0.03133)	oklch(85.624% 0.049 219.747)
+100:13-100:18 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 packages/svelte/src/doclib/examples/Iterators.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/MapAndSet.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/MinimalExample.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/MinimalExampleValues.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/MultiCode.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/MultiLineStrings.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/Other.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/Promises.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/Stores.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/SymbolKeys.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/examples/Urls.svelte	colors.txt
+
+=== 0 packages/svelte/src/doclib/icons/Copy.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/CollapseStateProvider.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/CustomExpandable.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/CustomLine.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/Inspect.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/InspectOptionsProvider.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/InspectValues.svelte	colors.txt
+
+=== 567 packages/svelte/src/lib/Panel.svelte	colors.txt
+555:63-555:68 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+597:69-597:92 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+609:68-609:91 1 1 1 0.1	rgba(255, 255, 255, 0.1)	#ffffff1a	hsla(0, 0%, 100%, 0.1)	hwb(0 100% 0% / 0.1)	lab(100% 0.01 -0.01 / 0.1)	lch(100% 0.01 296.81 / 0.1)	oklab(100% 0 -0.00011 / 0.1)	oklch(100% 0.00011 271.152 / 0.1)
+
+=== 0 packages/svelte/src/lib/PanelToolbar.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/PanelValue.svelte	colors.txt
+
+=== 175 packages/svelte/src/lib/Resize.svelte	colors.txt
+113:24-113:29 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 packages/svelte/src/lib/Wrapper.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/ArrayView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Bullet.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/ClassView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/CollapseButton.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Count.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/DateView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Default.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/DevOnly.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Entry.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/ErrorView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Expandable.svelte	colors.txt
+
+=== 906 packages/svelte/src/lib/components/FunctionBody.svelte	colors.txt
+65:53-65:59 0.5019607843137255 0 0.5019607843137255 1	rgb(128, 0, 128)	#800080	hsl(300, 100%, 25%)	hwb(300 0% 50%)	lab(29.78% 58.94 -36.5)	lch(29.78% 69.33 328.23)	oklab(42.089999999999996% 0.16474 -0.10154)	oklch(42.09% 0.19352 328.352)
+81:59-81:64 0 0.5019607843137255 0 1	rgb(0, 128, 0)	#008000	hsl(120, 100%, 25%)	hwb(120 0% 50%)	lab(46.23% -51.7 49.9)	lch(46.23% 71.85 136.02)	oklab(51.976% -0.14032 0.10763)	oklch(51.976% 0.17685 142.511)
+102:56-102:62 1 0.6470588235294118 0 1	rgb(255, 165, 0)	#ffa500	hsl(39, 100%, 50%)	hwb(39 0% 0%)	lab(74.93% 23.94 78.96)	lch(74.93% 82.5 73.14)	oklab(79.268% 0.0566 0.16132)	oklch(79.268% 0.17097 70.665)
+106:58-106:68 0.5647058823529412 0.9333333333333333 0.5647058823529412 1	rgb(144, 238, 144)	#90ee90	hsl(120, 73%, 75%)	hwb(120 56% 7%)	lab(86.55% -46.33 36.94)	lch(86.55% 59.26 141.43)	oklab(86.80099999999999% -0.1262 0.0913)	oklch(86.801% 0.15576 144.118)
+
+=== 0 packages/svelte/src/lib/components/FunctionView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/GetterSetter.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLImageElementView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLValue.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLViewFull.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/HTMLViewSimple.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Highlight.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Input.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/InspectErrorView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/IteratorView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Key.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/MapEntryView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/MapView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Node.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/NodeActionButton.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/NodeIconButton.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/NodeNote.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/ObjectView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/OneLineView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Options.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Preview.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/PromiseView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/PropertyList.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/RegexpView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Row.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Search.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Select.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/SetView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/StringValue.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/StringView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/SvelteStoreView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Tools.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/Type.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/TypedArrayView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/URLSearchParamsView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/URLView.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/AndOrIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/Caret.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/CircleSolid.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/ClipBoardIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/CloseIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/Console.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/ExpandCollapseIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/Fullscreen.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/FullscreenExit.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/LinkIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/OpacityIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/PanelValueIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/ResetResizeIcon.svelte	colors.txt
+
+=== 0 packages/svelte/src/lib/components/icons/SearchIcon.svelte	colors.txt
+
+=== 245 packages/svelte/src/routes/(app)/+layout.svelte	colors.txt
+430:11-430:18 0.9803921568627451 0.9803921568627451 0.9803921568627451 1	rgb(250, 250, 250)	#fafafa	hsl(0, 0%, 98%)	hwb(0 98% 2%)	lab(98.27% 0.01 -0.01)	lch(98.27% 0.01 296.81)	oklab(98.51100000000001% 0 -0.00011)	oklch(98.511% 0.00011 271.152)
+
+=== 0 packages/svelte/src/routes/(app)/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/Expandroute.svelte	colors.txt
+
+=== 366 packages/svelte/src/routes/(app)/GlobalOptions.svelte	colors.txt
+194:22-194:29 0.7058823529411765 0.8313725490196079 0.3333333333333333 1	rgb(180, 212, 85)	#b4d455	hsl(75, 60%, 58%)	hwb(75 33% 17%)	lab(80.43% -28.84 57.8)	lch(80.43% 64.6 116.52)	oklab(82.138% -0.08294 0.1333)	oklch(82.138% 0.157 121.891)
+195:11-195:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 1021 packages/svelte/src/routes/(app)/ToggleButton.svelte	colors.txt
+29:23-29:30 0.7058823529411765 0.8313725490196079 0.3333333333333333 1	rgb(180, 212, 85)	#b4d455	hsl(75, 60%, 58%)	hwb(75 33% 17%)	lab(80.43% -28.84 57.8)	lch(80.43% 64.6 116.52)	oklab(82.138% -0.08294 0.1333)	oklch(82.138% 0.157 121.891)
+43:23-43:32 0.6784313725490196 0.8470588235294118 0.9019607843137255 1	rgb(173, 216, 230)	#add8e6	hsl(195, 53%, 79%)	hwb(195 68% 10%)	lab(83.81% -10.89 -11.49)	lch(83.81% 15.82 226.53)	oklab(85.624% -0.03768 -0.03133)	oklch(85.624% 0.049 219.747)
+49:11-49:16 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+53:22-53:29 0.7058823529411765 0.8313725490196079 0.3333333333333333 1	rgb(180, 212, 85)	#b4d455	hsl(75, 60%, 58%)	hwb(75 33% 17%)	lab(80.43% -28.84 57.8)	lch(80.43% 64.6 116.52)	oklab(82.138% -0.08294 0.1333)	oklch(82.138% 0.157 121.891)
+54:11-54:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 0 packages/svelte/src/routes/(app)/docs/+layout.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/[...file]/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/functions/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/functions/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/types/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/types/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/docs/variables/[slug]/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/playground/[...example]/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/+layout.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/CustomNumber.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/ErrorOnHover.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/custom/ExpandableNumber.svelte	colors.txt
+
+=== 229 packages/svelte/src/routes/(app)/reference/custom/HexString.svelte	colors.txt
+41:13-41:20 1 0.4117647058823529 0.7058823529411765 1	rgb(255, 105, 180)	#ff69b4	hsl(330, 100%, 71%)	hwb(330 41% 0%)	lab(65.48% 64.25 -10.66)	lch(65.48% 65.13 350.58)	oklab(72.828% 0.19519 -0.02754)	oklch(72.828% 0.19712 351.97)
+
+=== 0 packages/svelte/src/routes/(app)/reference/examples/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/getting-started/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/reference/panel/+page.svelte	colors.txt
+
+=== 368 packages/svelte/src/routes/(app)/reference/panel/PanelExample.svelte	colors.txt
+17:22-17:38 0.3686274509803922 0.32941176470588235 0.41568627450980394 1	rgb(94, 84, 106)	#5e546a	hsl(267, 12%, 37%)	hwb(267 33% 58%)	lab(37.41% 8.84 -11.14)	lch(37.41% 14.23 308.43)	oklab(46.381% 0.02163 -0.03026)	oklch(46.381% 0.03719 305.56)
+22:11-22:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+
+=== 874 packages/svelte/src/routes/(app)/reference/panel/Todo.svelte	colors.txt
+156:22-156:26 0.9333333333333333 0.9333333333333333 0.9333333333333333 1	rgb(238, 238, 238)	#eeeeee	hsl(0, 0%, 93%)	hwb(0 93% 7%)	lab(94.1% 0 -0.01)	lch(94.1% 0.01 296.81)	oklab(94.91199999999999% 0 -0.00011)	oklch(94.912% 0.00011 271.152)
+158:11-158:16 0 0 0 1	rgb(0, 0, 0)	#000000	hsl(0, 0%, 0%)	hwb(0 0% 100%)	lab(0% 0 0)	lch(0% 0 0)	oklab(0% 0 0)	oklch(0% 0 0)
+169:22-169:40 0.7058823529411765 0.9411764705882353 0.39215686274509803 1	rgb(180, 240, 100)	#b4f064	hsl(86, 82%, 67%)	hwb(86 39% 6%)	lab(88.42% -40.41 60.27)	lch(88.42% 72.57 123.84)	oklab(88.63600000000001% -0.11374 0.1402)	oklch(88.636% 0.18054 129.051)
+181:11-181:27 0.6666666666666666 0.11764705882352941 0.11764705882352941 1	rgb(170, 30, 30)	#aa1e1e	hsl(0, 70%, 39%)	hwb(0 12% 33%)	lab(37.06% 54.54 37.3)	lch(37.06% 66.07 34.37)	oklab(47.849000000000004% 0.15613 0.07957)	oklch(47.849% 0.17524 27.005)
+
+=== 0 packages/svelte/src/routes/(app)/reference/values/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/releases/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/alltypes/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/expand/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/global/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/plain/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/screenshot/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/search/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/testing/with-options/+page.svelte	colors.txt
+
+=== 175 packages/svelte/src/routes/(app)/theming/define/+page.svelte	colors.txt
+355:23-355:28 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 packages/svelte/src/routes/(app)/theming/define/HueRotate.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/theming/define/Theming.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/theming/themes/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/theming/vars/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/usage/hotkeys/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/(app)/usage/search/+page.svelte	colors.txt
+
+=== 171 packages/svelte/src/routes/(nostyles)/nostyles/+layout.svelte	colors.txt
+8:22-8:27 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 packages/svelte/src/routes/(nostyles)/nostyles/+page.svelte	colors.txt
+
+=== 0 packages/svelte/src/routes/+layout.svelte	colors.txt
+

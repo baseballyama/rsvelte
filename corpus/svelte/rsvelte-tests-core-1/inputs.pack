@@ -9574,6 +9574,14 @@ let count = $state<number>(0);
 
 <button onclick={() => count++}>{count}</button>
 
+=== 141 compiler/phases/phase3_transform/client/tests/projected_typescript_assertion_update_falls_back/e81a4ba003b5c5ce.svelte	svelte	runes	runes
+<script lang="ts">
+let count: number = $state(0);
+function increment() { count!++; }
+</script>
+
+<button onclick={increment}>{count}</button>
+
 === 112 compiler/phases/phase3_transform/client/tests/projected_typescript_semantic_assignment_falls_back/ddcc01e070830ba4.svelte	svelte	runes	runes
 <script lang="ts">
 let next: number = 1;
@@ -12154,24 +12162,6 @@ div {
 <div class="test" id="main">Content</div>
 === 60 compiler/tests/diagnostic_locates_default_slot_content_conflict/4b834b21886cb0b9.svelte	svelte	runes	rejected
 <Component><div slot="default" /><p>implicit</p></Component>
-=== 121 compiler/tests/diagnostic_locates_dollar_binding_declarations/006355ef73142e17.svelte	svelte	runes	rejected
-<svelte:options runes={false} />
-
-<script>
-	function ok($) {}
-	function ok2() {
-		let $;
-	}
-
-	// error
-	let $;
-</script>
-
-=== 53 compiler/tests/diagnostic_locates_dollar_binding_imports/d9fbfc9cb461187b.svelte	svelte	runes	rejected
-<script>
-	import { $ } from './somewhere';
-</script>
-
 === 68 compiler/tests/diagnostic_locates_duplicate_component_slot_attributes/e5280b1a65fd62b7.svelte	svelte	runes	rejected
 <Component><div slot="content" /><span slot="content" /></Component>
 === 15 compiler/tests/diagnostic_locates_invalid_svelte_self/ddd277fa500214de.svelte	svelte	runes	rejected
@@ -12184,66 +12174,6 @@ div {
 <div a="1" a="2"></div>
 === 42 compiler/tests/diagnostic_span_is_a_utf16_position_not_a_byte_offset/600ba409dcdc125e.svelte	svelte	runes	rejected
 <!-- ééééé --><div a="1" a="2"></div>
-=== 61 compiler/tests/diagnostics_locate_global_css_validation_nodes/78ba1da507b27d53.svelte	svelte	runes	rejected
-<style>
-	/* invalid */
-	:is(:global) { color: red }
-</style>
-
-=== 106 compiler/tests/diagnostics_locate_global_css_validation_nodes/a6ad980048d214df.svelte	svelte	runes	rejected
-<style>
-	/* ok */
-	div :global.x {
-		color: red;
-	}
-
-	/* not ok */
-	:global.x {
-		color: red;
-	}
-</style>
-
-=== 106 compiler/tests/diagnostics_locate_global_css_validation_nodes/aa386de067c642e6.svelte	svelte	runes	rejected
-<style>
-	/* ok */
-	div :global.x {
-		color: red;
-	}
-
-	/* not ok */
-	.x:global {
-		color: red;
-	}
-</style>
-
-=== 133 compiler/tests/diagnostics_locate_global_css_validation_nodes/c091945fafbacfc1.svelte	svelte	runes	rejected
-<style>
-	/* ok */
-	.x :global {
-		color: red;
-	}
-
-	:global .y {
-		color: red;
-	}
-
-	/* not ok */
-	:global {
-		color: red;
-	}
-</style>
-
-=== 78 compiler/tests/diagnostics_locate_global_css_validation_nodes/f0bea7f51d3ad2b0.svelte	svelte	runes	rejected
-<style>
-	/* ok */
-	.x :global {
-	}
-
-	/* not ok */
-	.x > :global {
-	}
-</style>
-
 === 48 compiler/tests/dollar_import_diagnostic_uses_the_imported_identifier/22cf7bd0b1ec7220.svelte	svelte	runes	rejected
 <script>
 	import { $ } from './store';
@@ -15988,10 +15918,6 @@ ns| { color: red; }
 <style>
 	a:-moz-x
 		color: red
-</style>
-=== 33 css_sass_error_position/content_that_forms_no_rule_at_all_still_reports_at_the_block_end/27754a3a62db163d.svelte	svelte	runes	rejected
-<style>
-	this is not css
 </style>
 === 52 css_sass_error_position/unprocessed_indented_sass_errors_after_the_first_property_colon/b00e59ebc1ef01f6.svelte	svelte	runes	rejected
 <style lang="sass">

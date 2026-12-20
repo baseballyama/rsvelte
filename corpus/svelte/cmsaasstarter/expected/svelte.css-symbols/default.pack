@@ -1,0 +1,67 @@
+# rsvelte pack 1
+=== 2 src/routes/(admin)/account/(menu)/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/billing/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/change_email/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/change_email_subscription/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/change_password/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/delete_account/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/edit_profile/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/reset_password/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/create_profile/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/select_plan/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(admin)/account/sign_out/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/blog/(posts)/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/blog/(posts)/awesome_post/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/blog/(posts)/how_we_built_our_41kb_saas_website/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/blog/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/contact_us/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/login/+layout.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/login/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/login/current_password_error/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/login/forgot_password/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/login/sign_in/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/login/sign_up/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/pricing/+page.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/pricing/pricing_module.svelte	symbols.json
+[]
+=== 2 src/routes/(marketing)/search/+page.svelte	symbols.json
+[]
+=== 2 src/routes/+error.svelte	symbols.json
+[]
+=== 2 src/routes/+layout.svelte	symbols.json
+[]

@@ -1,0 +1,1343 @@
+# rsvelte pack 1
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/accordion/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/headline.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/lead.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/toolbar.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/app-bar/anatomy/trail.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/fallback.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/image.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/avatar/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/autoplay-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/next-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/prev-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/progress-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/carousel/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/collapsible/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/clear-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group-label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/positioner.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/combobox/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/month-select.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/next-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/positioner.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/preset-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/prev-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/range-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-body.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-cell.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-head.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-header.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table-row.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/table.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/view.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/date-picker/anatomy/year-select.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/backdrop.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/close-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/description.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/positioner.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/title.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/dialog/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/clear-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/dropzone.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/hidden-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-delete-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-name.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item-size-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/file-upload/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/body.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/close-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/drag-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/header.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/positioner.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/resize-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/stage-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/title.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/floating-panel/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group-label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/listbox/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/locale-provider/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/edge.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/marquee/anatomy/viewport.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow-tip.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/arrow.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/context-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group-label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/option-item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/positioner.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/separator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger-item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/menu/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/footer.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/header.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/menu.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-anchor.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/navigation/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/ellipsis.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/first-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/last-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/next-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/prev-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/pagination/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/anchor.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow-tip.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/arrow.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/close-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/description.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/positioner.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/title.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/popover/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/portal/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-range.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle-track.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/circle.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/range.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/track.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/progress/anatomy/value-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/download-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/frame.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/overlay.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/pattern.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/qr-code/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/hidden-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/rating-group/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-hidden-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/segmented-control/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/hidden-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/marker.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/range.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/thumb.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/track.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/slider/anatomy/value-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/list.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/next-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/prev-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/separator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/steps/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/hidden-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/switch/anatomy/thumb.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/list.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tabs/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/clear-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/hidden-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-delete-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-preview.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tags-input/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/action-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/close-trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/description.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/message.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toast/anatomy/title.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/toggle-group/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow-tip.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/arrow.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/positioner.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tooltip/anatomy/trigger.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-content.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indent-guide.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-indicator.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch-text.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/branch.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/item.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/label.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/node-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-context.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root-provider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/root.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/components/tree-view/anatomy/tree.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/calendar.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/check.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-down.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-left.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/chevron-right.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-empty.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-full.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/star-half.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/src/internal/components/x.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/accordion.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/app-bar.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/avatar.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/carousel.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/collapsible.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/combobox.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/date-picker.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/dialog.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/file-upload.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/floating-panel.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/listbox.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/menu.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/navigation.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/pagination.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/popover.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/portal.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/progress.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/qr-code.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/rating-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/segmented-control.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/slider.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/steps.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/switch.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/tabs.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/tags-input.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/toast.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/toggle-group.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/tooltip.svelte	colors.txt
+
+=== 0 packages/skeleton-svelte/test/components/tree-view.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+layout.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/accordion/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/app-bar/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/avatar/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/carousel/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/collapsible/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/combobox/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/date-picker/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/dialog/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/file-upload/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/floating-panel/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/listbox/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/marquee/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/menu/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/navigation/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/pagination/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/popover/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-circular/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/progress-linear/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/qr-code/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/rating-group/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/segmented-control/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/slider/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/steps/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/switch/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tabs/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tags-input/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toast/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/toggle-group/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tooltip/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/components/tree-view/+page.svelte	colors.txt
+
+=== 0 playgrounds/skeleton-svelte/src/routes/light-switch.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/auth-carousel.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/link-account-button.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-in-button.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/sign-out-button.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/auth/unlink-account-button.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/branding/skeleton.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/decor-corners.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/decor-stripes.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/footer.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/layout/page-header.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/a.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/blockquote.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/code.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h1.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h2.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h3.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h4.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h5.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/h6.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/hr.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/li.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/mark.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ol.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/table.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/ul.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/marquee/themes-marquee.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/lib/components/utlity/preview.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+layout.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/api/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/billing/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/notifications/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/account/team/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/mesh/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/presets/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/design/themes/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/themes/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/content/ui-kit/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/license/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/privacy/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/legal/terms/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/about/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/(app)/overview/pricing/+page.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+error.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/+layout.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/+layout.svelte	colors.txt
+
+=== 0 sites/plus.skeleton.dev/src/routes/auth/sign-in/+page.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/iconography/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/spacing/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/typography/semantic.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/design/typography/typescale.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/collapsible.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/controlled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/indicator.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/multiple.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/accordion/svelte/orientation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/centered.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/extended.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/app-bar/svelte/responsive.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/fallback.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/avatar/svelte/filter.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/orientation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/overlap.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/carousel/svelte/text.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/alignment.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/controlled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/collapsible/svelte/indicator.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/auto-highlight.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/custom-filter.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/disabled-item.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/group.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/combobox/svelte/multiple.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/controlled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/inline.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/min-max.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/presets.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/range.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/date-picker/svelte/with-selects.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/alert-dialog.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/drawer.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/interaction.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/dialog/svelte/z-index.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/button.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/file-upload/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/anchor-position.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/controlled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-dragging.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/disable-resizing.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/resize-triggers.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/floating-panel/svelte/size-constraints.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled-item.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/group.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/multiple.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/listbox/svelte/search.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/marquee/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/context.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/group.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/nested.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/menu/svelte/option.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/rail.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/sidebar.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/navigation/svelte/toggle.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/pagination/svelte/dynamic-page-size.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/anchor.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/arrow.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/provider-pattern.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/popover/svelte/z-index.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/portal/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/centered-content.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/color.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/custom-value-text.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/format.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/indeterminate.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-circular/svelte/size.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/color.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/custom-animation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/height.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/indeterminate.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/native.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/progress-linear/svelte/orientation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/clickable-download.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/frame-colors.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/qr-code/svelte/overlay.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/custom-icons.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/half.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/rating-group/svelte/label.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled-item.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/icons.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/orientation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/segmented-control/svelte/read-only.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/color.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/disabled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/multiple-thumbs.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/slider/svelte/readonly.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/controlled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/steps/svelte/vertical.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/colors.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/list.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/switch/svelte/thumb-icons.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/controlled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/fluid.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/navigation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tabs/svelte/vertical.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/color.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/custom-icon.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tags-input/svelte/provider.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/action.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/closable.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/meta.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/overlap.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/placement.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/promise.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toast/svelte/type.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/controlled.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/toggle-group/svelte/orientation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/arrow.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/dir.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/provider-pattern.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tooltip/svelte/z-index.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/collapse-expand.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/lazy-loading.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/multiple-selection.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/colors.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/alerts/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/breadcrumbs/svelte/icons.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/bubbles.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/columns.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/feed.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/chat/svelte/rows.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/input.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/popover.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/floating-ui-attachments/tooltip.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/featured.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/grid.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/masonry.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/image-layouts/svelte/quad.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-one.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-three.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/col-two.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/layouts/svelte/sticky-header.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/logo-clouds/svelte/rows.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/carousel.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/scroll-containers/svelte/multi-column.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/component.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/stepper/step-one.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/svg-filters/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/guides/cookbook/table-of-contents/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/page.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/buttons/svelte/group.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/assist.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/filter.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/input.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/chips/svelte/suggestion.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/alertdialog.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/animation.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/fullscreen.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/lightdismiss.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/nonmodal.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-components/dialogs/svelte/result.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/examples/tailwind-utilities/masks/default.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/component-grid.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/design-system.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/landing-page/tailwind-and-framework-components.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/drawer.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/framework.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/plus.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/search.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/sponsor.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/theme.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/header/version.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/large-language-models.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/open-in-stackblitz.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/preview.svelte	colors.txt
+
+=== 0 sites/skeleton.dev/src/components/ui/table-of-contents.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppFooter/AppFooter.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/AppHeader/AppHeader.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/CodeBlock/CodeBlock.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/LightSwitch/LightSwitch.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/common/Logo/Logo.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/Controls.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBackgrounds.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsBrand.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColors.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsColorsContrast.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsCore.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsEdges.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsSpacing.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/EdgeOption.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Edges/Edges.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/ExampleChart/ExampleChart.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/Preview.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewComponents.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewPalette.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/lib/components/generator/Preview/PreviewTypography.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+layout.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/+page.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(app)/themes/import/+page.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+layout.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/(generator)/themes/create/+page.svelte	colors.txt
+
+=== 0 sites/themes.skeleton.dev/src/routes/+layout.svelte	colors.txt
+

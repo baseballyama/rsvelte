@@ -1,0 +1,37 @@
+# rsvelte pack 1
+=== 428 src/lib/components/CheckmarkIcon.svelte	colors.txt
+20:29-20:36 0.3803921568627451 0.8274509803921568 0.27058823529411763 1	rgb(97, 211, 69)	#61d345	hsl(108, 62%, 55%)	hwb(108 27% 17%)	lab(75.8% -57.92 58.17)	lch(75.8% 82.09 134.88)	oklab(77.20700000000001% -0.15893 0.13327)	oklch(77.207% 0.20741 140.019)
+36:33-36:37 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 406 src/lib/components/ErrorIcon.svelte	colors.txt
+20:29-20:36 1 0.29411764705882354 0.29411764705882354 1	rgb(255, 75, 75)	#ff4b4b	hsl(0, 100%, 65%)	hwb(0 29% 0%)	lab(58.79% 67.41 40.38)	lch(58.79% 78.57 30.92)	oklab(67.07600000000001% 0.19597 0.09212)	oklch(67.076% 0.21654 25.176)
+35:31-35:35 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 465 src/lib/components/LoaderIcon.svelte	colors.txt
+21:33-21:40 0.8784313725490196 0.8784313725490196 0.8784313725490196 1	rgb(224, 224, 224)	#e0e0e0	hsl(0, 0%, 88%)	hwb(0 88% 12%)	lab(89.18% 0 -0.01)	lch(89.18% 0.01 296.81)	oklab(90.67% 0 -0.0001)	oklch(90.67% 0.0001 271.152)
+22:37-22:44 0.3803921568627451 0.3803921568627451 0.3803921568627451 1	rgb(97, 97, 97)	#616161	hsl(0, 0%, 38%)	hwb(0 38% 62%)	lab(41.14% 0 -0.01)	lch(41.14% 0.01 296.81)	oklab(49.260999999999996% 0 -0.00006)	oklch(49.261% 0.00006 271.152)
+
+=== 749 src/lib/components/ToastBar.svelte	colors.txt
+101:14-101:18 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+102:9-102:16 0.21176470588235294 0.21176470588235294 0.21176470588235294 1	rgb(54, 54, 54)	#363636	hsl(0, 0%, 21%)	hwb(0 21% 79%)	lab(22.62% 0 0)	lch(22.62% 0 296.81)	oklab(33.289% 0 -0.00004)	oklch(33.289% 0.00004 271.152)
+106:14-106:32 0 0 0 0.1	rgba(0, 0, 0, 0.1)	#0000001a	hsla(0, 0%, 0%, 0.1)	hwb(0 0% 100% / 0.1)	lab(0% 0 0 / 0.1)	lch(0% 0 0 / 0.1)	oklab(0% 0 0 / 0.1)	oklch(0% 0 0 / 0.1)
+107:13-107:32 0 0 0 0.05	rgba(0, 0, 0, 0.05)	#0000000d	hsla(0, 0%, 0%, 0.05)	hwb(0 0% 100% / 0.05)	lab(0% 0 0 / 0.05)	lch(0% 0 0 / 0.05)	oklab(0% 0 0 / 0.05)	oklch(0% 0 0 / 0.05)
+
+=== 0 src/lib/components/ToastIcon.svelte	colors.txt
+
+=== 0 src/lib/components/ToastMessage.svelte	colors.txt
+
+=== 0 src/lib/components/ToastWrapper.svelte	colors.txt
+
+=== 0 src/lib/components/Toaster.svelte	colors.txt
+
+=== 0 src/routes/+layout.svelte	colors.txt
+
+=== 0 src/routes/+page.svelte	colors.txt
+
+=== 0 src/www/Copy.svelte	colors.txt
+
+=== 0 src/www/Examples.svelte	colors.txt
+
+=== 0 src/www/RichContent.svelte	colors.txt
+

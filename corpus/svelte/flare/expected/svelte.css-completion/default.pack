@@ -1,0 +1,279 @@
+# rsvelte pack 1
+=== 0 src/lib/components/AiSettingsView.svelte	completion.txt
+
+=== 0 src/lib/components/AppList.svelte	completion.txt
+
+=== 0 src/lib/components/BaseList.svelte	completion.txt
+
+=== 0 src/lib/components/Calculator.svelte	completion.txt
+
+=== 0 src/lib/components/ClipboardHistoryView.svelte	completion.txt
+
+=== 0 src/lib/components/CommandDeeplinkConfirm.svelte	completion.txt
+
+=== 0 src/lib/components/Extensions.svelte	completion.txt
+
+=== 0 src/lib/components/FileSearchView.svelte	completion.txt
+
+=== 0 src/lib/components/HeaderInput.svelte	completion.txt
+
+=== 0 src/lib/components/Icon.svelte	completion.txt
+
+=== 0 src/lib/components/ImportSnippets.svelte	completion.txt
+
+=== 0 src/lib/components/InfoList.svelte	completion.txt
+
+=== 0 src/lib/components/KeyboardShortcut.svelte	completion.txt
+
+=== 0 src/lib/components/LoadingIndicator.svelte	completion.txt
+
+=== 0 src/lib/components/NodeRenderer.svelte	completion.txt
+
+=== 0 src/lib/components/OAuthView.svelte	completion.txt
+
+=== 0 src/lib/components/PasswordInput.svelte	completion.txt
+
+=== 0 src/lib/components/PluginRunner.svelte	completion.txt
+
+=== 0 src/lib/components/QuicklinkForm.svelte	completion.txt
+
+=== 0 src/lib/components/SearchSnippets.svelte	completion.txt
+
+=== 0 src/lib/components/SettingsView.svelte	completion.txt
+
+=== 0 src/lib/components/SnippetForm.svelte	completion.txt
+
+=== 0 src/lib/components/command-palette/ActionBar.svelte	completion.txt
+
+=== 0 src/lib/components/command-palette/CommandPalette.svelte	completion.txt
+
+=== 0 src/lib/components/extensions/CategoryFilter.svelte	completion.txt
+
+=== 0 src/lib/components/extensions/ExtensionDetailView.svelte	completion.txt
+
+=== 0 src/lib/components/extensions/ExtensionInstallConfirm.svelte	completion.txt
+
+=== 0 src/lib/components/extensions/ExtensionListItem.svelte	completion.txt
+
+=== 0 src/lib/components/extensions/ExtensionListView.svelte	completion.txt
+
+=== 0 src/lib/components/extensions/ImageLightbox.svelte	completion.txt
+
+=== 0 src/lib/components/layout/Content.svelte	completion.txt
+
+=== 0 src/lib/components/layout/Header.svelte	completion.txt
+
+=== 0 src/lib/components/layout/MainLayout.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/Grid.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/GridEmptyView.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/GridItem.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/GridSection.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/List.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/ListItem.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/ListSection.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/detail/Detail.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/detail/Metadata.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLabel.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataLink.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataSeparator.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagList.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/detail/MetadataTagListItem.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/form/Description.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/form/Dropdown.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/form/Form.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/form/LinkAccessory.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/form/TextArea.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/form/TextField.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/list/ItemDetail.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/shared/AccessoryDropdown.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/shared/ActionBar.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/shared/ActionMenu.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownItem.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/shared/DropdownSection.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/shared/ListItemBase.svelte	completion.txt
+
+=== 0 src/lib/components/nodes/shared/Toast.svelte	completion.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/accordion/accordion-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/accordion/accordion.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	completion.txt
+
+=== 0 src/lib/components/ui/alert-dialog/alert-dialog-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/button/button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-next.svelte	completion.txt
+
+=== 0 src/lib/components/ui/carousel/carousel-previous.svelte	completion.txt
+
+=== 0 src/lib/components/ui/carousel/carousel.svelte	completion.txt
+
+=== 0 src/lib/components/ui/checkbox/checkbox.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-dialog.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-empty.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-input.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-link-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-list.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command-shortcut.svelte	completion.txt
+
+=== 0 src/lib/components/ui/command/command.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-close.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-description.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-footer.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-header.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-overlay.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-title.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dialog/dialog-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/dropdown-menu/dropdown-menu-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/input/input.svelte	completion.txt
+
+=== 0 src/lib/components/ui/kbd/kbd.svelte	completion.txt
+
+=== 0 src/lib/components/ui/label/label.svelte	completion.txt
+
+=== 0 src/lib/components/ui/popover/popover-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/popover/popover-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-group-heading.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-group.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-item.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-label.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-down-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-scroll-up-button.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/select/select-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/separator/separator.svelte	completion.txt
+
+=== 0 src/lib/components/ui/switch/switch.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-content.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-list.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tabs/tabs-trigger.svelte	completion.txt
+
+=== 0 src/lib/components/ui/tabs/tabs.svelte	completion.txt
+
+=== 0 src/lib/components/ui/textarea/textarea.svelte	completion.txt
+
+=== 0 src/routes/+layout.svelte	completion.txt
+
+=== 0 src/routes/+page.svelte	completion.txt
+
+=== 172 src/routes/hud/+page.svelte	completion.txt
+42:1 377 0 f676aaf34f083e5a
+42:14 377 0 f676aaf34f083e5a
+43:2 888 0 ab74b124af1011de
+43:18 888 0 ab74b124af1011de
+43:20 180 0 fa8a08d7bdbc0ca6
+43:31 180 0 fa8a08d7bdbc0ca6
+

@@ -1,0 +1,526 @@
+# rsvelte pack 1
+=== 0 apps/docs/src/lib/components/Device.svelte	colors.txt
+
+=== 0 apps/docs/src/lib/components/Global.svelte	colors.txt
+
+=== 0 apps/docs/src/lib/components/Logo.svelte	colors.txt
+
+=== 0 apps/docs/src/lib/components/homepage/AllComponents.svelte	colors.txt
+
+=== 0 apps/docs/src/lib/components/homepage/Features.svelte	colors.txt
+
+=== 0 apps/docs/src/lib/components/mainpages/NextSteps.svelte	colors.txt
+
+=== 0 apps/docs/src/lib/theme/components/Example.svelte	colors.txt
+
+=== 0 apps/docs/src/routes/+error.svelte	colors.txt
+
+=== 725 apps/docs/src/routes/+page.svelte	colors.txt
+143:9-143:16 0.13333333333333333 0.5450980392156862 0.9019607843137255 1	rgb(34, 139, 230)	#228be6	hsl(208, 80%, 52%)	hwb(208 13% 10%)	lab(56.6% 3.85 -54.02)	lch(56.6% 54.16 274.08)	oklab(62.59% -0.05534 -0.15462)	oklch(62.59% 0.16423 250.306)
+146:51-146:58 0.9529411764705882 0.33725490196078434 0.14901960784313725 1	rgb(243, 86, 38)	#f35626	hsl(14, 90%, 55%)	hwb(14 15% 5%)	lab(57.89% 58.17 57.34)	lch(57.89% 81.68 44.59)	oklab(65.913% 0.16173 0.1198)	oklch(65.913% 0.20127 36.528)
+146:60-146:67 0.996078431372549 0.6705882352941176 0.22745098039215686 1	rgb(254, 171, 58)	#feab3a	hsl(35, 99%, 61%)	hwb(35 23% 0%)	lab(76.38% 21.49 66.72)	lch(76.38% 70.1 72.15)	oklab(80.425% 0.05358 0.14531)	oklch(80.425% 0.15488 69.758)
+
+=== 0 configuration/storybook/ThemeDecorator.svelte	colors.txt
+
+=== 0 packages/svelteui-composables/src/actions/use-click-outside/use-click-outside.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-composables/src/actions/use-focus-trap/use-focus-trap.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-composables/src/actions/use-move/use-move.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-composables/src/utilities/use-debounce/use-debounce.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-composables/test/actions/components/use-focus.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Accordion/Accordion.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/ActionIcon/ActionIcon.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Alert/Alert.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/AppShell/AppShell.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/AspectRatio/AspectRatio.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Badge/Badge.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Blockquote/Blockquote.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Breadcrumbs/Breadcrumbs.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Burger/Burger.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Button/Button.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Card/Card.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Checkbox/Checkbox.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Chip/Chip.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Chip/ChipGroup/ChipGroup.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Collapse/Collapse.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Divider/Divider.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/FileUpload/FileUpload.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Flex/Flex.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/IconRenderer/IconRenderer.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/IconRenderer/IconRendererUsage.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Input/Input.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/JsonInput/JsonInput.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Loader/Loader.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Mark/Mark.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Menu/Menu.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Modal/Modal.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/NativeSelect/NativeSelect.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/NumberInput/NumberInput.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Paper/Paper.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/PasswordInput/PasswordInput.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Progress/Progress.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Radio/Radio.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/SegmentedControl/SegmentedControl.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Stack/Stack.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Switch/Switch.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Tabs/Tabs.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Text/Text.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/TextInput/TextInput.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Textarea/Textarea.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-core/src/components/Title/Title.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-dates/src/components/Month/Month.stories.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-click-outside/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-clipboard/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-download/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-focus/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/target.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-hot-key/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-io/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-lazy/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-lock-scroll/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-long-press/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-move/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-persistent-tab/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/actions/use-portal/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-debounce/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-eye-dropper/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-focus-within/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-hash/persist.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-hash/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-id/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-os/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/options.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-raf-fn/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/composables/utilities/use-throttle/usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.chevron.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.controlled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.custom.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.data.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.default.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.defaultMultiple.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.disabled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.noTransition.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Accordion/Accordion.demo.transitionDuration.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.close.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.colors.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/ActionIcon/ActionIcon.demo.variants.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Affix/Affix.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Anchor/Anchor.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.responsive.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/AppShell/AppShell.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/AspectRatio/AspectRatio.demo.image.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/AspectRatio/AspectRatio.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.sections.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Badge/Badge.demo.width.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.noicon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Blockquote/Blockquote.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Box/Box.demo.custom.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Box/Box.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Breadcrumbs/Breadcrumbs.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.color.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.size.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Burger/Burger.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.compact.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.customize.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.gradient.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.icons.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.overflow.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.ripple.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.root.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Button/Button.demo.variants.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Card/Card.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Center/Center.demo.inline.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Center/Center.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.sizes.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Checkbox/Checkbox.demo.states.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Chip/Chip.demo.states.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Code/Code.demo.block.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Code/Code.demo.color.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Code/Code.demo.prism.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Code/Code.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.nested.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.transition.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Collapse/Collapse.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Container/Container.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.label.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.size.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Divider/Divider.demo.vertical.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Grid/ColWrapper.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.columns.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.offset.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.responsive.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.rows.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Grid/Grid.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Image/Image.demo.background.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Image/Image.demo.caption.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Image/Image.demo.placeholder.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Image/Image.demo.radius.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Image/Image.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Image/Image.demo.width.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Input/Input.demo.custom.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Input/Input.demo.headless.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Input/Input.demo.sections.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Input/Input.demo.sizes.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Input/Input.demo.variants.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.disabled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.format.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/JsonInput/JsonInput.demo.validation.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.example.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Kbd/Kbd.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.colors.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.size.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Loader/Loader.demo.variants.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Mark/Mark.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/MediaQuery/MediaQuery.demo.query.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/MediaQuery/MediaQuery.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.control.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.custom.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.disabled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.hover.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.outside.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.styles.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.transition.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Menu/Menu.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.centered.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.header.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overflow.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.overlay.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Modal/Modal.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.binding.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.disabled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.error.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.objects.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NativeSelect/NativeSelect.demo.section.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Notification/Notification.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.controls.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.decimal.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.externalcontrols.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.hold.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.invalid.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.minmax.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.parser.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/NumberInput/NumberInput.demo.separator.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.options.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.slots.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/ObserverRender/ObserverRender.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.blur.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.content.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.gradient.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Overlay/Overlay.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.controlledvisibility.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.disabled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.invalid.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityfocus.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/PasswordInput/PasswordInput.demo.visibilityicon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.colors.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.label.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.sections.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Progress/Progress.demo.tween.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Seo/Seo.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/SimpleGrid/SimpleGrid.demo.breakpoints.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Skeleton/Skeleton.demo.content.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Switch/Switch.demo.inner.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.colors.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.component.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tabs/Tabs.demo.icons.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Text/Text.demo.custom.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Text/Text.demo.dimmed.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Text/Text.demo.inherit.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Text/Text.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.disabled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.invalid.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/TextInput/TextInput.demo.rightsection.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.disabled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.icon.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.invalid.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Textarea/Textarea.demo.rightsection.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/ThemeIcon/ThemeIcon.demo.colors.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.component.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Title/Title.demo.shared.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Title/Title.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.arrow.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.controlled.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.delay.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.multiline.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.pointer.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/Tooltip/Tooltip.demo.positions.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/TypographyProvider/TypographyProvider.demo.all.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/TypographyProvider/TypographyProvider.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/core/UnstyledButton/UnstyledButton.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.boundaries.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.exclude.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.firstDaySunday.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.localization.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.range.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.weekdays.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/dates/Month/Month.demo.weekendDays.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/misc/contributing/tree.demo.example.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/prism/Prism.demo.copy.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/prism/Prism.demo.lineHighlight.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/prism/Prism.demo.lineNumbers.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/prism/Prism.demo.usage.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/theme/DarkTheme.demo.basic.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/theme/DefaultTheme.demo.basic.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/theme/Override.demo.basic.svelte	colors.txt
+
+=== 0 packages/svelteui-demos/src/demos/theme/ThemeUtilities.demo.basic.svelte	colors.txt
+

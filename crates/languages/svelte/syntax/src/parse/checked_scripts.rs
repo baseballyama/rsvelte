@@ -3,10 +3,9 @@
 //! nodes its `parseHtml` reads with vscode-html-languageservice's scanner, which skips Svelte's
 //! `{…}` in content and in start tags.
 
-mod scanner;
-
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
-use scanner::{Scanner, State, Token, matching_brace_end};
+
+use crate::markup_scanner::{Scanner, State, Token, matching_brace_end};
 
 /// The scripts svelte-check reads a component by.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -107,7 +106,7 @@ fn root_nodes(text: &str) -> Vec<Node<'_>> {
         nodes: Vec::new(),
         current: None,
         pending: None,
-        scanner: Scanner::new(text, 0, State::WithinContent),
+        scanner: Scanner::new(text, 0, State::WithinContent, true),
     };
     let mut end_tag_start = 0;
     let mut end_tag_name: Option<String> = None;
@@ -244,7 +243,7 @@ impl Parse<'_> {
 
     fn restart(&mut self, at: usize, state: State) {
         if at > self.scanner.position {
-            self.scanner = Scanner::new(self.text, at, state);
+            self.scanner = Scanner::new(self.text, at, state, true);
         }
     }
 

@@ -26,6 +26,18 @@ pub fn parse_error(res: &Resolution) -> Option<Diagnostic> {
     raised_first(res.tree(), [res.semantic()], |_| true)
 }
 
+/// The [`parse_error`] upstream raises outside `c`'s script elements.
+///
+/// A host that takes the scripts out before Svelte parses, as prettier-plugin-svelte does, still
+/// meets it; their tags, `generics` included, it keeps as text.
+#[must_use]
+pub fn parse_error_outside_scripts(c: &Component, res: &Resolution) -> Option<Diagnostic> {
+    raised_first(res.tree(), [res.semantic()], |error| {
+        let at = error.diagnostic.span.start_offset;
+        !(c.scripts()).any(|script| script.span.start_offset <= at && at < script.span.end_offset)
+    })
+}
+
 /// The first JavaScript syntax error upstream's parser raises in the component, of those `keep`
 /// keeps.
 ///
@@ -115,14 +127,14 @@ fn first_of<'s>(
         let redeclared = (semantic.acorn_redeclaration()).map(|error| (error, Some(semantic)));
         checked.chain(redeclared)
     });
-    (tree
-        .acorn_rejection()
+    // The first rejection outside the programs is kept apart, as one in a program can hide it.
+    (tree.acorn_rejection().into_iter())
+        .chain(tree.acorn_rejection_outside_programs())
         .map(|error| (error, None))
-        .into_iter())
-    .chain(analyzed)
-    .filter(|(error, redeclared_by)| keep(error, *redeclared_by))
-    .min_by_key(|(error, _)| error.reported_at())
-    .map(|(error, _)| error)
+        .chain(analyzed)
+        .filter(|(error, redeclared_by)| keep(error, *redeclared_by))
+        .min_by_key(|(error, _)| error.reported_at())
+        .map(|(error, _)| error)
 }
 
 /// Whether `at` is in a parameter list the template declares, a snippet's: acorn rejects two

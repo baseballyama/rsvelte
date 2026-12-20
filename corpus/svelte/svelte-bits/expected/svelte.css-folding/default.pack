@@ -1,0 +1,613 @@
+# rsvelte pack 1
+=== 1057 src/lib/components/common/SearchDialog.svelte	folding.json
+[{"startLine":286,"endLine":296},{"startLine":299,"endLine":301},{"startLine":304,"endLine":317},{"startLine":320,"endLine":322},{"startLine":325,"endLine":329},{"startLine":332,"endLine":334},{"startLine":337,"endLine":346},{"startLine":349,"endLine":350},{"startLine":353,"endLine":367},{"startLine":370,"endLine":371},{"startLine":374,"endLine":376},{"startLine":379,"endLine":381},{"startLine":384,"endLine":386},{"startLine":389,"endLine":392},{"startLine":395,"endLine":396},{"startLine":399,"endLine":400},{"startLine":403,"endLine":405},{"startLine":408,"endLine":410},{"startLine":413,"endLine":415},{"startLine":418,"endLine":426},{"startLine":429,"endLine":431},{"startLine":434,"endLine":444},{"startLine":447,"endLine":452},{"startLine":455,"endLine":461},{"startLine":464,"endLine":466},{"startLine":469,"endLine":472},{"startLine":475,"endLine":476},{"startLine":479,"endLine":483},{"startLine":486,"endLine":487},{"startLine":490,"endLine":495},{"startLine":498,"endLine":501},{"startLine":504,"endLine":507},{"startLine":510,"endLine":512}]
+=== 2 src/lib/components/docs/ComponentList.svelte	folding.json
+[]
+=== 78 src/lib/components/docs/DocsLayout.svelte	folding.json
+[{"startLine":88,"endLine":89,"kind":"comment"},{"startLine":90,"endLine":97}]
+=== 2 src/lib/components/docs/Sidebar.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ASCIITextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/AnimatedContentDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/AnimatedListDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/AntigravityDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/AuroraDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BalatroDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BallpitDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BeamsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BlobCursorDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BlurTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BorderGlowDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BounceCardsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/BubbleMenuDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CardNavDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CardSwapDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CarouselDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ChromaGridDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CircularGalleryDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CircularTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ClickSparkDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ColorBendsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ComingSoon.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CountUpDemo.svelte	folding.json
+[]
+=== 65 src/lib/components/docs/pages/CounterDemo.svelte	folding.json
+[{"startLine":105,"endLine":113},{"startLine":115,"endLine":128}]
+=== 2 src/lib/components/docs/pages/CrosshairDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CubesDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CursorGridDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/CurvedLoopDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DarkVeilDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DecayCardDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DecryptedTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DitherDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DockDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DomeGalleryDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DotFieldDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/DotGridDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ElasticSliderDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ElectricBorderDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/EvilEyeDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FadeContentDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FallingTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FaultyTerminalDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FavoritesPage.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FloatingLinesDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FlowingMenuDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FlyingPostersDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FolderDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/FuzzyTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GalaxyDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GhostCursorDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GlareHoverDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GlassIconsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GlassSurfaceDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GlitchTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GooeyNavDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GradientBlindsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GradientTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GradualBlurDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GrainientDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GridDistortionDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GridMotionDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/GridScanDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/HyperspeedDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ImageTrailDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/IndexPage.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/InfiniteMenuDemo.svelte	folding.json
+[]
+=== 978 src/lib/components/docs/pages/Installation.svelte	folding.json
+[{"startLine":319,"endLine":322},{"startLine":324,"endLine":325},{"startLine":328,"endLine":329},{"startLine":334,"endLine":338},{"startLine":341,"endLine":353},{"startLine":356,"endLine":359},{"startLine":362,"endLine":365},{"startLine":368,"endLine":372},{"startLine":375,"endLine":383},{"startLine":386,"endLine":388},{"startLine":391,"endLine":393},{"startLine":396,"endLine":398},{"startLine":401,"endLine":407},{"startLine":402,"endLine":403},{"startLine":405,"endLine":406},{"startLine":412,"endLine":416},{"startLine":419,"endLine":422},{"startLine":425,"endLine":426},{"startLine":429,"endLine":441},{"startLine":444,"endLine":446},{"startLine":449,"endLine":451},{"startLine":454,"endLine":455},{"startLine":458,"endLine":478},{"startLine":481,"endLine":484},{"startLine":487,"endLine":497},{"startLine":500,"endLine":502},{"startLine":505,"endLine":507},{"startLine":510,"endLine":511},{"startLine":514,"endLine":516,"kind":"comment"},{"startLine":518,"endLine":519}]
+=== 2 src/lib/components/docs/pages/Introduction.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/IridescenceDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LaserFlowDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LetterGlitchDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LightPillarDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LightRaysDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LightningDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LineWavesDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LiquidChromeDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LiquidEtherDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/LogoLoopDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/MagicBentoDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/MagicRingsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/MagnetDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/MagnetLinesDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/MasonryDemo.svelte	folding.json
+[]
+=== 417 src/lib/components/docs/pages/McpServer.svelte	folding.json
+[{"startLine":171,"endLine":174},{"startLine":176,"endLine":177},{"startLine":180,"endLine":181},{"startLine":184,"endLine":188},{"startLine":191,"endLine":203},{"startLine":206,"endLine":209},{"startLine":212,"endLine":215},{"startLine":218,"endLine":222},{"startLine":225,"endLine":226},{"startLine":229,"endLine":235},{"startLine":230,"endLine":231},{"startLine":233,"endLine":234},{"startLine":239,"endLine":240}]
+=== 2 src/lib/components/docs/pages/MetaBallsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/MetallicPaintDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ModelViewerDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/NoiseDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/OrbDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/OrbitImagesDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ParticlesDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PillNavDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PixelBlastDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PixelCardDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PixelSnowDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PixelTrailDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PixelTransitionDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PlasmaDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PlasmaWaveDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PrismDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/PrismaticBurstDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ProfileCardDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/RadarDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ReflectiveCardDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/RibbonsDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/RippleGridDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/RotatingTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ScrambledTextDemo.svelte	folding.json
+[]
+=== 33 src/lib/components/docs/pages/ScrollFloatDemo.svelte	folding.json
+[{"startLine":112,"endLine":113}]
+=== 2 src/lib/components/docs/pages/ScrollRevealDemo.svelte	folding.json
+[]
+=== 161 src/lib/components/docs/pages/ScrollStackDemo.svelte	folding.json
+[{"startLine":113,"endLine":118},{"startLine":120,"endLine":123},{"startLine":125,"endLine":141},{"startLine":144,"endLine":145},{"startLine":147,"endLine":149}]
+=== 2 src/lib/components/docs/pages/ScrollVelocityDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ShapeBlurDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ShapeGridDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ShinyTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ShuffleDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/SilkDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/SoftAuroraDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/SplashCursorDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/SplitTextDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/SpotlightCardDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/StackDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/StaggeredMenuDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/StarBorderDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/StepperDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/StickerPeelDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/TargetCursorDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/TextCursorDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/TextPressureDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/TextTypeDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/pages/ThreadsDemo.svelte	folding.json
+[]
+=== 31 src/lib/components/docs/pages/TiltedCardDemo.svelte	folding.json
+[{"startLine":86,"endLine":92}]
+=== 2 src/lib/components/docs/pages/TrueFocusDemo.svelte	folding.json
+[]
+=== 97 src/lib/components/docs/pages/VariableProximityDemo.svelte	folding.json
+[{"startLine":147,"endLine":151},{"startLine":153,"endLine":156},{"startLine":154,"endLine":155}]
+=== 2 src/lib/components/docs/pages/WavesDemo.svelte	folding.json
+[]
+=== 984 src/lib/components/docs/preview/BackgroundContentToggle.svelte	folding.json
+[{"startLine":63,"endLine":68},{"startLine":71,"endLine":76},{"startLine":79,"endLine":87},{"startLine":90,"endLine":91},{"startLine":94,"endLine":109},{"startLine":112,"endLine":115},{"startLine":118,"endLine":125},{"startLine":128,"endLine":137},{"startLine":140,"endLine":141},{"startLine":144,"endLine":145},{"startLine":148,"endLine":154},{"startLine":157,"endLine":168},{"startLine":171,"endLine":174},{"startLine":177,"endLine":179},{"startLine":182,"endLine":185},{"startLine":188,"endLine":191},{"startLine":194,"endLine":197},{"startLine":200,"endLine":209},{"startLine":212,"endLine":221},{"startLine":224,"endLine":231},{"startLine":234,"endLine":242},{"startLine":245,"endLine":248},{"startLine":251,"endLine":260},{"startLine":263,"endLine":267},{"startLine":271,"endLine":277},{"startLine":280,"endLine":283},{"startLine":286,"endLine":290},{"startLine":293,"endLine":304},{"startLine":294,"endLine":295},{"startLine":298,"endLine":299},{"startLine":302,"endLine":303}]
+=== 801 src/lib/components/docs/preview/CliInstall.svelte	folding.json
+[{"startLine":143,"endLine":144},{"startLine":147,"endLine":151},{"startLine":154,"endLine":161},{"startLine":164,"endLine":167},{"startLine":170,"endLine":174},{"startLine":177,"endLine":189},{"startLine":192,"endLine":194},{"startLine":197,"endLine":198},{"startLine":201,"endLine":206},{"startLine":209,"endLine":218},{"startLine":221,"endLine":229},{"startLine":232,"endLine":242},{"startLine":245,"endLine":254},{"startLine":257,"endLine":258},{"startLine":261,"endLine":262},{"startLine":265,"endLine":271},{"startLine":274,"endLine":290},{"startLine":293,"endLine":295},{"startLine":298,"endLine":313},{"startLine":316,"endLine":318},{"startLine":321,"endLine":324},{"startLine":327,"endLine":330},{"startLine":333,"endLine":336},{"startLine":339,"endLine":342},{"startLine":345,"endLine":346}]
+=== 2 src/lib/components/docs/preview/CodeBlock.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/preview/Customize.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/preview/DemoCodeTab.svelte	folding.json
+[]
+=== 91 src/lib/components/docs/preview/Dependencies.svelte	folding.json
+[{"startLine":20,"endLine":21},{"startLine":24,"endLine":27},{"startLine":30,"endLine":42}]
+=== 2 src/lib/components/docs/preview/PreviewColorPicker.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/preview/PreviewInput.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/preview/PreviewSelect.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/preview/PreviewSlider.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/preview/PreviewSwitch.svelte	folding.json
+[]
+=== 2 src/lib/components/docs/preview/PropTable.svelte	folding.json
+[]
+=== 61 src/lib/components/docs/preview/ReplayButton.svelte	folding.json
+[{"startLine":17,"endLine":36},{"startLine":39,"endLine":42}]
+=== 2 src/lib/components/docs/preview/TabsLayout.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/CTA/CTA.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Features/AITerminal.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Features/CategorySelector.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Features/ComponentMarquee.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Features/FeatureIcon.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Features/Features.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Features/StarCard.svelte	folding.json
+[]
+=== 823 src/lib/components/landing/Features/VariantTabs.svelte	folding.json
+[{"startLine":42,"endLine":48},{"startLine":52,"endLine":65},{"startLine":70,"endLine":77},{"startLine":80,"endLine":88},{"startLine":91,"endLine":98},{"startLine":103,"endLine":105},{"startLine":108,"endLine":110},{"startLine":113,"endLine":115},{"startLine":120,"endLine":132},{"startLine":121,"endLine":124},{"startLine":126,"endLine":131},{"startLine":135,"endLine":147},{"startLine":136,"endLine":139},{"startLine":141,"endLine":146},{"startLine":150,"endLine":162},{"startLine":151,"endLine":154},{"startLine":156,"endLine":161},{"startLine":167,"endLine":173},{"startLine":176,"endLine":178},{"startLine":181,"endLine":185},{"startLine":191,"endLine":206},{"startLine":209,"endLine":210},{"startLine":213,"endLine":214},{"startLine":217,"endLine":225},{"startLine":218,"endLine":220},{"startLine":222,"endLine":224}]
+=== 2 src/lib/components/landing/Footer/Footer.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Hero/ColorValue.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Hero/EditableValue.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Hero/Hero.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Hero/HeroBand.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Hero/InteractiveCode.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/LandingLoader/LandingLoader.svelte	folding.json
+[]
+=== 259 src/lib/components/landing/LiveDemo/DemoPlaceholder.svelte	folding.json
+[{"startLine":174,"endLine":177},{"startLine":179,"endLine":182},{"startLine":184,"endLine":188},{"startLine":190,"endLine":193,"kind":"comment"},{"startLine":194,"endLine":197},{"startLine":199,"endLine":204},{"startLine":202,"endLine":203,"kind":"comment"}]
+=== 2 src/lib/components/landing/LiveDemo/LiveDemo.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/Navbar/Navbar.svelte	folding.json
+[]
+=== 2 src/lib/components/landing/QuickStart/QuickStart.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/AnimatedContent/AnimatedContent.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/Antigravity/Antigravity.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/BlobCursor/BlobCursor.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/ClickSpark/ClickSpark.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/Crosshair/Crosshair.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/Cubes/Cubes.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/CursorGrid/CursorGrid.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/ElectricBorder/ElectricBorder.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/FadeContent/FadeContent.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/GhostCursor/GhostCursor.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/GlareHover/GlareHover.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/GradualBlur/GradualBlur.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/ImageTrail/ImageTrail.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/LaserFlow/LaserFlow.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/LogoLoop/LogoLoop.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/MagicRings/MagicRings.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/Magnet/Magnet.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/MagnetLines/MagnetLines.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/MetaBalls/MetaBalls.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/MetallicPaint/MetallicPaint.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/Noise/Noise.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/OrbitImages/OrbitImages.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/PixelTrail/PixelTrail.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/PixelTransition/PixelTransition.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/Ribbons/Ribbons.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/ShapeBlur/ShapeBlur.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Animations/SplashCursor/SplashCursor.svelte	folding.json
+[]
+=== 121 src/lib/components/library/Animations/StarBorder/StarBorder.svelte	folding.json
+[{"startLine":54,"endLine":58},{"startLine":60,"endLine":64},{"startLine":66,"endLine":68},{"startLine":70,"endLine":72}]
+=== 129 src/lib/components/library/Animations/StickerPeel/StickerPeel.svelte	folding.json
+[{"startLine":209,"endLine":215},{"startLine":218,"endLine":225},{"startLine":227,"endLine":233},{"startLine":235,"endLine":242}]
+=== 2 src/lib/components/library/Animations/TargetCursor/TargetCursor.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Aurora/Aurora.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Balatro/Balatro.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Ballpit/Ballpit.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Beams/Beams.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/ColorBends/ColorBends.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/DarkVeil/DarkVeil.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Dither/Dither.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/DotField/DotField.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/DotGrid/DotGrid.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/EvilEye/EvilEye.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/FaultyTerminal/FaultyTerminal.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/FloatingLines/FloatingLines.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Galaxy/Galaxy.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/GradientBlinds/GradientBlinds.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Grainient/Grainient.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/GridDistortion/GridDistortion.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/GridMotion/GridMotion.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/GridScan/GridScan.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Hyperspeed/Hyperspeed.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Iridescence/Iridescence.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/LetterGlitch/LetterGlitch.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/LightPillar/LightPillar.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/LightRays/LightRays.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Lightning/Lightning.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/LineWaves/LineWaves.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/LiquidChrome/LiquidChrome.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/LiquidEther/LiquidEther.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Orb/Orb.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Particles/Particles.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/PixelBlast/PixelBlast.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/PixelSnow/PixelSnow.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Plasma/Plasma.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/PlasmaWave/PlasmaWave.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Prism/Prism.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/PrismaticBurst/PrismaticBurst.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Radar/Radar.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/RippleGrid/RippleGrid.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/ShapeGrid/ShapeGrid.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Silk/Silk.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/SoftAurora/SoftAurora.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Threads/Threads.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Backgrounds/Waves/Waves.svelte	folding.json
+[]
+=== 225 src/lib/components/library/Components/AnimatedList/AnimatedList.svelte	folding.json
+[{"startLine":158,"endLine":160},{"startLine":162,"endLine":163},{"startLine":165,"endLine":166},{"startLine":168,"endLine":170},{"startLine":172,"endLine":173},{"startLine":175,"endLine":176},{"startLine":178,"endLine":179}]
+=== 2 src/lib/components/library/Components/BorderGlow/BorderGlow.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/BounceCards/BounceCards.svelte	folding.json
+[]
+=== 641 src/lib/components/library/Components/BubbleMenu/BubbleMenu.svelte	folding.json
+[{"startLine":190,"endLine":200},{"startLine":205,"endLine":215},{"startLine":219,"endLine":225},{"startLine":227,"endLine":229},{"startLine":231,"endLine":235},{"startLine":237,"endLine":244},{"startLine":248,"endLine":250},{"startLine":252,"endLine":260},{"startLine":262,"endLine":270},{"startLine":276,"endLine":278},{"startLine":281,"endLine":288},{"startLine":292,"endLine":305},{"startLine":307,"endLine":312},{"startLine":317,"endLine":345},{"startLine":347,"endLine":354},{"startLine":349,"endLine":352},{"startLine":356,"endLine":360},{"startLine":362,"endLine":376},{"startLine":365,"endLine":368},{"startLine":370,"endLine":373}]
+=== 2 src/lib/components/library/Components/CardNav/CardNav.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/CardSwap/CardSwap.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/Carousel/Carousel.svelte	folding.json
+[]
+=== 385 src/lib/components/library/Components/ChromaGrid/ChromaGrid.svelte	folding.json
+[{"startLine":120,"endLine":135},{"startLine":137,"endLine":142},{"startLine":138,"endLine":141},{"startLine":144,"endLine":149},{"startLine":145,"endLine":148},{"startLine":151,"endLine":164},{"startLine":167,"endLine":175},{"startLine":178,"endLine":185},{"startLine":187,"endLine":192},{"startLine":194,"endLine":203},{"startLine":207,"endLine":216},{"startLine":218,"endLine":229}]
+=== 2 src/lib/components/library/Components/CircularGallery/CircularGallery.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/Counter/Counter.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/DecayCard/DecayCard.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/Dock/Dock.svelte	folding.json
+[]
+=== 257 src/lib/components/library/Components/DomeGallery/DomeGallery.svelte	folding.json
+[{"startLine":525,"endLine":532},{"startLine":538,"endLine":543},{"startLine":545,"endLine":548},{"startLine":550,"endLine":562},{"startLine":564,"endLine":566},{"startLine":568,"endLine":569},{"startLine":571,"endLine":580},{"startLine":582,"endLine":585}]
+=== 289 src/lib/components/library/Components/ElasticSlider/ElasticSlider.svelte	folding.json
+[{"startLine":188,"endLine":194},{"startLine":196,"endLine":204},{"startLine":206,"endLine":210},{"startLine":212,"endLine":215},{"startLine":217,"endLine":227},{"startLine":230,"endLine":233},{"startLine":235,"endLine":241},{"startLine":243,"endLine":247},{"startLine":249,"endLine":255}]
+=== 2 src/lib/components/library/Components/FlowingMenu/FlowingMenu.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/FlyingPosters/FlyingPosters.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/Folder/Folder.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/GlassIcons/GlassIcons.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/GlassSurface/GlassSurface.svelte	folding.json
+[]
+=== 129 src/lib/components/library/Components/GooeyNav/GooeyNav.svelte	folding.json
+[{"startLine":167,"endLine":168},{"startLine":181,"endLine":185},{"startLine":187,"endLine":193},{"startLine":197,"endLine":199}]
+=== 2 src/lib/components/library/Components/InfiniteMenu/InfiniteMenu.svelte	folding.json
+[]
+=== 673 src/lib/components/library/Components/MagicBento/MagicBento.svelte	folding.json
+[{"startLine":289,"endLine":295},{"startLine":297,"endLine":302},{"startLine":304,"endLine":324},{"startLine":326,"endLine":328},{"startLine":331,"endLine":334},{"startLine":336,"endLine":338},{"startLine":343,"endLine":345},{"startLine":347,"endLine":350},{"startLine":352,"endLine":355},{"startLine":358,"endLine":362},{"startLine":364,"endLine":366},{"startLine":368,"endLine":370},{"startLine":373,"endLine":380},{"startLine":374,"endLine":378},{"startLine":382,"endLine":383},{"startLine":385,"endLine":389},{"startLine":392,"endLine":411},{"startLine":413,"endLine":414},{"startLine":417,"endLine":423},{"startLine":425,"endLine":426},{"startLine":428,"endLine":432}]
+=== 2 src/lib/components/library/Components/Masonry/Masonry.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/ModelViewer/ModelViewer.svelte	folding.json
+[]
+=== 705 src/lib/components/library/Components/PillNav/PillNav.svelte	folding.json
+[{"startLine":233,"endLine":236},{"startLine":238,"endLine":239},{"startLine":241,"endLine":249},{"startLine":251,"endLine":252},{"startLine":254,"endLine":260},{"startLine":262,"endLine":271},{"startLine":273,"endLine":277},{"startLine":279,"endLine":286},{"startLine":289,"endLine":308},{"startLine":310,"endLine":319},{"startLine":321,"endLine":325},{"startLine":327,"endLine":332},{"startLine":334,"endLine":341},{"startLine":343,"endLine":353},{"startLine":357,"endLine":359},{"startLine":361,"endLine":374},{"startLine":376,"endLine":377},{"startLine":379,"endLine":385},{"startLine":387,"endLine":398},{"startLine":400,"endLine":406},{"startLine":408,"endLine":417},{"startLine":419,"endLine":422}]
+=== 2 src/lib/components/library/Components/PixelCard/PixelCard.svelte	folding.json
+[]
+=== 2401 src/lib/components/library/Components/ProfileCard/ProfileCard.svelte	folding.json
+[{"startLine":320,"endLine":353},{"startLine":356,"endLine":368},{"startLine":371,"endLine":372},{"startLine":374,"endLine":375},{"startLine":378,"endLine":394},{"startLine":397,"endLine":399},{"startLine":401,"endLine":403},{"startLine":406,"endLine":407},{"startLine":410,"endLine":412},{"startLine":415,"endLine":419},{"startLine":422,"endLine":427},{"startLine":430,"endLine":440},{"startLine":444,"endLine":488},{"startLine":492,"endLine":498},{"startLine":501,"endLine":503},{"startLine":505,"endLine":507},{"startLine":511,"endLine":512},{"startLine":515,"endLine":516},{"startLine":519,"endLine":549},{"startLine":552,"endLine":562},{"startLine":565,"endLine":575},{"startLine":578,"endLine":582},{"startLine":585,"endLine":597},{"startLine":600,"endLine":606},{"startLine":609,"endLine":625},{"startLine":628,"endLine":631},{"startLine":634,"endLine":640},{"startLine":643,"endLine":647},{"startLine":650,"endLine":654},{"startLine":657,"endLine":661},{"startLine":664,"endLine":667},{"startLine":670,"endLine":680},{"startLine":683,"endLine":686},{"startLine":689,"endLine":700},{"startLine":703,"endLine":708},{"startLine":711,"endLine":719},{"startLine":722,"endLine":734},{"startLine":737,"endLine":743},{"startLine":738,"endLine":739},{"startLine":741,"endLine":742},{"startLine":746,"endLine":758},{"startLine":747,"endLine":751},{"startLine":753,"endLine":757},{"startLine":761,"endLine":795},{"startLine":762,"endLine":764},{"startLine":766,"endLine":767},{"startLine":769,"endLine":770},{"startLine":772,"endLine":773},{"startLine":775,"endLine":777},{"startLine":779,"endLine":781},{"startLine":783,"endLine":784},{"startLine":786,"endLine":787},{"startLine":789,"endLine":790},{"startLine":792,"endLine":794},{"startLine":798,"endLine":834},{"startLine":799,"endLine":801},{"startLine":803,"endLine":804},{"startLine":806,"endLine":807},{"startLine":809,"endLine":811},{"startLine":813,"endLine":815},{"startLine":817,"endLine":819},{"startLine":821,"endLine":822},{"startLine":824,"endLine":825},{"startLine":827,"endLine":828},{"startLine":830,"endLine":833},{"startLine":837,"endLine":868},{"startLine":838,"endLine":840},{"startLine":842,"endLine":843},{"startLine":845,"endLine":846},{"startLine":848,"endLine":849},{"startLine":851,"endLine":853},{"startLine":855,"endLine":856},{"startLine":858,"endLine":859},{"startLine":861,"endLine":862},{"startLine":864,"endLine":867}]
+=== 2 src/lib/components/library/Components/ReflectiveCard/ReflectiveCard.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/ScrollStack/ScrollStack.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/SpotlightCard/SpotlightCard.svelte	folding.json
+[]
+=== 2 src/lib/components/library/Components/Stack/Stack.svelte	folding.json
+[]
+=== 673 src/lib/components/library/Components/StaggeredMenu/StaggeredMenu.svelte	folding.json
+[{"startLine":333,"endLine":338},{"startLine":340,"endLine":347},{"startLine":349,"endLine":360},{"startLine":365,"endLine":376},{"startLine":378,"endLine":381},{"startLine":383,"endLine":390},{"startLine":394,"endLine":402},{"startLine":405,"endLine":414},{"startLine":416,"endLine":430},{"startLine":433,"endLine":440},{"startLine":443,"endLine":449},{"startLine":452,"endLine":457},{"startLine":460,"endLine":468},{"startLine":473,"endLine":475},{"startLine":479,"endLine":487},{"startLine":490,"endLine":496},{"startLine":498,"endLine":510},{"startLine":517,"endLine":520},{"startLine":524,"endLine":536},{"startLine":538,"endLine":540},{"startLine":542,"endLine":544}]
+=== 65 src/lib/components/library/Components/Stepper/Stepper.svelte	folding.json
+[{"startLine":162,"endLine":164},{"startLine":166,"endLine":168}]
+=== 2 src/lib/components/library/Components/TiltedCard/TiltedCard.svelte	folding.json
+[]
+=== 65 src/lib/components/library/TextAnimations/ASCIIText/ASCIIText.svelte	folding.json
+[{"startLine":527,"endLine":539},{"startLine":542,"endLine":556}]
+=== 2 src/lib/components/library/TextAnimations/BlurText/BlurText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/CircularText/CircularText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/CountUp/CountUp.svelte	folding.json
+[]
+=== 65 src/lib/components/library/TextAnimations/CurvedLoop/CurvedLoop.svelte	folding.json
+[{"startLine":170,"endLine":175},{"startLine":178,"endLine":190}]
+=== 2 src/lib/components/library/TextAnimations/DecryptedText/DecryptedText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/FallingText/FallingText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/FuzzyText/FuzzyText.svelte	folding.json
+[]
+=== 243 src/lib/components/library/TextAnimations/GlitchText/GlitchText.svelte	folding.json
+[{"startLine":44,"endLine":52},{"startLine":56,"endLine":63},{"startLine":66,"endLine":69},{"startLine":72,"endLine":75},{"startLine":79,"endLine":82},{"startLine":85,"endLine":90},{"startLine":93,"endLine":98},{"startLine":101,"endLine":122}]
+=== 2 src/lib/components/library/TextAnimations/GradientText/GradientText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/ScrambledText/ScrambledText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/ScrollFloat/ScrollFloat.svelte	folding.json
+[]
+=== 97 src/lib/components/library/TextAnimations/ScrollReveal/ScrollReveal.svelte	folding.json
+[{"startLine":133,"endLine":134},{"startLine":137,"endLine":140},{"startLine":143,"endLine":144}]
+=== 161 src/lib/components/library/TextAnimations/ScrollVelocity/ScrollVelocity.svelte	folding.json
+[{"startLine":133,"endLine":135},{"startLine":137,"endLine":145},{"startLine":147,"endLine":148},{"startLine":150,"endLine":154},{"startLine":151,"endLine":153}]
+=== 2 src/lib/components/library/TextAnimations/ShinyText/ShinyText.svelte	folding.json
+[]
+=== 97 src/lib/components/library/TextAnimations/Shuffle/Shuffle.svelte	folding.json
+[{"startLine":450,"endLine":459},{"startLine":462,"endLine":463},{"startLine":466,"endLine":469}]
+=== 2 src/lib/components/library/TextAnimations/SplitText/SplitText.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/TextCursor/TextCursor.svelte	folding.json
+[]
+=== 161 src/lib/components/library/TextAnimations/TextPressure/TextPressure.svelte	folding.json
+[{"startLine":203,"endLine":207},{"startLine":210,"endLine":218},{"startLine":221,"endLine":223},{"startLine":226,"endLine":227},{"startLine":230,"endLine":238}]
+=== 2 src/lib/components/library/TextAnimations/TextType/TextType.svelte	folding.json
+[]
+=== 2 src/lib/components/library/TextAnimations/TrueFocus/TrueFocus.svelte	folding.json
+[]
+=== 161 src/lib/components/library/TextAnimations/VariableProximity/VariableProximity.svelte	folding.json
+[{"startLine":168,"endLine":170},{"startLine":172,"endLine":174},{"startLine":176,"endLine":177},{"startLine":179,"endLine":180},{"startLine":182,"endLine":191}]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 2 src/routes/+page.svelte	folding.json
+[]
+=== 2 src/routes/[category]/+layout.svelte	folding.json
+[]
+=== 2 src/routes/[category]/[subcategory]/+page.svelte	folding.json
+[]
+=== 2 src/routes/favorites/+page.svelte	folding.json
+[]

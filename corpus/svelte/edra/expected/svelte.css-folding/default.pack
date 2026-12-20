@@ -1,0 +1,341 @@
+# rsvelte pack 1
+=== 2 src/lib/components/custom/AppSidebar.svelte	folding.json
+[]
+=== 2 src/lib/components/custom/ToggleMode.svelte	folding.json
+[]
+=== 2 src/lib/components/custom/Tooltip.svelte	folding.json
+[]
+=== 2 src/lib/components/custom/docs/CliCode.svelte	folding.json
+[]
+=== 2 src/lib/components/custom/docs/Code.svelte	folding.json
+[]
+=== 2 src/lib/components/custom/docs/Search.svelte	folding.json
+[]
+=== 2 src/lib/components/custom/icons/Github.svelte	folding.json
+[]
+=== 2 src/lib/components/magic/dot-pattern/dot-pattern.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/button/button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-link-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command-shortcut.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/command/command.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-footer.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-overlay.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dialog/dialog-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-group/input-group-addon.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-group/input-group-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-group/input-group-input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-group/input-group-text.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-group/input-group-textarea.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input-group/input-group.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/input/input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/popover/popover-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/popover/popover-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/separator/separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-description.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-header.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sheet/sheet-title.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-input.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-inset.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-menu.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-provider.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-rail.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar-separator.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/sidebar/sidebar.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/skeleton/skeleton.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-list.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tabs/tabs-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/textarea/textarea.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tooltip/tooltip-content.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tooltip/tooltip-trigger.svelte	folding.json
+[]
+=== 2 src/lib/components/ui/tooltip/tooltip.svelte	folding.json
+[]
+=== 241 src/lib/edra/headless/components/Callout.svelte	folding.json
+[{"startLine":48,"endLine":57},{"startLine":59,"endLine":63},{"startLine":65,"endLine":69},{"startLine":71,"endLine":77},{"startLine":79,"endLine":82},{"startLine":84,"endLine":88},{"startLine":90,"endLine":92},{"startLine":94,"endLine":97}]
+=== 286 src/lib/edra/headless/components/CodeBlock.svelte	folding.json
+[{"startLine":89,"endLine":95},{"startLine":97,"endLine":102},{"startLine":104,"endLine":109},{"startLine":111,"endLine":112},{"startLine":115,"endLine":117},{"startLine":119,"endLine":122},{"startLine":124,"endLine":128},{"startLine":130,"endLine":133},{"startLine":131,"endLine":132}]
+=== 31 src/lib/edra/headless/components/IFrame.svelte	folding.json
+[{"startLine":16,"endLine":21}]
+=== 31 src/lib/edra/headless/components/ImageExtended.svelte	folding.json
+[{"startLine":21,"endLine":25}]
+=== 2 src/lib/edra/headless/components/MediaExtended.svelte	folding.json
+[]
+=== 353 src/lib/edra/headless/components/MediaPlaceHolder.svelte	folding.json
+[{"startLine":116,"endLine":118},{"startLine":120,"endLine":122},{"startLine":124,"endLine":135},{"startLine":137,"endLine":138},{"startLine":140,"endLine":142},{"startLine":144,"endLine":147},{"startLine":149,"endLine":150},{"startLine":152,"endLine":153},{"startLine":155,"endLine":158},{"startLine":160,"endLine":163},{"startLine":165,"endLine":166}]
+=== 1505 src/lib/edra/headless/components/Mermaid.svelte	folding.json
+[{"startLine":368,"endLine":375},{"startLine":377,"endLine":385},{"startLine":387,"endLine":393},{"startLine":396,"endLine":399},{"startLine":401,"endLine":402},{"startLine":404,"endLine":409},{"startLine":411,"endLine":413},{"startLine":415,"endLine":420},{"startLine":422,"endLine":426},{"startLine":428,"endLine":432},{"startLine":434,"endLine":437},{"startLine":439,"endLine":440},{"startLine":442,"endLine":454},{"startLine":456,"endLine":457},{"startLine":459,"endLine":466},{"startLine":468,"endLine":477},{"startLine":479,"endLine":485},{"startLine":487,"endLine":494},{"startLine":496,"endLine":497},{"startLine":499,"endLine":502},{"startLine":504,"endLine":510},{"startLine":512,"endLine":516},{"startLine":518,"endLine":524},{"startLine":526,"endLine":529},{"startLine":527,"endLine":528},{"startLine":531,"endLine":533},{"startLine":535,"endLine":538},{"startLine":540,"endLine":542},{"startLine":544,"endLine":546},{"startLine":548,"endLine":559},{"startLine":561,"endLine":562},{"startLine":564,"endLine":565},{"startLine":567,"endLine":569},{"startLine":571,"endLine":575},{"startLine":577,"endLine":584},{"startLine":586,"endLine":590},{"startLine":592,"endLine":598},{"startLine":600,"endLine":605},{"startLine":607,"endLine":615},{"startLine":617,"endLine":618},{"startLine":620,"endLine":621},{"startLine":623,"endLine":626},{"startLine":628,"endLine":629},{"startLine":631,"endLine":634},{"startLine":636,"endLine":639},{"startLine":641,"endLine":643},{"startLine":645,"endLine":646}]
+=== 193 src/lib/edra/headless/components/SlashCommand.svelte	folding.json
+[{"startLine":135,"endLine":144},{"startLine":146,"endLine":147},{"startLine":149,"endLine":154},{"startLine":156,"endLine":172},{"startLine":175,"endLine":177},{"startLine":179,"endLine":183}]
+=== 61 src/lib/edra/headless/components/Toolbar.svelte	folding.json
+[{"startLine":72,"endLine":77},{"startLine":79,"endLine":81}]
+=== 2 src/lib/edra/headless/components/Tooltip.svelte	folding.json
+[]
+=== 31 src/lib/edra/headless/components/VideoExtended.svelte	folding.json
+[{"startLine":25,"endLine":27}]
+=== 801 src/lib/edra/headless/components/menu/AI.svelte	folding.json
+[{"startLine":578,"endLine":593},{"startLine":595,"endLine":597},{"startLine":599,"endLine":601},{"startLine":603,"endLine":606},{"startLine":608,"endLine":614},{"startLine":616,"endLine":628},{"startLine":630,"endLine":637},{"startLine":639,"endLine":643},{"startLine":645,"endLine":650},{"startLine":652,"endLine":661},{"startLine":663,"endLine":664},{"startLine":666,"endLine":670},{"startLine":672,"endLine":677},{"startLine":679,"endLine":681},{"startLine":683,"endLine":687},{"startLine":689,"endLine":691},{"startLine":693,"endLine":695},{"startLine":697,"endLine":704},{"startLine":699,"endLine":700},{"startLine":702,"endLine":703},{"startLine":706,"endLine":707},{"startLine":709,"endLine":710},{"startLine":712,"endLine":717},{"startLine":719,"endLine":722},{"startLine":724,"endLine":725}]
+=== 65 src/lib/edra/headless/components/menu/BubbleMenu.svelte	folding.json
+[{"startLine":164,"endLine":173},{"startLine":175,"endLine":177}]
+=== 193 src/lib/edra/headless/components/menu/Link.svelte	folding.json
+[{"startLine":115,"endLine":125},{"startLine":127,"endLine":129},{"startLine":131,"endLine":133},{"startLine":135,"endLine":140},{"startLine":142,"endLine":144},{"startLine":146,"endLine":151}]
+=== 61 src/lib/edra/headless/components/menu/MathBlock.svelte	folding.json
+[{"startLine":45,"endLine":56},{"startLine":58,"endLine":63}]
+=== 121 src/lib/edra/headless/components/menu/MathInline.svelte	folding.json
+[{"startLine":50,"endLine":60},{"startLine":62,"endLine":63},{"startLine":65,"endLine":68},{"startLine":70,"endLine":72}]
+=== 256 src/lib/edra/headless/components/menu/TableCol.svelte	folding.json
+[{"startLine":91,"endLine":103},{"startLine":105,"endLine":119},{"startLine":122,"endLine":124},{"startLine":126,"endLine":127},{"startLine":130,"endLine":132},{"startLine":134,"endLine":138},{"startLine":140,"endLine":143},{"startLine":145,"endLine":147}]
+=== 256 src/lib/edra/headless/components/menu/TableRow.svelte	folding.json
+[{"startLine":92,"endLine":104},{"startLine":106,"endLine":120},{"startLine":123,"endLine":125},{"startLine":127,"endLine":128},{"startLine":131,"endLine":133},{"startLine":135,"endLine":139},{"startLine":141,"endLine":144},{"startLine":146,"endLine":148}]
+=== 91 src/lib/edra/headless/components/tools/AlignMent.svelte	folding.json
+[{"startLine":54,"endLine":55},{"startLine":57,"endLine":60},{"startLine":62,"endLine":64}]
+=== 220 src/lib/edra/headless/components/tools/Colors.svelte	folding.json
+[{"startLine":91,"endLine":92},{"startLine":94,"endLine":97},{"startLine":99,"endLine":104},{"startLine":106,"endLine":110},{"startLine":112,"endLine":113},{"startLine":115,"endLine":118},{"startLine":120,"endLine":131}]
+=== 2 src/lib/edra/headless/components/tools/Export.svelte	folding.json
+[]
+=== 2 src/lib/edra/headless/components/tools/FontSize.svelte	folding.json
+[]
+=== 151 src/lib/edra/headless/components/tools/Link.svelte	folding.json
+[{"startLine":54,"endLine":56},{"startLine":58,"endLine":63},{"startLine":65,"endLine":68},{"startLine":70,"endLine":75},{"startLine":77,"endLine":80}]
+=== 91 src/lib/edra/headless/components/tools/Lists.svelte	folding.json
+[{"startLine":53,"endLine":54},{"startLine":56,"endLine":59},{"startLine":61,"endLine":63}]
+=== 417 src/lib/edra/headless/drag-handle.svelte	folding.json
+[{"startLine":356,"endLine":358},{"startLine":360,"endLine":376},{"startLine":380,"endLine":383},{"startLine":385,"endLine":388},{"startLine":390,"endLine":393},{"startLine":395,"endLine":396},{"startLine":398,"endLine":399},{"startLine":401,"endLine":409},{"startLine":411,"endLine":416},{"startLine":418,"endLine":419},{"startLine":421,"endLine":422},{"startLine":424,"endLine":425},{"startLine":427,"endLine":429}]
+=== 2 src/lib/edra/headless/editor.svelte	folding.json
+[]
+=== 31 src/lib/edra/headless/primitives/Popover.svelte	folding.json
+[{"startLine":82,"endLine":84}]
+=== 31 src/lib/edra/headless/primitives/dropdown/DropdownContent.svelte	folding.json
+[{"startLine":55,"endLine":58}]
+=== 61 src/lib/edra/headless/primitives/dropdown/DropdownItem.svelte	folding.json
+[{"startLine":38,"endLine":48},{"startLine":51,"endLine":52}]
+=== 31 src/lib/edra/headless/primitives/dropdown/DropdownLabel.svelte	folding.json
+[{"startLine":16,"endLine":21}]
+=== 2 src/lib/edra/headless/primitives/dropdown/DropdownPortal.svelte	folding.json
+[]
+=== 31 src/lib/edra/headless/primitives/dropdown/DropdownRoot.svelte	folding.json
+[{"startLine":70,"endLine":72}]
+=== 31 src/lib/edra/headless/primitives/dropdown/DropdownSeparator.svelte	folding.json
+[{"startLine":11,"endLine":15}]
+=== 31 src/lib/edra/headless/primitives/dropdown/DropdownShortcut.svelte	folding.json
+[{"startLine":16,"endLine":27}]
+=== 31 src/lib/edra/headless/primitives/dropdown/DropdownSub.svelte	folding.json
+[{"startLine":43,"endLine":44}]
+=== 31 src/lib/edra/headless/primitives/dropdown/DropdownSubContent.svelte	folding.json
+[{"startLine":65,"endLine":68}]
+=== 91 src/lib/edra/headless/primitives/dropdown/DropdownSubTrigger.svelte	folding.json
+[{"startLine":62,"endLine":72},{"startLine":75,"endLine":76},{"startLine":78,"endLine":82}]
+=== 2 src/lib/edra/headless/primitives/dropdown/DropdownTrigger.svelte	folding.json
+[]
+=== 2 src/lib/edra/headless/primitives/tabs/TabsContent.svelte	folding.json
+[]
+=== 31 src/lib/edra/headless/primitives/tabs/TabsList.svelte	folding.json
+[{"startLine":16,"endLine":23}]
+=== 31 src/lib/edra/headless/primitives/tabs/TabsRoot.svelte	folding.json
+[{"startLine":31,"endLine":34}]
+=== 121 src/lib/edra/headless/primitives/tabs/TabsTrigger.svelte	folding.json
+[{"startLine":28,"endLine":37},{"startLine":39,"endLine":42},{"startLine":44,"endLine":46},{"startLine":48,"endLine":49}]
+=== 2 src/lib/edra/shadcn/components/Callout.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/CodeBlock.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/IFrame.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/ImageExtended.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/MediaExtended.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/MediaPlaceHolder.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/Mermaid.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/SlashCommand.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/Toolbar.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/Tooltip.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/VideoExtended.svelte	folding.json
+[]
+=== 257 src/lib/edra/shadcn/components/menu/AI.svelte	folding.json
+[{"startLine":590,"endLine":593},{"startLine":595,"endLine":598},{"startLine":596,"endLine":597},{"startLine":600,"endLine":603},{"startLine":605,"endLine":606},{"startLine":608,"endLine":617},{"startLine":610,"endLine":612},{"startLine":614,"endLine":616}]
+=== 2 src/lib/edra/shadcn/components/menu/BubbleMenu.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/menu/Link.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/menu/MathBlock.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/menu/MathInline.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/menu/TableCol.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/menu/TableRow.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/tools/AlignMent.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/tools/Colors.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/tools/Export.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/tools/FontSize.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/tools/Link.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/components/tools/Lists.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/drag-handle.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/editor.svelte	folding.json
+[]
+=== 2 src/lib/edra/shadcn/toc.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/EditorContent.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/MarkViewContent.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/MarkViewFrame.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/NodeViewContent.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/NodeViewFrame.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/NodeViewWrapper.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/Tiptap.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/TiptapContent.svelte	folding.json
+[]
+=== 2 src/lib/edra/tiptap/components/menus/BubbleMenu.svelte	folding.json
+[]
+=== 2 src/lib/vitest-examples/Welcome.svelte	folding.json
+[]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 2 src/routes/docs/+layout.svelte	folding.json
+[]
+=== 2 src/routes/docs/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/collaboration/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/configuration/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/customization/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/customization/localization/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/customization/styling/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/ai/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/callout/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/code-block/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/drag-handle/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/markdown/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/mathematics/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/media-and-mermaid/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/slash-command/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/starter-kit/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/table-of-contents/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/tables/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/tasks/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/extensions/typography-and-colors/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/installation/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/usages/+page.svelte	folding.json
+[]
+=== 2 src/routes/docs/usages/serialization/+page.svelte	folding.json
+[]
+=== 151 src/routes/headless/+page.svelte	folding.json
+[{"startLine":63,"endLine":69},{"startLine":71,"endLine":81},{"startLine":83,"endLine":88},{"startLine":90,"endLine":95},{"startLine":97,"endLine":98}]
+=== 2 src/routes/realtime/+page.svelte	folding.json
+[]
+=== 2 src/routes/templates/ai/+page.svelte	folding.json
+[]
+=== 2 src/routes/templates/notion/+page.svelte	folding.json
+[]
+=== 2 src/routes/templates/simple/+page.svelte	folding.json
+[]

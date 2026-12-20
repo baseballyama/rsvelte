@@ -35,8 +35,8 @@ impl Artifact for Warned {
             return Ok(Vec::new());
         };
         // The compile fails at parse time, before any warning.
-        if let Some(error) = rsvelte_svelte_semantic::javascript_error::first(resolution) {
-            return Err(rsvelte_svelte_syntax::parse::javascript_failure(error));
+        if let Some(error) = rsvelte_svelte_semantic::javascript_error::parse_error(resolution) {
+            return Err(error);
         }
         let Some(compiler_syntax_tree) = context.get::<Lowered>().as_ref() else {
             return Ok(Vec::new());

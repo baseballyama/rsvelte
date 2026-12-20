@@ -35,9 +35,19 @@ pub fn register(registry: &mut Registry) {
         .artifact::<crate::warnings::Warned>()
         .task(Compile {
             target: Target::Client,
+            mapped: false,
         })
         .task(Compile {
             target: Target::Server,
+            mapped: false,
+        })
+        .task(Compile {
+            target: Target::Client,
+            mapped: true,
+        })
+        .task(Compile {
+            target: Target::Server,
+            mapped: true,
         })
         .task(crate::CompileModule {
             target: Target::Client,
@@ -45,7 +55,9 @@ pub fn register(registry: &mut Registry) {
         .task(crate::CompileModule {
             target: Target::Server,
         })
-        .task(crate::Warn);
+        .task(crate::Warn)
+        .task(Parse { loose: false })
+        .task(Parse { loose: true });
 }
 
 pub fn register_with_configuration(registry: &mut Registry, configuration: crate::Configuration) {
@@ -58,16 +70,18 @@ pub fn register_with_configuration(registry: &mut Registry, configuration: crate
     );
 }
 
+/// The modern AST, as `parse` writes it, strict or loose.
 #[derive(Debug)]
-pub struct Compile {
-    pub target: Target,
+pub(crate) struct Parse {
+    pub(crate) loose: bool,
 }
 
-impl Task for Compile {
+impl Task for Parse {
     fn identifier(&self) -> &'static str {
-        match self.target {
-            Target::Client => "svelte.compile/client",
-            Target::Server => "svelte.compile/server",
+        if self.loose {
+            "svelte.parse/loose"
+        } else {
+            "svelte.parse/modern"
         }
     }
 
@@ -76,8 +90,52 @@ impl Task for Compile {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        match compiled(context, self.target, false) {
+        let parsed = if self.loose {
+            crate::parse::parse(context.source_text(), true)
+        } else {
+            rsvelte_svelte_syntax::fully_parsed(context)
+                .map(|component| crate::parse::print(context.source_text(), component))
+                .map_err(Clone::clone)
+        };
+        match parsed {
+            Ok(syntax_tree) => out.file("ast.json", syntax_tree),
+            Err(diagnostic) => out.diagnostics.push(diagnostic),
+        }
+    }
+}
+
+#[derive(Debug)]
+pub struct Compile {
+    pub target: Target,
+    /// Also writes the module's source map, `js.map`.
+    pub mapped: bool,
+}
+
+impl Task for Compile {
+    fn identifier(&self) -> &'static str {
+        match (self.target, self.mapped) {
+            (Target::Client, false) => "svelte.compile/client",
+            (Target::Server, false) => "svelte.compile/server",
+            (Target::Client, true) => "svelte.compile.sourcemap/client",
+            (Target::Server, true) => "svelte.compile.sourcemap/server",
+        }
+    }
+
+    fn applies(&self, document: &Document) -> bool {
+        rsvelte_svelte_syntax::matches(document)
+    }
+
+    fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
+        match compiled(context, self.target, self.mapped) {
             Ok(compiled) => {
+                if self.mapped {
+                    let map = compiled.javascript.source_map(
+                        context.source_text(),
+                        context.lines(LineBreaks::Newline),
+                        crate::compiler::source_name(&context.document.path),
+                    );
+                    out.file("js.map", map);
+                }
                 out.file("js", compiled.javascript.out);
                 // An empty stylesheet is no file, as the official output writes none.
                 if let Some(stylesheet) = compiled.stylesheet.filter(|s| !s.is_empty()) {

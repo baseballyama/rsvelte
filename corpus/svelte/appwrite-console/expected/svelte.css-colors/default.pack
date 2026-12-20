@@ -1,0 +1,1064 @@
+# rsvelte pack 1
+=== 0 src/lib/commandCenter/panels/buckets.svelte	colors.txt
+
+=== 0 src/lib/commandCenter/panels/databases.svelte	colors.txt
+
+=== 0 src/lib/commandCenter/panels/files.svelte	colors.txt
+
+=== 0 src/lib/commandCenter/panels/functions.svelte	colors.txt
+
+=== 0 src/lib/commandCenter/panels/organizations.svelte	colors.txt
+
+=== 0 src/lib/commandCenter/panels/projects.svelte	colors.txt
+
+=== 0 src/lib/commandCenter/panels/tables.svelte	colors.txt
+
+=== 0 src/lib/commandCenter/panels/teams.svelte	colors.txt
+
+=== 1512 src/lib/commandCenter/panels/template.svelte	colors.txt
+426:26-426:45 0 0 0 0.02	rgba(0, 0, 0, 0.02)	#00000005	hsla(0, 0%, 0%, 0.02)	hwb(0 0% 100% / 0.02)	lab(0% 0 0 / 0.02)	lch(0% 0 0 / 0.02)	oklab(0% 0 0 / 0.02)	oklch(0% 0 0 / 0.02)
+427:25-427:44 0 0 0 0.04	rgba(0, 0, 0, 0.04)	#0000000a	hsla(0, 0%, 0%, 0.04)	hwb(0 0% 100% / 0.04)	lab(0% 0 0 / 0.04)	lch(0% 0 0 / 0.04)	oklab(0% 0 0 / 0.04)	oklch(0% 0 0 / 0.04)
+428:26-428:45 0 0 0 0.03	rgba(0, 0, 0, 0.03)	#00000008	hsla(0, 0%, 0%, 0.03)	hwb(0 0% 100% / 0.03)	lab(0% 0 0 / 0.03)	lch(0% 0 0 / 0.03)	oklab(0% 0 0 / 0.03)	oklch(0% 0 0 / 0.03)
+452:55-452:62 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+501:56-501:63 0.33725490196078434 0.33725490196078434 0.3607843137254902 1	rgb(86, 86, 92)	#56565c	hsl(240, 3%, 35%)	hwb(240 34% 64%)	lab(36.76% 1.32 -3.47)	lch(36.76% 3.72 290.79)	oklab(45.527% 0.00266 -0.00933)	oklch(45.527% 0.0097 285.938)
+569:69-569:76 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+579:52-579:59 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+
+=== 0 src/lib/commandCenter/panels/users.svelte	colors.txt
+
+=== 245 src/lib/components/account/sendVerificationEmailModal.svelte	colors.txt
+259:26-259:46 0.076 0.076 0.084 0.6	rgba(19, 19, 21, 0.6)	#13131599	hsla(240, 5%, 8%, 0.6)	hwb(240 8% 92% / 0.6)	lab(6.11% 0.47 -1.28 / 0.6)	lch(6.11% 1.36 290.19 / 0.6)	oklab(18.935% 0.00113 -0.00395 / 0.6)	oklch(18.935% 0.00411 285.932 / 0.6)
+
+=== 0 src/lib/components/apiEndpoint.svelte	colors.txt
+
+=== 0 src/lib/components/backupDatabaseAlert.svelte	colors.txt
+
+=== 0 src/lib/components/billing/alerts/limitReached.svelte	colors.txt
+
+=== 0 src/lib/components/billing/alerts/markedForDeletion.svelte	colors.txt
+
+=== 0 src/lib/components/billing/alerts/newDevUpgradePro.svelte	colors.txt
+
+=== 0 src/lib/components/billing/alerts/paymentAuthRequired.svelte	colors.txt
+
+=== 0 src/lib/components/billing/alerts/paymentProcessing.svelte	colors.txt
+
+=== 0 src/lib/components/billing/alerts/projectsAtRisk.svelte	colors.txt
+
+=== 0 src/lib/components/billing/emptyCardCloud.svelte	colors.txt
+
+=== 0 src/lib/components/billing/planComparisonBox.svelte	colors.txt
+
+=== 0 src/lib/components/billing/planSelection.svelte	colors.txt
+
+=== 0 src/lib/components/billing/updateStateModal.svelte	colors.txt
+
+=== 1540 src/lib/components/bottomModalAlert.svelte	colors.txt
+479:25-479:44 0 0 0 0.02	rgba(0, 0, 0, 0.02)	#00000005	hsla(0, 0%, 0%, 0.02)	hwb(0 0% 100% / 0.02)	lab(0% 0 0 / 0.02)	lch(0% 0 0 / 0.02)	oklab(0% 0 0 / 0.02)	oklch(0% 0 0 / 0.02)
+480:26-480:45 0 0 0 0.02	rgba(0, 0, 0, 0.02)	#00000005	hsla(0, 0%, 0%, 0.02)	hwb(0 0% 100% / 0.02)	lab(0% 0 0 / 0.02)	lch(0% 0 0 / 0.02)	oklab(0% 0 0 / 0.02)	oklch(0% 0 0 / 0.02)
+504:20-504:24 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+513:20-513:27 0.11372549019607843 0.11372549019607843 0.12941176470588237 1	rgb(29, 29, 33)	#1d1d21	hsl(240, 6%, 12%)	hwb(240 11% 87%)	lab(10.92% 1.06 -2.73)	lch(10.92% 2.93 291.11)	oklab(23.244999999999997% 0.00208 -0.00737)	oklch(23.245% 0.00765 285.747)
+525:59-525:66 0.8470588235294118 0.8470588235294118 0.8588235294117647 1	rgb(216, 216, 219)	#d8d8db	hsl(240, 4%, 85%)	hwb(240 85% 14%)	lab(86.42% 0.55 -1.48)	lch(86.42% 1.58 290.35)	oklab(88.31099999999999% 0.00115 -0.00401)	oklch(88.311% 0.00417 285.961)
+530:59-530:66 0.2549019607843137 0.2549019607843137 0.27450980392156865 1	rgb(65, 65, 70)	#414146	hsl(240, 4%, 26%)	hwb(240 25% 73%)	lab(27.7% 1.15 -3.03)	lch(27.7% 3.25 290.82)	oklab(37.714999999999996% 0.00232 -0.00815)	oklch(37.715% 0.00847 285.92)
+540:15-540:22 0.592156862745098 0.592156862745098 0.6078431372549019 1	rgb(151, 151, 155)	#97979b	hsl(240, 2%, 60%)	hwb(240 59% 39%)	lab(62.57% 0.78 -2.1)	lch(62.57% 2.25 290.45)	oklab(67.765% 0.00163 -0.00565)	oklch(67.765% 0.00588 286.054)
+
+=== 0 src/lib/components/boxAvatar.svelte	colors.txt
+
+=== 0 src/lib/components/cardPlanLimit.svelte	colors.txt
+
+=== 0 src/lib/components/clickableList.svelte	colors.txt
+
+=== 0 src/lib/components/code.svelte	colors.txt
+
+=== 0 src/lib/components/collapsibleItem.svelte	colors.txt
+
+=== 0 src/lib/components/columnSelector.svelte	colors.txt
+
+=== 0 src/lib/components/consent.svelte	colors.txt
+
+=== 0 src/lib/components/copy.svelte	colors.txt
+
+=== 0 src/lib/components/csvExportBox.svelte	colors.txt
+
+=== 0 src/lib/components/csvImportBox.svelte	colors.txt
+
+=== 0 src/lib/components/customId.svelte	colors.txt
+
+=== 0 src/lib/components/domains/dnsRecordsAction.svelte	colors.txt
+
+=== 0 src/lib/components/domains/nameserverTable.svelte	colors.txt
+
+=== 0 src/lib/components/domains/recordTable.svelte	colors.txt
+
+=== 0 src/lib/components/domains/viewLogsModal.svelte	colors.txt
+
+=== 0 src/lib/components/feedback/feedbackGeneral.svelte	colors.txt
+
+=== 0 src/lib/components/feedback/feedbackNPS.svelte	colors.txt
+
+=== 0 src/lib/components/filters/content.svelte	colors.txt
+
+=== 0 src/lib/components/filters/filtersBottomSheet.svelte	colors.txt
+
+=== 0 src/lib/components/filters/parsedTagList.svelte	colors.txt
+
+=== 0 src/lib/components/filters/quickFilters.svelte	colors.txt
+
+=== 827 src/lib/components/git/DirectoryItem.svelte	colors.txt
+192:37-192:53 0 0 0 0	rgba(0, 0, 0, 0)	#00000000	hsla(0, 0%, 0%, 0)	hwb(0 0% 100% / 0)	lab(0% 0 0 / 0)	lch(0% 0 0 / 0)	oklab(0% 0 0 / 0)	oklch(0% 0 0 / 0)
+197:57-197:64 0.9568627450980393 0.9568627450980393 0.9686274509803922 1	rgb(244, 244, 247)	#f4f4f7	hsl(240, 16%, 96%)	hwb(240 96% 3%)	lab(96.27% 0.54 -1.45)	lch(96.27% 1.55 290.34)	oklab(96.8% 0.00112 -0.00393)	oklch(96.8% 0.00409 285.927)
+243:79-243:86 0.8470588235294118 0.8470588235294118 0.8588235294117647 1	rgb(216, 216, 219)	#d8d8db	hsl(240, 4%, 85%)	hwb(240 85% 14%)	lab(86.42% 0.55 -1.48)	lch(86.42% 1.58 290.35)	oklab(88.31099999999999% 0.00115 -0.00401)	oklch(88.311% 0.00417 285.961)
+244:51-244:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 419 src/lib/components/git/DirectoryPicker.svelte	colors.txt
+112:71-112:78 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+113:51-113:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/lib/components/git/IconGitea.svelte	colors.txt
+
+=== 0 src/lib/components/git/connectRepoModal.svelte	colors.txt
+
+=== 0 src/lib/components/git/deploymentDomains.svelte	colors.txt
+
+=== 0 src/lib/components/git/deploymentSource.svelte	colors.txt
+
+=== 0 src/lib/components/git/repositories.svelte	colors.txt
+
+=== 0 src/lib/components/git/selectRootModal.svelte	colors.txt
+
+=== 0 src/lib/components/git/skeletonRepoList.svelte	colors.txt
+
+=== 0 src/lib/components/id.svelte	colors.txt
+
+=== 0 src/lib/components/list.svelte	colors.txt
+
+=== 0 src/lib/components/loadingDots.svelte	colors.txt
+
+=== 0 src/lib/components/logs/logsRequest.svelte	colors.txt
+
+=== 0 src/lib/components/logs/logsResponse.svelte	colors.txt
+
+=== 0 src/lib/components/menu/subMenu.svelte	colors.txt
+
+=== 0 src/lib/components/modalWrapper.svelte	colors.txt
+
+=== 0 src/lib/components/multiSelectTable.svelte	colors.txt
+
+=== 0 src/lib/components/numericList.svelte	colors.txt
+
+=== 0 src/lib/components/organizationUsageLimits.svelte	colors.txt
+
+=== 0 src/lib/components/paginationWithLimit.svelte	colors.txt
+
+=== 0 src/lib/components/paginator.svelte	colors.txt
+
+=== 0 src/lib/components/permissions/row.svelte	colors.txt
+
+=== 0 src/lib/components/regionCard.svelte	colors.txt
+
+=== 0 src/lib/components/roles/base.svelte	colors.txt
+
+=== 0 src/lib/components/roles/default.svelte	colors.txt
+
+=== 0 src/lib/components/roles/roles.svelte	colors.txt
+
+=== 0 src/lib/components/roles/upgrade.svelte	colors.txt
+
+=== 0 src/lib/components/searchQuery.svelte	colors.txt
+
+=== 0 src/lib/components/sortButton.svelte	colors.txt
+
+=== 0 src/lib/components/svgIcon.svelte	colors.txt
+
+=== 0 src/lib/components/tiles.svelte	colors.txt
+
+=== 0 src/lib/components/uploadBox.svelte	colors.txt
+
+=== 0 src/lib/components/variables/createVariableModal.svelte	colors.txt
+
+=== 0 src/lib/components/variables/environmentVariables.svelte	colors.txt
+
+=== 0 src/lib/components/variables/variableActionMenu.svelte	colors.txt
+
+=== 0 src/lib/components/viewSelector.svelte	colors.txt
+
+=== 0 src/lib/components/viewToggle.svelte	colors.txt
+
+=== 0 src/lib/elements/forms/Seekbar.svelte	colors.txt
+
+=== 0 src/lib/elements/forms/inputDateRange.svelte	colors.txt
+
+=== 0 src/lib/elements/forms/inputLine.svelte	colors.txt
+
+=== 0 src/lib/elements/forms/inputPoint.svelte	colors.txt
+
+=== 0 src/lib/elements/forms/inputPolygon.svelte	colors.txt
+
+=== 0 src/lib/layout/alertStack.svelte	colors.txt
+
+=== 0 src/lib/layout/animatedTitle.svelte	colors.txt
+
+=== 0 src/lib/layout/container.svelte	colors.txt
+
+=== 0 src/lib/layout/createProject.svelte	colors.txt
+
+=== 0 src/lib/layout/displaySettingsModal.svelte	colors.txt
+
+=== 0 src/lib/layout/footer.svelte	colors.txt
+
+=== 0 src/lib/layout/notifications.svelte	colors.txt
+
+=== 0 src/lib/layout/responsiveContainerHeader.svelte	colors.txt
+
+=== 3061 src/lib/layout/unauthenticated.svelte	colors.txt
+200:26-200:33 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+216:73-216:80 0.9058823529411765 0.9725490196078431 0.9686274509803922 1	rgb(231, 248, 247)	#e7f8f7	hsl(176, 55%, 94%)	hwb(176 91% 3%)	lab(96.34% -5.73 -1.44)	lch(96.34% 5.91 194.15)	oklab(96.63199999999999% -0.01748 -0.00402)	oklch(96.632% 0.01794 192.949)
+216:85-216:92 0.5215686274509804 0.8588235294117647 0.8470588235294118 1	rgb(133, 219, 216)	#85dbd8	hsl(178, 54%, 69%)	hwb(178 52% 14%)	lab(82.17% -26.63 -6.72)	lch(82.17% 27.47 194.16)	oklab(83.62899999999999% -0.08152 -0.01863)	oklch(83.629% 0.08363 192.874)
+232:20-232:27 0.996078431372549 0.5843137254901961 0.403921568627451 1	rgb(254, 149, 103)	#fe9567	hsl(18, 99%, 70%)	hwb(18 40% 0%)	lab(71.92% 35.31 41.04)	lch(71.92% 54.14 49.29)	oklab(77.12% 0.10129 0.09737)	oklch(77.12% 0.1405 43.867)
+233:20-233:27 0.9921568627450981 0.21176470588235294 0.43137254901960786 1	rgb(253, 54, 110)	#fd366e	hsl(343, 98%, 60%)	hwb(343 21% 1%)	lab(56.73% 75.17 17.37)	lch(56.73% 77.15 13.01)	oklab(65.67399999999999% 0.22766 0.04341)	oklch(65.674% 0.23177 10.795)
+256:26-256:33 0.07450980392156863 0.07450980392156863 0.08235294117647059 1	rgb(19, 19, 21)	#131315	hsl(240, 5%, 8%)	hwb(240 7% 92%)	lab(5.95% 0.45 -1.23)	lch(5.95% 1.31 290.19)	oklab(18.762% 0.00111 -0.00388)	oklch(18.762% 0.00404 285.935)
+287:41-287:48 0.9411764705882353 0.1803921568627451 0.396078431372549 1	rgb(240, 46, 101)	#f02e65	hsl(343, 87%, 56%)	hwb(343 18% 6%)	lab(53.4% 73.21 17.82)	lch(53.4% 75.35 13.68)	oklab(62.731% 0.22147 0.04426)	oklch(62.731% 0.22585 11.301)
+324:43-324:48 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+324:50-324:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+324:61-324:68 0.9921568627450981 0.21568627450980393 0.43529411764705883 1	rgb(253, 55, 111)	#fd376f	hsl(343, 98%, 60%)	hwb(343 22% 1%)	lab(56.84% 74.98 16.93)	lch(56.84% 76.86 12.73)	oklab(65.765% 0.22718 0.0424)	oklch(65.765% 0.23111 10.573)
+331:43-331:50 0.09803921568627451 0.09803921568627451 0.11372549019607843 1	rgb(25, 25, 29)	#19191d	hsl(240, 7%, 11%)	hwb(240 10% 89%)	lab(8.91% 1.08 -2.79)	lch(8.91% 2.99 291.21)	oklab(21.516% 0.00211 -0.00752)	oklch(21.516% 0.00781 285.688)
+331:52-331:59 0.09803921568627451 0.09803921568627451 0.11372549019607843 1	rgb(25, 25, 29)	#19191d	hsl(240, 7%, 11%)	hwb(240 10% 89%)	lab(8.91% 1.08 -2.79)	lch(8.91% 2.99 291.21)	oklab(21.516% 0.00211 -0.00752)	oklch(21.516% 0.00781 285.688)
+331:65-331:72 0.9921568627450981 0.21568627450980393 0.43529411764705883 1	rgb(253, 55, 111)	#fd376f	hsl(343, 98%, 60%)	hwb(343 22% 1%)	lab(56.84% 74.98 16.93)	lch(56.84% 76.86 12.73)	oklab(65.765% 0.22718 0.0424)	oklch(65.765% 0.23111 10.573)
+
+=== 0 src/lib/layout/wizardCover.svelte	colors.txt
+
+=== 0 src/lib/layout/wizardSecondaryFooter.svelte	colors.txt
+
+=== 0 src/lib/mock/inputRadio.test.svelte	colors.txt
+
+=== 0 src/lib/mock/wizard.container.test.svelte	colors.txt
+
+=== 0 src/lib/mock/wizard.step1.test.svelte	colors.txt
+
+=== 0 src/lib/mock/wizard.step2.test.svelte	colors.txt
+
+=== 0 src/lib/mock/wizard.test.svelte	colors.txt
+
+=== 0 src/routes/(authenticated)/git/+layout.svelte	colors.txt
+
+=== 0 src/routes/(authenticated)/git/authorize-contributor/+page.svelte	colors.txt
+
+=== 0 src/routes/(authenticated)/mfa/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/(migration-wizard)/step2.svelte	colors.txt
+
+=== 0 src/routes/(console)/+error.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/deleteAccount.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/organizations/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/payments/editPaymentModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/updateEmail.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/account/updatePassword.svelte	colors.txt
+
+=== 0 src/routes/(console)/create-organization/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/feedbackWizard.svelte	colors.txt
+
+=== 241 src/routes/(console)/onboarding/create-organization/+page.svelte	colors.txt
+108:51-108:58 0.09803921568627451 0.09803921568627451 0.10980392156862745 1	rgb(25, 25, 28)	#19191c	hsl(240, 6%, 10%)	hwb(240 10% 89%)	lab(8.87% 0.8 -2.09)	lch(8.87% 2.24 290.96)	oklab(21.471% 0.0016 -0.00563)	oklch(21.471% 0.00585 285.844)
+
+=== 482 src/routes/(console)/onboarding/create-project/+page.svelte	colors.txt
+131:51-131:58 0.09803921568627451 0.09803921568627451 0.10980392156862745 1	rgb(25, 25, 28)	#19191c	hsl(240, 6%, 10%)	hwb(240 10% 89%)	lab(8.87% 0.8 -2.09)	lch(8.87% 2.24 290.96)	oklab(21.471% 0.0016 -0.00563)	oklch(21.471% 0.00585 285.844)
+137:51-137:58 0.09803921568627451 0.09803921568627451 0.10980392156862745 1	rgb(25, 25, 28)	#19191c	hsl(240, 6%, 10%)	hwb(240 10% 89%)	lab(8.87% 0.8 -2.09)	lch(8.87% 2.24 290.96)	oklab(21.471% 0.0016 -0.00563)	oklch(21.471% 0.00585 285.844)
+
+=== 0 src/routes/(console)/organization-[organization]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/addCreditWizard.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/paymentHistory.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/paymentMethods.svelte	colors.txt
+
+=== 485 src/routes/(console)/organization-[organization]/billing/planSummary.svelte	colors.txt
+782:20-782:27 0.17254901960784313 0.17254901960784313 0.1843137254901961 1	rgb(44, 44, 47)	#2c2c2f	hsl(240, 3%, 18%)	hwb(240 17% 82%)	lab(18.11% 0.73 -1.94)	lch(18.11% 2.07 290.71)	oklab(29.43% 0.00149 -0.0052)	oklch(29.43% 0.00541 285.979)
+783:37-783:44 0.25882352941176473 0.25882352941176473 0.2823529411764706 1	rgb(66, 66, 72)	#424248	hsl(240, 4%, 27%)	hwb(240 26% 72%)	lab(28.17% 1.39 -3.63)	lch(28.17% 3.88 290.94)	oklab(38.132% 0.00277 -0.00976)	oklch(38.132% 0.01014 285.855)
+
+=== 0 src/routes/(console)/organization-[organization]/billing/replaceCard.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/billing/taxId.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/createMember.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/createProjectCloud.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/add-domain/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/domain-[domain]/domainMetrics.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/domain-[domain]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/domain-[domain]/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/domains/retryDomainModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/members/edit.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/projectAccessSelector.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/settings/BAADisableModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/settings/BAAEnableModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/organization-[organization]/settings/downloadDPA.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/(providers)/googlePromptPicker.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/(providers)/oidcPromptPicker.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/createTeam.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/passwordPolicies.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/passwordStrengthPolicy.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/sessionSecurity.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateMembershipPrivacy.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateMfaFactors.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateMockNumbers.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionLength.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateSessionsLimit.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateSignupEmailSecurity.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/security/updateUsersLimit.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/dangerZone.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/members/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/teams/team-[team]/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/templates/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/templates/emailSignature.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/templates/emailTemplate.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/identities/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/memberships/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/targets/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateEmail.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateMfa.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePassword.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/auth/user-[user]/updatePhone.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/breadcrumbs.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/create/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/breadcrumbs.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/create.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/failedModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/csvDisabled.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/field/editPermissions.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/create.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/delete.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/overview.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/indexes/view.svelte	colors.txt
+
+=== 1464 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	colors.txt
+530:12-530:34 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+531:12-531:37 1 1 1 0.86	rgba(255, 255, 255, 0.86)	#ffffffdb	hsla(0, 0%, 100%, 0.86)	hwb(0 100% 0% / 0.86)	lab(100% 0.01 -0.01 / 0.86)	lch(100% 0.01 296.81 / 0.86)	oklab(100% 0 -0.00011 / 0.86)	oklch(100% 0.00011 271.152 / 0.86)
+532:12-532:19 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+565:12-565:31 0.11372549019607843 0.11372549019607843 0.12941176470588237 0	rgba(29, 29, 33, 0)	#1d1d2100	hsla(240, 6%, 12%, 0)	hwb(240 11% 87% / 0)	lab(10.92% 1.06 -2.73 / 0)	lch(10.92% 2.93 291.11 / 0)	oklab(23.244999999999997% 0.00208 -0.00737 / 0)	oklch(23.245% 0.00765 285.747 / 0)
+566:12-566:34 0.11372549019607843 0.11372549019607843 0.12941176470588237 0.86	rgba(29, 29, 33, 0.86)	#1d1d21db	hsla(240, 6%, 12%, 0.86)	hwb(240 11% 87% / 0.86)	lab(10.92% 1.06 -2.73 / 0.86)	lch(10.92% 2.93 291.11 / 0.86)	oklab(23.244999999999997% 0.00208 -0.00737 / 0.86)	oklch(23.245% 0.00765 285.747 / 0.86)
+567:12-567:19 0.11372549019607843 0.11372549019607843 0.12941176470588237 1	rgb(29, 29, 33)	#1d1d21	hsl(240, 6%, 12%)	hwb(240 11% 87%)	lab(10.92% 1.06 -2.73)	lch(10.92% 2.93 291.11)	oklab(23.244999999999997% 0.00208 -0.00737)	oklch(23.245% 0.00765 285.747)
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/emptySheetCards.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sheetOptions.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sidesheet.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/spreadsheet.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/danger.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/name.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/permissions.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/security.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/settings/status.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/columns.svelte	colors.txt
+
+=== 9881 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	colors.txt
+1887:43-1887:67 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.18	rgba(253, 54, 110, 0.18)	#fd366e2e	hsla(343, 98%, 60%, 0.18)	hwb(343 21% 1% / 0.18)	lab(56.73% 75.17 17.37 / 0.18)	lch(56.73% 77.15 13.01 / 0.18)	oklab(65.67399999999999% 0.22766 0.04341 / 0.18)	oklch(65.674% 0.23177 10.795 / 0.18)
+1888:54-1888:78 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.12	rgba(253, 54, 110, 0.12)	#fd366e1f	hsla(343, 98%, 60%, 0.12)	hwb(343 21% 1% / 0.12)	lab(56.73% 75.17 17.37 / 0.12)	lch(56.73% 77.15 13.01 / 0.12)	oklab(65.67399999999999% 0.22766 0.04341 / 0.12)	oklch(65.674% 0.23177 10.795 / 0.12)
+1941:52-1941:75 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.6	rgba(253, 54, 110, 0.6)	#fd366e99	hsla(343, 98%, 60%, 0.6)	hwb(343 21% 1% / 0.6)	lab(56.73% 75.17 17.37 / 0.6)	lch(56.73% 77.15 13.01 / 0.6)	oklab(65.67399999999999% 0.22766 0.04341 / 0.6)	oklch(65.674% 0.23177 10.795 / 0.6)
+1946:28-1946:52 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.05	rgba(253, 54, 110, 0.05)	#fd366e0d	hsla(343, 98%, 60%, 0.05)	hwb(343 21% 1% / 0.05)	lab(56.73% 75.17 17.37 / 0.05)	lch(56.73% 77.15 13.01 / 0.05)	oklab(65.67399999999999% 0.22766 0.04341 / 0.05)	oklch(65.674% 0.23177 10.795 / 0.05)
+1948:52-1948:76 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.24	rgba(253, 54, 110, 0.24)	#fd366e3d	hsla(343, 98%, 60%, 0.24)	hwb(343 21% 1% / 0.24)	lab(56.73% 75.17 17.37 / 0.24)	lch(56.73% 77.15 13.01 / 0.24)	oklab(65.67399999999999% 0.22766 0.04341 / 0.24)	oklch(65.674% 0.23177 10.795 / 0.24)
+2005:44-2005:51 0.9921568627450981 0.21176470588235294 0.43137254901960786 1	rgb(253, 54, 110)	#fd366e	hsl(343, 98%, 60%)	hwb(343 21% 1%)	lab(56.73% 75.17 17.37)	lch(56.73% 77.15 13.01)	oklab(65.67399999999999% 0.22766 0.04341)	oklch(65.674% 0.23177 10.795)
+2016:24-2016:48 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.07	rgba(253, 54, 110, 0.07)	#fd366e12	hsla(343, 98%, 60%, 0.07)	hwb(343 21% 1% / 0.07)	lab(56.73% 75.17 17.37 / 0.07)	lch(56.73% 77.15 13.01 / 0.07)	oklab(65.67399999999999% 0.22766 0.04341 / 0.07)	oklch(65.674% 0.23177 10.795 / 0.07)
+2017:55-2017:62 0.9921568627450981 0.21176470588235294 0.43137254901960786 1	rgb(253, 54, 110)	#fd366e	hsl(343, 98%, 60%)	hwb(343 21% 1%)	lab(56.73% 75.17 17.37)	lch(56.73% 77.15 13.01)	oklab(65.67399999999999% 0.22766 0.04341)	oklch(65.674% 0.23177 10.795)
+2020:40-2020:47 0.9921568627450981 0.21176470588235294 0.43137254901960786 1	rgb(253, 54, 110)	#fd366e	hsl(343, 98%, 60%)	hwb(343 21% 1%)	lab(56.73% 75.17 17.37)	lch(56.73% 77.15 13.01)	oklab(65.67399999999999% 0.22766 0.04341)	oklch(65.674% 0.23177 10.795)
+2021:40-2021:47 0.996078431372549 0.5843137254901961 0.403921568627451 1	rgb(254, 149, 103)	#fe9567	hsl(18, 99%, 70%)	hwb(18 40% 0%)	lab(71.92% 35.31 41.04)	lch(71.92% 54.14 49.29)	oklab(77.12% 0.10129 0.09737)	oklch(77.12% 0.1405 43.867)
+2031:31-2031:54 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.4	rgba(253, 54, 110, 0.4)	#fd366e66	hsla(343, 98%, 60%, 0.4)	hwb(343 21% 1% / 0.4)	lab(56.73% 75.17 17.37 / 0.4)	lch(56.73% 77.15 13.01 / 0.4)	oklab(65.67399999999999% 0.22766 0.04341 / 0.4)	oklch(65.674% 0.23177 10.795 / 0.4)
+2032:33-2032:58 0.996078431372549 0.5843137254901961 0.403921568627451 0.25	rgba(254, 149, 103, 0.25)	#fe956740	hsla(18, 99%, 70%, 0.25)	hwb(18 40% 0% / 0.25)	lab(71.92% 35.31 41.04 / 0.25)	lch(71.92% 54.14 49.29 / 0.25)	oklab(77.12% 0.10129 0.09737 / 0.25)	oklch(77.12% 0.1405 43.867 / 0.25)
+2051:40-2051:44 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+2052:40-2052:44 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+2055:40-2055:44 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+2056:40-2056:44 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+2069:24-2069:46 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+2070:24-2070:48 1 1 1 0.5	rgba(255, 255, 255, 0.5)	#ffffff80	hsla(0, 0%, 100%, 0.5)	hwb(0 100% 0% / 0.5)	lab(100% 0.01 -0.01 / 0.5)	lch(100% 0.01 296.81 / 0.5)	oklab(100% 0 -0.00011 / 0.5)	oklch(100% 0.00011 271.152 / 0.5)
+2071:24-2071:46 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+2113:28-2113:53 0.996078431372549 0.5843137254901961 0.403921568627451 0.05	rgba(254, 149, 103, 0.05)	#fe95670d	hsla(18, 99%, 70%, 0.05)	hwb(18 40% 0% / 0.05)	lab(71.92% 35.31 41.04 / 0.05)	lch(71.92% 54.14 49.29 / 0.05)	oklab(77.12% 0.10129 0.09737 / 0.05)	oklch(77.12% 0.1405 43.867 / 0.05)
+2118:28-2118:52 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.05	rgba(253, 54, 110, 0.05)	#fd366e0d	hsla(343, 98%, 60%, 0.05)	hwb(343 21% 1% / 0.05)	lab(56.73% 75.17 17.37 / 0.05)	lch(56.73% 77.15 13.01 / 0.05)	oklab(65.67399999999999% 0.22766 0.04341 / 0.05)	oklch(65.674% 0.23177 10.795 / 0.05)
+2123:28-2123:52 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.05	rgba(253, 54, 110, 0.05)	#fd366e0d	hsla(343, 98%, 60%, 0.05)	hwb(343 21% 1% / 0.05)	lab(56.73% 75.17 17.37 / 0.05)	lch(56.73% 77.15 13.01 / 0.05)	oklab(65.67399999999999% 0.22766 0.04341 / 0.05)	oklch(65.674% 0.23177 10.795 / 0.05)
+2132:28-2132:53 0.996078431372549 0.5843137254901961 0.403921568627451 0.05	rgba(254, 149, 103, 0.05)	#fe95670d	hsla(18, 99%, 70%, 0.05)	hwb(18 40% 0% / 0.05)	lab(71.92% 35.31 41.04 / 0.05)	lch(71.92% 54.14 49.29 / 0.05)	oklab(77.12% 0.10129 0.09737 / 0.05)	oklch(77.12% 0.1405 43.867 / 0.05)
+2137:28-2137:52 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.05	rgba(253, 54, 110, 0.05)	#fd366e0d	hsla(343, 98%, 60%, 0.05)	hwb(343 21% 1% / 0.05)	lab(56.73% 75.17 17.37 / 0.05)	lch(56.73% 77.15 13.01 / 0.05)	oklab(65.67399999999999% 0.22766 0.04341 / 0.05)	oklch(65.674% 0.23177 10.795 / 0.05)
+2142:28-2142:53 0.996078431372549 0.5843137254901961 0.403921568627451 0.05	rgba(254, 149, 103, 0.05)	#fe95670d	hsla(18, 99%, 70%, 0.05)	hwb(18 40% 0% / 0.05)	lab(71.92% 35.31 41.04 / 0.05)	lch(71.92% 54.14 49.29 / 0.05)	oklab(77.12% 0.10129 0.09737 / 0.05)	oklch(77.12% 0.1405 43.867 / 0.05)
+2255:12-2255:34 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+2256:12-2256:37 1 1 1 0.86	rgba(255, 255, 255, 0.86)	#ffffffdb	hsla(0, 0%, 100%, 0.86)	hwb(0 100% 0% / 0.86)	lab(100% 0.01 -0.01 / 0.86)	lch(100% 0.01 296.81 / 0.86)	oklab(100% 0 -0.00011 / 0.86)	oklch(100% 0.00011 271.152 / 0.86)
+2263:44-2263:66 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+2263:71-2263:75 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+2270:12-2270:31 0.11372549019607843 0.11372549019607843 0.12941176470588237 0	rgba(29, 29, 33, 0)	#1d1d2100	hsla(240, 6%, 12%, 0)	hwb(240 11% 87% / 0)	lab(10.92% 1.06 -2.73 / 0)	lch(10.92% 2.93 291.11 / 0)	oklab(23.244999999999997% 0.00208 -0.00737 / 0)	oklch(23.245% 0.00765 285.747 / 0)
+2271:12-2271:34 0.11372549019607843 0.11372549019607843 0.12941176470588237 0.86	rgba(29, 29, 33, 0.86)	#1d1d21db	hsla(240, 6%, 12%, 0.86)	hwb(240 11% 87% / 0.86)	lab(10.92% 1.06 -2.73 / 0.86)	lch(10.92% 2.93 291.11 / 0.86)	oklab(23.244999999999997% 0.00208 -0.00737 / 0.86)	oklch(23.245% 0.00765 285.747 / 0.86)
+2348:43-2348:67 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.12	rgba(253, 54, 110, 0.12)	#fd366e1f	hsla(343, 98%, 60%, 0.12)	hwb(343 21% 1% / 0.12)	lab(56.73% 75.17 17.37 / 0.12)	lch(56.73% 77.15 13.01 / 0.12)	oklab(65.67399999999999% 0.22766 0.04341 / 0.12)	oklch(65.674% 0.23177 10.795 / 0.12)
+2354:12-2354:34 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+2355:12-2355:37 1 1 1 0.02	rgba(255, 255, 255, 0.02)	#ffffff05	hsla(0, 0%, 100%, 0.02)	hwb(0 100% 0% / 0.02)	lab(100% 0.01 -0.01 / 0.02)	lch(100% 0.01 296.81 / 0.02)	oklab(100% 0 -0.00011 / 0.02)	oklch(100% 0.00011 271.152 / 0.02)
+2356:12-2356:34 1 1 1 0	rgba(255, 255, 255, 0)	#ffffff00	hsla(0, 0%, 100%, 0)	hwb(0 100% 0% / 0)	lab(100% 0.01 -0.01 / 0)	lch(100% 0.01 296.81 / 0)	oklab(100% 0 -0.00011 / 0)	oklch(100% 0.00011 271.152 / 0)
+2368:20-2368:44 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.12	rgba(253, 54, 110, 0.12)	#fd366e1f	hsla(343, 98%, 60%, 0.12)	hwb(343 21% 1% / 0.12)	lab(56.73% 75.17 17.37 / 0.12)	lch(56.73% 77.15 13.01 / 0.12)	oklab(65.67399999999999% 0.22766 0.04341 / 0.12)	oklch(65.674% 0.23177 10.795 / 0.12)
+2369:49-2369:73 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.24	rgba(253, 54, 110, 0.24)	#fd366e3d	hsla(343, 98%, 60%, 0.24)	hwb(343 21% 1% / 0.24)	lab(56.73% 75.17 17.37 / 0.24)	lch(56.73% 77.15 13.01 / 0.24)	oklab(65.67399999999999% 0.22766 0.04341 / 0.24)	oklch(65.674% 0.23177 10.795 / 0.24)
+2377:46-2377:53 0.996078431372549 0.6862745098039216 0.7725490196078432 1	rgb(254, 175, 197)	#feafc5	hsl(343, 98%, 84%)	hwb(343 69% 0%)	lab(79.48% 31.85 0.56)	lch(79.48% 31.85 1.02)	oklab(83.538% 0.09591 0.00186)	oklch(83.538% 0.09593 1.113)
+
+=== 616 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/ai.svelte	colors.txt
+69:20-69:44 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.04	rgba(253, 54, 110, 0.04)	#fd366e0a	hsla(343, 98%, 60%, 0.04)	hwb(343 21% 1% / 0.04)	lab(56.73% 75.17 17.37 / 0.04)	lch(56.73% 77.15 13.01 / 0.04)	oklab(65.67399999999999% 0.22766 0.04341 / 0.04)	oklch(65.674% 0.23177 10.795 / 0.04)
+70:29-70:53 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.12	rgba(253, 54, 110, 0.12)	#fd366e1f	hsla(343, 98%, 60%, 0.12)	hwb(343 21% 1% / 0.12)	lab(56.73% 75.17 17.37 / 0.12)	lch(56.73% 77.15 13.01 / 0.12)	oklab(65.67399999999999% 0.22766 0.04341 / 0.12)	oklch(65.674% 0.23177 10.795 / 0.12)
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiForButton.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/icon/aiNotification.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/indexes.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/input.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/options.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/components/questionIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/locked.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/breadcrumbs.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/embeddingModal.svelte	colors.txt
+
+=== 1464 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte	colors.txt
+1688:82-1688:89 0.2549019607843137 0.2549019607843137 0.27450980392156865 1	rgb(65, 65, 70)	#414146	hsl(240, 4%, 26%)	hwb(240 25% 73%)	lab(27.7% 1.15 -3.03)	lch(27.7% 3.25 290.82)	oklab(37.714999999999996% 0.00232 -0.00815)	oklch(37.715% 0.00847 285.92)
+1789:41-1789:48 0.996078431372549 0.48627450980392156 0.2627450980392157 1	rgb(254, 124, 67)	#fe7c43	hsl(18, 99%, 63%)	hwb(18 26% 0%)	lab(66.44% 45.84 52.96)	lch(66.44% 70.05 49.12)	oklab(72.788% 0.12762 0.1178)	oklch(72.788% 0.17367 42.709)
+1792:41-1792:48 0.996078431372549 0.48627450980392156 0.2627450980392157 1	rgb(254, 124, 67)	#fe7c43	hsl(18, 99%, 63%)	hwb(18 26% 0%)	lab(66.44% 45.84 52.96)	lch(66.44% 70.05 49.12)	oklab(72.788% 0.12762 0.1178)	oklch(72.788% 0.17367 42.709)
+1814:51-1814:58 0.592156862745098 0.592156862745098 0.6078431372549019 1	rgb(151, 151, 155)	#97979b	hsl(240, 2%, 60%)	hwb(240 59% 39%)	lab(62.57% 0.78 -2.1)	lch(62.57% 2.25 290.45)	oklab(67.765% 0.00163 -0.00565)	oklch(67.765% 0.00588 286.054)
+1863:30-1863:50 1 0 0 0.1	rgba(255, 0, 0, 0.1)	#ff00001a	hsla(0, 100%, 50%, 0.1)	hwb(0 0% 0% / 0.1)	lab(53.23% 80.11 67.22 / 0.1)	lch(53.23% 104.58 40 / 0.1)	oklab(62.793% 0.22489 0.1258 / 0.1)	oklch(62.793% 0.25768 29.223 / 0.1)
+1868:30-1868:52 1 0.6470588235294118 0 0.1	rgba(255, 165, 0, 0.1)	#ffa5001a	hsla(39, 100%, 50%, 0.1)	hwb(39 0% 0% / 0.1)	lab(74.93% 23.94 78.96 / 0.1)	lch(74.93% 82.5 73.14 / 0.1)	oklab(79.268% 0.0566 0.16132 / 0.1)	oklch(79.268% 0.17097 70.665 / 0.1)
+
+=== 354 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/hintBadge.svelte	colors.txt
+23:24-23:43 0 0 0 0.03	rgba(0, 0, 0, 0.03)	#00000008	hsla(0, 0%, 0%, 0.03)	hwb(0 0% 100% / 0.03)	lab(0% 0 0 / 0.03)	lch(0% 0 0 / 0.03)	oklab(0% 0 0 / 0.03)	oklch(0% 0 0 / 0.03)
+24:24-24:43 0 0 0 0.04	rgba(0, 0, 0, 0.04)	#0000000a	hsla(0, 0%, 0%, 0.04)	hwb(0 0% 100% / 0.04)	lab(0% 0 0 / 0.04)	lch(0% 0 0 / 0.04)	oklab(0% 0 0 / 0.04)	oklch(0% 0 0 / 0.04)
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/inputs/displayName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/errorSonner.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/icons/CheckCircleDuotone.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/save.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/export/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/indexes/createIndex.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/settings/displayName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/spreadsheet.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/delete.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/grid.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/settings/+page.svelte	colors.txt
+
+=== 1216 src/routes/(console)/project-[region]-[project]/databases/database-[database]/subNavigation.svelte	colors.txt
+311:48-311:55 0.33725490196078434 0.33725490196078434 0.3607843137254902 1	rgb(86, 86, 92)	#56565c	hsl(240, 3%, 35%)	hwb(240 34% 64%)	lab(36.76% 1.32 -3.47)	lch(36.76% 3.72 290.79)	oklab(45.527% 0.00266 -0.00933)	oklch(45.527% 0.0097 285.938)
+331:46-331:53 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+335:59-335:66 0.8588235294117647 0.8588235294117647 0.8745098039215686 1	rgb(219, 219, 223)	#dbdbdf	hsl(240, 6%, 87%)	hwb(240 86% 13%)	lab(87.51% 0.73 -1.97)	lch(87.51% 2.1 290.38)	oklab(89.259% 0.00152 -0.0053)	oklch(89.259% 0.00552 286.02)
+358:57-358:64 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+400:52-400:59 0.33725490196078434 0.33725490196078434 0.3607843137254902 1	rgb(86, 86, 92)	#56565c	hsl(240, 3%, 35%)	hwb(240 34% 64%)	lab(36.76% 1.32 -3.47)	lch(36.76% 3.72 290.79)	oklab(45.527% 0.00266 -0.00933)	oklch(45.527% 0.0097 285.938)
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/bigint.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/deleteColumn.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/encryptCheckbox.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/line.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/point.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/polygon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/requiredArrayCheckboxes.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/columns/string.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/createColumn.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/export/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/indexes/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/cell/edit.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnForm.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/columnItem.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/line.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/point.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/polygon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/columns/types/string.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/create.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/edit.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editPermissions.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/editRelated.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/relatedRowColumns.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/settings/displayName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/sheetOptions.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/spreadsheet.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/database-[database]/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/empty.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/grid.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/databases/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/create-function/deploy/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/create-function/template-[template]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/(components)/deploymentCard.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/deployment-[deployment]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/add-domain/verify-[domain]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/retryDomainModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/domains/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/executions/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/dangerZone.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/executeFunction.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateDeploymentRetention.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateSchedule.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateScopes.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/settings/updateTimeout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/function-[function]/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/functions/templates/template-[template]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/get-started/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/email.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/push.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create-[type]/(type)/sms.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/create.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/message-[message]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/provider.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/apple.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/firebase.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/mailgun.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/msg91.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/resend.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/sendgrid.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/telesign.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/textmagic.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/twilio.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/components/vonage.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/dangerZone.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/provider-[provider]/updateStatus.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/providers/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/dangerZone.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/details.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/settings/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topics/topic-[topic]/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/topicsModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/(components)/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/+page@project-[region]-[project].svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/[key]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/action.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/create/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/api-keys/scopes.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/ClaudeIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/CodexIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/CursorIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/CursorIconLarge.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/components/VSCodeIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/dev-keys/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/+page@project-[region]-[project].svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/dev-keys/[key]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/onboard.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/+page@project-[region]-[project].svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/android.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/appleIOS.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterLinux.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/flutterWindows.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/[platform]/web.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/AngularFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/JavascriptFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NextjsFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NoFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/NuxtFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/ReactFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/SvelteFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/TanStackFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/components/VueFrameworkIcon.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/createAndroid.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/overview/platforms/llmBanner.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/pausedProjectModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/changeOrganization.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/deleteProject.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/add-domain/verify-[domain]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/deleteDomainModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/retryDomainModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/domains/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBDisableModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/premiumGeoDBEnableModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/smtp/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateOAuth2Server.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateProtocols.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/updateServices.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/dangerZone.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/details.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateName.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSecurity.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateSignature.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/settings/webhooks/[webhook]/updateURL.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/(components)/logs.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/(components)/logsTimer.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/(components)/openOnMobileModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/(components)/siteCard.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/deploy/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/deploying/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/domain.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/(components)/check.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/finish/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/create-site/repositories/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/deployment-[deployment]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/deployments/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/add-domain/verify-[domain]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/deleteDomainModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/retryDomainModal.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/domains/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/logs/table.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateBuildSettings.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/sites/site-[site]/settings/updateDeploymentRetention.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/+layout.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/file-[file]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/bucket-[bucket]/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/project-[region]-[project]/storage/header.svelte	colors.txt
+
+=== 0 src/routes/(console)/supportWizard.svelte	colors.txt
+
+=== 0 src/routes/(console)/verify-email/+page.svelte	colors.txt
+
+=== 0 src/routes/(console)/wizard/feedback/step2.svelte	colors.txt
+
+=== 2645 src/routes/(public)/(guest)/education/+layout.svelte	colors.txt
+31:32-31:39 0.047058823529411764 0.047058823529411764 0.050980392156862744 1	rgb(12, 12, 13)	#0c0c0d	hsl(240, 4%, 5%)	hwb(240 5% 95%)	lab(3.34% 0.16 -0.44)	lch(3.34% 0.46 290.19)	oklab(15.479000000000001% 0.00059 -0.00204)	oklch(15.479% 0.00212 286.034)
+33:22-33:31 0.8941176470588236 0.8941176470588236 0.9058823529411765 0.6392156862745098	rgba(228, 228, 231, 0.6392156862745098)	#e4e4e7a3	hsla(240, 6%, 90%, 0.6392156862745098)	hwb(240 89% 9% / 0.6392156862745098)	lab(90.67% 0.54 -1.47 / 0.6392156862745098)	lch(90.67% 1.57 290.35 / 0.6392156862745098)	oklab(91.973% 0.00114 -0.00397 / 0.6392156862745098)	oklch(91.973% 0.00413 285.946 / 0.6392156862745098)
+34:36-34:61 1 1 1 0.06	rgba(255, 255, 255, 0.06)	#ffffff0f	hsla(0, 0%, 100%, 0.06)	hwb(0 100% 0% / 0.06)	lab(100% 0.01 -0.01 / 0.06)	lch(100% 0.01 296.81 / 0.06)	oklab(100% 0 -0.00011 / 0.06)	oklch(100% 0.00011 271.152 / 0.06)
+37:32-37:39 0.9294117647058824 0.9294117647058824 0.9411764705882353 1	rgb(237, 237, 240)	#ededf0	hsl(240, 9%, 94%)	hwb(240 93% 6%)	lab(93.82% 0.54 -1.46)	lch(93.82% 1.55 290.35)	oklab(94.696% 0.00113 -0.00395)	oklch(94.696% 0.00411 285.935)
+38:25-38:32 0.09803921568627451 0.09803921568627451 0.10980392156862745 1	rgb(25, 25, 28)	#19191c	hsl(240, 6%, 10%)	hwb(240 10% 89%)	lab(8.87% 0.8 -2.09)	lch(8.87% 2.24 290.96)	oklab(21.471% 0.0016 -0.00563)	oklch(21.471% 0.00585 285.844)
+39:22-39:31 0.09803921568627451 0.09803921568627451 0.10980392156862745 0.6392156862745098	rgba(25, 25, 28, 0.6392156862745098)	#19191ca3	hsla(240, 6%, 10%, 0.6392156862745098)	hwb(240 10% 89% / 0.6392156862745098)	lab(8.87% 0.8 -2.09 / 0.6392156862745098)	lch(8.87% 2.24 290.96 / 0.6392156862745098)	oklab(21.471% 0.0016 -0.00563 / 0.6392156862745098)	oklch(21.471% 0.00585 285.844 / 0.6392156862745098)
+40:36-40:58 0.09803921568627451 0.09803921568627451 0.10980392156862745 0.04	rgba(25, 25, 28, 0.04)	#19191c0a	hsla(240, 6%, 10%, 0.04)	hwb(240 10% 89% / 0.04)	lab(8.87% 0.8 -2.09 / 0.04)	lch(8.87% 2.24 290.96 / 0.04)	oklab(21.471% 0.0016 -0.00563 / 0.04)	oklch(21.471% 0.00585 285.844 / 0.04)
+63:16-63:40 0.9921568627450981 0.21176470588235294 0.43137254901960786 0.15	rgba(253, 54, 110, 0.15)	#fd366e26	hsla(343, 98%, 60%, 0.15)	hwb(343 21% 1% / 0.15)	lab(56.73% 75.17 17.37 / 0.15)	lch(56.73% 77.15 13.01 / 0.15)	oklab(65.67399999999999% 0.22766 0.04341 / 0.15)	oklch(65.674% 0.23177 10.795 / 0.15)
+77:16-77:35 0.09803921568627451 0.09803921568627451 0.10980392156862745 0	rgba(25, 25, 28, 0)	#19191c00	hsla(240, 6%, 10%, 0)	hwb(240 10% 89% / 0)	lab(8.87% 0.8 -2.09 / 0)	lch(8.87% 2.24 290.96 / 0)	oklab(21.471% 0.0016 -0.00563 / 0)	oklch(21.471% 0.00585 285.844 / 0)
+
+=== 0 src/routes/(public)/(guest)/education/+page.svelte	colors.txt
+
+=== 0 src/routes/(public)/(guest)/register/invite/[slug]/+page.svelte	colors.txt
+
+=== 173 src/routes/(public)/auth/+layout.svelte	colors.txt
+36:51-36:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/routes/(public)/auth/magic-url/+page.svelte	colors.txt
+
+=== 0 src/routes/(public)/auth/oauth2/failure/+page.svelte	colors.txt
+
+=== 0 src/routes/(public)/auth/oauth2/success/+page.svelte	colors.txt
+
+=== 0 src/routes/(public)/auth/preview/+page.svelte	colors.txt
+
+=== 175 src/routes/(public)/functions/deploy/+page.svelte	colors.txt
+312:51-312:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/routes/(public)/hackathon/+layout.svelte	colors.txt
+
+=== 0 src/routes/(public)/hackathon/+page.svelte	colors.txt
+
+=== 0 src/routes/(public)/invite/+page.svelte	colors.txt
+
+=== 173 src/routes/(public)/oauth2/+layout.svelte	colors.txt
+38:51-38:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 1389 src/routes/(public)/oauth2/consent-card.svelte	colors.txt
+1023:31-1023:50 0 0 0 0.25	rgba(0, 0, 0, 0.25)	#00000040	hsla(0, 0%, 0%, 0.25)	hwb(0 0% 100% / 0.25)	lab(0% 0 0 / 0.25)	lch(0% 0 0 / 0.25)	oklab(0% 0 0 / 0.25)	oklch(0% 0 0 / 0.25)
+1233:50-1233:74 0.06274509803921569 0.7254901960784313 0.5058823529411764 0.12	rgba(16, 185, 129, 0.12)	#10b9811f	hsla(160, 84%, 39%, 0.12)	hwb(160 6% 27% / 0.12)	lab(66.82% -52.21 17.67 / 0.12)	lch(66.82% 55.12 161.3 / 0.12)	oklab(69.58800000000001% -0.14217 0.04481 / 0.12)	oklch(69.588% 0.14907 162.508 / 0.12)
+1438:50-1438:73 0.9176470588235294 0.7019607843137254 0.03137254901960784 0.12	rgba(234, 179, 8, 0.12)	#eab3081f	hsla(45, 93%, 47%, 0.12)	hwb(45 3% 8% / 0.12)	lab(75.92% 7.7 77.63 / 0.12)	lch(75.92% 78.01 84.34 / 0.12)	oklab(79.524% 0.01113 0.16122 / 0.12)	oklch(79.524% 0.1616 86.05 / 0.12)
+1480:47-1480:69 0.8627450980392157 0.14901960784313725 0.14901960784313725 0.2	rgba(220, 38, 38, 0.2)	#dc262633	hsla(0, 72%, 51%, 0.2)	hwb(0 15% 14% / 0.2)	lab(47.93% 66.96 46.91 / 0.2)	lch(47.93% 81.76 35.02 / 0.2)	oklab(57.706999999999994% 0.19117 0.09872 / 0.2)	oklch(57.707% 0.21516 27.312 / 0.2)
+1481:52-1481:74 0.8627450980392157 0.14901960784313725 0.14901960784313725 0.1	rgba(220, 38, 38, 0.1)	#dc26261a	hsla(0, 72%, 51%, 0.1)	hwb(0 15% 14% / 0.1)	lab(47.93% 66.96 46.91 / 0.1)	lch(47.93% 81.76 35.02 / 0.1)	oklab(57.706999999999994% 0.19117 0.09872 / 0.1)	oklch(57.707% 0.21516 27.312 / 0.1)
+
+=== 299 src/routes/(public)/oauth2/consent/+page.svelte	colors.txt
+372:52-372:74 0.8627450980392157 0.14901960784313725 0.14901960784313725 0.1	rgba(220, 38, 38, 0.1)	#dc26261a	hsla(0, 72%, 51%, 0.1)	hwb(0 15% 14% / 0.1)	lab(47.93% 66.96 46.91 / 0.1)	lch(47.93% 81.76 35.02 / 0.1)	oklab(57.706999999999994% 0.19117 0.09872 / 0.1)	oklch(57.707% 0.21516 27.312 / 0.1)
+
+=== 1388 src/routes/(public)/oauth2/device/+page.svelte	colors.txt
+241:53-241:60 0.9568627450980393 0.9568627450980393 0.9568627450980393 1	rgb(244, 244, 244)	#f4f4f4	hsl(0, 0%, 96%)	hwb(0 96% 4%)	lab(96.19% 0.01 -0.01)	lch(96.19% 0.01 296.81)	oklab(96.71499999999999% 0 -0.00011)	oklch(96.715% 0.00011 271.152)
+242:48-242:55 0.4196078431372549 0.4470588235294118 0.5019607843137255 1	rgb(107, 114, 128)	#6b7280	hsl(220, 9%, 46%)	hwb(220 42% 50%)	lab(47.9% 0.5 -8.6)	lch(47.9% 8.61 273.31)	oklab(55.102% -0.00229 -0.02331)	oklch(55.102% 0.02343 264.389)
+264:61-264:68 0.8156862745098039 0.8156862745098039 0.8156862745098039 1	rgb(208, 208, 208)	#d0d0d0	hsl(0, 0%, 82%)	hwb(0 82% 18%)	lab(83.48% 0 -0.01)	lch(83.48% 0.01 296.81)	oklab(85.761% 0 -0.0001)	oklch(85.761% 0.0001 271.152)
+266:51-266:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+267:46-267:53 0.12156862745098039 0.1607843137254902 0.21568627450980393 1	rgb(31, 41, 55)	#1f2937	hsl(215, 28%, 17%)	hwb(215 12% 78%)	lab(16.27% 0.03 -10.41)	lch(16.27% 10.41 270.15)	oklab(27.808% -0.00673 -0.02885)	oklch(27.808% 0.02963 256.871)
+272:48-272:55 0.1450980392156863 0.38823529411764707 0.9215686274509803 1	rgb(37, 99, 235)	#2563eb	hsl(221, 83%, 53%)	hwb(221 15% 8%)	lab(46.06% 30.97 -73.83)	lch(46.06% 80.06 292.76)	oklab(54.616% -0.02662 -0.21364)	oklch(54.616% 0.21529 262.896)
+
+=== 1560 src/routes/(public)/oauth2/outcome-card.svelte	colors.txt
+153:44-153:68 0.06274509803921569 0.7254901960784313 0.5058823529411764 0.45	rgba(16, 185, 129, 0.45)	#10b98173	hsla(160, 84%, 39%, 0.45)	hwb(160 6% 27% / 0.45)	lab(66.82% -52.21 17.67 / 0.45)	lch(66.82% 55.12 161.3 / 0.45)	oklab(69.58800000000001% -0.14217 0.04481 / 0.45)	oklch(69.588% 0.14907 162.508 / 0.45)
+154:50-154:74 0.06274509803921569 0.7254901960784313 0.5058823529411764 0.12	rgba(16, 185, 129, 0.12)	#10b9811f	hsla(160, 84%, 39%, 0.12)	hwb(160 6% 27% / 0.12)	lab(66.82% -52.21 17.67 / 0.12)	lch(66.82% 55.12 161.3 / 0.12)	oklab(69.58800000000001% -0.14217 0.04481 / 0.12)	oklch(69.588% 0.14907 162.508 / 0.12)
+223:48-223:72 0.06274509803921569 0.7254901960784313 0.5058823529411764 0.45	rgba(16, 185, 129, 0.45)	#10b98173	hsla(160, 84%, 39%, 0.45)	hwb(160 6% 27% / 0.45)	lab(66.82% -52.21 17.67 / 0.45)	lch(66.82% 55.12 161.3 / 0.45)	oklab(69.58800000000001% -0.14217 0.04481 / 0.45)	oklch(69.588% 0.14907 162.508 / 0.45)
+227:44-227:68 0.06274509803921569 0.7254901960784313 0.5058823529411764 0.45	rgba(16, 185, 129, 0.45)	#10b98173	hsla(160, 84%, 39%, 0.45)	hwb(160 6% 27% / 0.45)	lab(66.82% -52.21 17.67 / 0.45)	lch(66.82% 55.12 161.3 / 0.45)	oklab(69.58800000000001% -0.14217 0.04481 / 0.45)	oklch(69.588% 0.14907 162.508 / 0.45)
+228:50-228:74 0.06274509803921569 0.7254901960784313 0.5058823529411764 0.12	rgba(16, 185, 129, 0.12)	#10b9811f	hsla(160, 84%, 39%, 0.12)	hwb(160 6% 27% / 0.12)	lab(66.82% -52.21 17.67 / 0.12)	lch(66.82% 55.12 161.3 / 0.12)	oklab(69.58800000000001% -0.14217 0.04481 / 0.12)	oklch(69.588% 0.14907 162.508 / 0.12)
+
+=== 0 src/routes/(public)/oauth2/resource-selector.svelte	colors.txt
+
+=== 0 src/routes/(public)/recover/+page.svelte	colors.txt
+
+=== 175 src/routes/(public)/sites/deploy/+page.svelte	colors.txt
+470:51-470:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 173 src/routes/(public)/template-[template]/+layout.svelte	colors.txt
+31:51-31:55 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+
+=== 0 src/routes/(public)/template-[template]/+page.svelte	colors.txt
+
+=== 0 src/routes/+error.svelte	colors.txt
+
+=== 1186 src/routes/+layout.svelte	colors.txt
+293:28-293:32 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+294:28-294:32 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+296:28-296:32 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+297:28-297:32 1 1 1 1	rgb(255, 255, 255)	#ffffff	hsl(0, 0%, 100%)	hwb(0 100% 0%)	lab(100% 0.01 -0.01)	lch(100% 0.01 296.81)	oklab(100% 0 -0.00011)	oklch(100% 0.00011 271.152)
+331:58-331:65 0.33725490196078434 0.33725490196078434 0.3607843137254902 1	rgb(86, 86, 92)	#56565c	hsl(240, 3%, 35%)	hwb(240 34% 64%)	lab(36.76% 1.32 -3.47)	lch(36.76% 3.72 290.79)	oklab(45.527% 0.00266 -0.00933)	oklch(45.527% 0.0097 285.938)
+337:58-337:65 0.33725490196078434 0.33725490196078434 0.3607843137254902 1	rgb(86, 86, 92)	#56565c	hsl(240, 3%, 35%)	hwb(240 34% 64%)	lab(36.76% 1.32 -3.47)	lch(36.76% 3.72 290.79)	oklab(45.527% 0.00266 -0.00933)	oklch(45.527% 0.0097 285.938)
+

@@ -5,3 +5,4 @@
 pub mod command;
 pub mod compiler;
 pub mod exports;
+pub mod format;

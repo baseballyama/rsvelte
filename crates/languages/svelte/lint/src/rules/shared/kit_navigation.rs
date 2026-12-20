@@ -136,6 +136,10 @@ impl<'a> Script<'a> {
         import_references(self.semantic, self.programs, specifier, exports)
     }
 
+    pub(crate) const fn semantic(&self) -> &'a Semantic {
+        self.semantic
+    }
+
     pub(crate) fn symbol(&self, identifier: &IdentifierReference<'_>) -> Option<SymbolId> {
         let reference = identifier.reference_id.get()?;
         self.semantic.scoping().get_reference(reference).symbol_id()

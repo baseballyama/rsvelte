@@ -1,0 +1,33 @@
+# rsvelte pack 1
+=== 2 src/lib/components/action.svelte	folding.json
+[]
+=== 2 src/lib/components/code.svelte	folding.json
+[]
+=== 65 src/lib/components/embed.svelte	folding.json
+[{"startLine":151,"endLine":157},{"startLine":155,"endLine":156}]
+=== 2 src/lib/components/notes.svelte	folding.json
+[]
+=== 2 src/lib/components/presentation.svelte	folding.json
+[]
+=== 289 src/lib/components/recorder.svelte	folding.json
+[{"startLine":144,"endLine":201},{"startLine":158,"endLine":162},{"startLine":159,"endLine":161},{"startLine":165,"endLine":187},{"startLine":172,"endLine":173},{"startLine":176,"endLine":186},{"startLine":190,"endLine":200},{"startLine":193,"endLine":194},{"startLine":197,"endLine":199}]
+=== 2 src/lib/components/slide.svelte	folding.json
+[]
+=== 2 src/lib/components/slides.svelte	folding.json
+[]
+=== 33 src/lib/components/transition.svelte	folding.json
+[{"startLine":164,"endLine":165}]
+=== 2 src/routes/+layout.svelte	folding.json
+[]
+=== 2 src/routes/+page.svelte	folding.json
+[]
+=== 2 src/routes/file-based/+page.svelte	folding.json
+[]
+=== 2 src/slides/100/slide.svelte	folding.json
+[]
+=== 2 src/slides/200/slide.svelte	folding.json
+[]
+=== 2 src/slides/300/slide.svelte	folding.json
+[]
+=== 2 src/slides/400/slide.svelte	folding.json
+[]

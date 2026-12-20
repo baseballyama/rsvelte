@@ -190,3 +190,191 @@ fn a_script_is_formatted_as_typescript_reads_it() {
         );
     }
 }
+
+#[test]
+fn arguments_in_a_class_keeps_a_script_babel_reads_and_formats_one_typescript_reads() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0.
+    for (member, typescript) in [
+        ("x = arguments", "x = arguments;"),
+        ("x = () => arguments", "x = () => arguments;"),
+        ("static { arguments; }", "static {\n      arguments;\n    }"),
+    ] {
+        for open in ["<script>", "<script module>"] {
+            let script = format!("{open}\n\tclass A {{ {member} }}\n\tlet   x =  1\n</script>\n");
+            assert_eq!(
+                formatted(&format!("{script}<p>{{x}}</p>\n")),
+                format!("{script}\n<p>{{x}}</p>\n"),
+                "{open} {member:?}"
+            );
+        }
+        assert_eq!(
+            formatted(&format!(
+                concat!(
+                    "<script lang=\"ts\">\n\tclass A {{ {} }}\n\tlet   x =  1\n</script>\n",
+                    "<p>{{x}}</p>\n"
+                ),
+                member
+            )),
+            format!(
+                concat!(
+                    "<script lang=\"ts\">\n  class A {{\n    {}\n  }}\n  let x = 1;\n</script>\n\n",
+                    "<p>{{x}}</p>\n"
+                ),
+                typescript
+            ),
+            "{member:?}"
+        );
+    }
+}
+
+#[test]
+fn every_error_in_a_script_decides_whether_the_plugin_keeps_it() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: an error the parser
+    // reads on does not hide a later one it throws on.
+    let script = |open: &str, body: &str| format!("<script{open}>\n\t{body}\n</script>\n");
+    let module = "\tclass A { x = arguments }\n\tlet   m =  1";
+    let instance = "\tclass B { x = arguments }\n\tlet   x =  1";
+    assert_eq!(
+        formatted(&format!(
+            "{}{}<p>{{x}}</p>\n",
+            script(" module lang=\"ts\"", module.trim_start()),
+            script("", instance.trim_start())
+        )),
+        format!(
+            "<script module lang=\"ts\">\n  class A {{\n    x = arguments;\n  }}\n  let m = 1;\n\
+            </script>\n\n{}\n<p>{{x}}</p>\n",
+            script("", instance.trim_start())
+        )
+    );
+    let instance = script("", "class A { static { arguments } }\n\tlet   x =  1");
+    let module = script(" module", "class A { y = () => arguments }\n\tlet   m =  1");
+    assert_eq!(
+        formatted(&format!("{instance}{module}<p>{{x}}</p>\n")),
+        format!("{module}\n{instance}\n<p>{{x}}</p>\n")
+    );
+    for head in ["if (1) function g() {}", "label: function g() {}"] {
+        let kept = script(
+            "",
+            &format!("{head}\n\tclass A {{ y = arguments }}\n\tlet   x =  1"),
+        );
+        assert_eq!(
+            formatted(&format!("{kept}<p>{{x}}</p>\n")),
+            format!("{kept}\n<p>{{x}}</p>\n"),
+            "{head:?}"
+        );
+    }
+}
+
+#[test]
+fn whitespace_ecmascript_does_not_allow_keeps_a_script_babel_reads() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: `babel-ts` throws on
+    // U+0085 and U+200B between tokens, and the `typescript` parser reads them as whitespace.
+    for space in ['\u{85}', '\u{200B}'] {
+        for code in [format!("let a{space}= 1;"), format!("{space}let a = 1;")] {
+            for open in ["<script>", "<script module>"] {
+                let script = format!("{open}\n\t{code}\n\tlet   x =  1\n</script>\n");
+                assert_eq!(
+                    formatted(&format!("{script}<p>{{x}}</p>\n")),
+                    format!("{script}\n<p>{{x}}</p>\n"),
+                    "{script:?}"
+                );
+            }
+        }
+        assert_eq!(
+            formatted(&format!(
+                "<script lang=\"ts\">\n\tlet a{space}= 1;\n\tlet   x =  1\n</script>\n{}",
+                "<p>{x}</p>\n"
+            )),
+            "<script lang=\"ts\">\n  let a = 1;\n  let x = 1;\n</script>\n\n<p>{x}</p>\n"
+        );
+        for code in [format!("let a = \"x{space}y\";"), format!("// x{space}y")] {
+            let source_text =
+                format!("<script>\n\t{code}\n\tlet   x =  1\n</script>\n<p>{{x}}</p>\n");
+            assert_eq!(
+                formatted(&source_text),
+                format!("<script>\n  {code}\n  let x = 1;\n</script>\n\n<p>{{x}}</p>\n"),
+                "{source_text:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn a_script_s_lang_or_type_picks_the_plugin_s_parser() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: `lang`, or else
+    // `type`, without `text/`, is `typescript` or `ts` for the `typescript` parser, which formats
+    // the script; `babel-ts` throws on U+0085 between tokens and keeps it.
+    for (attributes, typescript) in [
+        ("lang=\"typescript\"", true),
+        ("type=\"text/typescript\"", true),
+        ("type=\"ts\"", true),
+        ("lang=\"text/ts\"", true),
+        ("lang=\"\" type=\"ts\"", true),
+        ("lang=\"tsx\"", false),
+        ("type=\"text/javascript\"", false),
+        ("lang=\"js\"", false),
+    ] {
+        let open = format!("<script {attributes}>");
+        let source_text =
+            format!("{open}\n\tlet a\u{85}= 1;\n\tlet   x =  1\n</script>\n<p>{{x}}</p>\n");
+        let expected = if typescript {
+            format!("{open}\n  let a = 1;\n  let x = 1;\n</script>\n\n<p>{{x}}</p>\n")
+        } else {
+            source_text.replace("</script>\n", "</script>\n\n")
+        };
+        assert_eq!(formatted(&source_text), expected, "{attributes}");
+    }
+}
+
+#[test]
+fn a_javascript_error_svelte_s_parser_raises_in_the_template_fails_the_format() {
+    // prettier-plugin-svelte 4.2.0 throws Svelte's error with these first lines: it takes the
+    // scripts out, and Svelte's parser reads the template's expressions.
+    for (expression, message) in [
+        ("x\u{85}+ 1", "Unexpected character '\u{85}'"),
+        ("x\u{200B}+ 1", "Unexpected character '\u{200B}'"),
+        ("010", "Invalid number"),
+        ("\"\\01\"", "Octal literal in strict mode"),
+    ] {
+        // acorn also rejecting the script or its `generics` first, which the plugin takes out or
+        // keeps as text, changes nothing.
+        for script in [
+            "<script>\n\tlet   x =  1",
+            "<script>\n\tlet a\u{85}= 1;",
+            "<script lang=\"ts\" generics=\"T extends\u{85}string\">\n\tlet x: T;",
+        ] {
+            let source_text = format!("{script}\n</script>\n<p>{{{expression}}}</p>\n");
+            let error =
+                crate::task::format(&source_text, &Options::default()).expect_err(&source_text);
+            assert_eq!(
+                (
+                    &*error.code,
+                    error.message.lines().next().unwrap_or_default()
+                ),
+                ("js_parse_error", message),
+                "{source_text:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn acorn_does_not_read_a_script_s_generics() {
+    // Expected output from Prettier 3.10.1 with prettier-plugin-svelte 4.2.0: Svelte only strips
+    // `generics`, so what acorn would reject there does not fail the format.
+    for generics in [
+        "T extends\u{85}string",
+        "T extends\u{200B}string",
+        "T extends '\\01'",
+        "T extends 08",
+    ] {
+        let open = format!("<script lang=\"ts\" generics=\"{generics}\">");
+        assert_eq!(
+            formatted(&format!(
+                "{open}\n\tlet   x: T =  1\n</script>\n<p>{{x}}</p>\n"
+            )),
+            format!("{open}\n  let x: T = 1;\n</script>\n\n<p>{{x}}</p>\n"),
+            "{generics:?}"
+        );
+    }
+}
