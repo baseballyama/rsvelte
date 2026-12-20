@@ -29,70 +29,80 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(CloseParen))(__rsvelte_internals(), {
+      new (__rsvelte_component(CloseParen))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(InArray))(__rsvelte_internals(), {
+      new (__rsvelte_component(InArray))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Group))(__rsvelte_internals(), {
+      new (__rsvelte_component(Group))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(SpaceBeforeSemicolon))(__rsvelte_internals(), {
+      new (__rsvelte_component(SpaceBeforeSemicolon))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(NoBracket))(__rsvelte_internals(), {
+      new (__rsvelte_component(NoBracket))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Block))(__rsvelte_internals(), {
+      new (__rsvelte_component(Block))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Class))(__rsvelte_internals(), {
+      new (__rsvelte_component(Class))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Escape))(__rsvelte_internals(), {
+      new (__rsvelte_component(Escape))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Quantifier))(__rsvelte_internals(), {
+      new (__rsvelte_component(Quantifier))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(TrailingSemicolon))(__rsvelte_internals(), {
+      new (__rsvelte_component(TrailingSemicolon))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },

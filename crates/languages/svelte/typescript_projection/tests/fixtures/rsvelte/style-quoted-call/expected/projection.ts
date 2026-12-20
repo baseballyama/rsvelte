@@ -22,7 +22,8 @@ function $$render() {
       __sveltets_2_ensureType(String, Number, `${f(x)}px`);
     }
     {
-      new (__rsvelte_component(Comp))(__rsvelte_internals(), {
+      new (__rsvelte_component(Comp))({
+        target: __rsvelte_target(),
         props: {
           ...(__sveltets_2_cssProp({
             "--a": `${f(n)}px`,

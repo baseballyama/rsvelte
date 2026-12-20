@@ -133,3 +133,25 @@ fn typecheck_reports_a_tag_that_ends_in_an_astral_character_at_its_start() {
             .native()
     );
 }
+
+/// A value with a generic construct signature beside a call, as `@tanstack/svelte-form`'s field
+/// component has, infers its generics from the props it constructs with, so a snippet's parameter
+/// is typed. svelte-check 4.7.8 reports this one line.
+#[test]
+fn typecheck_infers_the_generics_of_a_class_component_from_its_props() {
+    let types = "import type { ComponentConstructorOptions, Snippet, SvelteComponent } from 'svelte';\n\
+        type Props<T> = { items: T[]; children: Snippet<[T]> };\n\
+        export type FnAndClass = (<T>(internal: any, props: Props<T>) => {}) &\n\
+        \t(new <T>(opts: ComponentConstructorOptions<Props<T>>) => SvelteComponent);\n\
+        export declare const ui: { FnAndClass: FnAndClass };\n";
+    let component = "<script lang=\"ts\">\n\timport { ui } from \"./types\";\n\
+        \tconst List = ui.FnAndClass;\n</script>\n<ui.FnAndClass items={[1, 2]}>\n\
+        \t{#snippet children(item)}{item.toFixed(1)}{/snippet}\n</ui.FnAndClass>\n\
+        <List items={[\"a\"]}>\n\t{#snippet children(item)}{item.toFixed(1)}{/snippet}\n</List>\n";
+    let report = check(&[("src/types.ts", types), ("src/Use.svelte", component)]);
+    let oracle = "src/Use.svelte(9,33): error TS2551: Property 'toFixed' does not exist on type \
+        'string'. Did you mean 'fixed'?"
+        .native();
+    assert_eq!(report.lines().next(), Some(oracle.as_str()), "{report}");
+    assert!(!report.contains("TS7006"), "{report}");
+}
