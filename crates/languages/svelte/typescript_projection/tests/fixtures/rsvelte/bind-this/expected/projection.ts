@@ -46,14 +46,16 @@ function $$render() {
       ((v) => (el = v))(__rsvelte_element0);
     }
     {
-      a = new (__rsvelte_bind_this(__rsvelte_component(Foo)))(__rsvelte_internals(), {
+      a = new (__rsvelte_bind_this(__rsvelte_component(Foo)))({
+        target: __rsvelte_target(),
         props: {
           "x": 1,
         },
       });
     }
     {
-      a = new (__rsvelte_bind_this(__rsvelte_component(C)))(__rsvelte_internals(), {
+      a = new (__rsvelte_bind_this(__rsvelte_component(C)))({
+        target: __rsvelte_target(),
         props: {},
       });
     }
@@ -62,7 +64,8 @@ function $$render() {
         let i = 1;
         (n);
         {
-          refs[i] = new (__rsvelte_bind_this(__rsvelte_component(Foo)))(__rsvelte_internals(), {
+          refs[i] = new (__rsvelte_bind_this(__rsvelte_component(Foo)))({
+            target: __rsvelte_target(),
             props: {},
           });
         }

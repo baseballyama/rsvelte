@@ -16,7 +16,8 @@ function $$render() {
       svelteHTML.createElement(tag, {});
     }
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __rsvelte_target(),
         props: {},
       });
     }

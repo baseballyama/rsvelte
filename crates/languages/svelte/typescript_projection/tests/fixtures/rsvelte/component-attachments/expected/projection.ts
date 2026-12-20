@@ -14,14 +14,16 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __rsvelte_target(),
         props: {
           [Symbol("@attach")]: a,
         },
       });
     }
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __rsvelte_target(),
         props: {
           "a": 1,
           [Symbol("@attach")]: (n) => console.log(n, x),
@@ -31,7 +33,8 @@ function $$render() {
       });
     }
     {
-      new (__rsvelte_component(D))(__rsvelte_internals(), {
+      new (__rsvelte_component(D))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
           [Symbol("@attach")]: a,
@@ -40,7 +43,8 @@ function $$render() {
       D;
     }
     {
-      new (__rsvelte_component(D))(__rsvelte_internals(), {
+      new (__rsvelte_component(D))({
+        target: __rsvelte_target(),
         props: {
           [Symbol("@attach")]: a,
         },
@@ -48,7 +52,8 @@ function $$render() {
     }
     if (x) {
       {
-        new (__rsvelte_component(C))(__rsvelte_internals(), {
+        new (__rsvelte_component(C))({
+          target: __rsvelte_target(),
           props: {
             ...({ y: 1 }),
             [Symbol("@attach")]: a,
@@ -62,7 +67,8 @@ function $$render() {
       });
     }
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __rsvelte_target(),
         props: {
           [Symbol("@attach")]: x > 1 ? a : null,
           [Symbol("@attach")]: (n) => a(n, x),

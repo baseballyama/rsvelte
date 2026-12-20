@@ -56,6 +56,8 @@ pub(crate) struct TypeScriptDiagnostic {
 #[derive(Debug)]
 pub(crate) struct Report {
     pub diagnostics: Vec<TypeScriptDiagnostic>,
+    /// Whether TypeScript loads no document of this index, so svelte-check does not report it.
+    pub unloaded: Vec<bool>,
     /// The tsconfig's directory, or the current one: a real path.
     pub root: PathBuf,
 }
@@ -198,16 +200,17 @@ impl Tsc {
         )
         .map_err(failed)?;
         // The session ends when it drops, which frees the snapshot with the process.
-        let documents = (paths.as_slice(), &index);
-        let diagnostics = self.findings(
-            req,
-            checked,
-            &own.selected,
-            documents,
-            &untyped_documents,
-            &untyped,
-        )?;
-        Ok(Report { diagnostics, root })
+        // A document the program does not reach at all is one the run was given, which
+        // svelte-check checks as a root.
+        let unloaded: Vec<bool> = (paths.iter())
+            .map(|path| untyped_documents.unloaded(path, &own.selected.reached))
+            .collect();
+        let diagnostics = self.findings(req, checked, &index, &unloaded, &untyped)?;
+        Ok(Report {
+            diagnostics,
+            unloaded,
+            root,
+        })
     }
 
     /// The checker's session, with what listing the project's files left of it, and the
@@ -250,20 +253,16 @@ impl Tsc {
     }
 
     /// The errors of `checked`, at the lines of the documents `index` names, with the TS7016 of
-    /// each `untyped` import.
+    /// each `untyped` import, but none in a document TypeScript does not load.
     fn findings(
         &self,
         req: &CheckRequest<'_>,
         checked: Checked,
-        selected: &Selected,
-        (paths, index): (&[PathBuf], &HashMap<&Path, usize>),
-        untyped_documents: &UntypedDocuments,
+        index: &HashMap<&Path, usize>,
+        unloaded: &[bool],
         untyped: &[UntypedImport<'_>],
     ) -> Result<Vec<TypeScriptDiagnostic>, String> {
         let [program, syntactic, semantic] = checked.found;
-        // A document the program does not reach at all is one the run was given, which
-        // svelte-check checks as a root.
-        let unloaded = |file: usize| untyped_documents.unloaded(&paths[file], &selected.reached);
         let lines: Vec<LineIndex> = (0..req.files.len())
             .map(|i| LineIndex::with_breaks(req.text(i), LineBreaks::Ecmascript))
             .collect();
@@ -278,9 +277,9 @@ impl Tsc {
                 located(&d, index, &lines, syntactic).ok_or_else(|| unlocated(&self.checker, &d))
             })
             .filter(|found| {
-                !found.as_ref().is_ok_and(|found| {
-                    unloaded(found.file) || untyped::hides(found, untyped, req.text(found.file))
-                })
+                !found
+                    .as_ref()
+                    .is_ok_and(|found| unloaded[found.file] || untyped::hides(found, untyped, req))
             })
             .chain(untyped.iter().map(|import| Ok(import.finding())))
             .collect()
@@ -474,7 +473,31 @@ fn base_project(
         None => UntypedJavaScript::None,
     };
     let ask = (untyped == UntypedJavaScript::Packages).then_some(javascript);
-    let selected = selection::selected(session, selection.as_ref().unwrap_or(&project), ask)?;
+    let selection_project = selection.as_ref().unwrap_or(&project);
+    let mut selected = selection::selected(session, selection_project, ask)?;
+    let packaged = untyped::packaged(req, &selected.reached, javascript);
+    // The probe is opened only where a JavaScript file may be imported.
+    let untyped = if probe.is_none() && !packaged.is_empty() {
+        let probe = untyped::probe(root, overlay, base);
+        let config = probe[5].0.clone();
+        layer.files.extend(probe);
+        let opened = session.open(&[config.as_path()], layer)?;
+        let probe = opened.first().ok_or("the checker opened no probe")?;
+        let untyped = untyped::reported(session, probe, overlay)?;
+        session.release(probe.snapshot)?;
+        untyped
+    } else {
+        untyped
+    };
+    // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
+    // it, as the probe says.
+    if untyped != UntypedJavaScript::None {
+        for path in packaged {
+            if session.from_external_library(selection_project, &path)? == Some(true) {
+                selected.external.insert(path);
+            }
+        }
+    }
     session.release(project.snapshot)?;
     Ok(BaseProject {
         roots: selection.map_or(project.root_files, |selection| selection.root_files),
