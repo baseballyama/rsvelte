@@ -135,8 +135,10 @@ impl<'x> Printer<'_, '_, 'x> {
             source_type,
             options,
             root,
+            // The tree decided about U+0085 and U+200B already, as the plugin's parser reads them.
             JsEmbeddedIn {
                 keeps_recovered: Some(keeps_recovered),
+                whitespace_beyond_ecmascript: true,
                 ..JsEmbeddedIn::default()
             },
             None,
