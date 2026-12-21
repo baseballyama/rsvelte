@@ -1,29 +1,22 @@
-# svelte.compileModule.comments/client: 5326 match
-svelte/bits-ui/packages/bits-ui/src/lib/bits/command/command.svelte.ts	mismatch
+# svelte.compileModule.comments/client: 5346 match
 svelte/bits-ui/packages/bits-ui/src/lib/bits/menu/menu.svelte.ts	unexpected
 svelte/kite-public/src/lib/hooks/usePageHelpers.svelte.ts	unexpected
 svelte/kite-public/src/lib/stores/categories.svelte.ts	unexpected
-svelte/kite-public/src/lib/stores/contentFilter.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Circle/Circle.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/ClipPath/ClipPath.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Group/Group.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Line/Line.shared.svelte.ts	mismatch
-svelte/layerchart/packages/layerchart/src/lib/components/Path/Path.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Rect/Rect.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Spline/Spline.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Text/Text.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/states/chart.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/states/facet.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/states/geo.svelte.ts	mismatch
-svelte/layerchart/packages/layerchart/src/lib/states/group.svelte.ts	mismatch
-svelte/layerchart/packages/layerchart/src/lib/states/series.svelte.ts	mismatch
-svelte/layerchart/packages/layerchart/src/lib/states/transform.svelte.ts	mismatch
 svelte/melt-ui/packages/melt/src/lib/builders/Popover.svelte.ts	unexpected
 svelte/melt-ui/packages/melt/src/lib/builders/Tree.svelte.ts	mismatch
 svelte/primo/src/lib/Content.svelte.ts	mismatch
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	official-rejected
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	official-rejected
-svelte/rsvelte-tests-core-1/class_field_leading_comment_2437/public_field_comment_stays_after_the_equals/6832292b236e61bc.svelte.js	mismatch
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	official-rejected
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/665d33de3f0f11e9.svelte.js	official-rejected
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/6f376d7b51812c66.svelte.js	official-rejected
@@ -134,10 +127,6 @@ svelte/rsvelte-tests-core-3/rune_member_property_3235/a_spread_operand_still_low
 svelte/rsvelte-tests-core-3/rune_unicode_escape_3236/an_escaped_declaration_gets_the_same_verdict_as_the_plain_one/28f69753044b2e39.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/rune_unicode_escape_3236/an_escaped_declaration_gets_the_same_verdict_as_the_plain_one/2b5e17961a6498bb.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/store_subscription_error_spans/module_file_store_subscription_points_at_the_first_reference/6a350191cf68846f.svelte.js	official-rejected
-svelte/rsvelte-tests-core-3/tag_reflow_comment_2495/a_this_assignment_with_a_comment_after_the_equals_reflows/a15454f8f8076145.svelte.js	mismatch
-svelte/rsvelte-tests-core-3/tag_reflow_comment_2495/private_field_with_a_comment_after_the_equals_reflows/af2b5328ebbd0bbe.svelte.js	mismatch
-svelte/rsvelte-tests-core-3/tag_reflow_comment_2495/raw_and_proxied_values_reflow_too/2598971e37108ab7.svelte.js	mismatch
-svelte/rsvelte-tests-core-3/tag_reflow_comment_2495/raw_and_proxied_values_reflow_too/326af435eda73a9a.svelte.js	mismatch
 svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_modifier_combination_oxc_refuses_is_still_a_parse_error/062bffbc050c12a5.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_modifier_combination_oxc_refuses_is_still_a_parse_error/57185b6704ef8913.svelte.js	official-rejected
 svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_modifier_combination_oxc_refuses_is_still_a_parse_error/752f063aec2fd0e6.svelte.js	official-rejected
@@ -201,9 +190,6 @@ svelte/svelte-eslint-parser/tests/fixtures/parser/ast/svelte5/docs/universal-rea
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/svelte5/svelte-ts-$derived01-type-output.svelte.ts	unexpected
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/svelte5/svelte-ts-$effect01-type-output.svelte.ts	unexpected
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/svelte5/svelte-ts-$props01-input.svelte.ts	official-rejected
-svelte/svelte-put/packages/async-stack/src/stack-item.svelte.js	mismatch
-svelte/svelte-put/packages/async-stack/src/stack.svelte.js	mismatch
-svelte/svelte-put/packages/popover/src/popover.svelte.js	mismatch
 svelte/svelte-put/packages/toc/src/toc.svelte.js	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/dollar-binding-global-js/main.svelte.js	official-rejected
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/effect-active-rune/main.svelte.js	official-rejected
@@ -316,7 +302,6 @@ svelte/sveltekit/packages/kit/src/runtime/client/remote-functions/form.svelte.js
 svelte/sveltekit/packages/kit/src/runtime/client/remote-functions/query-live/instance.svelte.js	mismatch
 svelte/sveltekit/packages/kit/src/runtime/client/remote-functions/query/instance.svelte.js	mismatch
 svelte/sveltekit/packages/kit/src/runtime/client/remote-functions/shared.svelte.js	mismatch
-svelte/sveltekit/packages/kit/src/runtime/props.svelte.js	mismatch
 svelte/test262/block-scope/syntax/redeclaration-global/allowed-to-redeclare-function-declaration-with-var.svelte.js	official-rejected
 svelte/test262/block-scope/syntax/redeclaration-global/allowed-to-redeclare-var-with-function-declaration.svelte.js	official-rejected
 svelte/test262/expressions/assignmenttargettype/simple-basic-identifierreference-await.svelte.js	official-rejected
@@ -418,13 +403,8 @@ svelte/test262/statements/using/syntax/using-for-statement.svelte.js	official-re
 svelte/test262/statements/using/syntax/using-invalid-assignment-next-expression-for.svelte.js	official-rejected
 svelte/test262/statements/using/syntax/using-invalid-assignment-statement-body-for-of.svelte.js	official-rejected
 svelte/threlte/apps/docs/src/examples/extras/instanced-mesh/colors/BallInstance.svelte.ts	skipped
-svelte/threlte/apps/docs/src/examples/studio/static-state/config.svelte.ts	mismatch
 svelte/threlte/packages/extras/src/lib/components/CSM/useMaterials.svelte.ts	mismatch
-svelte/threlte/packages/extras/src/lib/hooks/useInputMap.svelte.ts	mismatch
-svelte/threlte/packages/extras/src/lib/hooks/useKeyboard.svelte.ts	mismatch
 svelte/threlte/packages/extras/src/lib/hooks/useTrailTexture.svelte.ts	unexpected
-svelte/threlte/packages/studio/src/lib/extensions/transactions/TransactionQueue/TransactionQueue.svelte.ts	mismatch
-svelte/threlte/packages/studio/src/routes/config.svelte.ts	mismatch
 svelte/typescript/Symbols/ES5SymbolProperty2.svelte.ts	skipped
 svelte/typescript/ambient/ambientInsideNonAmbient.svelte.ts	skipped
 svelte/typescript/async/es2017/asyncArrowFunction/asyncArrowFunction2_es2017.svelte.ts	official-rejected

@@ -31,8 +31,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let init = d.init.as_ref().expect("a `{@const}` has an initializer");
         if let BindingPattern::BindingIdentifier(id) = &d.id {
             let value = self.rewrite(init.get_inner_expression());
-            l.consts
-                .push(b.const_(&id.name, b.runtime("derived", [b.thunk(value)])));
+            let derived = b.runtime("derived", [b.thunk(value)]);
+            l.consts.push(b.const_at(&id.name, id.span, derived));
             self.reads.insert(id.symbol_id(), Read::Get);
             return;
         }
@@ -48,7 +48,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             let mut pattern = d.id.clone_in_with_semantic_ids(b.allocator());
             self.rewriter().visit_binding_pattern(&mut pattern);
-            let object = b.object(names.iter().map(|n| b.init(&n.name, b.id(&n.name))));
+            let object = b.object(
+                names
+                    .iter()
+                    .map(|n| b.init(&n.name, b.id_at(&n.name, n.span))),
+            );
             vec![
                 b.declaration(
                     oxc_ast::ast::VariableDeclarationKind::Const,

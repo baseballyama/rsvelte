@@ -1,6 +1,7 @@
 use oxc_allocator::{CloneIn, GetAllocator, TakeIn};
 use oxc_ast::ast::{BindingPattern, Expression, VariableDeclaration, VariableDeclarator};
 use oxc_ast_visit::{VisitMut, walk_mut};
+use oxc_span::{GetSpan, Span};
 use rsvelte_typescript_tree::node_span;
 
 use super::{ScriptRewrite, should_proxy_read};
@@ -44,6 +45,7 @@ pub(super) fn lower_value_declarator<'o>(
     let argument = argument.map(Expression::get_inner_expression);
     let proxy = rune == "$state" && argument.is_some_and(|a| should_proxy_read(rw.res, a));
     let keeps = rune == "$derived" && keeps_callee(rw.res, argument, Created::Script(node_span(d)));
+    let callee = rune_callee(d);
     let mut value = rune_argument(rw, d);
     rw.visit_expression(&mut value);
     walk_mut::walk_binding_pattern(rw, &mut d.id);
@@ -55,7 +57,7 @@ pub(super) fn lower_value_declarator<'o>(
         signal,
         keeps,
     };
-    d.init = Some(rune_value(rw, rune, Some(value), storage));
+    d.init = Some(rune_value(rw, rune, callee, Some(value), storage));
     true
 }
 
@@ -146,12 +148,20 @@ pub(super) fn lower_destructured_state<'o>(
             keeps: false,
         };
         let value = if client {
-            rune_value(rw, rune, Some(path.value), storage)
+            rune_value(rw, rune, rune_callee(d), Some(path.value), storage)
         } else {
             path.value
         };
         let pattern = BindingPattern::BindingIdentifier(oxc_allocator::Box::new_in(binding, b));
         out.push(b.declarator(pattern, Some(value)));
+    }
+}
+
+/// Where the rune call that initialises `d` names its rune.
+fn rune_callee(d: &VariableDeclarator<'_>) -> Span {
+    match d.init.as_ref().map(Expression::get_inner_expression) {
+        Some(Expression::CallExpression(call)) => call.callee.span(),
+        _ => unreachable!("a rune is a call"),
     }
 }
 
@@ -181,10 +191,12 @@ pub(super) struct RuneStorage {
 }
 
 /// Upstream's value of `$state`, `$state.raw`, `$derived` or `$derived.by` where it declares a
-/// variable or a class field; `value` is the argument, already rewritten.
+/// variable or a class field; `value` is the argument, already rewritten, and `callee` where the
+/// rune is named.
 pub(super) fn rune_value<'o>(
     rw: &ScriptRewrite<'_, 'o>,
     rune: &str,
+    callee: Span,
     value: Option<Expression<'o>>,
     storage: RuneStorage,
 ) -> Expression<'o> {
@@ -198,7 +210,7 @@ pub(super) fn rune_value<'o>(
             };
             match value {
                 Some(value) if !storage.signal => value,
-                value => b.runtime("state", value),
+                value => b.runtime_at("state", callee, value),
             }
         }
         "$state" | "$state.raw" => value.unwrap_or_else(|| b.void0()),

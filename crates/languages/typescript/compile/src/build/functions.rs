@@ -179,7 +179,18 @@ impl<'o> Builder<'o> {
     /// The parameter `name = value`.
     #[must_use]
     pub fn default_parameter(&self, name: &str, value: Expression<'o>) -> FormalParameter<'o> {
-        let mut parameter = self.parameter(self.binding(name));
+        self.default_parameter_at(name, SPAN, value)
+    }
+
+    /// [`Builder::default_parameter`], the name declared at `span`.
+    #[must_use]
+    pub fn default_parameter_at(
+        &self,
+        name: &str,
+        span: Span,
+        value: Expression<'o>,
+    ) -> FormalParameter<'o> {
+        let mut parameter = self.parameter(self.binding_at(name, span));
         parameter.initializer = Some(self.alloc(value));
         parameter
     }
