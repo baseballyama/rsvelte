@@ -1,9 +1,10 @@
 # Release
 
-A release publishes the `rsvelte` command and `@rsvelte/eslint-plugin` to npm, and the programs
-to a GitHub release. [Changesets](https://github.com/changesets/changesets) decides the version:
-a pull request that changes what a user sees adds `.changeset/<name>.md`, which names the bump
-and the changelog line:
+A release publishes the `rsvelte` command (`@rsvelte/cli`), rsvelte's JavaScript API
+(`@rsvelte/rsvelte`) and `@rsvelte/eslint-plugin` to npm, and the programs to a GitHub release.
+[Changesets](https://github.com/changesets/changesets) decides the version: a pull request that
+changes what a user sees adds `.changeset/<name>.md`, which names the bump and the changelog
+line:
 
 ```md
 ---
@@ -19,8 +20,11 @@ cannot notice, add an empty one with `pnpm changeset --empty`, or the label `ski
 
 On each push to `main`, [the release workflow](../../.github/workflows/release.yml) opens or
 updates the pull request "Release `@rsvelte/cli`". It runs `pnpm run release:version`: Changesets
-writes the version and the changelog into [`apps/cli`](../../apps/cli), and
-`node tools/release/release.ts version` copies the version into `Cargo.toml` and `Cargo.lock`.
+writes the version and the changelog into [`apps/cli`](../../apps/cli) and
+[`apps/rsvelte`](../../apps/rsvelte), and `node tools/release/release.ts version` copies the
+version into `Cargo.toml` and `Cargo.lock`. The two packages are a `fixed` group in
+[`.changeset/config.json`](../../.changeset/config.json), so they always have one version: the
+one `rsvelte --version` reports, from `Cargo.toml`.
 Merging that pull request releases the version, because its tag `v<version>` does not exist
 yet.
 
@@ -30,7 +34,8 @@ leaves that pin alone (`bumpVersionsWithWorkspaceProtocolOnly` in
 yet, so neither `pnpm-lock.yaml` nor a frozen install could resolve it. Renovate moves the pin
 once npm has the version.
 
-Each platform builds `rsvelte` and `rsvelte-svelte-content-mapper`. Then
+Each platform builds `rsvelte`, `rsvelte-svelte-content-mapper` and the Node addon
+(`crates/hosts/node`), and one job builds the WebAssembly module. Then
 `node tools/release/release.ts stage` writes the packages:
 
 - `@rsvelte/eslint-plugin`, from [`apps/eslint-plugin`](../../apps/eslint-plugin), which turns
@@ -39,14 +44,21 @@ Each platform builds `rsvelte` and `rsvelte-svelte-content-mapper`. Then
 - `@rsvelte/cli`, which depends on every platform package. npm installs only the one for the
   machine. The package's `rsvelte` command is [`apps/cli/launcher.js`](../../apps/cli/launcher.js),
   which starts that program, and its README is [`apps/cli/README.md`](../../apps/cli/README.md).
+- `@rsvelte/binding-<platform>-<arch>` for each platform, with the addon `rsvelte.node` and the
+  content mapper it starts.
+- `@rsvelte/rsvelte`, from [`apps/rsvelte`](../../apps/rsvelte), with the WebAssembly module. It
+  depends on every addon package, by the name
+  [`apps/rsvelte/binding.js`](../../apps/rsvelte/binding.js) loads.
 
-The workflow publishes in that order: `@rsvelte/eslint-plugin`, the platform packages and
-`@rsvelte/cli`. Last comes the GitHub release with each platform's programs, which makes the tag.
-It skips what an earlier attempt already published, so the next push to `main` finishes a
-partial release. Run it by hand (`workflow_dispatch`) to build and stage without publishing.
+The workflow publishes in that order, so that each platform package is on npm before the
+package that depends on it. Last comes the GitHub release with each platform's programs, which
+makes the tag. It skips what an earlier attempt already published, so the next push to `main`
+finishes a partial release. Run it by hand (`workflow_dispatch`) to build and stage without
+publishing.
 
 npm refuses the name `rsvelte` as too close to `svelte`, so the command package has a scope.
 
 npm trusted publishing cannot create a package. Before the first release, publish each
-package once by hand, then add this repository's release workflow as its trusted publisher on
-npmjs.com.
+package once by hand. Then add this repository's release workflow as its trusted publisher on
+npmjs.com, and check "Allow npm publish". Without it npm accepts only `npm stage publish`, and
+the workflow's `npm publish` fails with 403.
