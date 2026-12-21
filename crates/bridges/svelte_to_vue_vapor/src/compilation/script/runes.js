@@ -1,23 +1,17 @@
-const $$effect_run = (callback, register, state) => {
+const $$effect_run = (callback, register) => {
   const scope = $$effectScope();
-  state.failed = true;
   const cleanup = scope.run(() => $$tracked(callback));
-  state.failed = false;
-  state.cleanup = typeof cleanup === 'function' ? cleanup : null;
   register(() => {
     scope.stop();
-    state.cleanup?.();
+    if (typeof cleanup === 'function') cleanup();
   });
 };
 const $$effect_watch = (callback, watch, options) => {
-  const state = { cleanup: null, failed: false };
-  // A failed rerun keeps its previous cleanup until the effect is destroyed.
-  $$onScopeDispose(() => { if (state.failed) state.cleanup?.(); });
   const instance = $$v_currentInstance;
   const scope = $$v_getCurrentScope();
   watch((register) => {
     const previous = $$v_setCurrentInstance(instance, scope);
-    try { $$effect_run(callback, register, state); }
+    try { $$effect_run(callback, register); }
     finally { $$v_restoreCurrentInstance(previous); }
   }, options);
 };
