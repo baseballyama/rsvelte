@@ -40,6 +40,11 @@ pub(crate) struct Property {
 }
 
 impl Entry {
+    /// Whether the data gives it no status other than standard, as `isStandardProperty` reads it.
+    pub(crate) const fn standard(&self) -> bool {
+        self.warning.is_none()
+    }
+
     /// The documentation the language service writes: the warning and the description, then the
     /// browsers' support, the syntax and the references, apart by blank lines; `None` without a
     /// description.

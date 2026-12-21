@@ -154,7 +154,7 @@
 === 3 src/lib/internal/GatheringRound.svelte	json
 []
 
-=== 1310 src/routes/+layout.svelte	json
+=== 1099 src/routes/+layout.svelte	json
 [
 	{
 		"code": 2307,
@@ -202,18 +202,6 @@
 		"end": {
 			"line": 4,
 			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './pathUtils' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 32
-		},
-		"end": {
-			"line": 5,
-			"character": 45
 		}
 	},
 	{

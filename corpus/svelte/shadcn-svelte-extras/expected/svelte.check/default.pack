@@ -434,7 +434,7 @@
 	},
 	{
 		"code": 2345,
-		"message": "Argument of type 'unknown' is not assignable to parameter of type 'ArrayLike<unknown> | Iterable<unknown> | null | undefined'.",
+		"message": "Argument of type 'unknown' is not assignable to parameter of type 'Iterable<unknown> | ArrayLike<unknown> | null | undefined'.",
 		"start": {
 			"line": 29,
 			"character": 14
@@ -598,7 +598,7 @@
 	},
 	{
 		"code": 2345,
-		"message": "Argument of type 'unknown' is not assignable to parameter of type 'ArrayLike<unknown> | Iterable<unknown> | null | undefined'.",
+		"message": "Argument of type 'unknown' is not assignable to parameter of type 'Iterable<unknown> | ArrayLike<unknown> | null | undefined'.",
 		"start": {
 			"line": 18,
 			"character": 13
@@ -1357,20 +1357,8 @@
 	}
 ]
 
-=== 417 src/lib/components/icons/apple.svelte	json
+=== 216 src/lib/components/icons/apple.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -1385,20 +1373,8 @@
 	}
 ]
 
-=== 417 src/lib/components/icons/css.svelte	json
+=== 216 src/lib/components/icons/css.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -1413,20 +1389,8 @@
 	}
 ]
 
-=== 423 src/lib/components/icons/github.svelte	json
+=== 216 src/lib/components/icons/github.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 37
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -1441,20 +1405,8 @@
 	}
 ]
 
-=== 417 src/lib/components/icons/mcp.svelte	json
+=== 216 src/lib/components/icons/mcp.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -1469,20 +1421,8 @@
 	}
 ]
 
-=== 417 src/lib/components/icons/svelte.svelte	json
+=== 216 src/lib/components/icons/svelte.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -1497,20 +1437,8 @@
 	}
 ]
 
-=== 417 src/lib/components/icons/typescript.svelte	json
+=== 216 src/lib/components/icons/typescript.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -1581,20 +1509,8 @@
 	}
 ]
 
-=== 423 src/lib/components/logo.svelte	json
+=== 216 src/lib/components/logo.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './icons' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 41
-		},
-		"end": {
-			"line": 1,
-			"character": 50
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -1852,21 +1768,8 @@
 	}
 ]
 
-=== 214 src/lib/components/mdsx/blueprint.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 8
-		},
-		"end": {
-			"line": 23,
-			"character": 20
-		}
-	}
-]
+=== 3 src/lib/components/mdsx/blueprint.svelte	json
+[]
 
 === 216 src/lib/components/mdsx/figcaption.svelte	json
 [
@@ -2248,7 +2151,7 @@
 	},
 	{
 		"code": 2345,
-		"message": "Argument of type 'unknown' is not assignable to parameter of type 'ArrayLike<unknown> | Iterable<unknown> | null | undefined'.",
+		"message": "Argument of type 'unknown' is not assignable to parameter of type 'Iterable<unknown> | ArrayLike<unknown> | null | undefined'.",
 		"start": {
 			"line": 49,
 			"character": 13
@@ -2296,7 +2199,7 @@
 	}
 ]
 
-=== 2661 src/lib/components/page-wrapper.svelte	json
+=== 2447 src/lib/components/page-wrapper.svelte	json
 [
 	{
 		"code": 2307,
@@ -2392,18 +2295,6 @@
 		"end": {
 			"line": 9,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/tooltip' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 26
-		},
-		"end": {
-			"line": 10,
-			"character": 40
 		}
 	},
 	{
@@ -2587,20 +2478,8 @@
 === 3 src/lib/components/shadcn-svelte-extras.svelte	json
 []
 
-=== 652 src/lib/components/site-header.svelte	json
+=== 217 src/lib/components/site-header.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/light-switch' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 29
-		},
-		"end": {
-			"line": 2,
-			"character": 48
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module './ui/separator' or its corresponding type declarations.",
@@ -2611,18 +2490,6 @@
 		"end": {
 			"line": 4,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/github-button' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 40
-		},
-		"end": {
-			"line": 6,
-			"character": 60
 		}
 	}
 ]
@@ -4855,7 +4722,7 @@
 	}
 ]
 
-=== 1248 src/lib/components/ui/calendar/calendar.svelte	json
+=== 1038 src/lib/components/ui/calendar/calendar.svelte	json
 [
 	{
 		"code": 2307,
@@ -4867,18 +4734,6 @@
 		"end": {
 			"line": 1,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 39
 		}
 	},
 	{
@@ -5267,7 +5122,7 @@
 	}
 ]
 
-=== 432 src/lib/components/ui/chart/chart-container.svelte	json
+=== 216 src/lib/components/ui/chart/chart-container.svelte	json
 [
 	{
 		"code": 2307,
@@ -5280,98 +5135,13 @@
 			"line": 1,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './chart-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 51
-		},
-		"end": {
-			"line": 4,
-			"character": 69
-		}
 	}
 ]
 
-=== 1087 src/lib/components/ui/chart/chart-style.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './chart-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 42
-		},
-		"end": {
-			"line": 1,
-			"character": 60
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'config' is of type 'unknown'.",
-		"start": {
-			"line": 6,
-			"character": 57
-		},
-		"end": {
-			"line": 6,
-			"character": 63
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'config' is of type 'unknown'.",
-		"start": {
-			"line": 6,
-			"character": 73
-		},
-		"end": {
-			"line": 6,
-			"character": 79
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'itemConfig' is of type 'unknown'.",
-		"start": {
-			"line": 16,
-			"character": 41
-		},
-		"end": {
-			"line": 16,
-			"character": 51
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'itemConfig' is of type 'unknown'.",
-		"start": {
-			"line": 17,
-			"character": 18
-		},
-		"end": {
-			"line": 17,
-			"character": 28
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'itemConfig' is of type 'unknown'.",
-		"start": {
-			"line": 17,
-			"character": 47
-		},
-		"end": {
-			"line": 17,
-			"character": 57
-		}
-	}
-]
+=== 3 src/lib/components/ui/chart/chart-style.svelte	json
+[]
 
-=== 642 src/lib/components/ui/chart/chart-tooltip.svelte	json
+=== 426 src/lib/components/ui/chart/chart-tooltip.svelte	json
 [
 	{
 		"code": 2307,
@@ -5383,18 +5153,6 @@
 		"end": {
 			"line": 1,
 			"character": 78
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './chart-utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 76
-		},
-		"end": {
-			"line": 3,
-			"character": 94
 		}
 	},
 	{
@@ -5451,48 +5209,8 @@
 	}
 ]
 
-=== 423 src/lib/components/ui/chat/chat-bubble-message.svelte	json
+=== 216 src/lib/components/ui/chat/chat-bubble-message.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 20
-		},
-		"end": {
-			"line": 2,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 45
-		},
-		"end": {
-			"line": 3,
-			"character": 54
-		}
-	}
-]
-
-=== 423 src/lib/components/ui/chat/chat-bubble.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 38
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -5507,7 +5225,23 @@
 	}
 ]
 
-=== 1119 src/lib/components/ui/chat/chat-list.svelte	json
+=== 216 src/lib/components/ui/chat/chat-bubble.svelte	json
+[
+	{
+		"code": 2307,
+		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
+		"start": {
+			"line": 2,
+			"character": 20
+		},
+		"end": {
+			"line": 2,
+			"character": 35
+		}
+	}
+]
+
+=== 912 src/lib/components/ui/chat/chat-list.svelte	json
 [
 	{
 		"code": 2307,
@@ -5555,18 +5289,6 @@
 		"end": {
 			"line": 6,
 			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 36
-		},
-		"end": {
-			"line": 7,
-			"character": 45
 		}
 	}
 ]
@@ -5650,7 +5372,7 @@
 	}
 ]
 
-=== 656 src/lib/components/ui/code/code-copy-button.svelte	json
+=== 446 src/lib/components/ui/code/code-copy-button.svelte	json
 [
 	{
 		"code": 2307,
@@ -5675,22 +5397,10 @@
 			"line": 2,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 54
-		}
 	}
 ]
 
-=== 1049 src/lib/components/ui/code/code-overflow.svelte	json
+=== 842 src/lib/components/ui/code/code-overflow.svelte	json
 [
 	{
 		"code": 2307,
@@ -5714,18 +5424,6 @@
 		"end": {
 			"line": 3,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 40
-		},
-		"end": {
-			"line": 4,
-			"character": 49
 		}
 	},
 	{
@@ -5754,7 +5452,7 @@
 	}
 ]
 
-=== 839 src/lib/components/ui/code/code.svelte	json
+=== 431 src/lib/components/ui/code/code.svelte	json
 [
 	{
 		"code": 2307,
@@ -5766,30 +5464,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 36
-		},
-		"end": {
-			"line": 3,
-			"character": 45
 		}
 	},
 	{
@@ -6718,7 +6392,7 @@
 	}
 ]
 
-=== 690 src/lib/components/ui/data-table/flex-render.svelte	json
+=== 471 src/lib/components/ui/data-table/flex-render.svelte	json
 [
 	{
 		"code": 2307,
@@ -6730,18 +6404,6 @@
 		"end": {
 			"line": 4,
 			"character": 90
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './render-helpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 60
-		},
-		"end": {
-			"line": 5,
-			"character": 81
 		}
 	},
 	{
@@ -6838,7 +6500,7 @@
 	}
 ]
 
-=== 862 src/lib/components/ui/demo/demo-control-fullscreen.svelte	json
+=== 652 src/lib/components/ui/demo/demo-control-fullscreen.svelte	json
 [
 	{
 		"code": 2307,
@@ -6862,18 +6524,6 @@
 		"end": {
 			"line": 3,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 45
 		}
 	},
 	{
@@ -6982,7 +6632,7 @@
 	}
 ]
 
-=== 864 src/lib/components/ui/demo/demo-control-refresh.svelte	json
+=== 654 src/lib/components/ui/demo/demo-control-refresh.svelte	json
 [
 	{
 		"code": 2307,
@@ -6994,18 +6644,6 @@
 		"end": {
 			"line": 2,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 45
 		}
 	},
 	{
@@ -7034,7 +6672,7 @@
 	}
 ]
 
-=== 885 src/lib/components/ui/demo/demo-control-size-desktop.svelte	json
+=== 675 src/lib/components/ui/demo/demo-control-size-desktop.svelte	json
 [
 	{
 		"code": 2307,
@@ -7071,22 +6709,10 @@
 			"line": 4,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 33
-		},
-		"end": {
-			"line": 5,
-			"character": 45
-		}
 	}
 ]
 
-=== 888 src/lib/components/ui/demo/demo-control-size-mobile.svelte	json
+=== 678 src/lib/components/ui/demo/demo-control-size-mobile.svelte	json
 [
 	{
 		"code": 2307,
@@ -7123,22 +6749,10 @@
 			"line": 4,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 33
-		},
-		"end": {
-			"line": 5,
-			"character": 45
-		}
 	}
 ]
 
-=== 884 src/lib/components/ui/demo/demo-control-size-tablet.svelte	json
+=== 674 src/lib/components/ui/demo/demo-control-size-tablet.svelte	json
 [
 	{
 		"code": 2307,
@@ -7174,18 +6788,6 @@
 		"end": {
 			"line": 4,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 33
-		},
-		"end": {
-			"line": 5,
-			"character": 45
 		}
 	}
 ]
@@ -7362,7 +6964,7 @@
 	}
 ]
 
-=== 1283 src/lib/components/ui/dialog/dialog-content.svelte	json
+=== 1073 src/lib/components/ui/dialog/dialog-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -7374,18 +6976,6 @@
 		"end": {
 			"line": 1,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 37
 		}
 	},
 	{
@@ -8250,20 +7840,8 @@
 	}
 ]
 
-=== 423 src/lib/components/ui/emoji-picker/emoji-picker-footer.svelte	json
+=== 216 src/lib/components/ui/emoji-picker/emoji-picker-footer.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 45
-		},
-		"end": {
-			"line": 1,
-			"character": 54
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -8278,7 +7856,7 @@
 	}
 ]
 
-=== 1663 src/lib/components/ui/emoji-picker/emoji-picker-list.svelte	json
+=== 1456 src/lib/components/ui/emoji-picker/emoji-picker-list.svelte	json
 [
 	{
 		"code": 2307,
@@ -8330,18 +7908,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 43
-		},
-		"end": {
-			"line": 5,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
 		"start": {
 			"line": 7,
@@ -8378,7 +7944,7 @@
 	}
 ]
 
-=== 1041 src/lib/components/ui/emoji-picker/emoji-picker-search.svelte	json
+=== 834 src/lib/components/ui/emoji-picker/emoji-picker-search.svelte	json
 [
 	{
 		"code": 2307,
@@ -8401,18 +7967,6 @@
 		},
 		"end": {
 			"line": 2,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 45
-		},
-		"end": {
-			"line": 3,
 			"character": 54
 		}
 	},
@@ -8442,7 +7996,7 @@
 	}
 ]
 
-=== 870 src/lib/components/ui/emoji-picker/emoji-picker-skin-tone-selector.svelte	json
+=== 660 src/lib/components/ui/emoji-picker/emoji-picker-skin-tone-selector.svelte	json
 [
 	{
 		"code": 2307,
@@ -8454,18 +8008,6 @@
 		"end": {
 			"line": 1,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 43
-		},
-		"end": {
-			"line": 3,
-			"character": 55
 		}
 	},
 	{
@@ -8510,7 +8052,7 @@
 	}
 ]
 
-=== 1209 src/lib/components/ui/emoji-picker/emoji-picker.svelte	json
+=== 1002 src/lib/components/ui/emoji-picker/emoji-picker.svelte	json
 [
 	{
 		"code": 2307,
@@ -8522,18 +8064,6 @@
 		"end": {
 			"line": 1,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -8694,7 +8224,7 @@
 	}
 ]
 
-=== 423 src/lib/components/ui/field-set/field-set-content.svelte	json
+=== 216 src/lib/components/ui/field-set/field-set-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -8706,23 +8236,11 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
-			"character": 50
 		}
 	}
 ]
 
-=== 423 src/lib/components/ui/field-set/field-set-footer.svelte	json
+=== 216 src/lib/components/ui/field-set/field-set-footer.svelte	json
 [
 	{
 		"code": 2307,
@@ -8734,23 +8252,11 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 42
-		},
-		"end": {
-			"line": 2,
-			"character": 51
 		}
 	}
 ]
 
-=== 423 src/lib/components/ui/field-set/field-set-title.svelte	json
+=== 216 src/lib/components/ui/field-set/field-set-title.svelte	json
 [
 	{
 		"code": 2307,
@@ -8762,23 +8268,11 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
-			"character": 50
 		}
 	}
 ]
 
-=== 624 src/lib/components/ui/field-set/field-set.svelte	json
+=== 216 src/lib/components/ui/field-set/field-set.svelte	json
 [
 	{
 		"code": 2307,
@@ -8790,30 +8284,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 34
-		},
-		"end": {
-			"line": 2,
-			"character": 37
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 49
 		}
 	}
 ]
@@ -9014,7 +8484,7 @@
 	}
 ]
 
-=== 1075 src/lib/components/ui/file-drop-zone/file-drop-zone-drag-overlay.svelte	json
+=== 865 src/lib/components/ui/file-drop-zone/file-drop-zone-drag-overlay.svelte	json
 [
 	{
 		"code": 2307,
@@ -9026,18 +8496,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 51
-		},
-		"end": {
-			"line": 3,
-			"character": 63
 		}
 	},
 	{
@@ -9106,7 +8564,7 @@
 	}
 ]
 
-=== 863 src/lib/components/ui/file-drop-zone/file-drop-zone-trigger.svelte	json
+=== 443 src/lib/components/ui/file-drop-zone/file-drop-zone-trigger.svelte	json
 [
 	{
 		"code": 2307,
@@ -9118,30 +8576,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 29
-		},
-		"end": {
-			"line": 3,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 47
-		},
-		"end": {
-			"line": 4,
-			"character": 59
 		}
 	},
 	{
@@ -9158,20 +8592,8 @@
 	}
 ]
 
-=== 428 src/lib/components/ui/file-drop-zone/file-drop-zone.svelte	json
+=== 218 src/lib/components/ui/file-drop-zone/file-drop-zone.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 44
-		},
-		"end": {
-			"line": 2,
-			"character": 56
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
@@ -9722,7 +9144,7 @@
 	}
 ]
 
-=== 423 src/lib/components/ui/image-cropper/image-cropper-controls.svelte	json
+=== 216 src/lib/components/ui/image-cropper/image-cropper-controls.svelte	json
 [
 	{
 		"code": 2307,
@@ -9734,18 +9156,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 48
-		},
-		"end": {
-			"line": 2,
-			"character": 57
 		}
 	}
 ]
@@ -9778,7 +9188,7 @@
 	}
 ]
 
-=== 429 src/lib/components/ui/image-cropper/image-cropper-cropper.svelte	json
+=== 219 src/lib/components/ui/image-cropper/image-cropper-cropper.svelte	json
 [
 	{
 		"code": 2307,
@@ -9791,22 +9201,10 @@
 			"line": 1,
 			"character": 39
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 47
-		},
-		"end": {
-			"line": 3,
-			"character": 59
-		}
 	}
 ]
 
-=== 648 src/lib/components/ui/image-cropper/image-cropper-dialog.svelte	json
+=== 441 src/lib/components/ui/image-cropper/image-cropper-dialog.svelte	json
 [
 	{
 		"code": 2307,
@@ -9831,22 +9229,10 @@
 			"line": 2,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 46
-		},
-		"end": {
-			"line": 4,
-			"character": 55
-		}
 	}
 ]
 
-=== 875 src/lib/components/ui/image-cropper/image-cropper-preview.svelte	json
+=== 668 src/lib/components/ui/image-cropper/image-cropper-preview.svelte	json
 [
 	{
 		"code": 2307,
@@ -9858,18 +9244,6 @@
 		"end": {
 			"line": 1,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 47
-		},
-		"end": {
-			"line": 2,
-			"character": 56
 		}
 	},
 	{
@@ -9898,23 +9272,10 @@
 	}
 ]
 
-=== 210 src/lib/components/ui/image-cropper/image-cropper-upload-trigger.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 53
-		},
-		"end": {
-			"line": 2,
-			"character": 62
-		}
-	}
-]
+=== 3 src/lib/components/ui/image-cropper/image-cropper-upload-trigger.svelte	json
+[]
 
-=== 814 src/lib/components/ui/image-cropper/image-cropper.svelte	json
+=== 607 src/lib/components/ui/image-cropper/image-cropper.svelte	json
 [
 	{
 		"code": 2307,
@@ -9926,18 +9287,6 @@
 		"end": {
 			"line": 1,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 53
 		}
 	},
 	{
@@ -10278,7 +9627,7 @@
 	}
 ]
 
-=== 1067 src/lib/components/ui/ipv4address-input/ipv4address-input.svelte	json
+=== 659 src/lib/components/ui/ipv4address-input/ipv4address-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -10290,18 +9639,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 41
 		}
 	},
 	{
@@ -10326,18 +9663,6 @@
 		"end": {
 			"line": 5,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 44
-		},
-		"end": {
-			"line": 6,
-			"character": 53
 		}
 	}
 ]
@@ -11898,7 +11223,7 @@
 	}
 ]
 
-=== 1093 src/lib/components/ui/number-field/number-field-decrement.svelte	json
+=== 883 src/lib/components/ui/number-field/number-field-decrement.svelte	json
 [
 	{
 		"code": 2307,
@@ -11922,18 +11247,6 @@
 		"end": {
 			"line": 2,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 45
-		},
-		"end": {
-			"line": 4,
-			"character": 57
 		}
 	},
 	{
@@ -11978,7 +11291,7 @@
 	}
 ]
 
-=== 1092 src/lib/components/ui/number-field/number-field-increment.svelte	json
+=== 882 src/lib/components/ui/number-field/number-field-increment.svelte	json
 [
 	{
 		"code": 2307,
@@ -12002,18 +11315,6 @@
 		"end": {
 			"line": 2,
 			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 45
-		},
-		"end": {
-			"line": 4,
-			"character": 57
 		}
 	},
 	{
@@ -12042,7 +11343,7 @@
 	}
 ]
 
-=== 426 src/lib/components/ui/number-field/number-field-input.svelte	json
+=== 216 src/lib/components/ui/number-field/number-field-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -12055,22 +11356,10 @@
 			"line": 1,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
 	}
 ]
 
-=== 607 src/lib/components/ui/number-field/number-field.svelte	json
+=== 400 src/lib/components/ui/number-field/number-field.svelte	json
 [
 	{
 		"code": 2307,
@@ -12082,18 +11371,6 @@
 		"end": {
 			"line": 1,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 43
-		},
-		"end": {
-			"line": 2,
-			"character": 52
 		}
 	},
 	{
@@ -12262,7 +11539,7 @@
 	}
 ]
 
-=== 660 src/lib/components/ui/pagination/pagination-next.svelte	json
+=== 450 src/lib/components/ui/pagination/pagination-next.svelte	json
 [
 	{
 		"code": 2307,
@@ -12274,18 +11551,6 @@
 		"end": {
 			"line": 2,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 32
-		},
-		"end": {
-			"line": 3,
-			"character": 44
 		}
 	},
 	{
@@ -12354,7 +11619,7 @@
 	}
 ]
 
-=== 659 src/lib/components/ui/pagination/pagination-previous.svelte	json
+=== 449 src/lib/components/ui/pagination/pagination-previous.svelte	json
 [
 	{
 		"code": 2307,
@@ -12366,18 +11631,6 @@
 		"end": {
 			"line": 2,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 32
-		},
-		"end": {
-			"line": 3,
-			"character": 44
 		}
 	},
 	{
@@ -12422,7 +11675,7 @@
 	}
 ]
 
-=== 656 src/lib/components/ui/password/password-copy.svelte	json
+=== 446 src/lib/components/ui/password/password-copy.svelte	json
 [
 	{
 		"code": 2307,
@@ -12434,18 +11687,6 @@
 		"end": {
 			"line": 1,
 			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 58
 		}
 	},
 	{
@@ -12462,7 +11703,7 @@
 	}
 ]
 
-=== 1047 src/lib/components/ui/password/password-input.svelte	json
+=== 837 src/lib/components/ui/password/password-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -12486,18 +11727,6 @@
 		"end": {
 			"line": 2,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 41
-		},
-		"end": {
-			"line": 4,
-			"character": 53
 		}
 	},
 	{
@@ -12526,7 +11755,7 @@
 	}
 ]
 
-=== 1247 src/lib/components/ui/password/password-strength.svelte	json
+=== 1037 src/lib/components/ui/password/password-strength.svelte	json
 [
 	{
 		"code": 2307,
@@ -12538,18 +11767,6 @@
 		"end": {
 			"line": 1,
 			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 44
-		},
-		"end": {
-			"line": 3,
-			"character": 56
 		}
 	},
 	{
@@ -12602,7 +11819,7 @@
 	}
 ]
 
-=== 1103 src/lib/components/ui/password/password-toggle-visibility.svelte	json
+=== 893 src/lib/components/ui/password/password-toggle-visibility.svelte	json
 [
 	{
 		"code": 2307,
@@ -12642,18 +11859,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 52
-		},
-		"end": {
-			"line": 5,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -12666,7 +11871,7 @@
 	}
 ]
 
-=== 820 src/lib/components/ui/password/password.svelte	json
+=== 613 src/lib/components/ui/password/password.svelte	json
 [
 	{
 		"code": 2307,
@@ -12678,18 +11883,6 @@
 		"end": {
 			"line": 1,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 49
 		}
 	},
 	{
@@ -12842,7 +12035,7 @@
 	}
 ]
 
-=== 432 src/lib/components/ui/phone-input/flag.svelte	json
+=== 225 src/lib/components/ui/phone-input/flag.svelte	json
 [
 	{
 		"code": 2307,
@@ -12855,35 +12048,11 @@
 			"line": 1,
 			"character": 54
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './flags' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 25
-		},
-		"end": {
-			"line": 2,
-			"character": 34
-		}
 	}
 ]
 
-=== 1103 src/lib/components/ui/phone-input/phone-input.svelte	json
+=== 902 src/lib/components/ui/phone-input/phone-input.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '.' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 38
-		},
-		"end": {
-			"line": 9,
-			"character": 41
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -13950,7 +13119,7 @@
 	}
 ]
 
-=== 1482 src/lib/components/ui/range-calendar/range-calendar.svelte	json
+=== 1272 src/lib/components/ui/range-calendar/range-calendar.svelte	json
 [
 	{
 		"code": 2307,
@@ -13962,18 +13131,6 @@
 		"end": {
 			"line": 1,
 			"character": 66
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 44
 		}
 	},
 	{
@@ -14089,7 +13246,7 @@
 	}
 ]
 
-=== 1375 src/lib/components/ui/rename/rename.svelte	json
+=== 1163 src/lib/components/ui/rename/rename.svelte	json
 [
 	{
 		"code": 2307,
@@ -14113,18 +13270,6 @@
 		"end": {
 			"line": 24,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 42
-		},
-		"end": {
-			"line": 26,
-			"character": 54
 		}
 	},
 	{
@@ -14261,7 +13406,7 @@
 	}
 ]
 
-=== 633 src/lib/components/ui/scroll-area/scroll-area.svelte	json
+=== 423 src/lib/components/ui/scroll-area/scroll-area.svelte	json
 [
 	{
 		"code": 2307,
@@ -14273,18 +13418,6 @@
 		"end": {
 			"line": 1,
 			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 39
 		}
 	},
 	{
@@ -15245,7 +14378,7 @@
 	}
 ]
 
-=== 664 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
+=== 451 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
 [
 	{
 		"code": 2307,
@@ -15269,18 +14402,6 @@
 		"end": {
 			"line": 2,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 8
-		},
-		"end": {
-			"line": 9,
-			"character": 24
 		}
 	}
 ]
@@ -15381,7 +14502,7 @@
 	}
 ]
 
-=== 663 src/lib/components/ui/sidebar/sidebar.svelte	json
+=== 449 src/lib/components/ui/sidebar/sidebar.svelte	json
 [
 	{
 		"code": 2307,
@@ -15405,18 +14526,6 @@
 		"end": {
 			"line": 2,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 38
-		},
-		"end": {
-			"line": 4,
-			"character": 54
 		}
 	}
 ]
@@ -15477,7 +14586,7 @@
 	}
 ]
 
-=== 878 src/lib/components/ui/snippet/snippet.svelte	json
+=== 664 src/lib/components/ui/snippet/snippet.svelte	json
 [
 	{
 		"code": 2307,
@@ -15501,18 +14610,6 @@
 		"end": {
 			"line": 2,
 			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../copy-button' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 28
-		},
-		"end": {
-			"line": 3,
-			"character": 44
 		}
 	},
 	{
@@ -15965,7 +15062,7 @@
 	}
 ]
 
-=== 1085 src/lib/components/ui/star-rating/star-rating-star.svelte	json
+=== 878 src/lib/components/ui/star-rating/star-rating-star.svelte	json
 [
 	{
 		"code": 2307,
@@ -16013,18 +15110,6 @@
 		"end": {
 			"line": 4,
 			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 51
 		}
 	}
 ]
@@ -16089,7 +15174,7 @@
 	}
 ]
 
-=== 420 src/lib/components/ui/stepper/stepper-item.svelte	json
+=== 213 src/lib/components/ui/stepper/stepper-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -16101,23 +15186,11 @@
 		"end": {
 			"line": 1,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 48
 		}
 	}
 ]
 
-=== 635 src/lib/components/ui/stepper/stepper-nav.svelte	json
+=== 428 src/lib/components/ui/stepper/stepper-nav.svelte	json
 [
 	{
 		"code": 2307,
@@ -16129,18 +15202,6 @@
 		"end": {
 			"line": 1,
 			"character": 32
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 47
 		}
 	},
 	{
@@ -16157,7 +15218,7 @@
 	}
 ]
 
-=== 634 src/lib/components/ui/stepper/stepper-next.svelte	json
+=== 427 src/lib/components/ui/stepper/stepper-next.svelte	json
 [
 	{
 		"code": 2307,
@@ -16169,18 +15230,6 @@
 		"end": {
 			"line": 1,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 45
-		},
-		"end": {
-			"line": 3,
-			"character": 54
 		}
 	},
 	{
@@ -16197,7 +15246,7 @@
 	}
 ]
 
-=== 634 src/lib/components/ui/stepper/stepper-previous.svelte	json
+=== 427 src/lib/components/ui/stepper/stepper-previous.svelte	json
 [
 	{
 		"code": 2307,
@@ -16209,18 +15258,6 @@
 		"end": {
 			"line": 1,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 49
-		},
-		"end": {
-			"line": 3,
-			"character": 58
 		}
 	},
 	{
@@ -16297,20 +15334,8 @@
 	}
 ]
 
-=== 607 src/lib/components/ui/stepper/stepper.svelte	json
+=== 400 src/lib/components/ui/stepper/stepper.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 39
-		},
-		"end": {
-			"line": 2,
-			"character": 48
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'svelte-toolbelt' or its corresponding type declarations.",
@@ -16636,7 +15661,7 @@
 	}
 ]
 
-=== 2101 src/lib/components/ui/tags-input/tags-input.svelte	json
+=== 216 src/lib/components/ui/tags-input/tags-input.svelte	json
 [
 	{
 		"code": 2307,
@@ -16648,131 +15673,11 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 46
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'val' implicitly has an 'any' type.",
-		"start": {
-			"line": 7,
-			"character": 54
-		},
-		"end": {
-			"line": 7,
-			"character": 57
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'tags' implicitly has an 'any' type.",
-		"start": {
-			"line": 7,
-			"character": 59
-		},
-		"end": {
-			"line": 7,
-			"character": 63
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 't' implicitly has an 'any' type.",
-		"start": {
-			"line": 14,
-			"character": 17
-		},
-		"end": {
-			"line": 14,
-			"character": 18
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'inputValue' implicitly has an 'any' type.",
-		"start": {
-			"line": 20,
-			"character": 2
-		},
-		"end": {
-			"line": 20,
-			"character": 12
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'suggestions' implicitly has an 'any' type.",
-		"start": {
-			"line": 21,
-			"character": 2
-		},
-		"end": {
-			"line": 21,
-			"character": 13
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 's' implicitly has an 'any' type.",
-		"start": {
-			"line": 24,
-			"character": 29
-		},
-		"end": {
-			"line": 24,
-			"character": 30
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 's' implicitly has an 'any' type.",
-		"start": {
-			"line": 59,
-			"character": 40
-		},
-		"end": {
-			"line": 59,
-			"character": 41
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 's' implicitly has an 'any' type.",
-		"start": {
-			"line": 110,
-			"character": 35
-		},
-		"end": {
-			"line": 110,
-			"character": 36
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'v' implicitly has an 'any' type.",
-		"start": {
-			"line": 290,
-			"character": 33
-		},
-		"end": {
-			"line": 290,
-			"character": 34
 		}
 	}
 ]
 
-=== 638 src/lib/components/ui/terminal/terminal-animated-span.svelte	json
+=== 431 src/lib/components/ui/terminal/terminal-animated-span.svelte	json
 [
 	{
 		"code": 2307,
@@ -16784,18 +15689,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 45
-		},
-		"end": {
-			"line": 4,
-			"character": 54
 		}
 	},
 	{
@@ -16812,7 +15705,7 @@
 	}
 ]
 
-=== 638 src/lib/components/ui/terminal/terminal-loading.svelte	json
+=== 431 src/lib/components/ui/terminal/terminal-loading.svelte	json
 [
 	{
 		"code": 2307,
@@ -16824,18 +15717,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 43
-		},
-		"end": {
-			"line": 5,
-			"character": 52
 		}
 	},
 	{
@@ -16852,23 +15733,10 @@
 	}
 ]
 
-=== 210 src/lib/components/ui/terminal/terminal-loop.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
-	}
-]
+=== 3 src/lib/components/ui/terminal/terminal-loop.svelte	json
+[]
 
-=== 868 src/lib/components/ui/terminal/terminal-typing-animation.svelte	json
+=== 661 src/lib/components/ui/terminal/terminal-typing-animation.svelte	json
 [
 	{
 		"code": 2307,
@@ -16880,18 +15748,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 45
-		},
-		"end": {
-			"line": 4,
-			"character": 54
 		}
 	},
 	{
@@ -16920,7 +15776,7 @@
 	}
 ]
 
-=== 866 src/lib/components/ui/terminal/terminal.svelte	json
+=== 656 src/lib/components/ui/terminal/terminal.svelte	json
 [
 	{
 		"code": 2307,
@@ -16944,18 +15800,6 @@
 		"end": {
 			"line": 2,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 40
-		},
-		"end": {
-			"line": 5,
-			"character": 52
 		}
 	},
 	{
@@ -17400,7 +16244,7 @@
 	}
 ]
 
-=== 648 src/lib/components/ui/tree-view/tree-view-file.svelte	json
+=== 441 src/lib/components/ui/tree-view/tree-view-file.svelte	json
 [
 	{
 		"code": 2307,
@@ -17425,22 +16269,10 @@
 			"line": 2,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 40
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
 	}
 ]
 
-=== 1121 src/lib/components/ui/tree-view/tree-view-folder.svelte	json
+=== 914 src/lib/components/ui/tree-view/tree-view-folder.svelte	json
 [
 	{
 		"code": 2307,
@@ -17489,22 +16321,10 @@
 			"line": 4,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 51
-		}
 	}
 ]
 
-=== 423 src/lib/components/ui/tree-view/tree-view.svelte	json
+=== 216 src/lib/components/ui/tree-view/tree-view.svelte	json
 [
 	{
 		"code": 2307,
@@ -17516,18 +16336,6 @@
 		"end": {
 			"line": 1,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 40
-		},
-		"end": {
-			"line": 2,
-			"character": 49
 		}
 	}
 ]
@@ -22092,7 +20900,7 @@
 	}
 ]
 
-=== 1035 src/lib/docs/api-reference/api-reference.svelte	json
+=== 433 src/lib/docs/api-reference/api-reference.svelte	json
 [
 	{
 		"code": 2307,
@@ -22117,59 +20925,11 @@
 			"line": 2,
 			"character": 56
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './api-reference' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 32
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './components' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 30
-		},
-		"end": {
-			"line": 5,
-			"character": 44
-		}
-	},
-	{
-		"code": 18046,
-		"message": "'component' is of type 'unknown'.",
-		"start": {
-			"line": 27,
-			"character": 59
-		},
-		"end": {
-			"line": 27,
-			"character": 68
-		}
 	}
 ]
 
-=== 1960 src/lib/docs/api-reference/reference-table.svelte	json
+=== 1745 src/lib/docs/api-reference/reference-table.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './api-reference' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 47
-		},
-		"end": {
-			"line": 1,
-			"character": 64
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/components/ui/alert' or its corresponding type declarations.",

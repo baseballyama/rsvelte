@@ -262,3 +262,14 @@ fn a_point_after_a_copy_that_ends_on_an_astral_character_maps_past_its_two_units
     let map = e.source_map(source_text, &LineIndex::new(source_text), "App.svelte");
     assert_eq!(decoded(&map), segments_by_index(&e, source_text));
 }
+
+#[test]
+fn a_byte_order_mark_takes_no_column_of_the_first_line() {
+    let source_text = "\u{feff}<div>\nb";
+    let mut e = Emitter::default();
+    e.atom("div", Span::new(4, 7));
+    e.push("\n");
+    e.atom("b", Span::new(9, 10));
+    let map = e.source_map(source_text, &LineIndex::new(source_text), "App.svelte");
+    assert_eq!(decoded(&map), "1:0>1:1 2:0>2:0 ");
+}

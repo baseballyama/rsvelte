@@ -107,3 +107,58 @@ fn typecheck_types_untyped_props_as_svelte2tsx_names_them() {
         .native()
     );
 }
+
+/// A `$props()` pattern with a computed key, which Svelte rejects, still types the other props
+/// and any name, in JavaScript and in TypeScript. svelte-check 4.7.8 reports these lines beside
+/// the compiler's `props_invalid_pattern`.
+#[test]
+fn typecheck_types_props_beside_a_computed_key() {
+    let child = |lang: &str| {
+        format!(
+            "<script{lang}>\n\tlet {{ v, ['d']: dd = 1 }} = $props();\n</script>\n<p>{{v}}</p>\n"
+        )
+    };
+    let parent = |child: &str| {
+        format!(
+            "<script lang=\"ts\">\n\timport C from \"./{child}.svelte\";\n</script>\n\
+             <C />\n<C v={{1}} zz={{1}} />\n"
+        )
+    };
+    let files = [
+        ("src/Js.svelte", child("")),
+        ("src/Ts.svelte", child(" lang=\"ts\"")),
+        ("src/UseJs.svelte", parent("Js")),
+        ("src/UseTs.svelte", parent("Ts")),
+    ];
+    let mut all: Vec<(&str, &str)> = vec![(
+        "tsconfig.json",
+        r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[],"allowJs":true},"include":["src"]}"#,
+    )];
+    all.extend(files.iter().map(|(path, text)| (*path, text.as_str())));
+    let project = Project::new(&all);
+    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+    link(
+        NodePackages::locate().package("svelte"),
+        project.0.join("node_modules/svelte"),
+    );
+    let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
+    std::fs::write(project.0.join("rsvelte.config.json"), config).expect("config");
+    let output = project.rsvelte(&["typecheck"]);
+    let missing = "error TS2322: Type '{}' is not assignable to type '{ v: any; } & \
+                   Record<string, any>'.\n  Property 'v' is missing in type '{}' but required \
+                   in type '{ v: any; }'.";
+    let invalid = "error props_invalid_pattern: `$props()` assignment must not contain nested \
+                   properties or computed keys\nhttps://svelte.dev/e/props_invalid_pattern";
+    assert_eq!(
+        format!("{}{}", text(&output.stdout), text(&output.stderr)),
+        format!(
+            "src/Js.svelte(2,11): {invalid}\n\
+             src/Ts.svelte(2,11): {invalid}\n\
+             src/UseJs.svelte(4,2): {missing}\n\
+             src/UseTs.svelte(4,2): {missing}\n\
+             \nFound 4 errors in 4 files.\n"
+        )
+        .native()
+    );
+}

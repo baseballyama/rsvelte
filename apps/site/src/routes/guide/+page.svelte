@@ -45,7 +45,9 @@
 	<code>.svelte</code>
 	file with the <code>svelte/</code> rules, and runs
 	<code>no-unused-vars</code> and <code>no-undef</code> there instead of oxlint, because they read
-	the template.
+	the template. They take ESLint's options, and <code>no-unused-vars</code> follows
+	typescript-eslint's: without options it ignores no name, where oxlint's ignores names that start
+	with <code>_</code>.
 </p>
 
 <p>
@@ -111,8 +113,9 @@
 
 <p>
 	<code>typecheck</code> type checks the files that a <code>tsconfig.json</code> selects, and
-	reports the errors that svelte-check reports. It takes no paths. It prints one error per line, as
-	<code>tsc --pretty false</code> does.
+	reports what svelte-check reports: the Svelte compiler's errors and warnings, then TypeScript's
+	errors. It takes no paths. It prints one problem per line, as <code>tsc --pretty false</code>
+	does.
 </p>
 
 <p>

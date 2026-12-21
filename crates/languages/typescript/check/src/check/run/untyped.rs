@@ -3,7 +3,8 @@
 //! such a document where TypeScript would not load a JavaScript file; a probe asks whether the
 //! project's options would report it for a plain JavaScript file.
 
-use std::collections::HashSet;
+use std::collections::hash_map::Entry;
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
@@ -124,7 +125,75 @@ pub(super) fn modules(
         return Ok(Vec::new());
     }
     let positions: Vec<u32> = imports.iter().map(|i| i.position).collect();
-    session.modules_at(project, &paths[file], &positions)
+    let modules = session.modules_at(project, &paths[file], &positions)?;
+    // A file that is not a module has no symbol to name it, so a relative import names it by path.
+    Ok((modules.into_iter().zip(imports))
+        .map(|(module, checked)| module.or_else(|| relative(&paths[file], &checked.import)))
+        .collect())
+}
+
+/// The JavaScript documents of packages among `external` that TypeScript finds only deeper than
+/// `depth`, its `maxNodeModuleJsDepth`, from the `roots` of `project`. An import of one is a level
+/// deeper than its importer, and TypeScript reads no import of a file it does not load. A document
+/// only files that are no documents import is not counted.
+pub(super) fn beyond_depth(
+    req: &CheckRequest<'_>,
+    (session, project): (&mut Session, &Project),
+    paths: &[PathBuf],
+    roots: &HashSet<&Path>,
+    (external, depth): (&HashSet<PathBuf>, u32),
+) -> Result<HashSet<PathBuf>, String> {
+    let index: HashMap<&Path, usize> = (paths.iter().enumerate())
+        .map(|(file, path)| (path.as_path(), file))
+        .collect();
+    let mut found: Vec<Option<u32>> = vec![None; paths.len()];
+    let mut queue = VecDeque::new();
+    for (file, path) in paths.iter().enumerate() {
+        if roots.contains(path.as_path()) && !external.contains(path) {
+            found[file] = Some(0);
+            queue.push_back(file);
+        }
+    }
+    let mut read: HashMap<usize, Vec<usize>> = HashMap::new();
+    while let Some(file) = queue.pop_front() {
+        let at = found[file].expect("a queued document has a depth");
+        if at > depth {
+            continue;
+        }
+        if let Entry::Vacant(slot) = read.entry(file) {
+            let imported = (modules(req, session, project, paths, file, true)?.into_iter())
+                .flatten()
+                .filter_map(|module| index.get(normalized(&module).as_path()).copied())
+                .collect();
+            slot.insert(imported);
+        }
+        for &next in &read[&file] {
+            let step = u32::from(external.contains(&paths[next]));
+            if found[next].is_none_or(|known| at + step < known) {
+                found[next] = Some(at + step);
+                if step == 0 {
+                    queue.push_front(next);
+                } else {
+                    queue.push_back(next);
+                }
+            }
+        }
+    }
+    Ok((external.iter())
+        .filter(|path| {
+            let file = index.get(path.as_path());
+            file.and_then(|&file| found[file])
+                .is_some_and(|at| at > depth)
+        })
+        .cloned()
+        .collect())
+}
+
+/// The file a relative import of `importer` names by its path.
+fn relative(importer: &Path, import: &Import) -> Option<PathBuf> {
+    let specifier = &import.specifier;
+    let relative = specifier.starts_with("./") || specifier.starts_with("../");
+    relative.then_some(normalized(&importer.parent()?.join(specifier)))
 }
 
 /// Each import of a typed document that `modules` resolves to one of `untyped_documents`.
@@ -182,21 +251,47 @@ fn searched(specifier: &str, module: &Path) -> bool {
 
 /// `Value refers to a value, but is being used as a type here.`
 const VALUE_AS_TYPE: u32 = 2749;
+/// `File '{0}' is not a module.`
+const NOT_A_MODULE: u32 = 2306;
 
-/// Whether `found` reads a name one of `untyped` binds as a type. TypeScript gives such a name
-/// every meaning, as `any`; the projection's export of a JavaScript component is a value only.
+/// `Module has no exported member`, alone, with a suggestion, or with a default to import.
+/// What an import reports of a module that lacks what it names: no such export, alone, with a
+/// suggestion or with a default to import instead; no default export.
+const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
+
+/// Whether `found` is one TypeScript does not report on an import that is `any`: a read of a name
+/// one of `untyped` binds, as a type, or what its declaration says the module lacks or is not. The
+/// projection's export of a JavaScript component is a value only, and a stand-in may export less
+/// than the component or be no module.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
     untyped: &[UntypedImport<'_>],
-    source: &str,
+    req: &CheckRequest<'_>,
 ) -> bool {
-    found.code == VALUE_AS_TYPE
-        && found.span.is_some_and(|span| {
-            let read = span.text(source);
-            (untyped.iter()).any(|untyped| {
-                untyped.file == found.file && untyped.import.names.iter().any(|name| name == read)
+    let Some(span) = found.span else {
+        return false;
+    };
+    let read = span.text(req.text(found.file));
+    let mut untyped = untyped.iter().filter(|untyped| untyped.file == found.file);
+    match found.code {
+        VALUE_AS_TYPE => {
+            untyped.any(|untyped| untyped.import.names.iter().any(|name| name == read))
+        }
+        NOT_A_MODULE => untyped.any(|untyped| untyped.import.at == span),
+        code if NOT_EXPORTED.contains(&code) => {
+            // The declaration that names it: the first specifier after the name.
+            let declaration = (req.imports[found.file].iter())
+                .map(|checked| &checked.import)
+                .filter(|import| import.at.start_offset >= span.end_offset)
+                .min_by_key(|import| import.at.start_offset);
+            declaration.is_some_and(|import| {
+                let mut names = import.imported.iter().chain(&import.names);
+                names.any(|name| name == read)
+                    && untyped.any(|untyped| std::ptr::eq(untyped.import, import))
             })
-        })
+        }
+        _ => false,
+    }
 }
 
 /// The paths of the JavaScript documents, checked at `paths` or not: the one answer the run
@@ -216,6 +311,26 @@ pub(super) fn javascript_documents(
         .filter(|(_, stand_in)| stand_in.javascript)
         .map(|(path, _)| path);
     checked.chain(unchecked).collect()
+}
+
+/// The files among `reached`, beside the `javascript` documents, that a language reads as
+/// JavaScript by their text: components of a package, which are no documents.
+pub(super) fn packaged(
+    req: &CheckRequest<'_>,
+    reached: &HashSet<PathBuf>,
+    javascript: &HashSet<PathBuf>,
+) -> Vec<PathBuf> {
+    let reads = |path: &Path| {
+        let name = path.to_string_lossy();
+        let mut languages = req.env.javascript.iter();
+        languages.any(|&(extension, reads)| {
+            name.ends_with(extension) && std::fs::read_to_string(path).is_ok_and(|t| reads(&t))
+        })
+    };
+    (reached.iter())
+        .filter(|path| !javascript.contains(*path) && reads(path))
+        .cloned()
+        .collect()
 }
 
 /// The probes, the JavaScript files they import and the tsconfig of their own project, which

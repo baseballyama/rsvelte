@@ -13236,37 +13236,24 @@
 	}
 ]
 
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/custom-config-combination-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 40
-		},
-		"end": {
-			"line": 1,
-			"character": 56
-		}
-	}
-]
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/custom-config-combination-input.svelte	json
+[]
 
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/extends-unused-input.svelte	json
 []
 
-=== 591 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/generic-props-unused-input.svelte	json
+=== 582 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/generic-props-unused-input.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"./shared-types\"' has no exported member 'GenericProps'.",
 		"start": {
 			"line": 1,
-			"character": 35
+			"character": 15
 		},
 		"end": {
 			"line": 1,
-			"character": 51
+			"character": 27
 		}
 	},
 	{
@@ -13295,33 +13282,8 @@
 	}
 ]
 
-=== 401 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/ignore-external-type-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 29
-		},
-		"end": {
-			"line": 1,
-			"character": 45
-		}
-	},
-	{
-		"code": 2339,
-		"message": "Property 'foo' does not exist on type 'Props'.",
-		"start": {
-			"line": 8,
-			"character": 7
-		},
-		"end": {
-			"line": 8,
-			"character": 10
-		}
-	}
-]
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/ignore-external-type-input.svelte	json
+[]
 
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/ignore-property-patterns-custom-input.svelte	json
 []
@@ -13329,34 +13291,21 @@
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/ignored-type-patterns-custom-input.svelte	json
 []
 
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/imported-type-check-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 32
-		},
-		"end": {
-			"line": 1,
-			"character": 48
-		}
-	}
-]
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/imported-type-check-input.svelte	json
+[]
 
-=== 587 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/imported-type-unused-input.svelte	json
+=== 579 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/invalid/imported-type-unused-input.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
+		"code": 2305,
+		"message": "Module '\"./shared-types\"' has no exported member 'ExtendedProps'.",
 		"start": {
 			"line": 1,
-			"character": 36
+			"character": 15
 		},
 		"end": {
 			"line": 1,
-			"character": 52
+			"character": 28
 		}
 	},
 	{
@@ -13439,21 +13388,8 @@
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/conditional-type-input.svelte	json
 []
 
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/custom-config-combination-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 40
-		},
-		"end": {
-			"line": 1,
-			"character": 56
-		}
-	}
-]
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/custom-config-combination-input.svelte	json
+[]
 
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/default-value-input.svelte	json
 []
@@ -13461,33 +13397,8 @@
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/extends-input.svelte	json
 []
 
-=== 401 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignore-external-type-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 29
-		},
-		"end": {
-			"line": 1,
-			"character": 45
-		}
-	},
-	{
-		"code": 2339,
-		"message": "Property 'foo' does not exist on type 'Props'.",
-		"start": {
-			"line": 8,
-			"character": 7
-		},
-		"end": {
-			"line": 8,
-			"character": 10
-		}
-	}
-]
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignore-external-type-input.svelte	json
+[]
 
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignore-property-patterns-custom-input.svelte	json
 []
@@ -13501,33 +13412,8 @@
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/ignored-type-patterns-custom2-input.svelte	json
 []
 
-=== 402 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/imported-type-default-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './shared-types' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 32
-		},
-		"end": {
-			"line": 1,
-			"character": 48
-		}
-	},
-	{
-		"code": 2339,
-		"message": "Property 'name' does not exist on type 'Props'.",
-		"start": {
-			"line": 5,
-			"character": 7
-		},
-		"end": {
-			"line": 5,
-			"character": 11
-		}
-	}
-]
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/imported-type-default-input.svelte	json
+[]
 
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-props/valid/index-signature-rest-input.svelte	json
 []
@@ -14707,50 +14593,37 @@
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-if-block01-output.svelte	json
 []
 
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-stores01-input.svelte	json
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-stores01-input.svelte	json
+[]
+
+=== 305 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-test01-input.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../ts/store' or its corresponding type declarations.",
+		"code": 2345,
+		"message": "Argument of type 'Writable<number> | null' is not assignable to parameter of type 'Readable<number>'.\n  Type 'null' is not assignable to type 'Readable<number>'.",
 		"start": {
-			"line": 1,
-			"character": 25
+			"line": 13,
+			"character": 8
 		},
 		"end": {
-			"line": 1,
-			"character": 41
+			"line": 13,
+			"character": 18
 		}
 	}
 ]
 
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-test01-input.svelte	json
+=== 305 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-test01-output.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../ts/store' or its corresponding type declarations.",
+		"code": 2345,
+		"message": "Argument of type 'Writable<number> | null' is not assignable to parameter of type 'Readable<number>'.\n  Type 'null' is not assignable to type 'Readable<number>'.",
 		"start": {
-			"line": 1,
-			"character": 71
+			"line": 13,
+			"character": 8
 		},
 		"end": {
-			"line": 1,
-			"character": 87
-		}
-	}
-]
-
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/ts/ts-test01-output.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../ts/store' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 71
-		},
-		"end": {
-			"line": 1,
-			"character": 87
+			"line": 13,
+			"character": 18
 		}
 	}
 ]
@@ -14776,66 +14649,40 @@
 === 3 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/test01-input.svelte	json
 []
 
-=== 220 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-non-store01-input.svelte	json
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-non-store01-input.svelte	json
+[]
+
+=== 3 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-non-store02-input.svelte	json
+[]
+
+=== 303 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-stores01-input.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../ts/non-store' or its corresponding type declarations.",
+		"code": 2345,
+		"message": "Argument of type 'Writable<number> | null' is not assignable to parameter of type 'Readable<number>'.\n  Type 'null' is not assignable to type 'Readable<number>'.",
 		"start": {
-			"line": 9,
+			"line": 8,
 			"character": 8
 		},
 		"end": {
-			"line": 9,
-			"character": 28
-		}
-	}
-]
-
-=== 221 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-non-store02-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../ts/non-store' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 27
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	}
-]
-
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-stores01-input.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../ts/store' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
+			"line": 8,
 			"character": 25
-		},
-		"end": {
-			"line": 1,
-			"character": 41
 		}
 	}
 ]
 
-=== 217 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-test01-input.svelte	json
+=== 305 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/ts/ts-test01-input.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../ts/store' or its corresponding type declarations.",
+		"code": 2345,
+		"message": "Argument of type 'Writable<number> | null' is not assignable to parameter of type 'Readable<number>'.\n  Type 'null' is not assignable to type 'Readable<number>'.",
 		"start": {
-			"line": 1,
-			"character": 71
+			"line": 13,
+			"character": 8
 		},
 		"end": {
-			"line": 1,
-			"character": 87
+			"line": 13,
+			"character": 18
 		}
 	}
 ]

@@ -1,6 +1,6 @@
 mod parameters;
 
-use oxc_ast::ast::Statement;
+use oxc_ast::ast::{Statement, VariableDeclarationKind};
 pub(super) use parameters::Hooks;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind, Snippet};
 
@@ -8,7 +8,7 @@ use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 use crate::lower::builder::Runtime;
 use crate::lower::derived::{Created, callback};
 use crate::lower::snippets::{
-    Place, is_dynamic_render, place, render_arguments, render_call, snippet_name,
+    Place, is_dynamic_render, place, render_arguments, render_call, snippet_name, snippet_name_span,
 };
 
 impl<'o> ClientCompilationContext<'_, 'o> {
@@ -69,7 +69,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             declarations,
             false,
         );
-        Ok(b.const_(self.snippet_name(snippet), callback))
+        let name = b.binding_at(
+            self.snippet_name(snippet),
+            snippet_name_span(self.javascript, snippet),
+        );
+        Ok(b.declaration(
+            VariableDeclarationKind::Const,
+            [b.declarator(name, Some(callback))],
+        ))
     }
 
     /// Upstream `RenderTag`: a snippet that may change is read through `$.snippet`.

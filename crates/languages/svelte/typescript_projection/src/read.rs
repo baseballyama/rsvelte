@@ -72,12 +72,32 @@ pub fn cut_short_at(script: &Script) -> Option<Span> {
     (!script.holes.is_empty()).then_some(Span::new(end, end + 1))
 }
 
+/// Whether `script` has a `generics` list that does not parse, which svelte2tsx copies as the
+/// render function's type parameters, where it can close the function early.
+pub(crate) fn copies_generics(script: &Script, source_text: &str) -> bool {
+    // The parser reads a list in a TypeScript script only; svelte2tsx copies one in JavaScript.
+    script.generics.is_none()
+        && (script.attributes.iter()).any(|(name, value)| {
+            name.text(source_text) == "generics"
+                && value.is_some_and(|value| {
+                    script.typescript
+                        || !rsvelte_typescript_tree::parses_as_type_parameters(
+                            value.text(source_text),
+                        )
+                })
+        })
+}
+
 impl<'a> Read<'a> {
-    /// Whether a script has a syntax error, after which TypeScript can report into svelte2tsx's
-    /// own code, whose findings svelte-check drops as they have no source.
+    /// Whether a script has a syntax error, or the instance a `generics` list that does not parse,
+    /// which svelte2tsx copies into the render function's type parameters. After either,
+    /// TypeScript can report into svelte2tsx's own code, whose findings svelte-check drops as
+    /// they have no source.
     #[must_use]
-    pub const fn has_script_errors(&self) -> bool {
+    pub fn has_script_errors(&self, source_text: &str) -> bool {
         !self.component.script_typescript_errors.is_empty()
+            || (self.component.instance.as_ref())
+                .is_some_and(|script| copies_generics(script, source_text))
     }
 
     /// The names of [`Self::component`] resolved.

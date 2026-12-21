@@ -13,7 +13,8 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(Comp))(__rsvelte_internals(), {
+      new (__rsvelte_component(Comp))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },
@@ -22,7 +23,8 @@ function $$render() {
       Comp;
     }
     {
-      new (__rsvelte_component(Comp))(__rsvelte_internals(), {
+      new (__rsvelte_component(Comp))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },
@@ -31,7 +33,8 @@ function $$render() {
       Comp;
     }
     {
-      new (__rsvelte_component(Comp))(__rsvelte_internals(), {
+      new (__rsvelte_component(Comp))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },
@@ -40,7 +43,8 @@ function $$render() {
       Comp;
     }
     {
-      new (__rsvelte_component(Comp))(__rsvelte_internals(), {
+      new (__rsvelte_component(Comp))({
+        target: __rsvelte_target(),
         props: {
           children: __rsvelte_children,
         },

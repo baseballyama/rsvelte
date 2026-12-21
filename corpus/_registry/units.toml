@@ -3279,7 +3279,6 @@
 "svelte.check" = "checker: TS 7 prints a union's literal members in its own order where TS 6 keeps the written order, so the message lists them differently"
 
 ["svelte/svelte-inspect-value/packages/svelte/src/lib/components/HTMLViewSimple.svelte".skip]
-"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 "svelte.check" = "checker: TS 7 reports only the last overload of a call that no overload matches where TS 6 reports each overload"
 
 ["svelte/svelte/packages/svelte/tests/manual/each-stress-test/main.svelte".skip]
@@ -5033,7 +5032,6 @@
 "svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 
 ["svelte/svelte-inspect-value/packages/svelte/src/lib/components/Preview.svelte".skip]
-"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore drops the last of several codes when no separator follows it."
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
 ["svelte/rsvelte-tests-core-3/svelte_ignore_comment_attachment_2256/comma_separated_codes_suppress/c91de8241b3a0217.svelte".skip]
@@ -5329,6 +5327,7 @@
 "svelte.check" = "upstream bug: svelte2tsx blanks a style sheet with a regular expression that needs `</style>`, so at another closer it leaves the CSS in its TSX and TypeScript reports it as JSX"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/56133462a29e565e.svelte".skip]
+"svelte.lint" = "upstream bug: @typescript-eslint/no-unused-vars throws on the name a `$:` assignment declares, which svelte-eslint-parser defines with a kind of definition the rule does not know"
 "svelte.check" = "legacy: `$:` is Svelte 4 syntax, and svelte rejects this component in runes mode (legacy_reactive_statement_invalid)"
 
 ["svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/$store-wrong-usage/input.svelte".skip]
@@ -7232,6 +7231,15 @@
 
 ["svelte/svelte-spa-router/examples/dynamic-imports/src/routes/Wild.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/rsvelte/lint/no-unused-svelte-ignore/23-plugin-rule-id.svelte".skip]
+"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore reports the words after the last code that no comma follows as unused codes, where Svelte's runes mode reads them as prose"
+
+["svelte/svelte/packages/svelte/tests/migrate/samples/svelte-ignore/input.svelte".skip]
+"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore reports the words after the last code that no comma follows as unused codes, where Svelte's runes mode reads them as prose"
+
+["svelte/svelte/packages/svelte/tests/validator/samples/unknown-code/input.svelte".skip]
+"svelte.lint" = "upstream bug: svelte/no-unused-svelte-ignore reports the words after the last code that no comma follows as unused codes, where Svelte's runes mode reads them as prose"
 
 ["svelte/flowbite-svelte/src/routes/layouts/ComponentsLayout.svelte".skip]
 "svelte.symbols" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a regular expression or a comment in an expression as markup, so it folds the markup after it differently"

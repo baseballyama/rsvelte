@@ -258,6 +258,7 @@ fn the_shared_checker_selects_standalone_typescript() {
         tsc: None,
         stand_in: None,
         imported: None,
+        languages: false,
     });
     let document = Document::new("input.ts", "const value: number = 1;").expect("valid text");
     let results = run(
@@ -346,6 +347,7 @@ fn a_javascript_document_is_type_checked() {
         tsc: None,
         stand_in: None,
         imported: None,
+        languages: false,
     });
     for path in ["input.js", "input.mjs", "input.cjs"] {
         let document = Document::new(path, "export const value = 1;").expect("valid text");

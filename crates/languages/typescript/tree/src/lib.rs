@@ -379,6 +379,21 @@ pub fn node_span(node: &impl oxc_span::GetSpan) -> rsvelte_kernel::source::posit
     document_span(node.span())
 }
 
+/// Whether `list` reads as TypeScript type parameters on its own: `function<list>(){}` parses
+/// whole as one function expression, as svelte2tsx needs of a `generics` attribute it copies.
+#[must_use]
+pub fn parses_as_type_parameters(list: &str) -> bool {
+    with_scratch_arena(|allocator| {
+        let text = allocator.alloc_concat_strs_array(["function<", list, ">(){}"]);
+        oxc_parser::Parser::new(allocator, text, SourceType::ts())
+            .parse_expression()
+            .is_ok_and(|expression| {
+                matches!(&expression, Expression::FunctionExpression(function)
+                    if function.type_parameters.is_some() && function.span.end as usize == text.len())
+            })
+    })
+}
+
 /// Upstream's `regex_is_valid_identifier` and `regex_valid_identifier`, both
 /// `/^[a-zA-Z_$][a-zA-Z_$0-9]*$/`: an ASCII-only name that can follow a `.`.
 #[must_use]

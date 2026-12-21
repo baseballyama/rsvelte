@@ -21,7 +21,8 @@ function $$render() {
       });
       if (value) {
         {
-          new (__rsvelte_component(__rsvelte_any_component))(__rsvelte_internals(), {
+          new (__rsvelte_component(__rsvelte_any_component))({
+            target: __rsvelte_target(),
             props: {},
           });
         }

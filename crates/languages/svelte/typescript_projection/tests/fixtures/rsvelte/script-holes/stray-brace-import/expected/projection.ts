@@ -22,42 +22,48 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(StrayBrace))(__rsvelte_internals(), {
+      new (__rsvelte_component(StrayBrace))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Legacy))(__rsvelte_internals(), {
+      new (__rsvelte_component(Legacy))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(JavaScript))(__rsvelte_internals(), {
+      new (__rsvelte_component(JavaScript))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Async))(__rsvelte_internals(), {
+      new (__rsvelte_component(Async))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Slot))(__rsvelte_internals(), {
+      new (__rsvelte_component(Slot))({
+        target: __rsvelte_target(),
         props: {
           "n": "x",
         },
       });
     }
     {
-      new (__rsvelte_component(Generic))(__rsvelte_internals(), {
+      new (__rsvelte_component(Generic))({
+        target: __rsvelte_target(),
         props: {
           "v": 1,
           "n": "x",
@@ -65,7 +71,8 @@ function $$render() {
       });
     }
     {
-      legacy = new (__rsvelte_bind_this(__rsvelte_component(Legacy)))(__rsvelte_internals(), {
+      legacy = new (__rsvelte_bind_this(__rsvelte_component(Legacy)))({
+        target: __rsvelte_target(),
         props: {
           "n": 1,
         },

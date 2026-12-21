@@ -5,6 +5,17 @@ use rsvelte_test_harness::NodePackages;
 
 use crate::typecheck::{Native, Project, link, text, typecheck_config};
 
+/// The warning the Svelte compiler gives at a `<slot>` element at `at`, such as
+/// `src/A.svelte(4,1)`, which svelte-check reports before the file's TypeScript findings.
+pub(crate) fn slot_deprecated(at: &str) -> String {
+    format!(
+        "{at}: warning slot_element_deprecated: Using `<slot>` to render parent content is \
+         deprecated. Use `{{@render ...}}` tags instead\n\
+         https://svelte.dev/e/slot_element_deprecated\n"
+    )
+    .native()
+}
+
 /// The report of a type check of `files` with svelte linked, its errors on stdout.
 pub(crate) fn check(files: &[(&str, &str)]) -> String {
     let mut all = vec![(
@@ -25,7 +36,7 @@ pub(crate) fn check(files: &[(&str, &str)]) -> String {
 
 /// A component's events are svelte2tsx's: a typed dispatcher's, an untyped one's as
 /// `CustomEvent<any>`, a forwarded element's or component's, and with `strictEvents` only those.
-/// svelte-check 4.7.8 reports these four lines.
+/// svelte-check 4.7.8 reports these four lines, after the compiler's warning on `strictEvents`.
 #[test]
 fn typecheck_types_the_events_a_component_dispatches_and_forwards() {
     let dispatches = "<script lang=\"ts\">\n\timport { createEventDispatcher } from 'svelte';\n\
@@ -66,7 +77,10 @@ fn typecheck_types_the_events_a_component_dispatches_and_forwards() {
     ]);
     assert_eq!(
         report,
-        "src/App.svelte(8,35): error TS2322: Type 'number' is not assignable to type 'string'.\n\
+        "src/Strict.svelte(1,19): warning script_unknown_attribute: Unrecognised attribute — \
+         should be one of `generics`, `lang` or `module`. If this exists for a preprocessor, \
+         ensure that the preprocessor removes it\nhttps://svelte.dev/e/script_unknown_attribute\n\
+         src/App.svelte(8,35): error TS2322: Type 'number' is not assignable to type 'string'.\n\
          src/App.svelte(9,33): error TS2322: Type 'number' is not assignable to type 'string'.\n\
          src/App.svelte(11,34): error TS2322: Type 'PointerEvent' is not assignable to type \
          'string'.\n\
@@ -210,7 +224,7 @@ fn typecheck_reports_a_typed_dispatchers_unresolved_name_once() {
 /// A dispatcher variable declared more than once has the type of its first declaration, or of
 /// the merged symbol, at the render function's return, so its events are read from a copy of
 /// each typing, as svelte2tsx reads them. svelte-check 4.7.8 reports these six lines, beside the
-/// compiler's error on the function.
+/// compiler's error on the function, which it words as acorn does and places at 4:11.
 #[test]
 fn typecheck_reads_a_redeclared_dispatchers_events_from_each_typing() {
     let dispatcher = |second: &str| {
@@ -235,12 +249,14 @@ fn typecheck_reads_a_redeclared_dispatchers_events_from_each_typing() {
         "src/Twice.svelte(4,6): error TS2403: Subsequent variable declarations must have the same \
          type.  Variable 'dispatch' must be of type 'EventDispatcher<{ a: number; }>', but here \
          has type 'EventDispatcher<{ b: string; }>'.\n\
+         src/Function.svelte(3,6): error js_parse_error: Identifier `dispatch` has already been \
+         declared\nhttps://svelte.dev/e/js_parse_error\n\
          src/Function.svelte(3,6): error TS2300: Duplicate identifier 'dispatch'.\n\
          src/Function.svelte(4,11): error TS2300: Duplicate identifier 'dispatch'.\n\
          src/App.svelte(5,29): error TS2322: Type 'number' is not assignable to type 'string'.\n\
          src/App.svelte(5,75): error TS2322: Type 'string' is not assignable to type 'number'.\n\
          src/App.svelte(6,32): error TS2322: Type 'number' is not assignable to type 'string'.\n\
-         \nFound 6 errors in 3 files.\n"
+         \nFound 7 errors in 3 files.\n"
             .native()
     );
 }

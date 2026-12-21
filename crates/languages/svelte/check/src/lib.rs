@@ -1,5 +1,6 @@
 //! Svelte type checking through a source-mapped TypeScript projection.
 
+mod compiler;
 mod configuration;
 mod extension;
 pub use configuration::{Configuration, TypeCheckConfiguration};

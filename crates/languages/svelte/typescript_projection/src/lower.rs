@@ -10,6 +10,7 @@ mod element;
 mod names;
 mod nested;
 pub use contract::store_reads;
+pub use element::component_tags;
 mod hoistable;
 mod render;
 mod root_snippets;
@@ -102,8 +103,9 @@ pub fn lower<'a>(
         names: OnceCell::new(),
     };
     builder.tree.javascript = !component.checked_as_typescript(source);
-    builder.tree.holes =
-        (component.instance.as_ref()).is_some_and(|script| !script.holes.is_empty());
+    builder.tree.holes = (component.instance.as_ref()).is_some_and(|script| {
+        !script.holes.is_empty() || crate::read::copies_generics(script, source)
+    });
     // svelte2tsx moves the root's snippets after the instance script's imports. Without one it
     // moves those it may into the module script and leaves the rest in place.
     let instance = component.instance.is_some();
