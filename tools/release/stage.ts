@@ -30,7 +30,8 @@ export const COMMAND_PACKAGE = '@rsvelte/cli';
 /** Turns off in ESLint the rules `rsvelte lint` runs; npm refuses `eslint-plugin-rsvelte` as too close to `eslint-plugin-svelte`. */
 export const ESLINT_PLUGIN_PACKAGE = '@rsvelte/eslint-plugin';
 
-const ESLINT_PLUGIN = path.join(ROOT, 'apps/eslint-plugin');
+const PACKAGE = path.join(ROOT, 'apps/rsvelte');
+const ESLINT_PLUGIN = 'eslint-plugin';
 
 export const packageName = (platform: (typeof PLATFORMS)[number]) =>
 	`@rsvelte/cli-${platform.suffix}`;
@@ -59,23 +60,39 @@ export function stage(artifacts: string, out: string, version: string): string[]
 		fs.writeFileSync(path.join(directory, 'LICENSE'), license);
 	};
 	const order: string[] = [];
-	const eslintPlugin = path.join(out, 'eslint-plugin');
-	// The workspace manifest names what ships; its dependencies are the tests'.
-	const workspace = JSON.parse(fs.readFileSync(path.join(ESLINT_PLUGIN, 'package.json'), 'utf8'));
+	const eslintPlugin = path.join(out, ESLINT_PLUGIN);
+	// The plugin is the `eslint-plugin` subpath of the package, with the same files in the same
+	// directory, so it finds the version in the manifest above it.
+	const workspace = JSON.parse(fs.readFileSync(path.join(PACKAGE, 'package.json'), 'utf8'));
+	const prefix = `./${ESLINT_PLUGIN}`;
+	const exports = Object.fromEntries(
+		Object.entries(workspace.exports)
+			.filter(([key]) => key === prefix || key.startsWith(`${prefix}/`))
+			.map(([key, target]) => [`.${key.slice(prefix.length)}`, target]),
+	);
+	const pluginFiles = workspace.files.filter((file: string) =>
+		file.startsWith(`${ESLINT_PLUGIN}/`),
+	);
 	write(eslintPlugin, {
 		name: ESLINT_PLUGIN_PACKAGE,
 		version,
 		description: 'Turn off all rules already supported by rsvelte',
 		keywords: ['eslint', 'eslintplugin', 'eslint-plugin', 'svelte', 'rsvelte', 'rules'],
 		license: 'MIT',
-		repository: { ...REPOSITORY, directory: 'apps/eslint-plugin' },
+		repository: { ...REPOSITORY, directory: `apps/rsvelte/${ESLINT_PLUGIN}` },
 		type: 'module',
-		exports: workspace.exports,
-		files: workspace.files,
+		exports,
+		files: pluginFiles,
 		engines: { node: '>=18.18' },
 	});
-	for (const file of [...workspace.files, 'README.md'])
-		fs.copyFileSync(path.join(ESLINT_PLUGIN, file), path.join(eslintPlugin, file));
+	for (const file of pluginFiles) {
+		fs.mkdirSync(path.dirname(path.join(eslintPlugin, file)), { recursive: true });
+		fs.copyFileSync(path.join(PACKAGE, file), path.join(eslintPlugin, file));
+	}
+	fs.copyFileSync(
+		path.join(PACKAGE, ESLINT_PLUGIN, 'README.md'),
+		path.join(eslintPlugin, 'README.md'),
+	);
 	order.push(eslintPlugin);
 	for (const platform of PLATFORMS) {
 		const directory = path.join(out, `cli-${platform.suffix}`);
