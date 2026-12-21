@@ -1,9 +1,8 @@
-# svelte.check/default: 35134 match
+# svelte.check/default: 35135 match
 svelte/appwrite-console/src/lib/components/account/sendVerificationEmailModal.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/create.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte	mismatch
-svelte/bits-ui/packages/bits-ui/src/lib/bits/scroll-area/components/scroll-area-scrollbar-visible.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-union01-input.svelte	mismatch
