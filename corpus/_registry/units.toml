@@ -187,6 +187,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/edra/src/lib/edra/shadcn/components/menu/AI.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CDSCDNSKEYBuilder.svelte".skip]
@@ -1297,6 +1298,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/svelte-material-ui/packages/data-table/src/DataTable.svelte".skip]
+"svelte.check" = "checker: TS 7 reports an argument its parameter rejects with the inner reason's code, such as 2740, where TS 6 reports 2345 with that reason under it"
 "svelte.lint" = "upstream bug: svelte/indent throws `Cannot read properties of null (reading 'range')` on this component, so ESLint reports nothing"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
@@ -3982,6 +3984,7 @@
 "svelte.lint" = "upstream bug: svelte/prefer-const reads an export of `<script module>` as a prop and never reports it (svelte-eslint-parser #992)"
 
 ["svelte/layerchart/docs/src/examples/components/TransformContext/scroll-activation-key.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.lint" = "upstream bug: svelte/prefer-const reads an export of `<script module>` as a prop and never reports it (svelte-eslint-parser #992)"
 
 ["svelte/rsvelte-tests-core-2/parenthesised_rune_positions_3315/parentheses_around_a_rune_do_not_change_a_module_script/39d68bb877c065d1.svelte".skip]
@@ -8428,10 +8431,12 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/headscale-ui/src/routes/devices.html/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/headscale-ui/src/routes/users.html/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -8744,6 +8749,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CIDRDeaggregate.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -10492,6 +10498,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/svelte-commerce/src/lib/components/nav/mega-menu.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#text-width"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -10684,6 +10691,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
 ["svelte/svelte-material-ui/packages/top-app-bar/src/TopAppBar.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
 
@@ -11180,6 +11188,7 @@
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CIDRAllocator.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner reads a `<` in a `{...}`, or a `>` in one inside a tag such as `=>`, as markup, so it offers other completions or none after it"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CIDRSplitter.svelte".skip]
@@ -11649,3 +11658,193 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/appwrite-console/src/lib/components/billing/alerts/paymentProcessing.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/billing/planComparisonBox.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/logs/logsRequest.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/logs/logsResponse.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/settings/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/createWeb.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/cmsaasstarter/src/routes/(marketing)/pricing/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/cnblocks/src/lib/components/mist/mfeature/eleven.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/cnblocks/src/lib/components/mist/mfeature/ten.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/flare/src/lib/components/QuicklinkForm.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/kener/src/routes/(manage)/manage/app/incidents/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/kener/src/routes/(manage)/manage/app/maintenances/[id]/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/lib/components/furniture/ShortcutsDialog.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/lib/components/page-specific/about/BuildingSection.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/originui-svelte/src/lib/components/inputs/input-35.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/rsvelte-tests-formatter/broken_mustache_in_place_4310/every_cell_formats_to_the_oracle_output/5610aef733fc5f5f.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/rsvelte-tests-formatter/broken_mustache_in_place_4310/the_oracle_output_is_a_fixed_point/3dc5b17ab991f172.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-calendar/src/routes/docs/quick-start.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-command-palette/src/routes/docs/installation/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-commerce/src/routes/(www)/checkout/payment/review.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/packages/async-stack/_page/examples/await.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/routes/(site)/+layout.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelteui/packages/svelteui-demos/src/demos/core/Timeline/Timeline.demo.usage.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/edra/src/lib/edra/headless/components/menu/AI.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/kite-public/src/lib/components/DataLoader.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/Marker.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/MarkerWrapper.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/graph/Sankey.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/layerchart/packages/layerchart/src/lib/components/hierarchy/Treemap.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/svelte-bits/src/lib/components/library/Components/ModelViewer/ModelViewer.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/melt-ui/docs/src/previews/slider.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#text-width"
+
+["svelte/svelte-commerce/src/routes/(www)/messages/+page.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_core/FORMATTER_POLICY.md#text-width"
+
+["svelte/rsvelte-tests-core-1/css_custom_property_block_3052/strings_comments_and_escapes_do_not_close_a_custom_property_block/6321983ad0d9ef4f.svelte".skip]
+"svelte.format/project" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#custom-property-raw-verbatim"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/ns-soa-check/+page.svelte".skip]
+"svelte.format/project" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a block header through removeLines to keep it on one line, which keeps hard line breaks and turns the other line breaks into spaces, so a member chain in the header breaks across lines and a call whose arguments broke gets a space inside each parenthesis"
+"svelte.format/default" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a block header through removeLines to keep it on one line, which keeps hard line breaks and turns the other line breaks into spaces, so a member chain in the header breaks across lines and a call whose arguments broke gets a space inside each parenthesis; oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte".skip]
+"svelte.format" = "oxc parser: oxc does not read the function-bind proposal (`obj::func`), which Prettier's babel parser reads, so the script prints as written"
+
+["svelte/networking-toolbox/src/lib/components/tools/EDNSSizeEstimator.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/lib/components/tools/PTRGenerator.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/blacklist-checker/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/caa-effective/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/email/greylist-tester/+page.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/packages/dragscroll/docs.md.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/svelte-put/sites/docs/src/packages/intersect/docs.md.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/editor/view.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry; upstream bug: prettier-plugin-svelte 4.1.1 prints a block header through removeLines to keep it on one line, which keeps hard line breaks and turns the other line breaks into spaces, so a member chain in the header breaks across lines and a call whose arguments broke gets a space inside each parenthesis"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/dmarc-check/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/propagation/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/reverse-lookup/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/dns/spf-evaluator/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/http/cors-check/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/networking-toolbox/src/routes/diagnostics/http/security/+page.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
+
+["svelte/appwrite-console/src/lib/components/account/sendVerificationEmailModal.svelte".skip]
+"svelte.check" = "checker: TS 7 reports only the last overload of a call that no overload matches where TS 6 reports each overload"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/create.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/wizard/step1.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/language-tools/packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/each/input.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/completions/namespaced.svelte".skip]
+"svelte.check" = "checker: TS 7 reports only the last overload of a call that no overload matches where TS 6 reports each overload, and so puts the error at the property the last overload rejects instead of at the call"
+
+["svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/definitions.svelte".skip]
+"svelte.check" = "checker: for a call that no overload matches, TS 7 explains only the last overload where TS 6 explains each, here in svelte-check's message for a value used as a store"
+
+["svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/snippet-module-hoist-1.v5/input.svelte".skip]
+"svelte.check" = "checker: TS gives at most 10 spelling suggestions per checker; svelte-check checks the whole source with one TS 6 checker, whose other files use them up, so it reports 2304 where TS 7 reports 2552 with a suggestion, as svelte-check does for the component alone"
+
+["svelte/shadcn-svelte-extras/src/lib/components/docs-sidebar.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/shadcn-svelte-extras/src/lib/components/docs/command/command.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/shadcn-svelte-extras/src/lib/components/mobile-sheet.svelte".skip]
+"svelte.check" = "checker: TS 7 orders the members of a union in its own way where TS 6 keeps the order it built them in, so the message lists them differently"
+
+["svelte/svelte-material-ui/packages/common/src/CommonIcon.svelte".skip]
+"svelte.check" = "checker: TS reports 2590 only where it first builds the too-complex union, and CommonIcon and CommonLabel spread the same props into MyComponent, so the file that gets it follows the order TS 7 and TS 6 check the files in"
+
+["svelte/svelte-material-ui/packages/common/src/CommonLabel.svelte".skip]
+"svelte.check" = "checker: TS reports 2590 only where it first builds the too-complex union, and CommonIcon and CommonLabel spread the same props into MyComponent, so the file that gets it follows the order TS 7 and TS 6 check the files in"
+
+["svelte/svelte-sites/sites/hn.svelte.dev/src/routes/[list=category]/[page=numeric]/ItemSummary.svelte".skip]
+"svelte.check" = "checker: TS gives at most 10 spelling suggestions per checker; svelte-check checks the whole source with one TS 6 checker, whose other files use them up, so it reports 2304 where TS 7 reports 2552 with a suggestion, as svelte-check does for the component alone"
