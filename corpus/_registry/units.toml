@@ -11649,3 +11649,9 @@
 "svelte.css-completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-highlight" = "oracle limit: the oracle picks highlight places from the compiler's tree, and the compiler rejects this script"
 "svelte.css-selection" = "oracle limit: the oracle picks selection places from the compiler's tree, and the compiler rejects this script"
+
+["svelte/rsvelte-tests-formatter/markup_wrap/leading_regex_expression_tag_still_wraps_at_width/3ce6e102c001fabb.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
+
+["svelte/rsvelte/pattern/adversarial/expressions/regex-zoo.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
