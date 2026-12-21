@@ -182,7 +182,11 @@ fn pattern_names(pattern: &BindingPattern<'_>, out: &mut Vec<Option<SymbolId>>) 
             }
         }
         BindingPattern::ArrayPattern(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in array
+                .elements
+                .iter()
+                .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern)
+            {
                 pattern_names(element, out);
             }
             if let Some(rest) = &array.rest {
@@ -206,7 +210,11 @@ fn bindable_names(pattern: &BindingPattern<'_>, out: &mut Vec<Option<SymbolId>>)
             }
         }
         BindingPattern::ArrayPattern(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in array
+                .elements
+                .iter()
+                .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern)
+            {
                 bindable_names(element, out);
             }
             if let Some(rest) = &array.rest {

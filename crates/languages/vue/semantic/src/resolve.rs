@@ -403,6 +403,15 @@ pub fn call_name<'a>(e: &'a Expression<'a>) -> Option<&'a str> {
     }
 }
 
+/// The name of a key that is not computed, as compiler-sfc's `getObjectExpressionKeys` reads it.
+fn static_key<'a>(key: &'a PropertyKey<'a>) -> Option<&'a str> {
+    match key {
+        PropertyKey::StaticIdentifier(key) => Some(key.name.as_str()),
+        PropertyKey::StaticStringLiteral(key) => key.value.as_str(),
+        _ => None,
+    }
+}
+
 /// compiler-sfc `getObjectOrArrayExpressionKeys`.
 fn object_keys<'a>(e: &'a Expression<'a>) -> Vec<&'a str> {
     match e {
@@ -410,11 +419,8 @@ fn object_keys<'a>(e: &'a Expression<'a>) -> Vec<&'a str> {
             .properties
             .iter()
             .filter_map(|p| match p {
-                ObjectPropertyKind::ObjectProperty(p) => match &p.key {
-                    PropertyKey::StaticIdentifier(key) => Some(key.name.as_str()),
-                    PropertyKey::StaticStringLiteral(key) => key.value.as_str(),
-                    _ => None,
-                },
+                ObjectPropertyKind::ObjectProperty(p) => static_key(&p.key),
+                ObjectPropertyKind::MethodProperty(p) => static_key(&p.key),
                 ObjectPropertyKind::SpreadProperty(_) => None,
             })
             .collect(),

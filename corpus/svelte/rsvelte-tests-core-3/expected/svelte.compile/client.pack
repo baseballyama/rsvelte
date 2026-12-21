@@ -35023,22 +35023,6 @@ customElements.define('my-·el', $.create_custom_element(_4bc7838c9db4970, {}, [
 	}
 }
 
-=== 367 svelte_self_invalid_placement_message_2111/message_matches_official_wording/778ba59aae549673.svelte	error.json
-{
-	"code": "svelte_self_invalid_placement",
-	"message": "`<svelte:self>` components can only exist inside `{#if}` blocks, `{#each}` blocks, `{#snippet}` blocks or slots passed to components\nhttps://svelte.dev/e/svelte_self_invalid_placement",
-	"start": {
-		"line": 1,
-		"column": 0,
-		"character": 0
-	},
-	"end": {
-		"line": 1,
-		"column": 14,
-		"character": 14
-	}
-}
-
 === 243 svelte_self_meta_position_2039/a_plain_component_keeps_its_position/2a45ea1259bb2f73.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

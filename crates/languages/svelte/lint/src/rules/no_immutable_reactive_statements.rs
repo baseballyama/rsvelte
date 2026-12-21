@@ -299,7 +299,11 @@ fn pattern_identifiers(pattern: &BindingPattern<'_>, out: &mut Vec<(NodeId, Opti
             }
         }
         BindingPattern::ArrayPattern(array) => {
-            for element in array.elements.iter().flatten() {
+            for element in array
+                .elements
+                .iter()
+                .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern)
+            {
                 pattern_identifiers(element, out);
             }
             if let Some(rest) = &array.rest {

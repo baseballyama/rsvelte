@@ -1,4 +1,5 @@
-//! `rsvelte-dev performance <dir>... [rounds=N] [every=N] [json=<file>]`: the deterministic
+//! `rsvelte-dev performance <dir>... [rounds=N] [every=N] [without=<source>]...
+//! [json=<file>]`: the deterministic
 //! performance counters CI ratchets (`tools/performance`). `every=N` keeps one document in N, by a
 //! hash of its path below its root, so adding a document never changes which of the others are
 //! kept.
@@ -39,6 +40,7 @@ use rsvelte_kernel::source::document::Document;
 pub(crate) struct Options {
     rounds: usize,
     every: u64,
+    without: Vec<String>,
     json: Option<PathBuf>,
     pub(crate) tools: Vec<rsvelte_plugin_interface::Tool>,
 }
@@ -48,6 +50,7 @@ impl Options {
         let mut o = Self {
             rounds: 2,
             every: 1,
+            without: Vec::new(),
             json: None,
             tools: Vec::new(),
         };
@@ -66,6 +69,7 @@ impl Options {
                         .filter(|n| *n > 0)
                         .ok_or_else(|| format!("every={n}: expected a whole number above 0"))?;
                 }
+                Some(("without", source)) => o.without.push(source.to_owned()),
                 Some(("json", f)) => o.json = Some(PathBuf::from(f)),
                 Some(_) => return Err(format!("unknown performance option {a}")),
                 None => roots.push(PathBuf::from(a)),
@@ -85,7 +89,7 @@ pub(crate) fn performance(
     options: &Options,
 ) -> ExitCode {
     let roots: Vec<&Path> = roots.iter().map(PathBuf::as_path).collect();
-    let (docs, _, skipped) = match super::units::load(&roots, options.every) {
+    let (docs, _, skipped) = match super::units::load(&roots, options.every, &options.without) {
         Ok(loaded) => loaded,
         Err(error) => return crate::usage(&error),
     };

@@ -1343,10 +1343,10 @@ export default function _4_option_array($$renderer) {
 
 	$$renderer.push(`<p>coffee is not allowed</p>`);
 }
-=== 221 lint/block-lang/05-case-insensitive.svelte	error.json
+=== 245 lint/block-lang/05-case-insensitive.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 8,

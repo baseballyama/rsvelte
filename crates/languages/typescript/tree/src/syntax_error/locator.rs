@@ -77,8 +77,11 @@ pub(super) enum Find {
     /// The function declaration whose body is the label, which acorn-typescript reports an
     /// implementation in an ambient context at; it reads a method's body without a check.
     Implementation,
-    /// The initializer of the class field whose key is the label.
+    /// The initializer of the class field or accessor whose key is the label.
     Initializer,
+    /// The function without a body whose parameter is the label, innermost, where acorn reads
+    /// an initializer without a check; a signature's parameter it rejects.
+    BodilessParameter,
     /// The class field with a public name whose initializer is the label.
     PublicFieldValue,
     /// The type alias, interface, class member with a public name or enum member whose name is
@@ -228,6 +231,15 @@ impl Locator {
         if matches!(self.find, Find::Home) {
             return self.enter_home(kind);
         }
+        if matches!(self.find, Find::BodilessParameter) {
+            if let Some((parameters, _)) = parameter_list(kind)
+                && parameters.contains_inclusive(self.label)
+            {
+                let bodiless = matches!(kind, AstKind::Function(it) if it.body.is_none());
+                self.found = bodiless.then(|| (kind.span().start, kind.ty()));
+            }
+            return;
+        }
         let found = match (self.find, kind) {
             (Find::OperandEnd, AstKind::TSAsExpression(it)) if it.span == self.label => {
                 it.expression.span().end
@@ -264,6 +276,10 @@ impl Locator {
                 it.span.start
             }
             (Find::Initializer, AstKind::PropertyDefinition(it)) if it.key.span() == self.label => {
+                let Some(value) = &it.value else { return };
+                value.span().start
+            }
+            (Find::Initializer, AstKind::AccessorProperty(it)) if it.key.span() == self.label => {
                 let Some(value) = &it.value else { return };
                 value.span().start
             }

@@ -162,7 +162,11 @@ fn binds(pattern: &BindingPattern<'_>, name: &str) -> bool {
                     .is_some_and(|rest| binds(&rest.argument, name))
         }
         BindingPattern::ArrayPattern(array) => {
-            (array.elements.iter().flatten()).any(|element| binds(element, name))
+            (array
+                .elements
+                .iter()
+                .filter_map(oxc_ast::ast::ArrayPatternElement::as_binding_pattern))
+            .any(|element| binds(element, name))
                 || array
                     .rest
                     .as_ref()

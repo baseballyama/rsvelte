@@ -1,5 +1,5 @@
-//! `apps/eslint-plugin/rules.json`, the rules `@rsvelte/eslint-plugin` turns off, stays the set of
-//! rules `rsvelte lint` runs. `UPDATE_EXPECT=1` writes it.
+//! `apps/rsvelte/eslint-plugin/rules.json`, the rules `@rsvelte/rsvelte/eslint-plugin` turns off,
+//! stays the set of rules `rsvelte lint` runs. `UPDATE_EXPECT=1` writes it.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -141,7 +141,8 @@ fn render(rules: &BTreeMap<&'static str, Entry>) -> String {
 
 #[test]
 fn rules_json_lists_every_rule_rsvelte_lint_runs() {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../apps/eslint-plugin/rules.json");
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../apps/rsvelte/eslint-plugin/rules.json");
     let expected = render(&rules());
     if std::env::var_os("UPDATE_EXPECT").is_some() {
         std::fs::write(&path, &expected).expect("write rules.json");

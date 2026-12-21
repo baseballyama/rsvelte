@@ -1,5 +1,6 @@
-// Writes the npm packages of a release: one per platform with the programs its build made, and
-// `rsvelte`, which depends on all of them and starts the one npm installed for the machine.
+// Writes the npm packages of a release: `@rsvelte/cli` and `@rsvelte/rsvelte`, each with one
+// package per platform that holds what the platform's build made, of which npm installs the one
+// for the machine.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -30,7 +31,30 @@ export const COMMAND_PACKAGE = '@rsvelte/cli';
 /** Turns off in ESLint the rules `rsvelte lint` runs; npm refuses `eslint-plugin-rsvelte` as too close to `eslint-plugin-svelte`. */
 export const ESLINT_PLUGIN_PACKAGE = '@rsvelte/eslint-plugin';
 
-const ESLINT_PLUGIN = path.join(ROOT, 'apps/eslint-plugin');
+const PACKAGE = path.join(ROOT, 'apps/rsvelte');
+const ESLINT_PLUGIN = 'eslint-plugin';
+
+/** rsvelte's JavaScript API, and the `rsvelte` command run inside Node.js by the addon. */
+export const API_PACKAGE = '@rsvelte/rsvelte';
+
+const API = path.join(ROOT, 'apps/rsvelte');
+
+/** The addon's file, in a build's bindings and in its platform package. */
+export const ADDON = 'rsvelte.node';
+
+/** The platform package of the addon, by the name `apps/rsvelte/binding.js` loads. */
+export const bindingName = (platform: (typeof PLATFORMS)[number]) =>
+	`@rsvelte/binding-${platform.os}-${platform.cpu}`;
+
+/** Where a build writes the WebAssembly module, in `apps/rsvelte` and in its package. */
+const WASM = 'generated/wasm/';
+
+/** What a release's builds made: the programs and the addon by Rust target, and the WebAssembly module. */
+export interface Builds {
+	programs: string;
+	bindings: string;
+	wasm: string;
+}
 
 export const packageName = (platform: (typeof PLATFORMS)[number]) =>
 	`@rsvelte/cli-${platform.suffix}`;
@@ -45,9 +69,9 @@ export function cargoVersion(manifest: string): string {
 
 /**
  * Writes every package below `out`, and returns their directories in the order to publish them:
- * the command package last, so it never names a package that is not there yet.
+ * each platform package before the package that names it.
  */
-export function stage(artifacts: string, out: string, version: string): string[] {
+export function stage(builds: Builds, out: string, version: string): string[] {
 	fs.mkdirSync(out, { recursive: true });
 	const license = fs.readFileSync(path.join(ROOT, 'LICENSE'));
 	const write = (directory: string, manifest: object) => {
@@ -59,23 +83,39 @@ export function stage(artifacts: string, out: string, version: string): string[]
 		fs.writeFileSync(path.join(directory, 'LICENSE'), license);
 	};
 	const order: string[] = [];
-	const eslintPlugin = path.join(out, 'eslint-plugin');
-	// The workspace manifest names what ships; its dependencies are the tests'.
-	const workspace = JSON.parse(fs.readFileSync(path.join(ESLINT_PLUGIN, 'package.json'), 'utf8'));
+	const eslintPlugin = path.join(out, ESLINT_PLUGIN);
+	// The plugin is the `eslint-plugin` subpath of the package, with the same files in the same
+	// directory, so it finds the version in the manifest above it.
+	const workspace = JSON.parse(fs.readFileSync(path.join(PACKAGE, 'package.json'), 'utf8'));
+	const prefix = `./${ESLINT_PLUGIN}`;
+	const exports = Object.fromEntries(
+		Object.entries(workspace.exports)
+			.filter(([key]) => key === prefix || key.startsWith(`${prefix}/`))
+			.map(([key, target]) => [`.${key.slice(prefix.length)}`, target]),
+	);
+	const pluginFiles = workspace.files.filter((file: string) =>
+		file.startsWith(`${ESLINT_PLUGIN}/`),
+	);
 	write(eslintPlugin, {
 		name: ESLINT_PLUGIN_PACKAGE,
 		version,
 		description: 'Turn off all rules already supported by rsvelte',
 		keywords: ['eslint', 'eslintplugin', 'eslint-plugin', 'svelte', 'rsvelte', 'rules'],
 		license: 'MIT',
-		repository: { ...REPOSITORY, directory: 'apps/eslint-plugin' },
+		repository: { ...REPOSITORY, directory: `apps/rsvelte/${ESLINT_PLUGIN}` },
 		type: 'module',
-		exports: workspace.exports,
-		files: workspace.files,
+		exports,
+		files: pluginFiles,
 		engines: { node: '>=18.18' },
 	});
-	for (const file of [...workspace.files, 'README.md'])
-		fs.copyFileSync(path.join(ESLINT_PLUGIN, file), path.join(eslintPlugin, file));
+	for (const file of pluginFiles) {
+		fs.mkdirSync(path.dirname(path.join(eslintPlugin, file)), { recursive: true });
+		fs.copyFileSync(path.join(PACKAGE, file), path.join(eslintPlugin, file));
+	}
+	fs.copyFileSync(
+		path.join(PACKAGE, ESLINT_PLUGIN, 'README.md'),
+		path.join(eslintPlugin, 'README.md'),
+	);
 	order.push(eslintPlugin);
 	for (const platform of PLATFORMS) {
 		const directory = path.join(out, `cli-${platform.suffix}`);
@@ -93,12 +133,8 @@ export function stage(artifacts: string, out: string, version: string): string[]
 			files,
 			preferUnplugged: true,
 		});
-		for (const file of files) {
-			const built = path.join(artifacts, platform.target, file);
-			if (!fs.existsSync(built)) throw new Error(`${built} is missing`);
-			fs.copyFileSync(built, path.join(directory, file));
-			fs.chmodSync(path.join(directory, file), 0o755);
-		}
+		for (const file of files)
+			copyProgram(path.join(builds.programs, platform.target, file), directory);
 		order.push(directory);
 	}
 	const command = path.join(out, 'cli');
@@ -130,6 +166,79 @@ export function stage(artifacts: string, out: string, version: string): string[]
 		`${JSON.stringify(platforms, null, '\t')}\n`,
 	);
 	order.push(command);
+	order.push(...stageApi(builds, out, version, write));
+	return order;
+}
+
+/** Copies a program a build made into `directory`, executable, since an artifact loses the bit. */
+function copyProgram(built: string, directory: string) {
+	if (!fs.existsSync(built)) throw new Error(`${built} is missing`);
+	const file = path.join(directory, path.basename(built));
+	fs.copyFileSync(built, file);
+	fs.chmodSync(file, 0o755);
+}
+
+/** The addon's platform packages and `@rsvelte/rsvelte`, in the order to publish them. */
+function stageApi(
+	builds: Builds,
+	out: string,
+	version: string,
+	write: (directory: string, manifest: object) => void,
+): string[] {
+	const order: string[] = [];
+	for (const platform of PLATFORMS) {
+		const directory = path.join(out, `binding-${platform.os}-${platform.cpu}`);
+		// The addon starts the content mapper from its own directory.
+		const mapper = `rsvelte-svelte-content-mapper${platform.os === 'win32' ? '.exe' : ''}`;
+		write(directory, {
+			name: bindingName(platform),
+			version,
+			description: `The ${platform.suffix} addon of ${API_PACKAGE}`,
+			license: 'MIT',
+			repository: REPOSITORY,
+			os: [platform.os],
+			cpu: [platform.cpu],
+			...(platform.os === 'linux' ? { libc: ['glibc'] } : {}),
+			files: [ADDON, mapper],
+		});
+		const addon = path.join(builds.bindings, platform.target, ADDON);
+		if (!fs.existsSync(addon)) throw new Error(`${addon} is missing`);
+		fs.copyFileSync(addon, path.join(directory, ADDON));
+		copyProgram(path.join(builds.programs, platform.target, mapper), directory);
+		order.push(directory);
+	}
+	const directory = path.join(out, 'rsvelte');
+	// The workspace manifest names what ships; its development dependencies are the tests'.
+	const workspace = JSON.parse(fs.readFileSync(path.join(API, 'package.json'), 'utf8'));
+	const changelog = fs.existsSync(path.join(API, 'CHANGELOG.md')) ? ['CHANGELOG.md'] : [];
+	write(directory, {
+		name: API_PACKAGE,
+		version,
+		description: workspace.description,
+		keywords: ['svelte', 'compiler', 'lint', 'format', 'typecheck'],
+		license: 'MIT',
+		repository: { ...REPOSITORY, directory: 'apps/rsvelte' },
+		type: workspace.type,
+		bin: workspace.bin,
+		imports: workspace.imports,
+		exports: workspace.exports,
+		files: [...workspace.files, ...changelog],
+		engines: workspace.engines,
+		dependencies: workspace.dependencies,
+		optionalDependencies: Object.fromEntries(PLATFORMS.map((p) => [bindingName(p), version])),
+		peerDependencies: { ...workspace.peerDependencies, tsrs: TSRS },
+		peerDependenciesMeta: { tsrs: { optional: true } },
+	});
+	for (const file of [...workspace.files, ...changelog, 'README.md']) {
+		const source = file.startsWith(WASM)
+			? path.join(builds.wasm, file.slice(WASM.length))
+			: path.join(API, file);
+		if (!fs.existsSync(source)) throw new Error(`${source} is missing`);
+		fs.mkdirSync(path.dirname(path.join(directory, file)), { recursive: true });
+		fs.copyFileSync(source, path.join(directory, file));
+	}
+	fs.chmodSync(path.join(directory, workspace.bin.rsvelte), 0o755);
+	order.push(directory);
 	return order;
 }
 
@@ -137,16 +246,23 @@ export async function main(args: string[]): Promise<void> {
 	const { values } = parseArgs({
 		args,
 		options: {
-			artifacts: { type: 'string' },
+			programs: { type: 'string' },
+			bindings: { type: 'string' },
+			wasm: { type: 'string' },
 			out: { type: 'string' },
 		},
 	});
-	if (!values.artifacts || !values.out) throw new Error('stage needs --artifacts and --out');
+	const { programs, bindings, wasm, out } = values;
+	if (!programs || !bindings || !wasm || !out)
+		throw new Error('stage needs --programs, --bindings, --wasm and --out');
 	const version = cargoVersion(fs.readFileSync(path.join(ROOT, 'Cargo.toml'), 'utf8'));
-	const versioned = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/cli/package.json'), 'utf8'));
-	if (versioned.version !== version)
-		throw new Error(
-			`apps/cli/package.json is ${versioned.version} but Cargo.toml is ${version}; run node tools/release/release.ts version`,
-		);
-	for (const directory of stage(values.artifacts, values.out, version)) console.log(directory);
+	// The addon and the command report the Cargo version, so both packages carry it.
+	for (const manifest of ['apps/cli/package.json', 'apps/rsvelte/package.json']) {
+		const versioned = JSON.parse(fs.readFileSync(path.join(ROOT, manifest), 'utf8'));
+		if (versioned.version !== version)
+			throw new Error(
+				`${manifest} is ${versioned.version} but Cargo.toml is ${version}; run node tools/release/release.ts version`,
+			);
+	}
+	for (const directory of stage({ programs, bindings, wasm }, out, version)) console.log(directory);
 }

@@ -9,7 +9,7 @@ use rsvelte_kernel::computation::pipeline::{self, DocumentResult, RunOptions, Sh
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::source::document::Document;
-use rsvelte_kernel::source::positions::LineIndex;
+use rsvelte_kernel::source::positions::{LineColumn, LineIndex};
 use rsvelte_typescript_check::reported_lines;
 
 use super::{files, print_report};
@@ -176,6 +176,15 @@ fn relative(path: &Path, here: &Path) -> PathBuf {
         .collect()
 }
 
+/// The line and column a report gives a byte offset of `text`, the text of the file `path`.
+pub(crate) fn placement(path: &Path, text: &str) -> impl Fn(u32) -> LineColumn {
+    // TypeScript and svelte-check count positions after a byte order mark; a span counts it.
+    let after_mark = text.strip_prefix('\u{feff}').unwrap_or(text);
+    let mark = (text.len() - after_mark.len()) as u32;
+    let lines = LineIndex::with_breaks(after_mark, reported_lines(path));
+    move |at| lines.line_column(at.saturating_sub(mark))
+}
+
 struct Report<'h> {
     out: String,
     errors: usize,
@@ -201,10 +210,7 @@ impl<'h> Report<'h> {
         panic: Option<&str>,
         found: impl Iterator<Item = &'d Diagnostic>,
     ) {
-        // TypeScript and svelte-check count positions after a byte order mark; a span counts it.
-        let after_mark = text.strip_prefix('\u{feff}').unwrap_or(text);
-        let mark = (text.len() - after_mark.len()) as u32;
-        let lines = LineIndex::with_breaks(after_mark, reported_lines(path));
+        let place = placement(path, text);
         let path = self
             .here
             .map_or_else(|| path.to_owned(), |here| relative(path, here));
@@ -217,7 +223,7 @@ impl<'h> Report<'h> {
             self.errors += 1;
         }
         for d in found {
-            let at = lines.line_column(d.span.start_offset.saturating_sub(mark));
+            let at = place(d.span.start_offset);
             writeln!(
                 self.out,
                 "{path}({},{}): {} {}: {}",

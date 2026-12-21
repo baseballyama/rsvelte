@@ -1,7 +1,7 @@
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    AssignmentOperator, BindingIdentifier, Expression, FormalParameters, PropertyKind, Statement,
-    TSNamespaceDeclarationBody,
+    AssignmentOperator, BindingIdentifier, Expression, FormalParameters, ObjectMethodKind,
+    Statement, TSNamespaceDeclarationBody,
 };
 use oxc_semantic::{NodeId, ReferenceId, ScopeId, SymbolId};
 use oxc_span::GetSpan;
@@ -288,7 +288,7 @@ fn is_setter_parameter(f: &Facts<'_>, parameter: NodeId) -> bool {
         .and_then(|function| f.parent(function))
         .is_some_and(|owner| match f.kind(owner) {
             AstKind::MethodDefinition(method) => method.kind.is_set(),
-            AstKind::ObjectProperty(property) => property.kind == PropertyKind::Set,
+            AstKind::ObjectMethodProperty(property) => property.kind == ObjectMethodKind::Set,
             _ => false,
         })
 }
