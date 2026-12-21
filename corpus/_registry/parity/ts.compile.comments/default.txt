@@ -1,4 +1,4 @@
-# ts.compile.comments/default: 8804 match
+# ts.compile.comments/default: 8801 match
 svelte/appwrite-console/e2e/steps/free-project.ts	missing
 svelte/appwrite-console/e2e/steps/pro-project.ts	missing
 svelte/appwrite-console/src/lib/actions/analytics.ts	refused
@@ -1385,6 +1385,7 @@ svelte/typescript/classes/constructorDeclarations/classConstructorParametersAcce
 svelte/typescript/classes/constructorDeclarations/classConstructorParametersAccessibility2.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorDefaultValuesReferencingThis.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorImplementationWithDefaultValues2.svelte.ts	refused
+svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorOverloadsWithDefaultValues.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	refused
 svelte/typescript/classes/constructorDeclarations/constructorParameters/declarationEmitReadonly.svelte.ts	refused
@@ -1951,6 +1952,8 @@ svelte/typescript/parser/ecmascript5/ObjectTypes/parserObjectType6.svelte.ts	ref
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList1.svelte.ts	skipped
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList11.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList13.svelte.ts	refused
+svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList15.svelte.ts	refused
+svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList17.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	refused

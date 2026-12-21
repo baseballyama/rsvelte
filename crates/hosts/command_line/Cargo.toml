@@ -27,6 +27,7 @@ mimalloc.workspace = true
 oxc_diagnostics.workspace = true
 oxc_allocator.workspace = true
 oxc_linter.workspace = true
+oxc_parser.workspace = true
 oxc_resolver.workspace = true
 oxc_span.workspace = true
 oxlint = { workspace = true, features = ["lsp"] }

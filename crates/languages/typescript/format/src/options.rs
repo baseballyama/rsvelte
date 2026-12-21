@@ -2,7 +2,7 @@
 //! Prettier names and with their Prettier defaults, and the oxc formatter options they become.
 
 use oxc_formatter::{
-    ArrowParentheses, AttributePosition, BracketSameLine, BracketSpacing, Expand, JsFormatOptions,
+    ArrowParentheses, BracketSpacing, JsFormatOptions, ObjectWrap as OxcObjectWrap,
     OperatorPosition as OxcOperatorPosition, QuoteProperties, QuoteStyle, Semicolons,
     TrailingCommas,
 };
@@ -226,21 +226,16 @@ impl Options {
                 ArrowParens::Avoid => ArrowParentheses::AsNeeded,
             },
             bracket_spacing: BracketSpacing::from(self.bracket_spacing),
-            bracket_same_line: BracketSameLine::from(self.bracket_same_line),
-            attribute_position: if self.single_attribute_per_line {
-                AttributePosition::Multiline
-            } else {
-                AttributePosition::Auto
-            },
-            expand: match self.object_wrap {
-                ObjectWrap::Preserve => Expand::Auto,
-                ObjectWrap::Collapse => Expand::Never,
+            bracket_same_line: self.bracket_same_line,
+            single_attribute_per_line: self.single_attribute_per_line,
+            object_wrap: match self.object_wrap {
+                ObjectWrap::Preserve => OxcObjectWrap::Preserve,
+                ObjectWrap::Collapse => OxcObjectWrap::Collapse,
             },
             operator_position: match self.experimental_operator_position {
                 OperatorPosition::Start => OxcOperatorPosition::Start,
                 OperatorPosition::End => OxcOperatorPosition::End,
             },
-            experimental_ternaries: self.experimental_ternaries,
             ..JsFormatOptions::default()
         }
     }
