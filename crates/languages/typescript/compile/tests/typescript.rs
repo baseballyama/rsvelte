@@ -260,6 +260,29 @@ fn a_number_a_property_access_follows_prints_as_typescripts_emit_prints_it() {
 }
 
 #[test]
+fn a_number_before_a_private_field_gets_the_same_dot_as_a_public_property() {
+    // TypeScript 6.0.3's `transpileModule`.
+    for (written, printed) in [
+        ("(1 as any).#p", "1..#p"),
+        ("1 .#p", "1..#p"),
+        ("1.5.#p", "1.5.#p"),
+        ("0x1.#p", "0x1.#p"),
+        ("(1).#p", "(1).#p"),
+        ("(1 as any).#p?.x", "1..#p?.x"),
+    ] {
+        let allocator = Allocator::default();
+        let source_text = format!("export class C {{ #p; a = {written}; }}");
+        let parsed = Parser::new(&allocator, &source_text, SourceType::ts()).parse();
+        assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
+        let output = emit(&parsed.program);
+        assert!(
+            output.contains(&format!("a = {printed};")),
+            "{written}: {output}"
+        );
+    }
+}
+
+#[test]
 fn a_number_whose_dropped_parentheses_come_before_a_property_access_gets_its_dot() {
     // TypeScript 6.0.3's `transpileModule`.
     for (written, printed) in [
