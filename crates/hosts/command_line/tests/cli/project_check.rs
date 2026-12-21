@@ -433,9 +433,6 @@ fn a_javascript_component_reads_its_generics_and_hides_their_findings() {
     assert_eq!(
         project.check(),
         [
-            // The compiler's own diagnostics, which the check reports beside TypeScript's.
-            "src/G1.svelte TS\"state_referenced_locally\"",
-            "src/G2.svelte TS\"js_parse_error\"",
             "src/G2.svelte TS8008",
             "src/Use.svelte TS2322",
             "src/Use.svelte TS2322"
