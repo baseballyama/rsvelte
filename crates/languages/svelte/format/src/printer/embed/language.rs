@@ -6,6 +6,7 @@ use rsvelte_typescript_tree::ProgramIdentifier;
 
 use super::super::javascript::{Adjust, Part as JavaScriptPart};
 use super::{Cow, LayoutInstructionIdentifier, Printer, R, Span, TagAttributes, Unsupported};
+use crate::options::TrailingComma;
 
 impl Printer<'_, '_, '_> {
     /// The plugin's `getLangAttribute`: the decoded text of `lang`, else `type`, without a
@@ -130,9 +131,15 @@ impl Printer<'_, '_, '_> {
             line_width: core.line_width,
             line_ending: core.line_ending,
             single_quote: self.options.single_quote.into(),
+            // Prettier's SCSS map takes a trailing comma unless `trailingComma` is "none".
+            trailing_commas: match self.options.trailing_comma {
+                TrailingComma::All | TrailingComma::Es5 => {
+                    oxc_formatter_css::TrailingCommas::Always
+                }
+                TrailingComma::None => oxc_formatter_css::TrailingCommas::Never,
+            },
             variant,
             sort_tailwindcss: self.options.tailwind.is_some(),
-            ..oxc_formatter_css::CssFormatOptions::default()
         };
         // oxc-css-parser rejects what the language's grammar owner rejects, and oxc prints a part
         // it does not format as written, as the plugin does with a sheet postcss throws on.
