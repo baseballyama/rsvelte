@@ -4,7 +4,7 @@ use oxc_ast::ast::{
     Argument, ArrowFunctionBody, BindingPattern, ExportDefaultDeclarationKind, Expression,
     ImportDeclarationSpecifier, ImportOrExportKind, Statement, StringLiteral,
 };
-use oxc_span::SPAN;
+use oxc_span::{SPAN, Span};
 pub(crate) use rsvelte_typescript_compile::build::Builder;
 
 /// The constructors that name Svelte's runtime, `$`.
@@ -13,6 +13,15 @@ pub(crate) trait Runtime<'o> {
     fn runtime(
         &self,
         method: &str,
+        arguments: impl IntoIterator<Item = Expression<'o>>,
+    ) -> Expression<'o>;
+
+    /// `$.method(...)` whose `$` the source map points at `span`, where upstream gives the callee
+    /// a location.
+    fn runtime_at(
+        &self,
+        method: &str,
+        span: Span,
         arguments: impl IntoIterator<Item = Expression<'o>>,
     ) -> Expression<'o>;
 
@@ -30,6 +39,15 @@ impl<'o> Runtime<'o> for Builder<'o> {
         arguments: impl IntoIterator<Item = Expression<'o>>,
     ) -> Expression<'o> {
         self.call(self.member(self.id("$"), method), arguments)
+    }
+
+    fn runtime_at(
+        &self,
+        method: &str,
+        span: Span,
+        arguments: impl IntoIterator<Item = Expression<'o>>,
+    ) -> Expression<'o> {
+        self.call(self.member(self.id_at("$", span), method), arguments)
     }
 
     fn runtime_some(&self, method: &str, arguments: Vec<Option<Expression<'o>>>) -> Expression<'o> {

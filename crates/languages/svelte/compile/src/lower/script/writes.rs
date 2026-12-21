@@ -148,7 +148,13 @@ impl<'o> ScriptRewrite<'_, 'o> {
         } else {
             return None;
         };
-        let mut arguments = vec![b.id_at(&argument.name, argument.span)];
+        // Upstream's server passes the declared name, so it maps to the declaration.
+        let span = if self.target == Target::Server {
+            self.res.scoping().symbol_span(symbol)
+        } else {
+            argument.span
+        };
+        let mut arguments = vec![b.id_at(&argument.name, span)];
         if update.operator == UpdateOperator::Decrement {
             arguments.push(b.number(-1.0));
         }

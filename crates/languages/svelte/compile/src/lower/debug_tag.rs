@@ -20,7 +20,7 @@ pub(super) fn debug_tag<'o>(
         // Upstream's key is the identifier itself, whatever characters it holds.
         let value = value(e);
         let shorthand = matches!(&value, Expression::Identifier(v) if v.name == identifier.name);
-        let key = PropertyKey::new_static_identifier(SPAN, b.str(&identifier.name), b);
+        let key = PropertyKey::new_static_identifier(identifier.span, b.str(&identifier.name), b);
         ObjectPropertyKind::new_object_property(
             SPAN,
             PropertyKind::Init,

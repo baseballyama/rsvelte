@@ -6,6 +6,7 @@ use super::template::Template;
 use super::{BLOCK_CLOSE, BLOCK_OPEN, BLOCK_OPEN_ELSE, R, ServerCompilationContext};
 use crate::lower::Builder;
 use crate::lower::attributes::single_expression;
+use crate::lower::snippets::snippet_name_span;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
     /// The child `{#snippet name()}` of `element`.
@@ -31,7 +32,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         let mut declarations = Vec::new();
         let failed = if let Some(snippet) = failed_snippet {
             declarations.push(self.snippet_declaration(snippet)?);
-            Some(b.id(self.snippet_name(snippet)))
+            let span = snippet_name_span(self.javascript, snippet);
+            Some(b.id_at(self.snippet_name(snippet), span))
         } else if let Some(attribute) = failed_attribute {
             let expression =
                 single_expression(&attribute.value).expect("a validated boundary attribute");
