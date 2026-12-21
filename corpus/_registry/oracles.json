@@ -1,7 +1,7 @@
 {
 	"svelte.check": {
 		"canonicalizer": {
-			"acorn": "8.19.0"
+			"acorn": "8.19.2"
 		},
 		"oracles": {
 			"svelte": "5.59.1",
