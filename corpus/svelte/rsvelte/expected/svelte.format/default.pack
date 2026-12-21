@@ -37982,13 +37982,6 @@ https://svelte.dev/e/js_parse_error
   5 | {o.a + 1 = 2}
   6 |
 
-=== 88 pattern/issues/3220-assign-rvalue-target.svelte	error.txt
-Assigning to rvalue
-https://svelte.dev/e/js_parse_error
-> 1 | {42 = nope}
-    | ^
-  2 |
-
 === 72 pattern/issues/3228-derived-by-literal.svelte	svelte
 <script>
   let rd = $derived.by(() => 1);

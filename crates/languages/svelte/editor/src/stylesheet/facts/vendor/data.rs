@@ -1,4 +1,4 @@
-// svelte-language-server 0.18.6, vscode-css-languageservice 6.3.10
+// svelte-language-server 0.19.2, vscode-css-languageservice 6.3.10
 
 use crate::stylesheet::facts::{Entry, Property};
 
