@@ -43,7 +43,7 @@
 	},
 	"scripts": {
 		"generate": "node scripts/generate.ts",
-		"test:wasm": "node --test compiler.test.ts bundle.test.ts",
+		"test:wasm": "node --test compiler-api.test.ts compiler.test.ts bundle.test.ts",
 		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts",
 		"typecheck": "node ../../node_modules/typescript-7/bin/tsc -p ."
 	},
@@ -52,11 +52,11 @@
 	},
 	"devDependencies": {
 		"@jridgewell/trace-mapping": "0.3.31",
-		"@types/node": "26.6.6",
-		"acorn": "8.19.0",
+		"@types/node": "26.6.12",
+		"acorn": "8.19.2",
 		"esbuild": "0.28.2",
 		"svelte": "5.59.1",
-		"vite": "8.3.8"
+		"vite": "8.4.4"
 	},
 	"peerDependencies": {
 		"svelte": "5.59.1"

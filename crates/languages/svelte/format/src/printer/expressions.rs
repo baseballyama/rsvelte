@@ -8,7 +8,7 @@ use rsvelte_typescript_tree::{
     DeclarationIdentifier, ExpressionIdentifier, document_span, node_span,
 };
 
-use super::javascript::{Adjust, Part, trim_semicolon};
+use super::javascript::{Adjust, LeadingSlash, Part, trim_semicolon};
 use super::patterns::has_typescript;
 use super::{LayoutInstructionIdentifier, Printer, R, Span, TokenType, Unsupported};
 use crate::options::EmbeddedLanguageFormatting;
@@ -43,6 +43,18 @@ impl Printer<'_, '_, '_> {
         single_quote: bool,
     ) -> R<LayoutInstructionIdentifier> {
         self.expression_with(e, single_line, single_quote, false, Comments::AsThePlugin)
+    }
+
+    /// A `{…}` in the markup, where Svelte reads a leading `/` as a block's closing tag.
+    pub(super) fn markup_expression(
+        &mut self,
+        e: ExpressionIdentifier,
+    ) -> R<LayoutInstructionIdentifier> {
+        let adjust = Adjust {
+            leading_slash: LeadingSlash::ClosesBlock,
+            ..Adjust::default()
+        };
+        self.adjusted_expression(e, adjust, false, Comments::AsThePlugin)
     }
 
     /// The plugin parses each expression wrapped as `(expression\n)`, and Prettier then keeps the
@@ -104,6 +116,21 @@ impl Printer<'_, '_, '_> {
         bare_sequence: bool,
         comments: Comments,
     ) -> R<LayoutInstructionIdentifier> {
+        let adjust = Adjust {
+            single_quote,
+            single_line,
+            ..Adjust::default()
+        };
+        self.adjusted_expression(e, adjust, bare_sequence, comments)
+    }
+
+    fn adjusted_expression(
+        &mut self,
+        e: ExpressionIdentifier,
+        adjust: Adjust,
+        bare_sequence: bool,
+        comments: Comments,
+    ) -> R<LayoutInstructionIdentifier> {
         if self.options.embedded_language_formatting == EmbeddedLanguageFormatting::Off {
             return self.unformatted_expression(e);
         }
@@ -119,9 +146,8 @@ impl Printer<'_, '_, '_> {
             written
         };
         let adjust = Adjust {
-            single_quote,
-            single_line,
             remove_parentheses: sequence && !keeps_parentheses,
+            ..adjust
         };
         let d = self.embed(span, Part::Expression, adjust)?;
         // The plugin parses `(a = b\n)`, and Prettier keeps those parentheses; oxc keeps them

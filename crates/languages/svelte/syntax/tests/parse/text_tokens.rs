@@ -1,0 +1,81 @@
+//! The formatter's parse records each text as one token; the tree and every other token are the
+//! compiler's and lint's.
+
+use rsvelte_svelte_syntax::parse::{
+    parse, parse_for_formatter, parse_reading_scripts_as_typescript,
+};
+use rsvelte_svelte_syntax::syntax_tree::{Component, TokenType};
+
+const SOURCES: &[&str] = &[
+    "<p class=\"a  b c\">one two\tthree</p>\n",
+    "<script>let x = 1;</script>\n\n<div title=' lead {x} trail '> a {x} b </div>\n",
+    "<svg><path d=\"M 0 0 L 10 10 Z\" /></svg>\n{#if x}  {:else} y z {/if}\n",
+    "<textarea> keep  this </textarea><p> </p><p></p>\n",
+];
+
+fn tree(c: &Component) -> String {
+    format!(
+        "{:?} {:?} {:?} {:?} {:?} {:?} {:?} {:?} {:?}",
+        c.nodes,
+        c.children,
+        c.attributes,
+        c.parts,
+        c.modifiers,
+        c.tag_comments,
+        c.root,
+        c.instance,
+        c.module
+    )
+}
+
+const fn is_text(kind: TokenType) -> bool {
+    matches!(kind, TokenType::Text | TokenType::AttributeText)
+}
+
+#[test]
+fn the_formatter_reads_the_same_tree_with_each_text_whole() {
+    for &source in SOURCES {
+        let words = parse_reading_scripts_as_typescript(source).expect(source);
+        let whole = parse_for_formatter(source).expect(source);
+        assert_eq!(tree(&words), tree(&whole), "{source}");
+        whole.tokens.check_lossless(source).expect(source);
+
+        let mut split = words.tokens.iter().peekable();
+        let mut merged = 0;
+        for token in whole.tokens.iter() {
+            if !is_text(token.kind) {
+                assert_eq!(split.next(), Some(token), "{source}");
+                continue;
+            }
+            // The words and whitespace that tile the text, in the same kind; an empty text is one
+            // empty word.
+            let mut at = token.span.start_offset;
+            let mut pieces = 0;
+            while let Some(word) = split.next_if(|word| {
+                word.span.start_offset == at
+                    && word.span.end_offset <= token.span.end_offset
+                    && (word.kind == token.kind || word.kind == TokenType::Whitespace)
+                    && (pieces == 0 || at < token.span.end_offset)
+            }) {
+                at = word.span.end_offset;
+                pieces += 1;
+            }
+            assert_eq!(at, token.span.end_offset, "{source}: {token:?}");
+            assert!(pieces >= 1, "{source}: {token:?}");
+            merged += pieces - 1;
+        }
+        assert_eq!(split.next(), None, "{source}");
+        assert!(merged > 0, "{source}: some text has more than one word");
+    }
+}
+
+#[test]
+fn lint_and_the_compiler_still_read_words() {
+    let source = "<p class=\"a b\">one two</p>";
+    let c = parse(source).expect("parses");
+    let words: Vec<&str> = (c.tokens.iter())
+        .filter(|t| is_text(t.kind))
+        .map(|t| t.span.text(source))
+        .collect();
+    assert_eq!(words, ["a", "b", "one", "two"]);
+}

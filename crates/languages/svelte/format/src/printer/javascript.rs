@@ -30,12 +30,25 @@ pub(super) struct Embedder<'x> {
 }
 
 /// The plugin's adjustments to a part: `forceSingleQuote` inside a quoted attribute,
-/// `forceSingleLine` in a block's head, and `removeParentheses` around a `bind:` sequence.
+/// `forceSingleLine` in a block's head, and `removeParentheses` around a `bind:` sequence; and how
+/// the host reads a `/` the code starts with.
 #[derive(Clone, Copy, Default)]
 pub(super) struct Adjust {
     pub(super) single_quote: bool,
     pub(super) single_line: bool,
     pub(super) remove_parentheses: bool,
+    pub(super) leading_slash: LeadingSlash,
+}
+
+/// How the host reads a `/` at the start of the code.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) enum LeadingSlash {
+    /// As code.
+    #[default]
+    Code,
+    /// As a block's closing tag (Svelte's `{/if}`), unless a comment starts there: code that
+    /// starts with a regular expression prints in parentheses.
+    ClosesBlock,
 }
 
 /// How a part is parsed and printed.
@@ -70,7 +83,14 @@ impl<'x> Printer<'_, '_, 'x> {
         if adjust.remove_parentheses {
             remove_parentheses(&mut ir);
         }
-        Ok(self.keep(ir))
+        let in_parens = adjust.leading_slash == LeadingSlash::ClosesBlock && starts_with_regex(&ir);
+        let d = self.keep(ir);
+        if !in_parens {
+            return Ok(d);
+        }
+        let open = self.lit("(");
+        let close = self.lit(")");
+        Ok(self.cat(&[open, d, close]))
     }
 
     /// Writes `ir` into the document.
@@ -285,6 +305,26 @@ fn remove_parentheses(ir: &mut ArenaVec<'_, FormatElement<'_>>) {
         ir.remove(end);
         ir.remove(start);
     }
+}
+
+/// Whether the code `ir` prints starts with a regular expression, not with a comment.
+fn starts_with_regex(ir: &[FormatElement<'_>]) -> bool {
+    first_printed(ir)
+        .is_some_and(|t| t.starts_with('/') && !t.starts_with("/*") && !t.starts_with("//"))
+}
+
+/// The first token or text `ir` prints, in its flattest layout.
+fn first_printed<'b>(ir: &'b [FormatElement<'_>]) -> Option<&'b str> {
+    ir.iter().find_map(|element| match element {
+        FormatElement::Token { text } | FormatElement::Text { text, .. }
+            if !text.as_str().is_empty() =>
+        {
+            Some(text.as_str())
+        }
+        FormatElement::Interned(interned) => first_printed(interned),
+        FormatElement::BestFitting(variants) => first_printed(variants.most_flat()),
+        _ => None,
+    })
 }
 
 /// Makes the first soft line after a line comment a hard line, so the comment ends its own line

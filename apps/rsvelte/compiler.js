@@ -1,6 +1,7 @@
 // rsvelte/compiler in Node.js: the official svelte/compiler API over the native addon, or over the
 // WebAssembly module where the addon does not load, as in a WebContainer.
 import { readFileSync } from 'node:fs';
+import { VERSION as INSTALLED } from 'svelte/compiler';
 
 import { compiler } from './compiler-api.js';
 import { wasmBinding } from './wasm-binding.js';
@@ -31,4 +32,4 @@ const binding = await load();
 
 /** The version of svelte whose output this compiler reproduces. */
 export const VERSION = binding.VERSION;
-export const { compile, compileModule, parse } = compiler(binding);
+export const { compile, compileModule, parse } = compiler(binding, INSTALLED);
