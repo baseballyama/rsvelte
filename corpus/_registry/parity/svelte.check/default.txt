@@ -1,4 +1,4 @@
-# svelte.check/default: 35135 match
+# svelte.check/default: 35137 match
 svelte/appwrite-console/src/lib/components/account/sendVerificationEmailModal.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/create.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	mismatch
@@ -650,7 +650,6 @@ svelte/svelte-eslint-parser/tests/fixtures/parser/ast/ts-generics06-complex-type
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/ts-store01-input.svelte	mismatch
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/ts-store01-type-output.svelte	mismatch
 svelte/svelte-eslint-parser/tests/fixtures/parser/error/shorthand01-input.svelte	mismatch
-svelte/svelte-lexical/packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	mismatch
 svelte/svelte-material-ui/packages/common/src/CommonIcon.svelte	mismatch
 svelte/svelte-material-ui/packages/common/src/CommonLabel.svelte	mismatch
 svelte/svelte-material-ui/packages/data-table/src/DataTable.svelte	mismatch
@@ -665,7 +664,6 @@ svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/input.sve
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/sourcemaps/samples/effects/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/action-on-component/input.svelte	mismatch
-svelte/svelte/packages/svelte/tests/validator/samples/binding-import-component/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-invalid-tag/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/dynamic-element-missing-tag/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-destructured-object-rest-comma-after/input.svelte	js-equivalent
