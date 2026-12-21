@@ -617,8 +617,8 @@ https://svelte.dev/e/script_reserved_attribute
 4:1 131 0 c182bc2179b1632c
 4:26 127 0 fcd913e9ea8ac2cb
 
-=== 90 lint/block-lang/05-case-insensitive.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 77 lint/block-lang/05-case-insensitive.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 136 lint/block-lang/06-unquoted-lang.svelte	completion.txt
@@ -26194,9 +26194,17 @@ https://svelte.dev/e/attribute_duplicate
 Declaration cannot be empty
 https://svelte.dev/e/css_empty_declaration
 
-=== 108 pattern/css/html-comment-in-a-sheet.svelte	error.txt
-`</style>` attempted to close an element that was not open
-https://svelte.dev/e/element_invalid_closing_tag
+=== 270 pattern/css/html-comment-in-a-sheet.svelte	completion.txt
+0:1 132 0 eeb475fe27c35a01
+0:3 248 0 d24c64aab351d7b9
+0:10 0 0 e3b0c44298fc1c14
+0:14 133 0 36d7752881b471e7
+0:16 248 0 8a367e0cc2b48ad0
+0:23 0 0 e3b0c44298fc1c14
+0:29 1 0 0e31df3bced3165b
+0:33 127 0 595e62d7fcb3e250
+2:1 131 0 77c42dc95c98c653
+8:2 127 0 80598d0fdcbba4b4
 
 === 163 pattern/css/value-ends-outside-strings-and-urls.svelte	completion.txt
 0:1 132 0 eeb475fe27c35a01
@@ -32723,8 +32731,8 @@ https://svelte.dev/e/css_expected_identifier
 19:4 1 0 387169c681559a25
 20:2 127 0 b9eb4fa64190769b
 
-=== 90 pattern/javascript-accessor-optional-field.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 pattern/javascript-accessor-optional-field.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 59 pattern/javascript-name-escape-of-a-space.svelte	error.txt

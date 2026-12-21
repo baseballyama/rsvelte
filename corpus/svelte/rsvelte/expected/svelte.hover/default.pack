@@ -511,8 +511,8 @@ https://svelte.dev/e/script_reserved_attribute
 4:1 4:1-4:2 markdown d23d57b2c55694f8
 4:26 4:26-4:27 markdown d23d57b2c55694f8
 
-=== 90 lint/block-lang/05-case-insensitive.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 77 lint/block-lang/05-case-insensitive.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 194 lint/block-lang/06-unquoted-lang.svelte	hover.txt
@@ -26910,8 +26910,8 @@ https://svelte.dev/e/css_expected_identifier
 19:4 19:4-19:5 markdown a60774ccc4d47eed
 20:2 20:2-20:5 markdown 4a87e9ccd6f2c172
 
-=== 90 pattern/javascript-accessor-optional-field.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 pattern/javascript-accessor-optional-field.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 59 pattern/javascript-name-escape-of-a-space.svelte	error.txt

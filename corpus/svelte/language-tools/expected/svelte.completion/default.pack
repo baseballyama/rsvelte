@@ -792,8 +792,8 @@ https://svelte.dev/e/style_duplicate
 7:16 0 0 e3b0c44298fc1c14
 10:2 127 0 4670b2a60983485c
 
-=== 90 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/ignores-unused-label/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 54 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/reactive-statement-unused-label/keeps-other-unused-label-warnings/input.svelte	completion.txt
@@ -1212,12 +1212,12 @@ https://svelte.dev/e/expected_token
 0:1 0 0 e3b0c44298fc1c14
 1:1 0 0 e3b0c44298fc1c14
 
-=== 90 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts-no-script.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-add-lang-ts.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 107 packages/language-server/test/plugins/typescript/testfiles/code-actions/codeaction-checkJs-module.svelte	completion.txt
@@ -1696,8 +1696,8 @@ https://svelte.dev/e/unexpected_eof
 0:14 0 0 e3b0c44298fc1c14
 4:2 127 0 f027846f1403675f
 
-=== 53 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
-Unexpected token
+=== 77 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 107 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	completion.txt
@@ -2252,8 +2252,8 @@ https://svelte.dev/e/css_expected_identifier
 9:5 131 0 14cd25a7815b3b61
 9:16 127 0 bfe1392d20548aee
 
-=== 53 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
-Unexpected token
+=== 77 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 107 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	completion.txt
@@ -2268,8 +2268,8 @@ https://svelte.dev/e/js_parse_error
 1:5 132 0 f34042375d045ae7
 2:2 127 0 6513f8836a6883e7
 
-=== 53 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
-Unexpected token
+=== 77 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 162 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	completion.txt
@@ -3701,8 +3701,8 @@ https://svelte.dev/e/js_parse_error
 0:14 0 0 e3b0c44298fc1c14
 21:2 127 0 292ca73e0bbb1f34
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/$store-export-type/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 0 packages/svelte2tsx/test/svelte2tsx/samples/$store-index/input.svelte	completion.txt
@@ -4621,60 +4621,60 @@ https://svelte.dev/e/js_parse_error
 19:8 261 0 5ca2edb2d6916d1d
 19:47 127 0 e3b70a81045d8c56
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatcher-typed/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers-same-event/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-event-dispatchers/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-arrow-function/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-boolean/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 77 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 109 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.txt
-The keyword 'interface' is reserved (did you forget to add `lang="ts"`?)
+=== 72 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-has-type/input.svelte	error.txt
+The keyword 'interface' is reserved
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-interface/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes-false/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-best-effort-types.v5/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 107 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-bindable.v5/input.svelte	completion.txt
@@ -4885,8 +4885,8 @@ https://svelte.dev/e/js_parse_error
 0:14 0 0 e3b0c44298fc1c14
 4:2 127 0 f027846f1403675f
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 77 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 54 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	completion.txt
@@ -4905,8 +4905,8 @@ https://svelte.dev/e/js_parse_error
 4:14 0 0 e3b0c44298fc1c14
 6:2 127 0 01f0e27f3ae630d6
 
-=== 90 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.txt
-Unexpected token (did you forget to add `lang="ts"`?)
+=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	error.txt
+Unexpected token
 https://svelte.dev/e/js_parse_error
 
 === 107 packages/svelte2tsx/test/svelte2tsx/samples/typeof-$store/input.svelte	completion.txt

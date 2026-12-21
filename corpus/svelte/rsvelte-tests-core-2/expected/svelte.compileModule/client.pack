@@ -3025,10 +3025,10 @@ export const f = () => x;
 	}
 }
 
-=== 223 module_compile_error_propagation/ts_module_errors_like_upstream/8310a5563c393ab6.svelte.js	error.json
+=== 247 module_compile_error_propagation/ts_module_errors_like_upstream/8310a5563c393ab6.svelte.js	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 1,
 		"column": 14,

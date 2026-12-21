@@ -171,8 +171,8 @@ https://svelte.dev/e/declaration_tag_invalid_type
 
 === 0 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/47f4006910ab1634.svelte	hover.txt
 
-=== 53 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	error.txt
-Unexpected token
+=== 77 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 0 declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/92ee999663308adc.svelte	hover.txt
