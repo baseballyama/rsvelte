@@ -219,6 +219,9 @@ impl<'a> Script<'_, 'a> {
                     n.key.is_computed(),
                 );
             }
+            AstKind::ObjectMethodProperty(n) => {
+                self.member(node, n.key.span(), Some(n.value.span), n.key.is_computed());
+            }
             AstKind::BindingProperty(n) => {
                 self.member(
                     node,

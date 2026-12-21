@@ -224,6 +224,7 @@ impl Check<'_, '_, '_> {
             }
             AstKind::TaggedTemplateExpression(tagged) => self.verify(&tagged.tag, true, false),
             AstKind::ObjectProperty(property) => self.verify_key(&property.key),
+            AstKind::ObjectMethodProperty(method) => self.verify_key(&method.key),
             AstKind::BindingProperty(property) => {
                 self.verify_key(&property.key);
             }
@@ -362,3 +363,6 @@ impl Check<'_, '_, '_> {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;
