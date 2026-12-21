@@ -5479,10 +5479,10 @@ export default function Different_ts_service($$renderer) {
 	foo;
 	bar;
 }
-=== 223 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.json
+=== 247 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 19,
@@ -7189,10 +7189,10 @@ function hoistable2($$renderer) {
 let foo = true;
 
 export default function Repl($$renderer) {}
-=== 225 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.json
+=== 249 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 6,
 		"column": 24,
@@ -7285,10 +7285,10 @@ export default function TestNoScript($$renderer, $$props) {
 	}
 ]
 
-=== 225 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.json
+=== 249 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 3,
 		"column": 32,
@@ -14726,10 +14726,10 @@ export default function Input($$renderer, $$props) {
 	}
 }
 
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
+=== 247 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 21,
@@ -15095,10 +15095,10 @@ export default function Input($$renderer, $$props) {
 	let x = 0;
 	let y = $.derived(() => x * 2);
 }
-=== 223 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
+=== 247 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.json
 {
 	"code": "js_parse_error",
-	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"message": "Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error",
 	"start": {
 		"line": 2,
 		"column": 25,
