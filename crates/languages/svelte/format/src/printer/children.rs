@@ -291,7 +291,7 @@ impl Printer<'_, '_, '_> {
                 Ok(self.group(&[o, t, c]))
             }
             TemplateNode::Expression { expression, .. } => {
-                let e = self.expression(expression, false, false)?;
+                let e = self.markup_expression(expression)?;
                 let o = self.lit("{");
                 let c = self.lit("}");
                 Ok(self.cat(&[o, e, c]))
