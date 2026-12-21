@@ -1,7 +1,7 @@
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{
-    AssignmentPattern, BindingPattern, BindingProperty, BindingRestElement, Expression,
-    PropertyKey, Statement, VariableDeclarator,
+    AssignmentPattern, BindingIdentifier, BindingPattern, BindingProperty, BindingRestElement,
+    Expression, PropertyKey, Statement, VariableDeclarator,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::SPAN;
@@ -45,7 +45,9 @@ pub(super) fn server_props_pattern<'o>(
             object.properties.extend(hidden());
             BindingPattern::ObjectPattern(object)
         }
-        BindingPattern::BindingIdentifier(name) => {
+        BindingPattern::BindingIdentifier(mut name) => {
+            // Upstream rests a new identifier of the name, which maps nowhere.
+            name.span = SPAN;
             let rest = BindingRestElement::boxed(SPAN, BindingPattern::BindingIdentifier(name), b);
             BindingPattern::new_object_pattern(SPAN, b.vec(hidden()), Some(rest), b)
         }
@@ -87,7 +89,8 @@ pub(super) fn lower_client_props<'o>(
     if rw.accessors {
         seen.push(b.string("$$host"));
     }
-    let mut rest_props = |target: &str, seen: &[Expression<'o>]| {
+    // Upstream declares the rest with the identifier as written.
+    let mut rest_props = |target: &BindingIdentifier<'_>, seen: &[Expression<'o>]| {
         let exclude = names.unique("rest_excludes");
         let set = b.new_(
             b.id("Set"),
@@ -95,13 +98,13 @@ pub(super) fn lower_client_props<'o>(
         );
         hoisted.push(b.var(&exclude, set));
         let call = b.runtime("rest_props", [b.id("$$props"), b.id(&exclude)]);
-        b.declarator(b.binding(target), Some(call))
+        b.declarator(b.binding_at(&target.name, target.span), Some(call))
     };
     let BindingPattern::ObjectPattern(object) = pattern else {
         let name = pattern
             .get_binding_identifier()
             .expect("validation refuses a `$props()` pattern of another shape");
-        out.push(rest_props(&name.name, &seen));
+        out.push(rest_props(name, &seen));
         return;
     };
     for property in &object.properties {
@@ -168,6 +171,6 @@ pub(super) fn lower_client_props<'o>(
             .argument
             .get_binding_identifier()
             .expect("validation refuses a nested `$props()` rest");
-        out.push(rest_props(&name.name, &seen));
+        out.push(rest_props(name, &seen));
     }
 }

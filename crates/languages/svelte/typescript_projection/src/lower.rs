@@ -10,6 +10,7 @@ mod element;
 mod names;
 mod nested;
 pub use contract::store_reads;
+pub use element::component_tags;
 mod hoistable;
 mod render;
 mod root_snippets;

@@ -4,6 +4,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, Node
 use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 use crate::lower::attributes::single_expression;
 use crate::lower::builder::Runtime;
+use crate::lower::snippets::snippet_name_span;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn boundary(
@@ -49,7 +50,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 declarations.push(self.snippet_declaration_after(snippet, leading.collect())?);
                 let name = self.snippet_name(snippet);
                 if matches!(name, "failed" | "pending") {
-                    properties.push(b.init(name, b.id(name)));
+                    // Upstream's prop is the snippet's name as written.
+                    let span = snippet_name_span(self.javascript, snippet);
+                    properties.push(b.init(name, b.id_at(name, span)));
                 }
             }
         }

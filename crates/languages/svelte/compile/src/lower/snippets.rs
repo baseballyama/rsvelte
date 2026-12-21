@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::{Argument, CallExpression, ChainElement, Expression};
 use oxc_semantic::{ReferenceId, ScopeId, SymbolFlags, SymbolId};
+use oxc_span::{GetSpan, Span};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind, Snippet};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution, TemplateScope};
 use rsvelte_typescript_tree::Tree;
@@ -24,6 +25,14 @@ pub(super) fn snippet_name<'t>(javascript: &'t Tree, snippet: &Snippet) -> &'t s
         Expression::Identifier(name) => name.name.as_str(),
         _ => unreachable!("a snippet is named by an identifier"),
     }
+}
+
+/// Where the snippet's name is written, which its declaration maps to.
+pub(super) fn snippet_name_span(javascript: &Tree, snippet: &Snippet) -> Span {
+    javascript
+        .get_expression(snippet.name)
+        .get_inner_expression()
+        .span()
 }
 
 /// The call a `{@render}` tag makes, and whether it is written as an optional chain.

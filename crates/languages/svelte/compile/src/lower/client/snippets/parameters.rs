@@ -37,7 +37,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             {
                 self.reads.insert(name.symbol_id(), Read::Call);
                 let noop = b.member(b.id("$"), "noop");
-                result.arguments.push(b.default_parameter(&name.name, noop));
+                result
+                    .arguments
+                    .push(b.default_parameter_at(&name.name, name.span, noop));
                 continue;
             }
             let alias = format!("$$arg{index}");
@@ -64,9 +66,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 if path.default {
                     value = b.runtime("derived_safe_equal", [value]);
                 }
-                result
-                    .declarations
-                    .push(b.let_(&path.binding.name, Some(value)));
+                result.declarations.push(b.let_at(
+                    &path.binding.name,
+                    path.binding.span,
+                    Some(value),
+                ));
             }
         }
         result

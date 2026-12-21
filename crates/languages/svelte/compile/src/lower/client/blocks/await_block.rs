@@ -66,16 +66,17 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         if let Some(scope) = self.res.template_scope(scope) {
             self.scope = scope;
         }
-        let mut parameters = vec!["$$anchor".to_owned()];
+        let mut parameters = vec![b.parameter(b.binding("$$anchor"))];
         let mut declarations = Vec::new();
         let mut symbols = Vec::new();
         if let Some(value) = value {
             let pattern = &self.javascript.get_pattern(value).pattern;
             if let BindingPattern::BindingIdentifier(id) = pattern {
-                parameters.push(id.name.to_string());
+                // Upstream's parameter is the name as written.
+                parameters.push(b.parameter(b.binding_at(&id.name, id.span)));
                 symbols.push(id.symbol_id());
             } else {
-                parameters.push("$$source".to_owned());
+                parameters.push(b.parameter(b.binding("$$source")));
                 declarations = self.await_destructure(pattern, &mut symbols);
             }
             for &symbol in &symbols {
@@ -88,8 +89,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
         self.scope = outer;
         declarations.extend(fragment?);
-        let parameters = b.parameters(parameters.iter().map(String::as_str));
-        Ok(b.arrow_block(parameters, declarations, false))
+        Ok(b.arrow_block(b.formal_parameters(parameters), declarations, false))
     }
 
     /// Upstream `create_derived_block_argument` for a pattern.
@@ -107,7 +107,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
         let mut cloned = pattern.clone_in_with_semantic_ids(b.allocator());
         self.rewriter().visit_binding_pattern(&mut cloned);
-        let object = b.object(names.iter().map(|n| b.init(&n.name, b.id(&n.name))));
+        // Upstream reads and declares each name as written.
+        let object = b.object(
+            names
+                .iter()
+                .map(|n| b.init(&n.name, b.id_at(&n.name, n.span))),
+        );
         let source = b.runtime("get", [b.id("$$source")]);
         let body = vec![
             b.declaration(
@@ -120,12 +125,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let mut declarations =
             vec![b.declare(VariableDeclarationKind::Var, "$$value", Some(derived))];
         for binding in names {
-            let read = b.member(b.runtime("get", [b.id("$$value")]), &binding.name);
+            let value = b.runtime("get", [b.id("$$value")]);
+            let read = b.member_at(value, &binding.name, binding.span);
             let derived = b.runtime("derived", [b.thunk(read)]);
-            declarations.push(b.declare(
+            let name = b.binding_at(&binding.name, binding.span);
+            declarations.push(b.declaration(
                 VariableDeclarationKind::Var,
-                &binding.name,
-                Some(derived),
+                [b.declarator(name, Some(derived))],
             ));
         }
         declarations
