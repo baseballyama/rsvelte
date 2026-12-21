@@ -36,6 +36,7 @@ fn main() -> ExitCode {
         tsc: Some(tsc),
         stand_in: None,
         imported: None,
+        languages: false,
     });
     rsvelte_test_harness::Fixtures::new(env!("CARGO_MANIFEST_DIR"), registry)
         .snapshot("ts.check/default", "ts-check")

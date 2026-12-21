@@ -6,6 +6,7 @@ use rsvelte_svelte_syntax::parse::parse;
 
 use crate::syntax_tree::{Node, NodeIdentifier, SyntaxTree};
 
+mod root_snippets;
 mod stand_in;
 
 fn project(source: &str) -> (SyntaxTree, rsvelte_kernel::output::emitter::Emitter) {
@@ -157,9 +158,9 @@ fn svelte_self_renders_a_component_whose_props_are_not_checked() {
     let source = "<script lang=\"ts\">let a = 1;</script>{#if a}<svelte:self b={a} />{/if}";
     let (_, output) = project(source);
     assert!(
-        output.out.contains(
-            "new (__rsvelte_component(__rsvelte_any_component))(__rsvelte_internals(), {"
-        )
+        output
+            .out
+            .contains("new (__rsvelte_component(__rsvelte_any_component))({")
     );
 }
 
@@ -572,6 +573,11 @@ fn a_generics_list_that_does_not_parse_is_copied_with_a_plain_export() {
             .text(source),
         "extends"
     );
-    assert!(output.out.contains(" = $$render();\n"));
+    // The list may close the render function early, so the export falls back as after a hole.
+    assert!(
+        output
+            .out
+            .contains(" = $$render() as unknown as __rsvelte_rendered<")
+    );
     assert!(!output.out.contains("$$IsomorphicComponent"));
 }

@@ -213,20 +213,8 @@
 	}
 ]
 
-=== 610 packages/meilisearch/src/Search.svelte	json
+=== 400 packages/meilisearch/src/Search.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 54
-		},
-		"end": {
-			"line": 1,
-			"character": 66
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'meilisearch' or its corresponding type declarations.",
@@ -413,26 +401,13 @@
 	}
 ]
 
-=== 214 packages/theme-blog/src/components/MasonryGrid.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	}
-]
+=== 3 packages/theme-blog/src/components/MasonryGrid.svelte	json
+[]
 
 === 3 packages/theme-blog/src/components/PageLayout.svelte	json
 []
 
-=== 429 packages/theme-blog/src/components/Pagination.svelte	json
+=== 213 packages/theme-blog/src/components/Pagination.svelte	json
 [
 	{
 		"code": 2307,
@@ -445,35 +420,11 @@
 			"line": 1,
 			"character": 35
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../pagination.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 35
-		},
-		"end": {
-			"line": 2,
-			"character": 53
-		}
 	}
 ]
 
-=== 424 packages/theme-blog/src/components/PostCardFeatured.svelte	json
+=== 213 packages/theme-blog/src/components/PostCardFeatured.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -488,20 +439,8 @@
 	}
 ]
 
-=== 424 packages/theme-blog/src/components/PostCardLarge.svelte	json
+=== 213 packages/theme-blog/src/components/PostCardLarge.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -516,20 +455,8 @@
 	}
 ]
 
-=== 424 packages/theme-blog/src/components/PostCardSmall.svelte	json
+=== 213 packages/theme-blog/src/components/PostCardSmall.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -544,20 +471,8 @@
 	}
 ]
 
-=== 424 packages/theme-blog/src/components/PostHero.svelte	json
+=== 213 packages/theme-blog/src/components/PostHero.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 45
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -572,20 +487,8 @@
 	}
 ]
 
-=== 655 packages/theme-blog/src/components/PostLayout.svelte	json
+=== 444 packages/theme-blog/src/components/PostLayout.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 46
-		},
-		"end": {
-			"line": 2,
-			"character": 59
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -612,20 +515,8 @@
 	}
 ]
 
-=== 655 packages/theme-blog/src/components/PostMeta.svelte	json
+=== 444 packages/theme-blog/src/components/PostMeta.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 45
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -652,20 +543,8 @@
 	}
 ]
 
-=== 424 packages/theme-blog/src/components/PostNav.svelte	json
+=== 213 packages/theme-blog/src/components/PostNav.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -683,20 +562,8 @@
 === 3 packages/theme-blog/src/components/ReadingProgress.svelte	json
 []
 
-=== 424 packages/theme-blog/src/components/RelatedPosts.svelte	json
+=== 213 packages/theme-blog/src/components/RelatedPosts.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 36
-		},
-		"end": {
-			"line": 1,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -711,7 +578,7 @@
 	}
 ]
 
-=== 820 packages/theme-blog/src/components/SearchModal.svelte	json
+=== 604 packages/theme-blog/src/components/SearchModal.svelte	json
 [
 	{
 		"code": 2307,
@@ -735,18 +602,6 @@
 		"end": {
 			"line": 3,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../search-url.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 27
-		},
-		"end": {
-			"line": 4,
-			"character": 45
 		}
 	},
 	{
@@ -816,20 +671,8 @@
 === 3 packages/theme-blog/src/components/ThemeToggle.svelte	json
 []
 
-=== 424 packages/theme-blog/src/components/Timeline.svelte	json
+=== 213 packages/theme-blog/src/components/Timeline.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$app/paths' or its corresponding type declarations.",
@@ -916,7 +759,7 @@
 === 3 packages/theme-default/src/components/NavItem.svelte	json
 []
 
-=== 2956 packages/theme-default/src/components/Navbar.svelte	json
+=== 2748 packages/theme-default/src/components/Navbar.svelte	json
 [
 	{
 		"code": 2307,
@@ -963,18 +806,6 @@
 		},
 		"end": {
 			"line": 6,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './layout' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 34
-		},
-		"end": {
-			"line": 7,
 			"character": 44
 		}
 	},
@@ -1238,32 +1069,8 @@
 === 3 packages/twoslash/__tests__/test.svelte	json
 []
 
-=== 1884 packages/twoslash/src/components/Floating.svelte	json
+=== 1239 packages/twoslash/src/components/Floating.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './PropType.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 41
-		},
-		"end": {
-			"line": 1,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 34
-		},
-		"end": {
-			"line": 2,
-			"character": 46
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@floating-ui/dom' or its corresponding type declarations.",
@@ -1274,18 +1081,6 @@
 		"end": {
 			"line": 3,
 			"character": 79
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../actions/teleport.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 23
-		},
-		"end": {
-			"line": 5,
-			"character": 47
 		}
 	},
 	{
@@ -1350,21 +1145,8 @@
 	}
 ]
 
-=== 216 packages/twoslash/src/components/FloatingWrapper.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './PropType.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 32
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	}
-]
+=== 3 packages/twoslash/src/components/FloatingWrapper.svelte	json
+[]
 
 === 3 packages/vite/__tests__/real-world.svelte	json
 []

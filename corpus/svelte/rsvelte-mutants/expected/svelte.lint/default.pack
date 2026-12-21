@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 49080 animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	lint.txt
+=== 49017 animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	lint.txt
 1:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -39,7 +39,6 @@
 41:1 41:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 42:1 42:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 43:1 43:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-43:10 43:39 no-unused-vars "'self' is defined but never used."
 44:1 44:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 46:1 46:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 47:1 47:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -783,7 +782,7 @@
 35:2 35:74 svelte/no-unused-class-name "Unused class \"hidden\"."
 35:22 35:45 svelte/max-attributes-per-line "'class' should be on a new line."
 
-=== 49100 animotion/rune-in-template/state_invalid_placement/db5c203aaf8c5ef6.svelte	lint.txt
+=== 49037 animotion/rune-in-template/state_invalid_placement/db5c203aaf8c5ef6.svelte	lint.txt
 1:1 16:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:19 1:25 svelte/max-attributes-per-line "'module' should be on a new line."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -823,7 +822,6 @@
 41:1 41:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 42:1 42:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 43:1 43:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
-43:10 43:39 no-unused-vars "'self' is defined but never used."
 44:1 44:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 46:1 46:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 47:1 47:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
@@ -1636,14 +1634,12 @@
 119:34 119:80 svelte/sort-attributes "Attribute 'class' should go before 'role'."
 135:96 135:110 svelte/max-attributes-per-line "'{...restProps}' should be on a new line."
 
-=== 1502 flowbite-svelte/duplicate-attribute/transition_duplicate/69f152299ced34d9.svelte	lint.txt
+=== 1374 flowbite-svelte/duplicate-attribute/transition_duplicate/69f152299ced34d9.svelte	lint.txt
 1:1 23:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 1:16 1:25 svelte/max-attributes-per-line "'lang' should be on a new line."
 1:16 1:25 svelte/sort-attributes "Attribute 'lang' should go before 'module'."
 25:1 114:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
-33:26 33:43 no-unused-vars "'node' is defined but never used."
 33:32 33:43 no-undef "'HTMLElement' is not defined."
-33:45 33:56 no-unused-vars "'params' is defined but never used."
 36:42 36:53 no-undef "'HTMLElement' is not defined."
 44:12 44:23 no-undef "'HTMLElement' is not defined."
 45:18 45:29 no-undef "'HTMLElement' is not defined."

@@ -5,20 +5,8 @@
 === 3 demos/plaintext-editor/src/PlainTextComposer.svelte	json
 []
 
-=== 473 demos/playground-lite/src/App.svelte	json
+=== 249 demos/playground-lite/src/App.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './settings/settingsStore' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 36
-		},
-		"end": {
-			"line": 4,
-			"character": 62
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'svelte-lexical/dist/themes/system-light-dark/ui' or its corresponding type declarations.",
@@ -73,7 +61,7 @@
 	}
 ]
 
-=== 1117 demos/playground-lite/src/RichTextComposer.svelte	json
+=== 218 demos/playground-lite/src/RichTextComposer.svelte	json
 [
 	{
 		"code": 2307,
@@ -85,59 +73,11 @@
 		"end": {
 			"line": 60,
 			"character": 25
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './prepopulatedRichText' or its corresponding type declarations.",
-		"start": {
-			"line": 61,
-			"character": 37
-		},
-		"end": {
-			"line": 61,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './settings/settingsStore' or its corresponding type declarations.",
-		"start": {
-			"line": 62,
-			"character": 35
-		},
-		"end": {
-			"line": 62,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './themes/PlaygroundEditorTheme' or its corresponding type declarations.",
-		"start": {
-			"line": 63,
-			"character": 36
-		},
-		"end": {
-			"line": 63,
-			"character": 68
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './collaboration' or its corresponding type declarations.",
-		"start": {
-			"line": 65,
-			"character": 40
-		},
-		"end": {
-			"line": 65,
-			"character": 57
 		}
 	}
 ]
 
-=== 1038 demos/playground-lite/src/ToolbarPlayground.svelte	json
+=== 812 demos/playground-lite/src/ToolbarPlayground.svelte	json
 [
 	{
 		"code": 2307,
@@ -149,18 +89,6 @@
 		"end": {
 			"line": 47,
 			"character": 25
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './settings/settingsStore' or its corresponding type declarations.",
-		"start": {
-			"line": 50,
-			"character": 35
-		},
-		"end": {
-			"line": 50,
-			"character": 61
 		}
 	},
 	{
@@ -201,33 +129,8 @@
 	}
 ]
 
-=== 431 demos/playground-lite/src/settings/Settings.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './settingsStore' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 35
-		},
-		"end": {
-			"line": 1,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './appSettings' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 32
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	}
-]
+=== 3 demos/playground-lite/src/settings/Settings.svelte	json
+[]
 
 === 3 demos/playground-lite/src/ui/Switch.svelte	json
 []
@@ -424,7 +327,7 @@
 	}
 ]
 
-=== 650 demos/playground/src/settings/Settings.svelte	json
+=== 437 demos/playground/src/settings/Settings.svelte	json
 [
 	{
 		"code": 2307,
@@ -436,18 +339,6 @@
 		"end": {
 			"line": 1,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './appSettings' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 32
-		},
-		"end": {
-			"line": 3,
-			"character": 47
 		}
 	},
 	{
@@ -753,21 +644,8 @@
 === 3 packages/svelte-lexical/src/lib/components/generic/button/CloseCircleButton.svelte	json
 []
 
-=== 214 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './helpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 9
-		},
-		"end": {
-			"line": 8,
-			"character": 23
-		}
-	}
-]
+=== 3 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPicker.svelte	json
+[]
 
 === 461 packages/svelte-lexical/src/lib/components/generic/colorpicker/ColorPickerDialog.svelte	json
 [
@@ -813,7 +691,7 @@
 	}
 ]
 
-=== 429 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	json
+=== 217 packages/svelte-lexical/src/lib/components/generic/colorpicker/MoveWrapper.svelte	json
 [
 	{
 		"code": 2307,
@@ -826,22 +704,10 @@
 			"line": 1,
 			"character": 51
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './helpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 41
-		},
-		"end": {
-			"line": 2,
-			"character": 55
-		}
 	}
 ]
 
-=== 1839 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	json
+=== 1388 packages/svelte-lexical/src/lib/components/generic/contextmenu/ContextMenu.svelte	json
 [
 	{
 		"code": 2307,
@@ -857,18 +723,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './contextMenuHelpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 9
-		},
-		"end": {
-			"line": 18,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@lexical/utils' or its corresponding type declarations.",
 		"start": {
 			"line": 19,
@@ -877,18 +731,6 @@
 		"end": {
 			"line": 19,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './typeAheadMenuHelpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 58
-		},
-		"end": {
-			"line": 20,
-			"character": 85
 		}
 	},
 	{
@@ -953,7 +795,7 @@
 	}
 ]
 
-=== 1299 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	json
+=== 850 packages/svelte-lexical/src/lib/components/generic/contextmenu/TypeAheadMenu.svelte	json
 [
 	{
 		"code": 2307,
@@ -965,30 +807,6 @@
 		"end": {
 			"line": 7,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './contextMenuHelpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 48
-		},
-		"end": {
-			"line": 8,
-			"character": 73
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './typeAheadMenuHelpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 9
-		},
-		"end": {
-			"line": 18,
-			"character": 36
 		}
 	},
 	{
@@ -1084,37 +902,11 @@
 	}
 ]
 
-=== 213 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 48
-		}
-	}
-]
+=== 3 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItem.svelte	json
+[]
 
-=== 213 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 36
-		},
-		"end": {
-			"line": 2,
-			"character": 48
-		}
-	}
-]
+=== 3 packages/svelte-lexical/src/lib/components/generic/dropdown/DropDownItems.svelte	json
+[]
 
 === 3 packages/svelte-lexical/src/lib/components/generic/input/FileInput.svelte	json
 []
@@ -1359,7 +1151,7 @@
 	}
 ]
 
-=== 641 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	json
+=== 231 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BlockFormatDropDown.svelte	json
 [
 	{
 		"code": 2307,
@@ -1372,34 +1164,10 @@
 			"line": 1,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 37
-		},
-		"end": {
-			"line": 5,
-			"character": 56
-		}
-	},
-	{
-		"code": 2469,
-		"message": "The '+' operator cannot be applied to type 'symbol'.",
-		"start": {
-			"line": 20,
-			"character": 44
-		},
-		"end": {
-			"line": 20,
-			"character": 54
-		}
 	}
 ]
 
-=== 893 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/BulletDropDrownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -1411,18 +1179,6 @@
 		"end": {
 			"line": 3,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 61
 		}
 	},
 	{
@@ -1436,22 +1192,10 @@
 			"line": 6,
 			"character": 65
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
 	}
 ]
 
-=== 893 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CheckDropDrownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -1463,18 +1207,6 @@
 		"end": {
 			"line": 3,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 61
 		}
 	},
 	{
@@ -1488,22 +1220,10 @@
 			"line": 6,
 			"character": 64
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
 	}
 ]
 
-=== 893 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/CodeDropDrownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -1519,18 +1239,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/commands/commands.js' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -1540,22 +1248,10 @@
 			"line": 6,
 			"character": 59
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
 	}
 ]
 
-=== 1111 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	json
+=== 679 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/HeadingDropDownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -1567,18 +1263,6 @@
 		"end": {
 			"line": 2,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 61
 		}
 	},
 	{
@@ -1604,22 +1288,10 @@
 			"line": 7,
 			"character": 62
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 26
-		},
-		"end": {
-			"line": 8,
-			"character": 43
-		}
 	}
 ]
 
-=== 893 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/NumberDropDrownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -1635,18 +1307,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/commands/commands.js' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -1656,35 +1316,11 @@
 			"line": 6,
 			"character": 67
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
 	}
 ]
 
-=== 893 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/ParagraphDropDownItem.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 61
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/core/composerContext.js' or its corresponding type declarations.",
@@ -1708,22 +1344,10 @@
 			"line": 6,
 			"character": 64
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
 	}
 ]
 
-=== 893 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/BlockFormatDropDown/QuoteDropDrownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -1739,18 +1363,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 42
-		},
-		"end": {
-			"line": 5,
-			"character": 61
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/commands/commands.js' or its corresponding type declarations.",
 		"start": {
 			"line": 6,
@@ -1760,22 +1372,10 @@
 			"line": 6,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
 	}
 ]
 
-=== 674 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	json
+=== 460 packages/svelte-lexical/src/lib/components/toolbar/BoldButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -1799,18 +1399,6 @@
 		"end": {
 			"line": 6,
 			"character": 59
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 42
 		}
 	}
 ]
@@ -1934,7 +1522,7 @@
 === 3 packages/svelte-lexical/src/lib/components/toolbar/Divider.svelte	json
 []
 
-=== 954 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	json
+=== 738 packages/svelte-lexical/src/lib/components/toolbar/DropDownAlign.svelte	json
 [
 	{
 		"code": 2307,
@@ -1970,18 +1558,6 @@
 		"end": {
 			"line": 9,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 26
-		},
-		"end": {
-			"line": 12,
-			"character": 42
 		}
 	}
 ]
@@ -2146,7 +1722,7 @@
 	}
 ]
 
-=== 684 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	json
+=== 468 packages/svelte-lexical/src/lib/components/toolbar/FontSizeEntry.svelte	json
 [
 	{
 		"code": 2307,
@@ -2171,22 +1747,10 @@
 			"line": 10,
 			"character": 47
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 26
-		},
-		"end": {
-			"line": 11,
-			"character": 42
-		}
 	}
 ]
 
-=== 652 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	json
+=== 438 packages/svelte-lexical/src/lib/components/toolbar/FormatCodeButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -2210,18 +1774,6 @@
 		"end": {
 			"line": 4,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 26
-		},
-		"end": {
-			"line": 5,
-			"character": 42
 		}
 	}
 ]
@@ -2366,7 +1918,7 @@
 	}
 ]
 
-=== 675 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/InsertLink.svelte	json
 [
 	{
 		"code": 2307,
@@ -2378,18 +1930,6 @@
 		"end": {
 			"line": 3,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 42
 		}
 	},
 	{
@@ -2406,7 +1946,7 @@
 	}
 ]
 
-=== 675 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/ItalicButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -2418,18 +1958,6 @@
 		"end": {
 			"line": 1,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 42
 		}
 	},
 	{
@@ -2446,7 +1974,7 @@
 	}
 ]
 
-=== 928 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	json
+=== 713 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/ClearFormattingDropDownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -2483,18 +2011,6 @@
 			"line": 3,
 			"character": 62
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 43
-		}
 	}
 ]
 
@@ -2526,7 +2042,7 @@
 	}
 ]
 
-=== 905 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	json
+=== 690 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/StrikethroughDropDownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -2563,22 +2079,10 @@
 			"line": 4,
 			"character": 45
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 43
-		}
 	}
 ]
 
-=== 928 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	json
+=== 713 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SubscriptDropDownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -2602,18 +2106,6 @@
 		"end": {
 			"line": 2,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 26
-		},
-		"end": {
-			"line": 5,
-			"character": 43
 		}
 	},
 	{
@@ -2630,7 +2122,7 @@
 	}
 ]
 
-=== 928 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	json
+=== 713 packages/svelte-lexical/src/lib/components/toolbar/MoreStylesDropDown/SuperscriptDropDownItem.svelte	json
 [
 	{
 		"code": 2307,
@@ -2654,18 +2146,6 @@
 		"end": {
 			"line": 2,
 			"character": 62
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 26
-		},
-		"end": {
-			"line": 5,
-			"character": 43
 		}
 	},
 	{
@@ -2746,7 +2226,7 @@
 	}
 ]
 
-=== 1339 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	json
+=== 1124 packages/svelte-lexical/src/lib/components/toolbar/ShortcutsPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -2798,18 +2278,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 54,
-			"character": 9
-		},
-		"end": {
-			"line": 54,
-			"character": 25
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/commands/updateFontSize.js' or its corresponding type declarations.",
 		"start": {
 			"line": 58,
@@ -2822,7 +2290,7 @@
 	}
 ]
 
-=== 3427 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	json
+=== 2726 packages/svelte-lexical/src/lib/components/toolbar/StateStoreRichTextUpdator.svelte	json
 [
 	{
 		"code": 2307,
@@ -2910,18 +2378,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './getSelectionInfo.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 30
-		},
-		"end": {
-			"line": 27,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@lexical/link' or its corresponding type declarations.",
 		"start": {
 			"line": 28,
@@ -2930,18 +2386,6 @@
 		"end": {
 			"line": 28,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ToolbarData.js' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 37
-		},
-		"end": {
-			"line": 29,
-			"character": 55
 		}
 	},
 	{
@@ -2966,18 +2410,6 @@
 		"end": {
 			"line": 59,
 			"character": 37
-		}
-	},
-	{
-		"code": 2322,
-		"message": "Type 'string | number | symbol' is not assignable to type 'string'.\n  Type 'number' is not assignable to type 'string'.",
-		"start": {
-			"line": 75,
-			"character": 6
-		},
-		"end": {
-			"line": 75,
-			"character": 16
 		}
 	},
 	{
@@ -3018,7 +2450,7 @@
 	}
 ]
 
-=== 675 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/StrikethroughButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -3030,18 +2462,6 @@
 		"end": {
 			"line": 3,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 42
 		}
 	},
 	{
@@ -3086,7 +2506,7 @@
 	}
 ]
 
-=== 675 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	json
+=== 461 packages/svelte-lexical/src/lib/components/toolbar/UnderlineButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -3098,18 +2518,6 @@
 		"end": {
 			"line": 3,
 			"character": 77
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './shortcuts.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 42
 		}
 	},
 	{
@@ -3558,7 +2966,7 @@
 	}
 ]
 
-=== 1475 packages/svelte-lexical/src/lib/core/Composer.svelte	json
+=== 808 packages/svelte-lexical/src/lib/core/Composer.svelte	json
 [
 	{
 		"code": 2307,
@@ -3582,42 +2990,6 @@
 		"end": {
 			"line": 31,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './initializeEditor.js' or its corresponding type declarations.",
-		"start": {
-			"line": 33,
-			"character": 33
-		},
-		"end": {
-			"line": 33,
-			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 38,
-			"character": 9
-		},
-		"end": {
-			"line": 38,
-			"character": 31
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './editorExtensions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 37
-		},
-		"end": {
-			"line": 40,
-			"character": 60
 		}
 	},
 	{
@@ -3646,7 +3018,7 @@
 	}
 ]
 
-=== 858 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	json
+=== 638 packages/svelte-lexical/src/lib/core/ContentEditable.svelte	json
 [
 	{
 		"code": 2882,
@@ -3673,18 +3045,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 48
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'currentIsEditable' implicitly has an 'any' type.",
 		"start": {
@@ -3698,7 +3058,7 @@
 	}
 ]
 
-=== 1400 packages/svelte-lexical/src/lib/core/Decorator.svelte	json
+=== 1178 packages/svelte-lexical/src/lib/core/Decorator.svelte	json
 [
 	{
 		"code": 2307,
@@ -3722,18 +3082,6 @@
 		"end": {
 			"line": 8,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 26
-		},
-		"end": {
-			"line": 10,
-			"character": 48
 		}
 	},
 	{
@@ -3886,33 +3234,8 @@
 	}
 ]
 
-=== 447 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../commands/commands.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 28
-		},
-		"end": {
-			"line": 3,
-			"character": 53
-		}
-	}
-]
+=== 3 packages/svelte-lexical/src/lib/core/plugins/AutoFocusPlugin.svelte	json
+[]
 
 === 216 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPlugin.svelte	json
 [
@@ -3930,7 +3253,7 @@
 	}
 ]
 
-=== 1857 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	json
+=== 1631 packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	json
 [
 	{
 		"code": 2307,
@@ -3990,18 +3313,6 @@
 		"end": {
 			"line": 22,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 26
-		},
-		"end": {
-			"line": 23,
-			"character": 52
 		}
 	},
 	{
@@ -4042,7 +3353,7 @@
 	}
 ]
 
-=== 1681 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	json
+=== 1010 packages/svelte-lexical/src/lib/core/plugins/BlockWithAlignableContents.svelte	json
 [
 	{
 		"code": 2307,
@@ -4054,18 +3365,6 @@
 		"end": {
 			"line": 3,
 			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './DecoratorBlockNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 62
-		},
-		"end": {
-			"line": 5,
-			"character": 87
 		}
 	},
 	{
@@ -4090,30 +3389,6 @@
 		"end": {
 			"line": 18,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 26
-		},
-		"end": {
-			"line": 20,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../nodeSelectionStore.js' or its corresponding type declarations.",
-		"start": {
-			"line": 24,
-			"character": 9
-		},
-		"end": {
-			"line": 24,
-			"character": 35
 		}
 	},
 	{
@@ -4142,7 +3417,7 @@
 	}
 ]
 
-=== 644 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	json
+=== 423 packages/svelte-lexical/src/lib/core/plugins/CheckListPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4167,22 +3442,10 @@
 			"line": 3,
 			"character": 49
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 26
-		},
-		"end": {
-			"line": 5,
-			"character": 49
-		}
 	}
 ]
 
-=== 2033 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	json
+=== 1355 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/CodeActionMenuPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4206,42 +3469,6 @@
 		"end": {
 			"line": 10,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 26
-		},
-		"end": {
-			"line": 12,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './components/PrettierLangOptions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 30
-		},
-		"end": {
-			"line": 16,
-			"character": 67
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 28
-		},
-		"end": {
-			"line": 17,
-			"character": 40
 		}
 	},
 	{
@@ -4306,7 +3533,7 @@
 	}
 ]
 
-=== 863 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	json
+=== 422 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	json
 [
 	{
 		"code": 2307,
@@ -4331,47 +3558,11 @@
 			"line": 6,
 			"character": 18
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 28
-		},
-		"end": {
-			"line": 9,
-			"character": 41
-		}
 	}
 ]
 
-=== 1086 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	json
+=== 631 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 26
-		},
-		"end": {
-			"line": 1,
-			"character": 58
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@lexical/code' or its corresponding type declarations.",
@@ -4407,22 +3598,10 @@
 			"line": 5,
 			"character": 39
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './PrettierLangOptions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 9
-		},
-		"end": {
-			"line": 10,
-			"character": 35
-		}
 	}
 ]
 
-=== 440 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	json
+=== 216 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeHighlightPrismPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4434,18 +3613,6 @@
 		"end": {
 			"line": 1,
 			"character": 56
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 26
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	}
 ]
@@ -4478,7 +3645,7 @@
 	}
 ]
 
-=== 2271 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	json
+=== 5309 packages/svelte-lexical/src/lib/core/plugins/ColumnsLayout/ColumnLayoutPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4490,18 +3657,6 @@
 		"end": {
 			"line": 1,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 26
-		},
-		"end": {
-			"line": 3,
-			"character": 52
 		}
 	},
 	{
@@ -4529,27 +3684,171 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './LayoutContainerNode.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'getParent' does not exist on type 'LayoutContainerNode'.",
 		"start": {
-			"line": 28,
-			"character": 9
+			"line": 59,
+			"character": 35
 		},
 		"end": {
-			"line": 28,
+			"line": 59,
+			"character": 44
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getFirstDescendant' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 66,
+			"character": 24
+		},
+		"end": {
+			"line": 66,
+			"character": 42
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getLastDescendant' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 67,
+			"character": 24
+		},
+		"end": {
+			"line": 67,
+			"character": 41
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'insertBefore' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 75,
+			"character": 24
+		},
+		"end": {
+			"line": 75,
+			"character": 36
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'insertAfter' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 77,
+			"character": 24
+		},
+		"end": {
+			"line": 77,
 			"character": 35
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './LayoutItemNode.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'isEmpty' does not exist on type 'LayoutItemNode'.",
 		"start": {
-			"line": 35,
-			"character": 9
+			"line": 87,
+			"character": 15
 		},
 		"end": {
-			"line": 35,
+			"line": 87,
+			"character": 22
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'append' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 88,
+			"character": 13
+		},
+		"end": {
+			"line": 88,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getParent' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 93,
+			"character": 26
+		},
+		"end": {
+			"line": 93,
+			"character": 35
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getChildren' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 95,
 			"character": 30
+		},
+		"end": {
+			"line": 95,
+			"character": 41
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'insertBefore' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 97,
+			"character": 15
+		},
+		"end": {
+			"line": 97,
+			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'remove' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 99,
+			"character": 13
+		},
+		"end": {
+			"line": 99,
+			"character": 19
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'append' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 142,
+			"character": 24
+		},
+		"end": {
+			"line": 142,
+			"character": 30
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'append' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 143,
+			"character": 39
+		},
+		"end": {
+			"line": 143,
+			"character": 45
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'selectStart' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 148,
+			"character": 22
+		},
+		"end": {
+			"line": 148,
+			"character": 33
 		}
 	},
 	{
@@ -4574,6 +3873,54 @@
 		"end": {
 			"line": 157,
 			"character": 27
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'append' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 173,
+			"character": 26
+		},
+		"end": {
+			"line": 173,
+			"character": 32
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'append' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 174,
+			"character": 41
+		},
+		"end": {
+			"line": 174,
+			"character": 47
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getChildAtIndex' does not exist on type 'LayoutContainerNode'.",
+		"start": {
+			"line": 179,
+			"character": 45
+		},
+		"end": {
+			"line": 179,
+			"character": 60
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'remove' does not exist on type 'LayoutItemNode'.",
+		"start": {
+			"line": 182,
+			"character": 29
+		},
+		"end": {
+			"line": 182,
+			"character": 35
 		}
 	},
 	{
@@ -4614,23 +3961,23 @@
 	}
 ]
 
-=== 229 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	json
+=== 206 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuItem.svelte	json
 [
 	{
-		"code": 2307,
-		"message": "Cannot find module './ComponentPickerOption.js' or its corresponding type declarations.",
+		"code": 2339,
+		"message": "Property 'ref' does not exist on type 'ComponentPickerOption'.",
 		"start": {
-			"line": 1,
-			"character": 43
+			"line": 25,
+			"character": 20
 		},
 		"end": {
-			"line": 1,
-			"character": 71
+			"line": 25,
+			"character": 23
 		}
 	}
 ]
 
-=== 2221 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	json
+=== 1601 packages/svelte-lexical/src/lib/core/plugins/ComponentPicker/ComponentPickerMenuPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4670,30 +4017,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './ComponentPickerOption.js' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 43
-		},
-		"end": {
-			"line": 26,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './getOptions.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 50
-		},
-		"end": {
-			"line": 27,
-			"character": 67
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/components/generic/contextmenu/typeAheadMenuHelpers.js' or its corresponding type declarations.",
 		"start": {
 			"line": 28,
@@ -4717,27 +4040,15 @@
 		}
 	},
 	{
-		"code": 7006,
-		"message": "Parameter 'option' implicitly has an 'any' type.",
+		"code": 2339,
+		"message": "Property 'key' does not exist on type 'ComponentPickerOption'.",
 		"start": {
-			"line": 53,
-			"character": 9
+			"line": 88,
+			"character": 46
 		},
 		"end": {
-			"line": 53,
-			"character": 15
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'keyword' implicitly has an 'any' type.",
-		"start": {
-			"line": 55,
-			"character": 32
-		},
-		"end": {
-			"line": 55,
-			"character": 39
+			"line": 88,
+			"character": 49
 		}
 	},
 	{
@@ -4754,7 +4065,7 @@
 	}
 ]
 
-=== 1073 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	json
+=== 637 packages/svelte-lexical/src/lib/core/plugins/HashtagPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4766,18 +4077,6 @@
 		"end": {
 			"line": 1,
 			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './HashtagNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 9
-		},
-		"end": {
-			"line": 5,
-			"character": 27
 		}
 	},
 	{
@@ -4803,22 +4102,10 @@
 			"line": 8,
 			"character": 46
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 9,
-			"character": 26
-		},
-		"end": {
-			"line": 9,
-			"character": 49
-		}
 	}
 ]
 
-=== 646 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	json
+=== 425 packages/svelte-lexical/src/lib/core/plugins/HistoryPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4843,22 +4130,10 @@
 			"line": 7,
 			"character": 44
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 26
-		},
-		"end": {
-			"line": 8,
-			"character": 49
-		}
 	}
 ]
 
-=== 649 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	json
+=== 424 packages/svelte-lexical/src/lib/core/plugins/HorizontalRuleComponent.svelte	json
 [
 	{
 		"code": 2307,
@@ -4883,22 +4158,10 @@
 			"line": 12,
 			"character": 18
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../nodeSelectionStore.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 9
-		},
-		"end": {
-			"line": 17,
-			"character": 35
-		}
 	}
 ]
 
-=== 1056 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	json
+=== 609 packages/svelte-lexical/src/lib/core/plugins/HorizontalRulePlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -4925,30 +4188,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './HorizontalRuleNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 9
-		},
-		"end": {
-			"line": 11,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 12,
-			"character": 26
-		},
-		"end": {
-			"line": 12,
-			"character": 49
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'type' implicitly has an 'any' type.",
 		"start": {
@@ -4962,20 +4201,8 @@
 	}
 ]
 
-=== 642 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	json
+=== 418 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorCollaborationPlugin.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 42
-		},
-		"end": {
-			"line": 4,
-			"character": 68
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@lexical/yjs' or its corresponding type declarations.",
@@ -5002,23 +4229,10 @@
 	}
 ]
 
-=== 227 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 42
-		},
-		"end": {
-			"line": 1,
-			"character": 68
-		}
-	}
-]
+=== 3 packages/svelte-lexical/src/lib/core/plugins/Image/CaptionEditorHistoryPlugin.svelte	json
+[]
 
-=== 2099 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	json
+=== 1430 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	json
 [
 	{
 		"code": 2882,
@@ -5054,42 +4268,6 @@
 		"end": {
 			"line": 28,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ImageNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 30,
-			"character": 44
-		},
-		"end": {
-			"line": 30,
-			"character": 60
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../nodeSelectionStore.js' or its corresponding type declarations.",
-		"start": {
-			"line": 34,
-			"character": 9
-		},
-		"end": {
-			"line": 34,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 43,
-			"character": 9
-		},
-		"end": {
-			"line": 43,
-			"character": 35
 		}
 	},
 	{
@@ -5142,7 +4320,7 @@
 	}
 ]
 
-=== 2742 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	json
+=== 2897 packages/svelte-lexical/src/lib/core/plugins/Image/ImagePlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -5169,30 +4347,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './ImageNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 45,
-			"character": 9
-		},
-		"end": {
-			"line": 45,
-			"character": 25
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 46,
-			"character": 26
-		},
-		"end": {
-			"line": 46,
-			"character": 52
-		}
-	},
-	{
 		"code": 7006,
 		"message": "Parameter 'payload' implicitly has an 'any' type.",
 		"start": {
@@ -5205,6 +4359,18 @@
 		}
 	},
 	{
+		"code": 2339,
+		"message": "Property 'getParentOrThrow' does not exist on type 'ImageNode'.",
+		"start": {
+			"line": 76,
+			"character": 43
+		},
+		"end": {
+			"line": 76,
+			"character": 59
+		}
+	},
+	{
 		"code": 7006,
 		"message": "Parameter 'event' implicitly has an 'any' type.",
 		"start": {
@@ -5238,6 +4404,30 @@
 		"end": {
 			"line": 100,
 			"character": 14
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'getKey' does not exist on type 'ImageNode'.",
+		"start": {
+			"line": 126,
+			"character": 20
+		},
+		"end": {
+			"line": 126,
+			"character": 26
+		}
+	},
+	{
+		"code": 2339,
+		"message": "Property 'remove' does not exist on type 'ImageNode'.",
+		"start": {
+			"line": 162,
+			"character": 11
+		},
+		"end": {
+			"line": 162,
+			"character": 17
 		}
 	},
 	{
@@ -5342,7 +4532,7 @@
 	}
 ]
 
-=== 1073 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	json
+=== 637 packages/svelte-lexical/src/lib/core/plugins/KeywordPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -5354,30 +4544,6 @@
 		"end": {
 			"line": 1,
 			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './KeywordNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 9
-		},
-		"end": {
-			"line": 6,
-			"character": 27
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 49
 		}
 	},
 	{
@@ -5406,7 +4572,7 @@
 	}
 ]
 
-=== 437 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	json
+=== 216 packages/svelte-lexical/src/lib/core/plugins/ListPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -5418,18 +4584,6 @@
 		"end": {
 			"line": 2,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 26
-		},
-		"end": {
-			"line": 3,
-			"character": 49
 		}
 	}
 ]
@@ -5474,7 +4628,7 @@
 	}
 ]
 
-=== 1637 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	json
+=== 1416 packages/svelte-lexical/src/lib/core/plugins/OnChangePlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -5498,18 +4652,6 @@
 		"end": {
 			"line": 2,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 49
 		}
 	},
 	{
@@ -5574,7 +4716,7 @@
 	}
 ]
 
-=== 858 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	json
+=== 637 packages/svelte-lexical/src/lib/core/plugins/PlaceHolder.svelte	json
 [
 	{
 		"code": 2307,
@@ -5602,18 +4744,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 26
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '@lexical/utils' or its corresponding type declarations.",
 		"start": {
 			"line": 5,
@@ -5626,7 +4756,7 @@
 	}
 ]
 
-=== 443 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	json
+=== 222 packages/svelte-lexical/src/lib/core/plugins/PlainTextPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -5639,22 +4769,10 @@
 			"line": 2,
 			"character": 55
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 26
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
 	}
 ]
 
-=== 442 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	json
+=== 221 packages/svelte-lexical/src/lib/core/plugins/RichTextPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -5667,38 +4785,13 @@
 			"line": 2,
 			"character": 53
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 49
-		}
 	}
 ]
 
-=== 224 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 39
-		},
-		"end": {
-			"line": 1,
-			"character": 62
-		}
-	}
-]
+=== 3 packages/svelte-lexical/src/lib/core/plugins/SharedHistoryPlugin.svelte	json
+[]
 
-=== 1417 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	json
+=== 1194 packages/svelte-lexical/src/lib/core/plugins/TabIndentationPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -5734,18 +4827,6 @@
 		"end": {
 			"line": 26,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 26
-		},
-		"end": {
-			"line": 27,
-			"character": 49
 		}
 	},
 	{
@@ -6034,7 +5115,7 @@
 	}
 ]
 
-=== 3407 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	json
+=== 2934 packages/svelte-lexical/src/lib/core/plugins/Table/TableHoverActionPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -6074,18 +5155,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module '../CodeBlock/CodeActionMenuPlugin/utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 28
-		},
-		"end": {
-			"line": 23,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/composerContext.js' or its corresponding type declarations.",
 		"start": {
 			"line": 24,
@@ -6106,18 +5175,6 @@
 		"end": {
 			"line": 27,
 			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../util/getThemeSelector.js' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 33
-		},
-		"end": {
-			"line": 28,
-			"character": 62
 		}
 	},
 	{
@@ -6282,20 +5339,8 @@
 	}
 ]
 
-=== 624 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	json
+=== 400 packages/svelte-lexical/src/lib/core/plugins/TreeView/CommandsLog.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 26
-		},
-		"end": {
-			"line": 2,
-			"character": 52
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'lexical' or its corresponding type declarations.",
@@ -6322,7 +5367,7 @@
 	}
 ]
 
-=== 2303 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	json
+=== 2077 packages/svelte-lexical/src/lib/core/plugins/TreeView/TreeView.svelte	json
 [
 	{
 		"code": 2307,
@@ -6409,18 +5454,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 31,
-			"character": 26
-		},
-		"end": {
-			"line": 31,
-			"character": 52
-		}
-	},
-	{
 		"code": 7031,
 		"message": "Binding element 'editorState' implicitly has an 'any' type.",
 		"start": {
@@ -6474,7 +5507,7 @@
 	}
 ]
 
-=== 1265 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	json
+=== 1048 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -6498,18 +5531,6 @@
 		"end": {
 			"line": 16,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './BlueskyNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 9
-		},
-		"end": {
-			"line": 21,
-			"character": 27
 		}
 	},
 	{
@@ -6578,7 +5599,7 @@
 	}
 ]
 
-=== 1093 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	json
+=== 419 packages/svelte-lexical/src/lib/core/plugins/collaboration/CollaborationPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -6590,42 +5611,6 @@
 		"end": {
 			"line": 3,
 			"character": 30
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './CollaborationContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 40
-		},
-		"end": {
-			"line": 5,
-			"character": 67
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../initializeEditor.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 44
-		},
-		"end": {
-			"line": 6,
-			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 26
-		},
-		"end": {
-			"line": 7,
-			"character": 52
 		}
 	},
 	{
@@ -6642,7 +5627,7 @@
 	}
 ]
 
-=== 3063 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	json
+=== 2836 packages/svelte-lexical/src/lib/core/plugins/collaboration/YjsCollaboration.svelte	json
 [
 	{
 		"code": 2307,
@@ -6714,18 +5699,6 @@
 		"end": {
 			"line": 23,
 			"character": 74
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../initializeEditor.js' or its corresponding type declarations.",
-		"start": {
-			"line": 25,
-			"character": 44
-		},
-		"end": {
-			"line": 25,
-			"character": 71
 		}
 	},
 	{
@@ -6918,7 +5891,7 @@
 	}
 ]
 
-=== 1771 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	json
+=== 1069 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditor.svelte	json
 [
 	{
 		"code": 2882,
@@ -6969,42 +5942,6 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module '../../../components/toolbar/getSelectionInfo.js' or its corresponding type declarations.",
-		"start": {
-			"line": 25,
-			"character": 30
-		},
-		"end": {
-			"line": 25,
-			"character": 79
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './setFloatingElemPositionForLinkEditor.js' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 53
-		},
-		"end": {
-			"line": 26,
-			"character": 96
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './url.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 28
-		},
-		"end": {
-			"line": 27,
-			"character": 38
-		}
-	},
-	{
 		"code": 7031,
 		"message": "Binding element 'editorState' implicitly has an 'any' type.",
 		"start": {
@@ -7018,7 +5955,7 @@
 	}
 ]
 
-=== 2447 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	json
+=== 1972 packages/svelte-lexical/src/lib/core/plugins/link/FloatingLinkEditorPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -7054,30 +5991,6 @@
 		"end": {
 			"line": 19,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../../components/toolbar/getSelectionInfo.js' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 30
-		},
-		"end": {
-			"line": 21,
-			"character": 79
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 26
-		},
-		"end": {
-			"line": 22,
-			"character": 52
 		}
 	},
 	{
@@ -7166,7 +6079,7 @@
 	}
 ]
 
-=== 1427 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	json
+=== 1201 packages/svelte-lexical/src/lib/core/plugins/link/LinkPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -7202,18 +6115,6 @@
 		"end": {
 			"line": 14,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../../composerContext.js' or its corresponding type declarations.",
-		"start": {
-			"line": 16,
-			"character": 26
-		},
-		"end": {
-			"line": 16,
-			"character": 52
 		}
 	},
 	{
@@ -7270,7 +6171,7 @@
 	}
 ]
 
-=== 1060 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	json
+=== 844 packages/svelte-lexical/src/lib/core/plugins/twitter/TwitterPlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -7294,18 +6195,6 @@
 		"end": {
 			"line": 12,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './TweetNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 63
-		},
-		"end": {
-			"line": 14,
-			"character": 79
 		}
 	},
 	{
@@ -7350,7 +6239,7 @@
 	}
 ]
 
-=== 1061 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	json
+=== 844 packages/svelte-lexical/src/lib/core/plugins/youtube/YoutubePlugin.svelte	json
 [
 	{
 		"code": 2307,
@@ -7374,18 +6263,6 @@
 		"end": {
 			"line": 12,
 			"character": 18
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './YouTubeNode.js' or its corresponding type declarations.",
-		"start": {
-			"line": 17,
-			"character": 9
-		},
-		"end": {
-			"line": 17,
-			"character": 27
 		}
 	},
 	{
@@ -7658,7 +6535,7 @@
 	}
 ]
 
-=== 8684 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	json
+=== 2883 packages/svelte-lexical/src/routes/RichTextToolbar.svelte	json
 [
 	{
 		"code": 2307,
@@ -7706,294 +6583,6 @@
 		"end": {
 			"line": 6,
 			"character": 109
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 9
-		},
-		"end": {
-			"line": 18,
-			"character": 26
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 19,
-			"character": 27
-		},
-		"end": {
-			"line": 19,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 20,
-			"character": 24
-		},
-		"end": {
-			"line": 20,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 21,
-			"character": 27
-		},
-		"end": {
-			"line": 21,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 22,
-			"character": 27
-		},
-		"end": {
-			"line": 22,
-			"character": 44
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 23,
-			"character": 29
-		},
-		"end": {
-			"line": 23,
-			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 24,
-			"character": 32
-		},
-		"end": {
-			"line": 24,
-			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 25,
-			"character": 36
-		},
-		"end": {
-			"line": 25,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 26,
-			"character": 33
-		},
-		"end": {
-			"line": 26,
-			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 27,
-			"character": 30
-		},
-		"end": {
-			"line": 27,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 28,
-			"character": 31
-		},
-		"end": {
-			"line": 28,
-			"character": 48
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 35
-		},
-		"end": {
-			"line": 29,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 30,
-			"character": 38
-		},
-		"end": {
-			"line": 30,
-			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 31,
-			"character": 36
-		},
-		"end": {
-			"line": 31,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 32,
-			"character": 36
-		},
-		"end": {
-			"line": 32,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 33,
-			"character": 36
-		},
-		"end": {
-			"line": 33,
-			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 34,
-			"character": 35
-		},
-		"end": {
-			"line": 34,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 35,
-			"character": 35
-		},
-		"end": {
-			"line": 35,
-			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 36,
-			"character": 24
-		},
-		"end": {
-			"line": 36,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 37,
-			"character": 34
-		},
-		"end": {
-			"line": 37,
-			"character": 51
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 38,
-			"character": 37
-		},
-		"end": {
-			"line": 38,
-			"character": 54
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 39,
-			"character": 40
-		},
-		"end": {
-			"line": 39,
-			"character": 57
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 40,
-			"character": 47
-		},
-		"end": {
-			"line": 40,
-			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../lib/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 41,
-			"character": 36
-		},
-		"end": {
-			"line": 41,
-			"character": 53
 		}
 	},
 	{
@@ -8078,42 +6667,6 @@
 		"end": {
 			"line": 48,
 			"character": 113
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'editor' implicitly has an 'any' type.",
-		"start": {
-			"line": 52,
-			"character": 22
-		},
-		"end": {
-			"line": 52,
-			"character": 28
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'activeEditor' implicitly has an 'any' type.",
-		"start": {
-			"line": 52,
-			"character": 30
-		},
-		"end": {
-			"line": 52,
-			"character": 42
-		}
-	},
-	{
-		"code": 7031,
-		"message": "Binding element 'blockType' implicitly has an 'any' type.",
-		"start": {
-			"line": 52,
-			"character": 44
-		},
-		"end": {
-			"line": 52,
-			"character": 53
 		}
 	}
 ]

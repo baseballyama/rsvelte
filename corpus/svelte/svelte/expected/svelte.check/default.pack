@@ -8524,7 +8524,7 @@
 === 3 packages/svelte/tests/runtime-runes/samples/typescript-non-null-expression/main.svelte	json
 []
 
-=== 909 packages/svelte/tests/runtime-runes/samples/typescript/main.svelte	json
+=== 693 packages/svelte/tests/runtime-runes/samples/typescript/main.svelte	json
 [
 	{
 		"code": 2420,
@@ -8551,27 +8551,15 @@
 		}
 	},
 	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
+		"code": 2440,
+		"message": "Import declaration conflicts with local declaration of 'Foo'.",
 		"start": {
 			"line": 58,
-			"character": 26
+			"character": 15
 		},
 		"end": {
 			"line": 58,
-			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types' or its corresponding type declarations.",
-		"start": {
-			"line": 59,
-			"character": 36
-		},
-		"end": {
-			"line": 59,
-			"character": 45
+			"character": 18
 		}
 	}
 ]
@@ -8995,11 +8983,11 @@
 === 3 packages/svelte/tests/sourcemaps/samples/each-block/input.svelte	json
 []
 
-=== 323 packages/svelte/tests/sourcemaps/samples/effects/input.svelte	json
+=== 344 packages/svelte/tests/sourcemaps/samples/effects/input.svelte	json
 [
 	{
-		"code": 2304,
-		"message": "Cannot find name 'foo'.",
+		"code": 7005,
+		"message": "Variable 'foo' implicitly has an 'any' type.",
 		"start": {
 			"line": 2,
 			"character": 2

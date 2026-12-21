@@ -114,9 +114,10 @@ impl CheckRequest<'_> {
     }
 }
 
-/// What an untyped JavaScript projection ends with: a `__rsvelte_javascript_export` of its own,
-/// which the projection's export reads before the global one.
-const UNTYPED: &str = "\n/** @template T @typedef {any} __rsvelte_javascript_export */\n";
+/// The projection of an untyped JavaScript document: an `any` export and no import, as
+/// TypeScript reads a JavaScript file it does not load, so nothing only the document imports is
+/// loaded either.
+const UNTYPED: &str = "export default /** @type {any} */ (0);\n";
 
 /// The precomputed mapper's store: each content-mapped document's projection by checked path,
 /// with those at the paths of `untyped` read as untyped JavaScript.
@@ -143,13 +144,10 @@ pub(super) fn store_json(
     };
     for ((file, text), path) in req.mapped_files.iter().zip(&req.files).zip(paths) {
         let Some(file) = file else { continue };
-        let untyped_text;
-        let text = if untyped.contains(path) {
-            untyped_text = format!("{text}{UNTYPED}");
-            untyped_text.as_str()
-        } else {
-            text
-        };
+        if untyped.contains(path) {
+            entry(path, [file.source.as_str(), UNTYPED, ".js"], &[], &[]);
+            continue;
+        }
         let strings = [file.source.as_str(), text, file.generated_extension];
         entry(path, strings, &file.mappings, &file.atoms);
     }
@@ -162,9 +160,8 @@ pub(super) fn store_json(
 }
 
 /// The store to read where the documents at the paths of `untyped` read as untyped JavaScript:
-/// `store` where no projection is among them, else one beside it whose projections of them make
-/// `__rsvelte_javascript_export` `any`, as an import of a JavaScript file TypeScript does not load
-/// is. The mapper reads a store once per options, so this one has a name of its own.
+/// `store` where no projection is among them, else one beside it whose projections of them are
+/// [`UNTYPED`]. The mapper reads a store once per options, so this one has a name of its own.
 pub(super) fn untyped_store(
     req: &CheckRequest<'_>,
     root: &Path,

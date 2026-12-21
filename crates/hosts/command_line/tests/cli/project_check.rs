@@ -31,14 +31,16 @@ impl Project {
 
     /// Each finding of the check: its file, code and message.
     fn findings(&self, processes: Option<usize>) -> Vec<(String, serde_json::Value, String)> {
-        self.findings_with(processes, None)
+        self.findings_with(processes, None, true)
     }
 
-    /// [`Self::findings`], with every request to a checker process appended to `log`.
+    /// [`Self::findings`], with every request to a checker process appended to `log`, and the
+    /// svelte check configured where `svelte` says.
     fn findings_with(
         &self,
         processes: Option<usize>,
         log: Option<&Path>,
+        svelte: bool,
     ) -> Vec<(String, serde_json::Value, String)> {
         let packages = NodePackages::locate();
         let (program, arguments) = packages.type_checker();
@@ -57,16 +59,18 @@ impl Project {
         if let Some(processes) = processes {
             tsc["processes"] = processes.into();
         }
-        let svelte = serde_json::json!({
-            "svelte": packages.package("svelte"),
-            "contentMapper": rsvelte_test_harness::content_mapper(),
-        });
-        let output = crate::rsvelte_dev(&self.0)
+        let mut command = crate::rsvelte_dev(&self.0);
+        command
             .arg("check")
-            .args(["--options", "typescript.check", &tsc.to_string()])
-            .args(["--options", "svelte.check", &svelte.to_string()])
-            .output()
-            .expect("run CLI");
+            .args(["--options", "typescript.check", &tsc.to_string()]);
+        if svelte {
+            let svelte = serde_json::json!({
+                "svelte": packages.package("svelte"),
+                "contentMapper": rsvelte_test_harness::content_mapper(),
+            });
+            command.args(["--options", "svelte.check", &svelte.to_string()]);
+        }
+        let output = command.output().expect("run CLI");
         let stdout = String::from_utf8(output.stdout).expect("UTF-8");
         assert!(
             matches!(output.status.code(), Some(0 | 1)),
@@ -429,6 +433,9 @@ fn a_javascript_component_reads_its_generics_and_hides_their_findings() {
     assert_eq!(
         project.check(),
         [
+            // The compiler's own diagnostics, which the check reports beside TypeScript's.
+            "src/G1.svelte TS\"state_referenced_locally\"",
+            "src/G2.svelte TS\"js_parse_error\"",
             "src/G2.svelte TS8008",
             "src/Use.svelte TS2322",
             "src/Use.svelte TS2322"
@@ -449,7 +456,9 @@ fn a_check_that_adds_nothing_to_the_project_checks_in_the_snapshot_that_lists_it
         ),
     ]);
     let log = project.0.join("requests");
-    let found: Vec<_> = (project.findings_with(None, Some(&log)).into_iter())
+    // svelte-check adds its shims to a project without components, so only a check without the
+    // svelte check adds nothing.
+    let found: Vec<_> = (project.findings_with(None, Some(&log), false).into_iter())
         .map(|(file, code, _)| format!("{file} TS{code}"))
         .collect();
     assert_eq!(found, ["src/a.ts TS2322", "src/b.ts TS2322"]);

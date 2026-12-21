@@ -4,7 +4,7 @@
 use oxc_allocator::ArenaBox;
 use oxc_ast::ast::{Expression, FormalParameters, ObjectPropertyKind, PropertyKind, Statement};
 use oxc_ast_visit::VisitMut;
-use oxc_span::{SPAN, Span};
+use oxc_span::{GetSpanMut, SPAN, Span};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Attribute, AttributeValue, Children, CompilerNodeIdentifier, CompilerSyntaxTree, Element,
@@ -83,15 +83,16 @@ pub(super) fn push_accessors<'o>(
     declarations.push(b.var(&get_id, get));
     declarations.push(b.var(&set_id, set));
     let setter = vec![b.statement(b.call(b.id(&set_id), [b.id("$$value")]))];
-    push_binding(b, parts, name, b.call(b.id(&get_id), []), setter);
+    push_binding(b, parts, (name, SPAN), b.call(b.id(&get_id), []), setter);
 }
 
-/// The target of a component's `bind:this`, which the client binds to the instance.
+/// The target of a component's `bind:this`, which the client binds to the instance; the last
+/// one written, as upstream keeps.
 pub(super) fn bind_this(
     attributes: &[Attribute],
     source_text: &str,
 ) -> Option<ExpressionIdentifier> {
-    attributes.iter().find_map(|a| match a.value {
+    attributes.iter().rev().find_map(|a| match a.value {
         AttributeValue::Bind(e) if a.name.text(source_text) == "this" => Some(e),
         _ => None,
     })
@@ -244,18 +245,27 @@ pub(super) enum Entry<'o> {
 pub(super) fn push_binding<'o>(
     b: &Builder<'o>,
     parts: &mut Vec<Entry<'o>>,
-    name: &str,
+    (name, key): (&str, Span),
     value: Expression<'o>,
     setter: Vec<Statement<'o>>,
 ) {
-    parts.push(Entry::Property(b.getter(name, value)));
-    parts.push(Entry::Property(b.accessor(
-        PropertyKind::Set,
-        name,
-        b.parameters(["$$value"]),
-        setter,
-    )));
+    let getter = b.getter(name, value);
+    let setter = b.accessor(PropertyKind::Set, name, b.parameters(["$$value"]), setter);
+    parts.push(Entry::Property(keyed_at(getter, key)));
+    parts.push(Entry::Property(keyed_at(setter, key)));
 }
+
+/// `property`, its key mapped to `span`: upstream maps a binding's accessors to the directive's
+/// name.
+pub(super) fn keyed_at(mut property: ObjectPropertyKind<'_>, span: Span) -> ObjectPropertyKind<'_> {
+    if let ObjectPropertyKind::ObjectProperty(property) = &mut property {
+        *property.key.span_mut() = span;
+    }
+    property
+}
+
+/// A snippet's name and where the source spells it.
+pub(super) type SnippetName<'t> = (&'t str, Span);
 
 /// The snippets a component holds, each declared by `declare`, and their names. Upstream
 /// declares them in a block, so that they can be props without clashing with the parent's names.
@@ -264,13 +274,16 @@ pub(super) fn child_snippets<'t, 'o>(
     javascript: &'t Tree,
     children: Children,
     mut declare: impl FnMut(&'t Snippet) -> Result<Statement<'o>, Diagnostic>,
-) -> Result<(Vec<Statement<'o>>, Vec<&'t str>), Diagnostic> {
+) -> Result<(Vec<Statement<'o>>, Vec<SnippetName<'t>>), Diagnostic> {
     let mut declarations = Vec::new();
     let mut names = Vec::new();
     for &child in tree.children(children) {
         if let NodeKind::Snippet(snippet) = &tree.node(child).kind {
             declarations.push(declare(snippet)?);
-            names.push(super::snippets::snippet_name(javascript, snippet));
+            names.push((
+                super::snippets::snippet_name(javascript, snippet),
+                super::snippets::snippet_name_span(javascript, snippet),
+            ));
         }
     }
     Ok((declarations, names))
@@ -323,13 +336,14 @@ impl DefaultSlot {
 pub(super) fn push_children<'s, 'o>(
     b: &Builder<'o>,
     parts: &mut Vec<Entry<'o>>,
-    snippets: &[&str],
+    snippets: &[(&str, Span)],
     slot_callbacks: impl Iterator<Item = Result<SlotCallback<'s, 'o>, Diagnostic>>,
     default: DefaultSlot,
 ) -> Result<(), Diagnostic> {
     let mut slots = Vec::new();
-    for &name in snippets {
-        parts.push(Entry::Property(b.init(name, b.id(name))));
+    for &(name, span) in snippets {
+        // Upstream's prop is the snippet's name as written.
+        parts.push(Entry::Property(b.init(name, b.id_at(name, span))));
         // So that a component that still renders slots finds the snippet.
         let slot = if name == "children" { "default" } else { name };
         slots.push(b.init(slot, b.boolean(true)));

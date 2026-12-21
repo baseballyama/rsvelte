@@ -70,7 +70,7 @@
 	}
 ]
 
-=== 997 src/lib/common/searching.svelte	json
+=== 788 src/lib/common/searching.svelte	json
 [
 	{
 		"code": 2307,
@@ -94,18 +94,6 @@
 		"end": {
 			"line": 3,
 			"character": 27
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './classes' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 35
-		},
-		"end": {
-			"line": 4,
-			"character": 46
 		}
 	},
 	{
@@ -134,21 +122,8 @@
 	}
 ]
 
-=== 212 src/lib/common/sorting.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './classes' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 35
-		},
-		"end": {
-			"line": 1,
-			"character": 46
-		}
-	}
-]
+=== 3 src/lib/common/sorting.svelte	json
+[]
 
 === 3 src/lib/devices/DeviceCard/DeviceRoutes/DeviceRouteAPI.svelte	json
 []

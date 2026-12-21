@@ -4,6 +4,7 @@
 //! `{…}` in content and in start tags.
 
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
+use rsvelte_kernel::source::positions::Span;
 
 use crate::markup_scanner::{Scanner, State, Token, matching_brace_end};
 
@@ -16,20 +17,37 @@ pub struct CheckedScripts<'a> {
     /// What it checks when svelte2tsx throws: the content of the first instance script, else of
     /// the first module script.
     pub content: Option<&'a str>,
+    /// The languages its `getLanguageAttribute` reads off the first instance script, else module
+    /// script, the first style and the first template: `lang`, else `type`, without `text/`.
+    pub languages: Languages<'a>,
+}
+
+/// The language each kind of root element names, when one does, and where the script's and the
+/// style's content is.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Languages<'a> {
+    pub script: Option<&'a str>,
+    pub style: Option<&'a str>,
+    pub template: Option<&'a str>,
+    pub script_content: Option<Span>,
+    pub style_content: Option<Span>,
 }
 
 /// The scripts svelte-check reads `text` by.
 #[must_use]
 pub fn checked_scripts(text: &str) -> CheckedScripts<'_> {
     let roots = root_nodes(text);
-    let scripts: Vec<&Node<'_>> = (roots.iter().enumerate())
-        .filter(|(index, node)| {
-            node.tag == Some("script")
-                && outside_control_flow(text, &roots, *index)
-                && outside_raw_markup_tag(text, &roots, *index)
-        })
-        .map(|(_, node)| node)
-        .collect();
+    let tags = |tag: &str| -> Vec<&Node<'_>> {
+        (roots.iter().enumerate())
+            .filter(|(index, node)| {
+                node.tag == Some(tag)
+                    && outside_control_flow(text, &roots, *index)
+                    && outside_raw_markup_tag(text, &roots, *index)
+            })
+            .map(|(_, node)| node)
+            .collect()
+    };
+    let scripts = tags("script");
     let module =
         |node: &Node<'_>| node.attribute("context") == Some("module") || node.has("module");
     let instance = scripts.iter().find(|node| !module(node));
@@ -37,9 +55,18 @@ pub fn checked_scripts(text: &str) -> CheckedScripts<'_> {
     let typescript = [instance, module].into_iter().flatten().any(|node| {
         rsvelte_markup_syntax::script_language::checked_as_typescript(|name| node.attribute(name))
     });
+    let style = tags("style").first().copied();
+    let script = instance.or(module);
     CheckedScripts {
         typescript,
-        content: instance.or(module).map(|node| node.content(text)),
+        content: script.map(|node| node.content(text)),
+        languages: Languages {
+            script: script.and_then(|node| node.language()),
+            style: style.and_then(Node::language),
+            template: tags("template").first().and_then(|node| node.language()),
+            script_content: script.map(|node| node.content_span()),
+            style_content: style.map(Node::content_span),
+        },
     }
 }
 
@@ -75,6 +102,19 @@ impl<'a> Node<'a> {
                 .filter(|_| value.len() >= 2)
                 .unwrap_or(value),
         )
+    }
+
+    /// `getLanguageAttribute`: `lang`, else `type`, without a leading `text/`; none when empty.
+    fn language(&self) -> Option<&'a str> {
+        let lang = (self.attribute("lang").filter(|lang| !lang.is_empty()))
+            .or_else(|| self.attribute("type"))?;
+        Some(lang.strip_prefix("text/").unwrap_or(lang)).filter(|lang| !lang.is_empty())
+    }
+
+    /// The span of [`Self::content`].
+    fn content_span(&self) -> Span {
+        let start = self.start_tag_end.unwrap_or(self.start);
+        Span::new(start as u32, self.end_tag_start.unwrap_or(self.end) as u32)
     }
 
     /// `transformToTagInfo`'s content: from the end of the start tag, else the start, to the end

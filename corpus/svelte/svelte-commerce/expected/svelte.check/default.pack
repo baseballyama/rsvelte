@@ -2382,20 +2382,8 @@
 	}
 ]
 
-=== 875 src/lib/components/home/slider.svelte	json
+=== 653 src/lib/components/home/slider.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ui/carousel/context' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 34
-		},
-		"end": {
-			"line": 2,
-			"character": 58
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module 'embla-carousel-auto-scroll' or its corresponding type declarations.",
@@ -4627,7 +4615,7 @@
 	}
 ]
 
-=== 424 src/lib/components/seo/product-list-schema.svelte	json
+=== 213 src/lib/components/seo/product-list-schema.svelte	json
 [
 	{
 		"code": 2307,
@@ -4639,18 +4627,6 @@
 		"end": {
 			"line": 1,
 			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './schema.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 50
-		},
-		"end": {
-			"line": 3,
-			"character": 63
 		}
 	}
 ]
@@ -5366,7 +5342,7 @@
 	}
 ]
 
-=== 867 src/lib/components/ui/carousel/carousel-content.svelte	json
+=== 655 src/lib/components/ui/carousel/carousel-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -5394,18 +5370,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 33
-		},
-		"end": {
-			"line": 4,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/utils/index.js' or its corresponding type declarations.",
 		"start": {
 			"line": 5,
@@ -5418,7 +5382,7 @@
 	}
 ]
 
-=== 646 src/lib/components/ui/carousel/carousel-item.svelte	json
+=== 434 src/lib/components/ui/carousel/carousel-item.svelte	json
 [
 	{
 		"code": 2307,
@@ -5434,18 +5398,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/utils/index.js' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -5458,7 +5410,7 @@
 	}
 ]
 
-=== 1094 src/lib/components/ui/carousel/carousel-next.svelte	json
+=== 882 src/lib/components/ui/carousel/carousel-next.svelte	json
 [
 	{
 		"code": 2307,
@@ -5486,18 +5438,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/utils/index.js' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -5522,7 +5462,7 @@
 	}
 ]
 
-=== 1094 src/lib/components/ui/carousel/carousel-previous.svelte	json
+=== 882 src/lib/components/ui/carousel/carousel-previous.svelte	json
 [
 	{
 		"code": 2307,
@@ -5550,18 +5490,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/core/utils/index.js' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -5586,20 +5514,8 @@
 	}
 ]
 
-=== 440 src/lib/components/ui/carousel/carousel.svelte	json
+=== 227 src/lib/components/ui/carousel/carousel.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 90
-		},
-		"end": {
-			"line": 1,
-			"character": 104
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/core/utils/index.js' or its corresponding type declarations.",
@@ -6086,7 +6002,7 @@
 	}
 ]
 
-=== 858 src/lib/components/ui/dialog/dialog-content.svelte	json
+=== 648 src/lib/components/ui/dialog/dialog-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -6110,18 +6026,6 @@
 		"end": {
 			"line": 2,
 			"character": 35
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 37
 		}
 	},
 	{
@@ -8066,7 +7970,7 @@
 	}
 ]
 
-=== 1024 src/lib/components/ui/range-calendar/range-calendar.svelte	json
+=== 817 src/lib/components/ui/range-calendar/range-calendar.svelte	json
 [
 	{
 		"code": 2307,
@@ -8078,18 +7982,6 @@
 		"end": {
 			"line": 1,
 			"character": 95
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 32
-		},
-		"end": {
-			"line": 2,
-			"character": 41
 		}
 	},
 	{
@@ -8238,7 +8130,7 @@
 	}
 ]
 
-=== 644 src/lib/components/ui/scroll-area/scroll-area.svelte	json
+=== 434 src/lib/components/ui/scroll-area/scroll-area.svelte	json
 [
 	{
 		"code": 2307,
@@ -8250,18 +8142,6 @@
 		"end": {
 			"line": 1,
 			"character": 79
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 27
-		},
-		"end": {
-			"line": 2,
-			"character": 39
 		}
 	},
 	{
@@ -9302,7 +9182,7 @@
 	}
 ]
 
-=== 884 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
+=== 669 src/lib/components/ui/sidebar/sidebar-provider.svelte	json
 [
 	{
 		"code": 2307,
@@ -9338,18 +9218,6 @@
 		"end": {
 			"line": 3,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 96
-		},
-		"end": {
-			"line": 5,
-			"character": 112
 		}
 	}
 ]
@@ -9462,7 +9330,7 @@
 	}
 ]
 
-=== 881 src/lib/components/ui/sidebar/sidebar.svelte	json
+=== 667 src/lib/components/ui/sidebar/sidebar.svelte	json
 [
 	{
 		"code": 2307,
@@ -9498,18 +9366,6 @@
 		"end": {
 			"line": 3,
 			"character": 46
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './constants.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 38
-		},
-		"end": {
-			"line": 5,
-			"character": 54
 		}
 	}
 ]
@@ -10295,47 +10151,10 @@
 	}
 ]
 
-=== 631 src/lib/theme/ThemeSections.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './sections/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 26
-		},
-		"end": {
-			"line": 1,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './sections/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 50
-		},
-		"end": {
-			"line": 2,
-			"character": 71
-		}
-	},
-	{
-		"code": 7006,
-		"message": "Parameter 'section' implicitly has an 'any' type.",
-		"start": {
-			"line": 15,
-			"character": 35
-		},
-		"end": {
-			"line": 15,
-			"character": 42
-		}
-	}
-]
+=== 3 src/lib/theme/ThemeSections.svelte	json
+[]
 
-=== 3168 src/lib/theme/default/DefaultHomepage.svelte	json
+=== 2946 src/lib/theme/default/DefaultHomepage.svelte	json
 [
 	{
 		"code": 2307,
@@ -10467,18 +10286,6 @@
 		"end": {
 			"line": 23,
 			"character": 75
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './page-inheritance.js' or its corresponding type declarations.",
-		"start": {
-			"line": 29,
-			"character": 8
-		},
-		"end": {
-			"line": 29,
-			"character": 31
 		}
 	},
 	{
@@ -10707,7 +10514,7 @@
 	}
 ]
 
-=== 649 src/lib/theme/lime/LimeHomepage.svelte	json
+=== 217 src/lib/theme/lime/LimeHomepage.svelte	json
 [
 	{
 		"code": 2307,
@@ -10719,30 +10526,6 @@
 		"end": {
 			"line": 1,
 			"character": 95
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../homepages.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 41
-		},
-		"end": {
-			"line": 3,
-			"character": 58
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../placeholder.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 47
 		}
 	}
 ]
@@ -10811,7 +10594,7 @@
 	}
 ]
 
-=== 2108 src/lib/theme/lime/LimeProductCard.svelte	json
+=== 1895 src/lib/theme/lime/LimeProductCard.svelte	json
 [
 	{
 		"code": 2307,
@@ -10858,18 +10641,6 @@
 		},
 		"end": {
 			"line": 4,
-			"character": 69
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 54
-		},
-		"end": {
-			"line": 5,
 			"character": 69
 		}
 	},
@@ -11030,7 +10801,7 @@
 	}
 ]
 
-=== 691 src/lib/theme/noor/NoorHomepage.svelte	json
+=== 256 src/lib/theme/noor/NoorHomepage.svelte	json
 [
 	{
 		"code": 2307,
@@ -11042,30 +10813,6 @@
 		"end": {
 			"line": 1,
 			"character": 80
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../sections/types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 50
-		},
-		"end": {
-			"line": 3,
-			"character": 72
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../homepages.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 41
-		},
-		"end": {
-			"line": 4,
-			"character": 58
 		}
 	}
 ]
@@ -11258,7 +11005,7 @@
 	}
 ]
 
-=== 878 src/lib/theme/organic/OrganicHomepage.svelte	json
+=== 661 src/lib/theme/organic/OrganicHomepage.svelte	json
 [
 	{
 		"code": 2307,
@@ -11295,22 +11042,10 @@
 			"line": 3,
 			"character": 64
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../placeholder.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 47
-		}
 	}
 ]
 
-=== 870 src/lib/theme/sections/banner.svelte	json
+=== 233 src/lib/theme/sections/banner.svelte	json
 [
 	{
 		"code": 2307,
@@ -11323,158 +11058,22 @@
 			"line": 1,
 			"character": 64
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../placeholder.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 28
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 27
-		},
-		"end": {
-			"line": 3,
-			"character": 39
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 37
-		},
-		"end": {
-			"line": 4,
-			"character": 49
-		}
 	}
 ]
 
-=== 423 src/lib/theme/sections/newsletter.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 22
-		},
-		"end": {
-			"line": 1,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	}
-]
+=== 3 src/lib/theme/sections/newsletter.svelte	json
+[]
 
-=== 423 src/lib/theme/sections/product-grid.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 22
-		},
-		"end": {
-			"line": 2,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
-	}
-]
+=== 3 src/lib/theme/sections/product-grid.svelte	json
+[]
 
-=== 423 src/lib/theme/sections/section-heading.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 22
-		},
-		"end": {
-			"line": 1,
-			"character": 34
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 37
-		},
-		"end": {
-			"line": 2,
-			"character": 49
-		}
-	}
-]
+=== 3 src/lib/theme/sections/section-heading.svelte	json
+[]
 
-=== 423 src/lib/theme/sections/tile-grid.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"character": 42
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 37
-		},
-		"end": {
-			"line": 3,
-			"character": 49
-		}
-	}
-]
+=== 3 src/lib/theme/sections/tile-grid.svelte	json
+[]
 
-=== 1122 src/lib/theme/wine/WineHomepage.svelte	json
+=== 903 src/lib/theme/wine/WineHomepage.svelte	json
 [
 	{
 		"code": 2307,
@@ -11522,18 +11121,6 @@
 		"end": {
 			"line": 31,
 			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../placeholder.js' or its corresponding type declarations.",
-		"start": {
-			"line": 32,
-			"character": 28
-		},
-		"end": {
-			"line": 32,
-			"character": 47
 		}
 	}
 ]

@@ -327,21 +327,8 @@
 === 3 sites/docs/src/lib/notifications/components/Toast.svelte	json
 []
 
-=== 237 sites/docs/src/packages/async-stack/_page/examples/await.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './comprehensive/notification-stack' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 27
-		},
-		"end": {
-			"line": 1,
-			"character": 63
-		}
-	}
-]
+=== 3 sites/docs/src/packages/async-stack/_page/examples/await.svelte	json
+[]
 
 === 424 sites/docs/src/packages/async-stack/_page/examples/comprehensive/Notification.svelte	json
 [
@@ -374,21 +361,8 @@
 === 3 sites/docs/src/packages/async-stack/_page/examples/comprehensive/NotificationPortal.svelte	json
 []
 
-=== 223 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './notification-stack' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 27
-		},
-		"end": {
-			"line": 1,
-			"character": 49
-		}
-	}
-]
+=== 3 sites/docs/src/packages/async-stack/_page/examples/comprehensive/usage.svelte	json
+[]
 
 === 226 sites/docs/src/packages/async-stack/_page/examples/interactive/InteractiveNotification.svelte	json
 [
@@ -440,21 +414,8 @@
 === 3 sites/docs/src/packages/async-stack/_page/examples/modal/ModalPortal.svelte	json
 []
 
-=== 216 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './modal-stack' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 43
-		}
-	}
-]
+=== 3 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	json
+[]
 
 === 418 sites/docs/src/packages/async-stack/_page/examples/toast/Toast.svelte	json
 [
@@ -484,20 +445,8 @@
 	}
 ]
 
-=== 769 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	json
+=== 562 sites/docs/src/packages/async-stack/_page/examples/toast/ToastPortal.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './toast' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 28
-		},
-		"end": {
-			"line": 4,
-			"character": 37
-		}
-	},
 	{
 		"code": 7006,
 		"message": "Parameter 'acc' implicitly has an 'any' type.",
@@ -536,21 +485,8 @@
 	}
 ]
 
-=== 210 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './toast' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 23
-		},
-		"end": {
-			"line": 1,
-			"character": 32
-		}
-	}
-]
+=== 3 sites/docs/src/packages/async-stack/_page/examples/toast/usage.svelte	json
+[]
 
 === 197 sites/docs/src/packages/async-stack/docs.md.svelte	json
 [

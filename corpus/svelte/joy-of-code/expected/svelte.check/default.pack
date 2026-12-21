@@ -111,21 +111,8 @@
 	}
 ]
 
-=== 220 posts/learn-svelte/examples/accordion.svelte	json
-[
-	{
-		"code": 2307,
-		"message": "Cannot find module './accordion/index' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 42
-		},
-		"end": {
-			"line": 1,
-			"character": 61
-		}
-	}
-]
+=== 3 posts/learn-svelte/examples/accordion.svelte	json
+[]
 
 === 3 posts/learn-svelte/examples/accordion/accordion-item.svelte	json
 []
@@ -564,7 +551,7 @@
 	}
 ]
 
-=== 689 src/lib/ui/header/header.svelte	json
+=== 481 src/lib/ui/header/header.svelte	json
 [
 	{
 		"code": 7016,
@@ -576,18 +563,6 @@
 		"end": {
 			"line": 1,
 			"character": 33
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './search' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 20
-		},
-		"end": {
-			"line": 2,
-			"character": 30
 		}
 	},
 	{
@@ -764,7 +739,7 @@
 === 3 src/lib/ui/header/search/search-icon.svelte	json
 []
 
-=== 1722 src/lib/ui/header/search/search.svelte	json
+=== 1514 src/lib/ui/header/search/search.svelte	json
 [
 	{
 		"code": 2307,
@@ -824,18 +799,6 @@
 		"end": {
 			"line": 7,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './search' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 29
-		},
-		"end": {
-			"line": 8,
-			"character": 39
 		}
 	},
 	{
