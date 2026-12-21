@@ -433,8 +433,8 @@ https://svelte.dev/e/unexpected_eof
 
 === 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/different-ts-service/different-ts-service.svelte	completion.txt
 
-=== 53 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
-Unexpected token
+=== 77 packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 0 packages/language-server/test/plugins/typescript/testfiles/diagnostics/unresolvedimport.svelte	completion.txt
@@ -599,16 +599,16 @@ https://svelte.dev/e/css_expected_identifier
 
 === 0 packages/svelte2tsx/repl/index.svelte	completion.txt
 
-=== 53 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
-Unexpected token
+=== 77 packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 0 packages/svelte2tsx/test/emitDts/samples/javascript-runes.v5/src/TestRunes.svelte	completion.txt
 
 === 0 packages/svelte2tsx/test/emitDts/samples/javascript/src/TestNoScript.svelte	completion.txt
 
-=== 53 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
-Unexpected token
+=== 77 packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 0 packages/svelte2tsx/test/emitDts/samples/typescript-imports-outside-lib-root.v5/src/Component.svelte	completion.txt
@@ -1360,8 +1360,8 @@ https://svelte.dev/e/js_parse_error
 Unexpected token
 https://svelte.dev/e/js_parse_error
 
-=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
-Unexpected token
+=== 77 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-const/input.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-export-doc/input.svelte	error.txt
@@ -1448,8 +1448,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes.v5/input.svelte	completion.txt
 
-=== 53 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
-Unexpected token
+=== 77 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	error.txt
+Missing initializer in const declaration
 https://svelte.dev/e/js_parse_error
 
 === 0 packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune.v5/+page.svelte	completion.txt

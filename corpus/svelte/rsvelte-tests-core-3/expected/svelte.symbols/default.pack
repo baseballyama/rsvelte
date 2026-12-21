@@ -3261,8 +3261,6 @@
 [{"name":"svelte:options","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":41}}},{"name":"p","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":8}}}]
 === 443 svelte_self_deprecated_2411/legacy_mode_does_not_deprecate_svelte_self/4d141851db28e8a2.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":5,"character":1},"end":{"line":5,"character":17}}},{"name":"p","containerName":"","range":{"start":{"line":7,"character":1},"end":{"line":7,"character":11}}},{"name":"svelte:self","containerName":"","range":{"start":{"line":8,"character":1},"end":{"line":8,"character":26}}}]
-=== 118 svelte_self_invalid_placement_message_2111/message_matches_official_wording/778ba59aae549673.svelte	symbols.json
-[{"name":"svelte:self","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":14}}}]
 === 223 svelte_self_meta_position_2039/a_plain_component_keeps_its_position/2a45ea1259bb2f73.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":52}}},{"name":"Input","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":1,"character":9}}}]
 === 119 svelte_self_meta_position_2039/position_follows_the_element_on_a_shared_line/e7db08871e4e25ba.svelte	symbols.json
