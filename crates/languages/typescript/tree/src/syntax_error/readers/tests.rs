@@ -19,9 +19,21 @@ fn throws(reader: Reader, text: &str) -> Option<bool> {
 }
 
 // What Prettier 3.10.1 does with each sample, with its `typescript` and `babel-ts` parsers.
-const SAMPLES: [(&str, bool, Option<bool>); 35] = [
+const SAMPLES: [(&str, bool, Option<bool>); 39] = [
     ("let x = 1;\nreturn x;", false, Some(false)),
     ("class A { x = await f(); }", false, Some(true)),
+    ("declare function f(a = 1): void;", false, Some(true)),
+    ("abstract class C { abstract a = 1; }", true, Some(true)),
+    (
+        "abstract class C { abstract accessor a = 1; }",
+        true,
+        Some(false),
+    ),
+    (
+        "abstract class C { abstract accessor = 1; }",
+        true,
+        Some(true),
+    ),
     ("class A { x = await (f()); }", false, Some(false)),
     ("function f(a?: number = 1) {}", false, Some(false)),
     ("function f(a?: number, b: number) {}", false, Some(false)),

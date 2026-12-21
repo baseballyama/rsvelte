@@ -120,7 +120,8 @@ pub(crate) fn is_type_only_element(element: &ClassElement<'_>) -> bool {
         ClassElement::PropertyDefinition(p) => {
             p.declare || p.r#type != PropertyDefinitionType::PropertyDefinition
         }
-        _ => false,
+        ClassElement::AccessorProperty(p) => p.r#type.is_abstract(),
+        ClassElement::StaticBlock(_) => false,
     }
 }
 

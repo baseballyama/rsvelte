@@ -116,6 +116,20 @@ pub(super) fn reserved(kind: AstKind<'_>, in_type: bool) -> Option<Stop> {
     ReservedWord::of(name).map(|word| Stop::at(span.start, Rejection::Reserved(word)))
 }
 
+/// An `await` that `kind` binds, which acorn reads in a module as the keyword: oxc reads an
+/// interface in a context of its own, where it is a name.
+pub(super) fn awaited(kind: AstKind<'_>) -> Option<Stop> {
+    let span = match kind {
+        AstKind::BindingIdentifier(it) if it.name == "await" => it.span,
+        AstKind::TSIndexSignatureName(it) if it.name == "await" => it.span,
+        _ => return None,
+    };
+    Some(Stop::at(
+        span.start,
+        Rejection::Reserved(ReservedWord::Await),
+    ))
+}
+
 /// The namespace the next part of `kind`'s dotted name declares.
 pub(super) fn dotted(kind: AstKind<'_>) -> Option<oxc_span::Span> {
     match kind {
