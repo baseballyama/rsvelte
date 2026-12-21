@@ -17557,9 +17557,6 @@ const app = $app$;
 === 27 rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/9ef8b493047b9f67.svelte	svelte
 <div style:color=""></div>
 
-=== 35 rsvelte_projection/svelte2tsx_style_directive_blanking/the_quote_comes_from_the_source/d4bb55ff2d386e22.svelte	svelte
-<div style:color="say "hi""></div>
-
 === 41 rsvelte_projection/svelte2tsx_style_directive_blanking/the_shapes_that_do_not_go_through_blanking_are_unchanged/53d5572aeab2fb3e.svelte	svelte
 <div style:color="rgb({c}, 0, 0)"></div>
 

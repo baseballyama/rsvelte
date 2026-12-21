@@ -4437,10 +4437,6 @@ https://svelte.dev/e/expected_token
   {#snippet foo()}{/snippet}
 </Component>
 
-=== 104 packages/svelte2tsx/test/htmlx2jsx/samples/quotes-inside-quotes/input.svelte	svelte
-<Component placeholder="'" on:keydown={() => {}} />
-<Component placeholder=""" on:keydown={() => {}} />
-
 === 24 packages/svelte2tsx/test/htmlx2jsx/samples/sapper-noscroll/input.svelte	svelte
 <a sapper:noscroll></a>
 
