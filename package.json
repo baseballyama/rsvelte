@@ -12,7 +12,7 @@
 	},
 	"devDependencies": {
 		"@changesets/cli": "3.2.0",
-		"@rsvelte/cli": "0.7.6",
+		"@rsvelte/cli": "0.5.0",
 		"@types/node": "26.6.12",
 		"knip": "6.56.2",
 		"oxfmt": "0.83.0",
