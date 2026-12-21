@@ -29,7 +29,7 @@ pub(crate) fn format(arguments: &[String]) -> ExitCode {
         }
     };
     oxfmt::cli::init_tracing();
-    oxfmt::cli::init_rayon(command.runtime_options.threads);
+    super::init_global_pool(command.runtime_options.threads);
     let result = oxfmt::cli::WalkRunner::new(command)
         .with_hosts(hosts())
         .run();
@@ -89,8 +89,8 @@ impl HostFormatter for Svelte {
         if let Some(name) = rsvelte_svelte_format::unported(&options) {
             return Err(unprinted(&format!("this `{name}` value")));
         }
-        // oxfmt runs a host on its own rayon workers, which neither catch a panic nor have the
-        // stack oxc's passes need for deeply nested text.
+        // oxfmt's workers do not catch a panic, and a thread outside them, such as a document API
+        // caller's, may lack the stack oxc's passes need for deeply nested text.
         let formatted = std::panic::catch_unwind(AssertUnwindSafe(|| {
             stack::for_text(source_text.len(), || {
                 rsvelte_svelte_format::format(source_text, &options)
