@@ -7,6 +7,8 @@ export interface Source {
 	checkout: string;
 	license?: { spdx: string; file: string };
 	excluded?: string;
+	/** The only tasks that run on the source, when it was made for them. */
+	tasks?: string[];
 }
 
 /** The generated part of a unit, stored as the attributes of its entry in inputs.pack. */
@@ -32,6 +34,8 @@ export interface UnitTable {
 
 export interface Unit extends UnitKey, UnitMeta {
 	src: string;
+	/** Its source's `tasks`. */
+	tasks?: string[];
 	sourceFile?: string;
 	ext: string;
 	table: UnitTable;

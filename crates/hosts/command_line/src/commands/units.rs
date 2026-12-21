@@ -69,12 +69,15 @@ fn relative(root: &Path, dir: &Path) -> String {
 /// root, so that adding a unit never changes which of the others are kept. The pick comes before
 /// a unit is read, so loading counts only the units measured.
 ///
+/// The corpus sources named in `without` are left out.
+///
 /// # Errors
 ///
 /// A root that is not a directory: its walk would find no units and look like an empty corpus.
 pub(crate) fn load(
     roots: &[&Path],
     every: u64,
+    without: &[String],
 ) -> Result<(Vec<Document>, Vec<PathBuf>, usize), String> {
     if let Some(root) = roots.iter().find(|root| !root.is_dir()) {
         return Err(format!("{}: not a directory", root.display()));
@@ -112,6 +115,9 @@ pub(crate) fn load(
         // Sources are below the canonical root.
         let canonical = rsvelte_kernel::source::paths::canonicalize(root).ok();
         for source in sources {
+            if without.contains(&source.name) {
+                continue;
+            }
             let base = (canonical.as_deref().into_iter())
                 .chain([*root])
                 .find(|base| source.dir.starts_with(base))
