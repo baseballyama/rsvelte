@@ -1,7 +1,9 @@
 //! An element or component: its call, with what svelte2tsx writes around it, and its children.
 
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_svelte_syntax::syntax_tree::{AttributeKind, AttributeValue, Part, Range};
+use rsvelte_svelte_syntax::syntax_tree::{
+    AttributeKind, AttributeValue, Component, Part, Range, TemplateNode,
+};
 use rsvelte_typescript_tree::{ExpressionIdentifier, node_span};
 
 use super::{Builder, Result, attributes, binding, directive, refuse, source_expression};
@@ -22,6 +24,30 @@ fn is_element(tag: &str) -> bool {
     ) || (tag.starts_with(|c: char| c.is_ascii_lowercase()) && !tag.starts_with("svelte:"))
 }
 
+/// Whether svelte2tsx constructs the element `tag` as a component, given whether its name
+/// refers to one.
+fn constructs(tag: &str, named_component: bool) -> bool {
+    named_component || matches!(tag, "svelte:component" | "svelte:self")
+}
+
+/// Each start tag of a component svelte2tsx constructs, in document order, with its name.
+#[must_use]
+pub fn component_tags(component: &Component, source: &str) -> Vec<(Span, Span)> {
+    let mut tags: Vec<(Span, Span)> = (component.nodes.iter())
+        .filter_map(|node| match node {
+            TemplateNode::Element {
+                name,
+                component: named,
+                start_tag,
+                ..
+            } if constructs(name.text(source), named.is_some()) => Some((*start_tag, *name)),
+            _ => None,
+        })
+        .collect();
+    tags.sort_unstable_by_key(|(tag, _)| tag.start_offset);
+    tags
+}
+
 impl Builder<'_> {
     pub(super) fn element(
         &mut self,
@@ -39,7 +65,7 @@ impl Builder<'_> {
             None if tag == "svelte:component" => Some(self.dynamic_component(name, attributes)?),
             component => component,
         };
-        let is_component = component.is_some() || tag == "svelte:self";
+        let is_component = constructs(tag, component.is_some());
         if !is_component && !is_element(tag) {
             return Err(refuse("svelte: elements", name));
         }

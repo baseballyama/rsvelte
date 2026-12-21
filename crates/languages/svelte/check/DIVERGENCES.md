@@ -274,3 +274,19 @@ at the pinned build of TypeScript 7. Item 185 of the
 
 - Test: `typecheck_types_a_named_import_of_a_javascript_component` in the command line crate's
   `tests/cli/typecheck_untyped.rs`.
+
+## An unknown slot name before a `let:`
+
+In `<Parent><div slot="nope" let:item>{item}</div></Parent>`, where `Parent` has no slot named
+`nope`, both tools report TS7053 at svelte2tsx's read `parent.$$slot_def["nope"]`. svelte2tsx maps
+the read's start to the last `let:` and its end to the closing quote of the slot's name. Where a
+finding's start maps after its end, svelte-check 4.7.8 swaps the two, so it reports TS7053 at that
+quote. rsvelte reports it at the last `let:`.
+
+TypeScript 7 maps a finding's ends itself and moves an end that maps before the start to the
+start, so rsvelte cannot swap them afterwards. Mapping the read's start to the quote would move
+TS18046 too: a component without slots reports that at the same read, at the last `let:` in both
+tools.
+
+- Test: `typecheck_reports_an_unknown_slot_name_before_a_let_at_the_let` in the command line
+  crate's `tests/cli/typecheck_slots.rs`.

@@ -3,7 +3,8 @@
 //! such a document where TypeScript would not load a JavaScript file; a probe asks whether the
 //! project's options would report it for a plain JavaScript file.
 
-use std::collections::HashSet;
+use std::collections::hash_map::Entry;
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
@@ -128,6 +129,63 @@ pub(super) fn modules(
     // A file that is not a module has no symbol to name it, so a relative import names it by path.
     Ok((modules.into_iter().zip(imports))
         .map(|(module, checked)| module.or_else(|| relative(&paths[file], &checked.import)))
+        .collect())
+}
+
+/// The JavaScript documents of packages among `external` that TypeScript finds only deeper than
+/// `depth`, its `maxNodeModuleJsDepth`, from the `roots` of `project`. An import of one is a level
+/// deeper than its importer, and TypeScript reads no import of a file it does not load. A document
+/// only files that are no documents import is not counted.
+pub(super) fn beyond_depth(
+    req: &CheckRequest<'_>,
+    (session, project): (&mut Session, &Project),
+    paths: &[PathBuf],
+    roots: &HashSet<&Path>,
+    (external, depth): (&HashSet<PathBuf>, u32),
+) -> Result<HashSet<PathBuf>, String> {
+    let index: HashMap<&Path, usize> = (paths.iter().enumerate())
+        .map(|(file, path)| (path.as_path(), file))
+        .collect();
+    let mut found: Vec<Option<u32>> = vec![None; paths.len()];
+    let mut queue = VecDeque::new();
+    for (file, path) in paths.iter().enumerate() {
+        if roots.contains(path.as_path()) && !external.contains(path) {
+            found[file] = Some(0);
+            queue.push_back(file);
+        }
+    }
+    let mut read: HashMap<usize, Vec<usize>> = HashMap::new();
+    while let Some(file) = queue.pop_front() {
+        let at = found[file].expect("a queued document has a depth");
+        if at > depth {
+            continue;
+        }
+        if let Entry::Vacant(slot) = read.entry(file) {
+            let imported = (modules(req, session, project, paths, file, true)?.into_iter())
+                .flatten()
+                .filter_map(|module| index.get(normalized(&module).as_path()).copied())
+                .collect();
+            slot.insert(imported);
+        }
+        for &next in &read[&file] {
+            let step = u32::from(external.contains(&paths[next]));
+            if found[next].is_none_or(|known| at + step < known) {
+                found[next] = Some(at + step);
+                if step == 0 {
+                    queue.push_front(next);
+                } else {
+                    queue.push_back(next);
+                }
+            }
+        }
+    }
+    Ok((external.iter())
+        .filter(|path| {
+            let file = index.get(path.as_path());
+            file.and_then(|&file| found[file])
+                .is_some_and(|at| at > depth)
+        })
+        .cloned()
         .collect())
 }
 

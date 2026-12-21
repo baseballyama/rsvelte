@@ -150,3 +150,34 @@ fn typecheck_reports_an_invalid_option_of_svelte_config() {
             .native(),
     );
 }
+
+/// The config's `warningFilter` drops the compiler's warnings it rejects, as `compile` does with
+/// it, read without running it. svelte-check 4.7.8 reports this line.
+#[test]
+fn typecheck_drops_the_warnings_the_warning_filter_of_svelte_config_rejects() {
+    let report = check(&[
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"types":[],"skipLibCheck":true},
+"include":["src"]}"#,
+        ),
+        (
+            "svelte.config.js",
+            "const ignored = ['css_unused_selector'];\nexport default { compilerOptions: { \
+             warningFilter: (w) => !w.code.startsWith('a11y') && !ignored.includes(w.code) } };\n",
+        ),
+        (
+            "src/A.svelte",
+            "<script lang=\"ts\">\n\tlet { n }: { n: number } = $props();\n\tconst m = n;\n\
+             </script>\n<img src=\"x.png\">\n<p class=\"a\">{m}</p>\n<style>\n\t.b { color: red; \
+             }\n</style>\n",
+        ),
+    ]);
+    assert_eq!(
+        report,
+        "src/A.svelte(3,12): warning state_referenced_locally: This reference only captures the \
+         initial value of `n`. Did you mean to reference it inside a closure instead?\n\
+         https://svelte.dev/e/state_referenced_locally\n"
+            .native(),
+    );
+}

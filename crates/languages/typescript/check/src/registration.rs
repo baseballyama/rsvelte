@@ -63,6 +63,7 @@ pub fn register(registry: &mut Registry) {
             hidden: Vec::new(),
             drops_unmapped: false,
             inserted,
+            component_tags: Vec::new(),
         })))
     });
 }
