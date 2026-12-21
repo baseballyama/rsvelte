@@ -4,6 +4,7 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use rsvelte_kernel::performance::stack;
 use rsvelte_plugin_interface::{Extension, Selection};
 
 use crate::commands::typecheck;
@@ -195,6 +196,16 @@ fn print_help(positional: &[&str], flag: bool) -> ExitCode {
     };
     print!("{guide}");
     ExitCode::SUCCESS
+}
+
+/// Builds rayon's global pool, where oxfmt and oxlint run each file, with workers deep enough for
+/// [`stack::for_text`]. The first call in a process wins, as `rsvelte format lint` calls it twice.
+fn init_global_pool(threads: Option<usize>) {
+    static BUILT: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    BUILT.get_or_init(|| {
+        let pool = stack::pool(threads).build_global();
+        pool.expect("nothing else builds rayon's global pool");
+    });
 }
 
 #[cfg(test)]

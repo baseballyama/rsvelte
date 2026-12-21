@@ -128,7 +128,7 @@ pub(crate) fn print_component(
 /// The component as the plugin reads it, as
 /// [`rsvelte_svelte_syntax::parsed_reading_scripts_as_typescript`] does.
 pub(crate) fn parsed(source_text: &str) -> Result<Component, Diagnostic> {
-    rsvelte_svelte_syntax::parse::parse_reading_scripts_as_typescript(source_text)
+    rsvelte_svelte_syntax::parse::parse_for_formatter(source_text)
 }
 
 /// `guessEndOfLine`: the first line ending decides.
