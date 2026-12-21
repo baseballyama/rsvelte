@@ -158,10 +158,11 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
             };
             let member = match &property.key {
                 PropertyKey::StaticIdentifier(key) => {
+                    // Upstream reads the key as written.
                     if self.hooks.reads_props(&value, &key.name) {
-                        b.member(b.id("$$props"), &key.name)
+                        b.member_at(b.id("$$props"), &key.name, key.span)
                     } else {
-                        b.member(object, &key.name)
+                        b.member_at(object, &key.name, key.span)
                     }
                 }
                 key => {
