@@ -8,7 +8,8 @@ use crate::typecheck::{Native, Project, link, text, typecheck_config, typescript
 /// A JavaScript component is untyped where TypeScript reads JavaScript as untyped: each import of
 /// it reports TS7016, from a component or a script and through a package or a relative path, and
 /// one only a package's import reaches is not checked. The expected lines are svelte-check
-/// 4.7.8's.
+/// 4.7.8's, but for the compiler's error, which oxc words and places as its own parser does where
+/// svelte-check reports acorn's "Complex binding patterns require an initialization value" at 2:11.
 #[test]
 fn typecheck_reads_a_javascript_component_as_untyped_javascript() {
     let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
@@ -56,13 +57,15 @@ fn typecheck_reads_a_javascript_component_as_untyped_javascript() {
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         format!(
-            "src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
+            "src/Annotated.svelte(2,6): error js_parse_error: Missing initializer in destructuring \
+             declaration\nhttps://svelte.dev/e/js_parse_error\n\
+             src/Annotated.svelte(2,12): error TS8008: Type aliases can only be used in \
              TypeScript files.\n\
              src/DepPage.svelte(2,24): {}\n\
              src/Page.svelte(2,24): {}\n\
              src/use.ts(1,19): {}\n\
              src/use.ts(2,20): {}\n\
-             \nFound 5 errors in 4 files.\n",
+             \nFound 6 errors in 4 files.\n",
             untyped("dep/src/Annotated.svelte", &dep),
             untyped("./Annotated.svelte", &local),
             untyped("./Annotated.svelte", &local),
@@ -261,7 +264,7 @@ fn typecheck_reads_a_package_component_it_does_not_check_as_untyped() {
 /// A named or namespace import of a JavaScript component keeps the types of its generated text,
 /// where svelte-check 4.7.8 reports only the two TS7016 lines: TypeScript 7 types every file
 /// a content mapper maps (`DIVERGENCES.md`, "A named import of a JavaScript component without
-/// `allowJs`").
+/// `allowJs`"). A name the component does not export is not reported at its import.
 #[test]
 fn typecheck_types_a_named_import_of_a_javascript_component() {
     let config = typecheck_config(&rsvelte_test_harness::svelte_content_mapper());
@@ -297,15 +300,13 @@ fn typecheck_types_a_named_import_of_a_javascript_component() {
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         format!(
-            "src/use.ts(1,16): error TS2614: Module '\"./X.svelte\"' has no exported member 'q'. \
-             Did you mean to use 'import q from \"./X.svelte\"' instead?\n\
-             src/use.ts(1,25): {untyped}\n\
+            "src/use.ts(1,25): {untyped}\n\
              src/use.ts(2,21): {untyped}\n\
              src/use.ts(3,60): error TS2322: Type 'number' is not assignable to type 'string'.\n\
              src/use.ts(3,63): error TS2322: Type 'number' is not assignable to type 'string'.\n\
              src/use.ts(3,72): error TS2339: Property 'q' does not exist on type \
              'typeof import(\"{component}\")'.\n\
-             \nFound 6 errors in 1 file.\n"
+             \nFound 5 errors in 1 file.\n"
         )
         .native()
     );

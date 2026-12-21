@@ -1,8 +1,8 @@
 //! The modules a script names, which the checker resolves.
 
 use oxc_ast::ast::{
-    ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration, ImportExpression,
-    Program, StringLiteral,
+    ExportAllDeclaration, ExportFromDeclaration, Expression, ImportDeclaration,
+    ImportDeclarationSpecifier, ImportExpression, Program, StringLiteral,
 };
 use oxc_ast_visit::{Visit, walk};
 use rsvelte_typescript_tree::node_span;
@@ -21,13 +21,14 @@ pub fn imports(program: &Program<'_>) -> Vec<Import> {
 struct Specifiers(Vec<Import>);
 
 impl Specifiers {
-    fn push(&mut self, source: &StringLiteral<'_>, names: Vec<String>) {
+    fn push(&mut self, source: &StringLiteral<'_>, (names, imported): (Vec<String>, Vec<String>)) {
         // A specifier with a lone surrogate names no file.
         if let Some(specifier) = source.value.as_str() {
             self.0.push(Import {
                 at: node_span(source),
                 specifier: specifier.to_owned(),
                 names,
+                imported,
             });
         }
     }
@@ -35,23 +36,32 @@ impl Specifiers {
 
 impl<'a> Visit<'a> for Specifiers {
     fn visit_import_declaration(&mut self, it: &ImportDeclaration<'a>) {
-        let names = (it.specifiers.iter().flatten())
+        let specifiers = it.specifiers.iter().flatten();
+        let names = (specifiers.clone())
             .map(|specifier| specifier.local().name.as_str().to_owned())
             .collect();
-        self.push(&it.source, names);
+        let imported = (specifiers.filter_map(|specifier| match specifier {
+            ImportDeclarationSpecifier::ImportSpecifier(specifier) => {
+                Some(specifier.imported.name())
+            }
+            _ => None,
+        }))
+        .map(|name| name.as_str().to_owned())
+        .collect();
+        self.push(&it.source, (names, imported));
     }
 
     fn visit_export_from_declaration(&mut self, it: &ExportFromDeclaration<'a>) {
-        self.push(&it.source, Vec::new());
+        self.push(&it.source, Default::default());
     }
 
     fn visit_export_all_declaration(&mut self, it: &ExportAllDeclaration<'a>) {
-        self.push(&it.source, Vec::new());
+        self.push(&it.source, Default::default());
     }
 
     fn visit_import_expression(&mut self, it: &ImportExpression<'a>) {
         if let Expression::StringLiteral(source) = &it.source {
-            self.push(source, Vec::new());
+            self.push(source, Default::default());
         }
         walk::walk_import_expression(self, it);
     }

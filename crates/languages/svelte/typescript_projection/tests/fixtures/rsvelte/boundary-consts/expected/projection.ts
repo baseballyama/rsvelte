@@ -43,7 +43,8 @@ function $$render() {
       const double = test * 2;
       const { a, b: [c] } = o;
       {
-        new (__rsvelte_component(Flaky))(__rsvelte_internals(), {
+        new (__rsvelte_component(Flaky))({
+          target: __rsvelte_target(),
           props: {},
         });
       }

@@ -2,7 +2,7 @@
 //! fills when its parent element is a component, and as a property otherwise.
 
 use crate::typecheck::Native;
-use crate::typecheck_events::check;
+use crate::typecheck_events::{check, slot_deprecated};
 
 /// A parent component, a leaf, and each place a leaf with `slot` can be.
 const PLACES: &[(&str, &str)] = &[
@@ -51,13 +51,18 @@ const PLACES: &[(&str, &str)] = &[
 /// svelte2tsx drops a text `slot` when the nearest element around it is a component, through
 /// blocks and on a component as on an element. Inside a snippet, a plain element, or with an
 /// expression or more than one part, `slot` stays a property. svelte-check 4.7.8 reports these
-/// ten lines.
+/// lines, the compiler's first, which rejects the expression.
 #[test]
 fn typecheck_passes_slot_as_a_property_only_outside_a_component() {
     let report = check(PLACES);
     assert_eq!(
         report,
-        "src/App.svelte(7,7): error TS2353: Object literal may only specify known properties, \
+        [
+            slot_deprecated("src/Parent.svelte(4,1)"),
+            slot_deprecated("src/Parent.svelte(5,1)"),
+            "src/App.svelte(11,25): error slot_attribute_invalid: slot attribute must be a \
+         static value\nhttps://svelte.dev/e/slot_attribute_invalid\n\
+         src/App.svelte(7,7): error TS2353: Object literal may only specify known properties, \
         and '\"slot\"' does not exist in type '$$ComponentProps'.\n\
          src/App.svelte(9,30): error TS2353: Object literal may only specify known properties, \
          and '\"slot\"' does not exist in type '$$ComponentProps'.\n\
@@ -79,7 +84,9 @@ fn typecheck_passes_slot_as_a_property_only_outside_a_component() {
          and '\"slot\"' does not exist in type '$$ComponentProps'.\n\
          src/App.svelte(17,54): error TS2353: Object literal may only specify known properties, \
          and '\"slot\"' does not exist in type '$$ComponentProps'.\n\
-         \nFound 10 errors in 1 file.\n"
-            .native(),
+         \nFound 11 errors in 1 file.\n"
+                .native(),
+        ]
+        .concat(),
     );
 }

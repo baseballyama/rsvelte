@@ -244,14 +244,26 @@ A bare trailing `export` or `import` is such a script, and so is an `import` ins
   `typecheck_declares_no_global_for_a_rejected_component_s_script` in the command line crate's
   `tests/cli/typecheck_rejected.rs`.
 
+## A regular expression that runs to the end of a script line
+
+In `if (1) { /abc } let { n }: { n: number } = $props();`, the regular expression runs to the end
+of the line. Both tools report the compiler's `js_parse_error` at the `/`. Then svelte-check 4.7.8
+reads text with svelte2tsx's ignore markers inside the literal. It reports TS1161 at the end of
+the line, TS2304 `Cannot find name 'Ωignore_endΩ'` and two arithmetic errors. It also reports
+TS2304 for `n` in the markup and TS2306 at an import of the component.
+
+rsvelte reads the script as written: TS1161 at the `/`, and the component's props at an import.
+Matching the markers would take text-level svelte2tsx compatibility, which is a non-goal.
+
 ## A named import of a JavaScript component without `allowJs`
 
 Without `allowJs`, svelte-check 4.7.8 reads a JavaScript component as a `.js` file that TypeScript
 does not load. Each import of it reports TS7016, and every name it imports is `any`. rsvelte reports
 the same TS7016 and types the default import as `any` (`untyped.rs` in the TypeScript check
 crate's `src/check/run/`). A named or namespace import keeps the types of the component's generated
-text. So a use of such a name can report an error that svelte-check does not, and an import of a
-name the component does not export reports TS2614 or TS2339.
+text. So a use of such a name can report an error that svelte-check does not, and a namespace
+read of a name the component does not export reports TS2339. rsvelte drops the TS2305, TS2614 or
+TS2724 of a named import such a component does not export, as TypeScript does for an `any` module.
 
 rsvelte cannot make these names `any` from outside. TypeScript 7 loads and types every file a
 content mapper maps, whatever the extension of its generated text, and `allowJs` does not change
@@ -262,3 +274,19 @@ at the pinned build of TypeScript 7. Item 185 of the
 
 - Test: `typecheck_types_a_named_import_of_a_javascript_component` in the command line crate's
   `tests/cli/typecheck_untyped.rs`.
+
+## An unknown slot name before a `let:`
+
+In `<Parent><div slot="nope" let:item>{item}</div></Parent>`, where `Parent` has no slot named
+`nope`, both tools report TS7053 at svelte2tsx's read `parent.$$slot_def["nope"]`. svelte2tsx maps
+the read's start to the last `let:` and its end to the closing quote of the slot's name. Where a
+finding's start maps after its end, svelte-check 4.7.8 swaps the two, so it reports TS7053 at that
+quote. rsvelte reports it at the last `let:`.
+
+TypeScript 7 maps a finding's ends itself and moves an end that maps before the start to the
+start, so rsvelte cannot swap them afterwards. Mapping the read's start to the quote would move
+TS18046 too: a component without slots reports that at the same read, at the last `let:` in both
+tools.
+
+- Test: `typecheck_reports_an_unknown_slot_name_before_a_let_at_the_let` in the command line
+  crate's `tests/cli/typecheck_slots.rs`.

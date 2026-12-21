@@ -14888,7 +14888,7 @@
 	}
 ]
 
-=== 1718 src/lib/components/popovers/popover-09.svelte	json
+=== 1503 src/lib/components/popovers/popover-09.svelte	json
 [
 	{
 		"code": 2307,
@@ -14948,18 +14948,6 @@
 		"end": {
 			"line": 8,
 			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ui/popover' or its corresponding type declarations.",
-		"start": {
-			"line": 10,
-			"character": 57
-		},
-		"end": {
-			"line": 10,
-			"character": 72
 		}
 	},
 	{
@@ -26238,7 +26226,7 @@
 	}
 ]
 
-=== 692 src/lib/components/ui/data-table/flex-render.svelte	json
+=== 471 src/lib/components/ui/data-table/flex-render.svelte	json
 [
 	{
 		"code": 2307,
@@ -26250,18 +26238,6 @@
 		"end": {
 			"line": 1,
 			"character": 90
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './render-helpers.js' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 60
-		},
-		"end": {
-			"line": 11,
-			"character": 81
 		}
 	},
 	{

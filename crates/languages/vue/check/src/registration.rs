@@ -40,6 +40,7 @@ pub fn register(reg: &mut Registry, config: &Configuration) {
         tsc: config.check.as_ref().map(|c| c.tsc.clone()),
         stand_in: None,
         imported: None,
+        languages: false,
     });
     let env = config
         .check
@@ -65,6 +66,7 @@ fn typescript_env(vue: &std::path::Path) -> TypeScriptEnv {
         replaced: Vec::new(),
         script_modules: Vec::new(),
         notes: Vec::new(),
+        javascript: Vec::new(),
         paths: vec![
             ("vue".to_owned(), vue.join("dist/vue.d.mts")),
             (
@@ -107,6 +109,7 @@ fn typescript_view(
                 hidden: Vec::new(),
                 drops_unmapped: false,
                 inserted: Vec::new(),
+                component_tags: Vec::new(),
             })))
         }
     }

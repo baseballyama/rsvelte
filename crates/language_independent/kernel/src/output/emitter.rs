@@ -304,9 +304,14 @@ impl Emitter {
             mut prev_source_text_column,
         ) = (1u32, 0i64, 0i64, 0i64);
         let mut first_in_line = true;
+        // The compilers read a file without its byte order mark, so line 1 counts from after it.
+        let mark = u32::from(source_text.starts_with('\u{feff}'));
         self.points(|generated, original, line| {
             let (g_line, g_column) = generated_cursor.line_column(generated);
-            let (s_line, s_column) = source_cursor.line_column(original);
+            let (s_line, mut s_column) = source_cursor.line_column(original);
+            if s_line == 1 {
+                s_column = s_column.saturating_sub(mark);
+            }
             while prev_gen_line < g_line {
                 json.push(';');
                 prev_gen_line += 1;

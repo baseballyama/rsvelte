@@ -1,5 +1,5 @@
 # rsvelte pack 1
-=== 1283 src/lib/components/AiSettingsView.svelte	json
+=== 1072 src/lib/components/AiSettingsView.svelte	json
 [
 	{
 		"code": 2307,
@@ -23,18 +23,6 @@
 		"end": {
 			"line": 2,
 			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/switch' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 24
-		},
-		"end": {
-			"line": 3,
-			"character": 37
 		}
 	},
 	{
@@ -219,7 +207,7 @@
 	}
 ]
 
-=== 1992 src/lib/components/ClipboardHistoryView.svelte	json
+=== 1557 src/lib/components/ClipboardHistoryView.svelte	json
 [
 	{
 		"code": 2307,
@@ -283,30 +271,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './ui/select' or its corresponding type declarations.",
-		"start": {
-			"line": 8,
-			"character": 25
-		},
-		"end": {
-			"line": 8,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './nodes/shared/actions' or its corresponding type declarations.",
-		"start": {
-			"line": 15,
-			"character": 39
-		},
-		"end": {
-			"line": 15,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/assets/command-clipboard-history-1616x16@2x.png?inline' or its corresponding type declarations.",
 		"start": {
 			"line": 16,
@@ -331,7 +295,7 @@
 	}
 ]
 
-=== 1542 src/lib/components/CommandDeeplinkConfirm.svelte	json
+=== 1331 src/lib/components/CommandDeeplinkConfirm.svelte	json
 [
 	{
 		"code": 2307,
@@ -343,18 +307,6 @@
 		"end": {
 			"line": 1,
 			"character": 50
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/button' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 24
-		},
-		"end": {
-			"line": 2,
-			"character": 37
 		}
 	},
 	{
@@ -419,7 +371,7 @@
 	}
 ]
 
-=== 2281 src/lib/components/Extensions.svelte	json
+=== 2057 src/lib/components/Extensions.svelte	json
 [
 	{
 		"code": 2307,
@@ -519,18 +471,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './nodes/shared/actions' or its corresponding type declarations.",
-		"start": {
-			"line": 18,
-			"character": 39
-		},
-		"end": {
-			"line": 18,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/assets/command-store-1616x16@2x.png?inline' or its corresponding type declarations.",
 		"start": {
 			"line": 19,
@@ -543,7 +483,7 @@
 	}
 ]
 
-=== 1593 src/lib/components/FileSearchView.svelte	json
+=== 1369 src/lib/components/FileSearchView.svelte	json
 [
 	{
 		"code": 2307,
@@ -603,18 +543,6 @@
 		"end": {
 			"line": 9,
 			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './nodes/shared/actions' or its corresponding type declarations.",
-		"start": {
-			"line": 14,
-			"character": 39
-		},
-		"end": {
-			"line": 14,
-			"character": 63
 		}
 	},
 	{
@@ -838,7 +766,7 @@
 === 3 src/lib/components/InfoList.svelte	json
 []
 
-=== 942 src/lib/components/KeyboardShortcut.svelte	json
+=== 734 src/lib/components/KeyboardShortcut.svelte	json
 [
 	{
 		"code": 2307,
@@ -862,18 +790,6 @@
 		"end": {
 			"line": 2,
 			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/kbd' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 21
-		},
-		"end": {
-			"line": 3,
-			"character": 31
 		}
 	},
 	{
@@ -1013,7 +929,7 @@
 	}
 ]
 
-=== 2707 src/lib/components/PluginRunner.svelte	json
+=== 2483 src/lib/components/PluginRunner.svelte	json
 [
 	{
 		"code": 2307,
@@ -1097,18 +1013,6 @@
 		"end": {
 			"line": 11,
 			"character": 53
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './nodes/shared/actions' or its corresponding type declarations.",
-		"start": {
-			"line": 13,
-			"character": 40
-		},
-		"end": {
-			"line": 13,
-			"character": 64
 		}
 	},
 	{
@@ -1273,7 +1177,7 @@
 	}
 ]
 
-=== 913 src/lib/components/SearchSnippets.svelte	json
+=== 689 src/lib/components/SearchSnippets.svelte	json
 [
 	{
 		"code": 2307,
@@ -1301,18 +1205,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './nodes/shared/actions' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 39
-		},
-		"end": {
-			"line": 11,
-			"character": 63
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/assets/snippets-package-1616x16@2x.png?inline' or its corresponding type declarations.",
 		"start": {
 			"line": 12,
@@ -1325,7 +1217,7 @@
 	}
 ]
 
-=== 3823 src/lib/components/SettingsView.svelte	json
+=== 3188 src/lib/components/SettingsView.svelte	json
 [
 	{
 		"code": 2307,
@@ -1361,42 +1253,6 @@
 		"end": {
 			"line": 3,
 			"character": 47
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/checkbox' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 26
-		},
-		"end": {
-			"line": 4,
-			"character": 41
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/select' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 25
-		},
-		"end": {
-			"line": 5,
-			"character": 38
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './ui/button' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 24
-		},
-		"end": {
-			"line": 7,
-			"character": 37
 		}
 	},
 	{
@@ -1645,7 +1501,7 @@
 	}
 ]
 
-=== 698 src/lib/components/command-palette/ActionBar.svelte	json
+=== 475 src/lib/components/command-palette/ActionBar.svelte	json
 [
 	{
 		"code": 2307,
@@ -1669,18 +1525,6 @@
 		"end": {
 			"line": 2,
 			"character": 70
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../nodes/shared/actions' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 39
-		},
-		"end": {
-			"line": 3,
-			"character": 64
 		}
 	}
 ]
@@ -1957,7 +1801,7 @@
 	}
 ]
 
-=== 3458 src/lib/components/extensions/ExtensionDetailView.svelte	json
+=== 3243 src/lib/components/extensions/ExtensionDetailView.svelte	json
 [
 	{
 		"code": 2307,
@@ -1993,18 +1837,6 @@
 		"end": {
 			"line": 4,
 			"character": 52
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ui/separator' or its corresponding type declarations.",
-		"start": {
-			"line": 5,
-			"character": 27
-		},
-		"end": {
-			"line": 5,
-			"character": 44
 		}
 	},
 	{
@@ -2357,20 +2189,8 @@
 	}
 ]
 
-=== 429 src/lib/components/extensions/ImageLightbox.svelte	json
+=== 217 src/lib/components/extensions/ImageLightbox.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module '../ui/button' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 24
-		},
-		"end": {
-			"line": 1,
-			"character": 38
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '@lucide/svelte' or its corresponding type declarations.",
@@ -3680,7 +3500,7 @@
 	}
 ]
 
-=== 1459 src/lib/components/nodes/form/TextArea.svelte	json
+=== 1252 src/lib/components/nodes/form/TextArea.svelte	json
 [
 	{
 		"code": 2307,
@@ -3716,18 +3536,6 @@
 		"end": {
 			"line": 3,
 			"character": 55
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 32
-		},
-		"end": {
-			"line": 4,
-			"character": 41
 		}
 	},
 	{
@@ -3768,7 +3576,7 @@
 	}
 ]
 
-=== 1456 src/lib/components/nodes/form/TextField.svelte	json
+=== 1249 src/lib/components/nodes/form/TextField.svelte	json
 [
 	{
 		"code": 2307,
@@ -3804,18 +3612,6 @@
 		"end": {
 			"line": 3,
 			"character": 49
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './utils' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 32
-		},
-		"end": {
-			"line": 4,
-			"character": 41
 		}
 	},
 	{
@@ -4128,7 +3924,7 @@
 	}
 ]
 
-=== 2017 src/lib/components/nodes/shared/ActionBar.svelte	json
+=== 1806 src/lib/components/nodes/shared/ActionBar.svelte	json
 [
 	{
 		"code": 2307,
@@ -4212,18 +4008,6 @@
 		"end": {
 			"line": 10,
 			"character": 71
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './actions' or its corresponding type declarations.",
-		"start": {
-			"line": 11,
-			"character": 39
-		},
-		"end": {
-			"line": 11,
-			"character": 50
 		}
 	},
 	{
@@ -4940,7 +4724,7 @@
 	}
 ]
 
-=== 649 src/lib/components/ui/carousel/carousel-content.svelte	json
+=== 437 src/lib/components/ui/carousel/carousel-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -4956,18 +4740,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -4980,22 +4752,10 @@
 	}
 ]
 
-=== 428 src/lib/components/ui/carousel/carousel-item.svelte	json
+=== 216 src/lib/components/ui/carousel/carousel-item.svelte	json
 [
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 33
-		},
-		"end": {
-			"line": 2,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
 		"start": {
 			"line": 3,
@@ -5008,7 +4768,7 @@
 	}
 ]
 
-=== 1101 src/lib/components/ui/carousel/carousel-next.svelte	json
+=== 889 src/lib/components/ui/carousel/carousel-next.svelte	json
 [
 	{
 		"code": 2307,
@@ -5036,18 +4796,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -5072,7 +4820,7 @@
 	}
 ]
 
-=== 1100 src/lib/components/ui/carousel/carousel-previous.svelte	json
+=== 888 src/lib/components/ui/carousel/carousel-previous.svelte	json
 [
 	{
 		"code": 2307,
@@ -5100,18 +4848,6 @@
 	},
 	{
 		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 33
-		},
-		"end": {
-			"line": 3,
-			"character": 47
-		}
-	},
-	{
-		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
 		"start": {
 			"line": 4,
@@ -5136,20 +4872,8 @@
 	}
 ]
 
-=== 427 src/lib/components/ui/carousel/carousel.svelte	json
+=== 216 src/lib/components/ui/carousel/carousel.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './context.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 8
-		},
-		"end": {
-			"line": 6,
-			"character": 22
-		}
-	},
 	{
 		"code": 2307,
 		"message": "Cannot find module '$lib/utils.js' or its corresponding type declarations.",
@@ -5536,7 +5260,7 @@
 	}
 ]
 
-=== 855 src/lib/components/ui/dialog/dialog-content.svelte	json
+=== 645 src/lib/components/ui/dialog/dialog-content.svelte	json
 [
 	{
 		"code": 2307,
@@ -5560,18 +5284,6 @@
 		"end": {
 			"line": 2,
 			"character": 43
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 4,
-			"character": 25
-		},
-		"end": {
-			"line": 4,
-			"character": 37
 		}
 	},
 	{

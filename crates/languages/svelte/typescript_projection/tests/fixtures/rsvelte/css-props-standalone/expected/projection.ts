@@ -13,7 +13,8 @@ function $$render() {
 
   async () => {
     {
-      new (__rsvelte_component(C))(__rsvelte_internals(), {
+      new (__rsvelte_component(C))({
+        target: __rsvelte_target(),
         props: {
           ...(__sveltets_2_cssProp({
             "--w": `${w}px`,
@@ -23,7 +24,8 @@ function $$render() {
     }
     if (show) {
       {
-        new (__rsvelte_component(C))(__rsvelte_internals(), {
+        new (__rsvelte_component(C))({
+          target: __rsvelte_target(),
           props: {
             ...(__sveltets_2_cssProp({
               "--a": items.length,
@@ -35,7 +37,8 @@ function $$render() {
     {
       for (let item of __rsvelte_each(items)) {
         {
-          new (__rsvelte_component(C))(__rsvelte_internals(), {
+          new (__rsvelte_component(C))({
+            target: __rsvelte_target(),
             props: {
               children: __rsvelte_children,
               ...(__sveltets_2_cssProp({
@@ -52,7 +55,8 @@ function $$render() {
     {
       svelteHTML.createElement("div", {});
       {
-        new (__rsvelte_component(C))(__rsvelte_internals(), {
+        new (__rsvelte_component(C))({
+          target: __rsvelte_target(),
           props: {
             ...(__sveltets_2_cssProp({
               "--x": Math.max(w, 2),

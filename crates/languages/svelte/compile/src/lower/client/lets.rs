@@ -36,7 +36,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     let pattern = pattern(b, &directive, value, false)?;
                     let mut names = Vec::new();
                     bound_names(&pattern, false, &mut |binding, _| {
-                        names.push(b.str(&binding.name));
+                        names.push((b.str(&binding.name), binding.span));
                     });
                     let object = self.names.generate(directive.prop);
                     let body = [
@@ -45,13 +45,17 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                             [b.declarator(pattern, Some(read))],
                         ),
                         b.return_(Some(
-                            b.object(names.iter().map(|&name| b.init(name, b.id(name)))),
+                            b.object(
+                                names
+                                    .iter()
+                                    .map(|&(name, span)| b.init(name, b.id_at(name, span))),
+                            ),
                         )),
                     ];
                     let derived =
                         b.runtime("derived", [b.arrow_block(b.parameters([]), body, false)]);
                     statements.push(b.const_(&object, derived));
-                    for name in names {
+                    for (name, _) in names {
                         let symbol = self.let_symbol(scope, name);
                         self.reads
                             .insert(symbol, Read::Field(object.as_str().into()));

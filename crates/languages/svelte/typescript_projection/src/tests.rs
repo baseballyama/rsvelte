@@ -6,6 +6,7 @@ use rsvelte_svelte_syntax::parse::parse;
 
 use crate::syntax_tree::{Node, NodeIdentifier, SyntaxTree};
 
+mod root_snippets;
 mod stand_in;
 
 fn project(source: &str) -> (SyntaxTree, rsvelte_kernel::output::emitter::Emitter) {
@@ -157,9 +158,9 @@ fn svelte_self_renders_a_component_whose_props_are_not_checked() {
     let source = "<script lang=\"ts\">let a = 1;</script>{#if a}<svelte:self b={a} />{/if}";
     let (_, output) = project(source);
     assert!(
-        output.out.contains(
-            "new (__rsvelte_component(__rsvelte_any_component))(__rsvelte_internals(), {"
-        )
+        output
+            .out
+            .contains("new (__rsvelte_component(__rsvelte_any_component))({")
     );
 }
 

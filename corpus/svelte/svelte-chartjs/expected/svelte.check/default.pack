@@ -95,7 +95,7 @@
 === 3 sites/docs/src/routes/+layout.svelte	json
 []
 
-=== 635 src/Bar.svelte	json
+=== 419 src/Bar.svelte	json
 [
 	{
 		"code": 2307,
@@ -120,22 +120,10 @@
 			"line": 2,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/Bubble.svelte	json
+=== 419 src/Bubble.svelte	json
 [
 	{
 		"code": 2307,
@@ -160,22 +148,10 @@
 			"line": 5,
 			"character": 63
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 38
-		},
-		"end": {
-			"line": 6,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/Chart.svelte	json
+=== 419 src/Chart.svelte	json
 [
 	{
 		"code": 2307,
@@ -200,22 +176,10 @@
 			"line": 6,
 			"character": 45
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 7,
-			"character": 38
-		},
-		"end": {
-			"line": 7,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/Doughnut.svelte	json
+=== 419 src/Doughnut.svelte	json
 [
 	{
 		"code": 2307,
@@ -240,22 +204,10 @@
 			"line": 5,
 			"character": 65
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 38
-		},
-		"end": {
-			"line": 6,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/Line.svelte	json
+=== 419 src/Line.svelte	json
 [
 	{
 		"code": 2307,
@@ -280,22 +232,10 @@
 			"line": 2,
 			"character": 61
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/Pie.svelte	json
+=== 419 src/Pie.svelte	json
 [
 	{
 		"code": 2307,
@@ -320,22 +260,10 @@
 			"line": 2,
 			"character": 60
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 3,
-			"character": 38
-		},
-		"end": {
-			"line": 3,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/PolarArea.svelte	json
+=== 419 src/PolarArea.svelte	json
 [
 	{
 		"code": 2307,
@@ -360,22 +288,10 @@
 			"line": 5,
 			"character": 66
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 38
-		},
-		"end": {
-			"line": 6,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/Radar.svelte	json
+=== 419 src/Radar.svelte	json
 [
 	{
 		"code": 2307,
@@ -400,22 +316,10 @@
 			"line": 5,
 			"character": 62
 		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 38
-		},
-		"end": {
-			"line": 6,
-			"character": 56
-		}
 	}
 ]
 
-=== 635 src/Scatter.svelte	json
+=== 419 src/Scatter.svelte	json
 [
 	{
 		"code": 2307,
@@ -439,18 +343,6 @@
 		"end": {
 			"line": 5,
 			"character": 64
-		}
-	},
-	{
-		"code": 2307,
-		"message": "Cannot find module './types/index.js' or its corresponding type declarations.",
-		"start": {
-			"line": 6,
-			"character": 38
-		},
-		"end": {
-			"line": 6,
-			"character": 56
 		}
 	}
 ]

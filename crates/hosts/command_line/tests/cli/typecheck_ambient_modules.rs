@@ -79,3 +79,21 @@ fn typecheck_reads_an_untyped_import_as_the_ambient_module_its_specifier_matches
         )
     );
 }
+
+/// svelte-check blanks the svelte package's `declare module '*.svelte'` in a project without a
+/// component too, so an import of a component that does not exist is TS2307 there as well.
+/// svelte-check 4.7.8 reports this line.
+#[test]
+fn typecheck_reports_a_missing_component_in_a_project_without_components() {
+    let report = crate::typecheck_events::check(&[(
+        "src/a.ts",
+        "import type { Component } from 'svelte';\nimport Missing from './Missing.svelte';\n\
+         export const m: Component = Missing;\n",
+    )]);
+    assert_eq!(
+        report,
+        "src/a.ts(2,21): error TS2307: Cannot find module './Missing.svelte' or its corresponding \
+         type declarations.\n\nFound 1 error in 1 file.\n"
+            .native()
+    );
+}

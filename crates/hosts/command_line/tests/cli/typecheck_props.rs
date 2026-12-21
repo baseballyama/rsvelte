@@ -148,12 +148,16 @@ fn typecheck_types_props_beside_a_computed_key() {
     let missing = "error TS2322: Type '{}' is not assignable to type '{ v: any; } & \
                    Record<string, any>'.\n  Property 'v' is missing in type '{}' but required \
                    in type '{ v: any; }'.";
+    let invalid = "error props_invalid_pattern: `$props()` assignment must not contain nested \
+                   properties or computed keys\nhttps://svelte.dev/e/props_invalid_pattern";
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
         format!(
-            "src/UseJs.svelte(4,2): {missing}\n\
+            "src/Js.svelte(2,11): {invalid}\n\
+             src/Ts.svelte(2,11): {invalid}\n\
+             src/UseJs.svelte(4,2): {missing}\n\
              src/UseTs.svelte(4,2): {missing}\n\
-             \nFound 2 errors in 2 files.\n"
+             \nFound 4 errors in 4 files.\n"
         )
         .native()
     );
