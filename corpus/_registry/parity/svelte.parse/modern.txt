@@ -1,4 +1,4 @@
-# svelte.parse/modern: 34217 match
+# svelte.parse/modern: 34232 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/id.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
@@ -447,20 +447,6 @@ svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_before
 svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_before_the_call_keeps_optional/e915c60fe8790ffe.svelte	mismatch
 svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_deeper_in_the_callee_chain_keeps_optional/3479924ac57063d0.svelte	mismatch
 svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_deeper_in_the_callee_chain_keeps_optional/72dce9c92e1cc84d.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/23199b2e15d2cf1f.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/351625e4773e0812.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/35b372526b0d2737.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/641fad349673531c.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/8bd60082be9d6996.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/94e31ed4912272be.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e8a2c4adb6ccbe84.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_reference_decoding_3337/surrogate_and_out_of_range_references_fold_to_nul/e970dd3fd5a78f1f.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/an_overlong_digit_run_is_consumed_whole/f7d34b077a2852e7.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/numeric_controls_are_unchanged/68eea0670db877d1.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/surrogates_and_out_of_range_become_nul/2385270dfff8a393.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/surrogates_and_out_of_range_become_nul/368487c447382949.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/surrogates_and_out_of_range_become_nul/9e340d837809712a.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/surrogates_and_out_of_range_become_nul/eea53b16a9cc1031.svelte	mismatch
 svelte/rsvelte-tests-core-1/character_references_3337/textarea_does_not_apply_the_semicolonless_legacy_set/2c6c8f2d4ba57e0a.svelte	mismatch
 svelte/rsvelte-tests-core-1/character_references_3337/textarea_does_not_apply_the_semicolonless_legacy_set/7d43e140f6372b45.svelte	mismatch
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/102a420a16c1e5dd.svelte	unexpected
@@ -1590,7 +1576,6 @@ svelte/rsvelte/pattern/issues/3201-template-strict-with.svelte	unexpected
 svelte/rsvelte/pattern/issues/3205-entity-word-boundary-underscore.svelte	mismatch
 svelte/rsvelte/pattern/issues/3205-textarea-legacy-entity.svelte	mismatch
 svelte/rsvelte/pattern/issues/3220-assign-rvalue-member.svelte	js-equivalent
-svelte/rsvelte/pattern/issues/3337-uppercase-hex-charref.svelte	mismatch
 svelte/rsvelte/pattern/issues/3713-sequence-measure-parity.svelte	mismatch
 svelte/rsvelte/pattern/issues/4046-split-declaration-leading-comment.svelte	mismatch
 svelte/rsvelte/pattern/issues/4335-parse-ts-type-fields.svelte	mismatch
